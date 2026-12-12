@@ -686,6 +686,10 @@
   .bg-\[\#101826\] { background-color: #101826; }
   .bg-\[\#101827\] { background-color: #101827; }
   .bg-\[\#121a26\] { background-color: #121a26; }
+  .bg-\[\#241b0a\] { background-color: #241b0a; }
+  .text-\[\#38bdf8\] { color: #38bdf8; }
+  .text-\[\#f59e0b\] { color: #f59e0b; }
+  .ml-auto { margin-left: auto; }
   .border-\[\#3b4d66\] { border-color: #3b4d66; }
   .from-\[\#172334\] { --tw-gradient-from: #172334; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(23,35,52,0)); }
   .to-\[\#0f1622\] { --tw-gradient-to: #0f1622; }
@@ -708,17 +712,38 @@
   .cloud-pill.ok { border-color: #10b981; background: #052e22; color: #6ee7b7; }
   .cloud-pill.syncing { border-color: #f59e0b; background: #2b1d07; color: #fde047; }
   .cloud-pill.err { border-color: #ef4444; background: #2b1014; color: #fca5a5; }
+  /* Utility dividers & modal accents */
+  .w-px { width: 1px; }
+  .h-4 { height: 1rem; }
+  .h-5 { height: 1.25rem; }
+  .mx-0\.5 { margin-left: 0.125rem; margin-right: 0.125rem; }
+  .bg-\[\#475569\] { background-color: #475569; }
+  .bg-\[\#9a3412\] { background-color: #9a3412; }
+  .bg-\[\#0d131d\]\/40 { background-color: rgba(13, 19, 29, 0.4); }
+  .border-\[\#334155\]\/60 { border-color: rgba(51, 65, 85, 0.6); }
+  .border-\[\#f97316\] { border-color: #f97316; }
+  .border-\[\#f97316\]\/60 { border-color: rgba(249, 115, 22, 0.6); }
+  .border-\[\#facc15\] { border-color: #facc15; }
+  .text-\[\#fef08a\] { color: #fef08a; }
+  .max-w-\[110px\] { max-width: 110px; }
+  .min-h-\[54px\] { min-height: 54px; }
+  .min-h-\[150px\] { min-height: 150px; }
   @media (min-width: 640px) {
     .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
     .sm\:mt-1 { margin-top: 0.25rem; }
+    .sm\:space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
     .sm\:space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
     .sm\:gap-2\.5 { gap: 0.625rem; }
+    .sm\:gap-1\.5 { gap: 0.375rem; }
+    .sm\:p-2 { padding: 0.5rem; }
     .sm\:p-2\.5 { padding: 0.625rem; }
     .sm\:p-3\.5 { padding: 0.875rem; }
     .sm\:px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .sm\:px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
     .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
     .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
     .sm\:py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .sm\:py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
     .sm\:py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
     .sm\:py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
     .sm\:text-\[9px\] { font-size: 9px; }
@@ -814,7 +839,7 @@
           <div class="combat-row-top flex items-center justify-center gap-2 flex-wrap">
             <span id="hudWaveBadge" class="font-mono font-black text-xs sm:text-sm px-2 py-0.5 rounded bg-[#9a6816] border border-[#fde047] text-[#fffbeb] leading-none">1 / 20 波</span>
             <span id="hudTimer" class="font-mono font-black text-sm sm:text-lg tracking-wider text-[#fef3c7] leading-none">00:00</span>
-            <span id="hudStageGoal" class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#0f766e] text-white">下波 00:10</span>
+            <span id="hudStageGoal" class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#0f766e] text-white">下波 00:20</span>
           </div>
           <div class="combat-row-sub flex items-center justify-center gap-2 mt-0.5 text-[11px] font-bold text-[#cbd5e1]">
             <span id="hudZone" class="font-brush truncate">一・七玄門山谷</span>
@@ -1025,7 +1050,7 @@
         <!-- Inspector & Gamble Panel -->
         <div id="bagInspectorSection" class="lg:col-span-5 min-w-0 flex flex-col gap-1.5 sm:gap-2">
           <div id="itemInspectorBox" class="min-w-0 bg-[#141c28] border-2 border-[#8a703e] rounded-xl p-2 sm:p-2.5 flex-1 flex flex-col justify-between min-h-[160px]">
-            <div class="text-xs text-[#94a3b8] text-center my-auto">點擊裝備查看詞綴、鑑定或穿戴</div>
+            <div class="text-xs text-[#94a3b8] text-center my-auto">點擊裝備查看</div>
           </div>
           <!-- Diablo Gheed-style Spirit Stone Gambling (Desktop; Mobile has its own bar in Equipped tab) -->
           <div class="hud-desktop-only bg-[#1f1a10] border border-[#b5924c] rounded-xl p-1.5 sm:p-2 flex items-center justify-between gap-2">
@@ -1035,12 +1060,13 @@
         </div>
       </div>
 
-      <!-- Bag Inventory Section (Toolbar + Grid + Mobile Pagination) -->
+      <!-- Bag Inventory Section (Separated Filters vs Identify vs Sell!) -->
       <div id="bagInventorySection" class="min-w-0 space-y-1.5 sm:space-y-2">
-        <div class="flex flex-wrap items-center justify-between gap-1 bg-[#141c28] border border-[#475569] rounded-lg px-2 py-1.5 text-[11px] sm:text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 bg-[#141c28] border border-[#475569] rounded-lg px-2 py-1.5 text-[11px] sm:text-xs">
           <div class="flex items-center gap-1 flex-wrap" id="bagFilterBar"></div>
-          <div class="flex items-center gap-1 flex-wrap">
+          <div class="flex items-center gap-1.5 flex-wrap">
             <button id="btnIdAll" class="xian-btn xian-btn-gold px-2 py-1 text-[11px] sm:text-xs">🔍 全鑑定(<span id="idAllCostText">0</span>💎)</button>
+            <span class="h-4 w-px bg-[#475569]"></span>
             <button id="btnSellJunk" class="xian-btn xian-btn-crimson px-2 py-1 text-[11px] sm:text-xs">💰 售白/藍</button>
           </div>
         </div>
@@ -1255,8 +1281,8 @@
           <textarea id="saveCodeBox" rows="2" spellcheck="false" class="w-full rounded-lg bg-[#0c1119] border border-[#64748b] p-2 text-[11px] font-mono text-[#cbd5e1] focus:outline-none focus:border-[#fde047]" placeholder="貼上備份存檔碼後按還原..."></textarea>
           <div id="saveStatusMsg" class="text-[11px] font-bold text-[#5eead4] min-h-[16px]"></div>
         </div>
-        <div id="cloudSyncInfoBox" class="bg-[#141c28] border border-[#6b5835] rounded-xl p-2.5 text-[11px] text-[#cbd5e1] leading-relaxed">
-          ☁️ <b class="text-[#fde047]">Google 帳號雲端存檔說明</b>：部署於 HTTPS 網址並填入 Firebase 設定後，所有玩家進入遊戲前必須先登入 Google 帳號，進度會自動以 Google UID 加密隔離存於 Firestore，手機與電腦隨時同步！
+        <div id="cloudSyncInfoBox" class="bg-[#141c28] border border-[#6b5835] rounded-xl p-2 text-[11px] text-[#cbd5e1]">
+          ☁️ 登入 Google 帳號後自動以 UID 隔離雲端存檔，手機電腦即時互通。
         </div>
       </div>
     </div>
@@ -1337,10 +1363,12 @@
       <!-- Mobile 3-Tab Switcher (Zero Scrollbar!) -->
       <div id="coreMobTabs" class="mob-only-bar mob-grid-3 gap-1">
         <button data-coretab="owned" class="mob-tab-btn active">💠 已持有</button>
+        <button data-coretab="fuse" class="mob-tab-btn">🔥 合成</button>
         <button data-coretab="codex" class="mob-tab-btn">📖 80圖鑑</button>
-        <button data-coretab="fuse" class="mob-tab-btn">🔥 煉化合成</button>
       </div>
-      <!-- Filters (Slot & Sect) -->
+      <!-- Desktop Separated Mode Tabs -->
+      <div id="coreModeBar" class="hud-desktop-only flex items-center gap-1.5 pb-1 border-b border-[#334155] text-xs"></div>
+      <!-- Filters (Slot & Sect — Strictly Separated from Mode Tabs) -->
       <div id="coreFilterWrap" class="space-y-1">
         <div id="coreModeAndSlotBar" class="flex flex-wrap items-center gap-1 text-[10.5px] sm:text-xs"></div>
         <div id="coreSectFilterBar" class="flex flex-wrap items-center gap-1 text-[10.5px] sm:text-xs"></div>
@@ -1351,7 +1379,8 @@
           <div id="coreGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
           <div id="corePager" class="flex items-center justify-between gap-2 pt-0.5"></div>
         </div>
-        <div id="coreFuseSection" class="lg:col-span-5 min-w-0 flex flex-col">
+        <div id="coreFuseSection" class="lg:col-span-5 min-w-0 flex flex-col gap-1.5">
+          <div id="coreFusePickBar" class="hidden flex-wrap items-center gap-1 text-[10px]"></div>
           <div id="coreDetailBox" class="min-w-0 bg-[#141c28] border-2 border-[#38bdf8] rounded-xl p-2.5 flex-1 flex flex-col justify-between gap-2"></div>
         </div>
       </div>
@@ -1378,34 +1407,41 @@
 <div id="petOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
   <div class="xian-window w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh] border-[#10b981]">
     <div class="xian-header px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-1.5" style="background:linear-gradient(90deg,#064e3b 0%,#047857 50%,#064e3b 100%);border-color:#10b981;">
-      <div class="font-brush font-black text-sm sm:text-base text-[#fef3c7] whitespace-nowrap">🐾 靈寵<span class="hud-desktop-only">・靈獸齋召靈與圖鑑</span></div>
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <span class="font-mono font-black text-[11px] sm:text-xs bg-[#2b1024] border border-[#f472b6] text-[#fbcfe8] px-1.5 sm:px-2 py-0.5 rounded">🎟️ <span id="petTicketsVal">0</span></span>
-        <span id="petOwnedTag" class="font-mono font-black text-[11px] sm:text-xs bg-black/40 border border-[#10b981] text-[#6ee7b7] px-1.5 sm:px-2 py-0.5 rounded">0/40</span>
-        <button id="btnClosePet" class="xian-btn px-2.5 py-1 text-xs">✕</button>
+      <div class="font-brush font-black text-sm sm:text-base text-[#fef3c7] whitespace-nowrap">🐾 靈寵</div>
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <span class="font-mono font-black text-[10.5px] sm:text-xs bg-[#2b1024] border border-[#f472b6] text-[#fbcfe8] px-1.5 py-0.5 rounded">🎟️ <span id="petTicketsVal">0</span></span>
+        <span class="font-mono font-black text-[10.5px] sm:text-xs bg-[#241b0a] border border-[#eab308] text-[#fde047] px-1.5 py-0.5 rounded">🧩 <span id="petShardsVal">0</span></span>
+        <span id="petOwnedTag" class="font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#10b981] text-[#6ee7b7] px-1.5 py-0.5 rounded">0/40</span>
+        <button id="btnClosePet" class="xian-btn px-2 py-1 text-xs">✕</button>
       </div>
     </div>
     <div class="p-2.5 sm:p-4 xian-scroll space-y-2">
       <!-- Mobile 3-Tab Switcher (Zero Scrollbar!) -->
       <div id="petMobTabs" class="mob-only-bar mob-grid-3 gap-1">
-        <button data-pettab="gacha" class="mob-tab-btn active">🎰 召靈抽獎</button>
+        <button data-pettab="gacha" class="mob-tab-btn active">🎰 召靈</button>
         <button data-pettab="owned" class="mob-tab-btn">🐾 已擁有</button>
-        <button data-pettab="codex" class="mob-tab-btn">📖 40圖鑑</button>
+        <button data-pettab="codex" class="mob-tab-btn">📖 圖鑑</button>
       </div>
       <!-- Top Row: Active Pet + Gacha Altar -->
       <div id="petTopSection" class="grid grid-cols-1 lg:grid-cols-12 gap-2">
         <div id="petActiveBox" class="lg:col-span-5 bg-[#0c241c] border border-[#10b981] rounded-xl p-2 sm:p-2.5 flex flex-col justify-between gap-1.5"></div>
         <div id="petGachaBox" class="lg:col-span-7 bg-[#141c28] border border-[#f472b6] rounded-xl p-2 sm:p-2.5 space-y-1.5">
-          <div class="flex items-center justify-between gap-1 flex-wrap text-[10.5px] sm:text-xs">
-            <span class="font-black text-[#fbcfe8]">🎰 靈獸召靈壇（打怪 0.8% 掉券）</span>
-            <span class="text-[9.5px] sm:text-[10.5px] font-bold text-[#94a3b8]">凡56% · 靈28% · 妖王12% · <b class="text-[#facc15]">真靈4%</b></span>
+          <div class="flex items-center justify-between gap-1 flex-wrap text-[10px] sm:text-xs">
+            <span class="font-black text-[#fbcfe8]">🎰 召靈壇（掉券 0.4%）</span>
+            <span class="text-[9.5px] sm:text-[10.5px] font-bold text-[#94a3b8]">凡78% · 靈14% · 王6% · <b class="text-[#facc15]">真靈2%</b></span>
           </div>
-          <div class="grid grid-cols-2 gap-1.5 sm:gap-2">
-            <button id="btnPetPull1" class="xian-btn xian-btn-jade py-1.5 text-xs">🎟️ 單抽 (1張)</button>
-            <button id="btnPetPull10" class="xian-btn xian-btn-gold py-1.5 text-xs">✨ 十連抽 (10張)</button>
+          <!-- Group 1: Summon Draw Buttons -->
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="btnPetPull1" class="xian-btn xian-btn-jade py-1.5 text-[11px] sm:text-xs">🎟️ 單抽 (1券)</button>
+            <button id="btnPetPull10" class="xian-btn xian-btn-gold py-1.5 text-[11px] sm:text-xs">✨ 十連抽 (10券)</button>
+          </div>
+          <!-- Group 2: Separated Shard Exchange & Duplicate Dismantle Controls -->
+          <div class="grid grid-cols-2 gap-1.5 pt-1.5 border-t border-[#334155]">
+            <button id="btnPetShardTicket" class="xian-btn py-1 text-[10.5px] sm:text-xs border-[#eab308] text-[#fde047]">🧩 20碎換1券</button>
+            <button id="btnDismantleAllPets" class="xian-btn xian-btn-crimson py-1 text-[10.5px] sm:text-xs">♻️ 無重複可分解</button>
           </div>
           <div id="petPullResultBox" class="bg-black/35 border border-[#334155] rounded-lg p-1.5 text-[10px] sm:text-[11px] text-[#94a3b8]">
-            擊殺妖獸有 0.8% 機率掉落【🎟️ 召靈券】；出戰靈寵將自動幫忙撿取全場掉落物並提供純 % 屬性加成！
+            重複靈寵可分解成 🧩 碎片，兌換指定靈寵或召靈券
           </div>
         </div>
       </div>
@@ -1463,7 +1499,7 @@
   // =========================================================================
   const MAX_LEVEL = 100;
   const WAVES_PER_STAGE = 20;
-  const WAVE_DURATION = 10; // Seconds per wave (Waves 1..19 = 190s, Wave 20 = Stage Boss!)
+  const WAVE_DURATION = 20; // Seconds per wave (2x doubled: Waves 1..19 = 380s, Wave 20 = Stage Boss!)
   const REALMS = [
     { tier: 0, name: '凡人境', short: '凡人', minLv: 1,   color: '#64748b', hpBonus: 0,    atkBonus: 0,    perkName: '凡胎肉身', perkDesc: '尚待引氣入體，於凡俗磨礪根基', desc: '凡俗武者，擁 21 招凡人基礎武學與心法，蓄勢待發' },
     { tier: 1, name: '煉氣期', short: '煉氣', minLv: 10,  color: '#0d9488', hpBonus: 70,   atkBonus: 0.22, perkName: '靈識初開・護體靈光', perkDesc: '拾取範圍 +25%、移速 +5%；每 18 秒自動凝聚【護體靈光】抵擋 1 次小怪受擊並輕微震退（承受首領／小王重擊改為減傷 25%）', desc: '引氣入體！解鎖 21 招煉氣期修仙法術與長春心法' },
@@ -1482,9 +1518,9 @@
     return 1500000; // Lv.100 元嬰永久悟道修為需求（每滿一條永久獲得 +1 靈根點！）
   }
 
-  // In-Stage Run Level EXP curve (resets to Lv.1 every stage entry; ~18-22 drafts across 20 waves!)
+  // In-Stage Run Level EXP curve (resets to Lv.1 every stage; progressively steeper at higher levels!)
   function getRunExpToNext(rlv) {
-    return Math.round(24 + rlv * 32 + Math.pow(rlv, 1.58) * 9);
+    return Math.round(35 + rlv * 38 + Math.pow(rlv, 2.15) * 8.5);
   }
 
   // Fresh starter skills granted at Wave 1 (Run Lv.1) based on Permanent Realm & Sect!
@@ -1873,23 +1909,23 @@
     set:       { id:'set',       name:'仙門套裝', color:'#4ade80', css:'rar-set',       affixMin:3, affixMax:4, mult:1.85, needId:true,  idBase:240, sellBase:320, beam:'#22c55e' },
   };
 
-  // Option 2: Stage-Scaled Rarity Weights (Higher stages shift weights toward Rare/Legendary/Set; 0% Set on normal mobs; Gamble unchanged!)
+  // Option 2: Stage-Scaled Rarity Weights (Yellow+ [rare/legendary/set] halved across all sources; 0% Set on normal mobs!)
   const LOOT_RARITY_TABLES = {
-    mob:    [['common', 0.66], ['magic', 0.26], ['rare', 0.07], ['legendary', 0.01]],
-    mini:   [['magic', 0.42], ['rare', 0.32], ['legendary', 0.15], ['set', 0.11]],
-    boss:   [['rare', 0.48], ['legendary', 0.30], ['set', 0.22]],
-    gamble: [['common', 0.758], ['magic', 0.200], ['rare', 0.028], ['legendary', 0.010], ['set', 0.004]],
+    mob:    [['common', 0.68], ['magic', 0.28], ['rare', 0.035], ['legendary', 0.005]],
+    mini:   [['magic', 0.71], ['rare', 0.16], ['legendary', 0.075], ['set', 0.055]],
+    boss:   [['magic', 0.50], ['rare', 0.24], ['legendary', 0.15], ['set', 0.11]],
+    gamble: [['common', 0.779], ['magic', 0.200], ['rare', 0.014], ['legendary', 0.005], ['set', 0.002]],
   };
   function getStageRarityTable(source = 'mob', stageId = 1) {
     if (source === 'gamble') return LOOT_RARITY_TABLES.gamble;
     const t = Math.max(0, Math.min(1, ((stageId || 1) - 1) / 19));
     if (source === 'boss') {
-      return [['rare', 0.48 - 0.16 * t], ['legendary', 0.30 + 0.08 * t], ['set', 0.22 + 0.08 * t]];
+      return [['magic', 0.50], ['rare', 0.24 - 0.08 * t], ['legendary', 0.15 + 0.04 * t], ['set', 0.11 + 0.04 * t]];
     }
     if (source === 'mini') {
-      return [['magic', 0.42 - 0.16 * t], ['rare', 0.32 + 0.02 * t], ['legendary', 0.15 + 0.075 * t], ['set', 0.11 + 0.065 * t]];
+      return [['magic', 0.71 - 0.08 * t], ['rare', 0.16 + 0.01 * t], ['legendary', 0.075 + 0.0375 * t], ['set', 0.055 + 0.0325 * t]];
     }
-    return [['common', 0.66 - 0.18 * t], ['magic', 0.26 + 0.06 * t], ['rare', 0.07 + 0.09 * t], ['legendary', 0.01 + 0.03 * t]];
+    return [['common', 0.68 - 0.14 * t], ['magic', 0.28 + 0.08 * t], ['rare', 0.035 + 0.045 * t], ['legendary', 0.005 + 0.015 * t]];
   }
   function rollLootRarity(source = 'mob', stageId = 1) {
     const tbl = getStageRarityTable(source, stageId);
@@ -2157,110 +2193,110 @@
   // 6. 20 CULTIVATION REALM STAGES (60 Unique Non-Repeating 《凡人修仙傳》 Monsters — Every Stage Distinct!)
   // =========================================================================
   const STAGES = [
-    { id:1,  biome:'bamboo_valley',        name:'一・七玄門神手谷',   code:'凡人初試',  recLv:1,   ilvl:3,   miniName:'野狼幫頭目',     miniKind:'wolf_gang_thug',       bossName:'野狼幫幫主・賈天龍', bossKind:'human_boss', bossStyle:'bandit_lord',  bossCol:'#dc2626', mobExp:16,   mobs:['wolf_gang_thug','mountain_wolf','wild_boar'],             theme:{ a:'#27382b', b:'#1e2d22', road:'#5a5346', acc:'#6ee7b7', vig:'rgba(8,16,12,0.44)',  atm:'#86efac' } },
-    { id:2,  biome:'mo_manor_night',       name:'二・嘉元城墨府夜戰', code:'凡人試煉',  recLv:6,   ilvl:8,   miniName:'驚蛟會殺手頭領', miniKind:'jingjiao_assassin',    bossName:'墨居仁・奪舍傀儡',   bossKind:'human_boss', bossStyle:'elder_mo',     bossCol:'#0f766e', mobExp:28,   mobs:['jingjiao_assassin','mo_iron_puppet','night_viper'],       theme:{ a:'#202c30', b:'#182226', road:'#3c454a', acc:'#5eead4', vig:'rgba(6,12,18,0.52)',  atm:'#99f6e4' } },
-    { id:3,  biome:'tainan_market_trail',  name:'三・太南山小會外',   code:'煉氣初期',  recLv:10,  ilvl:12,  miniName:'散修劫匪頭目',   miniKind:'rogue_cultivator',     bossName:'黑煞墨蛟',           bossKind:'snake',      bossStyle:'ink_dragon',   bossCol:'#15803d', mobExp:45,   mobs:['rogue_cultivator','spirit_fox','jade_toad'],              theme:{ a:'#2e3a33', b:'#242e29', road:'#635a4b', acc:'#4ade80', vig:'rgba(8,18,16,0.46)',  atm:'#bbf7d0' } },
-    { id:4,  biome:'maple_herb_garden',    name:'四・黃楓谷外百草園', code:'煉氣中期',  recLv:15,  ilvl:17,  miniName:'狂暴鐵甲豬王',   miniKind:'iron_boar',            bossName:'赤目妖狼王',         bossKind:'wolf',       bossStyle:'wolf_king',    bossCol:'#94a3b8', mobExp:68,   mobs:['iron_boar','spirit_ape','poison_bee'],                    theme:{ a:'#383924', b:'#2c2d1c', road:'#6b5a42', acc:'#f59e0b', vig:'rgba(16,14,8,0.46)',  atm:'#fbbf24' } },
-    { id:5,  biome:'scarlet_marsh',        name:'五・血色禁地外圍',   code:'煉氣後期',  recLv:20,  ilvl:22,  miniName:'巨劍門精銳弟子', miniKind:'giant_moon_disciple',  bossName:'血玉蜘蛛王',         bossKind:'spider',     bossStyle:'spider_king',  bossCol:'#dc2626', mobExp:98,   mobs:['giant_moon_disciple','blood_spider','vine_monster'],      theme:{ a:'#3a2527', b:'#2c1a1c', road:'#543d39', acc:'#f87171', vig:'rgba(30,8,10,0.52)',  atm:'#fca5a5' } },
-    { id:6,  biome:'scarlet_ruins',        name:'六・血色禁地中心',   code:'築基前夕',  recLv:25,  ilvl:27,  miniName:'天闕堡執法弟子', miniKind:'tianque_disciple',     bossName:'天闕堡・封岳',       bossKind:'human_boss', bossStyle:'feng_yue',     bossCol:'#dc2626', mobExp:135,  mobs:['tianque_disciple','copper_golem','flame_tiger'],          theme:{ a:'#362124', b:'#29171a', road:'#4d3b38', acc:'#fb7185', vig:'rgba(34,8,10,0.52)',  atm:'#fda4af' } },
-    { id:7,  biome:'blood_altar_palace',   name:'七・越京黑煞教總壇', code:'築基初期',  recLv:30,  ilvl:32,  miniName:'黑煞血侍護法',   miniKind:'heisha_acolyte',       bossName:'黑煞教主・血魔化身', bossKind:'human_boss', bossStyle:'blood_master', bossCol:'#991b1b', mobExp:180,  mobs:['heisha_acolyte','blood_zombie','blood_bat'],              theme:{ a:'#2c1b20', b:'#211317', road:'#422b30', acc:'#ef4444', vig:'rgba(34,6,10,0.54)',  atm:'#ef4444' } },
-    { id:8,  biome:'sect_war_ruins',       name:'八・黃楓谷護山血戰', code:'築基宗門戰',recLv:35,  ilvl:37,  miniName:'鬼靈門築基執事', miniKind:'ghost_sect_disciple',  bossName:'王蟬・血靈少主',     bossKind:'human_boss', bossStyle:'feng_yue',     bossCol:'#b91c1c', mobExp:240,  mobs:['ghost_sect_disciple','he_huan_assassin','bone_hound'],    theme:{ a:'#343228', b:'#28261e', road:'#594e3f', acc:'#facc15', vig:'rgba(24,14,8,0.52)',  atm:'#fb923c' } },
-    { id:9,  biome:'star_sea_coast',       name:'九・亂星海魁星島',   code:'築基中期',  recLv:40,  ilvl:42,  miniName:'星宮巡海統領',   miniKind:'star_palace_guard',    bossName:'紫電毒蟒皇',         bossKind:'snake',      bossStyle:'storm_serpent',bossCol:'#0284c7', mobExp:315,  mobs:['star_palace_guard','sea_crab','lightning_serpent'],       theme:{ a:'#183446', b:'#112736', road:'#4a5e6d', acc:'#38bdf8', vig:'rgba(6,16,28,0.50)',  atm:'#bae6fd' } },
-    { id:10, biome:'outer_sea_atoll',      name:'十・亂星海外海妖島', code:'妖丹狩獵',  recLv:45,  ilvl:47,  miniName:'外海妖鵬統領',   miniKind:'wind_roc',             bossName:'金背妖螂皇',         bossKind:'beetle',     bossStyle:'beetle_king',  bossCol:'#eab308', mobExp:410,  mobs:['gold_mantis','coral_turtle','wind_roc'],                  theme:{ a:'#152f3d', b:'#0f232e', road:'#47545c', acc:'#facc15', vig:'rgba(6,18,30,0.52)',  atm:'#fde68a' } },
-    { id:11, biome:'jiyin_ghost_cavern',   name:'十一・極陰島玄骨洞', code:'築基後期',  recLv:50,  ilvl:52,  miniName:'銀甲煉屍大將',   miniKind:'silver_jiangshi',      bossName:'烏醜・極陰魔徒',     bossKind:'human_boss', bossStyle:'jiyin_master', bossCol:'#7c3aed', mobExp:530,  mobs:['jiyin_disciple','silver_jiangshi','soul_wraith'],         theme:{ a:'#211a33', b:'#181226', road:'#3b324f', acc:'#c084fc', vig:'rgba(14,6,28,0.56)',  atm:'#d8b4fe' } },
-    { id:12, biome:'ice_fire_corridor',    name:'十二・虛天殿冰火道', code:'結丹前夕',  recLv:55,  ilvl:57,  miniName:'虛天寒玉傀將',   miniKind:'ice_puppet',           bossName:'血玉魔蛛后',         bossKind:'spider',     bossStyle:'spider_queen', bossCol:'#be123c', mobExp:680,  mobs:['ice_puppet','frost_spider','flame_toad'],                 theme:{ a:'#1c2a3e', b:'#2e1c1a', road:'#4c556b', acc:'#60a5fa', vig:'rgba(10,14,28,0.54)', atm:'#93c5fd' } },
-    { id:13, biome:'xutian_inner_hall',    name:'十三・虛天殿內殿',   code:'結丹初期',  recLv:60,  ilvl:62,  miniName:'虛天金甲衛長',   miniKind:'xutian_guard',         bossName:'極陰祖師・玄骨魔影', bossKind:'human_boss', bossStyle:'jiyin_master', bossCol:'#6366f1', mobExp:880,  mobs:['xutian_guard','ghost_skull','dark_ape'],                  theme:{ a:'#1e2438', b:'#161b2b', road:'#3b4361', acc:'#eab308', vig:'rgba(8,10,26,0.56)',  atm:'#c7d2fe' } },
-    { id:14, biome:'steppe_ancient_array', name:'十四・落雲宗古陣外', code:'結丹中期',  recLv:66,  ilvl:68,  miniName:'慕蘭法士先鋒',   miniKind:'mulan_shaman',         bossName:'慕蘭神師・法相',     bossKind:'human_boss', bossStyle:'elder_mo',     bossCol:'#0d9488', mobExp:1160, mobs:['mulan_shaman','steppe_eagle','thunder_tiger'],            theme:{ a:'#263830', b:'#1d2b25', road:'#4e5950', acc:'#2dd4bf', vig:'rgba(8,20,16,0.52)',  atm:'#99f6e4' } },
-    { id:15, biome:'devilfall_canyon',     name:'十五・墜魔谷外谷',   code:'古魔侵襲',  recLv:72,  ilvl:74,  miniName:'魔氣蝕心邪修',   miniKind:'corrupted_cultivator', bossName:'靈燭古魔將',         bossKind:'boss_demon', bossStyle:'flame_demon',  bossCol:'#ea580c', mobExp:1520, mobs:['corrupted_cultivator','magic_eye','demon_beetle'],        theme:{ a:'#301e1a', b:'#241512', road:'#4f3a33', acc:'#fb923c', vig:'rgba(28,10,6,0.56)',  atm:'#fdba74' } },
-    { id:16, biome:'devilfall_rift',       name:'十六・墜魔谷魔隙',   code:'結丹後期',  recLv:78,  ilvl:80,  miniName:'域外魔卒統領',   miniKind:'outer_demon_grunt',    bossName:'古魔・血焰魔尊',     bossKind:'boss_demon', bossStyle:'flame_demon',  bossCol:'#f97316', mobExp:2000, mobs:['outer_demon_grunt','magma_golem','hell_bat'],             theme:{ a:'#261614', b:'#1b0e0d', road:'#422c27', acc:'#f97316', vig:'rgba(32,8,6,0.58)',   atm:'#fb923c' } },
-    { id:17, biome:'kunwu_seal_hall',      name:'十七・昆吾山封魔殿', code:'結丹圓滿',  recLv:84,  ilvl:86,  miniName:'鎮魔金甲神將皇', miniKind:'kunwu_knight',         bossName:'銀翅夜叉王',         bossKind:'boss_demon', bossStyle:'yaksha',       bossCol:'#a855f7', mobExp:2650, mobs:['kunwu_knight','yin_fox','ghost_lantern'],                 theme:{ a:'#221b30', b:'#181224', road:'#3e3552', acc:'#c084fc', vig:'rgba(16,8,28,0.58)',  atm:'#e9d5ff' } },
-    { id:18, biome:'demon_gold_peaks',     name:'十八・魔金山脈深處', code:'半步元嬰',  recLv:90,  ilvl:92,  miniName:'逆星盟結丹客卿', miniKind:'reverse_star_elder',   bossName:'六極魔聖・溫天仁',   bossKind:'human_boss', bossStyle:'wentianren',   bossCol:'#e11d48', mobExp:3500, mobs:['reverse_star_elder','six_path_demon','venom_crab'],       theme:{ a:'#21161e', b:'#170f15', road:'#3d2a36', acc:'#f43f5e', vig:'rgba(26,6,16,0.60)',  atm:'#fda4af' } },
-    { id:19, biome:'ancient_demon_realm',  name:'十九・墜魔谷古魔界', code:'元嬰初劫',  recLv:95,  ilvl:96,  miniName:'血翅魔夜叉統領', miniKind:'blood_yaksha',         bossName:'呼老魔・天煞魔軀',   bossKind:'boss_demon', bossStyle:'flame_demon',  bossCol:'#dc2626', mobExp:4600, mobs:['blood_yaksha','abyss_skull','void_eye'],                  theme:{ a:'#1d1014', b:'#13090c', road:'#382126', acc:'#ef4444', vig:'rgba(30,4,10,0.62)',  atm:'#f87171' } },
-    { id:20, biome:'celestial_blood_domain',name:'二十・血天大陸仙域', code:'元嬰終極戰',recLv:100, ilvl:100, miniName:'涅槃天魔禁衛皇', miniKind:'true_demon_guard',     bossName:'真魔始祖・涅槃',     bossKind:'boss_demon', bossStyle:'primordial',   bossCol:'#f59e0b', mobExp:6000, mobs:['true_demon_guard','celestial_roc','primordial_wraith'],   theme:{ a:'#1c1610', b:'#120e0a', road:'#3b301f', acc:'#f59e0b', vig:'rgba(22,12,4,0.62)',  atm:'#fde68a' } },
+    { id:1,  biome:'bamboo_valley',        name:'一・七玄門神手谷',   code:'凡人初試',  recLv:1,   ilvl:3,   miniName:'野狼幫頭目',     miniKind:'wolf_gang_thug',       bossName:'野狼幫幫主・賈天龍', bossKind:'human_boss', bossStyle:'bandit_lord',  bossCol:'#dc2626', bossSpd:88,  bossHpMult:1.05, bossDef:0.14, mobExp:16,   mobs:['wolf_gang_thug','mountain_wolf','wild_boar'],             theme:{ a:'#27382b', b:'#1e2d22', road:'#5a5346', acc:'#6ee7b7', vig:'rgba(8,16,12,0.44)',  atm:'#86efac' } },
+    { id:2,  biome:'mo_manor_night',       name:'二・嘉元城墨府夜戰', code:'凡人試煉',  recLv:6,   ilvl:8,   miniName:'驚蛟會殺手頭領', miniKind:'jingjiao_assassin',    bossName:'墨居仁・奪舍傀儡',   bossKind:'human_boss', bossStyle:'elder_mo',     bossCol:'#0f766e', bossSpd:76,  bossHpMult:1.15, bossDef:0.22, mobExp:28,   mobs:['jingjiao_assassin','mo_iron_puppet','night_viper'],       theme:{ a:'#202c30', b:'#182226', road:'#3c454a', acc:'#5eead4', vig:'rgba(6,12,18,0.52)',  atm:'#99f6e4' } },
+    { id:3,  biome:'tainan_market_trail',  name:'三・太南山小會外',   code:'煉氣初期',  recLv:10,  ilvl:12,  miniName:'散修劫匪頭目',   miniKind:'rogue_cultivator',     bossName:'黑煞墨蛟',           bossKind:'snake',      bossStyle:'ink_dragon',   bossCol:'#15803d', bossSpd:102, bossHpMult:1.12, bossDef:0.20, mobExp:45,   mobs:['rogue_cultivator','spirit_fox','jade_toad'],              theme:{ a:'#2e3a33', b:'#242e29', road:'#635a4b', acc:'#4ade80', vig:'rgba(8,18,16,0.46)',  atm:'#bbf7d0' } },
+    { id:4,  biome:'maple_herb_garden',    name:'四・黃楓谷外百草園', code:'煉氣中期',  recLv:15,  ilvl:17,  miniName:'狂暴鐵甲豬王',   miniKind:'iron_boar',            bossName:'赤目妖狼王',         bossKind:'wolf',       bossStyle:'wolf_king',    bossCol:'#94a3b8', bossSpd:108, bossHpMult:0.88, bossDef:0.08, mobExp:68,   mobs:['iron_boar','spirit_ape','poison_bee'],                    theme:{ a:'#383924', b:'#2c2d1c', road:'#6b5a42', acc:'#f59e0b', vig:'rgba(16,14,8,0.46)',  atm:'#fbbf24' } },
+    { id:5,  biome:'scarlet_marsh',        name:'五・血色禁地外圍',   code:'煉氣後期',  recLv:20,  ilvl:22,  miniName:'巨劍門精銳弟子', miniKind:'giant_moon_disciple',  bossName:'血玉蜘蛛王',         bossKind:'spider',     bossStyle:'spider_king',  bossCol:'#dc2626', bossSpd:82,  bossHpMult:1.08, bossDef:0.18, mobExp:98,   mobs:['giant_moon_disciple','blood_spider','vine_monster'],      theme:{ a:'#3a2527', b:'#2c1a1c', road:'#543d39', acc:'#f87171', vig:'rgba(30,8,10,0.52)',  atm:'#fca5a5' } },
+    { id:6,  biome:'scarlet_ruins',        name:'六・血色禁地中心',   code:'築基前夕',  recLv:25,  ilvl:27,  miniName:'天闕堡執法弟子', miniKind:'tianque_disciple',     bossName:'天闕堡・封岳',       bossKind:'human_boss', bossStyle:'feng_yue',     bossCol:'#dc2626', bossSpd:92,  bossHpMult:1.05, bossDef:0.20, mobExp:135,  mobs:['tianque_disciple','copper_golem','flame_tiger'],          theme:{ a:'#362124', b:'#29171a', road:'#4d3b38', acc:'#fb7185', vig:'rgba(34,8,10,0.52)',  atm:'#fda4af' } },
+    { id:7,  biome:'blood_altar_palace',   name:'七・越京黑煞教總壇', code:'築基初期',  recLv:30,  ilvl:32,  miniName:'黑煞血侍護法',   miniKind:'heisha_acolyte',       bossName:'黑煞教主・血魔化身', bossKind:'human_boss', bossStyle:'blood_master', bossCol:'#991b1b', bossSpd:94,  bossHpMult:1.18, bossDef:0.12, mobExp:180,  mobs:['heisha_acolyte','blood_zombie','blood_bat'],              theme:{ a:'#2c1b20', b:'#211317', road:'#422b30', acc:'#ef4444', vig:'rgba(34,6,10,0.54)',  atm:'#ef4444' } },
+    { id:8,  biome:'sect_war_ruins',       name:'八・黃楓谷護山血戰', code:'築基宗門戰',recLv:35,  ilvl:37,  miniName:'鬼靈門築基執事', miniKind:'ghost_sect_disciple',  bossName:'王蟬・血靈少主',     bossKind:'human_boss', bossStyle:'feng_yue',     bossCol:'#b91c1c', bossSpd:100, bossHpMult:0.92, bossDef:0.12, mobExp:240,  mobs:['ghost_sect_disciple','he_huan_assassin','bone_hound'],    theme:{ a:'#343228', b:'#28261e', road:'#594e3f', acc:'#facc15', vig:'rgba(24,14,8,0.52)',  atm:'#fb923c' } },
+    { id:9,  biome:'star_sea_coast',       name:'九・亂星海魁星島',   code:'築基中期',  recLv:40,  ilvl:42,  miniName:'星宮巡海統領',   miniKind:'star_palace_guard',    bossName:'紫電毒蟒皇',         bossKind:'snake',      bossStyle:'storm_serpent',bossCol:'#0284c7', bossSpd:106, bossHpMult:0.90, bossDef:0.10, mobExp:315,  mobs:['star_palace_guard','sea_crab','lightning_serpent'],       theme:{ a:'#183446', b:'#112736', road:'#4a5e6d', acc:'#38bdf8', vig:'rgba(6,16,28,0.50)',  atm:'#bae6fd' } },
+    { id:10, biome:'outer_sea_atoll',      name:'十・亂星海外海妖島', code:'妖丹狩獵',  recLv:45,  ilvl:47,  miniName:'外海妖鵬統領',   miniKind:'wind_roc',             bossName:'金背妖螂皇',         bossKind:'beetle',     bossStyle:'beetle_king',  bossCol:'#eab308', bossSpd:112, bossHpMult:0.86, bossDef:0.16, mobExp:410,  mobs:['gold_mantis','coral_turtle','wind_roc'],                  theme:{ a:'#152f3d', b:'#0f232e', road:'#47545c', acc:'#facc15', vig:'rgba(6,18,30,0.52)',  atm:'#fde68a' } },
+    { id:11, biome:'jiyin_ghost_cavern',   name:'十一・極陰島玄骨洞', code:'築基後期',  recLv:50,  ilvl:52,  miniName:'銀甲煉屍大將',   miniKind:'silver_jiangshi',      bossName:'烏醜・極陰魔徒',     bossKind:'human_boss', bossStyle:'jiyin_master', bossCol:'#7c3aed', bossSpd:92,  bossHpMult:0.90, bossDef:0.10, mobExp:530,  mobs:['jiyin_disciple','silver_jiangshi','soul_wraith'],         theme:{ a:'#211a33', b:'#181226', road:'#3b324f', acc:'#c084fc', vig:'rgba(14,6,28,0.56)',  atm:'#d8b4fe' } },
+    { id:12, biome:'ice_fire_corridor',    name:'十二・虛天殿冰火道', code:'結丹前夕',  recLv:55,  ilvl:57,  miniName:'虛天寒玉傀將',   miniKind:'ice_puppet',           bossName:'血玉魔蛛后',         bossKind:'spider',     bossStyle:'spider_queen', bossCol:'#be123c', bossSpd:84,  bossHpMult:1.14, bossDef:0.20, mobExp:680,  mobs:['ice_puppet','frost_spider','flame_toad'],                 theme:{ a:'#1c2a3e', b:'#2e1c1a', road:'#4c556b', acc:'#60a5fa', vig:'rgba(10,14,28,0.54)', atm:'#93c5fd' } },
+    { id:13, biome:'xutian_inner_hall',    name:'十三・虛天殿內殿',   code:'結丹初期',  recLv:60,  ilvl:62,  miniName:'虛天金甲衛長',   miniKind:'xutian_guard',         bossName:'極陰祖師・玄骨魔影', bossKind:'human_boss', bossStyle:'jiyin_master', bossCol:'#6366f1', bossSpd:94,  bossHpMult:0.88, bossDef:0.09, mobExp:880,  mobs:['xutian_guard','ghost_skull','dark_ape'],                  theme:{ a:'#1e2438', b:'#161b2b', road:'#3b4361', acc:'#eab308', vig:'rgba(8,10,26,0.56)',  atm:'#c7d2fe' } },
+    { id:14, biome:'steppe_ancient_array', name:'十四・落雲宗古陣外', code:'結丹中期',  recLv:66,  ilvl:68,  miniName:'慕蘭法士先鋒',   miniKind:'mulan_shaman',         bossName:'慕蘭神師・法相',     bossKind:'human_boss', bossStyle:'elder_mo',     bossCol:'#0d9488', bossSpd:88,  bossHpMult:1.16, bossDef:0.22, mobExp:1160, mobs:['mulan_shaman','steppe_eagle','thunder_tiger'],            theme:{ a:'#263830', b:'#1d2b25', road:'#4e5950', acc:'#2dd4bf', vig:'rgba(8,20,16,0.52)',  atm:'#99f6e4' } },
+    { id:15, biome:'devilfall_canyon',     name:'十五・墜魔谷外谷',   code:'古魔侵襲',  recLv:72,  ilvl:74,  miniName:'魔氣蝕心邪修',   miniKind:'corrupted_cultivator', bossName:'靈燭古魔將',         bossKind:'boss_demon', bossStyle:'flame_demon',  bossCol:'#ea580c', bossSpd:82,  bossHpMult:1.22, bossDef:0.26, mobExp:1520, mobs:['corrupted_cultivator','magic_eye','demon_beetle'],        theme:{ a:'#301e1a', b:'#241512', road:'#4f3a33', acc:'#fb923c', vig:'rgba(28,10,6,0.56)',  atm:'#fdba74' } },
+    { id:16, biome:'devilfall_rift',       name:'十六・墜魔谷魔隙',   code:'結丹後期',  recLv:78,  ilvl:80,  miniName:'域外魔卒統領',   miniKind:'outer_demon_grunt',    bossName:'古魔・血焰魔尊',     bossKind:'boss_demon', bossStyle:'flame_demon',  bossCol:'#f97316', bossSpd:86,  bossHpMult:1.18, bossDef:0.24, mobExp:2000, mobs:['outer_demon_grunt','magma_golem','hell_bat'],             theme:{ a:'#261614', b:'#1b0e0d', road:'#422c27', acc:'#f97316', vig:'rgba(32,8,6,0.58)',   atm:'#fb923c' } },
+    { id:17, biome:'kunwu_seal_hall',      name:'十七・昆吾山封魔殿', code:'結丹圓滿',  recLv:84,  ilvl:86,  miniName:'鎮魔金甲神將皇', miniKind:'kunwu_knight',         bossName:'銀翅夜叉王',         bossKind:'boss_demon', bossStyle:'yaksha',       bossCol:'#a855f7', bossSpd:114, bossHpMult:0.86, bossDef:0.14, mobExp:2650, mobs:['kunwu_knight','yin_fox','ghost_lantern'],                 theme:{ a:'#221b30', b:'#181224', road:'#3e3552', acc:'#c084fc', vig:'rgba(16,8,28,0.58)',  atm:'#e9d5ff' } },
+    { id:18, biome:'demon_gold_peaks',     name:'十八・魔金山脈深處', code:'半步元嬰',  recLv:90,  ilvl:92,  miniName:'逆星盟結丹客卿', miniKind:'reverse_star_elder',   bossName:'六極魔聖・溫天仁',   bossKind:'human_boss', bossStyle:'wentianren',   bossCol:'#e11d48', bossSpd:104, bossHpMult:0.94, bossDef:0.16, mobExp:3500, mobs:['reverse_star_elder','six_path_demon','venom_crab'],       theme:{ a:'#21161e', b:'#170f15', road:'#3d2a36', acc:'#f43f5e', vig:'rgba(26,6,16,0.60)',  atm:'#fda4af' } },
+    { id:19, biome:'ancient_demon_realm',  name:'十九・墜魔谷古魔界', code:'元嬰初劫',  recLv:95,  ilvl:96,  miniName:'血翅魔夜叉統領', miniKind:'blood_yaksha',         bossName:'呼老魔・天煞魔軀',   bossKind:'boss_demon', bossStyle:'flame_demon',  bossCol:'#dc2626', bossSpd:88,  bossHpMult:1.24, bossDef:0.26, mobExp:4600, mobs:['blood_yaksha','abyss_skull','void_eye'],                  theme:{ a:'#1d1014', b:'#13090c', road:'#382126', acc:'#ef4444', vig:'rgba(30,4,10,0.62)',  atm:'#f87171' } },
+    { id:20, biome:'celestial_blood_domain',name:'二十・血天大陸仙域', code:'元嬰終極戰',recLv:100, ilvl:100, miniName:'涅槃天魔禁衛皇', miniKind:'true_demon_guard',     bossName:'真魔始祖・涅槃',     bossKind:'boss_demon', bossStyle:'primordial',   bossCol:'#f59e0b', bossSpd:94,  bossHpMult:1.20, bossDef:0.28, mobExp:6000, mobs:['true_demon_guard','celestial_roc','primordial_wraith'],   theme:{ a:'#1c1610', b:'#120e0a', road:'#3b301f', acc:'#f59e0b', vig:'rgba(22,12,4,0.62)',  atm:'#fde68a' } },
   ];
 
-  // 60 Completely Unique 《凡人修仙傳》 Lore Monsters (3 per Stage x 20 Stages — ZERO Overlap!)
+  // 60 Completely Unique 《凡人修仙傳》 Lore Monsters (Archetype-varied speeds, HP/DEF traits & max 1-2 ranged mobs per map so screen stays crisp!)
   const MOB_TYPES = {
-    // Stage 1: 七玄門神手谷
-    wolf_gang_thug:       { name:'野狼幫刀客',   human:true,  style:'bandit',           color:'#b45309', r:16, spd:70 },
-    mountain_wolf:        { name:'神手谷灰狼',   human:false, shape:'wolf',             color:'#94a3b8', r:15, spd:76 },
-    wild_boar:            { name:'山林黑鬃豬',   human:false, shape:'boar',             color:'#78716c', r:16, spd:64 },
-    // Stage 2: 嘉元城墨府夜戰
-    jingjiao_assassin:    { name:'驚蛟會殺手',   human:true,  style:'assassin',         color:'#334155', r:15, spd:80, ranged:true, proj:{ style:'dart',  color:'#e2e8f0', spd:285, cd:2.35, cnt:1, spread:0,    r:6,   range:380 } },
-    mo_iron_puppet:       { name:'墨府鐵甲屍奴', human:true,  style:'corpse_puppet',    color:'#64748b', r:17, spd:60 },
-    night_viper:          { name:'五毒青竹蛇',   human:false, shape:'snake',            color:'#15803d', r:15, spd:68, ranged:true, proj:{ style:'venom', color:'#4ade80', spd:230, cd:2.35, cnt:1, spread:0,    r:6.5, range:390 } },
-    // Stage 3: 太南山小會外
-    rogue_cultivator:     { name:'太南劫道散修', human:true,  style:'rogue',            color:'#0f766e', r:16, spd:69, ranged:true, proj:{ style:'sword', color:'#5eead4', spd:265, cd:2.35, cnt:1, spread:0,    r:6,   range:400 } },
-    spirit_fox:           { name:'青丘靈尾狐',   human:false, shape:'fox',              color:'#fb923c', r:15, spd:79, ranged:true, proj:{ style:'orb',   color:'#fdba74', spd:240, cd:2.45, cnt:1, spread:0,    r:6,   range:390 } },
-    jade_toad:            { name:'沼澤青玉蟾',   human:false, shape:'toad',             color:'#16a34a', r:16, spd:62, ranged:true, proj:{ style:'venom', color:'#86efac', spd:220, cd:2.45, cnt:2, spread:0.22, r:6.5, range:380 } },
-    // Stage 4: 黃楓谷外百草園
-    iron_boar:            { name:'鐵甲靈鬃豬',   human:false, shape:'boar',             color:'#57534e', r:17, spd:65 },
-    spirit_ape:           { name:'靈山白毛猿',   human:false, shape:'ape',              color:'#cbd5e1', r:17, spd:72 },
-    poison_bee:           { name:'噬靈金尾蜂',   human:false, shape:'bee',              color:'#eab308', r:14, spd:84, ranged:true, proj:{ style:'dart',  color:'#fde047', spd:290, cd:2.20, cnt:1, spread:0,    r:5.5, range:390 } },
-    // Stage 5: 血色禁地外圍
-    giant_moon_disciple:  { name:'巨劍門弟子',   human:true,  style:'rival_disciple',   color:'#be123c', r:16, spd:68, ranged:true, proj:{ style:'sword', color:'#fb7185', spd:270, cd:2.25, cnt:1, spread:0,    r:6.5, range:410 } },
-    blood_spider:         { name:'血玉妖蛛',     human:false, shape:'spider',           color:'#dc2626', r:16, spd:71, ranged:true, proj:{ style:'web',   color:'#f87171', spd:215, cd:2.50, cnt:1, spread:0,    r:7,   range:375 } },
-    vine_monster:         { name:'噬血古藤妖',   human:false, shape:'vine',             color:'#15803d', r:17, spd:59, ranged:true, proj:{ style:'venom', color:'#4ade80', spd:230, cd:2.45, cnt:2, spread:0.24, r:6.5, range:395 } },
-    // Stage 6: 血色禁地中心
-    tianque_disciple:     { name:'天闕堡刀修',   human:true,  style:'tianque',          color:'#991b1b', r:16, spd:72 },
-    copper_golem:         { name:'禁地青銅傀儡', human:false, shape:'golem',            color:'#b45309', r:18, spd:60, ranged:true, proj:{ style:'beam',  color:'#facc15', spd:260, cd:2.65, cnt:2, spread:0.24, r:7,   range:420 } },
-    flame_tiger:          { name:'赤炎烈虎獸',   human:false, shape:'tiger',            color:'#ea580c', r:17, spd:77 },
-    // Stage 7: 越京黑煞教總壇
-    heisha_acolyte:       { name:'黑煞教血侍',   human:true,  style:'evil_cultivator',  color:'#991b1b', r:16, spd:67, ranged:true, proj:{ style:'orb',   color:'#ef4444', spd:240, cd:2.40, cnt:2, spread:0.22, r:6.5, range:420 } },
-    blood_zombie:         { name:'血凝煉屍',     human:true,  style:'blood_jiangshi',   color:'#7f1d1d', r:17, spd:62 },
-    blood_bat:            { name:'血煞妖蝠',     human:false, shape:'bat',              color:'#be123c', r:15, spd:83, ranged:true, proj:{ style:'orb',   color:'#fda4af', spd:255, cd:2.35, cnt:1, spread:0,    r:6,   range:400 } },
-    // Stage 8: 黃楓谷護山血戰
-    ghost_sect_disciple:  { name:'鬼靈門外門徒', human:true,  style:'ghost_cultivator', color:'#6b21a8', r:16, spd:66, ranged:true, proj:{ style:'skull', color:'#c084fc', spd:200, cd:2.50, cnt:1, spread:0,    r:7,   range:420, homing:1.2 } },
-    he_huan_assassin:     { name:'合歡宗魅修',   human:true,  style:'hehuan',           color:'#db2777', r:15, spd:76, ranged:true, proj:{ style:'orb',   color:'#f472b6', spd:265, cd:2.20, cnt:2, spread:0.20, r:6.5, range:415 } },
-    bone_hound:           { name:'魔道白骨妖犬', human:false, shape:'wolf',             color:'#e2e8f0', r:16, spd:78 },
-    // Stage 9: 亂星海魁星島
-    star_palace_guard:    { name:'星宮巡海使',   human:true,  style:'star_guard',       color:'#1d4ed8', r:16, spd:70, ranged:true, proj:{ style:'bolt',  color:'#38bdf8', spd:285, cd:2.15, cnt:1, spread:0,    r:6.5, range:440 } },
-    sea_crab:             { name:'玄甲巨妖蟹',   human:false, shape:'crab',             color:'#dc2626', r:17, spd:63 },
-    lightning_serpent:    { name:'紫電海蛟蟒',   human:false, shape:'snake',            color:'#0284c7', r:16, spd:72, ranged:true, proj:{ style:'bolt',  color:'#7dd3fc', spd:270, cd:2.25, cnt:2, spread:0.18, r:6.5, range:425 } },
-    // Stage 10: 亂星海外海妖島
-    gold_mantis:          { name:'金背妖螂',     human:false, shape:'beetle',           color:'#eab308', r:16, spd:79 },
-    coral_turtle:         { name:'妖海玄鐵龜',   human:false, shape:'turtle',           color:'#0d9488', r:18, spd:57, ranged:true, proj:{ style:'orb',   color:'#5eead4', spd:235, cd:2.50, cnt:2, spread:0.26, r:7,   range:410 } },
-    wind_roc:             { name:'外海裂風妖鵬', human:false, shape:'roc',              color:'#38bdf8', r:17, spd:81, ranged:true, proj:{ style:'dart',  color:'#bae6fd', spd:300, cd:2.25, cnt:2, spread:0.18, r:6.5, range:435 } },
-    // Stage 11: 極陰島玄骨洞
-    jiyin_disciple:       { name:'極陰島鬼修',   human:true,  style:'ghost_cultivator', color:'#581c87', r:16, spd:66, ranged:true, proj:{ style:'skull', color:'#c084fc', spd:205, cd:2.45, cnt:1, spread:0,    r:7,   range:430, homing:1.3 } },
-    silver_jiangshi:      { name:'銀甲煉屍將',   human:true,  style:'corpse_puppet',    color:'#94a3b8', r:18, spd:64 },
-    soul_wraith:          { name:'玄骨怨靈體',   human:false, shape:'wraith',           color:'#a855f7', r:16, spd:75, ranged:true, proj:{ style:'skull', color:'#e879f9', spd:220, cd:2.35, cnt:2, spread:0.22, r:6.5, range:420 } },
-    // Stage 12: 虛天殿冰火道
-    ice_puppet:           { name:'虛天寒玉傀儡', human:false, shape:'golem',            color:'#38bdf8', r:18, spd:61, ranged:true, proj:{ style:'beam',  color:'#bae6fd', spd:265, cd:2.60, cnt:2, spread:0.24, r:7,   range:430 } },
-    frost_spider:         { name:'玄冰玉晶蛛',   human:false, shape:'spider',           color:'#0284c7', r:16, spd:73, ranged:true, proj:{ style:'web',   color:'#7dd3fc', spd:230, cd:2.40, cnt:2, spread:0.20, r:7,   range:400 } },
-    flame_toad:           { name:'熔岩赤火蟾',   human:false, shape:'toad',             color:'#f97316', r:17, spd:64, ranged:true, proj:{ style:'flame', color:'#fb923c', spd:240, cd:2.35, cnt:2, spread:0.25, r:7,   range:415 } },
-    // Stage 13: 虛天殿內殿
-    xutian_guard:         { name:'虛天金甲古傀', human:false, shape:'knight',           color:'#eab308', r:18, spd:67 },
-    ghost_skull:          { name:'幽冥鬼火骷髏', human:false, shape:'skull',            color:'#6366f1', r:16, spd:74, ranged:true, proj:{ style:'skull', color:'#a5b4fc', spd:225, cd:2.35, cnt:2, spread:0.22, r:7,   range:430, homing:1.0 } },
-    dark_ape:             { name:'鎮殿黑煞魔猿', human:false, shape:'ape',              color:'#475569', r:18, spd:73 },
-    // Stage 14: 落雲宗古陣外
-    mulan_shaman:         { name:'慕蘭草原法士', human:true,  style:'mulan',            color:'#0d9488', r:16, spd:70, ranged:true, proj:{ style:'bolt',  color:'#2dd4bf', spd:280, cd:2.20, cnt:2, spread:0.18, r:6.5, range:440 } },
-    steppe_eagle:         { name:'草原金羽妖雕', human:false, shape:'roc',              color:'#d97706', r:17, spd:82, ranged:true, proj:{ style:'dart',  color:'#fde047', spd:305, cd:2.20, cnt:2, spread:0.18, r:6.5, range:440 } },
-    thunder_tiger:        { name:'雷紋白額妖虎', human:false, shape:'tiger',            color:'#38bdf8', r:18, spd:78 },
-    // Stage 15: 墜魔谷外谷
-    corrupted_cultivator: { name:'魔化墮落修士', human:true,  style:'evil_cultivator',  color:'#b91c1c', r:16, spd:71, ranged:true, proj:{ style:'flame', color:'#fb923c', spd:255, cd:2.25, cnt:2, spread:0.22, r:7,   range:435 } },
-    magic_eye:            { name:'墜魔毒眼怪',   human:false, shape:'eye',              color:'#84cc16', r:16, spd:72, ranged:true, proj:{ style:'beam',  color:'#bef264', spd:275, cd:2.30, cnt:2, spread:0.20, r:7,   range:445 } },
-    demon_beetle:         { name:'魔甲噬血蟲',   human:false, shape:'beetle',           color:'#dc2626', r:16, spd:80 },
-    // Stage 16: 墜魔谷魔隙
-    outer_demon_grunt:    { name:'域外天魔卒',   human:false, shape:'demon',            color:'#e11d48', r:17, spd:76, ranged:true, proj:{ style:'flame', color:'#f97316', spd:250, cd:2.35, cnt:3, spread:0.22, r:7,   range:440 } },
-    magma_golem:          { name:'魔火石巨人',   human:false, shape:'golem',            color:'#ea580c', r:19, spd:62, ranged:true, proj:{ style:'flame', color:'#fb923c', spd:245, cd:2.55, cnt:2, spread:0.26, r:7.5, range:430 } },
-    hell_bat:             { name:'赤翼古魔蝠',   human:false, shape:'bat',              color:'#f97316', r:16, spd:84, ranged:true, proj:{ style:'orb',   color:'#fdba74', spd:270, cd:2.25, cnt:2, spread:0.20, r:6.5, range:425 } },
-    // Stage 17: 昆吾山封魔殿
-    kunwu_knight:         { name:'鎮魔金甲神將', human:false, shape:'knight',           color:'#c084fc', r:18, spd:70, ranged:true, proj:{ style:'sword', color:'#e879f9', spd:285, cd:2.30, cnt:2, spread:0.18, r:7,   range:440 } },
-    yin_fox:              { name:'昆吾九尾妖狐', human:false, shape:'fox',              color:'#a855f7', r:16, spd:80, ranged:true, proj:{ style:'skull', color:'#d8b4fe', spd:245, cd:2.30, cnt:2, spread:0.22, r:7,   range:435, homing:1.0 } },
-    ghost_lantern:        { name:'封魔碧磷幽魂', human:false, shape:'wraith',           color:'#10b981', r:16, spd:76, ranged:true, proj:{ style:'venom', color:'#6ee7b7', spd:240, cd:2.35, cnt:2, spread:0.22, r:7,   range:430 } },
-    // Stage 18: 魔金山脈深處
-    reverse_star_elder:   { name:'逆星盟客卿',   human:true,  style:'star_elder',       color:'#e11d48', r:17, spd:72, ranged:true, proj:{ style:'bolt',  color:'#fb7185', spd:295, cd:2.15, cnt:2, spread:0.18, r:7,   range:450 } },
-    six_path_demon:       { name:'六極魔影兵',   human:false, shape:'demon',            color:'#9f1239', r:18, spd:77, ranged:true, proj:{ style:'orb',   color:'#f43f5e', spd:260, cd:2.25, cnt:3, spread:0.22, r:7,   range:445 } },
-    venom_crab:           { name:'魔沼劇毒巨蟹', human:false, shape:'crab',             color:'#7c3aed', r:18, spd:66 },
-    // Stage 19: 墜魔谷古魔界
-    blood_yaksha:         { name:'血翅魔夜叉',   human:false, shape:'yaksha',           color:'#dc2626', r:18, spd:80, ranged:true, proj:{ style:'flame', color:'#ef4444', spd:270, cd:2.20, cnt:3, spread:0.20, r:7.5, range:450 } },
-    abyss_skull:          { name:'魔界冥炎骨首', human:false, shape:'skull',            color:'#e11d48', r:17, spd:75, ranged:true, proj:{ style:'skull', color:'#fda4af', spd:240, cd:2.25, cnt:2, spread:0.22, r:7.5, range:445, homing:1.2 } },
-    void_eye:             { name:'太虛裂空魔眼', human:false, shape:'eye',              color:'#c084fc', r:17, spd:74, ranged:true, proj:{ style:'beam',  color:'#e879f9', spd:295, cd:2.25, cnt:2, spread:0.20, r:7.5, range:460 } },
-    // Stage 20: 血天大陸仙域
-    true_demon_guard:     { name:'真魔禁衛軍',   human:false, shape:'knight',           color:'#f59e0b', r:19, spd:74, ranged:true, proj:{ style:'beam',  color:'#fde047', spd:295, cd:2.20, cnt:3, spread:0.20, r:7.5, range:460 } },
-    celestial_roc:        { name:'血天噬仙魔鵬', human:false, shape:'roc',              color:'#f97316', r:18, spd:84, ranged:true, proj:{ style:'flame', color:'#fde047', spd:310, cd:2.15, cnt:3, spread:0.20, r:7.5, range:460 } },
-    primordial_wraith:    { name:'涅槃古魔靈',   human:false, shape:'wraith',           color:'#eab308', r:18, spd:78, ranged:true, proj:{ style:'skull', color:'#fef08a', spd:250, cd:2.20, cnt:3, spread:0.22, r:7.5, range:455, homing:1.25 } },
+    // Stage 1: 七玄門神手谷 (0 ranged mobs + Boss = 1)
+    wolf_gang_thug:       { name:'野狼幫刀客',   human:true,  style:'bandit',           color:'#b45309', r:16, spd:70,  hpMult:1.02, def:0.10 },
+    mountain_wolf:        { name:'神手谷灰狼',   human:false, shape:'wolf',             color:'#94a3b8', r:15, spd:96,  hpMult:0.80, def:0.04 },
+    wild_boar:            { name:'山林黑鬃豬',   human:false, shape:'boar',             color:'#78716c', r:16, spd:64,  hpMult:1.24, def:0.18 },
+    // Stage 2: 嘉元城墨府夜戰 (2 ranged mobs + Boss = 3)
+    jingjiao_assassin:    { name:'驚蛟會殺手',   human:true,  style:'assassin',         color:'#334155', r:15, spd:104, hpMult:0.70, def:0.04, ranged:true, proj:{ style:'dart',  color:'#e2e8f0', spd:285, cd:2.35, cnt:1, spread:0,    r:6,   range:380 } },
+    mo_iron_puppet:       { name:'墨府鐵甲屍奴', human:true,  style:'corpse_puppet',    color:'#64748b', r:17, spd:54,  hpMult:1.38, def:0.28 },
+    night_viper:          { name:'五毒青竹蛇',   human:false, shape:'snake',            color:'#15803d', r:15, spd:82,  hpMult:0.78, def:0.05, ranged:true, proj:{ style:'venom', color:'#4ade80', spd:230, cd:2.35, cnt:1, spread:0,    r:6.5, range:390 } },
+    // Stage 3: 太南山小會外 (2 ranged mobs + Boss = 3; spirit_fox = swift melee)
+    rogue_cultivator:     { name:'太南劫道散修', human:true,  style:'rogue',            color:'#0f766e', r:16, spd:72,  hpMult:0.96, def:0.10, ranged:true, proj:{ style:'sword', color:'#5eead4', spd:265, cd:2.35, cnt:1, spread:0,    r:6,   range:400 } },
+    spirit_fox:           { name:'青丘靈尾狐',   human:false, shape:'fox',              color:'#fb923c', r:15, spd:98,  hpMult:0.82, def:0.05 },
+    jade_toad:            { name:'沼澤青玉蟾',   human:false, shape:'toad',             color:'#16a34a', r:16, spd:56,  hpMult:1.18, def:0.16, ranged:true, proj:{ style:'venom', color:'#86efac', spd:220, cd:2.45, cnt:2, spread:0.22, r:6.5, range:380 } },
+    // Stage 4: 黃楓谷外百草園 (1 ranged mob + Boss = 2)
+    iron_boar:            { name:'鐵甲靈鬃豬',   human:false, shape:'boar',             color:'#57534e', r:17, spd:66,  hpMult:1.30, def:0.24 },
+    spirit_ape:           { name:'靈山白毛猿',   human:false, shape:'ape',              color:'#cbd5e1', r:17, spd:76,  hpMult:1.16, def:0.14 },
+    poison_bee:           { name:'噬靈金尾蜂',   human:false, shape:'bee',              color:'#eab308', r:14, spd:110, hpMult:0.64, def:0.02, ranged:true, proj:{ style:'dart',  color:'#fde047', spd:290, cd:2.20, cnt:1, spread:0,    r:5.5, range:390 } },
+    // Stage 5: 血色禁地外圍 (2 ranged mobs + Boss = 3; vine_monster = tanky melee)
+    giant_moon_disciple:  { name:'巨劍門弟子',   human:true,  style:'rival_disciple',   color:'#be123c', r:16, spd:70,  hpMult:1.04, def:0.14, ranged:true, proj:{ style:'sword', color:'#fb7185', spd:270, cd:2.25, cnt:1, spread:0,    r:6.5, range:410 } },
+    blood_spider:         { name:'血玉妖蛛',     human:false, shape:'spider',           color:'#dc2626', r:16, spd:78,  hpMult:0.86, def:0.08, ranged:true, proj:{ style:'web',   color:'#f87171', spd:215, cd:2.50, cnt:1, spread:0,    r:7,   range:375 } },
+    vine_monster:         { name:'噬血古藤妖',   human:false, shape:'vine',             color:'#15803d', r:17, spd:48,  hpMult:1.36, def:0.20 },
+    // Stage 6: 血色禁地中心 (1 ranged mob + Boss = 2)
+    tianque_disciple:     { name:'天闕堡刀修',   human:true,  style:'tianque',          color:'#991b1b', r:16, spd:74,  hpMult:1.06, def:0.15 },
+    copper_golem:         { name:'禁地青銅傀儡', human:false, shape:'golem',            color:'#b45309', r:18, spd:52,  hpMult:1.42, def:0.32, ranged:true, proj:{ style:'beam',  color:'#facc15', spd:260, cd:2.65, cnt:2, spread:0.24, r:7,   range:420 } },
+    flame_tiger:          { name:'赤炎烈虎獸',   human:false, shape:'tiger',            color:'#ea580c', r:17, spd:94,  hpMult:1.08, def:0.10 },
+    // Stage 7: 越京黑煞教總壇 (2 ranged mobs + Boss = 3)
+    heisha_acolyte:       { name:'黑煞教血侍',   human:true,  style:'evil_cultivator',  color:'#991b1b', r:16, spd:70,  hpMult:1.00, def:0.10, ranged:true, proj:{ style:'orb',   color:'#ef4444', spd:240, cd:2.40, cnt:2, spread:0.22, r:6.5, range:420 } },
+    blood_zombie:         { name:'血凝煉屍',     human:true,  style:'blood_jiangshi',   color:'#7f1d1d', r:17, spd:56,  hpMult:1.34, def:0.24 },
+    blood_bat:            { name:'血煞妖蝠',     human:false, shape:'bat',              color:'#be123c', r:15, spd:106, hpMult:0.66, def:0.02, ranged:true, proj:{ style:'orb',   color:'#fda4af', spd:255, cd:2.35, cnt:1, spread:0,    r:6,   range:400 } },
+    // Stage 8: 黃楓谷護山血戰 (2 ranged mobs + Boss = 3)
+    ghost_sect_disciple:  { name:'鬼靈門外門徒', human:true,  style:'ghost_cultivator', color:'#6b21a8', r:16, spd:68,  hpMult:0.90, def:0.08, ranged:true, proj:{ style:'skull', color:'#c084fc', spd:200, cd:2.50, cnt:1, spread:0,    r:7,   range:420, homing:1.2 } },
+    he_huan_assassin:     { name:'合歡宗魅修',   human:true,  style:'hehuan',           color:'#db2777', r:15, spd:96,  hpMult:0.74, def:0.05, ranged:true, proj:{ style:'orb',   color:'#f472b6', spd:265, cd:2.20, cnt:2, spread:0.20, r:6.5, range:415 } },
+    bone_hound:           { name:'魔道白骨妖犬', human:false, shape:'wolf',             color:'#e2e8f0', r:16, spd:100, hpMult:0.92, def:0.12 },
+    // Stage 9: 亂星海魁星島 (2 ranged mobs + Boss = 3)
+    star_palace_guard:    { name:'星宮巡海使',   human:true,  style:'star_guard',       color:'#1d4ed8', r:16, spd:72,  hpMult:1.04, def:0.16, ranged:true, proj:{ style:'bolt',  color:'#38bdf8', spd:285, cd:2.15, cnt:1, spread:0,    r:6.5, range:440 } },
+    sea_crab:             { name:'玄甲巨妖蟹',   human:false, shape:'crab',             color:'#dc2626', r:17, spd:58,  hpMult:1.36, def:0.32 },
+    lightning_serpent:    { name:'紫電海蛟蟒',   human:false, shape:'snake',            color:'#0284c7', r:16, spd:86,  hpMult:0.88, def:0.08, ranged:true, proj:{ style:'bolt',  color:'#7dd3fc', spd:270, cd:2.25, cnt:2, spread:0.18, r:6.5, range:425 } },
+    // Stage 10: 亂星海外海妖島 (1 ranged mob + Boss = 2; coral_turtle = fortress melee)
+    gold_mantis:          { name:'金背妖螂',     human:false, shape:'beetle',           color:'#eab308', r:16, spd:98,  hpMult:0.86, def:0.14 },
+    coral_turtle:         { name:'妖海玄鐵龜',   human:false, shape:'turtle',           color:'#0d9488', r:18, spd:50,  hpMult:1.48, def:0.34 },
+    wind_roc:             { name:'外海裂風妖鵬', human:false, shape:'roc',              color:'#38bdf8', r:17, spd:106, hpMult:0.78, def:0.05, ranged:true, proj:{ style:'dart',  color:'#bae6fd', spd:300, cd:2.25, cnt:2, spread:0.18, r:6.5, range:435 } },
+    // Stage 11: 極陰島玄骨洞 (2 ranged mobs + Boss = 3)
+    jiyin_disciple:       { name:'極陰島鬼修',   human:true,  style:'ghost_cultivator', color:'#581c87', r:16, spd:68,  hpMult:0.92, def:0.08, ranged:true, proj:{ style:'skull', color:'#c084fc', spd:205, cd:2.45, cnt:1, spread:0,    r:7,   range:430, homing:1.3 } },
+    silver_jiangshi:      { name:'銀甲煉屍將',   human:true,  style:'corpse_puppet',    color:'#94a3b8', r:18, spd:58,  hpMult:1.42, def:0.30 },
+    soul_wraith:          { name:'玄骨怨靈體',   human:false, shape:'wraith',           color:'#a855f7', r:16, spd:88,  hpMult:0.68, def:0.02, ranged:true, proj:{ style:'skull', color:'#e879f9', spd:220, cd:2.35, cnt:2, spread:0.22, r:6.5, range:420 } },
+    // Stage 12: 虛天殿冰火道 (2 ranged mobs + Boss = 3; ice_puppet = heavy armored melee)
+    ice_puppet:           { name:'虛天寒玉傀儡', human:false, shape:'golem',            color:'#38bdf8', r:18, spd:54,  hpMult:1.44, def:0.32 },
+    frost_spider:         { name:'玄冰玉晶蛛',   human:false, shape:'spider',           color:'#0284c7', r:16, spd:80,  hpMult:0.86, def:0.09, ranged:true, proj:{ style:'web',   color:'#7dd3fc', spd:230, cd:2.40, cnt:2, spread:0.20, r:7,   range:400 } },
+    flame_toad:           { name:'熔岩赤火蟾',   human:false, shape:'toad',             color:'#f97316', r:17, spd:58,  hpMult:1.18, def:0.16, ranged:true, proj:{ style:'flame', color:'#fb923c', spd:240, cd:2.35, cnt:2, spread:0.25, r:7,   range:415 } },
+    // Stage 13: 虛天殿內殿 (1 ranged mob + Boss = 2)
+    xutian_guard:         { name:'虛天金甲古傀', human:false, shape:'knight',           color:'#eab308', r:18, spd:64,  hpMult:1.42, def:0.32 },
+    ghost_skull:          { name:'幽冥鬼火骷髏', human:false, shape:'skull',            color:'#6366f1', r:16, spd:84,  hpMult:0.70, def:0.04, ranged:true, proj:{ style:'skull', color:'#a5b4fc', spd:225, cd:2.35, cnt:2, spread:0.22, r:7,   range:430, homing:1.0 } },
+    dark_ape:             { name:'鎮殿黑煞魔猿', human:false, shape:'ape',              color:'#475569', r:18, spd:76,  hpMult:1.24, def:0.18 },
+    // Stage 14: 落雲宗古陣外 (2 ranged mobs + Boss = 3)
+    mulan_shaman:         { name:'慕蘭草原法士', human:true,  style:'mulan',            color:'#0d9488', r:16, spd:72,  hpMult:0.96, def:0.10, ranged:true, proj:{ style:'bolt',  color:'#2dd4bf', spd:280, cd:2.20, cnt:2, spread:0.18, r:6.5, range:440 } },
+    steppe_eagle:         { name:'草原金羽妖雕', human:false, shape:'roc',              color:'#d97706', r:17, spd:108, hpMult:0.76, def:0.04, ranged:true, proj:{ style:'dart',  color:'#fde047', spd:305, cd:2.20, cnt:2, spread:0.18, r:6.5, range:440 } },
+    thunder_tiger:        { name:'雷紋白額妖虎', human:false, shape:'tiger',            color:'#38bdf8', r:18, spd:98,  hpMult:1.14, def:0.14 },
+    // Stage 15: 墜魔谷外谷 (2 ranged mobs + Boss = 3)
+    corrupted_cultivator: { name:'魔化墮落修士', human:true,  style:'evil_cultivator',  color:'#b91c1c', r:16, spd:74,  hpMult:1.02, def:0.12, ranged:true, proj:{ style:'flame', color:'#fb923c', spd:255, cd:2.25, cnt:2, spread:0.22, r:7,   range:435 } },
+    magic_eye:            { name:'墜魔毒眼怪',   human:false, shape:'eye',              color:'#84cc16', r:16, spd:80,  hpMult:0.74, def:0.04, ranged:true, proj:{ style:'beam',  color:'#bef264', spd:275, cd:2.30, cnt:2, spread:0.20, r:7,   range:445 } },
+    demon_beetle:         { name:'魔甲噬血蟲',   human:false, shape:'beetle',           color:'#dc2626', r:16, spd:102, hpMult:1.12, def:0.24 },
+    // Stage 16: 墜魔谷魔隙 (2 ranged mobs + Boss = 3; magma_golem = juggernaut melee)
+    outer_demon_grunt:    { name:'域外天魔卒',   human:false, shape:'demon',            color:'#e11d48', r:17, spd:86,  hpMult:1.04, def:0.14, ranged:true, proj:{ style:'flame', color:'#f97316', spd:250, cd:2.35, cnt:3, spread:0.22, r:7,   range:440 } },
+    magma_golem:          { name:'魔火石巨人',   human:false, shape:'golem',            color:'#ea580c', r:19, spd:56,  hpMult:1.46, def:0.34 },
+    hell_bat:             { name:'赤翼古魔蝠',   human:false, shape:'bat',              color:'#f97316', r:16, spd:108, hpMult:0.68, def:0.03, ranged:true, proj:{ style:'orb',   color:'#fdba74', spd:270, cd:2.25, cnt:2, spread:0.20, r:6.5, range:425 } },
+    // Stage 17: 昆吾山封魔殿 (2 ranged mobs + Boss = 3; kunwu_knight = armored melee)
+    kunwu_knight:         { name:'鎮魔金甲神將', human:false, shape:'knight',           color:'#c084fc', r:18, spd:68,  hpMult:1.40, def:0.32 },
+    yin_fox:              { name:'昆吾九尾妖狐', human:false, shape:'fox',              color:'#a855f7', r:16, spd:104, hpMult:0.80, def:0.06, ranged:true, proj:{ style:'skull', color:'#d8b4fe', spd:245, cd:2.30, cnt:2, spread:0.22, r:7,   range:435, homing:1.0 } },
+    ghost_lantern:        { name:'封魔碧磷幽魂', human:false, shape:'wraith',           color:'#10b981', r:16, spd:90,  hpMult:0.70, def:0.03, ranged:true, proj:{ style:'venom', color:'#6ee7b7', spd:240, cd:2.35, cnt:2, spread:0.22, r:7,   range:430 } },
+    // Stage 18: 魔金山脈深處 (2 ranged mobs + Boss = 3)
+    reverse_star_elder:   { name:'逆星盟客卿',   human:true,  style:'star_elder',       color:'#e11d48', r:17, spd:76,  hpMult:1.02, def:0.14, ranged:true, proj:{ style:'bolt',  color:'#fb7185', spd:295, cd:2.15, cnt:2, spread:0.18, r:7,   range:450 } },
+    six_path_demon:       { name:'六極魔影兵',   human:false, shape:'demon',            color:'#9f1239', r:18, spd:88,  hpMult:0.86, def:0.08, ranged:true, proj:{ style:'orb',   color:'#f43f5e', spd:260, cd:2.25, cnt:3, spread:0.22, r:7,   range:445 } },
+    venom_crab:           { name:'魔沼劇毒巨蟹', human:false, shape:'crab',             color:'#7c3aed', r:18, spd:60,  hpMult:1.38, def:0.32 },
+    // Stage 19: 墜魔谷古魔界 (2 ranged mobs + Boss = 3; blood_yaksha = ferocious melee)
+    blood_yaksha:         { name:'血翅魔夜叉',   human:false, shape:'yaksha',           color:'#dc2626', r:18, spd:102, hpMult:1.12, def:0.16 },
+    abyss_skull:          { name:'魔界冥炎骨首', human:false, shape:'skull',            color:'#e11d48', r:17, spd:84,  hpMult:0.74, def:0.05, ranged:true, proj:{ style:'skull', color:'#fda4af', spd:240, cd:2.25, cnt:2, spread:0.22, r:7.5, range:445, homing:1.2 } },
+    void_eye:             { name:'太虛裂空魔眼', human:false, shape:'eye',              color:'#c084fc', r:17, spd:82,  hpMult:0.76, def:0.05, ranged:true, proj:{ style:'beam',  color:'#e879f9', spd:295, cd:2.25, cnt:2, spread:0.20, r:7.5, range:460 } },
+    // Stage 20: 血天大陸仙域 (2 ranged mobs + Boss = 3; true_demon_guard = fortress melee)
+    true_demon_guard:     { name:'真魔禁衛軍',   human:false, shape:'knight',           color:'#f59e0b', r:19, spd:72,  hpMult:1.44, def:0.34 },
+    celestial_roc:        { name:'血天噬仙魔鵬', human:false, shape:'roc',              color:'#f97316', r:18, spd:110, hpMult:0.80, def:0.06, ranged:true, proj:{ style:'flame', color:'#fde047', spd:310, cd:2.15, cnt:3, spread:0.20, r:7.5, range:460 } },
+    primordial_wraith:    { name:'涅槃古魔靈',   human:false, shape:'wraith',           color:'#eab308', r:18, spd:90,  hpMult:0.74, def:0.04, ranged:true, proj:{ style:'skull', color:'#fef08a', spd:250, cd:2.20, cnt:3, spread:0.22, r:7.5, range:455, homing:1.25 } },
   };
 
   function getLevelSuppression(lv, recLv) {
@@ -2607,15 +2643,16 @@
   }
 
   // =========================================================================
-  // 6D. 40 SPIRIT PETS (10 FAMILIES x 4 TIERS — PURE % BUFFS + AUTO-LOOT!)
+  // 6D. 40 SPIRIT PETS (10 FAMILIES x 4 TIERS — HALVED RATES + SHARD DISMANTLE!)
   // =========================================================================
-  const PET_TICKET_DROP_RATE = 0.008; // 0.8% per monster kill!
+  const PET_TICKET_DROP_RATE = 0.004; // 0.4% per monster kill (halved from 0.8%)
+  const PET_SHARD_TICKET_COST = 20;   // 20 靈寵碎片 -> 1 張召靈券
   const PET_TIERS = [
     null,
-    { tier:1, name:'凡獸級', short:'凡獸', color:'#60a5fa', border:'#3b82f6', bg:'linear-gradient(160deg,#182842 0%,#101929 100%)', weight:0.56, dupStones:60,   lootRad:330, spd:285, scale:0.95 },
-    { tier:2, name:'靈獸級', short:'靈獸', color:'#c084fc', border:'#a855f7', bg:'linear-gradient(160deg,#2a1842 0%,#171026 100%)', weight:0.28, dupStones:160,  lootRad:390, spd:335, scale:1.06 },
-    { tier:3, name:'妖王級', short:'妖王', color:'#fb923c', border:'#f97316', bg:'linear-gradient(160deg,#3d2010 0%,#21120a 100%)', weight:0.12, dupStones:400,  lootRad:455, spd:390, scale:1.18 },
-    { tier:4, name:'真靈級', short:'真靈', color:'#facc15', border:'#eab308', bg:'linear-gradient(160deg,#47230d 0%,#260e0e 100%)', weight:0.04, dupStones:1000, lootRad:520, spd:445, scale:1.30 },
+    { tier:1, name:'凡獸級', short:'凡獸', color:'#60a5fa', border:'#3b82f6', bg:'linear-gradient(160deg,#182842 0%,#101929 100%)', weight:0.78, dupShards:5,   craftCost:25,  lootRad:330, scale:0.95 },
+    { tier:2, name:'靈獸級', short:'靈獸', color:'#c084fc', border:'#a855f7', bg:'linear-gradient(160deg,#2a1842 0%,#171026 100%)', weight:0.14, dupShards:15,  craftCost:75,  lootRad:390, scale:1.06 },
+    { tier:3, name:'妖王級', short:'妖王', color:'#fb923c', border:'#f97316', bg:'linear-gradient(160deg,#3d2010 0%,#21120a 100%)', weight:0.06, dupShards:45,  craftCost:200, lootRad:455, scale:1.18 },
+    { tier:4, name:'真靈級', short:'真靈', color:'#facc15', border:'#eab308', bg:'linear-gradient(160deg,#47230d 0%,#260e0e 100%)', weight:0.02, dupShards:120, craftCost:500, lootRad:520, scale:1.30 },
   ];
   const PET_FAMILIES = [
     { id:'sword_bird',    name:'劍禽系', sect:'sword',    sectLabel:'⚔️青元劍宗', shape:'bird',   color:'#38bdf8', accent:'#fde047', icons:['🐦','🦅','🪶','🦚'],
@@ -2698,25 +2735,25 @@
   // =========================================================================
   const NEMESIS_STAGE_CHANCE = 0.30;
   const NEMESIS_FACTIONS = [
-    { faction:'黑煞教', style:'blood_master', color:'#991b1b', proj:{ style:'orb',   color:'#ef4444', spd:260, cd:1.70, cnt:5, spread:0.18, r:7.5, range:470 },
+    { faction:'黑煞教', style:'blood_master', color:'#991b1b', spd:94, hpMult:1.16, def:0.14, proj:{ style:'orb',   color:'#ef4444', spd:260, cd:1.70, cnt:5, spread:0.18, r:7.5, range:470 },
       names:['血煞長老・屠千山','赤血護法・厲無涯','黑煞死士・閻九幽','血影殺手・莫問天','煞魂執事・冷血鷹','凝血長老・蕭斷腸','血魔堂主・公孫煞','紅蓮血侍・柳如霜','陰血殺手・燕南冥','血祭長老・樊赤霄','煞氣護法・楚狂屠','噬血刺客・顧無影','血池長老・戚殘陽','斷脈死士・段無赦','赤煞魔老・赫連血','血咒執事・白骨姬','黑雲殺手・林滅絕','血刀長老・雷萬殺','冥血護法・孟修羅','血手長老・司馬厲'] },
-    { faction:'鬼靈門', style:'ghost_cultivator', color:'#6b21a8', proj:{ style:'skull', color:'#c084fc', spd:225, cd:1.75, cnt:4, spread:0.20, r:7.5, range:470, homing:1.25 },
+    { faction:'鬼靈門', style:'ghost_cultivator', color:'#6b21a8', spd:88, hpMult:0.90, def:0.08, proj:{ style:'skull', color:'#c084fc', spd:225, cd:1.75, cnt:4, spread:0.20, r:7.5, range:470, homing:1.25 },
       names:['鬼靈長老・王絕塵','陰魂殺手・鍾離鬼','百鬼護法・燕寒衣','噬魂長老・蘇冥月','鬼面刺客・陸幽泉','招魂執事・唐九陰','幽冥魔老・聶無生','血靈長老・王霸天','怨鬼死士・花千骨','陰風殺手・祁忘川','勾魂長老・岑玄冥','鬼霧護法・謝斷魂','白骨長老・潘冥鴉','索命刺客・魏無常','鬼母長老・柳陰姬','煉魂執事・沈鬼手','赤眼魔老・韓陰煞','陰煞死士・方鬼影','鬼哭長老・周冥河','冥燈殺手・葉寒霜'] },
-    { faction:'合歡宗', style:'hehuan', color:'#be185d', proj:{ style:'orb',   color:'#f472b6', spd:275, cd:1.65, cnt:5, spread:0.17, r:7.0, range:465 },
+    { faction:'合歡宗', style:'hehuan', color:'#be185d', spd:106, hpMult:0.80, def:0.06, proj:{ style:'orb',   color:'#f472b6', spd:275, cd:1.65, cnt:5, spread:0.17, r:7.0, range:465 },
       names:['合歡長老・雲露殘影','魅影殺手・紅拂魔姬','銷魂護法・柳玉娘','紅粉刺客・蘇傾城','迷心長老・花解語','鎖魂女魔・燕紅菱','采陰長老・白素心','綺羅殺手・杜十娘','幽蘭執事・秦婉兒','幻音長老・楚憐月','醉夢刺客・謝瑤琴','香魂護法・溫如玉','胭脂魔老・陸媚娘','雙修長老・蕭鳳凰','惑心殺手・慕容嫣','蝶影刺客・葉青璇','春風長老・江凝脂','血薔薇・南宮魅','妖嬈護法・林幽夢','絕色死士・顧飛雪'] },
-    { faction:'魔焰門', style:'feng_yue', color:'#c2410c', proj:{ style:'flame', color:'#fb923c', spd:260, cd:1.70, cnt:5, spread:0.19, r:7.5, range:465 },
+    { faction:'魔焰門', style:'feng_yue', color:'#c2410c', spd:92, hpMult:1.06, def:0.18, proj:{ style:'flame', color:'#fb923c', spd:260, cd:1.70, cnt:5, spread:0.19, r:7.5, range:465 },
       names:['魔焰長老・火雲邪神','焚天殺手・祝融煞','赤火護法・炎無雙','煉獄長老・焚九霄','烈焰刺客・畢方魔','黑炎執事・焦萬里','火魔長老・赤煉子','熔岩死士・石破天','焰心殺手・霍千劫','青炎長老・耿烈陽','爆炎護法・龐赤羽','灰燼刺客・狄焚城','紅蓮魔老・朱赤焰','火毒長老・宋炎龍','焦土殺手・羅熾天','冥火執事・段玄炎','炙魂長老・呂焚空','火鴉死士・嚴赤霄','熾血長老・夏侯炎','魔火殺手・許天燼'] },
-    { faction:'天煞宗', style:'tianque', color:'#b91c1c', proj:{ style:'sword', color:'#f87171', spd:295, cd:1.68, cnt:5, spread:0.17, r:7.5, range:475 },
+    { faction:'天煞宗', style:'tianque', color:'#b91c1c', spd:96, hpMult:1.04, def:0.18, proj:{ style:'sword', color:'#f87171', spd:295, cd:1.68, cnt:5, spread:0.17, r:7.5, range:475 },
       names:['天煞長老・鐵血戰魔','煞骨刺客・屠萬鈞','斷魂魔將・冷鐵心','天斬殺手・步驚殺','黑甲長老・岳破軍','碎骨護法・蠻千刃','天魔執事・高斷岳','狂煞死士・武擎天','血戟長老・關勝煞','裂空殺手・趙無極','天戮長老・項霸王','絕命刺客・程咬血','煞刃護法・孫殘鋒','鎮魂魔老・彭鐵煞','天罰長老・曹孟殺','奪命死士・郭無情','鋼骨殺手・馬超煞','天劫長老・黃忠魔','血盾護法・張飛煞','凶煞刺客・呂布魔'] },
-    { faction:'御靈宗', style:'mulan', color:'#15803d', proj:{ style:'venom', color:'#4ade80', spd:245, cd:1.70, cnt:5, spread:0.20, r:7.5, range:465 },
+    { faction:'御靈宗', style:'mulan', color:'#15803d', spd:86, hpMult:1.08, def:0.16, proj:{ style:'venom', color:'#4ade80', spd:245, cd:1.70, cnt:5, spread:0.20, r:7.5, range:465 },
       names:['毒蠱長老・東門毒翁','萬蟲殺手・苗千蠱','陰靈執事・藍鳳凰','百毒長老・五毒魔君','蠱王刺客・巫行雲','噬魂蟲老・歐陽毒','腐骨護法・丁春秋','碧磷殺手・何鐵手','毒霧長老・薛慕毒','千足死士・段毒龍','靈蛇長老・白駝山主','毒蜂刺客・任我毒','萬蟻護法・藍蠍子','瘟疫魔老・胡青毒','劇毒長老・左冷毒','蝕肉殺手・田毒光','毒蛛執事・金蛇郎君','百草毒老・平一毒','瘴氣長老・莫大毒','毒牙死士・余滄毒'] },
-    { faction:'陰羅宗', style:'jiyin_master', color:'#4c1d95', proj:{ style:'skull', color:'#a78bfa', spd:235, cd:1.72, cnt:5, spread:0.19, r:7.5, range:475, homing:1.1 },
+    { faction:'陰羅宗', style:'jiyin_master', color:'#4c1d95', spd:84, hpMult:1.12, def:0.20, proj:{ style:'skull', color:'#a78bfa', spd:235, cd:1.72, cnt:5, spread:0.19, r:7.5, range:475, homing:1.1 },
       names:['鬼王長老・乾老魔影','玄冥死士・陰羅判官','九幽長老・幽泉老怪','冥羅殺手・玄冥二老','鬼手護法・陰風老祖','羅剎長老・黑山老妖','陰司刺客・孟婆魔使','閻羅執事・崔命判官','鬼帝長老・鍾馗魔影','無間死士・阿鼻殺手','幽冥殺手・白無常煞','陰煞長老・黑無常煞','鬼獄護法・牛頭魔將','冥河長老・馬面殺神','陰風刺客・夜遊神煞','羅網執事・日遊神魔','鬼域長老・酆都鬼使','黃泉殺手・奈何魔老','冥府死士・彼岸煞影','陰山長老・玄陰魔尊'] },
-    { faction:'極陰島', style:'corpse_puppet', color:'#4338ca', proj:{ style:'beam',  color:'#818cf8', spd:270, cd:1.72, cnt:4, spread:0.19, r:7.5, range:475 },
+    { faction:'極陰島', style:'corpse_puppet', color:'#4338ca', spd:76, hpMult:1.25, def:0.28, proj:{ style:'beam',  color:'#818cf8', spd:270, cd:1.72, cnt:4, spread:0.19, r:7.5, range:475 },
       names:['玄骨長老・極陰分魂','屍魔殺手・銀屍統領','冥煞護法・蠻胡魔徒','寒屍長老・青面屍王','煉屍刺客・銅甲屍魔','極寒執事・冰屍老怪','陰屍長老・金毛屍皇','屍毒死士・綠毛殭煞','玄陰殺手・飛天夜叉','白骨長老・骷髏魔帥','屍傀護法・鐵屍老祖','寒冥長老・玄冰屍皇','死靈刺客・旱魃魔使','極陰執事・將臣殘影','屍煞長老・后卿魔將','腐屍殺手・贏勾死士','陰骨死士・女魃魔影','玄屍長老・烏醜餘黨','冥屍護法・青冥屍使','屍王刺客・赤煞屍尊'] },
-    { faction:'逆星盟', style:'wentianren', color:'#be123c', proj:{ style:'bolt',  color:'#fb7185', spd:295, cd:1.65, cnt:5, spread:0.17, r:7.5, range:480 },
+    { faction:'逆星盟', style:'wentianren', color:'#be123c', spd:102, hpMult:0.94, def:0.14, proj:{ style:'bolt',  color:'#fb7185', spd:295, cd:1.65, cnt:5, spread:0.17, r:7.5, range:480 },
       names:['截殺客卿・六道分身','六極死士・溫門血衛','獵寶長老・凌玉魔使','逆星殺手・紫靈叛徒','破星護法・范靜梅煞','亂星長老・碧雲魔使','劫舟刺客・海鯊魔老','奪丹執事・蛟龍劫修','逆天長老・金蛟王影','星盜死士・赤髮海魔','獵星殺手・獨眼龍王','斷星長老・血鯊統領','星隕護法・狂浪魔尊','劫道長老・黑風海盜','暗星刺客・影月劫修','逆流執事・怒濤魔使','碎星長老・雷海散魔','星煞殺手・幽海鬼船','掠海死士・鯨吞老怪','噬星長老・滄溟魔聖'] },
-    { faction:'血殺殿', style:'assassin', color:'#334155', proj:{ style:'dart',  color:'#e2e8f0', spd:320, cd:1.58, cnt:5, spread:0.16, r:6.5, range:470 },
+    { faction:'血殺殿', style:'assassin', color:'#334155', spd:112, hpMult:0.74, def:0.05, proj:{ style:'dart',  color:'#e2e8f0', spd:320, cd:1.58, cnt:5, spread:0.16, r:6.5, range:470 },
       names:['絕影殺手・荊無命','無常刺客・燕十三','暗夜長老・西門殘雪','血刃殺手・傅紅雪煞','幽影刺客・葉孤城魔','斷喉長老・阿飛魔影','夜梟死士・中原一點血','無聲殺手・謝曉峰煞','影舞長老・陸小鳳魔','黑衣刺客・花滿樓煞','冷月護法・楚留香魔','暗刺長老・胡鐵花煞','追魂殺手・李尋歡魔','殘影死士・上官金虹','血鏢長老・唐門暗影','千面刺客・司空摘星','毒針殺手・林仙兒魔','夜煞長老・燕南天煞','孤狼刺客・邀月魔宮','滅口長老・憐星殺神'] },
   ];
   const NEMESIS_POOL = [];
@@ -2732,6 +2769,9 @@
         fullName: `${f.faction}・${fullTitle}`,
         style: f.style,
         color: f.color,
+        spd: f.spd,
+        hpMult: f.hpMult || 1.0,
+        def: f.def || 0.12,
         proj: f.proj,
       });
     }
@@ -2759,7 +2799,8 @@
       equipped: { weapon: null, armor: null, helm: null, boots: null, ring: null, amulet: null },
       bag: [],
       cores: {},              // { [coreId]: [t1Qty, t2Qty, t3Qty] }
-      petTickets: 0,          // 靈寵召靈券 (0.8% monster drop!)
+      petTickets: 0,          // 靈寵召靈券 (0.4% monster drop!)
+      petShards: 0,           // 靈寵碎片（重複靈寵分解獲得，可兌換靈寵或召靈券）
       pets: {},               // { [petId]: pullCount }
       equippedPet: null,      // active petId (auto-loots & grants % buffs!)
       treasures: {},          // { [treasureId]: refineLv 1..5 }
@@ -2807,6 +2848,7 @@
       bag: normBag,
       cores: normCores,
       petTickets: Math.max(0, Math.round(Number(p.petTickets) || 0)),
+      petShards: Math.max(0, Math.round(Number(p.petShards) || 0)),
       pets: normPets,
       equippedPet: eqPet,
       treasures: (p.treasures && typeof p.treasures === 'object') ? p.treasures : {},
@@ -2925,7 +2967,7 @@
     return (obj.char.level > 1) || (obj.unlockedStage > 1) || (obj.clearedStages && obj.clearedStages.length > 0)
       || (obj.bag && obj.bag.length > 0) || Object.values(obj.equipped || {}).some(Boolean)
       || Object.keys(obj.treasures || {}).length > 0 || Object.keys(obj.cores || {}).length > 0
-      || Object.keys(obj.pets || {}).length > 0 || (obj.stones !== 120 && obj.stones > 0);
+      || Object.keys(obj.pets || {}).length > 0 || (obj.petShards > 0) || (obj.stones !== 120 && obj.stones > 0);
   }
   function escHtml(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -3375,7 +3417,7 @@
     const scale = opts.scale || 1, isHit = opts.hitFlash > 0;
     const sect = ch.sectId ? SECTS[ch.sectId] : null;
     const tier = ch.realmTier || 0;
-    const INK = 'rgba(10,16,24,0.82)';
+    const INK = 'rgba(10,16,24,0.52)';
 
     // Refined Donghua Xianxia silk & brocade palettes per Sect (韓立青衫 / 六宗仙袍)
     const outerMap = {
@@ -3628,81 +3670,83 @@
     ctx.fillStyle = 'rgba(230,255,240,0.75)'; ctx.beginPath(); ctx.ellipse(-1.0, 0.5, 0.7, 1.4, -0.25, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
 
-    // ---- Long Flowing Back Hair (烏墨長髮披肩隨風輕揚) ----
-    const bhg = ctx.createLinearGradient(0, -24, 0, 6);
-    bhg.addColorStop(0, isHit ? '#fff' : '#252c38'); bhg.addColorStop(0.55, isHit ? '#fff' : '#12161e'); bhg.addColorStop(1, isHit ? '#fff' : '#090b10');
-    ctx.fillStyle = bhg; ctx.strokeStyle = INK; ctx.lineWidth = 0.85;
+    // ---- Long Flowing Back Hair (寫實烏墨長髮披肩隨風輕揚) ----
+    const bhg = ctx.createLinearGradient(0, -26, 0, 5);
+    bhg.addColorStop(0, isHit ? '#fff' : '#262e3a'); bhg.addColorStop(0.55, isHit ? '#fff' : '#11161e'); bhg.addColorStop(1, isHit ? '#fff' : '#080b10');
+    ctx.fillStyle = bhg; ctx.strokeStyle = INK; ctx.lineWidth = 0.6;
     ctx.beginPath();
-    ctx.moveTo(-5.2, -21);
-    ctx.bezierCurveTo(-9.2, -12, -10.5 - wind * 0.35, -2, -9.8 - wind * 0.7, 5.5);
-    ctx.quadraticCurveTo(-4, 3.5, 0, 4.8);
-    ctx.quadraticCurveTo(4.5, 3.5, 9.2 - wind * 0.4, 4.2);
-    ctx.bezierCurveTo(9.8, -3, 8.6, -12, 5.2, -21);
+    ctx.moveTo(-4.0, -23.5);
+    ctx.bezierCurveTo(-7.8, -14.5, -9.2 - wind * 0.35, -3.5, -8.5 - wind * 0.7, 4.8);
+    ctx.quadraticCurveTo(-3.2, 2.8, 0, 4.2);
+    ctx.quadraticCurveTo(3.6, 2.8, 7.8 - wind * 0.4, 3.6);
+    ctx.bezierCurveTo(8.4, -4, 7.4, -14.5, 4.0, -23.5);
     ctx.closePath(); ctx.fill(); ctx.stroke();
 
     // ---- Articulated Dark Xianxia Boots (皂靴) ----
-    ctx.fillStyle = '#11161f'; ctx.strokeStyle = INK; ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.ellipse(-3.0, 15.8 + step * 0.4, 2.4, 1.35, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(3.0, 15.8 - step * 0.4, 2.4, 1.35, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#0f141d'; ctx.strokeStyle = INK; ctx.lineWidth = 0.6;
+    ctx.beginPath(); ctx.ellipse(-2.7, 17.2 + step * 0.4, 2.2, 1.15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(2.7, 17.2 - step * 0.4, 2.2, 1.15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-    // ---- Tall Layered Hanfu Inner Tunic & Lower Skirt (修長古風中衣長裙) ----
-    const ig = ctx.createLinearGradient(-6, -10, 6, 16);
-    ig.addColorStop(0, isHit ? '#fff' : pal.inner); ig.addColorStop(0.7, isHit ? '#fff' : '#cddfda'); ig.addColorStop(1, isHit ? '#fff' : '#9bbab4');
-    ctx.fillStyle = ig; ctx.strokeStyle = INK; ctx.lineWidth = 0.85;
+    // ---- Realistic Tall 6-Head Layered Hanfu Inner Tunic & Lower Skirt (寫實修長古風中衣長衫) ----
+    const ig = ctx.createLinearGradient(-5.5, -13.5, 5.5, 17);
+    ig.addColorStop(0, isHit ? '#fff' : pal.inner); ig.addColorStop(0.65, isHit ? '#fff' : '#cddfda'); ig.addColorStop(1, isHit ? '#fff' : '#8eb0aa');
+    ctx.fillStyle = ig; ctx.strokeStyle = INK; ctx.lineWidth = 0.6;
     ctx.beginPath();
-    ctx.moveTo(-6.0, -10.5); ctx.lineTo(-4.8, 0.5); ctx.lineTo(-8.2 - wind * 0.25, 15.2);
-    ctx.quadraticCurveTo(0, 16.8, 8.2 - wind * 0.2, 15.2);
-    ctx.lineTo(4.8, 0.5); ctx.lineTo(6.0, -10.5);
+    ctx.moveTo(-5.8, -13.2); ctx.lineTo(-4.1, -2.0); ctx.lineTo(-7.6 - wind * 0.25, 16.6);
+    ctx.quadraticCurveTo(0, 18.0, 7.6 - wind * 0.2, 16.6);
+    ctx.lineTo(4.1, -2.0); ctx.lineTo(5.8, -13.2);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    // Crossed V-collar lapel (交領右衽) + inner shadow fold
-    ctx.strokeStyle = pal.mid; ctx.lineWidth = 0.95;
-    ctx.beginPath(); ctx.moveTo(-3.4, -10.6); ctx.lineTo(2.4, -3.2); ctx.moveTo(3.4, -10.6); ctx.lineTo(-0.8, -5.2); ctx.stroke();
-    ctx.strokeStyle = 'rgba(15,35,38,0.18)'; ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.moveTo(-1.8, 3.5); ctx.lineTo(-3.4, 15.2); ctx.moveTo(2.0, 3.5); ctx.lineTo(3.6, 15.2); ctx.stroke();
+    // Crossed V-collar lapel (交領右衽) + natural silk drape fold shading
+    ctx.strokeStyle = pal.mid; ctx.lineWidth = 0.85;
+    ctx.beginPath(); ctx.moveTo(-3.0, -13.2); ctx.lineTo(2.2, -5.2); ctx.moveTo(3.0, -13.2); ctx.lineTo(-0.6, -7.4); ctx.stroke();
+    ctx.strokeStyle = 'rgba(15,35,38,0.22)'; ctx.lineWidth = 0.7;
+    ctx.beginPath(); ctx.moveTo(-1.8, 1.0); ctx.lineTo(-3.4, 16.4); ctx.moveTo(1.8, 1.0); ctx.lineTo(3.5, 16.4); ctx.moveTo(0, 2.5); ctx.lineTo(-0.4, 16.8); ctx.stroke();
 
-    // ---- Sculpted Layered Outer Daoist Overcoat (大袖對襟仙袍＋金線滾邊) ----
-    const og = ctx.createLinearGradient(-10, -11, 10, 15);
-    og.addColorStop(0, isHit ? '#fff' : pal.hi); og.addColorStop(0.52, isHit ? '#fff' : pal.mid); og.addColorStop(1, isHit ? '#fff' : pal.dark);
-    ctx.fillStyle = og; ctx.strokeStyle = INK; ctx.lineWidth = 0.9;
-    // Left open tailored coat panel flaring toward hem
+    // ---- Sculpted Layered Outer Daoist Overcoat (凡人動漫風大袖長袍＋織錦暗紋金邊) ----
+    const og = ctx.createLinearGradient(-9, -13.5, 9, 16.5);
+    og.addColorStop(0, isHit ? '#fff' : pal.hi); og.addColorStop(0.48, isHit ? '#fff' : pal.mid); og.addColorStop(1, isHit ? '#fff' : pal.dark);
+    ctx.fillStyle = og; ctx.strokeStyle = INK; ctx.lineWidth = 0.65;
+    // Left tailored outer coat panel
     ctx.beginPath();
-    ctx.moveTo(-7.6, -10.2); ctx.lineTo(-2.6, -10.6); ctx.lineTo(-2.2, 0.5); ctx.lineTo(-4.4 - wind * 0.2, 15.5);
-    ctx.quadraticCurveTo(-8.6 - wind * 0.3, 15.6, -10.8 - wind * 0.45, 13.6);
-    ctx.lineTo(-6.4, 0.8); ctx.closePath(); ctx.fill(); ctx.stroke();
-    // Right open tailored coat panel
+    ctx.moveTo(-7.2, -12.8); ctx.lineTo(-2.3, -13.2); ctx.lineTo(-1.9, -2.0); ctx.lineTo(-4.2 - wind * 0.2, 16.8);
+    ctx.quadraticCurveTo(-8.0 - wind * 0.3, 17.0, -9.8 - wind * 0.45, 14.8);
+    ctx.lineTo(-5.8, -1.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Right tailored outer coat panel
     ctx.beginPath();
-    ctx.moveTo(7.6, -10.2); ctx.lineTo(2.6, -10.6); ctx.lineTo(2.2, 0.5); ctx.lineTo(4.4 - wind * 0.15, 15.5);
-    ctx.quadraticCurveTo(8.6 - wind * 0.2, 15.6, 10.6 - wind * 0.25, 13.6);
-    ctx.lineTo(6.4, 0.8); ctx.closePath(); ctx.fill(); ctx.stroke();
-    // Gold/Silk brocade edging along coat lapel & hem (織錦金邊)
-    ctx.strokeStyle = isHit ? '#fff' : pal.gold; ctx.lineWidth = 0.85;
+    ctx.moveTo(7.2, -12.8); ctx.lineTo(2.3, -13.2); ctx.lineTo(1.9, -2.0); ctx.lineTo(4.2 - wind * 0.15, 16.8);
+    ctx.quadraticCurveTo(8.0 - wind * 0.2, 17.0, 9.8 - wind * 0.25, 14.8);
+    ctx.lineTo(5.8, -1.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Delicate silk rim-light + gold brocade lapel trim
+    ctx.strokeStyle = isHit ? '#fff' : pal.gold; ctx.lineWidth = 0.72;
     ctx.beginPath();
-    ctx.moveTo(-2.8, -10.2); ctx.lineTo(-2.5, 0.4); ctx.lineTo(-4.6 - wind * 0.2, 14.8);
-    ctx.moveTo(2.8, -10.2); ctx.lineTo(2.5, 0.4); ctx.lineTo(4.6 - wind * 0.15, 14.8);
+    ctx.moveTo(-2.5, -12.8); ctx.lineTo(-2.1, -2.0); ctx.lineTo(-4.3 - wind * 0.2, 16.2);
+    ctx.moveTo(2.5, -12.8); ctx.lineTo(2.1, -2.0); ctx.lineTo(4.3 - wind * 0.15, 16.2);
     ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 0.65;
+    ctx.beginPath(); ctx.moveTo(6.6, -12.2); ctx.lineTo(5.5, -1.8); ctx.lineTo(8.8 - wind * 0.22, 14.2); ctx.stroke();
 
-    // ---- Ornate Waist Belt, Jade Clasp & Swaying Silk Tassel (玉帶玉佩飄帶) ----
-    ctx.fillStyle = isHit ? '#fff' : pal.sash; ctx.strokeStyle = INK; ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.roundRect(-5.6, -1.6, 11.2, 2.7, 0.8); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = pal.gold; ctx.strokeStyle = '#451a03'; ctx.lineWidth = 0.6;
-    ctx.beginPath(); ctx.roundRect(-1.8, -1.4, 3.6, 2.3, 0.6); ctx.fill(); ctx.stroke();
+    // ---- Ornate Waist Belt, Jade Clasp & Swaying Silk Tassel (束腰玉帶＋青玉佩) ----
+    ctx.fillStyle = isHit ? '#fff' : pal.sash; ctx.strokeStyle = INK; ctx.lineWidth = 0.55;
+    ctx.beginPath(); ctx.roundRect(-4.8, -3.5, 9.6, 2.3, 0.7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = pal.gold; ctx.strokeStyle = '#451a03'; ctx.lineWidth = 0.5;
+    ctx.beginPath(); ctx.roundRect(-1.5, -3.3, 3.0, 1.9, 0.5); ctx.fill(); ctx.stroke();
     // Flowing waist sash ribbon + celadon jade pendant
-    ctx.strokeStyle = pal.trim; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(-0.8, 1.0); ctx.quadraticCurveTo(-2.2 - wind * 0.35, 6.5, -3.0 - wind * 0.65, 12.2); ctx.stroke();
-    ctx.strokeStyle = pal.gold; ctx.lineWidth = 1.1;
-    ctx.beginPath(); ctx.moveTo(1.2, 1.0); ctx.quadraticCurveTo(2.4 - wind * 0.2, 6.0, 2.2 - wind * 0.4, 11.4); ctx.stroke();
+    ctx.strokeStyle = pal.trim; ctx.lineWidth = 1.15; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-0.7, -1.2); ctx.quadraticCurveTo(-2.0 - wind * 0.35, 5.5, -2.8 - wind * 0.65, 12.6); ctx.stroke();
+    ctx.strokeStyle = pal.gold; ctx.lineWidth = 0.9;
+    ctx.beginPath(); ctx.moveTo(1.1, -1.2); ctx.quadraticCurveTo(2.1 - wind * 0.2, 5.0, 2.0 - wind * 0.4, 11.6); ctx.stroke();
 
     // ---- Back Wide Flowing Sleeve + Weapon Hand ----
-    ctx.fillStyle = og; ctx.strokeStyle = INK; ctx.lineWidth = 0.85;
+    ctx.fillStyle = og; ctx.strokeStyle = INK; ctx.lineWidth = 0.6;
     ctx.beginPath();
-    ctx.moveTo(-7.2, -9.8); ctx.quadraticCurveTo(-12.2, -6.5, -12.6, 0.4);
-    ctx.lineTo(-8.2, 1.6); ctx.quadraticCurveTo(-7.0, -3.5, -5.8, -7.2); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = pal.inner; ctx.beginPath(); ctx.ellipse(-10.6, 0.8, 2.0, 1.1, 0.3, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#f3d2b6'; ctx.strokeStyle = '#6c4932'; ctx.lineWidth = 0.65;
-    ctx.beginPath(); ctx.arc(-11.2, 1.8, 1.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.moveTo(-6.8, -12.5); ctx.quadraticCurveTo(-11.4, -8.5, -11.8, -1.0);
+    ctx.lineTo(-7.6, 0.4); ctx.quadraticCurveTo(-6.6, -5.5, -5.5, -9.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = pal.inner; ctx.beginPath(); ctx.ellipse(-9.8, -0.4, 1.7, 0.95, 0.3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f1cfb2'; ctx.strokeStyle = '#6c4932'; ctx.lineWidth = 0.5;
+    ctx.beginPath(); ctx.arc(-10.4, 0.6, 1.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
     // ---- Signature Refined Sect Weapon / Immortal Implement ----
-    ctx.save(); ctx.translate(-12.6, 1.6);
+    ctx.save(); ctx.translate(-11.6, 0.5);
     const wt = sect ? sect.weaponType : (tier >= 1 ? 'bamboo' : 'general');
     if (wt === 'blade') {
       ctx.rotate(-0.20 + Math.sin(walkPhase) * 0.05);
@@ -3768,134 +3812,121 @@
     // ---- Front Wide Daoist Sleeve + Sword-Finger Hand Gesture (掐訣劍指) ----
     const handLift = Math.sin(time * 2.9) * 0.55;
     ctx.save(); ctx.translate(0, handLift);
-    ctx.fillStyle = og; ctx.strokeStyle = INK; ctx.lineWidth = 0.85;
+    ctx.fillStyle = og; ctx.strokeStyle = INK; ctx.lineWidth = 0.6;
     ctx.beginPath();
-    ctx.moveTo(6.6, -9.6); ctx.quadraticCurveTo(11.8, -7.2, 12.4, -1.6);
-    ctx.quadraticCurveTo(9.8, 2.4, 6.4, -0.4); ctx.quadraticCurveTo(6.0, -4.6, 5.2, -7.4); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = pal.inner; ctx.strokeStyle = pal.mid; ctx.lineWidth = 0.65;
-    ctx.beginPath(); ctx.ellipse(9.5, -1.5, 2.2, 3.0, -0.22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    // Graceful slender sword-finger gesture
-    ctx.fillStyle = '#f6d6bc'; ctx.strokeStyle = '#6c4932'; ctx.lineWidth = 0.65;
-    ctx.beginPath(); ctx.ellipse(11.2, -2.5, 2.2, 1.05, -0.18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.moveTo(6.2, -12.2); ctx.quadraticCurveTo(11.0, -9.4, 11.4, -3.4);
+    ctx.quadraticCurveTo(9.0, 0.4, 6.0, -2.2); ctx.quadraticCurveTo(5.6, -6.8, 5.0, -9.8); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = pal.inner; ctx.strokeStyle = pal.mid; ctx.lineWidth = 0.5;
+    ctx.beginPath(); ctx.ellipse(8.8, -3.2, 1.8, 2.5, -0.22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#f4d3b8'; ctx.strokeStyle = '#6c4932'; ctx.lineWidth = 0.5;
+    ctx.beginPath(); ctx.ellipse(10.3, -4.1, 1.9, 0.9, -0.18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.restore();
 
     // ---- Shoulder Pauldrons / Cloud Collar (雲肩護肩) ----
     if (sect && sect.id === 'blade') {
-      const ag = ctx.createLinearGradient(-9, -11, -5, -7); ag.addColorStop(0, '#f5d061'); ag.addColorStop(1, '#7f1d1d');
-      ctx.fillStyle = ag; ctx.strokeStyle = '#29070a'; ctx.lineWidth = 0.85;
-      ctx.beginPath(); ctx.ellipse(-7.4, -9.2, 3.8, 2.4, -0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(7.4, -9.2, 3.8, 2.4, 0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      const ag = ctx.createLinearGradient(-8, -13.5, -4.5, -9.5); ag.addColorStop(0, '#f5d061'); ag.addColorStop(1, '#7f1d1d');
+      ctx.fillStyle = ag; ctx.strokeStyle = '#29070a'; ctx.lineWidth = 0.65;
+      ctx.beginPath(); ctx.ellipse(-6.8, -11.8, 3.2, 2.0, -0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(6.8, -11.8, 3.2, 2.0, 0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     } else if (tier >= 2) {
-      ctx.strokeStyle = pal.gold; ctx.lineWidth = 1.05;
-      ctx.beginPath(); ctx.moveTo(-7.2, -9.8); ctx.quadraticCurveTo(0, -7.2, 7.2, -9.8); ctx.stroke();
+      ctx.strokeStyle = pal.gold; ctx.lineWidth = 0.9;
+      ctx.beginPath(); ctx.moveTo(-6.8, -12.4); ctx.quadraticCurveTo(0, -9.8, 6.8, -12.4); ctx.stroke();
     }
 
-    // ---- Slender Neck & Refined Donghua Oval Face (寫實瓜子臉・劍眉星目，非卡通大圓頭!) ----
-    const headY = -17.6;
-    ctx.fillStyle = isHit ? '#fff' : '#e4be9e'; ctx.strokeStyle = '#5c3c28'; ctx.lineWidth = 0.7;
-    ctx.fillRect(-1.7, -12.6, 3.4, 3.2);
+    // ---- Realistic 6-Head Donghua Neck & Sculpted Adult Face (凡人動漫寫實輪廓・非Q版) ----
+    const headY = -20.2;
+    ctx.fillStyle = isHit ? '#fff' : '#dfba9b'; ctx.strokeStyle = 'rgba(92,60,40,0.45)'; ctx.lineWidth = 0.55;
+    ctx.fillRect(-1.25, -16.0, 2.5, 3.4);
 
-    const fg = ctx.createRadialGradient(1.4, headY - 1.2, 0.8, 0, headY, 6.2);
-    fg.addColorStop(0, isHit ? '#fff' : '#fcedde');
-    fg.addColorStop(0.7, isHit ? '#fff' : '#f2d0b3');
-    fg.addColorStop(1, isHit ? '#fff' : '#d6a884');
-    ctx.fillStyle = fg; ctx.strokeStyle = '#4a2e1d'; ctx.lineWidth = 0.85;
-    // Sculpted adult oval jawline tapering to chin
+    const fg = ctx.createRadialGradient(1.0, headY - 1.0, 0.6, 0, headY, 4.8);
+    fg.addColorStop(0, isHit ? '#fff' : '#fae8d7');
+    fg.addColorStop(0.68, isHit ? '#fff' : '#ebc5a5');
+    fg.addColorStop(1, isHit ? '#fff' : '#cb9a76');
+    ctx.fillStyle = fg; ctx.strokeStyle = 'rgba(74,46,29,0.58)'; ctx.lineWidth = 0.62;
     ctx.beginPath();
-    ctx.moveTo(-4.7, headY - 1.6);
-    ctx.bezierCurveTo(-4.9, headY + 2.4, -2.8, headY + 5.3, 0.2, headY + 5.7);
-    ctx.bezierCurveTo(3.2, headY + 5.3, 4.9, headY + 2.4, 4.7, headY - 1.6);
-    ctx.arc(0, headY - 1.6, 4.7, 0, Math.PI, true);
+    ctx.moveTo(-3.55, headY - 1.3);
+    ctx.bezierCurveTo(-3.65, headY + 1.8, -2.0, headY + 4.1, 0.15, headY + 4.5);
+    ctx.bezierCurveTo(2.3, headY + 4.1, 3.65, headY + 1.8, 3.55, headY - 1.3);
+    ctx.arc(0, headY - 1.3, 3.55, 0, Math.PI, true);
     ctx.closePath(); ctx.fill(); ctx.stroke();
 
-    // Composed Xianxia Phoenix-Almond Eyes & Sharp Sword Brows (丹鳳眼與劍眉)
-    for (const [ex, side] of [[-1.9, -1], [2.4, 1]]) {
-      const ey = headY + 0.5;
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.ellipse(ex, ey, 1.45, 0.72, side * -0.1, 0, Math.PI * 2); ctx.fill();
+    // Realistic Sharp Han Li Gaze & Sword Brows (寫實細長鳳眼・沉穩劍眉)
+    for (const [ex, side] of [[-1.45, -1], [1.75, 1]]) {
+      const ey = headY + 0.35;
+      ctx.fillStyle = '#f8f4ef';
+      ctx.beginPath(); ctx.ellipse(ex, ey, 1.0, 0.42, side * -0.08, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#141112';
-      ctx.beginPath(); ctx.ellipse(ex + 0.15, ey, 0.82, 0.68, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ex - 0.15, ey - 0.22, 0.26, 0, Math.PI * 2); ctx.fill();
-      // Upper eyeliner lash
-      ctx.strokeStyle = '#110f10'; ctx.lineWidth = 0.85; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(ex - 1.5, ey + 0.1); ctx.quadraticCurveTo(ex, ey - 0.85, ex + 1.55, ey - 0.25); ctx.stroke();
-      // Sharp heroic Han Li sword-eyebrow
-      ctx.strokeStyle = '#171414'; ctx.lineWidth = 0.95;
+      ctx.beginPath(); ctx.ellipse(ex + 0.12, ey, 0.55, 0.42, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.arc(ex - 0.12, ey - 0.12, 0.16, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#110f10'; ctx.lineWidth = 0.72; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(ex - 1.1, ey + 0.05); ctx.quadraticCurveTo(ex, ey - 0.55, ex + 1.15, ey - 0.18); ctx.stroke();
+      ctx.strokeStyle = '#171414'; ctx.lineWidth = 0.8;
       ctx.beginPath();
-      if (side < 0) { ctx.moveTo(ex - 1.8, ey - 1.9); ctx.lineTo(ex + 1.2, ey - 1.4); }
-      else { ctx.moveTo(ex - 1.2, ey - 1.4); ctx.lineTo(ex + 1.8, ey - 1.9); }
+      if (side < 0) { ctx.moveTo(ex - 1.35, ey - 1.4); ctx.lineTo(ex + 0.9, ey - 1.0); }
+      else { ctx.moveTo(ex - 0.9, ey - 1.0); ctx.lineTo(ex + 1.35, ey - 1.4); }
       ctx.stroke();
     }
-    // Subtle nose shadow + composed calm mouth
-    ctx.strokeStyle = 'rgba(130,82,56,0.55)'; ctx.lineWidth = 0.65;
-    ctx.beginPath(); ctx.moveTo(0.4, headY + 1.2); ctx.lineTo(0.2, headY + 2.5); ctx.stroke();
-    ctx.strokeStyle = '#8b5742'; ctx.lineWidth = 0.75;
-    ctx.beginPath(); ctx.moveTo(-0.8, headY + 3.8); ctx.quadraticCurveTo(0.3, headY + 4.1, 1.4, headY + 3.7); ctx.stroke();
+    // Delicate nose bridge & composed adult lips
+    ctx.strokeStyle = 'rgba(130,82,56,0.52)'; ctx.lineWidth = 0.55;
+    ctx.beginPath(); ctx.moveTo(0.25, headY + 0.9); ctx.lineTo(0.15, headY + 2.0); ctx.stroke();
+    ctx.strokeStyle = '#8b5742'; ctx.lineWidth = 0.62;
+    ctx.beginPath(); ctx.moveTo(-0.65, headY + 3.0); ctx.quadraticCurveTo(0.2, headY + 3.25, 1.05, headY + 2.95); ctx.stroke();
 
-    // ---- Sculpted Dark Long Hair, High Topknot & Traditional Hairpin (束髮高髻與髮簪) ----
-    ctx.save(); ctx.translate(0, headY - 5.8); ctx.rotate(0.18);
-    const pinCol = tier >= 3 ? '#f3d37a' : (tier >= 2 ? '#5eead4' : '#4b5563');
-    ctx.strokeStyle = INK; ctx.lineWidth = 1.9; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(-7.8, 0); ctx.lineTo(7.8, 0); ctx.stroke();
-    ctx.strokeStyle = pinCol; ctx.lineWidth = 1.05;
-    ctx.beginPath(); ctx.moveTo(-7.6, 0); ctx.lineTo(7.6, 0); ctx.stroke();
+    // ---- Sculpted Dark Long Hair, High Topknot & Traditional Hairpin (寫實束髮高髻與玉簪) ----
+    ctx.save(); ctx.translate(0, headY - 4.7); ctx.rotate(0.16);
+    const pinCol = tier >= 3 ? '#f3d37a' : (tier >= 2 ? '#5eead4' : '#64748b');
+    ctx.strokeStyle = INK; ctx.lineWidth = 1.45; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-6.2, 0); ctx.lineTo(6.2, 0); ctx.stroke();
+    ctx.strokeStyle = pinCol; ctx.lineWidth = 0.85;
+    ctx.beginPath(); ctx.moveTo(-6.0, 0); ctx.lineTo(6.0, 0); ctx.stroke();
     ctx.restore();
 
-    const hg = ctx.createRadialGradient(-1, headY - 7, 1, 0, headY - 3, 7);
+    const hg = ctx.createRadialGradient(-0.8, headY - 5.6, 0.8, 0, headY - 2.4, 5.8);
     hg.addColorStop(0, isHit ? '#fff' : '#3a4452'); hg.addColorStop(0.5, isHit ? '#fff' : '#181e27'); hg.addColorStop(1, isHit ? '#fff' : '#0b0e14');
-    ctx.fillStyle = hg; ctx.strokeStyle = INK; ctx.lineWidth = 0.85;
-    // Sleek high immortal topknot
-    ctx.beginPath(); ctx.ellipse(0, headY - 6.0, 3.6, 2.8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    // Sculpted parted hairline & sleek framing side-strands
+    ctx.fillStyle = hg; ctx.strokeStyle = INK; ctx.lineWidth = 0.6;
+    ctx.beginPath(); ctx.ellipse(0, headY - 4.8, 2.7, 2.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Sleek Han Li parted hairline + windswept cheek strands
     ctx.beginPath();
-    ctx.arc(0, headY - 1.9, 5.2, Math.PI * 0.94, Math.PI * 2.06);
-    ctx.bezierCurveTo(5.8, headY + 1.4, 5.2, headY + 4.8, 4.1, headY + 6.4);
-    ctx.quadraticCurveTo(4.0, headY + 2.2, 3.6, headY - 1.2);
-    ctx.quadraticCurveTo(1.6, headY - 4.0, 0.2, headY - 4.8);
-    ctx.quadraticCurveTo(-1.8, headY - 3.8, -3.5, headY - 1.2);
-    ctx.quadraticCurveTo(-4.0, headY + 2.2, -4.1, headY + 6.5);
-    ctx.bezierCurveTo(-5.4, headY + 4.8, -5.8, headY + 1.4, -5.2, headY - 1.9);
+    ctx.arc(0, headY - 1.5, 4.0, Math.PI * 0.94, Math.PI * 2.06);
+    ctx.bezierCurveTo(4.5, headY + 1.2, 4.1, headY + 4.2, 3.2, headY + 5.8);
+    ctx.quadraticCurveTo(3.1, headY + 1.9, 2.8, headY - 0.9);
+    ctx.quadraticCurveTo(1.2, headY - 3.2, 0.15, headY - 3.8);
+    ctx.quadraticCurveTo(-1.4, headY - 3.0, -2.7, headY - 0.9);
+    ctx.quadraticCurveTo(-3.1, headY + 1.9, -3.2, headY + 5.9);
+    ctx.bezierCurveTo(-4.2, headY + 4.2, -4.5, headY + 1.2, -4.0, headY - 1.5);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    // Delicate silk sheen on hair
-    ctx.strokeStyle = 'rgba(220,238,250,0.34)'; ctx.lineWidth = 0.85;
-    ctx.beginPath(); ctx.arc(-1.0, headY - 3.4, 3.0, Math.PI * 1.15, Math.PI * 1.75); ctx.stroke();
+    ctx.strokeStyle = 'rgba(220,238,250,0.32)'; ctx.lineWidth = 0.7;
+    ctx.beginPath(); ctx.arc(-0.8, headY - 2.7, 2.3, Math.PI * 1.15, Math.PI * 1.75); ctx.stroke();
 
     // ---- Exquisite Sect Headgear Crowns (六宗仙冠・額帶) ----
     if (sect) {
       if (sect.id === 'sword') {
-        // 青玉道冠 (Sculpted Jade Sword Crown)
-        ctx.fillStyle = '#2dd4bf'; ctx.strokeStyle = '#e7c976'; ctx.lineWidth = 0.8;
-        ctx.beginPath(); ctx.moveTo(-2.8, headY - 6.8); ctx.lineTo(-2.0, headY - 10.6); ctx.lineTo(0, headY - 8.8); ctx.lineTo(2.0, headY - 10.6); ctx.lineTo(2.8, headY - 6.8); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#2dd4bf'; ctx.strokeStyle = '#e7c976'; ctx.lineWidth = 0.65;
+        ctx.beginPath(); ctx.moveTo(-2.2, headY - 5.4); ctx.lineTo(-1.5, headY - 8.6); ctx.lineTo(0, headY - 7.1); ctx.lineTo(1.5, headY - 8.6); ctx.lineTo(2.2, headY - 5.4); ctx.closePath(); ctx.fill(); ctx.stroke();
       } else if (sect.id === 'blade') {
-        // 血煞額帶＋飄逸長尾
-        ctx.fillStyle = '#b91c1c'; ctx.fillRect(-5.0, headY - 3.6, 10.0, 1.5);
-        ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(-4.8, headY - 2.9); ctx.quadraticCurveTo(-9.5, headY - 1.5, -13.5 - wind * 0.5, headY + 1.2); ctx.stroke();
+        ctx.fillStyle = '#b91c1c'; ctx.fillRect(-3.8, headY - 2.9, 7.6, 1.2);
+        ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(-3.7, headY - 2.3); ctx.quadraticCurveTo(-8.2, headY - 1.0, -11.8 - wind * 0.5, headY + 1.4); ctx.stroke();
       } else if (sect.id === 'artifact') {
-        // 紫金蓮花古寶法冠
-        ctx.fillStyle = '#eab308'; ctx.strokeStyle = '#713f12'; ctx.lineWidth = 0.8;
-        ctx.beginPath(); ctx.moveTo(-3.4, headY - 6.5); ctx.lineTo(-2.6, headY - 11.2); ctx.lineTo(0, headY - 12.8); ctx.lineTo(2.6, headY - 11.2); ctx.lineTo(3.4, headY - 6.5); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(0, headY - 9.2, 1.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#eab308'; ctx.strokeStyle = '#713f12'; ctx.lineWidth = 0.65;
+        ctx.beginPath(); ctx.moveTo(-2.6, headY - 5.2); ctx.lineTo(-2.0, headY - 9.0); ctx.lineTo(0, headY - 10.2); ctx.lineTo(2.0, headY - 9.0); ctx.lineTo(2.6, headY - 5.2); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(0, headY - 7.4, 0.95, 0, Math.PI * 2); ctx.fill();
       } else if (sect.id === 'talisman') {
-        // 星辰天師紫金高冠
-        ctx.fillStyle = '#1e2959'; ctx.strokeStyle = '#d9c074'; ctx.lineWidth = 0.85;
-        ctx.beginPath(); ctx.roundRect(-3.0, headY - 11.8, 6.0, 5.4, 1.4); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(0, headY - 9.2, 1.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#1e2959'; ctx.strokeStyle = '#d9c074'; ctx.lineWidth = 0.7;
+        ctx.beginPath(); ctx.roundRect(-2.3, headY - 9.4, 4.6, 4.3, 1.1); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(0, headY - 7.3, 0.95, 0, Math.PI * 2); ctx.fill();
       } else if (sect.id === 'spirit') {
-        // 翠金羽翎束冠
-        ctx.fillStyle = '#10b981'; ctx.strokeStyle = '#064e3b'; ctx.lineWidth = 0.75;
-        ctx.beginPath(); ctx.ellipse(-3.4, headY - 9.6, 1.4, 4.0, -0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(3.4, headY - 9.6, 1.4, 4.0, 0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#e7c976'; ctx.beginPath(); ctx.arc(0, headY - 7.0, 1.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#10b981'; ctx.strokeStyle = '#064e3b'; ctx.lineWidth = 0.6;
+        ctx.beginPath(); ctx.ellipse(-2.6, headY - 7.7, 1.1, 3.2, -0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(2.6, headY - 7.7, 1.1, 3.2, 0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#e7c976'; ctx.beginPath(); ctx.arc(0, headY - 5.6, 1.2, 0, Math.PI * 2); ctx.fill();
       } else if (sect.id === 'ghost') {
-        // 銀骨幽冥鬼冠
-        ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#4c1d95'; ctx.lineWidth = 0.8;
-        ctx.beginPath(); ctx.moveTo(-3.4, headY - 6.8); ctx.lineTo(-2.0, headY - 11.0); ctx.lineTo(0, headY - 8.4); ctx.lineTo(2.0, headY - 11.0); ctx.lineTo(3.4, headY - 6.8); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#e879f9'; ctx.beginPath(); ctx.arc(0, headY - 7.5, 1.1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#4c1d95'; ctx.lineWidth = 0.65;
+        ctx.beginPath(); ctx.moveTo(-2.6, headY - 5.4); ctx.lineTo(-1.6, headY - 8.8); ctx.lineTo(0, headY - 6.7); ctx.lineTo(1.6, headY - 8.8); ctx.lineTo(2.6, headY - 5.4); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#e879f9'; ctx.beginPath(); ctx.arc(0, headY - 6.0, 0.9, 0, Math.PI * 2); ctx.fill();
       } else if (sect.id === 'rogue') {
-        // 逍遙太極青玉束帶
-        ctx.fillStyle = '#0f766e'; ctx.fillRect(-4.8, headY - 3.6, 9.6, 1.4);
-        ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(0, headY - 2.9, 1.45, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f766e'; ctx.fillRect(-3.7, headY - 2.9, 7.4, 1.1);
+        ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(0, headY - 2.35, 1.15, 0, Math.PI * 2); ctx.fill();
       }
     }
 
@@ -4029,7 +4060,7 @@
     const s = m.r / 15.8;
     const step = Math.sin(time * 8.5 + (m.seed || 0)) * 1.6;
     const wind = Math.sin(time * 3.2 + (m.seed || 0)) * 2.0;
-    const INK = 'rgba(10,14,22,0.85)';
+    const INK = 'rgba(10,14,22,0.56)';
     const mDef = MOB_TYPES[m.kind];
     const style = (m.isBoss || m.isNemesis) ? (m.bossStyle || 'bandit_lord') : ((mDef && mDef.style) || m.kind);
 
@@ -4091,99 +4122,99 @@
 
     // Back Hair
     if (c.head !== 'hood') {
-      ctx.fillStyle = hit ? '#fff' : c.hair; ctx.strokeStyle = INK; ctx.lineWidth = 0.8;
-      ctx.beginPath(); ctx.moveTo(-5.2, -20); ctx.bezierCurveTo(-8.8, -11, -9.2 - wind * 0.3, -1, -7.8 - wind * 0.5, 4.5); ctx.lineTo(7.8 - wind * 0.3, 4.5); ctx.bezierCurveTo(9.2, -1, 8.8, -11, 5.2, -20); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = hit ? '#fff' : c.hair; ctx.strokeStyle = INK; ctx.lineWidth = 0.6;
+      ctx.beginPath(); ctx.moveTo(-4.0, -23.0); ctx.bezierCurveTo(-7.6, -13.5, -8.2 - wind * 0.3, -2.5, -7.0 - wind * 0.5, 4.2); ctx.lineTo(7.0 - wind * 0.3, 4.2); ctx.bezierCurveTo(8.2, -2.5, 7.6, -13.5, 4.0, -23.0); ctx.closePath(); ctx.fill(); ctx.stroke();
     }
 
     // Articulated Boots
     ctx.fillStyle = '#0e131a';
-    ctx.beginPath(); ctx.ellipse(-3.0, 15.6 + step * 0.4, 2.3, 1.3, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(3.0, 15.6 - step * 0.4, 2.3, 1.3, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-2.7, 17.0 + step * 0.4, 2.1, 1.1, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(2.7, 17.0 - step * 0.4, 2.1, 1.1, 0, 0, Math.PI * 2); ctx.fill();
 
-    // Tall Sculpted Battle Robes / Armor
-    const rg = ctx.createLinearGradient(-8, -10, 8, 15);
+    // Tall 6-Head Realistic Battle Robes / Armor
+    const rg = ctx.createLinearGradient(-8, -13, 8, 16.5);
     rg.addColorStop(0, robeHi); rg.addColorStop(1, robeDk);
-    const sw = c.female ? 5.2 : 6.4;
-    ctx.fillStyle = innerCol; ctx.strokeStyle = INK; ctx.lineWidth = 0.85;
-    ctx.beginPath(); ctx.moveTo(-sw, -10.5); ctx.lineTo(-sw * 0.78, 0.2); ctx.lineTo(-8.2, 15.2); ctx.quadraticCurveTo(0, 16.5, 8.2, 15.2); ctx.lineTo(sw * 0.78, 0.2); ctx.lineTo(sw, -10.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+    const sw = c.female ? 4.8 : 6.0;
+    ctx.fillStyle = innerCol; ctx.strokeStyle = INK; ctx.lineWidth = 0.6;
+    ctx.beginPath(); ctx.moveTo(-sw, -13.0); ctx.lineTo(-sw * 0.72, -2.0); ctx.lineTo(-7.6, 16.4); ctx.quadraticCurveTo(0, 17.6, 7.6, 16.4); ctx.lineTo(sw * 0.72, -2.0); ctx.lineTo(sw, -13.0); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = rg;
-    ctx.beginPath(); ctx.moveTo(-sw - 1.2, -10.2); ctx.lineTo(-2.2, -10.5); ctx.lineTo(-2.0, 0.4); ctx.lineTo(-4.4, 15.2); ctx.lineTo(-10.2, 13.6); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(sw + 1.2, -10.2); ctx.lineTo(2.2, -10.5); ctx.lineTo(2.0, 0.4); ctx.lineTo(4.4, 15.2); ctx.lineTo(10.2, 13.6); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = c.trim; ctx.lineWidth = 0.75;
-    ctx.beginPath(); ctx.moveTo(-2.3, -10); ctx.lineTo(-4.4, 14.6); ctx.moveTo(2.3, -10); ctx.lineTo(4.4, 14.6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-sw - 1.1, -12.6); ctx.lineTo(-2.0, -13.0); ctx.lineTo(-1.8, -1.8); ctx.lineTo(-4.2, 16.4); ctx.lineTo(-9.4, 14.6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sw + 1.1, -12.6); ctx.lineTo(2.0, -13.0); ctx.lineTo(1.8, -1.8); ctx.lineTo(4.2, 16.4); ctx.lineTo(9.4, 14.6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = c.trim; ctx.lineWidth = 0.65;
+    ctx.beginPath(); ctx.moveTo(-2.1, -12.4); ctx.lineTo(-4.2, 15.8); ctx.moveTo(2.1, -12.4); ctx.lineTo(4.2, 15.8); ctx.stroke();
     // Sash + Brocade Clasp
-    ctx.fillStyle = c.trim; ctx.fillRect(-sw * 0.9, -1.6, sw * 1.8, 2.2);
+    ctx.fillStyle = c.trim; ctx.fillRect(-sw * 0.85, -3.4, sw * 1.7, 2.0);
     // Flowing Sleeves
-    ctx.fillStyle = rg; ctx.strokeStyle = INK; ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.moveTo(-sw - 0.8, -9.8); ctx.quadraticCurveTo(-11.2, -6.5, -10.8, 0.5); ctx.lineTo(-6.8, 1.2); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(sw + 0.8, -9.8); ctx.quadraticCurveTo(11.2, -6.5, 10.8, 0.5); ctx.lineTo(6.8, 1.2); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = rg; ctx.strokeStyle = INK; ctx.lineWidth = 0.6;
+    ctx.beginPath(); ctx.moveTo(-sw - 0.7, -12.2); ctx.quadraticCurveTo(-10.6, -8.5, -10.2, -1.2); ctx.lineTo(-6.4, -0.2); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sw + 0.7, -12.2); ctx.quadraticCurveTo(10.6, -8.5, 10.2, -1.2); ctx.lineTo(6.4, -0.2); ctx.closePath(); ctx.fill(); ctx.stroke();
 
-    // Slender Neck & Chiseled Adult Face
-    const hy = -17.4;
-    ctx.fillStyle = skinCol; ctx.fillRect(-1.5, -12.4, 3.0, 3.0);
-    ctx.strokeStyle = '#3b2416'; ctx.lineWidth = 0.8;
+    // Slender Neck & Chiseled Adult Donghua Face
+    const hy = -20.0;
+    ctx.fillStyle = skinCol; ctx.fillRect(-1.2, -15.8, 2.4, 3.2);
+    ctx.strokeStyle = 'rgba(59,36,22,0.58)'; ctx.lineWidth = 0.6;
     ctx.beginPath();
-    ctx.moveTo(-4.5, hy - 1.5);
-    ctx.bezierCurveTo(-4.6, hy + 2.3, -2.5, hy + 5.0, 0.1, hy + 5.4);
-    ctx.bezierCurveTo(2.7, hy + 5.0, 4.6, hy + 2.3, 4.5, hy - 1.5);
-    ctx.arc(0, hy - 1.5, 4.5, 0, Math.PI, true);
+    ctx.moveTo(-3.45, hy - 1.2);
+    ctx.bezierCurveTo(-3.55, hy + 1.8, -1.9, hy + 3.9, 0.1, hy + 4.3);
+    ctx.bezierCurveTo(2.1, hy + 3.9, 3.55, hy + 1.8, 3.45, hy - 1.2);
+    ctx.arc(0, hy - 1.2, 3.45, 0, Math.PI, true);
     ctx.closePath(); ctx.fill(); ctx.stroke();
 
     if (c.head === 'mask') {
-      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.moveTo(-4.5, hy + 1.2); ctx.bezierCurveTo(-4.2, hy + 4.4, -2, hy + 5.4, 0, hy + 5.5); ctx.bezierCurveTo(2, hy + 5.4, 4.2, hy + 4.4, 4.5, hy + 1.2); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#dc2626'; ctx.fillRect(-4.6, hy + 4.8, 9.2, 1.8);
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.moveTo(-3.45, hy + 0.9); ctx.bezierCurveTo(-3.2, hy + 3.4, -1.5, hy + 4.2, 0, hy + 4.35); ctx.bezierCurveTo(1.5, hy + 4.2, 3.2, hy + 3.4, 3.45, hy + 0.9); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(-3.6, hy + 3.8, 7.2, 1.4);
     }
 
     // Fierce Narrowed Realistic Eyes & Sharp Villain Brows
-    for (const [ex, sd] of [[-1.8, -1], [2.2, 1]]) {
-      const ey = hy + 0.5;
-      ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.ellipse(ex, ey, 1.35, 0.65, sd * -0.15, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = c.eye; ctx.beginPath(); ctx.arc(ex + 0.1, ey, 0.65, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#0f1217'; ctx.lineWidth = 0.95;
+    for (const [ex, sd] of [[-1.35, -1], [1.65, 1]]) {
+      const ey = hy + 0.35;
+      ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.ellipse(ex, ey, 0.95, 0.42, sd * -0.15, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = c.eye; ctx.beginPath(); ctx.arc(ex + 0.08, ey, 0.48, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#0f1217'; ctx.lineWidth = 0.78;
       ctx.beginPath();
-      if (sd < 0) { ctx.moveTo(ex - 1.7, ey - 1.9); ctx.lineTo(ex + 1.3, ey - 1.0); }
-      else { ctx.moveTo(ex - 1.3, ey - 1.0); ctx.lineTo(ex + 1.7, ey - 1.9); }
+      if (sd < 0) { ctx.moveTo(ex - 1.3, ey - 1.4); ctx.lineTo(ex + 1.0, ey - 0.75); }
+      else { ctx.moveTo(ex - 1.0, ey - 0.75); ctx.lineTo(ex + 1.3, ey - 1.4); }
       ctx.stroke();
     }
     if (c.beard) {
-      ctx.fillStyle = c.hair; ctx.strokeStyle = INK; ctx.lineWidth = 0.6;
-      ctx.beginPath(); ctx.moveTo(-2.2, hy + 3.4); ctx.quadraticCurveTo(0, hy + 8.6, 2.2, hy + 3.4); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = c.hair; ctx.strokeStyle = INK; ctx.lineWidth = 0.5;
+      ctx.beginPath(); ctx.moveTo(-1.7, hy + 2.7); ctx.quadraticCurveTo(0, hy + 7.2, 1.7, hy + 2.7); ctx.closePath(); ctx.fill(); ctx.stroke();
     } else if (c.head !== 'mask') {
-      ctx.strokeStyle = '#5c2d1e'; ctx.lineWidth = 0.7;
-      ctx.beginPath(); ctx.moveTo(-1.0, hy + 3.5); ctx.quadraticCurveTo(0.2, hy + 3.0, 1.4, hy + 3.6); ctx.stroke();
+      ctx.strokeStyle = '#5c2d1e'; ctx.lineWidth = 0.58;
+      ctx.beginPath(); ctx.moveTo(-0.75, hy + 2.8); ctx.quadraticCurveTo(0.15, hy + 2.4, 1.05, hy + 2.85); ctx.stroke();
     }
 
     // Refined Headgear / Hood / Taoist Crown / Jiangshi Talisman
     ctx.fillStyle = hit ? '#fff' : (c.head === 'hood' ? robeHi : c.hair);
-    ctx.strokeStyle = INK; ctx.lineWidth = 0.8;
+    ctx.strokeStyle = INK; ctx.lineWidth = 0.6;
     if (c.head === 'hood') {
-      ctx.beginPath(); ctx.arc(0, hy - 1.2, 5.8, Math.PI * 0.84, Math.PI * 2.16);
-      ctx.lineTo(5.2, hy + 2.4); ctx.lineTo(0, hy - 3.6); ctx.lineTo(-5.2, hy + 2.4); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, hy - 0.9, 4.6, Math.PI * 0.84, Math.PI * 2.16);
+      ctx.lineTo(4.1, hy + 1.9); ctx.lineTo(0, hy - 2.9); ctx.lineTo(-4.1, hy + 1.9); ctx.closePath(); ctx.fill(); ctx.stroke();
     } else {
-      ctx.beginPath(); ctx.arc(0, hy - 1.8, 5.0, Math.PI * 0.92, Math.PI * 2.08);
-      ctx.lineTo(4.6, hy + 1.5); ctx.lineTo(2.4, hy - 2.6); ctx.lineTo(0.2, hy - 1.4);
-      ctx.lineTo(-2.4, hy - 2.8); ctx.lineTo(-4.6, hy + 1.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, hy - 1.4, 3.85, Math.PI * 0.92, Math.PI * 2.08);
+      ctx.lineTo(3.55, hy + 1.2); ctx.lineTo(1.85, hy - 2.0); ctx.lineTo(0.15, hy - 1.1);
+      ctx.lineTo(-1.85, hy - 2.2); ctx.lineTo(-3.55, hy + 1.2); ctx.closePath(); ctx.fill(); ctx.stroke();
     }
     if (c.head === 'bandana' || c.head === 'horn_band') {
-      ctx.fillStyle = '#b91c1c'; ctx.fillRect(-5.0, hy - 3.8, 10.0, 1.6);
-      ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.moveTo(-4.8, hy - 3.0); ctx.lineTo(-9.5, hy - 0.8 + step * 0.4); ctx.stroke();
+      ctx.fillStyle = '#b91c1c'; ctx.fillRect(-3.85, hy - 3.0, 7.7, 1.25);
+      ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.15;
+      ctx.beginPath(); ctx.moveTo(-3.7, hy - 2.4); ctx.lineTo(-7.8, hy - 0.5 + step * 0.4); ctx.stroke();
       if (c.head === 'horn_band') {
-        ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.moveTo(-3.2, hy - 4.0); ctx.lineTo(-5.2, hy - 9.2); ctx.lineTo(-1.6, hy - 4.6); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(3.2, hy - 4.0); ctx.lineTo(5.2, hy - 9.2); ctx.lineTo(1.6, hy - 4.6); ctx.fill();
+        ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.moveTo(-2.5, hy - 3.1); ctx.lineTo(-4.1, hy - 7.4); ctx.lineTo(-1.2, hy - 3.6); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(2.5, hy - 3.1); ctx.lineTo(4.1, hy - 7.4); ctx.lineTo(1.2, hy - 3.6); ctx.fill();
       }
     } else if (c.head === 'topknot' || c.head === 'crown' || c.head === 'bone_crown') {
-      ctx.fillStyle = c.hair; ctx.beginPath(); ctx.ellipse(0, hy - 6.2, 2.8, 2.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = c.hair; ctx.beginPath(); ctx.ellipse(0, hy - 4.9, 2.2, 1.75, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = c.head === 'bone_crown' ? '#e2e8f0' : c.trim;
-      ctx.fillRect(-5.2, hy - 6.6, 10.4, 1.2);
+      ctx.fillRect(-4.1, hy - 5.2, 8.2, 1.0);
       if (c.head === 'crown' || c.head === 'bone_crown') {
-        ctx.beginPath(); ctx.moveTo(-3.2, hy - 6.2); ctx.lineTo(-2.0, hy - 10.8); ctx.lineTo(0, hy - 8.2); ctx.lineTo(2.0, hy - 10.8); ctx.lineTo(3.2, hy - 6.2); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-2.5, hy - 4.9); ctx.lineTo(-1.5, hy - 8.6); ctx.lineTo(0, hy - 6.6); ctx.lineTo(1.5, hy - 8.6); ctx.lineTo(2.5, hy - 4.9); ctx.closePath(); ctx.fill(); ctx.stroke();
       }
     } else if (c.head === 'jiangshi') {
-      ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(-5.4, hy - 7.8, 10.8, 3.4, 1.2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#991b1b'; ctx.lineWidth = 0.7;
-      ctx.fillRect(-1.7, hy - 5.4, 3.4, 7.6); ctx.strokeRect(-1.7, hy - 5.4, 3.4, 7.6);
-      ctx.strokeStyle = '#dc2626'; ctx.beginPath(); ctx.moveTo(0, hy - 4.2); ctx.lineTo(0, hy + 1.0); ctx.stroke();
+      ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(-4.2, hy - 6.2, 8.4, 2.7, 1.0); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#991b1b'; ctx.lineWidth = 0.6;
+      ctx.fillRect(-1.35, hy - 4.3, 2.7, 6.2); ctx.strokeRect(-1.35, hy - 4.3, 2.7, 6.2);
+      ctx.strokeStyle = '#dc2626'; ctx.beginPath(); ctx.moveTo(0, hy - 3.3); ctx.lineTo(0, hy + 0.9); ctx.stroke();
     }
 
     // Held Refined Weapon / Immortal Implement
@@ -4966,7 +4997,7 @@
 
   function drawTownNpc(ctx, npc, time, isNear) {
     const ck = npc.charKey || 'lihuayuan';
-    const INK = 'rgba(10,16,24,0.82)';
+    const INK = 'rgba(10,16,24,0.52)';
     const wind = Math.sin(time * 2.6 + npc.x * 0.02) * 2.2;
     ctx.save(); ctx.translate(npc.x, npc.y);
 
@@ -5098,124 +5129,117 @@
       xinruyin:   { inner:'#f0f9ff', hi:'#7dd3fc', dark:'#0369a1', trim:'#e0f2fe', sash:'#0284c7' },
     }[ck];
 
-    const sw = isFemale ? 5.2 : 6.4;
-    const og = ctx.createLinearGradient(-8, -10, 8, 16);
+    const sw = isFemale ? 4.6 : 5.9;
+    const og = ctx.createLinearGradient(-8, -13, 8, 17);
     og.addColorStop(0, robeMap.hi); og.addColorStop(1, robeMap.dark);
 
-    // Inner long skirt / tunic
-    ctx.fillStyle = robeMap.inner; ctx.strokeStyle = INK; ctx.lineWidth = 0.85;
+    // Tall 6-Head Realistic Inner Skirt / Tunic
+    ctx.fillStyle = robeMap.inner; ctx.strokeStyle = 'rgba(10,16,24,0.52)'; ctx.lineWidth = 0.6;
     ctx.beginPath();
-    ctx.moveTo(-sw, -10.5); ctx.lineTo(-sw * 0.8, 0.2); ctx.lineTo(-8.8 - wind * 0.25, 15.2);
-    ctx.quadraticCurveTo(0, 16.8, 8.8 - wind * 0.2, 15.2);
-    ctx.lineTo(sw * 0.8, 0.2); ctx.lineTo(sw, -10.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.moveTo(-sw, -13.0); ctx.lineTo(-sw * 0.74, -2.0); ctx.lineTo(-8.2 - wind * 0.25, 16.4);
+    ctx.quadraticCurveTo(0, 17.8, 8.2 - wind * 0.2, 16.4);
+    ctx.lineTo(sw * 0.74, -2.0); ctx.lineTo(sw, -13.0); ctx.closePath(); ctx.fill(); ctx.stroke();
     // Crossed collar (交領)
-    ctx.strokeStyle = robeMap.dark; ctx.lineWidth = 0.85;
-    ctx.beginPath(); ctx.moveTo(-3.0, -10.5); ctx.lineTo(2.0, -3.4); ctx.moveTo(3.0, -10.5); ctx.lineTo(-0.8, -5.4); ctx.stroke();
+    ctx.strokeStyle = robeMap.dark; ctx.lineWidth = 0.75;
+    ctx.beginPath(); ctx.moveTo(-2.6, -13.0); ctx.lineTo(1.8, -5.6); ctx.moveTo(2.6, -13.0); ctx.lineTo(-0.6, -7.6); ctx.stroke();
 
     // Outer coat panels + gold/silk brocade edge
-    ctx.fillStyle = og; ctx.strokeStyle = INK; ctx.lineWidth = 0.85;
-    ctx.beginPath(); ctx.moveTo(-sw - 1.2, -10.2); ctx.lineTo(-2.2, -10.5); ctx.lineTo(-2.0, 0.4); ctx.lineTo(-4.4 - wind * 0.2, 15.4); ctx.quadraticCurveTo(-8.6, 15.5, -10.8 - wind * 0.3, 13.8); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(sw + 1.2, -10.2); ctx.lineTo(2.2, -10.5); ctx.lineTo(2.0, 0.4); ctx.lineTo(4.4 - wind * 0.15, 15.4); ctx.quadraticCurveTo(8.6, 15.5, 10.8 - wind * 0.2, 13.8); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = robeMap.trim; ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.moveTo(-2.4, -10); ctx.lineTo(-4.4 - wind * 0.2, 14.8); ctx.moveTo(2.4, -10); ctx.lineTo(4.4 - wind * 0.15, 14.8); ctx.stroke();
+    ctx.fillStyle = og; ctx.strokeStyle = 'rgba(10,16,24,0.52)'; ctx.lineWidth = 0.6;
+    ctx.beginPath(); ctx.moveTo(-sw - 1.1, -12.6); ctx.lineTo(-2.0, -13.0); ctx.lineTo(-1.8, -1.8); ctx.lineTo(-4.1 - wind * 0.2, 16.6); ctx.quadraticCurveTo(-8.0, 16.8, -9.8 - wind * 0.3, 14.8); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sw + 1.1, -12.6); ctx.lineTo(2.0, -13.0); ctx.lineTo(1.8, -1.8); ctx.lineTo(4.1 - wind * 0.15, 16.6); ctx.quadraticCurveTo(8.0, 16.8, 9.8 - wind * 0.2, 14.8); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = robeMap.trim; ctx.lineWidth = 0.7;
+    ctx.beginPath(); ctx.moveTo(-2.2, -12.4); ctx.lineTo(-4.1 - wind * 0.2, 16.0); ctx.moveTo(2.2, -12.4); ctx.lineTo(4.1 - wind * 0.15, 16.0); ctx.stroke();
 
     // Graceful wide sleeves
-    ctx.fillStyle = og; ctx.strokeStyle = INK; ctx.lineWidth = 0.85;
-    ctx.beginPath(); ctx.moveTo(-sw - 0.8, -9.6); ctx.quadraticCurveTo(-11.8, -6.5, -11.6, 1.2); ctx.lineTo(-7.2, 1.8); ctx.quadraticCurveTo(-6.2, -3.5, -5.2, -7.2); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(sw + 0.8, -9.6); ctx.quadraticCurveTo(11.8, -6.5, 11.6, 1.2); ctx.lineTo(7.2, 1.8); ctx.quadraticCurveTo(6.2, -3.5, 5.2, -7.2); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = og; ctx.strokeStyle = 'rgba(10,16,24,0.52)'; ctx.lineWidth = 0.6;
+    ctx.beginPath(); ctx.moveTo(-sw - 0.7, -12.0); ctx.quadraticCurveTo(-11.0, -8.5, -10.8, -0.4); ctx.lineTo(-6.8, 0.4); ctx.quadraticCurveTo(-5.8, -5.2, -4.8, -9.4); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sw + 0.7, -12.0); ctx.quadraticCurveTo(11.0, -8.5, 10.8, -0.4); ctx.lineTo(6.8, 0.4); ctx.quadraticCurveTo(5.8, -5.2, 4.8, -9.4); ctx.closePath(); ctx.fill(); ctx.stroke();
     // Waist sash & flowing ribbon
-    ctx.fillStyle = robeMap.sash; ctx.fillRect(-sw * 0.9, -1.6, sw * 1.8, 2.4);
-    ctx.fillStyle = robeMap.trim; ctx.fillRect(-1.5, -1.5, 3.0, 2.2);
-    ctx.strokeStyle = robeMap.trim; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(0, 0.8); ctx.quadraticCurveTo(-1.5 - wind * 0.3, 6.5, -2.2 - wind * 0.5, 12.2); ctx.stroke();
+    ctx.fillStyle = robeMap.sash; ctx.fillRect(-sw * 0.85, -3.4, sw * 1.7, 2.1);
+    ctx.fillStyle = robeMap.trim; ctx.fillRect(-1.3, -3.3, 2.6, 1.9);
+    ctx.strokeStyle = robeMap.trim; ctx.lineWidth = 1.05;
+    ctx.beginPath(); ctx.moveTo(0, -1.3); ctx.quadraticCurveTo(-1.4 - wind * 0.3, 5.2, -2.0 - wind * 0.5, 12.2); ctx.stroke();
 
-    // ---- Slender Neck & Refined Donghua Face (瓜子臉・丹鳳眼，無卡通大圓臉!) ----
-    const hy = -17.6;
-    ctx.fillStyle = isFemale ? '#f4d3bc' : '#e6bfa0'; ctx.fillRect(-1.5, -12.6, 3.0, 3.2);
-    const nfg = ctx.createRadialGradient(1.2, hy - 1.2, 0.8, 0, hy, 5.8);
-    nfg.addColorStop(0, isFemale ? '#fff6ef' : '#fcecdc'); nfg.addColorStop(1, isFemale ? '#ecc3a8' : '#d6aa87');
-    ctx.fillStyle = nfg; ctx.strokeStyle = '#4a2e1d'; ctx.lineWidth = 0.8;
+    // ---- Slender Neck & Refined 6-Head Realistic Donghua Face ----
+    const hy = -20.2;
+    ctx.fillStyle = isFemale ? '#f4d3bc' : '#e6bfa0'; ctx.fillRect(-1.15, -15.8, 2.3, 3.2);
+    const nfg = ctx.createRadialGradient(1.0, hy - 1.0, 0.6, 0, hy, 4.6);
+    nfg.addColorStop(0, isFemale ? '#fff6ef' : '#fcecdc'); nfg.addColorStop(1, isFemale ? '#e9be9f' : '#d2a27d');
+    ctx.fillStyle = nfg; ctx.strokeStyle = 'rgba(74,46,29,0.55)'; ctx.lineWidth = 0.6;
     ctx.beginPath();
-    ctx.moveTo(-4.4, hy - 1.6);
-    ctx.bezierCurveTo(-4.6, hy + 2.3, -2.5, hy + 5.1, 0, hy + 5.5);
-    ctx.bezierCurveTo(2.5, hy + 5.1, 4.6, hy + 2.3, 4.4, hy - 1.6);
-    ctx.arc(0, hy - 1.6, 4.4, 0, Math.PI, true);
+    ctx.moveTo(-3.4, hy - 1.3);
+    ctx.bezierCurveTo(-3.5, hy + 1.8, -1.9, hy + 4.0, 0, hy + 4.4);
+    ctx.bezierCurveTo(1.9, hy + 4.0, 3.5, hy + 1.8, 3.4, hy - 1.3);
+    ctx.arc(0, hy - 1.3, 3.4, 0, Math.PI, true);
     ctx.closePath(); ctx.fill(); ctx.stroke();
 
-    // Refined Almond Eyes & Character Brows/Beards
+    // Refined Realistic Almond Eyes & Character Brows/Beards
     const eyeCol = ck === 'yinyue' ? '#7c3aed' : ck === 'mojuren' ? '#0f172a' : ck === 'nangongwan' ? '#3b1d14' : '#181414';
-    for (const [ex, sd] of [[-1.8, -1], [1.8, 1]]) {
-      const ey = hy + 0.5;
-      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(ex, ey, 1.35, isFemale ? 0.8 : 0.65, sd * -0.1, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = eyeCol; ctx.beginPath(); ctx.ellipse(ex, ey, 0.78, isFemale ? 0.74 : 0.62, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ex - 0.18, ey - 0.2, 0.24, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#141112'; ctx.lineWidth = isFemale ? 0.85 : 0.75;
-      ctx.beginPath(); ctx.moveTo(ex - 1.4, ey + 0.1); ctx.quadraticCurveTo(ex, ey - 0.85, ex + 1.4, ey - 0.2); ctx.stroke();
+    for (const [ex, sd] of [[-1.35, -1], [1.35, 1]]) {
+      const ey = hy + 0.35;
+      ctx.fillStyle = '#faf6f2'; ctx.beginPath(); ctx.ellipse(ex, ey, 0.95, isFemale ? 0.52 : 0.42, sd * -0.08, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = eyeCol; ctx.beginPath(); ctx.ellipse(ex, ey, 0.54, isFemale ? 0.48 : 0.40, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.arc(ex - 0.14, ey - 0.12, 0.16, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#141112'; ctx.lineWidth = isFemale ? 0.72 : 0.65;
+      ctx.beginPath(); ctx.moveTo(ex - 1.05, ey + 0.05); ctx.quadraticCurveTo(ex, ey - 0.58, ex + 1.05, ey - 0.16); ctx.stroke();
     }
     if (ck === 'lihuayuan') {
-      ctx.strokeStyle = '#292524'; ctx.lineWidth = 0.95;
-      ctx.beginPath(); ctx.moveTo(-3.4, hy - 1.4); ctx.lineTo(-0.7, hy - 1.0); ctx.moveTo(3.4, hy - 1.4); ctx.lineTo(0.7, hy - 1.0); ctx.stroke();
-      ctx.fillStyle = '#44403c'; ctx.strokeStyle = INK; ctx.lineWidth = 0.6;
-      ctx.beginPath(); ctx.moveTo(-2.2, hy + 3.4); ctx.quadraticCurveTo(0, hy + 9.2, 2.2, hy + 3.4); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#292524'; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.moveTo(-2.6, hy - 1.1); ctx.lineTo(-0.5, hy - 0.8); ctx.moveTo(2.6, hy - 1.1); ctx.lineTo(0.5, hy - 0.8); ctx.stroke();
+      ctx.fillStyle = '#44403c'; ctx.strokeStyle = 'rgba(10,16,24,0.52)'; ctx.lineWidth = 0.5;
+      ctx.beginPath(); ctx.moveTo(-1.7, hy + 2.7); ctx.quadraticCurveTo(0, hy + 7.6, 1.7, hy + 2.7); ctx.closePath(); ctx.fill(); ctx.stroke();
     } else if (ck === 'mojuren') {
-      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 0.95;
-      ctx.beginPath(); ctx.moveTo(-3.4, hy - 1.6); ctx.lineTo(-0.6, hy - 0.8); ctx.moveTo(3.4, hy - 1.6); ctx.lineTo(0.6, hy - 0.8); ctx.stroke();
-      ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 0.6;
-      ctx.beginPath(); ctx.moveTo(-1.5, hy + 3.5); ctx.lineTo(0, hy + 8.0); ctx.lineTo(1.5, hy + 3.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.moveTo(-2.6, hy - 1.25); ctx.lineTo(-0.45, hy - 0.65); ctx.moveTo(2.6, hy - 1.25); ctx.lineTo(0.45, hy - 0.65); ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 0.5;
+      ctx.beginPath(); ctx.moveTo(-1.2, hy + 2.8); ctx.lineTo(0, hy + 6.8); ctx.lineTo(1.2, hy + 2.8); ctx.closePath(); ctx.fill(); ctx.stroke();
     } else {
-      ctx.strokeStyle = '#4a2e1d'; ctx.lineWidth = 0.7;
-      ctx.beginPath(); ctx.moveTo(-3.2, hy - 1.3); ctx.quadraticCurveTo(-1.8, hy - 1.9, -0.7, hy - 1.3); ctx.moveTo(3.2, hy - 1.3); ctx.quadraticCurveTo(1.8, hy - 1.9, 0.7, hy - 1.3); ctx.stroke();
-      ctx.strokeStyle = isFemale ? '#be185d' : '#8c5a44'; ctx.lineWidth = 0.75;
-      ctx.beginPath(); ctx.moveTo(-0.9, hy + 3.6); ctx.quadraticCurveTo(0, hy + 4.1, 0.9, hy + 3.6); ctx.stroke();
+      ctx.strokeStyle = '#4a2e1d'; ctx.lineWidth = 0.6;
+      ctx.beginPath(); ctx.moveTo(-2.45, hy - 1.0); ctx.quadraticCurveTo(-1.35, hy - 1.45, -0.5, hy - 1.0); ctx.moveTo(2.45, hy - 1.0); ctx.quadraticCurveTo(1.35, hy - 1.45, 0.5, hy - 1.0); ctx.stroke();
+      ctx.strokeStyle = isFemale ? '#be185d' : '#8c5a44'; ctx.lineWidth = 0.62;
+      ctx.beginPath(); ctx.moveTo(-0.7, hy + 2.85); ctx.quadraticCurveTo(0, hy + 3.2, 0.7, hy + 2.85); ctx.stroke();
     }
 
     // ---- Refined Donghua Hairstyles & Hairpins ----
     const topHairCol = ck === 'yinyue' ? '#f1f5f9' : ck === 'nangongwan' ? '#24181b' : ck === 'xinruyin' ? '#2d2220' : ck === 'mojuren' ? '#1e293b' : '#292524';
-    ctx.fillStyle = topHairCol; ctx.strokeStyle = ck === 'yinyue' ? '#4c1d95' : INK; ctx.lineWidth = 0.8;
+    ctx.fillStyle = topHairCol; ctx.strokeStyle = ck === 'yinyue' ? 'rgba(76,29,149,0.6)' : 'rgba(10,16,24,0.52)'; ctx.lineWidth = 0.6;
     ctx.beginPath();
-    ctx.arc(0, hy - 1.8, 4.9, Math.PI * 0.94, Math.PI * 2.06);
-    ctx.lineTo(4.6, hy + 2.8); ctx.quadraticCurveTo(3.5, hy - 1.2, 2.6, hy - 2.6);
-    ctx.quadraticCurveTo(0, hy - 4.4, -2.6, hy - 2.6);
-    ctx.quadraticCurveTo(-3.5, hy - 1.2, -4.6, hy + 2.8); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.arc(0, hy - 1.4, 3.85, Math.PI * 0.94, Math.PI * 2.06);
+    ctx.lineTo(3.6, hy + 2.2); ctx.quadraticCurveTo(2.7, hy - 0.9, 2.0, hy - 2.0);
+    ctx.quadraticCurveTo(0, hy - 3.4, -2.0, hy - 2.0);
+    ctx.quadraticCurveTo(-2.7, hy - 0.9, -3.6, hy + 2.2); ctx.closePath(); ctx.fill(); ctx.stroke();
 
     if (ck === 'nangongwan') {
-      // 飛仙雙髻＋步搖金釵
-      ctx.beginPath(); ctx.ellipse(-3.2, hy - 6.6, 2.2, 3.0, -0.32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(3.2, hy - 6.6, 2.2, 3.0, 0.32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#f5d061'; ctx.fillRect(-6.8, hy - 6.4, 13.6, 1.1);
-      ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(0, hy - 6.2, 1.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(-2.5, hy - 5.2, 1.75, 2.4, -0.32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(2.5, hy - 5.2, 1.75, 2.4, 0.32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f5d061'; ctx.fillRect(-5.4, hy - 5.1, 10.8, 0.9);
+      ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(0, hy - 4.9, 1.2, 0, Math.PI * 2); ctx.fill();
     } else if (ck === 'yinyue') {
-      // 太陰新月銀冠＋眉心紫印
-      ctx.strokeStyle = '#f5d0fe'; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.arc(0, hy - 7.0, 2.8, 0.25, Math.PI - 0.25); ctx.stroke();
-      ctx.fillStyle = '#c084fc'; ctx.beginPath(); ctx.arc(0, hy - 2.4, 0.85, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#f5d0fe'; ctx.lineWidth = 1.0;
+      ctx.beginPath(); ctx.arc(0, hy - 5.6, 2.2, 0.25, Math.PI - 0.25); ctx.stroke();
+      ctx.fillStyle = '#c084fc'; ctx.beginPath(); ctx.arc(0, hy - 1.85, 0.68, 0, Math.PI * 2); ctx.fill();
     } else if (ck === 'xinruyin') {
-      // 溫婉高髻＋水藍髮帶
-      ctx.beginPath(); ctx.ellipse(0, hy - 6.6, 3.0, 2.3, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, hy - 5.2, 2.35, 1.85, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#38bdf8';
-      ctx.beginPath(); ctx.ellipse(-4.4, hy - 5.2, 2.2, 1.0, -0.45, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(4.4, hy - 5.2, 2.2, 1.0, 0.45, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(-3.4, hy - 4.1, 1.75, 0.8, -0.45, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(3.4, hy - 4.1, 1.75, 0.8, 0.45, 0, Math.PI * 2); ctx.fill();
     } else if (ck === 'liuyu') {
-      // 柳玉：翠玉步搖高髻
-      ctx.beginPath(); ctx.ellipse(0, hy - 6.6, 3.0, 2.4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#34d399'; ctx.fillRect(-6.2, hy - 6.5, 12.4, 1.1);
-      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(0, hy - 6.3, 1.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, hy - 5.2, 2.35, 1.9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#34d399'; ctx.fillRect(-4.9, hy - 5.1, 9.8, 0.9);
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(0, hy - 4.95, 1.05, 0, Math.PI * 2); ctx.fill();
     } else if (ck === 'qiyunxiao') {
-      // 齊雲霄：陣師玄青玉冠
-      ctx.beginPath(); ctx.ellipse(0, hy - 6.5, 2.8, 2.3, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#38bdf8'; ctx.fillRect(-6.0, hy - 6.6, 12.0, 1.1);
+      ctx.beginPath(); ctx.ellipse(0, hy - 5.1, 2.2, 1.85, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(-4.8, hy - 5.2, 9.6, 0.9);
     } else if (ck === 'mojuren') {
-      // 儒醫高髻＋霜白兩鬢與青玉簪
-      ctx.beginPath(); ctx.ellipse(0, hy - 6.5, 2.8, 2.3, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#94a3b8'; ctx.fillRect(-4.6, hy - 2.2, 1.0, 3.0); ctx.fillRect(3.6, hy - 2.2, 1.0, 3.0);
-      ctx.fillStyle = '#2dd4bf'; ctx.fillRect(-6.0, hy - 6.6, 12.0, 1.1);
+      ctx.beginPath(); ctx.ellipse(0, hy - 5.1, 2.2, 1.85, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(-3.6, hy - 1.7, 0.8, 2.4); ctx.fillRect(2.8, hy - 1.7, 0.8, 2.4);
+      ctx.fillStyle = '#2dd4bf'; ctx.fillRect(-4.8, hy - 5.2, 9.6, 0.9);
     } else {
-      // 李化元：結丹宗師紫金冠＋玉簪
-      ctx.beginPath(); ctx.ellipse(0, hy - 6.4, 3.2, 2.4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#d97706'; ctx.strokeStyle = '#78350f'; ctx.lineWidth = 0.7;
-      ctx.beginPath(); ctx.roundRect(-2.8, hy - 9.2, 5.6, 3.4, 1.0); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(0, hy - 7.6, 1.0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#fde047'; ctx.fillRect(-6.6, hy - 7.2, 13.2, 1.1);
+      ctx.beginPath(); ctx.ellipse(0, hy - 5.1, 2.5, 1.9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#d97706'; ctx.strokeStyle = '#78350f'; ctx.lineWidth = 0.6;
+      ctx.beginPath(); ctx.roundRect(-2.2, hy - 7.3, 4.4, 2.7, 0.8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(0, hy - 6.0, 0.8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fde047'; ctx.fillRect(-5.2, hy - 5.7, 10.4, 0.9);
     }
     ctx.restore();
 
@@ -5733,7 +5757,7 @@
       nemesisWave: 6 + Math.floor(Math.random() * 13),
       nemesisSpawned: false,
       enemies: [], projectiles: [], enemyProjs: [], zones: [], effects: [], particles: [], pickups: [], floatTexts: [], summons: [],
-      orbitAngle: 0, spawnTimer: 0, pendingRealms: [], pendingLevelUps: 0, lastPts: 0, shake: 0,
+      orbitAngle: 0, spawnTimer: 0, hordeCd: 18 + Math.random() * 14, pendingRealms: [], pendingLevelUps: 0, lastPts: 0, shake: 0,
     };
   }
 
@@ -5797,7 +5821,11 @@
     const bladeBerserk = p.sectId === 'blade' ? (1 + Math.floor(Math.max(0, 1 - p.hp / Math.max(1, p.maxHp)) * 10) * 0.07) : 1;
     const rogueSkillMult = (p.sectId === 'rogue' && sk) ? (p.specId === 'ro_omni' ? 1.45 : 1.30) : 1;
     let dmg = rawDmg * p.atkMult * catMult * bladeBerserk * rogueSkillMult * ((enemy.isBoss || enemy.isMiniBoss) ? p.bossMult : 1) * sup.outMult * (0.92 + Math.random() * 0.16);
-    if (enemy.sunderTimer > 0) dmg *= 1.10;
+    // Archetype Defense mitigation: tanky/armored monsters reduce incoming hits; Sunder & Crits pierce defense!
+    let effDef = Math.max(0, Math.min(0.45, enemy.def || 0));
+    if (enemy.sunderTimer > 0) { effDef *= 0.45; dmg *= 1.10; }
+    if (isCrit) effDef *= 0.70;
+    dmg *= (1 - effDef);
     if ((enemy.isBoss || enemy.isMiniBoss) && p.legPowers.has('leg_execute') && enemy.hp < enemy.maxHp * 0.30) dmg *= 1.35;
     if (isCrit) dmg *= p.critMult;
     dmg = Math.max(1, Math.round(dmg));
@@ -5868,24 +5896,24 @@
       if (e.isBoss || e.isMiniBoss) showZoneToast('🎟️ 靈寵召靈券掉落！', '拾取後至主城找「柳玉・靈獸齋」抽取 40 種靈寵！');
     }
 
-    // Equip Drops (Option 2: stage-scaled rarity weights + Player Level ±10 ilvl!) & Monster Core Drops (strictly 50% of equip rate!)
+    // Equip Drops (Yellow+ halved; stage-scaled rarity weights + Player Level ±10 ilvl!) & Monster Core Drops (halved -> 25% of equip rate!)
     const stgId = state.stage ? state.stage.id : 1;
     let eqDropChance = 0;
     let coreDropChance = 0;
     if (e.isBoss) {
       eqDropChance = Math.min(0.95, 0.72 * p.lootMult);
-      coreDropChance = eqDropChance * 0.5;
+      coreDropChance = eqDropChance * 0.25;
       if (Math.random() < eqDropChance) {
         const item = generateItem(rollDropItemLevel(p.level, 'boss'), rollLootRarity('boss', stgId));
         state.pickups.push({ kind: 'loot', item, x: e.x + 18, y: e.y - 14 });
         sfx.loot(true);
-        showZoneToast(`🎁 首領爆寶！【${e.name}】掉落 Lv.${item.ilvl} 高階裝備／門派套裝！`, '把握 10 秒撿寶時間拾取，回天南坊市鑑定！');
+        showZoneToast(`🎁 首領爆寶！【${e.name}】掉落 Lv.${item.ilvl} 未鑑定裝備！`, '把握 10 秒撿寶時間拾取，回天南坊市鑑定！');
       }
     } else if (e.isNemesis) {
       // Nemesis Evil Cult Elder / Assassin: EXACT 1.5x Mini-Boss drops (primary roll + 50% bonus roll + 1.5x core rate)!
       const miniEq = Math.min(0.68, 0.36 * p.lootMult);
       eqDropChance = miniEq * 1.5;
-      coreDropChance = miniEq * 0.5 * 1.5;
+      coreDropChance = miniEq * 0.25 * 1.5;
       let droppedCnt = 0;
       if (Math.random() < miniEq) {
         const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId));
@@ -5901,7 +5929,7 @@
       showZoneToast(`🩸 伏誅強敵！【${e.name}】被斬殺！（1.5倍掉寶）`, droppedCnt > 0 ? `爆出 ${droppedCnt} 件高階未鑑定裝備與豐厚靈石！` : '斬殺魔道強敵，獲得 1.5 倍豐厚靈石與大量修為！');
     } else if (e.isMiniBoss) {
       eqDropChance = Math.min(0.68, 0.36 * p.lootMult);
-      coreDropChance = eqDropChance * 0.5;
+      coreDropChance = eqDropChance * 0.25;
       if (Math.random() < eqDropChance) {
         const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId));
         state.pickups.push({ kind: 'loot', item, x: e.x + 14, y: e.y - 8 });
@@ -5910,7 +5938,7 @@
       }
     } else {
       eqDropChance = Math.min(0.018, 0.0050 * p.lootMult);
-      coreDropChance = eqDropChance * 0.5;
+      coreDropChance = eqDropChance * 0.25;
       if (Math.random() < eqDropChance) {
         const item = generateItem(rollDropItemLevel(p.level, 'mob'), rollLootRarity('mob', stgId));
         state.pickups.push({ kind: 'loot', item, x: e.x, y: e.y });
@@ -6652,11 +6680,12 @@
   // =========================================================================
   // 13. SPAWNING, LEVELING, BREAKTHROUGHS (10 / 30 / 60 / 100) & SKILL CARDS
   // =========================================================================
-  function spawnEnemy(rank = 'mob') {
+  function spawnEnemy(rank = 'mob', spawnOpts = null) {
     const rk = rank === true ? 'boss' : rank === false ? 'mob' : rank;
     const isBoss = rk === 'boss', isNemesis = rk === 'nemesis', isMini = rk === 'mini' || isNemesis;
-    const stg = state.stage, p = state.player, ang = Math.random() * Math.PI * 2;
-    const dist = Math.max(viewW, viewH) * 0.56 + 75 + Math.random() * 70;
+    const stg = state.stage, p = state.player;
+    const ang = (spawnOpts && typeof spawnOpts.ang === 'number') ? spawnOpts.ang : (Math.random() * Math.PI * 2);
+    const dist = (spawnOpts && typeof spawnOpts.dist === 'number') ? spawnOpts.dist : (Math.max(viewW, viewH) * 0.56 + 75 + Math.random() * 70);
     const mobKey = isMini ? (stg.miniKind || stg.mobs[0]) : stg.mobs[Math.floor(Math.random() * stg.mobs.length)];
     const mDef = MOB_TYPES[mobKey] || Object.values(MOB_TYPES)[0];
     const nem = isNemesis ? NEMESIS_POOL[Math.floor(Math.random() * NEMESIS_POOL.length)] : null;
@@ -6674,13 +6703,26 @@
     const introEase = stg.id === 1 ? 0.78 : stg.id === 2 ? 0.90 : 1.0;
     const miniHp = Math.round(360 * Math.pow(1.425, sIdx) * (1 + (bossMidBell - 1) * 0.62) * introEase * waveMult);
     const miniDmg = Math.round(23 * Math.pow(1.212, sIdx) * dmgWaveMult);
-    const hp = isBoss
-      ? Math.round(1380 * Math.pow(1.455, sIdx) * bossMidBell * lateScale * endlessBossMult)
+    // Archetype HP multiplier & Defense mitigation (armored tanks high HP+DEF; agile/wraith/assassins low HP+DEF!)
+    const traitHpMult = isBoss
+      ? (stg.bossHpMult || 1.0)
       : isNemesis
-        ? Math.round(miniHp * 3.0)
+        ? (nem.hpMult || 1.0)
+        : (mDef.hpMult || 1.0);
+    const traitDef = isBoss
+      ? (stg.bossDef != null ? stg.bossDef : 0.16)
+      : isNemesis
+        ? (nem.def != null ? nem.def : 0.12)
         : isMini
-          ? miniHp
-          : Math.round(35 * Math.pow(1.395, sIdx) * mobMidBell * introEase * waveMult * (0.9 + Math.random() * 0.22));
+          ? Math.min(0.40, (mDef.def || 0.08) + 0.05)
+          : (mDef.def || 0.08);
+    const hp = isBoss
+      ? Math.round(1380 * Math.pow(1.455, sIdx) * bossMidBell * lateScale * endlessBossMult * traitHpMult)
+      : isNemesis
+        ? Math.round(miniHp * 3.0 * traitHpMult)
+        : isMini
+          ? Math.round(miniHp * traitHpMult)
+          : Math.round(35 * Math.pow(1.395, sIdx) * mobMidBell * introEase * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
     const dmg = isBoss
       ? Math.round(34 * Math.pow(1.215, sIdx))
       : isNemesis
@@ -6703,12 +6745,13 @@
           ? miniStones
           : Math.max(1, Math.round((4 + stg.id * 2.5) * 0.5));
 
-    const defaultMiniProj = { style:'orb', color:'#e879f9', spd:245, cd:2.05, cnt:3, spread:0.24, r:7.5, range:450 };
+    // Mini-bosses only use ranged attacks if their underlying species is ranged (keeps max 2-3 ranged species per map!)
+    const isRangedEnemy = isBoss ? false : isNemesis ? true : !!mDef.ranged;
     const projCfg = isNemesis
       ? { ...nem.proj }
-      : isMini
-        ? { ...(mDef.proj || defaultMiniProj), cnt: Math.max(3, (mDef.proj && mDef.proj.cnt) || 3), spread: 0.24, cd: 2.05, r: 7.5, range: 460 }
-        : (mDef.proj || null);
+      : (isMini && mDef.ranged && mDef.proj)
+        ? { ...mDef.proj, cnt: Math.min(3, Math.max(2, mDef.proj.cnt || 2)), spread: 0.22, cd: Math.max(2.15, (mDef.proj.cd || 2.3)), r: 7.5, range: 455 }
+        : (mDef.ranged && mDef.proj ? mDef.proj : null);
 
     const enemy = {
       name: isBoss ? stg.bossName : isNemesis ? nem.fullName : isMini ? (stg.miniName || `${mDef.name}統領`) : mDef.name,
@@ -6720,10 +6763,16 @@
       color: isBoss ? stg.bossCol : isNemesis ? nem.color : mDef.color,
       r: isBoss ? 38 : isNemesis ? 30 : isMini ? 26 : mDef.r,
       x: p.x + Math.cos(ang) * dist, y: p.y + Math.sin(ang) * dist, vx: 0, vy: 0, kbVx: 0, kbVy: 0,
-      hp, maxHp: hp, dmg, exp, runExp, stones,
-      ranged: isBoss ? false : (isMini ? true : !!mDef.ranged),
+      hp, maxHp: hp, def: traitDef, dmg, exp, runExp, stones,
+      ranged: isRangedEnemy,
       projCfg,
-      spd: isBoss ? 94 + sIdx * 2.2 : isNemesis ? (mDef.spd * 1.15) : isMini ? (mDef.spd * 1.09) : mDef.spd * (0.92 + Math.random() * 0.16),
+      spd: isBoss
+        ? Math.round((stg.bossSpd || 94) + sIdx * 0.6)
+        : isNemesis
+          ? Math.round((nem.spd || 94) + sIdx * 0.4)
+          : isMini
+            ? Math.round(mDef.spd * 1.08)
+            : Math.round(mDef.spd * (0.94 + Math.random() * 0.12)),
       isBoss, isMiniBoss: isMini, isNemesis, enraged: false, bossPattern: 0, miniVolley: 0, castGlow: 0,
       seed: Math.random() * 99, hitFlash: 0, stunTimer: 0, freezeTimer: 0, slowTimer: 0, sunderTimer: 0,
       shootTimer: isNemesis ? 1.25 : isMini ? 1.5 : (projCfg ? (0.8 + Math.random() * projCfg.cd) : 2.6),
@@ -7334,15 +7383,36 @@
         }
       }
     }
-    if (!state.stageCleared && state.enemies.length < 130) {
+    // 1.3x Baseline Monster Density + Sudden Monster Horde Surges (妖群突襲)!
+    if (!state.stageCleared && state.enemies.length < 170) {
       state.spawnTimer -= dt;
       if (state.spawnTimer <= 0) {
         const prog = Math.min(1, (state.wave - 1) / (WAVES_PER_STAGE - 1));
         const bossActive = state.wave === WAVES_PER_STAGE;
         const earlySpace = state.stage.id === 1 ? 1.45 : state.stage.id === 2 ? 1.22 : 1.0;
-        state.spawnTimer = bossActive ? 0.80 : Math.max(0.28, (0.90 - prog * 0.50) * earlySpace);
+        state.spawnTimer = bossActive ? 0.62 : Math.max(0.21, ((0.90 - prog * 0.50) * earlySpace) / 1.3);
         const batch = bossActive ? 2 : (state.stage.id === 1 ? (state.wave <= 10 ? 2 : 3) : (state.wave <= 4 ? 2 : state.wave <= 12 ? 3 : 4));
         for (let i = 0; i < batch; i++) spawnEnemy(false);
+      }
+      if (state.wave >= 2 && state.wave < WAVES_PER_STAGE) {
+        state.hordeCd = (state.hordeCd == null ? 20 : state.hordeCd) - dt;
+        if (state.hordeCd <= 0) {
+          if (Math.random() < 0.45 && state.enemies.length < 155) {
+            state.hordeCd = 28 + Math.random() * 18;
+            const surgeCnt = Math.min(175 - state.enemies.length, 14 + Math.min(8, Math.floor(state.wave * 0.45)));
+            const baseA = Math.random() * Math.PI * 2;
+            const edgeR = Math.max(viewW, viewH) * 0.54 + 65;
+            for (let k = 0; k < surgeCnt; k++) {
+              const sa = baseA + (k / surgeCnt) * Math.PI * 2 + (Math.random() - 0.5) * 0.16;
+              spawnEnemy(false, { ang: sa, dist: edgeR + Math.random() * 65 });
+            }
+            sfx.boom(); state.shake = 5;
+            state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 210, color: '#ef4444', life: 0.55, maxLife: 0.55 });
+            showZoneToast(`⚠️ 妖群突襲！（+${surgeCnt} 隻）`, '四周突然湧現大量妖獸，小心突圍！');
+          } else {
+            state.hordeCd = 10 + Math.random() * 6;
+          }
+        }
       }
     }
 
@@ -7439,7 +7509,7 @@
       const a = Math.atan2(p.y - e.y, p.x - e.x);
       // Ranged monsters pause/strafe slower when within shooting range so they fight like true ranged attackers!
       const rangedHold = (e.ranged && !e.isMiniBoss && d > 155 && d < ((e.projCfg && e.projCfg.range) || 390) * 0.85) ? 0.42 : 1.0;
-      const rageSpd = (e.isBoss && e.enraged) ? 1.18 : 1.0;
+      const rageSpd = (e.isBoss && e.enraged) ? 1.14 : 1.0;
       e.vx = Math.cos(a) * e.spd * sm * rangedHold * rageSpd; e.vy = Math.sin(a) * e.spd * sm * rangedHold * rageSpd;
       e.x += (e.vx + e.kbVx) * dt; e.y += (e.vy + e.kbVy) * dt; e.kbVx *= Math.pow(0.02, dt); e.kbVy *= Math.pow(0.02, dt);
       if (e.ranged && sm > 0) {
@@ -7449,15 +7519,19 @@
           if (e.shootTimer <= 0.35 && e.shootTimer > 0) e.castGlow = 0.35;
           if (e.shootTimer <= 0) {
             e.shootTimer = pc.cd * (0.9 + Math.random() * 0.2);
-            const cnt = pc.cnt || 1, sp = pc.spread || 0;
-            for (let k = 0; k < cnt; k++) {
-              const pa = a + (k - (cnt - 1) / 2) * sp;
-              state.enemyProjs.push({
-                style: pc.style || 'orb', x: e.x, y: e.y,
-                vx: Math.cos(pa) * pc.spd, vy: Math.sin(pa) * pc.spd,
-                r: pc.r || 6.5, dmg: Math.round(e.dmg * (e.isMiniBoss ? 0.95 : 0.88)),
-                color: pc.color || '#e879f9', life: 2.7, homing: pc.homing || 0, isMajor: !!e.isMiniBoss,
-              });
+            // Screen-clutter guard: cap ambient normal-mob projectiles at 24 so combat stays crisp even during horde bursts!
+            const projCap = (e.isMiniBoss || e.isNemesis) ? 48 : 24;
+            if (state.enemyProjs.length < projCap) {
+              const cnt = pc.cnt || 1, sp = pc.spread || 0;
+              for (let k = 0; k < cnt; k++) {
+                const pa = a + (k - (cnt - 1) / 2) * sp;
+                state.enemyProjs.push({
+                  style: pc.style || 'orb', x: e.x, y: e.y,
+                  vx: Math.cos(pa) * pc.spd, vy: Math.sin(pa) * pc.spd,
+                  r: pc.r || 6.5, dmg: Math.round(e.dmg * (e.isMiniBoss ? 0.95 : 0.88)),
+                  color: pc.color || '#e879f9', life: 2.7, homing: pc.homing || 0, isMajor: !!e.isMiniBoss,
+                });
+              }
             }
             if (e.isMiniBoss) {
               e.miniVolley = (e.miniVolley || 0) + 1;
@@ -7586,10 +7660,11 @@
       }
     };
 
-    // Active Spirit Pet Auto-Loot Companion AI!
+    // Active Spirit Pet Auto-Loot Companion AI (fixed speed equal to player speed!)
     const activePet = getEquippedPet();
     if (activePet && state.petUnit) {
       const pu = state.petUnit, ptDef = PET_TIERS[activePet.tier] || PET_TIERS[1];
+      const petSpd = p.speed; // 固定與主角相同移速
       const maxSearch = ptDef.lootRad * (state.stageCleared ? 1.8 : 1);
       const prio = { treasure: 7, pet_ticket: 6, core: 5, loot: 4, magnet: 3, potion: 2, exp: 1 };
       let bestIdx = -1, bestPri = -1, bestD = Infinity;
@@ -7605,8 +7680,7 @@
         const tgt = state.pickups[bestIdx];
         const dx = tgt.x - pu.x, dy = tgt.y - pu.y, dd = Math.hypot(dx, dy);
         if (Math.abs(dx) > 1) pu.dir = dx < 0 ? -1 : 1;
-        const moveSpd = ptDef.spd * (state.stageCleared ? 1.5 : 1);
-        if (dd > 18) { pu.x += (dx / dd) * moveSpd * dt; pu.y += (dy / dd) * moveSpd * dt; }
+        if (dd > 18) { pu.x += (dx / dd) * petSpd * dt; pu.y += (dy / dd) * petSpd * dt; }
         if (Math.hypot(tgt.x - pu.x, tgt.y - pu.y) <= 26) {
           state.pickups.splice(bestIdx, 1);
           collectPickup(tgt, true);
@@ -7616,7 +7690,7 @@
         const ty = p.y + Math.sin(state.time * 2.2) * 20 - 8;
         const dx = tx - pu.x, dy = ty - pu.y, dd = Math.hypot(dx, dy);
         if (dd > 2) {
-          const spd = Math.min(dd / Math.max(0.016, dt), ptDef.spd * 1.15);
+          const spd = Math.min(dd / Math.max(0.016, dt), petSpd);
           pu.x += (dx / dd) * spd * dt; pu.y += (dy / dd) * spd * dt;
           if (Math.abs(dx) > 2) pu.dir = dx < 0 ? -1 : 1;
         }
@@ -8809,10 +8883,10 @@
     ];
     document.getElementById('cmpDeltasBox').innerHTML = `
       <div class="flex items-center justify-between gap-1 text-[10.5px] font-black">
-        <span class="text-[#fde047]">⚖️ 換裝屬性變化總覽</span>
-        ${!cmp.hasEq ? '<span class="px-1.5 py-0.5 rounded bg-[#14532d] text-[#86efac] text-[9.5px]">空部位直接提升</span>' : cmp.downgrade.isDowngrade ? '<span class="px-1.5 py-0.5 rounded bg-[#78350f] text-[#fde047] text-[9.5px]">⚠️ 較低階（換裝需確認）</span>' : '<span class="px-1.5 py-0.5 rounded bg-[#14532d] text-[#86efac] text-[9.5px]">✓ 推薦替換</span>'}
+        <span class="text-[#fde047]">⚖️ 屬性變化</span>
+        ${!cmp.hasEq ? '<span class="px-1.5 py-0.5 rounded bg-[#14532d] text-[#86efac] text-[9.5px]">空部位提升</span>' : cmp.downgrade.isDowngrade ? '<span class="px-1.5 py-0.5 rounded bg-[#78350f] text-[#fde047] text-[9.5px]">⚠️ 較低階</span>' : '<span class="px-1.5 py-0.5 rounded bg-[#14532d] text-[#86efac] text-[9.5px]">✓ 可替換</span>'}
       </div>
-      <div class="grid grid-cols-2 gap-1 text-[10px] sm:text-[11px]">${!cmp.hasEq ? '<div class="col-span-full text-[#86efac] font-bold">✨ 此部位目前未裝備，穿戴後立即獲得全部屬性！</div>' : (dItems.length ? dItems.join('') : '<div class="col-span-full text-[#94a3b8]">各項詞綴數值總計相同</div>')}</div>`;
+      <div class="grid grid-cols-2 gap-1 text-[10px] sm:text-[11px]">${!cmp.hasEq ? '<div class="col-span-full text-[#86efac] font-bold">✨ 空部位直接穿戴</div>' : (dItems.length ? dItems.join('') : '<div class="col-span-full text-[#94a3b8]">數值相同</div>')}</div>`;
 
     const chk = canEquipItem(cand, ch);
     const act = document.getElementById('cmpActionBar');
@@ -8905,10 +8979,10 @@
     const ownedCount = Object.keys(saveData.treasures || {}).filter(id => saveData.treasures[id] > 0 && TREASURE_MAP[id]).length;
     document.getElementById('treasureOwnedTag').textContent = `已收錄 ${ownedCount} / ${TREASURES.length}`;
     document.getElementById('treasureSectNote').textContent = ch.sectId === 'rogue'
-      ? '散修【博採眾長】：可溫養任意門派的 25 件通天法寶（最多 3 件）！'
+      ? '散修：全流派皆可溫養（最多 3 件）'
       : ch.sectId
-        ? `當前流派：【${SECTS[ch.sectId].name}】· 可溫養本門法寶與掌天瓶（最多 3 件）`
-        : '尚未築基選流派：目前僅可溫養通用至寶【掌天瓶】，Lv.30 選流派後解鎖！';
+        ? `${SECTS[ch.sectId].name}：本門＋掌天瓶（最多 3 件）`
+        : '築基前僅限掌天瓶（最多 3 件）';
 
     // Mobile 2-tab visibility
     document.querySelectorAll('#treasureMobTabs .mob-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.trtab === treasureMobTab));
@@ -8951,7 +9025,7 @@
         d.querySelector('button').onclick = () => unequipTreasure(tid);
       } else {
         d.className = `rounded-lg border border-dashed border-[#6b21a8] bg-[#120d1d] ${mob ? 'p-2 min-h-[48px]' : 'p-3 min-h-[86px]'} text-center flex flex-col items-center justify-center`;
-        d.innerHTML = `<span class="text-xs font-bold text-[#a855f7]">🏺 溫養法寶槽 #${i + 1}</span><span class="text-[10px] text-[#64748b] mt-0.5">切換至【法寶圖鑑】點擊已獲法寶祭煉</span>`;
+        d.innerHTML = `<span class="text-xs font-bold text-[#a855f7]">🏺 空槽 #${i + 1}</span><span class="text-[10px] text-[#64748b] mt-0.5">點圖鑑溫養</span>`;
       }
       eqGrid.appendChild(d);
     }
@@ -9446,36 +9520,51 @@
     const mob = isMobUI();
     if (state) syncPlayerToSave();
     const st = getTotalCoreStats();
+    const isCoreFusable = (cid) => { const cn = getCoreCounts(cid); return cn[0] >= 2 || cn[1] >= 2; };
+    const fusableCores = MONSTER_CORES.filter(c => isCoreFusable(c.id));
+
     document.getElementById('coreOwnedTag').textContent = mob ? `${st.uniqueOwned}/${MONSTER_CORES.length}` : `${st.uniqueOwned} / ${MONSTER_CORES.length} 種 (庫存 ${st.totalOwned})`;
     document.getElementById('coreStonesVal').textContent = saveData.stones.toLocaleString();
 
     const cTabs = document.querySelectorAll('#coreMobTabs .mob-tab-btn');
     if (cTabs[0]) cTabs[0].textContent = `💠 已持有(${st.totalOwned})`;
+    if (cTabs[1]) cTabs[1].textContent = `🔥 合成(${fusableCores.length})`;
     cTabs.forEach(b => b.classList.toggle('active', b.dataset.coretab === coreMobTab));
+
+    const isFuseView = mob ? (coreMobTab === 'fuse') : (coreMode === 'fuse');
     const showOwnedOnly = mob ? (coreMobTab === 'owned') : (coreMode === 'owned');
 
+    // Desktop Separated Mode Bar (已持有 / 可合成 / 80圖鑑)
+    const modeBar = document.getElementById('coreModeBar');
+    if (modeBar) {
+      modeBar.innerHTML = '';
+      if (!mob) {
+        [['owned', `💠 已持有 (${st.totalOwned})`], ['fuse', `🔥 可合成 (${fusableCores.length})`], ['all', `📖 80圖鑑`]].forEach(([m, lbl]) => {
+          const b = document.createElement('button');
+          const act = coreMode === m;
+          b.className = `px-3 py-1 rounded-lg border cursor-pointer font-black transition ${act ? (m === 'fuse' ? 'bg-[#9a3412] text-[#fef08a] border-[#f97316]' : 'bg-[#0369a1] text-white border-[#38bdf8]') : 'bg-[#141c28] text-[#cbd5e1] border-[#475569]'}`;
+          b.textContent = lbl; b.onclick = () => { coreMode = m; corePage = 0; renderCoreModal(); }; modeBar.appendChild(b);
+        });
+      }
+    }
+
+    // Visibility toggles: On synthesis view with 0 fusable cores -> hide filters cleanly!
+    document.getElementById('coreFilterWrap').classList.toggle('hidden', isFuseView && fusableCores.length === 0);
     document.getElementById('coreFilterWrap').classList.toggle('mob-pane-hidden', mob && coreMobTab === 'fuse');
     document.getElementById('coreListSection').classList.toggle('mob-pane-hidden', mob && coreMobTab === 'fuse');
     document.getElementById('coreFuseSection').classList.toggle('mob-pane-hidden', mob && coreMobTab !== 'fuse');
 
-    // Mode + Slot Filter Bar
+    // Slot Filter Bar (Strictly filters only — no mode buttons mixed in!)
     const slotBar = document.getElementById('coreModeAndSlotBar'); slotBar.innerHTML = '';
-    if (!mob) {
-      [['owned', `💠 已持有(${st.totalOwned})`], ['all', `📖 全80圖鑑`]].forEach(([m, lbl]) => {
-        const b = document.createElement('button');
-        b.className = `px-2 py-1 rounded border cursor-pointer font-bold ${coreMode === m ? 'bg-[#0369a1] text-white border-[#38bdf8]' : 'bg-[#1e293b] text-[#cbd5e1] border-[#475569]'}`;
-        b.textContent = lbl; b.onclick = () => { coreMode = m; corePage = 0; renderCoreModal(); }; slotBar.appendChild(b);
-      });
-    }
     [['all', '全部位'], ...EQUIP_SLOTS.map(s => [s.id, mob ? SLOT_BADGE_MAP[s.id] : `${s.icon}${SLOT_SHORT_MAP[s.id]}`])].forEach(([sid, lbl]) => {
       const b = document.createElement('button');
       b.className = `px-1.5 sm:px-2 py-0.5 sm:py-1 rounded border cursor-pointer font-bold ${coreSlotFilter === sid ? 'bg-[#0f766e] text-white border-[#5eead4]' : 'bg-[#141c28] text-[#cbd5e1] border-[#475569]'}`;
       b.textContent = lbl; b.onclick = () => { coreSlotFilter = sid; corePage = 0; renderCoreModal(); }; slotBar.appendChild(b);
     });
 
-    // Sect Filter Bar (shown on Desktop & Mobile Codex tab)
+    // Sect Filter Bar (Hidden on synthesis view so synthesis stays super clean!)
     const sectBar = document.getElementById('coreSectFilterBar'); sectBar.innerHTML = '';
-    if (!mob || coreMobTab === 'codex') {
+    if (!isFuseView && (!mob || coreMobTab === 'codex')) {
       [['all', mob ? '全流派' : '✨ 全流派'], ...SECT_LIST.map(s => [s.id, mob ? `${s.icon}${s.name.replace('黃楓・','').slice(0,2)}` : `${s.icon}${s.name.replace('黃楓・','')}`])].forEach(([secId, lbl]) => {
         const b = document.createElement('button');
         b.className = `px-1.5 sm:px-2 py-0.5 rounded border cursor-pointer font-bold ${coreSectFilter === secId ? 'bg-[#854d0e] text-[#fef3c7] border-[#facc15]' : 'bg-[#141c28] text-[#94a3b8] border-[#334155]'}`;
@@ -9484,16 +9573,22 @@
     }
 
     // Filtered Core List
-    const list = MONSTER_CORES.filter(c => {
+    const list = (isFuseView ? fusableCores : MONSTER_CORES).filter(c => {
       const cnts = getCoreCounts(c.id);
       const sum = cnts[0] + cnts[1] + cnts[2];
-      if (showOwnedOnly && sum <= 0) return false;
+      if (!isFuseView && showOwnedOnly && sum <= 0) return false;
       if (coreSlotFilter !== 'all' && c.slot !== coreSlotFilter) return false;
-      if (coreSectFilter !== 'all' && !c.sects.includes(coreSectFilter)) return false;
+      if (!isFuseView && coreSectFilter !== 'all' && !c.sects.includes(coreSectFilter)) return false;
       return true;
     });
 
-    if (!selectedCoreId || !CORE_MAP[selectedCoreId]) selectedCoreId = (list[0] || MONSTER_CORES[0]).id;
+    if (isFuseView) {
+      if (!list.length) selectedCoreId = null;
+      else if (!selectedCoreId || !list.some(c => c.id === selectedCoreId)) selectedCoreId = list[0].id;
+    } else {
+      if (!selectedCoreId || !CORE_MAP[selectedCoreId]) selectedCoreId = (list[0] || MONSTER_CORES[0]).id;
+    }
+
     const perPage = isShortMob() ? 4 : (mob ? 6 : 9);
     const totalPages = Math.max(1, Math.ceil(list.length / perPage));
     if (corePage >= totalPages) corePage = totalPages - 1;
@@ -9501,12 +9596,17 @@
 
     const grid = document.getElementById('coreGrid'); grid.innerHTML = '';
     if (!slice.length) {
-      grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-[#94a3b8] space-y-2">
-        <div>${showOwnedOnly ? '尚未持有符合條件的魔核，請前往秘境斬妖或切至【📖 80圖鑑】查詢出處！' : '此篩選條件下無魔核'}</div>
-        ${showOwnedOnly ? '<button id="btnCoreJumpCodex" class="xian-btn xian-btn-gold px-3 py-1 text-xs">📖 查看全部 80 種魔核圖鑑</button>' : ''}
-      </div>`;
-      const jb = grid.querySelector('#btnCoreJumpCodex');
-      if (jb) jb.onclick = () => { coreMode = 'all'; coreMobTab = 'codex'; corePage = 0; renderCoreModal(); };
+      if (isFuseView) {
+        // 合成頁沒有可合成魔核時保持空白！
+        grid.innerHTML = '';
+      } else {
+        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-[#94a3b8] space-y-2">
+          <div>${showOwnedOnly ? '尚未持有魔核' : '此條件無魔核'}</div>
+          ${showOwnedOnly ? '<button id="btnCoreJumpCodex" class="xian-btn xian-btn-gold px-3 py-1 text-xs">📖 查看 80 圖鑑</button>' : ''}
+        </div>`;
+        const jb = grid.querySelector('#btnCoreJumpCodex');
+        if (jb) jb.onclick = () => { coreMode = 'all'; coreMobTab = 'codex'; corePage = 0; renderCoreModal(); };
+      }
     } else {
       slice.forEach(c => {
         const cnts = getCoreCounts(c.id), sum = cnts[0] + cnts[1] + cnts[2];
@@ -9524,13 +9624,17 @@
             <span class="font-mono ${sum > 0 ? 'text-[#fde047] font-bold' : 'text-[#64748b]'}">${sum > 0 ? `①×${cnts[0]} ②×${cnts[1]} ③×${cnts[2]}` : '未持有'}</span>
             ${canFuse ? '<span class="px-1 rounded bg-[#b45309] text-white font-black">可合</span>' : ''}
           </div>`;
-        card.onclick = () => { selectedCoreId = c.id; if (mob) coreMobTab = 'fuse'; renderCoreModal(); };
+        card.onclick = () => {
+          selectedCoreId = c.id;
+          if (mob && canFuse) coreMobTab = 'fuse';
+          renderCoreModal();
+        };
         grid.appendChild(card);
       });
     }
 
     const pg = document.getElementById('corePager');
-    if (totalPages <= 1) pg.innerHTML = '';
+    if (totalPages <= 1 || (isFuseView && !list.length)) pg.innerHTML = '';
     else {
       pg.innerHTML = `
         <button data-cp="prev" class="xian-btn px-2.5 py-1 text-[11px]" ${corePage <= 0 ? 'disabled' : ''}>◀ 上頁</button>
@@ -9540,23 +9644,52 @@
       pg.querySelector('[data-cp="next"]').onclick = () => { if (corePage < totalPages - 1) { corePage++; renderCoreModal(); } };
     }
 
+    // Mobile Synthesis Picker Strip (ONLY shown on mobile fuse tab when multiple fusable cores exist!)
+    const pickBar = document.getElementById('coreFusePickBar');
+    if (pickBar) {
+      if (mob && isFuseView && fusableCores.length > 0) {
+        pickBar.classList.remove('hidden');
+        pickBar.classList.add('flex');
+        pickBar.innerHTML = '';
+        fusableCores.slice(0, 8).forEach(fc => {
+          const b = document.createElement('button');
+          b.className = `px-2 py-0.5 rounded border cursor-pointer font-bold truncate max-w-[110px] ${selectedCoreId === fc.id ? 'bg-[#9a3412] text-[#fef08a] border-[#f97316]' : 'bg-[#141c28] text-[#cbd5e1] border-[#475569]'}`;
+          b.textContent = `${fc.isBoss ? '👑' : '💠'}${fc.name.replace('魔核', '')}`;
+          b.onclick = () => { selectedCoreId = fc.id; renderCoreModal(); };
+          pickBar.appendChild(b);
+        });
+      } else {
+        pickBar.classList.add('hidden');
+        pickBar.classList.remove('flex');
+        pickBar.innerHTML = '';
+      }
+    }
+
     // Detail & Synthesis Panel
     const det = document.getElementById('coreDetailBox');
+    if (isFuseView && (!selectedCoreId || !isCoreFusable(selectedCoreId))) {
+      // 合成頁無可合成項目時，保持乾淨空白！
+      det.className = 'min-w-0 rounded-xl border border-dashed border-[#334155]/60 bg-[#0d131d]/40 min-h-[160px] flex-1';
+      det.innerHTML = '';
+      return;
+    }
+
     const cur = CORE_MAP[selectedCoreId] || MONSTER_CORES[0];
     const cnts = getCoreCounts(cur.id);
-    const stg = STAGES[cur.stageId - 1];
+    const curFusable = cnts[0] >= 2 || cnts[1] >= 2;
     const sectTags = cur.sects.map(sid => SECTS[sid] ? `${SECTS[sid].icon}${SECTS[sid].name.replace('黃楓・','')}` : '通用').join(' · ');
     const renderFuseRow = (fromT) => {
       const have = cnts[fromT - 1] || 0;
+      if (have < 2) return ''; // 合成面板只顯示真正可合成的階級！
       const cost = getCoreFuseCost(cur, fromT);
       const btns = [[2, '50%'], [3, '75%'], [4, '100%']].map(([n, pct]) => {
         const ok = have >= n && saveData.stones >= cost;
         return `<button data-ft="${fromT}" data-cnt="${n}" class="xian-btn ${n === 4 ? 'xian-btn-jade' : n === 3 ? 'xian-btn-gold' : ''} py-1 px-1.5 text-[10.5px] sm:text-xs font-black" ${ok ? '' : 'disabled'}>${n}張(${pct})</button>`;
       }).join('');
       return `
-        <div class="bg-[#0e1520] border border-[#334155] rounded-lg p-1.5 sm:p-2 space-y-1">
+        <div class="bg-[#0e1520] border border-[#f97316]/60 rounded-lg p-1.5 sm:p-2 space-y-1">
           <div class="flex items-center justify-between text-[10.5px] sm:text-[11px] font-bold">
-            <span class="text-[#fde047]">🔥 ${fromT}階 → ${fromT + 1}階 煉化（現有 ${have} 顆）</span>
+            <span class="text-[#fde047]">🔥 ${fromT}→${fromT + 1}階（持有 ${have}）</span>
             <span class="font-mono text-[#5eead4]">💎 ${cost}</span>
           </div>
           <div class="grid grid-cols-3 gap-1.5">${btns}</div>
@@ -9567,35 +9700,35 @@
       <div class="space-y-1.5 min-w-0">
         <div class="flex items-center justify-between gap-1">
           <span class="font-black text-xs sm:text-sm text-[#fef3c7] truncate">${cur.isBoss ? '👑' : '💠'} ${cur.name}</span>
-          ${mob ? '<button id="btnCoreBackMob" class="xian-btn px-2 py-0.5 text-[10.5px] shrink-0">← 返回</button>' : `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40 text-[#7dd3fc] shrink-0">${SLOT_SHORT_MAP[cur.slot]}部位</span>`}
+          <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40 text-[#7dd3fc] shrink-0">${SLOT_SHORT_MAP[cur.slot]}</span>
         </div>
         <div class="flex items-center gap-1 flex-wrap text-[10px]">
-          <span class="px-1.5 py-0.5 rounded bg-black/40 font-bold text-[#fde047]">${cur.isBoss ? '首領王核（唯一生效）' : '小怪魔核'}</span>
-          <span class="px-1.5 py-0.5 rounded bg-black/40 text-[#7dd3fc]">鑲嵌：${SLOT_SHORT_MAP[cur.slot]}</span>
-          <span class="px-1.5 py-0.5 rounded bg-black/40 text-[#cbd5e1]">推薦：${sectTags}</span>
+          <span class="px-1.5 py-0.5 rounded bg-black/40 font-bold text-[#fde047]">${cur.isBoss ? '👑王核·唯一' : '魔核'}</span>
+          <span class="px-1.5 py-0.5 rounded bg-black/40 text-[#cbd5e1] truncate">${sectTags}</span>
         </div>
-        <div class="text-[10.5px] text-[#94a3b8] truncate">📍 出處：第 ${cur.stageId} 關【${stg.name}】· ${cur.mobName}</div>
+        <div class="text-[10.5px] text-[#94a3b8] truncate">📍 第${cur.stageId}關・${cur.mobName}</div>
         <div class="bg-black/35 rounded-lg p-1.5 sm:p-2 space-y-0.5 text-[10.5px] sm:text-[11px]">
-          <div class="text-[#cbd5e1] truncate"><b class="text-[#94a3b8]">【1階】</b>${formatCoreTierDesc(cur, 1)}</div>
-          <div class="text-[#7dd3fc] truncate"><b class="text-[#38bdf8]">【2階】</b>${formatCoreTierDesc(cur, 2)}</div>
-          <div class="text-[#fde047] truncate font-bold"><b class="text-[#f59e0b]">【3階】</b>${formatCoreTierDesc(cur, 3)}</div>
+          <div class="text-[#cbd5e1] truncate"><b class="text-[#94a3b8]">1階</b> ${formatCoreTierDesc(cur, 1)}</div>
+          <div class="text-[#7dd3fc] truncate"><b class="text-[#38bdf8]">2階</b> ${formatCoreTierDesc(cur, 2)}</div>
+          <div class="text-[#fde047] truncate font-bold"><b class="text-[#f59e0b]">3階</b> ${formatCoreTierDesc(cur, 3)}</div>
         </div>
         <div class="grid grid-cols-3 gap-1 text-center text-[10.5px] font-mono font-black">
           <div class="bg-black/35 rounded py-1 border border-[#475569] text-[#cbd5e1]">1階 ×${cnts[0]}</div>
           <div class="bg-black/35 rounded py-1 border border-[#0284c7] text-[#7dd3fc]">2階 ×${cnts[1]}</div>
           <div class="bg-black/35 rounded py-1 border border-[#ca8a04] text-[#fde047]">3階 ×${cnts[2]}</div>
         </div>
-        ${renderFuseRow(1)}
-        ${renderFuseRow(2)}
+        ${isFuseView
+          ? `${renderFuseRow(1)}${renderFuseRow(2)}`
+          : (curFusable ? `<button id="btnJumpCoreFuse" class="xian-btn xian-btn-gold w-full py-1.5 text-xs">🔥 前往合成此魔核</button>` : '')}
       </div>
-      <div class="text-[10px] text-[#94a3b8] leading-snug border-t border-white/10 pt-1">
-        💡 兩張 50%、三張 75%、四張 100% 必成；失敗僅消耗祭品、保留 1 顆主核。請至「🎒 裝備」點選有孔裝備即可鑲嵌！
+      <div class="text-[10px] text-[#94a3b8] border-t border-white/10 pt-1 truncate">
+        💡 ${isFuseView ? '失敗保主核' : '至裝備欄有孔裝備鑲嵌'}
       </div>`;
     det.querySelectorAll('button[data-ft]').forEach(b => {
       b.onclick = () => fuseMonsterCore(cur.id, Number(b.dataset.ft), Number(b.dataset.cnt));
     });
-    const bk = det.querySelector('#btnCoreBackMob');
-    if (bk) bk.onclick = () => { coreMobTab = st.totalOwned > 0 ? 'owned' : 'codex'; renderCoreModal(); };
+    const jf = det.querySelector('#btnJumpCoreFuse');
+    if (jf) jf.onclick = () => { coreMode = 'fuse'; coreMobTab = 'fuse'; renderCoreModal(); };
   }
 
   // ===== Spirit Pets Gacha & 40-Pet Codex Modal =====
@@ -9626,48 +9759,118 @@
     renderPetModal(); updateHud(1);
   }
 
+  function getPetDuplicateStats() {
+    let dupPets = 0, totalShards = 0;
+    for (const [pid, cnt] of Object.entries(saveData.pets || {})) {
+      const pet = PET_MAP[pid];
+      if (!pet || cnt <= 1) continue;
+      const extra = cnt - 1;
+      dupPets += extra;
+      totalShards += extra * PET_TIERS[pet.tier].dupShards;
+    }
+    return { dupPets, totalShards };
+  }
+
+  function dismantleDuplicatePet(pid) {
+    const pet = PET_MAP[pid];
+    const cnt = (saveData.pets && saveData.pets[pid]) || 0;
+    if (!pet || cnt <= 1) return;
+    const extra = cnt - 1;
+    const gain = extra * PET_TIERS[pet.tier].dupShards;
+    saveData.pets[pid] = 1;
+    saveData.petShards = (saveData.petShards || 0) + gain;
+    writeSave(true); sfx.gem();
+    showZoneToast(`♻️ 分解重複【${pet.name}】×${extra}`, `獲得 +${gain} 🧩 靈寵碎片`);
+    renderPetModal(); updateHud(1);
+  }
+
+  function dismantleAllDuplicatePets() {
+    const st = getPetDuplicateStats();
+    if (st.dupPets <= 0) {
+      showZoneToast('♻️ 目前無重複靈寵可分解', '');
+      return;
+    }
+    for (const pid of Object.keys(saveData.pets || {})) {
+      if (PET_MAP[pid] && saveData.pets[pid] > 1) saveData.pets[pid] = 1;
+    }
+    saveData.petShards = (saveData.petShards || 0) + st.totalShards;
+    writeSave(true); sfx.breakthrough();
+    showZoneToast(`♻️ 一鍵分解 ${st.dupPets} 隻重複靈寵！`, `共獲得 +${st.totalShards} 🧩 靈寵碎片`);
+    renderPetModal(); updateHud(1);
+  }
+
+  function craftPetWithShards(pid) {
+    const pet = PET_MAP[pid];
+    if (!pet) return;
+    if (saveData.pets && saveData.pets[pid] > 0) return;
+    const td = PET_TIERS[pet.tier];
+    const have = saveData.petShards || 0;
+    if (have < td.craftCost) {
+      sfx.hurt();
+      showZoneToast('🧩 靈寵碎片不足', `兌換【${pet.name}】需 ${td.craftCost} 碎片（現有 ${have}）`);
+      return;
+    }
+    saveData.petShards = have - td.craftCost;
+    if (!saveData.pets) saveData.pets = {};
+    saveData.pets[pid] = 1;
+    if (!saveData.equippedPet) saveData.equippedPet = pid;
+    if (state) { recalcStats(); updateHotbarUI(); }
+    writeSave(true); sfx.breakthrough();
+    showZoneToast(`✨ 碎片兌換【${td.short}・${pet.name}】！`, formatPetStats(pet));
+    renderPetModal(); updateHud(1);
+  }
+
+  function exchangeShardsForTicket() {
+    const have = saveData.petShards || 0;
+    if (have < PET_SHARD_TICKET_COST) {
+      sfx.hurt();
+      showZoneToast('🧩 靈寵碎片不足', `需 ${PET_SHARD_TICKET_COST} 碎片兌換 1 張召靈券`);
+      return;
+    }
+    saveData.petShards = have - PET_SHARD_TICKET_COST;
+    saveData.petTickets = (saveData.petTickets || 0) + 1;
+    writeSave(true); sfx.gem();
+    showZoneToast('🎟️ 碎片兌換 召靈券 +1', `剩餘 ${saveData.petShards} 🧩 碎片`);
+    renderPetModal(); updateHud(1);
+  }
+
   function drawPetGacha(count = 1) {
     const have = saveData.petTickets || 0;
     if (have < count) {
       sfx.hurt();
-      showZoneToast('🎟️ 召靈券不足！', `需要 ${count} 張召靈券（目前 ${have} 張），擊殺秘境怪物有 0.8% 機率掉落！`);
+      showZoneToast('🎟️ 召靈券不足', `需 ${count} 張（現有 ${have} 張），打怪 0.4% 掉落`);
       return;
     }
     saveData.petTickets -= count;
     if (!saveData.pets) saveData.pets = {};
     const pulls = [];
-    let bestTier = 1, dupStonesTotal = 0;
+    let bestTier = 1, dupCnt = 0;
     for (let i = 0; i < count; i++) {
       const pet = rollSinglePet();
       const prev = saveData.pets[pet.id] || 0;
       const isNew = prev === 0;
       saveData.pets[pet.id] = prev + 1;
-      let dupGain = 0;
-      if (!isNew) {
-        dupGain = PET_TIERS[pet.tier].dupStones;
-        saveData.stones += dupGain;
-        dupStonesTotal += dupGain;
-      }
+      if (!isNew) dupCnt++;
       if (!saveData.equippedPet) saveData.equippedPet = pet.id;
       if (pet.tier > bestTier) bestTier = pet.tier;
-      pulls.push({ pet, isNew, dupGain });
+      pulls.push({ pet, isNew, shardVal: PET_TIERS[pet.tier].dupShards });
     }
     lastPetPulls = pulls;
     if (state) { recalcStats(); updateHotbarUI(); }
-    writeSave();
+    writeSave(true);
     if (bestTier >= 3) sfx.breakthrough(); else sfx.loot(bestTier >= 2);
     if (count === 1) {
       const r = pulls[0], tDef = PET_TIERS[r.pet.tier];
       showZoneToast(
-        `${r.pet.icon} 召靈獲得【${tDef.name}・${r.pet.name}】！`,
-        r.isNew ? `✨ 新解鎖！${formatPetStats(r.pet)}` : `重複轉化 +${r.dupGain} 💎 靈石`
+        `${r.pet.icon} 獲得【${tDef.short}・${r.pet.name}】`,
+        r.isNew ? `✨ 新解鎖 · ${formatPetStats(r.pet, true)}` : `重複持有 · 可分解 +${r.shardVal}🧩`
       );
     } else {
       const newCnt = pulls.filter(x => x.isNew).length;
       const top = pulls.reduce((a, b) => b.pet.tier > a.pet.tier ? b : a, pulls[0]);
       showZoneToast(
-        `✨ 十連召靈完成！最高【${PET_TIERS[top.pet.tier].name}・${top.pet.name}】`,
-        `新解鎖 ${newCnt} 隻${dupStonesTotal ? ` · 重複返還 +${dupStonesTotal.toLocaleString()} 💎` : ''}`
+        `✨ 十連完成！最高【${PET_TIERS[top.pet.tier].short}・${top.pet.name}】`,
+        `新解鎖 ${newCnt} 隻${dupCnt ? ` · 重複 ${dupCnt} 隻（可分解碎片）` : ''}`
       );
     }
     renderPetModal(); updateHud(1);
@@ -9678,7 +9881,10 @@
     if (state) syncPlayerToSave();
     const ownedIds = Object.keys(saveData.pets || {}).filter(id => saveData.pets[id] > 0 && PET_MAP[id]);
     const tix = saveData.petTickets || 0;
+    const shards = saveData.petShards || 0;
+    const dupSt = getPetDuplicateStats();
     document.getElementById('petTicketsVal').textContent = tix;
+    document.getElementById('petShardsVal').textContent = shards;
     document.getElementById('petOwnedTag').textContent = `${ownedIds.length}/${PETS.length}`;
 
     const pTabs = document.querySelectorAll('#petMobTabs .mob-tab-btn');
@@ -9688,7 +9894,7 @@
     document.getElementById('petTopSection').classList.toggle('mob-pane-hidden', mob && petMobTab !== 'gacha');
     document.getElementById('petListSection').classList.toggle('mob-pane-hidden', mob && petMobTab === 'gacha');
 
-    // Active Pet Box
+    // Active Pet Box (concise!)
     const actBox = document.getElementById('petActiveBox');
     const eqPet = getEquippedPet();
     if (eqPet) {
@@ -9697,35 +9903,43 @@
       actBox.innerHTML = `
         <div class="space-y-1">
           <div class="flex items-center justify-between gap-1 text-[10px]">
-            <span class="font-black px-1.5 py-0.5 rounded bg-black/40" style="color:${td.color}">✨ 出戰中・${td.name}</span>
-            <span class="text-[#6ee7b7] font-bold">撿物半徑 ${td.lootRad}</span>
+            <span class="font-black px-1.5 py-0.5 rounded bg-black/40" style="color:${td.color}">✨ 出戰・${td.short}</span>
+            <span class="text-[#6ee7b7] font-bold">撿物 ${td.lootRad}</span>
           </div>
-          <div class="font-black text-xs sm:text-sm text-[#fef3c7]">${eqPet.icon} ${eqPet.name} <span class="text-[10px] font-bold text-[#94a3b8]">(${eqPet.sectLabel})</span></div>
-          <div class="text-[10.5px] sm:text-xs font-bold text-[#5eead4]">${formatPetStats(eqPet)}</div>
+          <div class="font-black text-xs sm:text-sm text-[#fef3c7] truncate">${eqPet.icon} ${eqPet.name} <span class="text-[10px] font-bold text-[#94a3b8]">${eqPet.sectLabel}</span></div>
+          <div class="text-[10.5px] sm:text-xs font-bold text-[#5eead4] truncate">${formatPetStats(eqPet)}</div>
         </div>
-        <button id="btnUnequipPet" class="xian-btn xian-btn-crimson py-1 text-[11px] w-full">召回休息</button>`;
+        <button id="btnUnequipPet" class="xian-btn xian-btn-crimson py-1 text-[11px] w-full">召回</button>`;
       actBox.querySelector('#btnUnequipPet').onclick = unequipPet;
     } else {
       actBox.style.borderColor = '#10b981';
       actBox.innerHTML = `
         <div class="space-y-1">
-          <div class="font-black text-xs sm:text-sm text-[#6ee7b7]">🐾 尚未派遣靈寵出戰</div>
-          <div class="text-[10.5px] text-[#94a3b8] leading-snug">出戰靈寵會跟隨角色並自動飛往戰場拾取修為、裝備、魔核、法寶與召靈券，同時提供全百分比屬性加成！</div>
+          <div class="font-black text-xs sm:text-sm text-[#6ee7b7]">🐾 尚未出戰</div>
+          <div class="text-[10.5px] text-[#94a3b8]">自動撿物（移速同主角）＋ % 屬性加成</div>
         </div>
-        <div class="text-[10px] font-bold text-[#fde047] bg-black/35 rounded px-2 py-1 text-center">${ownedIds.length ? '點擊下方已擁有靈寵即可一鍵出戰！' : '使用右側召靈壇抽獎獲得第一隻靈寵！'}</div>`;
+        <div class="text-[10px] font-bold text-[#fde047] bg-black/35 rounded px-2 py-1 text-center">${ownedIds.length ? '點擊已擁有靈寵出戰' : '抽獎或用碎片兌換靈寵'}</div>`;
     }
 
-    // Gacha Buttons & Results
+    // Gacha Buttons & Separated Shard/Dismantle Buttons
     document.getElementById('btnPetPull1').disabled = tix < 1;
     document.getElementById('btnPetPull10').disabled = tix < 10;
+    const stBtn = document.getElementById('btnPetShardTicket');
+    if (stBtn) stBtn.disabled = shards < PET_SHARD_TICKET_COST;
+    const disAllBtn = document.getElementById('btnDismantleAllPets');
+    if (disAllBtn) {
+      disAllBtn.disabled = dupSt.dupPets <= 0;
+      disAllBtn.textContent = dupSt.dupPets > 0 ? `♻️ 全分解(${dupSt.dupPets}) +${dupSt.totalShards}🧩` : '♻️ 無重複可分解';
+      disAllBtn.onclick = dismantleAllDuplicatePets;
+    }
     const resBox = document.getElementById('petPullResultBox');
     if (lastPetPulls.length === 1) {
       const r = lastPetPulls[0], td = PET_TIERS[r.pet.tier];
       resBox.innerHTML = `
         <div class="flex items-center justify-between gap-1.5">
           <div class="min-w-0">
-            <div class="font-black text-xs truncate" style="color:${td.color}">${r.pet.icon} ${td.name}・${r.pet.name} ${r.isNew ? '<span class="px-1 rounded bg-[#065f46] text-[#a7f3d0] text-[9.5px]">NEW</span>' : `<span class="text-[9.5px] text-[#5eead4]">+${r.dupGain}💎</span>`}</div>
-            <div class="text-[10px] text-[#cbd5e1] truncate">${formatPetStats(r.pet)}</div>
+            <div class="font-black text-xs truncate" style="color:${td.color}">${r.pet.icon} ${td.short}・${r.pet.name} ${r.isNew ? '<span class="px-1 rounded bg-[#065f46] text-[#a7f3d0] text-[9.5px]">NEW</span>' : `<span class="text-[9.5px] text-[#fde047]">重複·可分+${r.shardVal}🧩</span>`}</div>
+            <div class="text-[10px] text-[#cbd5e1] truncate">${formatPetStats(r.pet, true)}</div>
           </div>
           <button id="btnPullEquipNow" class="xian-btn xian-btn-jade px-2 py-1 text-[10px] shrink-0">${saveData.equippedPet === r.pet.id ? '出戰中' : '出戰'}</button>
         </div>`;
@@ -9734,20 +9948,21 @@
     } else if (lastPetPulls.length > 1) {
       const cells = lastPetPulls.map(r => {
         const td = PET_TIERS[r.pet.tier];
-        return `<div class="rounded px-1.5 py-0.5 border text-[9.5px] font-bold truncate" style="border-color:${td.border};color:${td.color};background:rgba(12,18,28,0.85)">${r.pet.icon}${r.pet.name.replace('真靈・','')}${r.isNew ? '★' : ''}</div>`;
+        return `<div class="rounded px-1.5 py-0.5 border text-[9.5px] font-bold truncate" style="border-color:${td.border};color:${td.color};background:rgba(12,18,28,0.85)">${r.pet.icon}${r.pet.name}${r.isNew ? '★' : ''}</div>`;
       }).join('');
       resBox.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-5 gap-1">${cells}</div>`;
     }
 
-    // Filter Bar + Paginated Grid
+    // Filter Bar (Purely View Mode + Tier Filter with Clean Separator — NO dismantle button mixed in!)
     const showOwnedOnly = mob ? (petMobTab === 'owned') : (petMode === 'owned');
     const fBar = document.getElementById('petFilterBar'); fBar.innerHTML = '';
     if (!mob) {
-      [['all', `📖 全40靈寵`], ['owned', `🐾 已擁有(${ownedIds.length})`]].forEach(([m, lbl]) => {
+      [['all', `📖 圖鑑(40)`], ['owned', `🐾 已擁有(${ownedIds.length})`]].forEach(([m, lbl]) => {
         const b = document.createElement('button');
         b.className = `px-2 py-0.5 rounded border cursor-pointer font-bold ${petMode === m ? 'bg-[#065f46] text-white border-[#10b981]' : 'bg-[#1e293b] text-[#cbd5e1] border-[#475569]'}`;
         b.textContent = lbl; b.onclick = () => { petMode = m; petPage = 0; renderPetModal(); }; fBar.appendChild(b);
       });
+      const sep = document.createElement('span'); sep.className = 'h-4 w-px bg-[#475569] mx-0.5'; fBar.appendChild(sep);
     }
     [[0, '全階'], [4, '👑真靈'], [3, '🟠妖王'], [2, '🟣靈獸'], [1, '🔵凡獸']].forEach(([t, lbl]) => {
       const b = document.createElement('button');
@@ -9769,30 +9984,42 @@
 
     const grid = document.getElementById('petGrid'); grid.innerHTML = '';
     if (!slice.length) {
-      grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-[#94a3b8]">${showOwnedOnly ? '尚未擁有符合條件的靈寵，快用召靈券抽獎吧！' : '無符合條件靈寵'}</div>`;
+      grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-[#94a3b8]">${showOwnedOnly ? '尚未擁有靈寵' : '無符合條件靈寵'}</div>`;
     } else {
       slice.forEach(pt => {
-        const owned = !!(saveData.pets && saveData.pets[pt.id] > 0);
+        const cnt = (saveData.pets && saveData.pets[pt.id]) || 0;
+        const owned = cnt > 0, extra = Math.max(0, cnt - 1);
         const isEq = saveData.equippedPet === pt.id;
         const td = PET_TIERS[pt.tier];
+        const canCraft = !owned && shards >= td.craftCost;
         const card = document.createElement('div');
-        card.className = `rounded-lg border-2 ${mob ? 'p-1.5' : 'p-2'} flex flex-col justify-between gap-1 ${owned ? '' : 'opacity-65'} ${isEq ? 'ring-2 ring-white' : ''}`;
+        card.className = `rounded-lg border-2 ${mob ? 'p-1.5' : 'p-2'} flex flex-col justify-between gap-1 ${owned ? '' : 'opacity-75'} ${isEq ? 'ring-2 ring-white' : ''}`;
         card.style.borderColor = owned ? td.border : '#334155';
         card.style.background = owned ? td.bg : '#111722';
+        let actHtml = '';
+        if (owned) {
+          actHtml = extra > 0
+            ? `<div class="flex items-center gap-1.5 pt-0.5"><button data-petact="eq" class="xian-btn ${isEq ? 'xian-btn-crimson' : 'xian-btn-jade'} flex-1 py-0.5 text-[9.5px]">${isEq ? '召回' : '出戰'}</button><span class="h-4 w-px bg-[#475569]"></span><button data-petact="dis" class="xian-btn xian-btn-gold px-1.5 py-0.5 text-[9.5px] shrink-0">♻️+${extra * td.dupShards}🧩</button></div>`
+            : `<button data-petact="eq" class="xian-btn ${isEq ? 'xian-btn-crimson' : 'xian-btn-jade'} py-0.5 text-[10px] w-full">${isEq ? '召回' : '✨ 出戰'}</button>`;
+        } else {
+          actHtml = `<button data-petact="craft" class="xian-btn ${canCraft ? 'xian-btn-gold' : ''} py-0.5 text-[9.5px] w-full" ${canCraft ? '' : 'disabled'}>🧩 ${td.craftCost} 兌換</button>`;
+        }
         card.innerHTML = `
           <div class="space-y-0.5 min-w-0">
             <div class="flex items-center justify-between gap-1 text-[9.5px]">
-              <span class="font-black" style="color:${td.color}">${td.short}</span>
+              <span class="font-black" style="color:${td.color}">${td.short}${extra > 0 ? ` <b class="text-[#fde047]">×${cnt}</b>` : ''}</span>
               <span class="text-[#94a3b8] truncate">${pt.sectLabel}</span>
             </div>
             <div class="font-black text-xs text-[#fef3c7] truncate">${pt.icon} ${pt.name}</div>
-            <div class="text-[10px] text-[#5eead4] truncate">${formatPetStats(pt, mob)}</div>
+            <div class="text-[10px] text-[#5eead4] truncate">${formatPetStats(pt, true)}</div>
           </div>
-          ${owned
-            ? `<button class="xian-btn ${isEq ? 'xian-btn-crimson' : 'xian-btn-jade'} py-0.5 text-[10px] w-full">${isEq ? '召回休息' : '✨ 出戰'}</button>`
-            : `<div class="text-[9.5px] text-center py-0.5 rounded bg-black/35 text-[#64748b]">🔒 召靈抽獎獲得</div>`}`;
-        const btn = card.querySelector('button');
-        if (btn) btn.onclick = () => isEq ? unequipPet() : equipPet(pt.id);
+          ${actHtml}`;
+        const eqB = card.querySelector('[data-petact="eq"]');
+        if (eqB) eqB.onclick = () => isEq ? unequipPet() : equipPet(pt.id);
+        const disB = card.querySelector('[data-petact="dis"]');
+        if (disB) disB.onclick = () => dismantleDuplicatePet(pt.id);
+        const crB = card.querySelector('[data-petact="craft"]');
+        if (crB) crB.onclick = () => craftPetWithShards(pt.id);
         grid.appendChild(card);
       });
     }
@@ -9817,8 +10044,8 @@
     document.getElementById('gambleCostText').textContent = gCostTxt;
     const gMob = document.getElementById('gambleCostTextMob'); if (gMob) gMob.textContent = gCostTxt;
     document.getElementById('bagSectTag').textContent = ch.sectId
-      ? (ch.sectId === 'rogue' ? '☯️ 散修 (百兵 +25% 契合)' : `${SECTS[ch.sectId].icon} ${SECTS[ch.sectId].name} (${SECTS[ch.sectId].weaponLabel} +25%)`)
-      : `${REALMS[ch.realmTier].name}・Lv.30 築基選流派`;
+      ? (ch.sectId === 'rogue' ? '☯️ 散修 · 百兵+25%' : `${SECTS[ch.sectId].icon}${SECTS[ch.sectId].name} · ${SECTS[ch.sectId].weaponLabel}+25%`)
+      : `${REALMS[ch.realmTier].name} · Lv.30 選流派`;
 
     // Mobile 3-Tab Visibility (Zero Scrollbar!)
     const eqCnt = EQUIP_SLOTS.filter(sl => !!saveData.equipped[sl.id]).length;
@@ -9854,11 +10081,11 @@
     if (ch.sectId) {
       const s = SECTS[ch.sectId], cnt = sc[ch.sectId] || 0;
       setBox.innerHTML = `
-        <div class="font-black text-[#4ade80]">🟢 本派套裝【${s.setName}】(${cnt} / 4 件)</div>
-        <div class="set-desc-line ${cnt >= 2 ? 'text-[#86efac] font-bold' : 'text-[#64748b]'}">【2件套】${s.set2Desc}</div>
-        <div class="set-desc-line ${cnt >= 4 ? 'text-[#fde047] font-bold' : 'text-[#64748b]'}">【4件套】${s.set4Desc}</div>`;
+        <div class="font-black text-[#4ade80]">🟢 ${s.setName} (${cnt}/4)</div>
+        <div class="set-desc-line ${cnt >= 2 ? 'text-[#86efac] font-bold' : 'text-[#64748b]'}">2件：${s.set2Desc}</div>
+        <div class="set-desc-line ${cnt >= 4 ? 'text-[#fde047] font-bold' : 'text-[#64748b]'}">4件：${s.set4Desc}</div>`;
     } else {
-      setBox.innerHTML = '<span class="text-[#94a3b8]">🟢 Lv.30 築基選流派後啟動【綠色套裝 2件／4件】共鳴！</span>';
+      setBox.innerHTML = '<span class="text-[#94a3b8]">🟢 Lv.30 選流派後啟用套裝共鳴</span>';
     }
 
     // 2. Inspector Panel
@@ -9871,7 +10098,7 @@
     const mobBackHtml = mob ? `<button id="btnInspBackMob" class="xian-btn px-2 py-0.5 text-[10.5px]">← 返回</button>` : '';
     if (!curItem) {
       insp.className = 'bg-[#141c28] border-2 border-[#6b5835] rounded-xl p-3 flex-1 flex flex-col justify-center text-center text-xs text-[#94a3b8] min-h-[150px]';
-      insp.innerHTML = '儲物袋空空如也，快去秘境斬妖或使用下方【寶光閣賭寶】獲取暗黑法寶！';
+      insp.innerHTML = '尚無裝備，可前往秘境或賭寶獲取';
     } else {
       const rd = RARITIES[curItem.rarity], slName = EQUIP_SLOTS.find(s => s.id === curItem.slot).name;
       insp.className = `min-w-0 border-2 rounded-xl ${mob ? 'p-2 gap-1.5' : 'p-3 gap-2'} flex-1 flex flex-col justify-between ${rd.css}`;
@@ -9880,12 +10107,12 @@
         insp.innerHTML = `
           <div class="space-y-1">
             <div class="flex items-center justify-between gap-1"><span class="font-black text-xs sm:text-sm truncate" style="color:${rd.color}">❓ 未鑑定・${rd.name}${slName}</span><div class="flex items-center gap-1.5 shrink-0"><span class="font-mono text-xs text-[#cbd5e1]">Lv.${curItem.ilvl}</span>${mobBackHtml}</div></div>
-            <div class="text-[11px] sm:text-xs text-[#fde047] font-bold">✨ 蘊含 ${rd.affixMin}～${rd.affixMax} 條未知詞綴 ＋ 隨機 0～2 魔核孔洞${curItem.rarity === 'legendary' ? ' ＋ 暗金傳奇特效' : curItem.rarity === 'set' ? ' ＋ 仙門套裝屬性' : ''}</div>
-            <p class="text-[10.5px] sm:text-[11px] text-[#94a3b8]">消耗靈石鑑定後即可揭露真實品名、隨機詞綴與孔洞數並進行穿戴。</p>
+            <div class="text-[11px] sm:text-xs text-[#fde047] font-bold">${rd.affixMin}-${rd.affixMax} 條詞綴 · 0-2 洞${curItem.rarity === 'legendary' ? ' · 暗金特效' : curItem.rarity === 'set' ? ' · 套裝' : ''}</div>
           </div>
-          <div class="flex gap-2 pt-1.5 border-t border-white/10">
+          <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/10">
             <button id="btnInspId" class="xian-btn xian-btn-gold flex-1 py-1.5 sm:py-2 text-xs">🔍 鑑定 (💎 ${idCost.toLocaleString()})</button>
-            <button id="btnInspSell" class="xian-btn xian-btn-crimson px-3 py-1.5 sm:py-2 text-xs">出售 (+${sellVal}💎)</button>
+            <span class="h-5 w-px bg-[#475569]"></span>
+            <button id="btnInspSell" class="xian-btn xian-btn-crimson px-3 py-1.5 sm:py-2 text-xs shrink-0">💰 售 +${sellVal}💎</button>
           </div>`;
         insp.querySelector('#btnInspId').onclick = () => identifyItem(curItem);
         insp.querySelector('#btnInspSell').onclick = () => sellBagItem(curItem.uid);
@@ -9893,7 +10120,7 @@
         const chk = canEquipItem(curItem, ch), sellVal = getSellValue(curItem);
         normalizeItemSockets(curItem);
         const legObj = curItem.legPower ? LEGENDARY_POWERS.find(l => l.id === curItem.legPower) : null;
-        const sectReqTxt = curItem.sectReq ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40 border border-[#6b5835] text-[#fde047]">${SECTS[curItem.sectReq].icon} 限定：${SECTS[curItem.sectReq].name}${curItem.slot === 'weapon' ? '／散修' : ''}</span>` : '<span class="text-[10px] text-[#94a3b8]">全流派通用</span>';
+        const sectReqTxt = curItem.sectReq ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40 border border-[#6b5835] text-[#fde047]">${SECTS[curItem.sectReq].icon}${SECTS[curItem.sectReq].name}</span>` : '<span class="text-[10px] text-[#94a3b8]">通用</span>';
         const skCount = curItem.sockets || 0;
         const skBadge = skCount > 0 ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#0c2338] border border-[#38bdf8] text-[#7dd3fc]">${formatSocketPips(curItem)} ${skCount}洞</span>` : '';
         const statBoxCls = mob ? 'bg-black/30 rounded p-1.5 grid grid-cols-2 gap-1 text-[10px]' : 'bg-black/30 rounded p-2 space-y-0.5 text-[11px]';
@@ -9913,13 +10140,13 @@
               </div>`;
             }
             return `<div class="flex items-center justify-between gap-1 text-[10px] bg-black/25 rounded px-1.5 py-0.5 border border-dashed border-[#0284c7]/60">
-              <span class="text-[#94a3b8]">◇ 孔洞 ${si + 1}：空（限${SLOT_SHORT_MAP[curItem.slot]}魔核）</span>
+              <span class="text-[#94a3b8]">◇ 空孔（${SLOT_SHORT_MAP[curItem.slot]}）</span>
               <button data-insk="${si}" class="xian-btn xian-btn-jade px-2 py-0.5 text-[9.5px] shrink-0">💠 鑲嵌</button>
             </div>`;
           }).join('');
           socketsHtml = `
             <div id="itemSocketsBox" class="bg-[#0a1929]/90 border border-[#0284c7] rounded p-1.5 space-y-1">
-              <div class="text-[10px] font-black text-[#7dd3fc]">💠 魔核孔洞（${filled}/${skCount}）</div>
+              <div class="text-[10px] font-black text-[#7dd3fc]">💠 孔洞 (${filled}/${skCount})</div>
               ${rowsHtml}
             </div>`;
         }
@@ -9935,16 +10162,16 @@
             cmpHtml = `
               <div id="itemCompareBox" class="bg-[#0e1520]/90 border ${cmp.downgrade.isDowngrade ? 'border-[#f59e0b]' : 'border-[#334155]'} rounded p-1.5 space-y-0.5">
                 <div class="flex items-center justify-between gap-1 text-[10px]">
-                  <span class="text-[#94a3b8] truncate">⚖️ 對比現穿：<b style="color:${eRd.color}">${eqCur.icon}${eqCur.name}</b> <span class="font-mono">Lv.${eqCur.ilvl}</span></span>
+                  <span class="text-[#94a3b8] truncate">⚖️ 現穿：<b style="color:${eRd.color}">${eqCur.icon}${eqCur.name}</b> <span class="font-mono">Lv.${eqCur.ilvl}</span></span>
                   <div class="flex items-center gap-1 shrink-0">
-                    ${cmp.downgrade.isDowngrade ? '<span class="px-1 rounded bg-[#78350f] text-[#fde047] font-black">⚠️降階</span>' : '<span class="px-1 rounded bg-[#14532d] text-[#86efac] font-black">可替換</span>'}
+                    ${cmp.downgrade.isDowngrade ? '<span class="px-1 rounded bg-[#78350f] text-[#fde047] font-black">⚠️降階</span>' : '<span class="px-1 rounded bg-[#14532d] text-[#86efac] font-black">可換</span>'}
                     <button id="btnOpenSideCmp" class="xian-btn xian-btn-gold px-1.5 py-0.5 text-[9.5px]">⚖️ 並列比較</button>
                   </div>
                 </div>
-                <div class="grid grid-cols-2 gap-1 text-[10px]">${deltaHtml || '<div class="col-span-full text-[#94a3b8]">屬性數值與目前裝備相同</div>'}</div>
+                <div class="grid grid-cols-2 gap-1 text-[10px]">${deltaHtml || '<div class="col-span-full text-[#94a3b8]">數值相同</div>'}</div>
               </div>`;
           } else {
-            cmpHtml = '<div id="itemCompareBox" class="rounded bg-[#0e2117] border border-[#166534] px-2 py-1 text-[10px] font-bold text-[#86efac]">✨ 此部位目前空著，穿戴即直接提升戰力</div>';
+            cmpHtml = '<div id="itemCompareBox" class="rounded bg-[#0e2117] border border-[#166534] px-2 py-1 text-[10px] font-bold text-[#86efac]">✨ 空部位（可直接穿戴）</div>';
           }
         }
         const isDown = !!(cmp && cmp.downgrade && cmp.downgrade.isDowngrade);
@@ -9957,16 +10184,16 @@
               ${Object.entries(curItem.baseStats).map(([k, v]) => `<div class="text-[#5eead4] truncate">◆ ${formatStatLine(k, v)}</div>`).join('')}
               ${curItem.affixes.map(a => `<div class="text-[#93c5fd] truncate">• ${formatStatLine(a.key, a.val)}</div>`).join('')}
               ${legObj ? `<div class="col-span-full text-[#fb923c] font-bold pt-0.5 leading-snug ${mob ? 'truncate' : ''}">🔥【${legObj.name}】${legObj.desc}</div>` : ''}
-              ${curItem.setId ? `<div class="col-span-full text-[#4ade80] font-bold pt-0.5 truncate">🟢【${SECTS[curItem.setId].setName}】2／4 件共鳴</div>` : ''}
+              ${curItem.setId ? `<div class="col-span-full text-[#4ade80] font-bold pt-0.5 truncate">🟢 ${SECTS[curItem.setId].setName}</div>` : ''}
             </div>
             ${socketsHtml}
             ${cmpHtml}
             ${!fromEquipped && !chk.ok ? `<div class="text-[10.5px] font-bold text-[#fca5a5] truncate">⚠️ ${chk.reason}</div>` : ''}
           </div>
-          <div class="flex gap-1.5 sm:gap-2 pt-1">
+          <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/10">
             ${fromEquipped
-              ? `${sameSlotBagCand ? `<button id="btnInspCmpBag" class="xian-btn xian-btn-gold px-2.5 py-1.5 sm:py-2 text-xs shrink-0">⚖️ 比較儲物袋</button>` : ''}<button id="btnInspUneq" class="xian-btn flex-1 py-1.5 sm:py-2 text-xs">卸下放入儲物袋</button>`
-              : `<button id="btnInspEq" class="xian-btn ${isDown ? 'xian-btn-gold' : 'xian-btn-jade'} flex-1 py-1.5 sm:py-2 text-xs" ${chk.ok ? '' : 'disabled'}>${isDown ? '⚠️ 換裝（較低階）' : '⚔️ 穿戴裝備'}</button><button id="btnInspSell" class="xian-btn xian-btn-crimson px-3 py-1.5 sm:py-2 text-xs">出售 (+${sellVal}💎)</button>`}
+              ? `<div class="flex items-center gap-1.5 flex-1">${sameSlotBagCand ? `<button id="btnInspCmpBag" class="xian-btn xian-btn-gold px-2.5 py-1.5 sm:py-2 text-xs shrink-0">⚖️ 比較儲物袋</button>` : ''}<button id="btnInspUneq" class="xian-btn flex-1 py-1.5 sm:py-2 text-xs">卸下</button></div>`
+              : `<button id="btnInspEq" class="xian-btn ${isDown ? 'xian-btn-gold' : 'xian-btn-jade'} flex-1 py-1.5 sm:py-2 text-xs" ${chk.ok ? '' : 'disabled'}>${isDown ? '⚠️ 換裝（較低階）' : '⚔️ 穿戴'}</button><span class="h-5 w-px bg-[#475569]"></span><button id="btnInspSell" class="xian-btn xian-btn-crimson px-3 py-1.5 sm:py-2 text-xs shrink-0">💰 售 +${sellVal}💎</button>`}
           </div>`;
         insp.querySelectorAll('button[data-insk]').forEach(b => b.onclick = () => openSocketPicker(curItem, Number(b.dataset.insk)));
         insp.querySelectorAll('button[data-unsk]').forEach(b => b.onclick = () => unsocketCoreFromItem(curItem, Number(b.dataset.unsk)));
@@ -10258,7 +10485,7 @@
   function formatTime(sec) { return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(Math.floor(sec%60)).padStart(2,'0')}`; }
   function renderHudAvatar() {
     const ch = state ? state.player : saveData.char, c = document.getElementById('hudAvatarCanvas'), c2 = c.getContext('2d');
-    c2.clearRect(0, 0, 48, 48); drawCultivator(c2, 24, 48, ch, 1, 0, 1.0, { scale: 1.48, noLev: true });
+    c2.clearRect(0, 0, 48, 48); drawCultivator(c2, 24, 52, ch, 1, 0, 1.0, { scale: 1.42, noLev: true });
   }
   function updateHotbarUI() {
     if (!state) return; const p = state.player, bar = document.getElementById('hudHotbar'); bar.innerHTML = '';
@@ -10444,6 +10671,7 @@
   document.getElementById('btnCloseCompare').onclick = closeCompareModal;
   document.getElementById('btnPetPull1').onclick = () => drawPetGacha(1);
   document.getElementById('btnPetPull10').onclick = () => drawPetGacha(10);
+  document.getElementById('btnPetShardTicket').onclick = () => exchangeShardsForTicket();
   document.getElementById('btnCloseEquipConfirm').onclick = closeEquipConfirmModal;
   document.getElementById('btnEqConfirmCancel').onclick = closeEquipConfirmModal;
   document.getElementById('btnEqConfirmProceed').onclick = () => { if (pendingDowngradeUid) equipBagItem(pendingDowngradeUid, true); };
