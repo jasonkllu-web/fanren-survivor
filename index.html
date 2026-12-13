@@ -898,7 +898,7 @@
       <button id="dockStages" class="xian-btn xian-btn-jade town-dock-btn"><span class="town-dock-ico">🌀</span><span>秘境</span></button>
       <button id="dockBag" class="xian-btn xian-btn-gold town-dock-btn"><span class="town-dock-ico">🎒</span><span>裝備</span><span id="dockUnidBadge" class="hidden badge-pulse town-dock-badge">0</span></button>
       <button id="dockCores" class="xian-btn town-dock-btn border-[#38bdf8] text-[#e0f2fe]"><span class="town-dock-ico">💠</span><span>魔核</span><span id="dockCoreCount" class="town-dock-sub text-[#7dd3fc]">0</span></button>
-      <button id="dockPets" class="xian-btn town-dock-btn border-[#10b981] text-[#a7f3d0]"><span class="town-dock-ico">🐾</span><span>靈寵</span><span id="dockPetCount" class="town-dock-sub text-[#6ee7b7]">0/40</span><span id="dockPetTicketBadge" class="hidden badge-pulse town-dock-badge" style="background:#db2777;">0</span></button>
+      <button id="dockPets" class="xian-btn town-dock-btn border-[#10b981] text-[#a7f3d0]"><span class="town-dock-ico">🐾</span><span>靈寵</span><span id="dockPetCount" class="town-dock-sub text-[#6ee7b7]">0/90</span><span id="dockPetTicketBadge" class="hidden badge-pulse town-dock-badge" style="background:#db2777;">0</span></button>
       <button id="dockTreasure" class="xian-btn town-dock-btn border-[#c084fc] text-[#f3e8ff]"><span class="town-dock-ico">🏺</span><span>法寶</span><span id="dockTreasureCount" class="town-dock-sub">0/25</span></button>
       <button id="dockStats" class="xian-btn town-dock-btn"><span class="town-dock-ico">☯️</span><span>靈根</span><span id="dockStatPtsBadge" class="hidden badge-pulse town-dock-badge">+0</span></button>
       <button id="dockAlchemy" class="xian-btn town-dock-btn"><span class="town-dock-ico">⚗️</span><span>煉丹</span></button>
@@ -1228,7 +1228,7 @@
       <div id="pauseStatsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs font-bold bg-[#141c28] p-2.5 rounded-lg border border-[#475569]"></div>
       <div>
         <div class="flex items-center justify-between mb-1">
-          <span class="text-xs font-black text-[#fde047]">本場功法</span>
+          <span id="pauseSkillsTitle" class="text-xs font-black text-[#fde047]">本場功法</span>
           <div id="pauseMobPager" class="mob-only-bar items-center gap-1.5 text-[11px]"></div>
         </div>
         <div id="pauseSkillsList" class="space-y-1 text-xs"></div>
@@ -1409,7 +1409,7 @@
   </div>
 </div>
 
-<!-- ==================== SPIRIT PETS GACHA & 40-PET CODEX MODAL ==================== -->
+<!-- ==================== SPIRIT PETS GACHA, SYNTHESIS & 90-PET CODEX MODAL ==================== -->
 <div id="petOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
   <div class="xian-window w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh] border-[#10b981]">
     <div class="xian-header px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-1.5" style="background:linear-gradient(90deg,#064e3b 0%,#047857 50%,#064e3b 100%);border-color:#10b981;">
@@ -1417,15 +1417,16 @@
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
         <span class="font-mono font-black text-[10.5px] sm:text-xs bg-[#2b1024] border border-[#f472b6] text-[#fbcfe8] px-1.5 py-0.5 rounded">🎟️ <span id="petTicketsVal">0</span></span>
         <span class="font-mono font-black text-[10.5px] sm:text-xs bg-[#241b0a] border border-[#eab308] text-[#fde047] px-1.5 py-0.5 rounded">🧩 <span id="petShardsVal">0</span></span>
-        <span id="petOwnedTag" class="font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#10b981] text-[#6ee7b7] px-1.5 py-0.5 rounded">0/40</span>
+        <span id="petOwnedTag" class="font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#10b981] text-[#6ee7b7] px-1.5 py-0.5 rounded">0/90</span>
         <button id="btnClosePet" class="xian-btn px-2 py-1 text-xs">✕</button>
       </div>
     </div>
     <div class="p-2.5 sm:p-4 xian-scroll space-y-2">
-      <!-- Mobile 3-Tab Switcher (Zero Scrollbar!) -->
-      <div id="petMobTabs" class="mob-only-bar mob-grid-3 gap-1">
+      <!-- Mobile 4-Tab Switcher (Zero Scrollbar!) -->
+      <div id="petMobTabs" class="mob-only-bar mob-grid-4 gap-1">
         <button data-pettab="gacha" class="mob-tab-btn active">🎰 召靈</button>
-        <button data-pettab="owned" class="mob-tab-btn">🐾 已擁有</button>
+        <button data-pettab="owned" class="mob-tab-btn">🐾 持有</button>
+        <button data-pettab="synth" class="mob-tab-btn">🔥 合成</button>
         <button data-pettab="codex" class="mob-tab-btn">📖 圖鑑</button>
       </div>
       <!-- Top Row: Active Pet + Gacha Altar -->
@@ -1433,27 +1434,29 @@
         <div id="petActiveBox" class="lg:col-span-5 bg-[#0c241c] border border-[#10b981] rounded-xl p-2 sm:p-2.5 flex flex-col justify-between gap-1.5"></div>
         <div id="petGachaBox" class="lg:col-span-7 bg-[#141c28] border border-[#f472b6] rounded-xl p-2 sm:p-2.5 space-y-1.5">
           <div class="flex items-center justify-between gap-1 flex-wrap text-[10px] sm:text-xs">
-            <span class="font-black text-[#fbcfe8]">🎰 召靈壇（掉券 0.4%）</span>
-            <span class="text-[9.5px] sm:text-[10.5px] font-bold text-[#94a3b8]">凡78% · 靈14% · 王6% · <b class="text-[#facc15]">真靈2%</b></span>
+            <span class="font-black text-[#fbcfe8]">🎰 召靈壇（掉券 0.04%）</span>
+            <span class="text-[9.5px] sm:text-[10.5px] font-bold text-[#94a3b8]">凡78%·靈14%·王6%·<b class="text-[#facc15]">真靈2%</b>·<b class="text-[#f472b6]">5~9階僅合成</b></span>
           </div>
           <!-- Group 1: Summon Draw Buttons -->
           <div class="grid grid-cols-2 gap-1.5">
             <button id="btnPetPull1" class="xian-btn xian-btn-jade py-1.5 text-[11px] sm:text-xs">🎟️ 單抽 (1券)</button>
             <button id="btnPetPull10" class="xian-btn xian-btn-gold py-1.5 text-[11px] sm:text-xs">✨ 十連抽 (10券)</button>
           </div>
-          <!-- Group 2: Separated Shard Exchange & Duplicate Dismantle Controls -->
-          <div class="grid grid-cols-2 gap-1.5 pt-1.5 border-t border-[#334155]">
-            <button id="btnPetShardTicket" class="xian-btn py-1 text-[10.5px] sm:text-xs border-[#eab308] text-[#fde047]">🧩 20碎換1券</button>
-            <button id="btnDismantleAllPets" class="xian-btn xian-btn-crimson py-1 text-[10.5px] sm:text-xs">♻️ 無重複可分解</button>
+          <!-- Group 2: Shard Exchange, 4-to-1 Synthesis & Duplicate Dismantle Controls -->
+          <div class="grid grid-cols-3 gap-1.5 pt-1.5 border-t border-[#334155]">
+            <button id="btnPetShardTicket" class="xian-btn py-1 text-[10px] sm:text-xs border-[#eab308] text-[#fde047]">🧩 20碎換1券</button>
+            <button id="btnSynthAllPets" class="xian-btn py-1 text-[10px] sm:text-xs border-[#f97316] text-[#fed7aa]">🔥 無可合成</button>
+            <button id="btnDismantleAllPets" class="xian-btn xian-btn-crimson py-1 text-[10px] sm:text-xs">♻️ 無重複</button>
           </div>
           <div id="petPullResultBox" class="bg-black/35 border border-[#334155] rounded-lg p-1.5 text-[10px] sm:text-[11px] text-[#94a3b8]">
-            重複靈寵可分解成 🧩 碎片，兌換指定靈寵或召靈券
+            相同稀有度 4 隻相同靈寵可往上合成 1 階（5～9 階僅限合成）；1～4 階重複可分解換碎片
           </div>
         </div>
       </div>
-      <!-- Bottom: Filterable & Paginated 40-Pet Vault / Codex -->
+      <!-- Bottom: Filterable & Paginated 90-Pet Vault / Synthesis / Codex -->
       <div id="petListSection" class="space-y-1.5">
         <div id="petFilterBar" class="flex flex-wrap items-center gap-1 text-[10px] sm:text-xs"></div>
+        <div id="petSynthBanner" class="hidden rounded-lg border border-[#f97316]/70 bg-[#261409] px-2.5 py-1.5 flex items-center justify-between gap-2 text-[10px] sm:text-xs"></div>
         <div id="petGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
         <div id="petPager" class="flex items-center justify-between gap-2 pt-0.5"></div>
       </div>
@@ -1504,6 +1507,7 @@
   // 1. CULTIVATION REALMS (凡人 -> Lv.10 煉氣 -> Lv.30 築基選六宗 -> Lv.60 結丹 -> Lv.100 元嬰)
   // =========================================================================
   const MAX_LEVEL = 100;
+  const MAX_ACTIVE_SKILLS = 4; // 關卡中主動神通技能上限（最多 4 招）
   const WAVES_PER_STAGE = 20;
   const WAVE_DURATION = 20; // Seconds per wave (2x doubled: Waves 1..19 = 380s, Wave 20 = Stage Boss!)
   const REALMS = [
@@ -1529,16 +1533,46 @@
     return Math.round(35 + rlv * 38 + Math.pow(rlv, 2.15) * 8.5);
   }
 
-  // Fresh starter skills granted at Wave 1 (Run Lv.1) based on Permanent Realm & Sect!
+  function getActiveSkillIds(p) {
+    return Object.keys((p && p.skills) || {}).filter(id => SKILLS[id] && SKILLS[id].type === 'active' && p.skills[id] > 0);
+  }
+
+  function grantBreakthroughActiveSkill(p, sid) {
+    if (!p || !sid || !SKILLS[sid]) return null;
+    if (p.skills[sid]) return null;
+    const activeIds = getActiveSkillIds(p);
+    let replaced = null;
+    if (activeIds.length >= MAX_ACTIVE_SKILLS) {
+      const sect = p.sectId ? SECTS[p.sectId] : null;
+      const sigSet = new Set(sect ? Object.values(sect.skills) : []);
+      const ranked = activeIds.slice().sort((a, b) => {
+        const pri = (id) => id === 'mortal_slash' ? 0 : id === 'qi_needles' ? 1 : (!sigSet.has(id) ? 2 : 3);
+        if (pri(a) !== pri(b)) return pri(a) - pri(b);
+        const ta = (SKILLS[a] && SKILLS[a].minTier) || 0, tb = (SKILLS[b] && SKILLS[b].minTier) || 0;
+        if (ta !== tb) return ta - tb;
+        return (p.skills[a] || 0) - (p.skills[b] || 0);
+      });
+      replaced = ranked[0];
+      if (replaced) delete p.skills[replaced];
+    }
+    p.skills[sid] = 1;
+    return replaced;
+  }
+
+  // Fresh starter skills granted at Wave 1 (Run Lv.1) based on Permanent Realm & Sect (respects MAX_ACTIVE_SKILLS = 4!)
   function getStarterSkillsForChar(ch) {
-    const sk = { mortal_slash: 1 };
-    if (!ch) return sk;
+    if (!ch) return { mortal_slash: 1 };
     const tier = ch.realmTier || 0;
     const sect = ch.sectId ? SECTS[ch.sectId] : null;
+    const sk = {};
+    if (tier >= 2 && sect) {
+      sk[sect.skills.zhuji] = 1;
+      if (tier >= 3) sk[sect.skills.jiedan] = 1;
+      if (tier >= 4) sk[sect.skills.yuanying] = 1;
+      return sk;
+    }
+    sk.mortal_slash = 1;
     if (tier >= 1) sk.qi_needles = 1;
-    if (tier >= 2 && sect) sk[sect.skills.zhuji] = 1;
-    if (tier >= 3 && sect) sk[sect.skills.jiedan] = 1;
-    if (tier >= 4 && sect) sk[sect.skills.yuanying] = 1;
     return sk;
   }
 
@@ -1991,8 +2025,19 @@
     set:       [0.20, 0.50, 0.30],
     legendary: [0.15, 0.50, 0.35],
   };
-  function rollSockets(rarity = 'common') {
-    const probs = SOCKET_RATES[rarity] || SOCKET_RATES.common;
+  function rollSockets(rarity = 'common', stageId = 1) {
+    const base = SOCKET_RATES[rarity] || SOCKET_RATES.common;
+    const t = Math.max(0, Math.min(1, ((stageId || 1) - 1) / 19));
+    // Higher stages grant up to +15% 2-socket chance (drawn from 0-socket first, then 1-socket)
+    const add2 = t * 0.15;
+    let p0 = base[0], p1 = base[1], p2 = base[2];
+    const from0 = Math.min(p0 * 0.75, add2);
+    p0 -= from0;
+    const rem = add2 - from0;
+    const from1 = Math.min(p1 * 0.60, rem);
+    p1 -= from1;
+    p2 += from0 + from1;
+    const probs = [p0, p1, p2];
     let r = Math.random();
     for (let s = 0; s < probs.length; s++) { r -= probs[s]; if (r <= 0) return s; }
     return 0;
@@ -2348,7 +2393,7 @@
     }
 
     const legPower = (rarity === 'legendary' && !pre30Tpl) ? LEGENDARY_POWERS[Math.floor(Math.random() * LEGENDARY_POWERS.length)].id : null;
-    const sockets = rollSockets(rarity);
+    const sockets = rollSockets(rarity, (opts && opts.stageId) ? opts.stageId : 1);
 
     return {
       uid: `itm_${Date.now().toString(36)}_${nextItemUid++}_${Math.floor(Math.random()*999)}`,
@@ -2520,12 +2565,12 @@
   };
 
   function getLevelSuppression(lv, recLv) {
+    // 移除等級壓制懲罰：改由怪物強度決定能否推關，玩家可憑裝備、魔核與操作自由越級挑戰！
     const gap = recLv - lv;
-    if (gap < 3) return { active: false, gap, outMult: 1, inMult: 1, dodgePen: 0 };
-    return { active: true, gap, outMult: Math.max(0.20, Math.pow(0.88, gap - 2)), inMult: 1 + (gap - 2) * 0.16, dodgePen: Math.min(0.40, (gap - 2) * 0.03) };
+    return { active: false, gap, outMult: 1, inMult: 1, dodgePen: 0 };
   }
 
-  // Hard Level & Realm Gate for every map: player MUST clear prior stage + grind to stage.recLv + complete realm breakthrough!
+  // Progression Gate: clear prior stage to unlock the next immediately (NO hard level/realm wall — farm earlier stages when monsters out-stat you!)
   function getStageReqRealmTier(recLv) {
     if (recLv >= 100) return 4;
     if (recLv >= 60) return 3;
@@ -2535,29 +2580,15 @@
   }
   function getStageLockState(stg, ch = saveData.char) {
     const lv = (ch && ch.level) || 1;
-    const tier = (ch && ch.realmTier) || 0;
     const prevOk = stg.id <= saveData.unlockedStage;
+    const ok = prevOk;
     const lvOk = lv >= stg.recLv;
     const reqTier = getStageReqRealmTier(stg.recLv);
-    const needSect = reqTier >= 2 && !(ch && ch.sectId);
-    const realmOk = tier >= reqTier && !needSect;
-    const ok = prevOk && lvOk && realmOk;
     const lvNeed = Math.max(0, stg.recLv - lv);
     const reqRealmName = REALMS[reqTier] ? REALMS[reqTier].name : '凡人境';
-    let reason = '', shortBtn = '';
-    if (!prevOk) {
-      reason = `請先通關第 ${stg.id - 1} 秘境【${STAGES[stg.id - 2].name}】！`;
-      shortBtn = '🔒 需破前境';
-    } else if (!lvOk) {
-      reason = `須先練等至永久境界 Lv.${stg.recLv}（目前 Lv.${lv}，尚差 ${lvNeed} 等）方可踏入【${stg.name}】！`;
-      shortBtn = `🔒 需 Lv.${stg.recLv}（差${lvNeed}等）`;
-    } else if (!realmOk) {
-      reason = needSect
-        ? `須先完成【${reqRealmName}】突破並拜入六大修仙宗門，方可踏入【${stg.name}】！`
-        : `須先突破至【${reqRealmName}】境界，方可踏入【${stg.name}】！`;
-      shortBtn = `🔒 需突破${REALMS[reqTier].short}`;
-    }
-    return { ok, prevOk, lvOk, realmOk, reqTier, reqRealmName, lvNeed, reason, shortBtn };
+    const reason = prevOk ? '' : `請先通關第 ${stg.id - 1} 秘境【${STAGES[stg.id - 2].name}】！`;
+    const shortBtn = prevOk ? '' : '🔒 需破前境';
+    return { ok, prevOk, lvOk, realmOk: true, reqTier, reqRealmName, lvNeed, reason, shortBtn };
   }
 
   // =========================================================================
@@ -2863,52 +2894,110 @@
   }
 
   // =========================================================================
-  // 6D. 40 SPIRIT PETS (10 FAMILIES x 4 TIERS — HALVED RATES + SHARD DISMANTLE!)
+  // 6D. 90 SPIRIT PETS (10 FAMILIES x 9 TIERS — 0.04% TICKET DROP + 4-TO-1 SYNTHESIS FOR T5..T9!)
   // =========================================================================
-  const PET_TICKET_DROP_RATE = 0.004; // 0.4% per monster kill (halved from 0.8%)
-  const PET_SHARD_TICKET_COST = 20;   // 20 靈寵碎片 -> 1 張召靈券
+  const PET_TICKET_DROP_RATE = 0.0004; // 0.04% per monster kill (-90% from 0.4%; Nemesis 1.5x = 0.06%)
+  const PET_SHARD_TICKET_COST = 20;    // 20 靈寵碎片 -> 1 張召靈券
+  const PET_GACHA_MAX_TIER = 4;        // Tiers 1..4 obtainable via gacha & shard craft; Tiers 5..9 SYNTHESIS ONLY!
+  const PET_SYNTH_COST = 4;            // 相同稀有度 4 隻相同靈寵 -> 合成高 1 階同系靈寵
   const PET_TIERS = [
     null,
-    { tier:1, name:'凡獸級', short:'凡獸', color:'#60a5fa', border:'#3b82f6', bg:'linear-gradient(160deg,#182842 0%,#101929 100%)', weight:0.78, dupShards:5,   craftCost:25,  lootRad:330, scale:0.95 },
-    { tier:2, name:'靈獸級', short:'靈獸', color:'#c084fc', border:'#a855f7', bg:'linear-gradient(160deg,#2a1842 0%,#171026 100%)', weight:0.14, dupShards:15,  craftCost:75,  lootRad:390, scale:1.06 },
-    { tier:3, name:'妖王級', short:'妖王', color:'#fb923c', border:'#f97316', bg:'linear-gradient(160deg,#3d2010 0%,#21120a 100%)', weight:0.06, dupShards:45,  craftCost:200, lootRad:455, scale:1.18 },
-    { tier:4, name:'真靈級', short:'真靈', color:'#facc15', border:'#eab308', bg:'linear-gradient(160deg,#47230d 0%,#260e0e 100%)', weight:0.02, dupShards:120, craftCost:500, lootRad:520, scale:1.30 },
+    { tier:1, name:'凡獸級', short:'凡獸', badge:'🔵', color:'#60a5fa', border:'#3b82f6', bg:'linear-gradient(160deg,#182842 0%,#101929 100%)', weight:0.78, dupShards:5,     craftCost:25,   synthOnly:false, lootRad:330, scale:0.95 },
+    { tier:2, name:'靈獸級', short:'靈獸', badge:'🟣', color:'#c084fc', border:'#a855f7', bg:'linear-gradient(160deg,#2a1842 0%,#171026 100%)', weight:0.14, dupShards:15,    craftCost:75,   synthOnly:false, lootRad:390, scale:1.06 },
+    { tier:3, name:'妖王級', short:'妖王', badge:'🟠', color:'#fb923c', border:'#f97316', bg:'linear-gradient(160deg,#3d2010 0%,#21120a 100%)', weight:0.06, dupShards:45,    craftCost:200,  synthOnly:false, lootRad:455, scale:1.18 },
+    { tier:4, name:'真靈級', short:'真靈', badge:'👑', color:'#facc15', border:'#eab308', bg:'linear-gradient(160deg,#47230d 0%,#260e0e 100%)', weight:0.02, dupShards:120,   craftCost:500,  synthOnly:false, lootRad:520, scale:1.30 },
+    { tier:5, name:'聖獸級', short:'聖獸', badge:'🔴', color:'#fb7185', border:'#e11d48', bg:'linear-gradient(160deg,#4c0d1f 0%,#260812 100%)', weight:0,    dupShards:360,   craftCost:null, synthOnly:true,  lootRad:575, scale:1.36 },
+    { tier:6, name:'仙獸級', short:'仙獸', badge:'💠', color:'#2dd4bf', border:'#14b8a6', bg:'linear-gradient(160deg,#0b3b38 0%,#071f1e 100%)', weight:0,    dupShards:1080,  craftCost:null, synthOnly:true,  lootRad:630, scale:1.42 },
+    { tier:7, name:'神獸級', short:'神獸', badge:'🔮', color:'#e879f9', border:'#d946ef', bg:'linear-gradient(160deg,#441054 0%,#1f0829 100%)', weight:0,    dupShards:3200,  craftCost:null, synthOnly:true,  lootRad:690, scale:1.48 },
+    { tier:8, name:'太古級', short:'太古', badge:'🌟', color:'#fef08a', border:'#f59e0b', bg:'linear-gradient(160deg,#523608 0%,#241506 100%)', weight:0,    dupShards:9600,  craftCost:null, synthOnly:true,  lootRad:755, scale:1.54 },
+    { tier:9, name:'鴻蒙級', short:'鴻蒙', badge:'🌈', color:'#67e8f9', border:'#f472b6', bg:'linear-gradient(135deg,#3b0764 0%,#164e63 50%,#4c0519 100%)', weight:0, dupShards:28000, craftCost:null, synthOnly:true, lootRad:830, scale:1.62 },
   ];
+  const MAX_PET_TIER = PET_TIERS.length - 1;
   const PET_FAMILIES = [
-    { id:'sword_bird',    name:'劍禽系', sect:'sword',    sectLabel:'⚔️青元劍宗', shape:'bird',   color:'#38bdf8', accent:'#fde047', icons:['🐦','🦅','🪶','🦚'],
-      names:['青羽靈雀','疾風劍鷹','裂空金鵬','太虛青鸞'],
-      tiers:[{ rangedPct:0.03, critRate:0.01 }, { rangedPct:0.06, critRate:0.02 }, { rangedPct:0.09, critRate:0.03 }, { rangedPct:0.13, critRate:0.05 }] },
-    { id:'blood_beast',   name:'血煞獸系', sect:'blade',  sectLabel:'🔪血焰刀門', shape:'beast',  color:'#ef4444', accent:'#fb923c', icons:['🐺','🦁','🐯','🔥'],
-      names:['赤鬃狂狼','烈焰血獅','修羅魔虎','九幽窮奇'],
-      tiers:[{ meleePct:0.03, hpPct:0.03 }, { meleePct:0.06, hpPct:0.06 }, { meleePct:0.09, hpPct:0.10 }, { meleePct:0.13, hpPct:0.14 }] },
-    { id:'xuanwu_tank',   name:'玄甲系', sect:'artifact', sectLabel:'🏮法寶閣',   shape:'turtle', color:'#eab308', accent:'#5eead4', icons:['🐢','🦏','🐘','🛡️'],
-      names:['靈甲石龜','玄鐵靈犀','鎮山巨象','太古玄武'],
-      tiers:[{ hpPct:0.04, dmgReduce:0.01 }, { hpPct:0.07, dmgReduce:0.02 }, { hpPct:0.11, dmgReduce:0.03 }, { hpPct:0.15, dmgReduce:0.05 }] },
-    { id:'thunder_fox',   name:'雷狐系', sect:'talisman', sectLabel:'📜天符門',   shape:'fox',    color:'#818cf8', accent:'#fde047', icons:['🦊','⚡','🌩️','✨'],
-      names:['赤焰小狐','紫電靈狐','九霄雷貂','九尾天狐'],
-      tiers:[{ magicPct:0.03, cdr:0.01 }, { magicPct:0.06, cdr:0.02 }, { magicPct:0.09, cdr:0.04 }, { magicPct:0.13, cdr:0.06 }] },
-    { id:'spirit_bug',    name:'奇蟲系', sect:'spirit',   sectLabel:'🪲靈獸山',   shape:'bug',    color:'#10b981', accent:'#fde68a', icons:['🐝','🐛','🪲','🦋'],
-      names:['噬靈金蜂','銀翼冰蠶','金甲母蟲','噬金蟲王'],
-      tiers:[{ rangedPct:0.03, speedPct:0.02 }, { rangedPct:0.06, speedPct:0.04 }, { rangedPct:0.09, speedPct:0.07 }, { rangedPct:0.13, speedPct:0.10 }] },
-    { id:'nether_bat',    name:'幽冥系', sect:'ghost',    sectLabel:'☠️鬼靈門',   shape:'bat',    color:'#a855f7', accent:'#f472b6', icons:['🐦‍⬛','🦇','🐺','👻'],
-      names:['陰煞鬼鴉','碧磷幽蝠','血影魔狼','冥河饕餮'],
-      tiers:[{ magicPct:0.03, dodge:0.01 }, { magicPct:0.06, dodge:0.02 }, { magicPct:0.09, dodge:0.03 }, { magicPct:0.13, dodge:0.05 }] },
-    { id:'chaos_ape',     name:'混元系', sect:'rogue',    sectLabel:'☯️散修通用', shape:'ape',    color:'#14b8a6', accent:'#fde047', icons:['🐒','🦍','🦧','👹'],
-      names:['山林靈猿','白眉通臂猿','啼魂獸幼體','刑天啼魂獸'],
-      tiers:[{ atkPct:0.02, critMult:0.04 }, { atkPct:0.04, critMult:0.08 }, { atkPct:0.07, critMult:0.13 }, { atkPct:0.10, critMult:0.18 }] },
-    { id:'dragon_slayer', name:'蛟龍系', sect:null,       sectLabel:'👑全派打王', shape:'dragon', color:'#f59e0b', accent:'#fef08a', icons:['🦎','🐍','🐉','🐲'],
-      names:['青鱗小蛟','黑煞獨角蛟','翻海金龍','應龍法相'],
-      tiers:[{ bossPct:0.04, atkPct:0.01 }, { bossPct:0.07, atkPct:0.03 }, { bossPct:0.11, atkPct:0.05 }, { bossPct:0.16, atkPct:0.08 }] },
-    { id:'fortune_rat',   name:'尋寶系', sect:null,       sectLabel:'💎打寶靈石', shape:'rat',    color:'#facc15', accent:'#5eead4', icons:['🐹','🐱','🦁','🦄'],
-      names:['尋靈白鼠','聚寶靈貓','吞金貔貅','招財麒麟'],
-      tiers:[{ dropPct:0.04, stonePct:0.05 }, { dropPct:0.08, stonePct:0.10 }, { dropPct:0.13, stonePct:0.16 }, { dropPct:0.20, stonePct:0.24 }] },
-    { id:'jade_deer',     name:'仙靈系', sect:null,       sectLabel:'🌿範圍輔助', shape:'deer',   color:'#34d399', accent:'#fef08a', icons:['🦌','🦢','🕊️','🐦‍🔥'],
-      names:['碧玉靈鹿','雲霧靈鶴','蓬萊靈鳳','九色天鳳'],
-      tiers:[{ aoePct:0.03, speedPct:0.02 }, { aoePct:0.06, speedPct:0.04, cdr:0.01 }, { aoePct:0.10, speedPct:0.06, cdr:0.02 }, { aoePct:0.14, speedPct:0.09, cdr:0.04 }] },
+    { id:'sword_bird',    name:'劍禽系', sect:'sword',    sectLabel:'⚔️青元劍宗', shape:'bird',   color:'#38bdf8', accent:'#fde047',
+      icons:['🐦','🦅','🪶','🦚','🦢','🕊️','🐦‍🔥','⚡','🌈'],
+      names:['青羽靈雀','疾風劍鷹','裂空金鵬','太虛青鸞','九霄劍鳳','玄穹仙鶴','太清神鸞','太古金翅大鵬','鴻蒙青元祖鳳'],
+      tiers:[
+        { rangedPct:0.03, critRate:0.01 }, { rangedPct:0.06, critRate:0.02 }, { rangedPct:0.09, critRate:0.03 }, { rangedPct:0.13, critRate:0.05 },
+        { rangedPct:0.18, critRate:0.07 }, { rangedPct:0.24, critRate:0.09, critMult:0.08 }, { rangedPct:0.31, critRate:0.12, critMult:0.16 },
+        { rangedPct:0.40, critRate:0.15, critMult:0.26 }, { rangedPct:0.52, critRate:0.20, critMult:0.40 },
+      ] },
+    { id:'blood_beast',   name:'血煞獸系', sect:'blade',  sectLabel:'🔪血焰刀門', shape:'beast',  color:'#ef4444', accent:'#fb923c',
+      icons:['🐺','🦁','🐯','🔥','🩸','👹','🌋','☄️','👑'],
+      names:['赤鬃狂狼','烈焰血獅','修羅魔虎','九幽窮奇','赤血聖獅','焚天仙虎','煉獄神猊','太古血煞獓狠','鴻蒙修羅始獸'],
+      tiers:[
+        { meleePct:0.03, hpPct:0.03 }, { meleePct:0.06, hpPct:0.06 }, { meleePct:0.09, hpPct:0.10 }, { meleePct:0.13, hpPct:0.14 },
+        { meleePct:0.18, hpPct:0.19 }, { meleePct:0.24, hpPct:0.25, critMult:0.08 }, { meleePct:0.31, hpPct:0.32, critMult:0.16 },
+        { meleePct:0.40, hpPct:0.40, critMult:0.26 }, { meleePct:0.52, hpPct:0.50, critMult:0.40 },
+      ] },
+    { id:'xuanwu_tank',   name:'玄甲系', sect:'artifact', sectLabel:'🏮法寶閣',   shape:'turtle', color:'#eab308', accent:'#5eead4',
+      icons:['🐢','🦏','🐘','🛡️','🪨','🏯','🔱','💠','🌌'],
+      names:['靈甲石龜','玄鐵靈犀','鎮山巨象','太古玄武','玄黃聖龜','鎮海仙鰲','穹蒼神武','太古霸下靈尊','鴻蒙不滅玄武'],
+      tiers:[
+        { hpPct:0.04, dmgReduce:0.01 }, { hpPct:0.07, dmgReduce:0.02 }, { hpPct:0.11, dmgReduce:0.03 }, { hpPct:0.15, dmgReduce:0.05 },
+        { hpPct:0.20, dmgReduce:0.07 }, { hpPct:0.26, dmgReduce:0.09, aoePct:0.06 }, { hpPct:0.33, dmgReduce:0.12, aoePct:0.12 },
+        { hpPct:0.42, dmgReduce:0.15, aoePct:0.18 }, { hpPct:0.54, dmgReduce:0.20, aoePct:0.26 },
+      ] },
+    { id:'thunder_fox',   name:'雷狐系', sect:'talisman', sectLabel:'📜天符門',   shape:'fox',    color:'#818cf8', accent:'#fde047',
+      icons:['🦊','⚡','🌩️','✨','🔮','💫','⛈️','🌟','🌈'],
+      names:['赤焰小狐','紫電靈狐','九霄雷貂','九尾天狐','紫霄聖狐','太清仙狐','九天雷神狐','太古青丘妖祖','鴻蒙混沌天狐'],
+      tiers:[
+        { magicPct:0.03, cdr:0.01 }, { magicPct:0.06, cdr:0.02 }, { magicPct:0.09, cdr:0.04 }, { magicPct:0.13, cdr:0.06 },
+        { magicPct:0.18, cdr:0.08 }, { magicPct:0.24, cdr:0.10, aoePct:0.06 }, { magicPct:0.31, cdr:0.13, aoePct:0.12 },
+        { magicPct:0.40, cdr:0.16, aoePct:0.18 }, { magicPct:0.52, cdr:0.20, aoePct:0.26 },
+      ] },
+    { id:'spirit_bug',    name:'奇蟲系', sect:'spirit',   sectLabel:'🪲靈獸山',   shape:'bug',    color:'#10b981', accent:'#fde68a',
+      icons:['🐝','🐛','🪲','🦋','🦗','🦂','🕷️','👑','🌟'],
+      names:['噬靈金蜂','銀翼冰蠶','金甲母蟲','噬金蟲王','六翼霜蜈','金噬聖蟲','萬蟲仙母','太古噬金神王','鴻蒙荒古蟲祖'],
+      tiers:[
+        { rangedPct:0.03, speedPct:0.02 }, { rangedPct:0.06, speedPct:0.04 }, { rangedPct:0.09, speedPct:0.07 }, { rangedPct:0.13, speedPct:0.10 },
+        { rangedPct:0.18, speedPct:0.13 }, { rangedPct:0.24, speedPct:0.16, atkPct:0.05 }, { rangedPct:0.31, speedPct:0.20, atkPct:0.10 },
+        { rangedPct:0.40, speedPct:0.24, atkPct:0.16 }, { rangedPct:0.52, speedPct:0.30, atkPct:0.24 },
+      ] },
+    { id:'nether_bat',    name:'幽冥系', sect:'ghost',    sectLabel:'☠️鬼靈門',   shape:'bat',    color:'#a855f7', accent:'#f472b6',
+      icons:['🐦‍⬛','🦇','🐺','👻','💀','☠️','🌑','🔮','🌌'],
+      names:['陰煞鬼鴉','碧磷幽蝠','血影魔狼','冥河饕餮','幽冥聖蝠','黃泉仙鷂','羅剎神饕','太古冥獄魔祖','鴻蒙噬魂冥尊'],
+      tiers:[
+        { magicPct:0.03, dodge:0.01 }, { magicPct:0.06, dodge:0.02 }, { magicPct:0.09, dodge:0.03 }, { magicPct:0.13, dodge:0.05 },
+        { magicPct:0.18, dodge:0.07 }, { magicPct:0.24, dodge:0.09, critMult:0.08 }, { magicPct:0.31, dodge:0.11, critMult:0.16 },
+        { magicPct:0.40, dodge:0.14, critMult:0.26 }, { magicPct:0.52, dodge:0.18, critMult:0.40 },
+      ] },
+    { id:'chaos_ape',     name:'混元系', sect:'rogue',    sectLabel:'☯️散修通用', shape:'ape',    color:'#14b8a6', accent:'#fde047',
+      icons:['🐒','🦍','🦧','👹','👺','⚡','🔥','🔱','☯️'],
+      names:['山林靈猿','白眉通臂猿','啼魂獸幼體','刑天啼魂獸','山嶽聖猿','通天仙猿','混元神魔猿','太古巨猿法相','鴻蒙混沌啼魂'],
+      tiers:[
+        { atkPct:0.02, critMult:0.04 }, { atkPct:0.04, critMult:0.08 }, { atkPct:0.07, critMult:0.13 }, { atkPct:0.10, critMult:0.18 },
+        { atkPct:0.14, critMult:0.24 }, { atkPct:0.19, critMult:0.31, critRate:0.03 }, { atkPct:0.25, critMult:0.40, critRate:0.06 },
+        { atkPct:0.33, critMult:0.50, critRate:0.10 }, { atkPct:0.44, critMult:0.65, critRate:0.15 },
+      ] },
+    { id:'dragon_slayer', name:'蛟龍系', sect:null,       sectLabel:'👑全派打王', shape:'dragon', color:'#f59e0b', accent:'#fef08a',
+      icons:['🦎','🐍','🐉','🐲','⚡','🌊','🔥','👑','🌈'],
+      names:['青鱗小蛟','黑煞獨角蛟','翻海金龍','應龍法相','九霄聖龍','太虛仙龍','五爪金神龍','太古燭陰祖龍','鴻蒙萬龍之祖'],
+      tiers:[
+        { bossPct:0.04, atkPct:0.01 }, { bossPct:0.07, atkPct:0.03 }, { bossPct:0.11, atkPct:0.05 }, { bossPct:0.16, atkPct:0.08 },
+        { bossPct:0.22, atkPct:0.11 }, { bossPct:0.29, atkPct:0.15, critRate:0.03 }, { bossPct:0.38, atkPct:0.20, critRate:0.06 },
+        { bossPct:0.48, atkPct:0.26, critRate:0.10 }, { bossPct:0.62, atkPct:0.35, critRate:0.15 },
+      ] },
+    { id:'fortune_rat',   name:'尋寶系', sect:null,       sectLabel:'💎打寶靈石', shape:'rat',    color:'#facc15', accent:'#5eead4',
+      icons:['🐹','🐱','🦁','🦄','💎','🪙','✨','👑','🌟'],
+      names:['尋靈白鼠','聚寶靈貓','吞金貔貅','招財麒麟','墨玉聖麒麟','天寶仙貅','聚運神瑞獸','太古造化金麟','鴻蒙天運玄獸'],
+      tiers:[
+        { dropPct:0.04, stonePct:0.05 }, { dropPct:0.08, stonePct:0.10 }, { dropPct:0.13, stonePct:0.16 }, { dropPct:0.20, stonePct:0.24 },
+        { dropPct:0.28, stonePct:0.34 }, { dropPct:0.38, stonePct:0.46, expPct:0.06 }, { dropPct:0.50, stonePct:0.60, expPct:0.12 },
+        { dropPct:0.65, stonePct:0.78, expPct:0.18 }, { dropPct:0.85, stonePct:1.00, expPct:0.26 },
+      ] },
+    { id:'jade_deer',     name:'仙靈系', sect:null,       sectLabel:'🌿範圍輔助', shape:'deer',   color:'#34d399', accent:'#fef08a',
+      icons:['🦌','🦢','🕊️','🐦‍🔥','🌿','✨','🌸','🌟','🌈'],
+      names:['碧玉靈鹿','雲霧靈鶴','蓬萊靈鳳','九色天鳳','青冥聖鹿','瑤池仙鳳','九天玄神鳳','太古萬靈聖祖','鴻蒙造化仙鳳'],
+      tiers:[
+        { aoePct:0.03, speedPct:0.02 }, { aoePct:0.06, speedPct:0.04, cdr:0.01 }, { aoePct:0.10, speedPct:0.06, cdr:0.02 }, { aoePct:0.14, speedPct:0.09, cdr:0.04 },
+        { aoePct:0.19, speedPct:0.12, cdr:0.06 }, { aoePct:0.25, speedPct:0.15, cdr:0.08 }, { aoePct:0.32, speedPct:0.19, cdr:0.10 },
+        { aoePct:0.40, speedPct:0.23, cdr:0.13 }, { aoePct:0.50, speedPct:0.28, cdr:0.16 },
+      ] },
   ];
   const PETS = [];
   for (const fam of PET_FAMILIES) {
-    for (let ti = 0; ti < 4; ti++) {
+    for (let ti = 0; ti < MAX_PET_TIER; ti++) {
       const tier = ti + 1;
       PETS.push({
         id: `${fam.id}_t${tier}`,
@@ -2941,7 +3030,7 @@
   }
   function rollSinglePetTier() {
     let r = Math.random();
-    for (let t = 1; t <= 4; t++) { r -= PET_TIERS[t].weight; if (r <= 0) return t; }
+    for (let t = 1; t <= PET_GACHA_MAX_TIER; t++) { r -= PET_TIERS[t].weight; if (r <= 0) return t; }
     return 1;
   }
   function rollSinglePet() {
@@ -3019,7 +3108,7 @@
       equipped: { weapon: null, armor: null, helm: null, boots: null, ring: null, amulet: null },
       bag: [],
       cores: {},              // { [coreId]: [t1Qty, t2Qty, t3Qty] }
-      petTickets: 0,          // 靈寵召靈券 (0.4% monster drop!)
+      petTickets: 0,          // 靈寵召靈券 (0.04% monster drop!)
       petShards: 0,           // 靈寵碎片（重複靈寵分解獲得，可兌換靈寵或召靈券）
       pets: {},               // { [petId]: pullCount }
       equippedPet: null,      // active petId (auto-loots & grants % buffs!)
@@ -5121,7 +5210,7 @@
   }
 
   // =========================================================================
-  // 9B. SPIRIT PET RENDERER (10 FAMILIES x 4 TIERS — FLOATING AUTO-LOOT COMPANION!)
+  // 9B. SPIRIT PET RENDERER (10 FAMILIES x 9 TIERS — FLOATING AUTO-LOOT COMPANION!)
   // =========================================================================
   function drawSpiritPet(ctx, x, y, pet, time, dir = 1) {
     if (!pet) return;
@@ -5134,14 +5223,21 @@
     ctx.beginPath(); ctx.ellipse(0, 12, 10 * sc, 3.6 * sc, 0, 0, Math.PI * 2); ctx.fill();
     if (pet.tier >= 2) {
       ctx.save(); ctx.translate(0, 11); ctx.scale(1, 0.42); ctx.rotate(time * (pet.tier >= 4 ? 2.4 : 1.3));
-      ctx.strokeStyle = tDef.color; ctx.lineWidth = pet.tier >= 4 ? 1.8 : 1.2;
-      ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.arc(0, 0, (12 + pet.tier * 2) * sc, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = pet.tier >= 9 ? `hsl(${(time * 120) % 360}, 95%, 72%)` : tDef.color;
+      ctx.lineWidth = pet.tier >= 5 ? 2.2 : (pet.tier >= 4 ? 1.8 : 1.2);
+      ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.arc(0, 0, (12 + Math.min(pet.tier, 6) * 2) * sc, 0, Math.PI * 2); ctx.stroke();
+      if (pet.tier >= 5) {
+        ctx.rotate(-time * 3.2);
+        ctx.strokeStyle = pet.tier >= 9 ? '#f472b6' : '#fde047';
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.arc(0, 0, (16 + Math.min(pet.tier - 4, 5) * 1.4) * sc, 0, Math.PI * 2); ctx.stroke();
+      }
       ctx.setLineDash([]); ctx.restore();
     }
     ctx.translate(0, bob);
-    const ag = ctx.createRadialGradient(0, -2, 2, 0, -2, 16 * sc);
-    ag.addColorStop(0, tDef.color + (pet.tier >= 4 ? '78' : '42')); ag.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(0, -2, 16 * sc, 0, Math.PI * 2); ctx.fill();
+    const ag = ctx.createRadialGradient(0, -2, 2, 0, -2, (pet.tier >= 7 ? 21 : 16) * sc);
+    ag.addColorStop(0, tDef.color + (pet.tier >= 5 ? '94' : (pet.tier >= 4 ? '78' : '42'))); ag.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(0, -2, (pet.tier >= 7 ? 21 : 16) * sc, 0, Math.PI * 2); ctx.fill();
 
     ctx.save(); ctx.scale(dir * sc, sc);
     const col = pet.color, acc = pet.accent || '#fde047';
@@ -5193,9 +5289,17 @@
       ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(7.4, -3.8, 1.2, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
+    if (pet.tier >= 7) {
+      const orbCnt = pet.tier >= 9 ? 4 : (pet.tier >= 8 ? 3 : 2);
+      for (let oi = 0; oi < orbCnt; oi++) {
+        const oa = time * 3.4 + (oi / orbCnt) * Math.PI * 2;
+        ctx.fillStyle = pet.tier >= 9 ? `hsl(${(time * 160 + oi * 90) % 360}, 95%, 75%)` : tDef.color;
+        ctx.beginPath(); ctx.arc(Math.cos(oa) * 14 * sc, -2 + Math.sin(oa) * 8 * sc, 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
     if (pet.tier >= 4) {
-      ctx.fillStyle = '#fde047';
-      ctx.beginPath(); ctx.arc(0, -14 * sc, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = pet.tier >= 9 ? '#67e8f9' : (pet.tier >= 5 ? tDef.color : '#fde047');
+      ctx.beginPath(); ctx.arc(0, -14 * sc, pet.tier >= 7 ? 2.8 : 2.2, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
   }
@@ -5838,7 +5942,7 @@
     for (const sl of EQUIP_SLOTS) {
       const it = saveData.equipped[sl.id];
       if (!it || !it.identified) continue;
-      if (it.slot === 'weapon' && p.sectId && (it.sectReq === p.sectId || p.sectId === 'rogue')) weaponAffinityBonus = 0.25; // +25% 本命兵器契合（散修百兵皆通）!
+      if (it.slot === 'weapon' && p.sectId && (it.sectReq === p.sectId || p.sectId === 'rogue')) weaponAffinityBonus = 0.12; // +12% 本命兵器契合（散修百兵皆通）!
       for (const [k, v] of Object.entries(it.baseStats || {})) if (k in gSum) gSum[k] += v;
       for (const af of (it.affixes || [])) if (af.key in gSum) gSum[af.key] += af.val;
       if (it.legPower) legPowers.add(it.legPower);
@@ -6113,11 +6217,11 @@
       sfx.breakthrough();
       showZoneToast(`🌈 逆天機緣！爆出通天法寶【${tr.icon} ${tr.name}】！`, '快循著紫金仙光拾取，按 [T] 開啟通天法寶閣溫養祭煉！');
     }
-    // FIXED 0.8% DROP RATE FOR SPIRIT PET GACHA TICKETS (1.5x = 1.2% on Nemesis!)
+    // FIXED 0.04% DROP RATE FOR SPIRIT PET GACHA TICKETS (-90% from 0.4%; 1.5x = 0.06% on Nemesis!)
     if (Math.random() < (e.isNemesis ? PET_TICKET_DROP_RATE * 1.5 : PET_TICKET_DROP_RATE)) {
       state.pickups.push({ kind: 'pet_ticket', x: e.x - 12, y: e.y + 12 });
       sfx.gem();
-      if (e.isBoss || e.isMiniBoss) showZoneToast('🎟️ 靈寵召靈券掉落！', '拾取後至主城找「柳玉・靈獸齋」抽取 40 種靈寵！');
+      if (e.isBoss || e.isMiniBoss) showZoneToast('🎟️ 靈寵召靈券掉落！', '拾取後至主城找「柳玉・靈獸齋」召靈與 4 合 1 合成！');
     }
 
     // Equip Drops (Yellow+ halved; stage-scaled rarity weights + Player Level ±10 ilvl!) & Monster Core Drops (halved -> 25% of equip rate!)
@@ -6128,7 +6232,7 @@
       eqDropChance = Math.min(0.95, 0.72 * p.lootMult);
       coreDropChance = eqDropChance * 0.25;
       if (Math.random() < eqDropChance) {
-        const item = generateItem(rollDropItemLevel(p.level, 'boss'), rollLootRarity('boss', stgId, p.level), null, null, { playerLv: p.level });
+        const item = generateItem(rollDropItemLevel(p.level, 'boss'), rollLootRarity('boss', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
         state.pickups.push({ kind: 'loot', item, x: e.x + 18, y: e.y - 14 });
         sfx.loot(true);
         showZoneToast(`🎁 首領爆寶！【${e.name}】掉落 Lv.${item.ilvl} 未鑑定裝備！`, '把握 10 秒撿寶時間拾取，回天南坊市鑑定！');
@@ -6140,12 +6244,12 @@
       coreDropChance = miniEq * 0.25 * 1.5;
       let droppedCnt = 0;
       if (Math.random() < miniEq) {
-        const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level), null, null, { playerLv: p.level });
+        const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
         state.pickups.push({ kind: 'loot', item, x: e.x + 16, y: e.y - 10 });
         droppedCnt++;
       }
       if (Math.random() < miniEq * 0.5) {
-        const item2 = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level), null, null, { playerLv: p.level });
+        const item2 = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
         state.pickups.push({ kind: 'loot', item: item2, x: e.x - 14, y: e.y - 14 });
         droppedCnt++;
       }
@@ -6155,7 +6259,7 @@
       eqDropChance = Math.min(0.68, 0.36 * p.lootMult);
       coreDropChance = eqDropChance * 0.25;
       if (Math.random() < eqDropChance) {
-        const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level), null, null, { playerLv: p.level });
+        const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
         state.pickups.push({ kind: 'loot', item, x: e.x + 14, y: e.y - 8 });
         sfx.loot(true);
         showZoneToast(`⚜️ 小王伏誅！【${e.name}】爆出 Lv.${item.ilvl} 未鑑定裝備！`, p.level >= 20 ? 'Lv.20+ 擊殺秘境小王與首領有機會掉落【🟢 仙門綠裝套裝】與【流派暗金】！' : '擊殺秘境小王有機會獲得【✨ 30等前通用暗金橘裝】！');
@@ -6164,7 +6268,7 @@
       eqDropChance = Math.min(0.018, 0.0050 * p.lootMult);
       coreDropChance = eqDropChance * 0.25;
       if (Math.random() < eqDropChance) {
-        const item = generateItem(rollDropItemLevel(p.level, 'mob'), rollLootRarity('mob', stgId, p.level), null, null, { playerLv: p.level });
+        const item = generateItem(rollDropItemLevel(p.level, 'mob'), rollLootRarity('mob', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
         state.pickups.push({ kind: 'loot', item, x: e.x, y: e.y });
         if (item.rarity === 'legendary') {
           sfx.loot(true);
@@ -6919,41 +7023,68 @@
     const waveMult = 0.72 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.042 + Math.max(0, w - WAVES_PER_STAGE) * 0.085;
     const dmgWaveMult = 0.88 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.014 + Math.max(0, w - WAVES_PER_STAGE) * 0.04;
     const endlessBossMult = w > WAVES_PER_STAGE ? (1 + (w - WAVES_PER_STAGE) * 0.14) : 1;
-    // Calibrated 20-stage x 20-wave difficulty curve — formidable Stage Bosses, Mini-Bosses & 3x Nemesis Ambushers!
-    const arc = Math.sin((sIdx / 19) * Math.PI);
-    const bossMidBell = 1 + Math.pow(arc, 0.72) * 5.0;
-    const mobMidBell = 1 + Math.pow(arc, 0.85) * 1.65;
-    const lateScale = 1 + (sIdx / 19) * 2.05;
-    const introEase = stg.id === 1 ? 0.78 : stg.id === 2 ? 0.90 : 1.0;
-    const miniHp = Math.round(360 * Math.pow(1.425, sIdx) * (1 + (bossMidBell - 1) * 0.62) * introEase * waveMult);
-    const miniDmg = Math.round(23 * Math.pow(1.212, sIdx) * dmgWaveMult);
-    // Archetype HP multiplier & Defense mitigation (armored tanks high HP+DEF; agile/wraith/assassins low HP+DEF!)
+    // Calibrated 20-stage x 20-wave difficulty curve:
+    // Stages 1..6 (凡人/煉氣): preserves Pre-30 tension;
+    // Stages 7..20 (築基/結丹/元嬰): strictly monotonic realm step-ups absorbing Lv.30+ sect spikes & rewarding gear/core farming!
     const traitHpMult = isBoss
       ? (stg.bossHpMult || 1.0)
       : isNemesis
         ? (nem.hpMult || 1.0)
         : (mDef.hpMult || 1.0);
-    const traitDef = isBoss
+    const realmDefBonus = stg.id >= 19 ? 0.12 : stg.id >= 13 ? 0.08 : stg.id >= 7 ? 0.05 : 0;
+    const baseDef = isBoss
       ? (stg.bossDef != null ? stg.bossDef : 0.16)
       : isNemesis
         ? (nem.def != null ? nem.def : 0.12)
         : isMini
           ? Math.min(0.40, (mDef.def || 0.08) + 0.05)
           : (mDef.def || 0.08);
-    const hp = isBoss
-      ? Math.round(1380 * Math.pow(1.455, sIdx) * bossMidBell * lateScale * endlessBossMult * traitHpMult)
-      : isNemesis
-        ? Math.round(miniHp * 3.0 * traitHpMult)
-        : isMini
-          ? Math.round(miniHp * traitHpMult)
-          : Math.round(35 * Math.pow(1.395, sIdx) * mobMidBell * introEase * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
-    const dmg = isBoss
-      ? Math.round(34 * Math.pow(1.215, sIdx))
-      : isNemesis
-        ? Math.round(miniDmg * 1.75)
-        : isMini
-          ? miniDmg
-          : Math.round(12 * Math.pow(1.208, sIdx) * dmgWaveMult);
+    const traitDef = Math.min(0.45, baseDef + realmDefBonus);
+
+    let hp, dmg;
+    if (stg.id <= 6) {
+      const arc = Math.sin((sIdx / 19) * Math.PI);
+      const bossMidBell = 1 + Math.pow(arc, 0.72) * 5.0;
+      const mobMidBell = 1 + Math.pow(arc, 0.85) * 1.65;
+      const lateScale = 1 + (sIdx / 19) * 2.05;
+      const introEase = stg.id === 1 ? 0.78 : stg.id === 2 ? 0.90 : 1.0;
+      const miniHp = Math.round(360 * Math.pow(1.425, sIdx) * (1 + (bossMidBell - 1) * 0.62) * introEase * waveMult);
+      const miniDmg = Math.round(23 * Math.pow(1.212, sIdx) * dmgWaveMult);
+      hp = isBoss
+        ? Math.round(1380 * Math.pow(1.455, sIdx) * bossMidBell * lateScale * endlessBossMult * traitHpMult)
+        : isNemesis
+          ? Math.round(miniHp * 3.0 * traitHpMult)
+          : isMini
+            ? Math.round(miniHp * traitHpMult)
+            : Math.round(35 * Math.pow(1.395, sIdx) * mobMidBell * introEase * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
+      dmg = isBoss
+        ? Math.round(34 * Math.pow(1.215, sIdx))
+        : isNemesis
+          ? Math.round(miniDmg * 1.75)
+          : isMini
+            ? miniDmg
+            : Math.round(12 * Math.pow(1.208, sIdx) * dmgWaveMult);
+    } else {
+      const z = stg.id - 7; // 0..13 (Stages 7..20)
+      const rHp = (stg.id >= 13 ? 1.32 : 1.0) * (stg.id >= 19 ? 1.30 : 1.0);
+      const rDmg = (stg.id >= 13 ? 1.16 : 1.0) * (stg.id >= 19 ? 1.16 : 1.0);
+      const miniHp = Math.round(31000 * Math.pow(1.45, z) * rHp * waveMult);
+      const miniDmg = Math.round(128 * Math.pow(1.228, z) * rDmg * dmgWaveMult);
+      hp = isBoss
+        ? Math.round(340000 * Math.pow(1.46, z) * rHp * endlessBossMult * traitHpMult)
+        : isNemesis
+          ? Math.round(miniHp * 3.0 * traitHpMult)
+          : isMini
+            ? Math.round(miniHp * traitHpMult)
+            : Math.round(2000 * Math.pow(1.43, z) * rHp * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
+      dmg = isBoss
+        ? Math.round(195 * Math.pow(1.230, z) * rDmg)
+        : isNemesis
+          ? Math.round(miniDmg * 1.75)
+          : isMini
+            ? miniDmg
+            : Math.round(68 * Math.pow(1.225, z) * rDmg * dmgWaveMult);
+    }
     // Permanent EXP scaled for 20-wave kill density (brisk in Mortal/Qi early game, authentic cultivation pace later!)
     const permScale = stg.id <= 2 ? 0.30 : stg.id <= 5 ? 0.20 : 0.14;
     const basePermExp = Math.max(2, Math.round(stg.mobExp * permScale));
@@ -7159,7 +7290,10 @@
     rerollBtn.textContent = levelUpRerollsLeft <= 0 ? '🔄 已重骰' : (levelUpRerollsLeft > 1 ? `🔄 重骰(${levelUpRerollsLeft})` : '🔄 重骰');
     rerollBtn.onclick = () => { if (levelUpRerollsLeft <= 0) return; levelUpRerollsLeft--; sfx.gem(); openLevelUpModal(true); };
 
-    document.getElementById('lvlUpTitle').textContent = `選擇功法 · 局內 Lv.${p.runLevel}`;
+    const activeIds = getActiveSkillIds(p);
+    const activeFull = activeIds.length >= MAX_ACTIVE_SKILLS;
+    const mobLvl = isMobUI();
+    document.getElementById('lvlUpTitle').innerHTML = `<span class="whitespace-nowrap">${mobLvl ? `功法 Lv.${p.runLevel}` : `選擇功法 · 局內 Lv.${p.runLevel}`}</span><span class="ml-1.5 whitespace-nowrap shrink-0 text-[10px] sm:text-xs font-mono font-black px-1.5 py-0.5 rounded ${activeFull ? 'bg-[#7c2d12] text-[#fed7aa] border border-[#f97316]' : 'bg-[#064e3b] text-[#a7f3d0] border border-[#10b981]'}">主動 ${activeIds.length}/${MAX_ACTIVE_SKILLS}${activeFull ? ' 滿' : ''}</span>`;
     const unspent = getUnspentStatPoints(p);
     const note = document.getElementById('lvlUpStatNote');
     if (unspent > 0) {
@@ -7169,11 +7303,12 @@
       note.classList.add('hidden');
     }
 
-    // Smart weighted skill pool: prioritizes current-realm & current-sect skills while letting players upgrade earlier ones too!
+    // Smart weighted skill pool: respects MAX_ACTIVE_SKILLS = 4 (once 4 actives owned, only upgrades existing actives + passives!)
     const allEligible = Object.keys(SKILLS).filter(id => {
       const sk = SKILLS[id], cur = p.skills[id] || 0;
       if (!isSkillAllowed(id, p) || cur >= sk.maxLv) return false;
-      return sk.type === 'passive' || cur > 0 || sk.learnable;
+      if (sk.type === 'active') return cur > 0 || (!activeFull && !!sk.learnable);
+      return sk.type === 'passive';
     });
     const scoreSkill = (id) => {
       const sk = SKILLS[id], cur = p.skills[id] || 0;
@@ -7223,7 +7358,10 @@
             ${showDelta ? `<div class="lvl-card-delta mt-1.5 rounded bg-[#0f1622] border border-[#475569] px-2 py-1 text-[11px] text-[#93c5fd]">${deltaTxt}</div>` : ''}
           </div>
         `;
-        btn.onclick = () => { p.skills[c.id] = nxt; recalcStats(); document.getElementById('levelUpOverlay').classList.add('hidden'); activeModal = null; updateHotbarUI(); updateHud(1); processPendingModals(); };
+        btn.onclick = () => {
+          if (sk.type === 'active' && curLv === 0 && getActiveSkillIds(p).length >= MAX_ACTIVE_SKILLS) return;
+          p.skills[c.id] = nxt; recalcStats(); document.getElementById('levelUpOverlay').classList.add('hidden'); activeModal = null; updateHotbarUI(); updateHud(1); processPendingModals();
+        };
       } else {
         btn.innerHTML = `
           <div class="w-full">
@@ -7405,12 +7543,12 @@
     if (specId) p.specId = specId;
 
     if (tier === 1) {
-      if (!p.skills.qi_needles) p.skills.qi_needles = 1;
+      grantBreakthroughActiveSkill(p, 'qi_needles');
       p.qiVeilReady = true; p.qiVeilCd = 0;
     }
     if (tier === 2 && sectId) {
       const s = SECTS[sectId];
-      if (!p.skills[s.skills.zhuji]) p.skills[s.skills.zhuji] = 1;
+      grantBreakthroughActiveSkill(p, s.skills.zhuji);
       if (sectId === 'artifact') { p.aegisReady = true; p.aegisCd = 0; }
       // Welcome gift: 1 Unidentified Rare sect weapon into bag!
       if (saveData.bag.length < 60) {
@@ -7418,11 +7556,11 @@
       }
     }
     if (tier === 3) {
-      if (p.sectId) { const s = SECTS[p.sectId]; if (!p.skills[s.skills.jiedan]) p.skills[s.skills.jiedan] = 1; }
+      if (p.sectId) { const s = SECTS[p.sectId]; grantBreakthroughActiveSkill(p, s.skills.jiedan); }
       p.jindanPulseCd = 3.0;
     }
     if (tier === 4) {
-      if (p.sectId) { const s = SECTS[p.sectId]; if (!p.skills[s.skills.yuanying]) p.skills[s.skills.yuanying] = 1; }
+      if (p.sectId) { const s = SECTS[p.sectId]; grantBreakthroughActiveSkill(p, s.skills.yuanying); }
       p.nascentCheatReady = true; p.nascentFireCd = 1.5;
     }
 
@@ -9084,7 +9222,7 @@
         <div class="bg-[#0e1520] rounded p-1.5 border border-[#334155]"><div class="text-[10px] text-[#94a3b8]">解鎖／通關秘境</div><div class="font-mono font-black text-[#5eead4]">${saveData.unlockedStage} / ${STAGES.length}（破${saveData.clearedStages.length}）</div></div>
         <div class="bg-[#0e1520] rounded p-1.5 border border-[#334155]"><div class="text-[10px] text-[#94a3b8]">持有靈石</div><div class="font-mono font-black text-[#5eead4]">${saveData.stones.toLocaleString()} 💎</div></div>
         <div class="bg-[#0e1520] rounded p-1.5 border border-[#334155]"><div class="text-[10px] text-[#94a3b8]">裝備／儲物袋</div><div class="font-mono font-black text-[#fde047]">${eqCnt}/6 · ${saveData.bag.length}/60</div></div>
-        <div class="bg-[#0e1520] rounded p-1.5 border border-[#334155]"><div class="text-[10px] text-[#94a3b8]">法寶／靈寵</div><div class="font-mono font-black text-[#e879f9]">${trOwned}/25 · ${petCnt}/40</div></div>
+        <div class="bg-[#0e1520] rounded p-1.5 border border-[#334155]"><div class="text-[10px] text-[#94a3b8]">法寶／靈寵</div><div class="font-mono font-black text-[#e879f9]">${trOwned}/25 · ${petCnt}/${PETS.length}</div></div>
       </div>`;
     document.getElementById('saveCodeBox').value = encodeSaveCode(saveData);
     setSaveStatus(statusText, isErr);
@@ -9412,22 +9550,24 @@
       const mobTbl = getStageRarityTable('mob', stg.id);
       const rarePlusPct = Math.round(((mobTbl.find(x => x[0] === 'rare')?.[1] || 0) + (mobTbl.find(x => x[0] === 'legendary')?.[1] || 0)) * 100);
       const bossCore = CORE_MAP[`boss_${stg.id}`];
+      const stageCores = [...stg.mobs.map(mk => CORE_MAP[mk]), bossCore].filter(Boolean);
+      const hasMySectCore = !!(ch && ch.sectId && stageCores.some(mc => mc.sects && mc.sects.includes(ch.sectId)));
+      const sock2Bonus = Math.round(((stg.id - 1) / 19) * 15);
       const row = document.createElement('div');
-      row.className = `rounded-xl border-2 ${mob ? 'p-2 gap-1.5' : 'p-3 gap-2'} flex flex-col sm:flex-row sm:items-center justify-between ${lock.ok ? 'bg-[#1a2433] border-[#8a703e]' : (lock.prevOk ? 'bg-[#1c1a24]/85 border-[#92400e]/80 opacity-85' : 'bg-[#141a24]/70 border-[#334155] opacity-60')}`;
+      row.className = `rounded-xl border-2 ${mob ? 'p-2 gap-1.5' : 'p-3 gap-2'} flex flex-col sm:flex-row sm:items-center justify-between ${lock.ok ? 'bg-[#1a2433] border-[#8a703e]' : 'bg-[#141a24]/70 border-[#334155] opacity-60'}`;
       const mobTags = stg.mobs.map(mk => {
         const md = MOB_TYPES[mk], mc = CORE_MAP[mk];
         const sb = mc ? `[${SLOT_BADGE_MAP[mc.slot]}]` : '';
-        return `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${md.human ? 'bg-[#312238] text-[#f9a8d4] border border-[#9d174d]/60' : 'bg-[#1a2c24] text-[#86efac] border border-[#166534]/60'}">${md.human ? '🧑' : '🐾'}${md.ranged ? '🏹' : ''}${md.name}<span class="text-[#7dd3fc]">${sb}</span></span>`;
+        const myHit = !!(ch && ch.sectId && mc && mc.sects && mc.sects.includes(ch.sectId));
+        return `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${myHit ? 'ring-1 ring-[#38bdf8] ' : ''}${md.human ? 'bg-[#312238] text-[#f9a8d4] border border-[#9d174d]/60' : 'bg-[#1a2c24] text-[#86efac] border border-[#166534]/60'}">${md.human ? '🧑' : '🐾'}${md.ranged ? '🏹' : ''}${md.name}<span class="text-[#7dd3fc]">${sb}</span></span>`;
       }).join(' ');
       const bossTag = stg.bossKind === 'human_boss' ? '⚔️首領' : '👹妖王';
       const bossSlotTag = bossCore ? `[${SLOT_BADGE_MAP[bossCore.slot]}核]` : '';
       const reqPill = lock.ok
-        ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#14332a] text-[#5eead4] border border-[#0f766e]">Lv.${stg.recLv} ✓</span>`
-        : (!lock.prevOk
-          ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#1e293b] text-[#94a3b8]">需 Lv.${stg.recLv}</span>`
-          : (!lock.lvOk
-            ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#b45309] text-white">🔒 需 Lv.${stg.recLv}（差${lock.lvNeed}等）</span>`
-            : `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#7e22ce] text-white">🔒 需突破【${lock.reqRealmName}】</span>`));
+        ? (lock.lvOk
+          ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#14332a] text-[#5eead4] border border-[#0f766e]">推薦 Lv.${stg.recLv}</span>`
+          : `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#431407] text-[#fdba74] border border-[#f97316]">⚡越級 · 推薦 Lv.${stg.recLv}</span>`)
+        : `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#1e293b] text-[#94a3b8]">推薦 Lv.${stg.recLv}</span>`;
       row.innerHTML = `
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
@@ -9435,13 +9575,14 @@
             <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#0f766e] text-white">${stg.code}</span>
             ${reqPill}
             <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#292110] text-[#fde047]">裝Lv.${dropMinLv}~${dropMaxLv}</span>
-            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#1c2333] text-[#facc15] border border-[#854d0e]">珍+${rarePlusPct}%</span>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#1c2333] text-[#facc15] border border-[#854d0e]">珍+${rarePlusPct}%${sock2Bonus > 0 ? `·雙孔+${sock2Bonus}%` : ''}</span>
+            ${hasMySectCore ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#0c2d48] text-[#7dd3fc] border border-[#38bdf8]">💠本宗魔核</span>' : ''}
             ${clr ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#16a34a] text-white">✓</span>' : ''}
           </div>
           <div class="flex items-center gap-1 flex-wrap mt-1">${mobTags}</div>
           <div class="text-[10.5px] sm:text-xs text-[#94a3b8] mt-1 truncate">⚜️<b class="text-[#e879f9]">${stg.miniName}</b> · ${bossTag}<b class="text-[#fb923c]">${stg.bossName}</b><span class="text-[#fde047]">${bossSlotTag}</span> · ${stg.mobExp}修為</div>
         </div>
-        <button class="xian-btn ${lock.ok ? (clr ? 'xian-btn-gold' : 'xian-btn-jade') : ''} px-3 py-1.5 sm:px-4 sm:py-2 text-xs shrink-0" ${lock.ok ? '' : 'disabled'}>${lock.ok ? (clr ? '🎁 重返練等打寶' : '⚔️ 踏入秘境') : lock.shortBtn}</button>
+        <button class="xian-btn ${lock.ok ? (clr ? 'xian-btn-gold' : 'xian-btn-jade') : ''} px-3 py-1.5 sm:px-4 sm:py-2 text-xs shrink-0" ${lock.ok ? '' : 'disabled'}>${lock.ok ? (clr ? '🎁 回刷裝／魔核' : '⚔️ 挑戰秘境') : lock.shortBtn}</button>
       `;
       if (lock.ok) row.querySelector('button').onclick = () => enterStage(stg.id);
       cont.appendChild(row);
@@ -9557,8 +9698,8 @@
       if (candItem.slot === 'weapon') {
         const eqAff = eqItem.sectReq === ch.sectId || ch.sectId === 'rogue';
         const candAff = candItem.sectReq === ch.sectId || ch.sectId === 'rogue';
-        if (eqAff && !candAff) traitChanges.push({ text: '失去本命兵器 +25% 契合', better: false });
-        else if (!eqAff && candAff) traitChanges.push({ text: '獲得本命兵器 +25% 契合', better: true });
+        if (eqAff && !candAff) traitChanges.push({ text: '失去本命兵器 +12% 契合', better: false });
+        else if (!eqAff && candAff) traitChanges.push({ text: '獲得本命兵器 +12% 契合', better: true });
       }
     }
     const skDiff = (candItem.sockets || 0) - (eqItem.sockets || 0);
@@ -10063,12 +10204,95 @@
     let dupPets = 0, totalShards = 0;
     for (const [pid, cnt] of Object.entries(saveData.pets || {})) {
       const pet = PET_MAP[pid];
-      if (!pet || cnt <= 1) continue;
+      if (!pet || cnt <= 1 || pet.tier > PET_GACHA_MAX_TIER) continue;
       const extra = cnt - 1;
       dupPets += extra;
       totalShards += extra * PET_TIERS[pet.tier].dupShards;
     }
     return { dupPets, totalShards };
+  }
+
+  function getPetSynthSummary() {
+    const fusable = [];
+    let totalOps = 0;
+    for (const pt of PETS) {
+      if (pt.tier >= MAX_PET_TIER) continue;
+      const cnt = (saveData.pets && saveData.pets[pt.id]) || 0;
+      if (cnt >= PET_SYNTH_COST) {
+        const ops = Math.floor(cnt / PET_SYNTH_COST);
+        fusable.push({ pet: pt, cnt, ops, nextPet: PET_MAP[`${pt.familyId}_t${pt.tier + 1}`] });
+        totalOps += ops;
+      }
+    }
+    return { fusable, totalOps };
+  }
+
+  function synthesizePet(pid, allCopies = false) {
+    const pet = PET_MAP[pid];
+    if (!pet || pet.tier >= MAX_PET_TIER) return false;
+    const nextPet = PET_MAP[`${pet.familyId}_t${pet.tier + 1}`];
+    if (!nextPet) return false;
+    const cnt = (saveData.pets && saveData.pets[pid]) || 0;
+    if (cnt < PET_SYNTH_COST) {
+      sfx.hurt();
+      showZoneToast('🔥 靈寵數量不足', `合成【${nextPet.name}】需 ${PET_SYNTH_COST} 隻【${PET_TIERS[pet.tier].short}・${pet.name}】（目前 ${cnt} 隻）`);
+      return false;
+    }
+    const times = allCopies ? Math.floor(cnt / PET_SYNTH_COST) : 1;
+    const consumed = times * PET_SYNTH_COST;
+    const rem = cnt - consumed;
+    if (rem > 0) saveData.pets[pid] = rem; else delete saveData.pets[pid];
+    saveData.pets[nextPet.id] = (saveData.pets[nextPet.id] || 0) + times;
+    if ((saveData.equippedPet === pid && rem <= 0) || !saveData.equippedPet) saveData.equippedPet = nextPet.id;
+    if (state) { recalcStats(); updateHotbarUI(); }
+    writeSave(true); sfx.breakthrough();
+    const td = PET_TIERS[pet.tier], ntd = PET_TIERS[nextPet.tier];
+    showZoneToast(
+      `🔥 靈寵合成！【${ntd.short}・${nextPet.name}】×${times}`,
+      `消耗 ${consumed} 隻【${td.short}・${pet.name}】 · ${formatPetStats(nextPet, true)}`
+    );
+    renderPetModal(); updateHud(1);
+    return true;
+  }
+
+  function synthesizeAllPets() {
+    if (!saveData.pets) return;
+    let totalSynth = 0, topPet = null;
+    const eqBefore = saveData.equippedPet ? PET_MAP[saveData.equippedPet] : null;
+    const upgradedFamBest = {};
+    for (let tier = 1; tier < MAX_PET_TIER; tier++) {
+      for (const fam of PET_FAMILIES) {
+        const pid = `${fam.id}_t${tier}`;
+        const cnt = saveData.pets[pid] || 0;
+        if (cnt < PET_SYNTH_COST) continue;
+        const times = Math.floor(cnt / PET_SYNTH_COST);
+        const rem = cnt - times * PET_SYNTH_COST;
+        if (rem > 0) saveData.pets[pid] = rem; else delete saveData.pets[pid];
+        const nextPid = `${fam.id}_t${tier + 1}`;
+        const nextPet = PET_MAP[nextPid];
+        saveData.pets[nextPid] = (saveData.pets[nextPid] || 0) + times;
+        totalSynth += times;
+        upgradedFamBest[fam.id] = nextPid;
+        if (!topPet || nextPet.tier > topPet.tier) topPet = nextPet;
+      }
+    }
+    if (totalSynth <= 0) {
+      showZoneToast('🔥 目前無可合成靈寵', `需持有同系同階 ${PET_SYNTH_COST} 隻才可合成進階`);
+      return;
+    }
+    if (eqBefore && !(saveData.pets[eqBefore.id] > 0) && upgradedFamBest[eqBefore.familyId]) {
+      saveData.equippedPet = upgradedFamBest[eqBefore.familyId];
+    } else if (!saveData.equippedPet && topPet) {
+      saveData.equippedPet = topPet.id;
+    }
+    if (state) { recalcStats(); updateHotbarUI(); }
+    writeSave(true); sfx.breakthrough();
+    const topTd = PET_TIERS[topPet.tier];
+    showZoneToast(
+      `🔥 一鍵合成進階 ${totalSynth} 次！`,
+      `最高獲得【${topTd.short}・${topPet.name}】 · ${formatPetStats(topPet, true)}`
+    );
+    renderPetModal(); updateHud(1);
   }
 
   function dismantleDuplicatePet(pid) {
@@ -10087,11 +10311,12 @@
   function dismantleAllDuplicatePets() {
     const st = getPetDuplicateStats();
     if (st.dupPets <= 0) {
-      showZoneToast('♻️ 目前無重複靈寵可分解', '');
+      showZoneToast('♻️ 目前無 1～4 階重複靈寵可分解', '5～9 階合成靈寵受保護不列入一鍵分解');
       return;
     }
     for (const pid of Object.keys(saveData.pets || {})) {
-      if (PET_MAP[pid] && saveData.pets[pid] > 1) saveData.pets[pid] = 1;
+      const pet = PET_MAP[pid];
+      if (pet && pet.tier <= PET_GACHA_MAX_TIER && saveData.pets[pid] > 1) saveData.pets[pid] = 1;
     }
     saveData.petShards = (saveData.petShards || 0) + st.totalShards;
     writeSave(true); sfx.breakthrough();
@@ -10104,6 +10329,12 @@
     if (!pet) return;
     if (saveData.pets && saveData.pets[pid] > 0) return;
     const td = PET_TIERS[pet.tier];
+    if (td.synthOnly || !td.craftCost) {
+      sfx.hurt();
+      const prevPet = PET_MAP[`${pet.familyId}_t${pet.tier - 1}`];
+      showZoneToast('🔒 僅限合成取得', `【${td.short}・${pet.name}】僅能由 4 隻【${prevPet ? prevPet.name : '前階靈寵'}】合成獲得！`);
+      return;
+    }
     const have = saveData.petShards || 0;
     if (have < td.craftCost) {
       sfx.hurt();
@@ -10138,7 +10369,7 @@
     const have = saveData.petTickets || 0;
     if (have < count) {
       sfx.hurt();
-      showZoneToast('🎟️ 召靈券不足', `需 ${count} 張（現有 ${have} 張），打怪 0.4% 掉落`);
+      showZoneToast('🎟️ 召靈券不足', `需 ${count} 張（現有 ${have} 張），打怪 0.04% 掉落`);
       return;
     }
     saveData.petTickets -= count;
@@ -10160,17 +10391,17 @@
     writeSave(true);
     if (bestTier >= 3) sfx.breakthrough(); else sfx.loot(bestTier >= 2);
     if (count === 1) {
-      const r = pulls[0], tDef = PET_TIERS[r.pet.tier];
+      const r = pulls[0], tDef = PET_TIERS[r.pet.tier], curCnt = saveData.pets[r.pet.id] || 1;
       showZoneToast(
         `${r.pet.icon} 獲得【${tDef.short}・${r.pet.name}】`,
-        r.isNew ? `✨ 新解鎖 · ${formatPetStats(r.pet, true)}` : `重複持有 · 可分解 +${r.shardVal}🧩`
+        r.isNew ? `✨ 新解鎖 · ${formatPetStats(r.pet, true)}` : `持有 ×${curCnt}（滿 4 隻可合成進階，或分解 +${r.shardVal}🧩）`
       );
     } else {
       const newCnt = pulls.filter(x => x.isNew).length;
       const top = pulls.reduce((a, b) => b.pet.tier > a.pet.tier ? b : a, pulls[0]);
       showZoneToast(
         `✨ 十連完成！最高【${PET_TIERS[top.pet.tier].short}・${top.pet.name}】`,
-        `新解鎖 ${newCnt} 隻${dupCnt ? ` · 重複 ${dupCnt} 隻（可分解碎片）` : ''}`
+        `新解鎖 ${newCnt} 隻${dupCnt ? ` · 重複 ${dupCnt} 隻（可合成進階或分解）` : ''}`
       );
     }
     renderPetModal(); updateHud(1);
@@ -10183,12 +10414,14 @@
     const tix = saveData.petTickets || 0;
     const shards = saveData.petShards || 0;
     const dupSt = getPetDuplicateStats();
+    const synSt = getPetSynthSummary();
     document.getElementById('petTicketsVal').textContent = tix;
     document.getElementById('petShardsVal').textContent = shards;
     document.getElementById('petOwnedTag').textContent = `${ownedIds.length}/${PETS.length}`;
 
     const pTabs = document.querySelectorAll('#petMobTabs .mob-tab-btn');
-    if (pTabs[1]) pTabs[1].textContent = `🐾 已擁有(${ownedIds.length})`;
+    if (pTabs[1]) pTabs[1].textContent = `🐾 持有(${ownedIds.length})`;
+    if (pTabs[2]) pTabs[2].textContent = synSt.fusable.length > 0 ? `🔥 合成(${synSt.fusable.length})` : '🔥 合成';
     pTabs.forEach(b => b.classList.toggle('active', b.dataset.pettab === petMobTab));
 
     document.getElementById('petTopSection').classList.toggle('mob-pane-hidden', mob && petMobTab !== 'gacha');
@@ -10218,18 +10451,25 @@
           <div class="font-black text-xs sm:text-sm text-[#6ee7b7]">🐾 尚未出戰</div>
           <div class="text-[10.5px] text-[#94a3b8]">自動撿物（移速同主角）＋ % 屬性加成</div>
         </div>
-        <div class="text-[10px] font-bold text-[#fde047] bg-black/35 rounded px-2 py-1 text-center">${ownedIds.length ? '點擊已擁有靈寵出戰' : '抽獎或用碎片兌換靈寵'}</div>`;
+        <div class="text-[10px] font-bold text-[#fde047] bg-black/35 rounded px-2 py-1 text-center">${ownedIds.length ? '點擊已擁有靈寵出戰' : '抽獎、合成或用碎片兌換靈寵'}</div>`;
     }
 
-    // Gacha Buttons & Separated Shard/Dismantle Buttons
+    // Gacha Buttons & Separated Shard/Synth/Dismantle Buttons
     document.getElementById('btnPetPull1').disabled = tix < 1;
     document.getElementById('btnPetPull10').disabled = tix < 10;
     const stBtn = document.getElementById('btnPetShardTicket');
     if (stBtn) stBtn.disabled = shards < PET_SHARD_TICKET_COST;
+    const synAllBtn = document.getElementById('btnSynthAllPets');
+    if (synAllBtn) {
+      synAllBtn.disabled = synSt.totalOps <= 0;
+      synAllBtn.className = `xian-btn ${synSt.totalOps > 0 ? 'xian-btn-gold' : ''} py-1 text-[10px] sm:text-xs border-[#f97316]`;
+      synAllBtn.textContent = synSt.totalOps > 0 ? `🔥 一鍵合成(${synSt.totalOps})` : '🔥 無可合成';
+      synAllBtn.onclick = synthesizeAllPets;
+    }
     const disAllBtn = document.getElementById('btnDismantleAllPets');
     if (disAllBtn) {
       disAllBtn.disabled = dupSt.dupPets <= 0;
-      disAllBtn.textContent = dupSt.dupPets > 0 ? `♻️ 全分解(${dupSt.dupPets}) +${dupSt.totalShards}🧩` : '♻️ 無重複可分解';
+      disAllBtn.textContent = dupSt.dupPets > 0 ? (mob ? `♻️ 分解+${dupSt.totalShards}🧩` : `♻️ 分解(${dupSt.dupPets}) +${dupSt.totalShards}🧩`) : '♻️ 無重複';
       disAllBtn.onclick = dismantleAllDuplicatePets;
     }
     const resBox = document.getElementById('petPullResultBox');
@@ -10238,7 +10478,7 @@
       resBox.innerHTML = `
         <div class="flex items-center justify-between gap-1.5">
           <div class="min-w-0">
-            <div class="font-black text-xs truncate" style="color:${td.color}">${r.pet.icon} ${td.short}・${r.pet.name} ${r.isNew ? '<span class="px-1 rounded bg-[#065f46] text-[#a7f3d0] text-[9.5px]">NEW</span>' : `<span class="text-[9.5px] text-[#fde047]">重複·可分+${r.shardVal}🧩</span>`}</div>
+            <div class="font-black text-xs truncate" style="color:${td.color}">${r.pet.icon} ${td.short}・${r.pet.name} ${r.isNew ? '<span class="px-1 rounded bg-[#065f46] text-[#a7f3d0] text-[9.5px]">NEW</span>' : `<span class="text-[9.5px] text-[#fde047]">重複×${saveData.pets[r.pet.id] || 1}·4隻可合</span>`}</div>
             <div class="text-[10px] text-[#cbd5e1] truncate">${formatPetStats(r.pet, true)}</div>
           </div>
           <button id="btnPullEquipNow" class="xian-btn xian-btn-jade px-2 py-1 text-[10px] shrink-0">${saveData.equippedPet === r.pet.id ? '出戰中' : '出戰'}</button>
@@ -10253,22 +10493,119 @@
       resBox.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-5 gap-1">${cells}</div>`;
     }
 
-    // Filter Bar (Purely View Mode + Tier Filter with Clean Separator — NO dismantle button mixed in!)
+    // View Modes & Tier Filter Bar
+    const isSynthView = mob ? (petMobTab === 'synth') : (petMode === 'synth');
     const showOwnedOnly = mob ? (petMobTab === 'owned') : (petMode === 'owned');
     const fBar = document.getElementById('petFilterBar'); fBar.innerHTML = '';
     if (!mob) {
-      [['all', `📖 圖鑑(40)`], ['owned', `🐾 已擁有(${ownedIds.length})`]].forEach(([m, lbl]) => {
+      fBar.className = 'flex flex-wrap items-center gap-1 text-xs';
+      [['all', `📖 圖鑑(${PETS.length})`], ['owned', `🐾 已擁有(${ownedIds.length})`], ['synth', `🔥 合成(${synSt.fusable.length})`]].forEach(([m, lbl]) => {
         const b = document.createElement('button');
-        b.className = `px-2 py-0.5 rounded border cursor-pointer font-bold ${petMode === m ? 'bg-[#065f46] text-white border-[#10b981]' : 'bg-[#1e293b] text-[#cbd5e1] border-[#475569]'}`;
+        const activeCls = m === 'synth' ? 'bg-[#9a3412] text-[#fef08a] border-[#f97316]' : 'bg-[#065f46] text-white border-[#10b981]';
+        b.className = `px-2 py-0.5 rounded border cursor-pointer font-bold ${petMode === m ? activeCls : 'bg-[#1e293b] text-[#cbd5e1] border-[#475569]'}`;
         b.textContent = lbl; b.onclick = () => { petMode = m; petPage = 0; renderPetModal(); }; fBar.appendChild(b);
       });
       const sep = document.createElement('span'); sep.className = 'h-4 w-px bg-[#475569] mx-0.5'; fBar.appendChild(sep);
+      if (!isSynthView) {
+        const tierButtons = [[0, '全階'], ...Array.from({ length: MAX_PET_TIER }, (_, i) => {
+          const t = MAX_PET_TIER - i, td = PET_TIERS[t];
+          return [t, `${td.badge}${td.short}`];
+        })];
+        tierButtons.forEach(([t, lbl]) => {
+          const b = document.createElement('button');
+          b.className = `px-1.5 py-0.5 rounded border cursor-pointer font-bold ${petTierFilter === t ? 'bg-[#854d0e] text-[#fef3c7] border-[#facc15]' : 'bg-[#141c28] text-[#cbd5e1] border-[#475569]'}`;
+          b.textContent = lbl; b.onclick = () => { petTierFilter = t; petPage = 0; renderPetModal(); }; fBar.appendChild(b);
+        });
+      }
+    } else if (!isSynthView) {
+      // Compact 5x2 tier pill grid on mobile (zero horizontal overflow & minimal vertical height!)
+      fBar.className = 'grid grid-cols-5 gap-1 text-[9.5px]';
+      const tierButtons = [[0, '全階'], ...Array.from({ length: MAX_PET_TIER }, (_, i) => {
+        const t = MAX_PET_TIER - i, td = PET_TIERS[t];
+        return [t, `${td.badge}${td.short.slice(0, 1)}`];
+      })];
+      tierButtons.forEach(([t, lbl]) => {
+        const b = document.createElement('button');
+        b.className = `py-0.5 rounded border cursor-pointer font-bold text-center truncate ${petTierFilter === t ? 'bg-[#854d0e] text-[#fef3c7] border-[#facc15]' : 'bg-[#141c28] text-[#cbd5e1] border-[#475569]'}`;
+        b.textContent = lbl; b.onclick = () => { petTierFilter = t; petPage = 0; renderPetModal(); }; fBar.appendChild(b);
+      });
+    } else {
+      fBar.className = 'hidden';
     }
-    [[0, '全階'], [4, '👑真靈'], [3, '🟠妖王'], [2, '🟣靈獸'], [1, '🔵凡獸']].forEach(([t, lbl]) => {
-      const b = document.createElement('button');
-      b.className = `px-1.5 sm:px-2 py-0.5 rounded border cursor-pointer font-bold ${petTierFilter === t ? 'bg-[#854d0e] text-[#fef3c7] border-[#facc15]' : 'bg-[#141c28] text-[#cbd5e1] border-[#475569]'}`;
-      b.textContent = lbl; b.onclick = () => { petTierFilter = t; petPage = 0; renderPetModal(); }; fBar.appendChild(b);
-    });
+
+    // Synthesis Banner (shown in Synthesis Mode)
+    const synBanner = document.getElementById('petSynthBanner');
+    if (synBanner) {
+      synBanner.classList.toggle('hidden', !isSynthView);
+      if (isSynthView) {
+        synBanner.innerHTML = `
+          <span class="font-bold text-[#fed7aa] truncate">${mob ? `🔥 相同 <b>${PET_SYNTH_COST} 隻</b>合高 1 階（5～9階限合）` : `🔥 相同 <b>${PET_SYNTH_COST} 隻</b>同階同系合成高一階（5～9 階僅限合成）`}</span>
+          <button id="btnBannerSynthAll" class="xian-btn ${synSt.totalOps > 0 ? 'xian-btn-gold' : ''} px-2.5 py-0.5 text-[10px] sm:text-xs shrink-0" ${synSt.totalOps > 0 ? '' : 'disabled'}>🔥 一鍵全合${synSt.totalOps > 0 ? `(${synSt.totalOps})` : ''}</button>`;
+        synBanner.querySelector('#btnBannerSynthAll').onclick = synthesizeAllPets;
+      }
+    }
+
+    const grid = document.getElementById('petGrid'); grid.innerHTML = '';
+    const pg = document.getElementById('petPager');
+
+    if (isSynthView) {
+      // Synthesis List: Fusable (cnt >= 4) first, then owned progress (< 4) sorted by count & tier descending
+      const synthList = PETS.filter(pt => pt.tier < MAX_PET_TIER && ((saveData.pets && saveData.pets[pt.id]) || 0) > 0)
+        .map(pt => ({ pet: pt, cnt: saveData.pets[pt.id] || 0, nextPet: PET_MAP[`${pt.familyId}_t${pt.tier + 1}`] }))
+        .sort((a, b) => {
+          const af = a.cnt >= PET_SYNTH_COST ? 1 : 0, bf = b.cnt >= PET_SYNTH_COST ? 1 : 0;
+          if (af !== bf) return bf - af;
+          if (b.cnt !== a.cnt) return b.cnt - a.cnt;
+          return b.pet.tier - a.pet.tier;
+        });
+      const perPage = isShortMob() ? 4 : (mob ? 4 : 8);
+      const totalPages = Math.max(1, Math.ceil(synthList.length / perPage));
+      if (petPage >= totalPages) petPage = totalPages - 1;
+      const slice = synthList.slice(petPage * perPage, (petPage + 1) * perPage);
+      if (!slice.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-[#94a3b8]">尚無可合成靈寵（需持有 1～8 階靈寵，滿 4 隻相同即可往上合成一階）</div>`;
+      } else {
+        slice.forEach(({ pet: pt, cnt, nextPet }) => {
+          const td = PET_TIERS[pt.tier], ntd = PET_TIERS[nextPet.tier];
+          const canSynth = cnt >= PET_SYNTH_COST;
+          const ops = Math.floor(cnt / PET_SYNTH_COST);
+          const card = document.createElement('div');
+          card.className = `rounded-lg border-2 ${mob ? 'p-1.5' : 'p-2'} flex flex-col justify-between gap-1 ${canSynth ? '' : 'opacity-80'}`;
+          card.style.borderColor = canSynth ? ntd.border : '#475569';
+          card.style.background = canSynth ? ntd.bg : '#111722';
+          const actHtml = canSynth
+            ? (ops > 1
+              ? `<div class="flex items-center gap-1 pt-0.5"><button data-petact="syn1" class="xian-btn xian-btn-gold flex-1 py-0.5 text-[9.5px]">🔥 4合1</button><button data-petact="synAll" class="xian-btn xian-btn-jade px-1.5 py-0.5 text-[9.5px] shrink-0">全合×${ops}</button></div>`
+              : `<button data-petact="syn1" class="xian-btn xian-btn-gold py-0.5 text-[10px] w-full">🔥 4合1 ➔ ${ntd.short}</button>`)
+            : `<button class="xian-btn py-0.5 text-[9.5px] w-full" disabled>尚缺 ${PET_SYNTH_COST - cnt} 隻（${cnt}/${PET_SYNTH_COST}）</button>`;
+          card.innerHTML = `
+            <div class="space-y-0.5 min-w-0">
+              <div class="flex items-center justify-between gap-1 text-[9.5px]">
+                <span class="font-black truncate" style="color:${td.color}">${pt.icon}${td.short} <b class="${canSynth ? 'text-[#4ade80]' : 'text-[#fde047]'}">${cnt}/${PET_SYNTH_COST}</b></span>
+                <span class="font-black shrink-0" style="color:${ntd.color}">➔ ${ntd.badge}${ntd.short}</span>
+              </div>
+              <div class="font-black text-xs text-[#fef3c7] truncate">${nextPet.icon} ${nextPet.name}</div>
+              <div class="text-[9.5px] text-[#5eead4] truncate">${formatPetStats(nextPet, true)}</div>
+            </div>
+            ${actHtml}`;
+          const s1 = card.querySelector('[data-petact="syn1"]');
+          if (s1) s1.onclick = () => synthesizePet(pt.id, false);
+          const sa = card.querySelector('[data-petact="synAll"]');
+          if (sa) sa.onclick = () => synthesizePet(pt.id, true);
+          grid.appendChild(card);
+        });
+      }
+      if (totalPages <= 1) pg.innerHTML = '';
+      else {
+        pg.innerHTML = `
+          <button data-ptp="prev" class="xian-btn px-2.5 py-1 text-[11px]" ${petPage <= 0 ? 'disabled' : ''}>◀ 上頁</button>
+          <span class="font-mono font-black text-[11px] text-[#fde047]">第 ${petPage + 1} / ${totalPages} 頁（共 ${synthList.length} 隻）</span>
+          <button data-ptp="next" class="xian-btn px-2.5 py-1 text-[11px]" ${petPage >= totalPages - 1 ? 'disabled' : ''}>下頁 ▶</button>`;
+        pg.querySelector('[data-ptp="prev"]').onclick = () => { if (petPage > 0) { petPage--; renderPetModal(); } };
+        pg.querySelector('[data-ptp="next"]').onclick = () => { if (petPage < totalPages - 1) { petPage++; renderPetModal(); } };
+      }
+      return;
+    }
 
     const list = PETS.filter(pt => {
       const owned = (saveData.pets && saveData.pets[pt.id] > 0);
@@ -10277,12 +10614,11 @@
       return true;
     }).sort((a, b) => b.tier - a.tier);
 
-    const perPage = isShortMob() ? 4 : (mob ? 6 : 8);
+    const perPage = isShortMob() ? 4 : (mob ? 4 : 8);
     const totalPages = Math.max(1, Math.ceil(list.length / perPage));
     if (petPage >= totalPages) petPage = totalPages - 1;
     const slice = list.slice(petPage * perPage, (petPage + 1) * perPage);
 
-    const grid = document.getElementById('petGrid'); grid.innerHTML = '';
     if (!slice.length) {
       grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-[#94a3b8]">${showOwnedOnly ? '尚未擁有靈寵' : '無符合條件靈寵'}</div>`;
     } else {
@@ -10291,23 +10627,37 @@
         const owned = cnt > 0, extra = Math.max(0, cnt - 1);
         const isEq = saveData.equippedPet === pt.id;
         const td = PET_TIERS[pt.tier];
-        const canCraft = !owned && shards >= td.craftCost;
+        const canSynthThis = owned && pt.tier < MAX_PET_TIER && cnt >= PET_SYNTH_COST;
+        const nextTd = pt.tier < MAX_PET_TIER ? PET_TIERS[pt.tier + 1] : null;
+        const prevPid = pt.tier > 1 ? `${pt.familyId}_t${pt.tier - 1}` : null;
+        const prevCnt = prevPid ? ((saveData.pets && saveData.pets[prevPid]) || 0) : 0;
+        const canCraft = !owned && !td.synthOnly && td.craftCost && shards >= td.craftCost;
         const card = document.createElement('div');
         card.className = `rounded-lg border-2 ${mob ? 'p-1.5' : 'p-2'} flex flex-col justify-between gap-1 ${owned ? '' : 'opacity-75'} ${isEq ? 'ring-2 ring-white' : ''}`;
         card.style.borderColor = owned ? td.border : '#334155';
         card.style.background = owned ? td.bg : '#111722';
         let actHtml = '';
         if (owned) {
-          actHtml = extra > 0
-            ? `<div class="flex items-center gap-1.5 pt-0.5"><button data-petact="eq" class="xian-btn ${isEq ? 'xian-btn-crimson' : 'xian-btn-jade'} flex-1 py-0.5 text-[9.5px]">${isEq ? '召回' : '出戰'}</button><span class="h-4 w-px bg-[#475569]"></span><button data-petact="dis" class="xian-btn xian-btn-gold px-1.5 py-0.5 text-[9.5px] shrink-0">♻️+${extra * td.dupShards}🧩</button></div>`
-            : `<button data-petact="eq" class="xian-btn ${isEq ? 'xian-btn-crimson' : 'xian-btn-jade'} py-0.5 text-[10px] w-full">${isEq ? '召回' : '✨ 出戰'}</button>`;
+          if (canSynthThis) {
+            actHtml = `<div class="flex items-center gap-1 pt-0.5"><button data-petact="eq" class="xian-btn ${isEq ? 'xian-btn-crimson' : 'xian-btn-jade'} flex-1 py-0.5 text-[9.5px]">${isEq ? '召回' : '出戰'}</button><button data-petact="syn" class="xian-btn xian-btn-gold px-1.5 py-0.5 text-[9.5px] shrink-0">🔥 4合1→${nextTd.short}</button></div>`;
+          } else if (extra > 0 && (pt.tier <= PET_GACHA_MAX_TIER || pt.tier === MAX_PET_TIER)) {
+            actHtml = `<div class="flex items-center gap-1 pt-0.5"><button data-petact="eq" class="xian-btn ${isEq ? 'xian-btn-crimson' : 'xian-btn-jade'} flex-1 py-0.5 text-[9.5px]">${isEq ? '召回' : '出戰'}</button><button data-petact="dis" class="xian-btn xian-btn-gold px-1.5 py-0.5 text-[9.5px] shrink-0">♻️+${extra * td.dupShards}🧩</button></div>`;
+          } else {
+            actHtml = `<button data-petact="eq" class="xian-btn ${isEq ? 'xian-btn-crimson' : 'xian-btn-jade'} py-0.5 text-[10px] w-full">${isEq ? '召回' : '✨ 出戰'}</button>`;
+          }
+        } else if (td.synthOnly) {
+          if (prevPid && prevCnt >= PET_SYNTH_COST) {
+            actHtml = `<button data-petact="synprev" class="xian-btn xian-btn-gold py-0.5 text-[9.5px] w-full">🔥 合成取得 (${prevCnt}/${PET_SYNTH_COST})</button>`;
+          } else {
+            actHtml = `<button class="xian-btn py-0.5 text-[9.5px] w-full" disabled>🔒 僅限合成 (${prevCnt}/${PET_SYNTH_COST})</button>`;
+          }
         } else {
           actHtml = `<button data-petact="craft" class="xian-btn ${canCraft ? 'xian-btn-gold' : ''} py-0.5 text-[9.5px] w-full" ${canCraft ? '' : 'disabled'}>🧩 ${td.craftCost} 兌換</button>`;
         }
         card.innerHTML = `
           <div class="space-y-0.5 min-w-0">
             <div class="flex items-center justify-between gap-1 text-[9.5px]">
-              <span class="font-black" style="color:${td.color}">${td.short}${extra > 0 ? ` <b class="text-[#fde047]">×${cnt}</b>` : ''}</span>
+              <span class="font-black" style="color:${td.color}">${td.badge}${td.short}${cnt > 1 ? ` <b class="text-[#fde047]">×${cnt}</b>` : ''}</span>
               <span class="text-[#94a3b8] truncate">${pt.sectLabel}</span>
             </div>
             <div class="font-black text-xs text-[#fef3c7] truncate">${pt.icon} ${pt.name}</div>
@@ -10316,6 +10666,10 @@
           ${actHtml}`;
         const eqB = card.querySelector('[data-petact="eq"]');
         if (eqB) eqB.onclick = () => isEq ? unequipPet() : equipPet(pt.id);
+        const synB = card.querySelector('[data-petact="syn"]');
+        if (synB) synB.onclick = () => synthesizePet(pt.id, false);
+        const synPrevB = card.querySelector('[data-petact="synprev"]');
+        if (synPrevB && prevPid) synPrevB.onclick = () => synthesizePet(prevPid, false);
         const disB = card.querySelector('[data-petact="dis"]');
         if (disB) disB.onclick = () => dismantleDuplicatePet(pt.id);
         const crB = card.querySelector('[data-petact="craft"]');
@@ -10323,7 +10677,6 @@
         grid.appendChild(card);
       });
     }
-    const pg = document.getElementById('petPager');
     if (totalPages <= 1) pg.innerHTML = '';
     else {
       pg.innerHTML = `
@@ -10344,7 +10697,7 @@
     document.getElementById('gambleCostText').textContent = gCostTxt;
     const gMob = document.getElementById('gambleCostTextMob'); if (gMob) gMob.textContent = gCostTxt;
     document.getElementById('bagSectTag').textContent = ch.sectId
-      ? (ch.sectId === 'rogue' ? '☯️ 散修 · 百兵+25%' : `${SECTS[ch.sectId].icon}${SECTS[ch.sectId].name} · ${SECTS[ch.sectId].weaponLabel}+25%`)
+      ? (ch.sectId === 'rogue' ? '☯️ 散修 · 百兵+12%' : `${SECTS[ch.sectId].icon}${SECTS[ch.sectId].name} · ${SECTS[ch.sectId].weaponLabel}+12%`)
       : `${REALMS[ch.realmTier].name} · Lv.30 選流派`;
 
     // Mobile 3-Tab Visibility (Zero Scrollbar!)
@@ -10687,7 +11040,7 @@
     ['btnToggleMute','btnHudSave'].forEach(id => document.getElementById(id).classList.add('hud-combat-hide-mob'));
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
-    showZoneToast(`⚔️ ${state.stage.name}`, `境界門檻 Lv.${state.stage.recLv} · 20 波試煉開啟`);
+    showZoneToast(`⚔️ ${state.stage.name}`, `推薦 Lv.${state.stage.recLv} · 20 波試煉開啟`);
     return true;
   }
 
@@ -10701,6 +11054,10 @@
     if (!state) return;
     const p = state.player, mob = isMobUI();
     const entries = Object.entries(p.skills);
+    const actCnt = entries.filter(([sid]) => SKILLS[sid] && SKILLS[sid].type === 'active').length;
+    const pasCnt = entries.filter(([sid]) => SKILLS[sid] && SKILLS[sid].type === 'passive').length;
+    const pt = document.getElementById('pauseSkillsTitle');
+    if (pt) pt.textContent = `本場功法（主動 ${actCnt}/${MAX_ACTIVE_SKILLS} · 心法 ${pasCnt}）`;
     const perPage = isShortMob() ? 4 : 6;
     const totalPages = Math.max(1, Math.ceil(entries.length / perPage));
     if (pauseMobPage >= totalPages) pauseMobPage = totalPages - 1;
@@ -10739,11 +11096,9 @@
     document.getElementById('endHeadline').textContent = win ? `👑 ${stg.name} 20波通關！` : '💀 身受重傷・傳送符自動護主回城';
     document.getElementById('endSubline').textContent = win
       ? (nxt
-        ? (nxtLock.ok
-          ? `已達門檻，可立即前往下一秘境【${nxt.name}】！`
-          : `下一秘境【${nxt.name}】須練至 Lv.${nxt.recLv}（目前 Lv.${p.level}，差 ${nxtLock.lvNeed} 等），請重刷本關練等！`)
+        ? `已解鎖下一秘境【${nxt.name}】，可立即挑戰！若戰力不足隨時回前境刷裝備與魔核！`
         : '恭喜制霸天南二十大修仙秘境！')
-      : '本場靈石、裝備、通天法寶與永久修為皆 100% 保留！';
+      : '本場靈石、裝備、魔核與永久修為皆 100% 保留！可回前面秘境刷裝備與魔核強化戰力！';
     document.getElementById('endSummaryGrid').innerHTML = `
       <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">永久境界</div><div class="font-black text-xs sm:text-sm text-[#fde047]">${REALMS[p.realmTier].short} Lv.${p.level}</div></div>
       <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">波數 / 局內</div><div class="font-mono font-black text-xs sm:text-sm text-[#facc15]">第${state.wave}波·Lv.${p.runLevel}</div></div>
@@ -10770,18 +11125,12 @@
     row.className = mob ? 'grid grid-cols-2 gap-1.5 pt-0.5' : 'flex flex-col sm:flex-row gap-2.5 pt-1';
     if (win && nxt) {
       const b = document.createElement('button');
-      if (nxtLock.ok) {
-        b.className = `xian-btn xian-btn-jade ${mob ? 'col-span-full py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`;
-        b.textContent = `➡️ 前往下一秘境：${nxt.name}`;
-        b.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterStage(nxt.id); };
-      } else {
-        b.className = `xian-btn ${mob ? 'col-span-full py-1.5 text-[11px]' : 'flex-1 py-2 text-xs'}`;
-        b.disabled = true;
-        b.textContent = nxtLock.lvOk ? `🔒 下一境需突破【${nxtLock.reqRealmName}】` : `🔒 下一境需 Lv.${nxt.recLv}（差 ${nxtLock.lvNeed} 等）`;
-      }
+      b.className = `xian-btn xian-btn-jade ${mob ? 'col-span-full py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`;
+      b.textContent = `➡️ 挑戰下一秘境：${nxt.name}`;
+      b.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterStage(nxt.id); };
       row.appendChild(b);
     }
-    { const b = document.createElement('button'); b.className = `xian-btn ${win && nxt && !nxtLock.ok ? 'xian-btn-jade' : 'xian-btn-gold'} ${mob ? 'py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`; b.textContent = win ? `🔄 重刷練等` : `🔄 再次挑戰`; b.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterStage(stg.id); }; row.appendChild(b); }
+    { const b = document.createElement('button'); b.className = `xian-btn xian-btn-gold ${mob ? 'py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`; b.textContent = win ? `🔄 回刷裝／魔核` : `🔄 再次挑戰`; b.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterStage(stg.id); }; row.appendChild(b); }
     const bt = document.createElement('button'); bt.className = `xian-btn ${mob ? 'py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`; bt.textContent = '🏯 回坊市鑑定'; bt.onclick = () => enterTown(); row.appendChild(bt);
     document.getElementById('endOverlay').classList.remove('hidden');
   }
@@ -10795,17 +11144,22 @@
     if (!state) return; const p = state.player, bar = document.getElementById('hudHotbar'); bar.innerHTML = '';
     const actives = Object.entries(p.skills).filter(([sid]) => SKILLS[sid] && SKILLS[sid].type === 'active');
     const passives = Object.entries(p.skills).filter(([sid]) => SKILLS[sid] && SKILLS[sid].type === 'passive');
-    const compact = actives.length > 9;
     actives.forEach(([sid, lv]) => {
       const sk = SKILLS[sid];
       const dInfo = getSkillDmgInfo(sk);
       const s = document.createElement('div'); s.className = 'hotbar-slot';
-      if (compact) { s.style.width = '38px'; s.style.height = '38px'; }
       s.title = `[${dInfo.label}] ${sk.name} Lv.${lv} — ${sk.desc}`;
       s.style.borderColor = '#eab308';
-      s.innerHTML = `<span class="absolute top-0 left-0 font-black px-1 rounded-br leading-none" style="background:${dInfo.bg};color:${dInfo.fg};font-size:8.5px;border-right:1px solid ${dInfo.bd};border-bottom:1px solid ${dInfo.bd}">${dInfo.short}</span><span class="${compact ? 'text-base' : 'text-lg'} leading-none">${sk.icon}</span><div class="cd-mask absolute inset-x-0 bottom-0 bg-black/55 pointer-events-none" data-skill="${sid}" style="height:0%"></div><span class="absolute bottom-0 right-0 text-[9px] font-mono font-black px-1 bg-black/80 text-[#fde047] rounded-tl">Lv${lv}</span>`;
+      s.innerHTML = `<span class="absolute top-0 left-0 font-black px-1 rounded-br leading-none" style="background:${dInfo.bg};color:${dInfo.fg};font-size:8.5px;border-right:1px solid ${dInfo.bd};border-bottom:1px solid ${dInfo.bd}">${dInfo.short}</span><span class="text-lg leading-none">${sk.icon}</span><div class="cd-mask absolute inset-x-0 bottom-0 bg-black/55 pointer-events-none" data-skill="${sid}" style="height:0%"></div><span class="absolute bottom-0 right-0 text-[9px] font-mono font-black px-1 bg-black/80 text-[#fde047] rounded-tl">Lv${lv}</span>`;
       bar.appendChild(s);
     });
+    for (let ei = actives.length; ei < MAX_ACTIVE_SKILLS; ei++) {
+      const es = document.createElement('div'); es.className = 'hotbar-slot opacity-45';
+      es.style.borderStyle = 'dashed'; es.style.borderColor = '#64748b'; es.style.background = 'rgba(15,23,42,0.55)';
+      es.title = `空餘神通格（上限 ${MAX_ACTIVE_SKILLS} 招）`;
+      es.innerHTML = `<span class="text-[10px] font-mono font-black text-[#64748b]">空</span>`;
+      bar.appendChild(es);
+    }
     const strip = document.getElementById('hudSetStrip');
     const chips = [];
     if (passives.length > 0) {
