@@ -1113,9 +1113,13 @@
           <div id="equippedGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 sm:gap-2"></div>
           <div id="activeSetBonusBox" class="rounded-lg border border-[#166534] bg-[#0f2419] px-2 py-1 text-[10.5px] sm:text-[11px] text-[#86efac]"></div>
           <div id="bagTokensStrip" class="hidden hud-desktop-only rounded-lg border border-[#eab308]/70 bg-[#21190b] px-2 py-1 text-[10.5px] text-[#fde047]"></div>
-          <div class="mob-only-bar items-center justify-between gap-2 bg-[#1f1a10] border border-[#b5924c] rounded-lg px-2 py-1.5">
-            <span class="font-black text-[11px] text-[#fde047]">🎲 寶光閣賭寶</span>
-            <button id="btnGambleItemMob" class="xian-btn xian-btn-gold px-2.5 py-1 text-[11px] shrink-0">賭寶 (💎 <span id="gambleCostTextMob">180</span>)</button>
+          <div class="mob-only-bar items-center justify-between gap-1 bg-[#1f1a10] border border-[#b5924c] rounded-lg px-2 py-1.5">
+            <span class="font-black text-[10.5px] text-[#fde047] whitespace-nowrap shrink-0">🎲 賭寶 <span id="gambleCostTextMob" class="font-mono text-[#fef08a]">180</span>💎</span>
+            <div class="flex items-center gap-1 shrink-0">
+              <button id="btnGambleItemMob" class="xian-btn xian-btn-gold px-2 py-1 text-[10.5px] whitespace-nowrap">1抽</button>
+              <button id="btnGamble10Mob" class="xian-btn xian-btn-gold px-2 py-1 text-[10.5px] whitespace-nowrap">10抽</button>
+              <button id="btnGamble50Mob" class="xian-btn xian-btn-crimson px-2 py-1 text-[10.5px] whitespace-nowrap">50抽</button>
+            </div>
           </div>
         </div>
 
@@ -1125,9 +1129,13 @@
             <div class="text-xs text-[#94a3b8] text-center my-auto">點擊裝備查看</div>
           </div>
           <!-- Diablo Gheed-style Spirit Stone Gambling (Desktop; Mobile has its own bar in Equipped tab) -->
-          <div class="hud-desktop-only bg-[#1f1a10] border border-[#b5924c] rounded-xl p-1.5 sm:p-2 flex items-center justify-between gap-2">
-            <div class="font-black text-[11px] sm:text-xs text-[#fde047] truncate">🎲 寶光閣賭寶</div>
-            <button id="btnGambleItem" class="xian-btn xian-btn-gold px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs shrink-0">賭寶 (💎 <span id="gambleCostText">180</span>)</button>
+          <div class="hud-desktop-only bg-[#1f1a10] border border-[#b5924c] rounded-xl p-1.5 sm:p-2 flex items-center justify-between gap-1.5">
+            <div class="font-black text-[11px] sm:text-xs text-[#fde047] whitespace-nowrap">🎲 賭寶 <span class="font-mono text-[#fef08a]"><span id="gambleCostText">180</span>💎</span></div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button id="btnGambleItem" class="xian-btn xian-btn-gold px-2 py-1 text-[11px] whitespace-nowrap">1抽</button>
+              <button id="btnGamble10" class="xian-btn xian-btn-gold px-2 py-1 text-[11px] whitespace-nowrap">10抽</button>
+              <button id="btnGamble50" class="xian-btn xian-btn-crimson px-2 py-1 text-[11px] whitespace-nowrap">50抽</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1519,7 +1527,7 @@
         <div id="petActiveBox" class="lg:col-span-5 bg-[#0c241c] border border-[#10b981] rounded-xl p-2 sm:p-2.5 flex flex-col justify-between gap-1.5"></div>
         <div id="petGachaBox" class="lg:col-span-7 bg-[#141c28] border border-[#f472b6] rounded-xl p-2 sm:p-2.5 space-y-1.5">
           <div class="flex items-center justify-between gap-1 flex-wrap text-[10px] sm:text-xs">
-            <span class="font-black text-[#fbcfe8]">🎰 召靈壇（掉券 0.008%）</span>
+            <span class="font-black text-[#fbcfe8]">🎰 召靈壇（掉券 0.01%）</span>
             <span class="text-[9.5px] sm:text-[10.5px] font-bold text-[#94a3b8]">凡95.6%·靈2.8%·王1.2%·<b class="text-[#facc15]">真靈0.4%</b>·<b class="text-[#f472b6]">5~9階僅合成</b></span>
           </div>
           <!-- Group 1: Summon Draw Buttons -->
@@ -3133,9 +3141,9 @@
   }
 
   // =========================================================================
-  // 6D. 90 SPIRIT PETS (10 FAMILIES x 9 TIERS — 0.008% TICKET DROP + 4-TO-1 SYNTHESIS FOR T5..T9!)
+  // 6D. 90 SPIRIT PETS (10 FAMILIES x 9 TIERS — 0.01% TICKET DROP + 4-TO-1 SYNTHESIS FOR T5..T9!)
   // =========================================================================
-  const PET_TICKET_DROP_RATE = 0.00008; // 0.008% per monster kill (-80% from 0.04%; Nemesis 1.5x = 0.012%)
+  const PET_TICKET_DROP_RATE = 0.0001; // 0.01% per monster kill (Nemesis 1.5x = 0.015%)
   const PET_SHARD_TICKET_COST = 20;    // 20 靈寵碎片 -> 1 張召靈券
   const PET_GACHA_MAX_TIER = 4;        // Tiers 1..4 obtainable via gacha & shard craft; Tiers 5..9 SYNTHESIS ONLY!
   const PET_SYNTH_COST = 4;            // 相同稀有度 4 隻相同靈寵 -> 合成高 1 階同系靈寵
@@ -3349,7 +3357,7 @@
       equipped: { weapon: null, armor: null, helm: null, boots: null, ring: null, amulet: null },
       bag: [],
       cores: {},              // { [coreId]: [t1Qty, t2Qty, t3Qty] }
-      petTickets: 0,          // 靈寵召靈券 (0.008% monster drop!)
+      petTickets: 0,          // 靈寵召靈券 (0.01% monster drop!)
       petShards: 0,           // 靈寵碎片（重複靈寵分解獲得，可兌換靈寵或召靈券）
       pets: {},               // { [petId]: pullCount }
       equippedPet: null,      // active petId (auto-loots & grants % buffs!)
@@ -6449,7 +6457,7 @@
     dmg *= (1 - effDef);
     if ((enemy.isBoss || enemy.isMiniBoss) && p.legPowers.has('leg_execute') && enemy.hp < enemy.maxHp * 0.30) dmg *= 1.35;
     if (isCrit) dmg *= p.critMult;
-    dmg = Math.max(1, Math.round(dmg));
+    dmg = enemy.eventRole === 'goblin' ? 1 : Math.max(1, Math.round(dmg));
 
     enemy.hp -= dmg; enemy.hitFlash = 0.1;
     p.damageLog[skillId] = (p.damageLog[skillId] || 0) + dmg;
@@ -6517,20 +6525,20 @@
         showZoneToast(`🌈 逆天機緣！爆出通天法寶【${tr.icon} ${tr.name}】！`, '快循著紫金仙光拾取，按 [T] 開啟通天法寶閣溫養祭煉！');
       }
     }
-    // FIXED 0.008% DROP RATE FOR SPIRIT PET GACHA TICKETS (-80% from 0.04%; 1.5x = 0.012% on Nemesis!)
+    // FIXED 0.01% DROP RATE FOR SPIRIT PET GACHA TICKETS (1.5x = 0.015% on Nemesis!)
     if (Math.random() < (e.isNemesis ? PET_TICKET_DROP_RATE * 1.5 : PET_TICKET_DROP_RATE)) {
       state.pickups.push({ kind: 'pet_ticket', x: e.x - 12, y: e.y + 12 });
       sfx.gem();
       if (e.isBoss || e.isMiniBoss) showZoneToast('🎟️ 靈寵召靈券掉落！', '拾取後至主城找「柳玉・靈獸齋」召靈與 4 合 1 合成！');
     }
 
-    // Equip Drops (cut another -50% across Mob/Mini/Nemesis/Boss!) & Monster Core Drops (25% of equip rate -> also -50%!)
+    // Equip Drops (Mob 0.5% / Mini 36% / Nemesis 1.5x / Boss 72% / Trial Boss 100%) — Monster Core Drops decoupled & unchanged!
     const stgId = state.stage ? state.stage.id : 1;
     let eqDropChance = 0;
     let coreDropChance = 0;
     if (e.isBoss) {
-      eqDropChance = state.isTrial ? 0.10 : Math.min(0.095, 0.072 * p.lootMult);
-      coreDropChance = eqDropChance * 0.25;
+      eqDropChance = state.isTrial ? 1.0 : Math.min(0.95, 0.72 * p.lootMult);
+      coreDropChance = state.isTrial ? 0.025 : Math.min(0.02375, 0.018 * p.lootMult);
       if (Math.random() < eqDropChance) {
         const item = generateItem(rollDropItemLevel(p.level, 'boss'), rollLootRarity('boss', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
         state.pickups.push({ kind: 'loot', item, x: e.x + 18, y: e.y - 14 });
@@ -6539,9 +6547,9 @@
       }
     } else if (e.isNemesis) {
       // Nemesis Evil Cult Elder / Assassin: EXACT 1.5x Mini-Boss drops (primary roll + 50% bonus roll + 1.5x core rate)!
-      const miniEq = Math.min(0.068, 0.036 * p.lootMult);
+      const miniEq = Math.min(0.68, 0.36 * p.lootMult);
       eqDropChance = miniEq * 1.5;
-      coreDropChance = miniEq * 0.25 * 1.5;
+      coreDropChance = Math.min(0.017, 0.009 * p.lootMult) * 1.5;
       let droppedCnt = 0;
       if (Math.random() < miniEq) {
         const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
@@ -6556,8 +6564,8 @@
       sfx.loot(true);
       showZoneToast(`🩸 伏誅強敵！【${e.name}】被斬殺！（1.5倍掉寶）`, droppedCnt > 0 ? `爆出 ${droppedCnt} 件高階未鑑定裝備與豐厚靈石！` : '斬殺魔道強敵，獲得 1.5 倍豐厚靈石與大量修為！');
     } else if (e.isMiniBoss) {
-      eqDropChance = Math.min(0.068, 0.036 * p.lootMult);
-      coreDropChance = eqDropChance * 0.25;
+      eqDropChance = Math.min(0.68, 0.36 * p.lootMult);
+      coreDropChance = Math.min(0.017, 0.009 * p.lootMult);
       if (Math.random() < eqDropChance) {
         const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
         state.pickups.push({ kind: 'loot', item, x: e.x + 14, y: e.y - 8 });
@@ -6565,8 +6573,8 @@
         showZoneToast(`⚜️ 小王伏誅！【${e.name}】爆出 Lv.${item.ilvl} 未鑑定裝備！`, p.level >= 20 ? 'Lv.20+ 擊殺秘境小王與首領有機會掉落【🟢 仙門綠裝套裝】與【流派暗金】！' : '擊殺秘境小王有機會獲得【✨ 30等前通用暗金橘裝】！');
       }
     } else {
-      eqDropChance = Math.min(0.0018, 0.0005 * p.lootMult);
-      coreDropChance = eqDropChance * 0.25;
+      eqDropChance = Math.min(0.018, 0.005 * p.lootMult);
+      coreDropChance = Math.min(0.00045, 0.000125 * p.lootMult);
       if (Math.random() < eqDropChance) {
         const item = generateItem(rollDropItemLevel(p.level, 'mob'), rollLootRarity('mob', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
         state.pickups.push({ kind: 'loot', item, x: e.x, y: e.y });
@@ -7406,22 +7414,22 @@
       const mobMidBell = 1 + Math.pow(arc, 0.85) * 1.65;
       const lateScale = 1 + (sIdx / 19) * 2.05;
       const introEase = stg.id === 1 ? 0.80 : stg.id === 2 ? 0.90 : 1.0;
-      const miniHp = Math.round(888 * Math.pow(1.42, sIdx) * (1 + (bossMidBell - 1) * 0.62) * introEase * waveMult);
-      const miniDmg = Math.round(50.4 * Math.pow(1.285, sIdx) * dmgWaveMult);
+      const miniHp = Math.round(799.2 * Math.pow(1.42, sIdx) * (1 + (bossMidBell - 1) * 0.62) * introEase * waveMult);
+      const miniDmg = Math.round(45.36 * Math.pow(1.285, sIdx) * dmgWaveMult);
       hp = isBoss
-        ? Math.round(2100 * Math.pow(1.41, sIdx) * bossMidBell * lateScale * endlessBossMult * traitHpMult)
+        ? Math.round(1890 * Math.pow(1.41, sIdx) * bossMidBell * lateScale * endlessBossMult * traitHpMult)
         : isNemesis
           ? Math.round(miniHp * 3.0 * traitHpMult)
           : isMini
             ? Math.round(miniHp * traitHpMult)
-            : Math.round(114 * Math.pow(1.42, sIdx) * mobMidBell * introEase * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
+            : Math.round(102.6 * Math.pow(1.42, sIdx) * mobMidBell * introEase * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
       dmg = isBoss
-        ? Math.round(76.8 * Math.pow(1.290, sIdx))
+        ? Math.round(69.12 * Math.pow(1.290, sIdx))
         : isNemesis
           ? Math.round(miniDmg * 1.75)
           : isMini
             ? miniDmg
-            : Math.round(28.8 * Math.pow(1.285, sIdx) * dmgWaveMult);
+            : Math.round(25.92 * Math.pow(1.285, sIdx) * dmgWaveMult);
     } else {
       const z = Math.max(0, stg.id - 7); // 0..13 (Stages 7..20)
       const rHp = (stg.id >= 13 ? 2.15 : 1.0) * (stg.id >= 19 ? 1.08 : 1.0) * (stg.id >= 20 ? 1.15 : 1.0);
@@ -7430,22 +7438,22 @@
       const trMiniHp = trDef ? (trDef.miniHpMult || 1.0) : 1.0;
       const trBossHp = trDef ? (trDef.bossHpMultScale || 1.0) : 1.0;
       const trDmg = trDef ? (trDef.dmgMult || 1.0) : 1.0;
-      const miniHp = Math.round(222000 * Math.pow(1.41, z) * rHp * trMiniHp * waveMult);
-      const miniDmg = Math.round(312 * Math.pow(1.178, z) * rDmg * trDmg * dmgWaveMult);
+      const miniHp = Math.round(199800 * Math.pow(1.41, z) * rHp * trMiniHp * waveMult);
+      const miniDmg = Math.round(280.8 * Math.pow(1.178, z) * rDmg * trDmg * dmgWaveMult);
       hp = isBoss
-        ? Math.round(1380000 * Math.pow(1.41, z) * rHp * trBossHp * endlessBossMult * traitHpMult)
+        ? Math.round(1242000 * Math.pow(1.41, z) * rHp * trBossHp * endlessBossMult * traitHpMult)
         : isNemesis
           ? Math.round(miniHp * 3.0 * traitHpMult)
           : isMini
             ? Math.round(miniHp * traitHpMult)
-            : Math.round(22200 * Math.pow(1.42, z) * rHp * trMobHp * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
+            : Math.round(19980 * Math.pow(1.42, z) * rHp * trMobHp * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
       dmg = isBoss
-        ? Math.round(516 * Math.pow(1.180, z) * rDmg * trDmg)
+        ? Math.round(464.4 * Math.pow(1.180, z) * rDmg * trDmg)
         : isNemesis
           ? Math.round(miniDmg * 1.75)
           : isMini
             ? miniDmg
-            : Math.round(192 * Math.pow(1.175, z) * rDmg * trDmg * dmgWaveMult);
+            : Math.round(172.8 * Math.pow(1.175, z) * rDmg * trDmg * dmgWaveMult);
     }
     // Permanent EXP scaled for kill density; Trial Dungeons boost Run EXP 1.95x so full skill builds come online by Wave 10!
     const permScale = stg.id <= 2 ? 0.30 : stg.id <= 5 ? 0.20 : 0.14;
@@ -8275,38 +8283,30 @@
       sfx.gem();
       showZoneToast('🌿 奇遇事件：上古靈脈泉眼湧現！', '踏入翡翠聚靈陣充能 8 秒，可獲免費局內功法＋回血 50%＋冷卻爆發！');
     } else if (kind === 'chest') {
-      const hp = Math.max(120, Math.round(refMob.maxHp * 11));
-      const chestE = {
-        name:'古修洞府寶箱', kind:'event_chest', isEventObj:true, eventRole:'chest',
-        color:'#facc15', r:24, x:ex, y:ey, vx:0, vy:0, kbVx:0, kbVy:0,
-        hp, maxHp:hp, def:0.15, dmg:0, exp:0, runExp:0, stones:0,
-        ranged:false, projCfg:null, spd:0, isBoss:false, isMiniBoss:false, isNemesis:false,
-        seed:Math.random()*99, hitFlash:0, stunTimer:0, freezeTimer:0, slowTimer:0, sunderTimer:0,
-        eventTimeLeft:25.0, maxEventTime:25.0, dead:false,
-      };
-      state.enemies.push(chestE);
-      state.activeEvent = { kind:'chest', entity:chestE, timeLeft:25.0, maxTime:25.0 };
+      const cDist = 245 + Math.random() * 55;
+      const cx = p.x + Math.cos(ang) * cDist, cy = p.y + Math.sin(ang) * cDist;
+      state.activeEvent = { kind:'chest', x:cx, y:cy, r:108, timeLeft:25.0, maxTime:25.0, opened:false };
       sfx.loot(false);
-      showZoneToast('📦 奇遇事件：遺落古修洞府寶箱！', '25 秒內擊破古修禁制，奪取大量靈石與高階裝備／魔核機緣！');
+      showZoneToast('📦 奇遇事件：遺落古修洞府寶箱！', '25 秒內走進寶箱旁 3 格金圈內自動開啟，奪取大量靈石與高階裝備／魔核機緣！');
     } else if (kind === 'altar') {
       state.activeEvent = { kind:'altar', x:ex, y:ey, r:54, timeLeft:26.0, maxTime:26.0, opened:false };
       sfx.gem();
       showZoneToast('🏮 奇遇事件：聚靈古碑・血祭賭運！', '靠近血色古碑啟動抉擇：以血換力、以靈聚財或穩健納氣！');
     } else if (kind === 'goblin') {
-      const hp = Math.max(95, Math.round(refMob.maxHp * 8.5));
+      const hp = 10; // Fixed 1 damage per hit — 10 hits to kill!
       const gobE = {
         name:'尋寶噬金鼠', kind:'event_goblin', isEventObj:true, eventRole:'goblin',
         color:'#fbbf24', r:19, x:ex, y:ey, vx:0, vy:0, kbVx:0, kbVy:0,
-        hp, maxHp:hp, def:0.10, dmg:0, exp:0, runExp:0, stones:0,
-        ranged:false, projCfg:null, spd:Math.round(Math.max(118, p.speed * 0.72)),
+        hp, maxHp:hp, def:0, dmg:0, exp:0, runExp:0, stones:0,
+        ranged:false, projCfg:null, spd:Math.round(Math.max(118, p.speed * 0.72) * 0.70),
         isBoss:false, isMiniBoss:false, isNemesis:false,
         seed:Math.random()*99, hitFlash:0, stunTimer:0, freezeTimer:0, slowTimer:0, sunderTimer:0,
-        eventTimeLeft:15.0, maxEventTime:15.0, dead:false,
+        eventTimeLeft:20.0, maxEventTime:20.0, dead:false,
       };
       state.enemies.push(gobE);
-      state.activeEvent = { kind:'goblin', entity:gobE, timeLeft:15.0, maxTime:15.0 };
+      state.activeEvent = { kind:'goblin', entity:gobE, timeLeft:20.0, maxTime:20.0 };
       sfx.loot(true);
-      showZoneToast('🏃 突發事件：尋寶噬金鼠現身！', '15 秒內截殺逃竄金鼠，必掉豐厚靈石、靈寵碎片與額外寶物判定！');
+      showZoneToast('🏃 突發事件：尋寶噬金鼠現身！', '20 秒內命中 10 下即可截殺（每擊固定 1 傷），必掉豐厚靈石、靈寵碎片與高階掉寶！');
     } else if (kind === 'pillars') {
       const pillars = [];
       const baseHp = Math.max(80, Math.round(refMob.maxHp * 4.5));
@@ -8368,6 +8368,21 @@
     return state.activeEvent;
   }
 
+  function openAncientChestReward(cx, cy) {
+    if (!state) return;
+    const p = state.player, stg = state.stage;
+    state.effects.push({ kind: 'pop', x: cx, y: cy, r: 46, color: '#fde047', life: 0.36, maxLife: 0.36 });
+    state.effects.push({ kind: 'ring', x: cx, y: cy, r: 120, color: '#facc15', life: 0.45, maxLife: 0.45 });
+    spawnParticles(cx, cy, 18, '#fde047', { spd: 175, size: 3.8, life: 0.48 });
+    const stoneBonus = Math.round((130 + stg.id * 48) * p.stoneMult);
+    state.stonesEarned += stoneBonus;
+    rollEventBonusLoot(cx, cy, 0.85, 0.125, 0.02, 0);
+    sfx.breakthrough();
+    addFloatText(cx, cy - 30, `📦 古修寶箱開啟！+${stoneBonus} 💎`, '#fde047', 16, true);
+    showZoneToast('📦 古修洞府寶箱開啟！', `奪得 +${stoneBonus.toLocaleString()} 靈石與古修秘寶掉落！`);
+    updateHud(1);
+  }
+
   function onEventEnemyKilled(e) {
     if (!state) return;
     const p = state.player, stg = state.stage;
@@ -8375,18 +8390,13 @@
     spawnParticles(e.x, e.y, 14, '#fde047', { spd: 165, size: 3.6, life: 0.45 });
 
     if (e.eventRole === 'chest') {
-      const stoneBonus = Math.round((130 + stg.id * 48) * p.stoneMult);
-      state.stonesEarned += stoneBonus;
-      rollEventBonusLoot(e.x, e.y, 0.275, 0.125, 0.02, 0);
-      sfx.breakthrough();
-      addFloatText(e.x, e.y - 30, `📦 古修寶箱破禁！+${stoneBonus} 💎`, '#fde047', 16, true);
-      showZoneToast('📦 古修洞府寶箱開啟！', `奪得 +${stoneBonus.toLocaleString()} 靈石與古修秘寶掉落！`);
+      openAncientChestReward(e.x, e.y);
       if (state.activeEvent && state.activeEvent.kind === 'chest') state.activeEvent = null;
     } else if (e.eventRole === 'goblin') {
       const stoneBonus = Math.round((180 + stg.id * 65) * p.stoneMult);
       const shards = 3 + Math.floor(Math.random() * 4);
       state.stonesEarned += stoneBonus;
-      rollEventBonusLoot(e.x, e.y, 0.225, 0.125, 0.03, shards);
+      rollEventBonusLoot(e.x, e.y, 0.75, 0.125, 0.03, shards);
       sfx.breakthrough();
       addFloatText(e.x, e.y - 30, `💰 截殺噬金鼠！+${stoneBonus}💎 +${shards}🧩`, '#fde047', 16, true);
       showZoneToast('💰 成功截殺尋寶噬金鼠！', `獲得 +${stoneBonus.toLocaleString()} 靈石、+${shards} 靈寵碎片與額外寶物！`);
@@ -8422,7 +8432,7 @@
           recalcStats();
           const stoneBonus = Math.round((110 + stg.id * 40) * p.stoneMult);
           state.stonesEarned += stoneBonus;
-          rollEventBonusLoot(e.x, e.y, 0.175, 0.10, 0.01, 0);
+          rollEventBonusLoot(e.x, e.y, 0.65, 0.10, 0.01, 0);
           sfx.breakthrough();
           showZoneToast('🔥 雙煞懸賞完成！', `45 秒內暴擊率 +10%，並獲 +${stoneBonus.toLocaleString()} 靈石與掉寶獎勵！`);
         }
@@ -8630,8 +8640,8 @@
       if (inside) {
         ev.progress += dt;
         ev.spawnCd -= dt;
-        if (ev.spawnCd <= 0 && state.enemies.length < 155) {
-          ev.spawnCd = 2.6;
+        if (ev.spawnCd <= 0 && state.enemies.length < 232) {
+          ev.spawnCd = 1.75;
           for (let k = 0; k < 3; k++) spawnEnemy(false, { ang: Math.random() * Math.PI * 2, dist: 280 + Math.random() * 60 });
         }
         if (ev.progress >= ev.need) {
@@ -8652,11 +8662,16 @@
         showZoneToast('🌿 靈脈泉眼漸漸枯竭消散', '');
       }
     } else if (ev.kind === 'chest') {
-      if (!ev.entity || ev.entity.dead) { state.activeEvent = null; state.eventCooldown = 10; return; }
-      ev.entity.eventTimeLeft = ev.timeLeft;
+      if (!ev.opened && Math.hypot(p.x - ev.x, p.y - ev.y) <= ev.r) {
+        ev.opened = true;
+        state.activeEvent = null;
+        state.eventCooldown = 10;
+        openAncientChestReward(ev.x, ev.y);
+        return;
+      }
       if (ev.timeLeft <= 0) {
-        ev.entity.dead = true; state.activeEvent = null; state.eventCooldown = 8;
-        showZoneToast('📦 古修寶箱禁制閉合沉入地底…', '未能於時限內破除禁制');
+        state.activeEvent = null; state.eventCooldown = 8;
+        showZoneToast('📦 古修寶箱禁制閉合沉入地底…', '未能於時限內靠近開啟');
       }
     } else if (ev.kind === 'altar' || ev.kind === 'merchant') {
       if (!ev.opened && Math.hypot(p.x - ev.x, p.y - ev.y) <= ev.r + 16) {
@@ -8724,9 +8739,9 @@
       if (ev.timeLeft <= 0) { state.activeEvent = null; state.eventCooldown = 10; showZoneToast('🌫️ 陰煞血霧散去', ''); }
     } else if (ev.kind === 'qitide') {
       ev.waveCd -= dt;
-      if (ev.waveCd <= 0 && state.enemies.length < 160) {
+      if (ev.waveCd <= 0 && state.enemies.length < 240) {
         ev.waveCd = 1.5;
-        for (let k = 0; k < 4; k++) {
+        for (let k = 0; k < 6; k++) {
           const fm = spawnEnemy(false);
           fm.maxHp = Math.max(20, Math.round(fm.maxHp * 0.45));
           fm.hp = fm.maxHp;
@@ -8832,7 +8847,7 @@
       const dx = bestPk.x - p.x, dy = bestPk.y - p.y, d = Math.hypot(dx, dy) || 1;
       const pull = (bestPk.kind === 'loot' || bestPk.kind === 'core' || bestPk.kind === 'ticket' || bestPk.kind === 'pet_ticket' || bestPk.kind === 'trial_token' || bestPk.kind === 'magnet' || bestPk.kind === 'treasure') ? 4.4 : 1.6;
       ax += (dx / d) * pull; ay += (dy / d) * pull;
-    } else if (state.activeEvent && (state.activeEvent.kind === 'spring' || ((state.activeEvent.kind === 'altar' || state.activeEvent.kind === 'merchant') && !state.activeEvent.opened))) {
+    } else if (state.activeEvent && (state.activeEvent.kind === 'spring' || ((state.activeEvent.kind === 'chest' || state.activeEvent.kind === 'altar' || state.activeEvent.kind === 'merchant') && !state.activeEvent.opened))) {
       const ev = state.activeEvent;
       const dx = ev.x - p.x, dy = ev.y - p.y, d = Math.hypot(dx, dy) || 1;
       const holdR = ev.kind === 'spring' ? ev.r * 0.65 : ev.r * 0.45;
@@ -8998,23 +9013,23 @@
         }
       }
     }
-    // 1.3x Baseline Monster Density + Sudden Monster Horde Surges (妖群突襲)!
-    if (!state.stageCleared && state.enemies.length < 170) {
+    // 1.5x Monster Density (1.95x total vs early baseline, cap 255) + 1.5x Sudden Monster Horde Surges (妖群突襲)!
+    if (!state.stageCleared && state.enemies.length < 255) {
       state.spawnTimer -= dt;
       if (state.spawnTimer <= 0) {
         const prog = Math.min(1, (state.wave - 1) / Math.max(1, maxW - 1));
         const bossActive = state.wave === maxW;
         const earlySpace = (!state.isTrial && state.stage.id === 1) ? 1.45 : (!state.isTrial && state.stage.id === 2) ? 1.22 : 1.0;
-        state.spawnTimer = bossActive ? 0.62 : Math.max(0.21, ((0.90 - prog * 0.50) * earlySpace) / 1.3);
+        state.spawnTimer = bossActive ? 0.41 : Math.max(0.14, ((0.90 - prog * 0.50) * earlySpace) / 1.95);
         const batch = bossActive ? 2 : (state.isTrial ? (state.wave <= 3 ? 3 : 4) : (state.stage.id === 1 ? (state.wave <= 10 ? 2 : 3) : (state.wave <= 4 ? 2 : state.wave <= 12 ? 3 : 4)));
         for (let i = 0; i < batch; i++) spawnEnemy(false);
       }
       if (state.wave >= 2 && state.wave < maxW) {
         state.hordeCd = (state.hordeCd == null ? 20 : state.hordeCd) - dt;
         if (state.hordeCd <= 0) {
-          if (Math.random() < 0.45 && state.enemies.length < 155) {
+          if (Math.random() < 0.45 && state.enemies.length < 232) {
             state.hordeCd = 28 + Math.random() * 18;
-            const surgeCnt = Math.min(175 - state.enemies.length, 14 + Math.min(8, Math.floor(state.wave * (state.isTrial ? 0.8 : 0.45))));
+            const surgeCnt = Math.min(262 - state.enemies.length, Math.round((14 + Math.min(8, Math.floor(state.wave * (state.isTrial ? 0.8 : 0.45)))) * 1.5));
             const baseA = Math.random() * Math.PI * 2;
             const edgeR = Math.max(viewW, viewH) * 0.54 + 65;
             for (let k = 0; k < surgeCnt; k++) {
@@ -9959,6 +9974,20 @@
         ctx.font = `900 11.5px ${CALLIG_FONT}`; ctx.fillStyle = '#fef08a';
         ctx.fillText(`靈脈泉眼 ${Math.round(pct * 100)}% (${Math.ceil(ev.timeLeft)}s)`, 0, -ev.r - 8);
         ctx.restore();
+      } else if (ev.kind === 'chest' && !ev.opened) {
+        const bob = Math.sin(state.time * 4.5) * 3.5;
+        ctx.save(); ctx.translate(ev.x, ev.y);
+        const cg = ctx.createRadialGradient(0, 0, 10, 0, 0, ev.r);
+        cg.addColorStop(0, 'rgba(250,204,21,0.36)'); cg.addColorStop(0.72, 'rgba(234,179,8,0.14)'); cg.addColorStop(1, 'rgba(234,179,8,0)');
+        ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, ev.r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.4; ctx.setLineDash([8, 5]);
+        ctx.beginPath(); ctx.arc(0, 0, ev.r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(0, bob, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = '26px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('📦', 0, 9 + bob);
+        ctx.font = `900 11.5px ${CALLIG_FONT}`; ctx.fillStyle = '#fef08a';
+        ctx.fillText(`古修寶箱・3格內自動開啟 (${Math.ceil(ev.timeLeft)}s)`, 0, -ev.r - 6);
+        ctx.restore();
       } else if ((ev.kind === 'altar' || ev.kind === 'merchant') && !ev.opened) {
         const isAlt = ev.kind === 'altar';
         const col = isAlt ? '#f43f5e' : '#facc15';
@@ -9995,7 +10024,8 @@
           ctx.fillStyle = col; ctx.fillRect(-bw / 2, -e.r - 14, bw * frac, bh);
           ctx.font = `900 10px ${CALLIG_FONT}`; ctx.fillStyle = '#fef08a';
           const tStr = e.eventTimeLeft != null ? ` ${Math.ceil(Math.max(0, e.eventTimeLeft))}s` : '';
-          ctx.fillText(`${e.name}${tStr}`, 0, -e.r - 18);
+          const hpTag = e.eventRole === 'goblin' ? ` ${Math.max(0, Math.ceil(e.hp))}/${e.maxHp}` : '';
+          ctx.fillText(`${e.name}${hpTag}${tStr}`, 0, -e.r - 18);
           ctx.restore();
           continue;
         }
@@ -10402,7 +10432,7 @@
         if (ev.kind === 'spring') pushEventArrow(ev.x, ev.y, '#2dd4bf', '🌿', 10.5);
         else if (ev.kind === 'altar' && !ev.opened) pushEventArrow(ev.x, ev.y, '#f43f5e', '🏮', 10.5);
         else if (ev.kind === 'merchant' && !ev.opened) pushEventArrow(ev.x, ev.y, '#facc15', '🧙', 10.5);
-        else if (ev.kind === 'chest' && ev.entity && !ev.entity.dead) pushEventArrow(ev.entity.x, ev.entity.y, '#facc15', '📦', 10.5);
+        else if (ev.kind === 'chest' && !ev.opened) pushEventArrow(ev.x, ev.y, '#facc15', '📦', 10.6);
         else if (ev.kind === 'goblin' && ev.entity && !ev.entity.dead) pushEventArrow(ev.entity.x, ev.entity.y, '#fbbf24', '💰', 10.8);
         else if (ev.kind === 'pillars') for (const pe of (ev.entities || [])) if (!pe.dead) pushEventArrow(pe.x, pe.y, '#c084fc', '🚩', 10.4);
         else if (ev.kind === 'bounty') for (const be of (ev.entities || [])) if (!be.dead) pushEventArrow(be.x, be.y, '#fb923c', '🔥', 10.4);
@@ -11336,23 +11366,59 @@
     renderBagModal(); updateHud(1);
   }
 
-  function gambleMysteryItem() {
-    const cost = getGambleCost();
-    if (saveData.bag.length >= 60) { showZoneToast('⚠️ 儲物袋已滿 (60/60)', '請先清理儲物袋！'); return; }
-    if (saveData.stones < cost) { showZoneToast('💎 靈石不足！', `秘市賭寶需 ${cost.toLocaleString()} 靈石！`); return; }
-    saveData.stones -= cost;
+  function gambleMysteryItem(count = 1) {
+    const req = Math.max(1, Math.round(Number(count) || 1));
+    const unitCost = getGambleCost();
+    const freeSlots = 60 - saveData.bag.length;
+    if (freeSlots <= 0) { showZoneToast('⚠️ 儲物袋已滿 (60/60)', '請先清理儲物袋（可點「💰 售白/藍」）！'); return false; }
+    const actual = Math.min(req, freeSlots);
+    const totalCost = unitCost * actual;
+    if (saveData.stones < totalCost) {
+      showZoneToast('💎 靈石不足！', `秘市賭寶 ${actual} 抽需 ${totalCost.toLocaleString()} 靈石（現有 ${saveData.stones.toLocaleString()} 💎）！`);
+      return false;
+    }
+    saveData.stones -= totalCost;
     const pLv = saveData.char.level || 1;
-    const rar = rollLootRarity('gamble', 1, pLv);
-    const ilvl = rollDropItemLevel(pLv, 'mob');
-    const it = generateItem(ilvl, rar, null, null, { playerLv: pLv });
-    saveData.bag.unshift(it);
-    selectedBagUid = it.uid; selectedEquipSlot = null;
-    writeSave(); sfx.loot(rar === 'set' || rar === 'legendary');
-    showZoneToast(
-      it.identified ? `🎲 秘市賭出 Lv.${it.ilvl}【${it.name}】(${RARITIES[rar].name})` : `🎲 秘市賭出 Lv.${it.ilvl}【未鑑定${RARITIES[rar].name}】！`,
-      it.identified ? '凡品裝備可直接裝備或出售換回少量靈石' : '快消耗靈石鑑定看看極品詞綴與孔洞吧！'
-    );
+    const rarRank = { legendary: 5, set: 4, rare: 3, magic: 2, common: 1 };
+    const counts = { legendary: 0, set: 0, rare: 0, magic: 0, common: 0 };
+    const rolled = [];
+    let bestItem = null;
+    for (let i = 0; i < actual; i++) {
+      const rar = rollLootRarity('gamble', 1, pLv);
+      const ilvl = rollDropItemLevel(pLv, 'mob');
+      const it = generateItem(ilvl, rar, null, null, { playerLv: pLv });
+      rolled.push(it);
+      counts[rar] = (counts[rar] || 0) + 1;
+      if (!bestItem || (rarRank[it.rarity] || 0) > (rarRank[bestItem.rarity] || 0) || ((rarRank[it.rarity] || 0) === (rarRank[bestItem.rarity] || 0) && it.ilvl > bestItem.ilvl)) {
+        bestItem = it;
+      }
+    }
+    // Insert rolled items at front of bag (highest rarity first for multi-pull convenience)
+    if (actual > 1) rolled.sort((a, b) => ((rarRank[b.rarity] || 0) - (rarRank[a.rarity] || 0)) || (b.ilvl - a.ilvl));
+    saveData.bag.unshift(...rolled);
+    selectedBagUid = bestItem ? bestItem.uid : null;
+    selectedEquipSlot = null;
+    writeSave();
+    if (counts.legendary > 0 || counts.set > 0) sfx.breakthrough();
+    else sfx.loot(counts.rare > 0);
+    if (actual === 1 && bestItem) {
+      const rar = bestItem.rarity;
+      showZoneToast(
+        bestItem.identified ? `🎲 秘市賭出 Lv.${bestItem.ilvl}【${bestItem.name}】(${RARITIES[rar].name})` : `🎲 秘市賭出 Lv.${bestItem.ilvl}【未鑑定${RARITIES[rar].name}】！`,
+        bestItem.identified ? '凡品裝備可直接裝備或出售換回少量靈石' : '快消耗靈石鑑定看看極品詞綴與孔洞吧！'
+      );
+    } else {
+      const sumParts = [];
+      if (counts.legendary) sumParts.push(`🟠暗金×${counts.legendary}`);
+      if (counts.set) sumParts.push(`🟢套裝×${counts.set}`);
+      if (counts.rare) sumParts.push(`🟡珍品×${counts.rare}`);
+      if (counts.magic) sumParts.push(`🔵靈品×${counts.magic}`);
+      if (counts.common) sumParts.push(`⚪凡品×${counts.common}`);
+      const capNote = actual < req ? '（已達儲物袋上限）' : '';
+      showZoneToast(`🎲 寶光閣 ${actual} 連賭寶完成！${capNote}`, `${sumParts.join(' · ')}（共耗 ${totalCost.toLocaleString()} 💎）`);
+    }
     renderBagModal(); updateHud(1);
+    return true;
   }
 
   // ===== Equipment Socket Picker & Monster Core Vault / Synthesis =====
@@ -11910,7 +11976,7 @@
     const have = saveData.petTickets || 0;
     if (have < count) {
       sfx.hurt();
-      showZoneToast('🎟️ 召靈券不足', `需 ${count} 張（現有 ${have} 張），打怪 0.008% 掉落`);
+      showZoneToast('🎟️ 召靈券不足', `需 ${count} 張（現有 ${have} 張），打怪 0.01% 掉落`);
       return;
     }
     saveData.petTickets -= count;
@@ -12242,9 +12308,11 @@
         ? `⚡<span class="hud-desktop-only"> 一鍵</span>穿裝(${upCnt})`
         : `⚡<span class="hud-desktop-only"> 一鍵</span>穿裝`;
     }
-    const gCostTxt = getGambleCost().toLocaleString();
+    const gUnit = getGambleCost(), gCostTxt = gUnit.toLocaleString();
     document.getElementById('gambleCostText').textContent = gCostTxt;
     const gMob = document.getElementById('gambleCostTextMob'); if (gMob) gMob.textContent = gCostTxt;
+    const g10 = document.getElementById('btnGamble10'); if (g10) g10.title = `10 連賭寶（共需 ${(gUnit * 10).toLocaleString()} 💎）`;
+    const g50 = document.getElementById('btnGamble50'); if (g50) g50.title = `50 連賭寶（共需 ${(gUnit * 50).toLocaleString()} 💎，依空位自動上限）`;
     document.getElementById('bagSectTag').textContent = ch.sectId
       ? (ch.sectId === 'rogue' ? '☯️ 散修 · 百兵+12%' : `${SECTS[ch.sectId].icon}${SECTS[ch.sectId].name} · ${SECTS[ch.sectId].weaponLabel}+12%`)
       : `${REALMS[ch.realmTier].name} · Lv.30 選流派`;
@@ -12941,9 +13009,9 @@
       if (ev && !state.stageCleared) {
         const tl = Math.ceil(Math.max(0, ev.timeLeft || 0));
         if (ev.kind === 'spring') parts.push(`🌿 靈脈充能 ${ev.progress.toFixed(1)}/${ev.need}s (${tl}s)`);
-        else if (ev.kind === 'chest') parts.push(`📦 古修寶箱禁制 (${tl}s)`);
+        else if (ev.kind === 'chest') parts.push(`📦 古修寶箱・3格內自動開 (${tl}s)`);
         else if (ev.kind === 'altar') parts.push(`🏮 聚靈古碑・靠近抉擇 (${tl}s)`);
-        else if (ev.kind === 'goblin') parts.push(`🏃 追殺噬金鼠 (${tl}s)`);
+        else if (ev.kind === 'goblin') parts.push(`🏃 追殺噬金鼠 ${ev.entity ? Math.max(0, Math.ceil(ev.entity.hp)) : 0}/10擊 (${tl}s)`);
         else if (ev.kind === 'pillars') parts.push(`⚔️ 破四象陣旗 剩${ev.remaining}/${ev.total} (${tl}s)`);
         else if (ev.kind === 'bounty') parts.push(`🔥 懸賞雙煞 剩${ev.remaining}/${ev.total} (${tl}s)`);
         else if (ev.kind === 'thunder') parts.push(`⚡ 紫霄天劫雷雨 (${tl}s)`);
@@ -13284,9 +13352,17 @@
     }
   }
   document.getElementById('btnToggleAuto').onclick = toggleAutoHunt;
-  document.getElementById('btnGambleItem').onclick = () => { gambleMysteryItem(); if (isMobUI()) { bagMobTab = 'inspect'; renderBagModal(); } };
+  document.getElementById('btnGambleItem').onclick = () => { gambleMysteryItem(1); };
+  const btnG10 = document.getElementById('btnGamble10');
+  if (btnG10) btnG10.onclick = () => { gambleMysteryItem(10); };
+  const btnG50 = document.getElementById('btnGamble50');
+  if (btnG50) btnG50.onclick = () => { gambleMysteryItem(50); };
   const btnGambleMob = document.getElementById('btnGambleItemMob');
-  if (btnGambleMob) btnGambleMob.onclick = () => { gambleMysteryItem(); if (isMobUI()) { bagMobTab = 'inspect'; renderBagModal(); } };
+  if (btnGambleMob) btnGambleMob.onclick = () => { if (gambleMysteryItem(1) && isMobUI()) { bagMobTab = 'inspect'; renderBagModal(); } };
+  const btnG10Mob = document.getElementById('btnGamble10Mob');
+  if (btnG10Mob) btnG10Mob.onclick = () => { if (gambleMysteryItem(10) && isMobUI()) { bagMobTab = 'bag'; renderBagModal(); } };
+  const btnG50Mob = document.getElementById('btnGamble50Mob');
+  if (btnG50Mob) btnG50Mob.onclick = () => { if (gambleMysteryItem(50) && isMobUI()) { bagMobTab = 'bag'; renderBagModal(); } };
   document.querySelectorAll('#bagMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { bagMobTab = b.dataset.bagtab; renderBagModal(); });
   document.querySelectorAll('#coreMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { coreMobTab = b.dataset.coretab; corePage = 0; renderCoreModal(); });
   document.querySelectorAll('#petMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { petMobTab = b.dataset.pettab; petPage = 0; renderPetModal(); });
