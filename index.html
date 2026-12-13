@@ -883,7 +883,7 @@
     <div class="hud-center-panel flex flex-col items-center">
       <div id="townTopBanner" class="hidden xian-hud px-4 py-1 text-center">
         <div class="font-brush font-black text-base text-[#fef3c7] flex items-center justify-center gap-1.5">
-          <span>🏯</span><span>天南坊市</span>
+          <span>⛰️</span><span>黃楓谷仙坊</span>
         </div>
       </div>
 
@@ -1045,7 +1045,7 @@
 
       <div class="flex flex-col sm:flex-row gap-2">
         <button id="btnEnterTown" class="xian-btn xian-btn-gold font-brush flex-1 py-3 text-lg tracking-widest">
-          🏯 踏入天南坊市
+          ⛰️ 踏入黃楓谷仙坊
         </button>
         <button id="btnTitleSave" class="xian-btn px-4 py-3 text-xs sm:text-sm shrink-0">
           💾 存檔／讀檔
@@ -1114,7 +1114,7 @@
           <div id="activeSetBonusBox" class="rounded-lg border border-[#166534] bg-[#0f2419] px-2 py-1 text-[10.5px] sm:text-[11px] text-[#86efac]"></div>
           <div id="bagTokensStrip" class="hidden hud-desktop-only rounded-lg border border-[#eab308]/70 bg-[#21190b] px-2 py-1 text-[10.5px] text-[#fde047]"></div>
           <div class="mob-only-bar items-center justify-between gap-1 bg-[#1f1a10] border border-[#b5924c] rounded-lg px-2 py-1.5">
-            <span class="font-black text-[10.5px] text-[#fde047] whitespace-nowrap shrink-0">🎲 賭寶 <span id="gambleCostTextMob" class="font-mono text-[#fef08a]">180</span>💎</span>
+            <span class="font-black text-[10.5px] text-[#fde047] whitespace-nowrap shrink-0">🎲 賭寶 <span id="gambleCostTextMob" class="font-mono text-[#fef08a]">1,000</span>💎</span>
             <div class="flex items-center gap-1 shrink-0">
               <button id="btnGambleItemMob" class="xian-btn xian-btn-gold px-2 py-1 text-[10.5px] whitespace-nowrap">1抽</button>
               <button id="btnGamble10Mob" class="xian-btn xian-btn-gold px-2 py-1 text-[10.5px] whitespace-nowrap">10抽</button>
@@ -1130,7 +1130,7 @@
           </div>
           <!-- Diablo Gheed-style Spirit Stone Gambling (Desktop; Mobile has its own bar in Equipped tab) -->
           <div class="hud-desktop-only bg-[#1f1a10] border border-[#b5924c] rounded-xl p-1.5 sm:p-2 flex items-center justify-between gap-1.5">
-            <div class="font-black text-[11px] sm:text-xs text-[#fde047] whitespace-nowrap">🎲 賭寶 <span class="font-mono text-[#fef08a]"><span id="gambleCostText">180</span>💎</span></div>
+            <div class="font-black text-[11px] sm:text-xs text-[#fde047] whitespace-nowrap">🎲 賭寶 <span class="font-mono text-[#fef08a]"><span id="gambleCostText">1,000</span>💎</span></div>
             <div class="flex items-center gap-1 shrink-0">
               <button id="btnGambleItem" class="xian-btn xian-btn-gold px-2 py-1 text-[11px] whitespace-nowrap">1抽</button>
               <button id="btnGamble10" class="xian-btn xian-btn-gold px-2 py-1 text-[11px] whitespace-nowrap">10抽</button>
@@ -1527,8 +1527,8 @@
         <div id="petActiveBox" class="lg:col-span-5 bg-[#0c241c] border border-[#10b981] rounded-xl p-2 sm:p-2.5 flex flex-col justify-between gap-1.5"></div>
         <div id="petGachaBox" class="lg:col-span-7 bg-[#141c28] border border-[#f472b6] rounded-xl p-2 sm:p-2.5 space-y-1.5">
           <div class="flex items-center justify-between gap-1 flex-wrap text-[10px] sm:text-xs">
-            <span class="font-black text-[#fbcfe8]">🎰 召靈壇（掉券 0.01%）</span>
-            <span class="text-[9.5px] sm:text-[10.5px] font-bold text-[#94a3b8]">凡95.6%·靈2.8%·王1.2%·<b class="text-[#facc15]">真靈0.4%</b>·<b class="text-[#f472b6]">5~9階僅合成</b></span>
+            <span class="font-black text-[#fbcfe8]">🎰 召靈壇</span>
+            <span class="text-[9.5px] sm:text-[10.5px] font-bold text-[#94a3b8]">召靈可得 1～4 階靈寵・<b class="text-[#f472b6]">5～9 階僅限合成</b></span>
           </div>
           <!-- Group 1: Summon Draw Buttons -->
           <div class="grid grid-cols-2 gap-1.5">
@@ -2090,7 +2090,7 @@
     mob:    [['common', 0.68], ['magic', 0.28], ['rare', 0.035], ['legendary', 0.005]],
     mini:   [['magic', 0.71], ['rare', 0.16], ['legendary', 0.075], ['set', 0.055]],
     boss:   [['magic', 0.50], ['rare', 0.24], ['legendary', 0.15], ['set', 0.11]],
-    gamble: [['common', 0.97825], ['magic', 0.020], ['rare', 0.0014], ['legendary', 0.00025], ['set', 0.00010]],
+    gamble: [['common', 0.91965], ['magic', 0.050], ['rare', 0.030], ['legendary', 0.00025], ['set', 0.00010]],
   };
   function getStageRarityTable(source = 'mob', stageId = 1) {
     if (source === 'gamble') return LOOT_RARITY_TABLES.gamble;
@@ -2326,11 +2326,17 @@
 
   const SET_SLOTS = ['weapon', 'armor', 'helm', 'amulet']; // 4-piece sect sets!
 
+  const GAMBLE_COST = 1000;
   function getIdentifyCost(item) {
     const r = RARITIES[item.rarity];
     if (!r || !r.needId || item.identified) return 0;
-    if (item.pre30) return Math.round(135 + item.ilvl * 16);
-    return Math.round(r.idBase + item.ilvl * (item.rarity === 'set' ? 28 : item.rarity === 'legendary' ? 24 : item.rarity === 'rare' ? 12 : 6));
+    const ilvl = Math.max(1, Math.min(100, Number(item.ilvl) || 1));
+    // Scales strictly with both rarity tier & item level, anchored proportionally to GAMBLE_COST (1,000)!
+    const lvScale = 0.45 + (ilvl / 100) * 1.55; // Lv.1: 0.47x .. Lv.30: 0.92x .. Lv.60: 1.38x .. Lv.100: 2.00x
+    const rarMult = item.pre30
+      ? 1.10
+      : (item.rarity === 'set' ? 2.00 : item.rarity === 'legendary' ? 1.60 : item.rarity === 'rare' ? 0.60 : 0.25);
+    return Math.max(50, Math.round(GAMBLE_COST * rarMult * lvScale));
   }
   function getSellValue(item) {
     const r = RARITIES[item.rarity];
@@ -2338,8 +2344,7 @@
     return Math.max(1, Math.round(base * 0.60)); // 販賣裝備靈石減少 40%
   }
   function getGambleCost() {
-    const lv = Math.max(1, saveData.char.level || 1);
-    return Math.round(140 + lv * 18);
+    return GAMBLE_COST;
   }
 
   // Sect Build Archetypes: aligns gear drops, rolled affixes, core Spirit Root stats, & Treasure affinity to the player's sect!
@@ -2868,7 +2873,7 @@
   function canEquipTreasure(tid, ch) {
     const t = TREASURE_MAP[tid];
     if (!t) return { ok: false, reason: '未知法寶' };
-    if (!saveData.treasures[tid]) return { ok: false, reason: '尚未獲得此法寶（全敵固定 0.001% 不重複掉落）' };
+    if (!saveData.treasures[tid]) return { ok: false, reason: '尚未獲得此法寶（擊殺妖獸有機緣不重複掉落）' };
     if (!t.sect) return { ok: true, reason: '' };
     if (!ch.sectId) return { ok: false, reason: `須達 Lv.30 築基拜入【${SECTS[t.sect].name}】方可溫養` };
     if (ch.sectId !== t.sect && ch.sectId !== 'rogue') return { ok: false, reason: `僅限【${SECTS[t.sect].name}】或散修祭煉生效` };
@@ -5594,18 +5599,18 @@
   }
 
   // =========================================================================
-  // 10. TIANNAN IMMORTAL MARKET TOWN (7 FUNCTIONAL NPCS ONLY — ZERO CLUTTER!)
+  // 10. HUANGFENG VALLEY IMMORTAL TERRACE (太嶽山・黃楓谷仙坊 — 水墨仙俠寫實場景!)
   // =========================================================================
   const TOWN_BOUNDS = { minX: -430, maxX: 430, minY: -280, maxY: 280 };
-  // 7 Iconic 《凡人修仙傳》動畫 (Donghua) Characters as Functional Town NPCs!
+  // 7 Iconic 《凡人修仙傳》 Characters Placed Organically Along Cliff Terrace, Bridge, Bamboo Brook & Moonlit Pond!
   const TOWN_NPCS = [
-    { id:'stages',   charKey:'lihuayuan',   name:'李化元・秘境',   role:'二十大秘境', icon:'🌀', x:0,    y:-172, color:'#b91c1c', portal:true, action:()=>openStageModal() },
-    { id:'cores',    charKey:'qiyunxiao',   name:'齊雲霄・魔核閣', role:'魔核煉化',   icon:'💠', x:-235, y:-102, color:'#0ea5e9', action:()=>openCoreModal() },
-    { id:'pets',     charKey:'liuyu',       name:'柳玉・靈獸齋',   role:'靈寵召靈',   icon:'🐾', x:235,  y:-102, color:'#10b981', action:()=>openPetModal() },
-    { id:'bag',      charKey:'nangongwan',  name:'南宮婉・寶光閣', role:'裝備鑑定',   icon:'🎒', x:-235, y:24,   color:'#f472b6', action:()=>openBagModal() },
-    { id:'stats',    charKey:'mojuren',     name:'墨居仁・靈根殿', role:'境界靈根',   icon:'☯️', x:235,  y:24,   color:'#0f766e', action:()=>openStatsModal() },
-    { id:'treasure', charKey:'yinyue',      name:'銀月・法寶閣',   role:'通天法寶',   icon:'🏺', x:-148, y:195,  color:'#c084fc', action:()=>openTreasureModal() },
-    { id:'alchemy',  charKey:'xinruyin',    name:'辛如音・煉丹坊', role:'煉丹強化',   icon:'⚗️', x:148,  y:195,  color:'#38bdf8', action:()=>openAlchemyModal() },
+    { id:'stages',   charKey:'lihuayuan',   name:'李化元・秘境傳送', role:'二十大秘境', icon:'🌀', x:-44,  y:-182, color:'#b91c1c', portal:true, action:()=>openStageModal() },
+    { id:'cores',    charKey:'qiyunxiao',   name:'齊雲霄・魔核閣',   role:'魔核煉化',   icon:'💠', x:-292, y:-104, color:'#38bdf8', action:()=>openCoreModal() },
+    { id:'bag',      charKey:'nangongwan',  name:'南宮婉・寶光閣',   role:'裝備鑑定',   icon:'🎒', x:-186, y:16,   color:'#f472b6', action:()=>openBagModal() },
+    { id:'treasure', charKey:'yinyue',      name:'銀月・法寶閣',     role:'通天法寶',   icon:'🏺', x:-226, y:152,  color:'#c084fc', action:()=>openTreasureModal() },
+    { id:'pets',     charKey:'liuyu',       name:'柳玉・靈獸齋',     role:'靈寵召靈',   icon:'🐾', x:266,  y:-104, color:'#34d399', action:()=>openPetModal() },
+    { id:'stats',    charKey:'mojuren',     name:'墨居仁・靈根殿',   role:'境界靈根',   icon:'☯️', x:304,  y:52,   color:'#2dd4bf', action:()=>openStatsModal() },
+    { id:'alchemy',  charKey:'xinruyin',    name:'辛如音・煉丹坊',   role:'煉丹強化',   icon:'⚗️', x:156,  y:168,  color:'#60a5fa', action:()=>openAlchemyModal() },
   ];
 
   function drawTownNpc(ctx, npc, time, isNear) {
@@ -5614,15 +5619,16 @@
     const wind = Math.sin(time * 2.6 + npc.x * 0.02) * 2.2;
     ctx.save(); ctx.translate(npc.x, npc.y);
 
-    // Sculpted Donghua Ground Halo + Subtle Bagua Rune Ring
-    ctx.save(); ctx.translate(0, 17); ctx.scale(1, 0.44);
-    ctx.strokeStyle = isNear ? '#fde047' : npc.color; ctx.lineWidth = isNear ? 2.4 : 1.5;
-    ctx.fillStyle = isNear ? 'rgba(250,204,21,0.24)' : 'rgba(15,23,36,0.22)';
-    ctx.beginPath(); ctx.arc(0, 0, isNear ? 38 : 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.rotate(time * (ck === 'yinyue' ? -1.2 : 0.8));
-    ctx.strokeStyle = isNear ? 'rgba(254,240,138,0.85)' : npc.color + '88';
-    ctx.lineWidth = 1.05; ctx.setLineDash([5, 5]);
-    ctx.beginPath(); ctx.arc(0, 0, isNear ? 31 : 22, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    // Subtle Ink-Wash Ground Halo (understated antique bronze until approached!)
+    ctx.save(); ctx.translate(0, 17); ctx.scale(1, 0.42);
+    ctx.strokeStyle = isNear ? 'rgba(234,179,8,0.88)' : 'rgba(148,163,184,0.34)'; ctx.lineWidth = isNear ? 2.0 : 1.1;
+    ctx.fillStyle = isNear ? 'rgba(234,179,8,0.16)' : 'rgba(8,14,20,0.22)';
+    ctx.beginPath(); ctx.arc(0, 0, isNear ? 34 : 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    if (isNear) {
+      ctx.rotate(time * (ck === 'yinyue' ? -1.1 : 0.7));
+      ctx.strokeStyle = 'rgba(254,240,138,0.68)'; ctx.lineWidth = 1.0; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    }
     ctx.restore();
 
     // Ancient Teleportation Array next to Master Li Huayuan (李化元)
@@ -5856,13 +5862,13 @@
     }
     ctx.restore();
 
-    // Crisp Calligraphy Nameplates for Functional NPCs (Clean, Zero Extra Floating Clutter!)
-    ctx.font = `900 12px ${CALLIG_FONT}`; ctx.textAlign = 'center';
-    const label = `${npc.icon} ${npc.name}`, w = Math.max(106, ctx.measureText(label).width + 16);
-    ctx.fillStyle = isNear ? 'rgba(254,243,199,0.96)' : 'rgba(15,23,36,0.90)';
-    ctx.strokeStyle = isNear ? '#eab308' : npc.color; ctx.lineWidth = isNear ? 2 : 1.4;
-    ctx.beginPath(); ctx.roundRect(-w / 2, -60, w, 21, 6); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = isNear ? '#1c1304' : '#fef3c7'; ctx.fillText(label, 0, -45.5);
+    // Understated Ink-Slate & Antique-Gold Calligraphy Nameplates
+    ctx.font = `900 11.5px ${CALLIG_FONT}`; ctx.textAlign = 'center';
+    const label = `${npc.icon} ${npc.name}`, w = Math.max(102, ctx.measureText(label).width + 15);
+    ctx.fillStyle = isNear ? 'rgba(254,243,199,0.95)' : 'rgba(10,16,22,0.82)';
+    ctx.strokeStyle = isNear ? '#d4af37' : 'rgba(148,132,96,0.68)'; ctx.lineWidth = isNear ? 1.8 : 1.1;
+    ctx.beginPath(); ctx.roundRect(-w / 2, -59, w, 20, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = isNear ? '#1c1304' : '#e7dfc8'; ctx.fillText(label, 0, -45);
     ctx.restore();
   }
 
@@ -5883,214 +5889,302 @@
     ctx.translate(viewW / 2, viewH / 2);
     ctx.scale(tz, tz);
     ctx.translate(-focusX, -focusY);
-    const padW = (viewW / tz) + 280, padH = (viewH / tz) + 280;
+    const padW = (viewW / tz) + 320, padH = (viewH / tz) + 320;
 
-    // 1. Deep Ink-Wash Xianxia Mountain Chasm & Swirling Cloud Sea (凡人動畫・黃楓仙山雲海遠景)
-    const sky = ctx.createRadialGradient(0, -40, 120, 0, 0, 960);
-    sky.addColorStop(0, '#1f3638'); sky.addColorStop(0.55, '#132229'); sky.addColorStop(1, '#091118');
+    // 1. 《凡人修仙傳》太嶽山脈・黃楓谷水墨遠山與雲海深淵 (Atmospheric Ink-Wash Xianxia Vista)
+    const sky = ctx.createLinearGradient(0, -460, 0, 460);
+    sky.addColorStop(0, '#0c171c'); sky.addColorStop(0.38, '#14262c'); sky.addColorStop(0.72, '#101d24'); sky.addColorStop(1, '#070e13');
     ctx.fillStyle = sky; ctx.fillRect(focusX - padW / 2, focusY - padH / 2, padW, padH);
 
-    // Distant layered ink-wash mountain peaks around perimeter (遠山墨影峰巒)
-    const drawPeak = (px, py, pw, ph, col, rim) => {
+    // Subtle ink-wash moonlit mist glow behind North Summit
+    const moonHaze = ctx.createRadialGradient(-90, -340, 20, -90, -340, 340);
+    moonHaze.addColorStop(0, 'rgba(203,224,218,0.14)'); moonHaze.addColorStop(0.55, 'rgba(71,115,118,0.06)'); moonHaze.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = moonHaze; ctx.beginPath(); ctx.arc(-90, -340, 340, 0, Math.PI * 2); ctx.fill();
+
+    // Layered Sumi-e Karst Mountain Silhouettes (疊翠水墨仙山 — Far & Mid Ranges)
+    const drawKarstPeak = (px, py, pw, ph, colTop, colBot) => {
       ctx.save(); ctx.translate(px, py);
-      const mg = ctx.createLinearGradient(0, -ph, 0, 20);
-      mg.addColorStop(0, rim); mg.addColorStop(0.35, col); mg.addColorStop(1, 'rgba(9,17,24,0.05)');
+      const mg = ctx.createLinearGradient(0, -ph, 0, 30);
+      mg.addColorStop(0, colTop); mg.addColorStop(0.55, colBot); mg.addColorStop(1, 'rgba(8,14,19,0.04)');
       ctx.fillStyle = mg;
-      ctx.beginPath(); ctx.moveTo(-pw, 20); ctx.lineTo(-pw * 0.42, -ph * 0.62); ctx.lineTo(-pw * 0.12, -ph * 0.48);
-      ctx.lineTo(0, -ph); ctx.lineTo(pw * 0.25, -ph * 0.56); ctx.lineTo(pw * 0.58, -ph * 0.72); ctx.lineTo(pw, 20); ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-pw, 30);
+      ctx.bezierCurveTo(-pw * 0.72, -ph * 0.25, -pw * 0.48, -ph * 0.76, -pw * 0.26, -ph * 0.68);
+      ctx.bezierCurveTo(-pw * 0.14, -ph * 0.64, -pw * 0.08, -ph * 0.96, 0, -ph);
+      ctx.bezierCurveTo(pw * 0.14, -ph * 0.92, pw * 0.22, -ph * 0.56, pw * 0.42, -ph * 0.72);
+      ctx.bezierCurveTo(pw * 0.68, -ph * 0.42, pw * 0.84, -ph * 0.12, pw, 30);
+      ctx.closePath(); ctx.fill();
       ctx.restore();
     };
-    drawPeak(-420, -340, 240, 175, '#152830', '#2b4f54');
-    drawPeak(420, -340, 260, 190, '#14262e', '#2c5256');
-    drawPeak(0, -370, 310, 165, '#172d34', '#315a5e');
-    drawPeak(-560, 40, 190, 180, '#122229', '#24454a');
-    drawPeak(560, 40, 190, 180, '#122229', '#24454a');
-    drawPeak(-420, 420, 260, 140, '#101d24', '#203c42');
-    drawPeak(420, 420, 260, 140, '#101d24', '#203c42');
+    drawKarstPeak(-490, -320, 280, 210, '#233b40', '#111f26');
+    drawKarstPeak(-130, -365, 340, 195, '#274247', '#13232a');
+    drawKarstPeak(290, -340, 300, 225, '#20373d', '#101d24');
+    drawKarstPeak(580, -180, 240, 210, '#1c3138', '#0e1920');
+    drawKarstPeak(-600, -40, 230, 190, '#182b32', '#0c161c');
+    drawKarstPeak(-460, 420, 310, 160, '#14232a', '#091117');
+    drawKarstPeak(380, 430, 320, 165, '#132128', '#091117');
 
-    // Drifting ethereal ink-cloud ribbons around the immortal cliff terrace (飄渺雲霧帶)
-    for (let i = 0; i < 6; i++) {
-      const cx = ((i * 230 + time * (10 + (i % 3) * 4)) % 1400) - 700;
-      const cy = i < 3 ? -365 + (i % 2) * 32 : 365 + (i % 2) * 28;
-      const cg = ctx.createRadialGradient(cx, cy, 10, cx, cy, 150);
-      cg.addColorStop(0, 'rgba(148,197,196,0.16)'); cg.addColorStop(1, 'rgba(15,25,32,0)');
-      ctx.fillStyle = cg; ctx.beginPath(); ctx.ellipse(cx, cy, 155, 36, 0, 0, Math.PI * 2); ctx.fill();
+    // Drifting Ink Cloud Sea Ribbons (太嶽山飄渺雲嵐)
+    for (let i = 0; i < 8; i++) {
+      const cx = ((i * 210 + time * (6 + (i % 3) * 3)) % 1560) - 780;
+      const cy = i < 4 ? (-355 + (i % 3) * 34) : (345 + (i % 3) * 28);
+      const cg = ctx.createRadialGradient(cx, cy, 12, cx, cy, 185);
+      cg.addColorStop(0, 'rgba(186,214,212,0.11)'); cg.addColorStop(0.6, 'rgba(120,156,162,0.05)'); cg.addColorStop(1, 'rgba(10,18,24,0)');
+      ctx.fillStyle = cg; ctx.beginPath(); ctx.ellipse(cx, cy, 185, 42, (i % 2 ? 0.08 : -0.06), 0, Math.PI * 2); ctx.fill();
     }
 
-    // 2. Elevated Carved Bluestone & White-Jade Immortal Terrace (天南坊市青石白玉廣場)
-    const bx = TOWN_BOUNDS.minX - 68, by = TOWN_BOUNDS.minY - 68;
-    const bw = (TOWN_BOUNDS.maxX - TOWN_BOUNDS.minX) + 136, bh = (TOWN_BOUNDS.maxY - TOWN_BOUNDS.minY) + 136;
-    // Deep cliff drop-shadow beneath stone terrace
-    ctx.fillStyle = 'rgba(4,8,14,0.68)';
-    ctx.beginPath(); ctx.roundRect(bx - 6, by + 16, bw + 12, bh + 10, 16); ctx.fill();
-    // Carved stone cliff foundation wall visible at south edge
-    const cliffG = ctx.createLinearGradient(0, by + bh - 6, 0, by + bh + 18);
-    cliffG.addColorStop(0, '#475569'); cliffG.addColorStop(1, '#1e293b');
-    ctx.fillStyle = cliffG; ctx.beginPath(); ctx.roundRect(bx + 2, by + bh - 12, bw - 4, 24, 8); ctx.fill();
+    // 2. Organic Multi-Tiered Mountain Cliff Terrace (依山而建的天然青岩仙臺 — 非死板矩形!)
+    const traceCliffPolygon = (ox, oy, inset = 0) => {
+      const k = 1 - inset * 0.0014;
+      const pts = [
+        [-475, -265], [-345, -312], [-155, -318], [55, -326], [260, -296], [448, -242],
+        [492, -110], [486, 55], [452, 224], [322, 306], [135, 318], [-70, 308],
+        [-272, 314], [-438, 248], [-494, 112], [-482, -78],
+      ];
+      ctx.beginPath();
+      for (let i = 0; i < pts.length; i++) {
+        const cur = pts[i], nxt = pts[(i + 1) % pts.length];
+        const mx = (cur[0] + nxt[0]) * 0.5 * k + ox, my = (cur[1] + nxt[1]) * 0.5 * k + oy;
+        const cx = cur[0] * k + ox, cy = cur[1] * k + oy;
+        if (i === 0) {
+          const prev = pts[pts.length - 1];
+          ctx.moveTo((prev[0] + cur[0]) * 0.5 * k + ox, (prev[1] + cur[1]) * 0.5 * k + oy);
+        }
+        ctx.quadraticCurveTo(cx, cy, mx, my);
+      }
+      ctx.closePath();
+    };
 
-    const pg = ctx.createRadialGradient(0, -10, 30, 0, 10, 590);
-    pg.addColorStop(0, '#2a3542'); pg.addColorStop(0.55, '#1e2733'); pg.addColorStop(1, '#151c26');
-    ctx.fillStyle = pg; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 14); ctx.fill();
+    // Deep abyss drop shadow & rugged stratified cliff skirt underneath the mountain ledge
+    ctx.fillStyle = 'rgba(3,7,11,0.72)'; traceCliffPolygon(0, 30, 0); ctx.fill();
+    const rockWall = ctx.createLinearGradient(0, 120, 0, 355);
+    rockWall.addColorStop(0, '#36414a'); rockWall.addColorStop(0.5, '#1e272f'); rockWall.addColorStop(1, '#0c1318');
+    ctx.fillStyle = rockWall; traceCliffPolygon(0, 20, 0); ctx.fill();
+    // Vertical cliff rock striations along southern escarpment
+    ctx.save(); traceCliffPolygon(0, 20, 0); ctx.clip();
+    ctx.strokeStyle = 'rgba(8,13,18,0.45)'; ctx.lineWidth = 1.4;
+    for (let rx = -460; rx <= 460; rx += 28) {
+      ctx.beginPath(); ctx.moveTo(rx, 240); ctx.lineTo(rx + (rx % 3) * 4, 345); ctx.stroke();
+    }
+    ctx.restore();
 
-    // Natural weathered slate flagstone masonry (organic variation, NOT a cartoon checkerboard!)
-    ctx.save(); ctx.beginPath(); ctx.roundRect(bx + 5, by + 5, bw - 10, bh - 10, 11); ctx.clip();
-    const tw = 64, th = 48;
-    for (let row = 0, ty = by; ty < by + bh; row++, ty += th) {
-      const offset = (row & 1) * 32;
-      for (let tx = bx - 32; tx < bx + bw + 32; tx += tw) {
-        const sx = tx + offset;
-        const h = Math.abs(Math.sin(sx * 0.031 + ty * 0.073) * 43758.5) % 1;
-        ctx.fillStyle = h > 0.68 ? 'rgba(148,163,184,0.055)' : h < 0.25 ? 'rgba(9,13,20,0.14)' : 'rgba(255,255,255,0.015)';
+    // Base weathered mountain granite & moss terrace surface
+    const groundG = ctx.createRadialGradient(-40, -30, 40, 0, 20, 620);
+    groundG.addColorStop(0, '#2a343b'); groundG.addColorStop(0.55, '#1f282f'); groundG.addColorStop(1, '#151c22');
+    ctx.fillStyle = groundG; traceCliffPolygon(0, 0, 0); ctx.fill();
+
+    // Natural weathered slate masonry + subtle mountain moss patches clipped inside cliff terrace
+    ctx.save(); traceCliffPolygon(0, 0, 8); ctx.clip();
+    const tw = 66, th = 50;
+    for (let row = 0, ty = -340; ty < 340; row++, ty += th) {
+      const off = (row & 1) * 33;
+      for (let tx = -520; tx < 520; tx += tw) {
+        const sx = tx + off;
+        const h = Math.abs(Math.sin(sx * 0.037 + ty * 0.071) * 43758.5) % 1;
+        ctx.fillStyle = h > 0.70 ? 'rgba(162,175,184,0.036)' : h < 0.24 ? 'rgba(7,12,17,0.12)' : 'rgba(255,255,255,0.008)';
         ctx.fillRect(sx + 1, ty + 1, tw - 2, th - 2);
-        ctx.strokeStyle = 'rgba(15,23,34,0.48)'; ctx.lineWidth = 1.1; ctx.strokeRect(sx, ty, tw, th);
-        // Subtle mossy edge flecks & hairline stone fissures
-        if (h > 0.84) {
-          ctx.strokeStyle = 'rgba(10,16,24,0.38)'; ctx.lineWidth = 0.8;
-          ctx.beginPath(); ctx.moveTo(sx + 12, ty + 10); ctx.lineTo(sx + 26, ty + 18); ctx.lineTo(sx + 34, ty + 32); ctx.stroke();
-        } else if (h < 0.11 && (Math.abs(sx) > 280 || Math.abs(ty) > 190)) {
-          ctx.fillStyle = 'rgba(45,120,88,0.18)'; ctx.beginPath(); ctx.ellipse(sx + 14, ty + 12, 9, 4, 0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(11,17,24,0.20)'; ctx.lineWidth = 0.85; ctx.strokeRect(sx, ty, tw, th);
+        if (h > 0.86) {
+          ctx.strokeStyle = 'rgba(8,14,20,0.34)'; ctx.lineWidth = 0.75;
+          ctx.beginPath(); ctx.moveTo(sx + 10, ty + 12); ctx.lineTo(sx + 28, ty + 20); ctx.lineTo(sx + 38, ty + 34); ctx.stroke();
+        } else if (h < 0.14 && (Math.abs(sx) > 220 || Math.abs(ty) > 155)) {
+          ctx.fillStyle = 'rgba(42,96,76,0.22)';
+          ctx.beginPath(); ctx.ellipse(sx + 18, ty + 16, 15, 7, h * 3, 0, Math.PI * 2); ctx.fill();
         }
       }
     }
+
+    // 3. Winding Jade Mountain Spirit Brook & Moonlit Lotus Pond (流泉靈溪與西南太陰靈潭!)
+    // Brook winds naturally from NE bamboo spring -> under central-east arched bridge -> SW moonlit pond -> cliff waterfall!
+    const drawBrookPath = () => {
+      ctx.beginPath();
+      ctx.moveTo(390, -270);
+      ctx.bezierCurveTo(295, -180, 175, -125, 118, -32);
+      ctx.bezierCurveTo(64, 58, 12, 112, -96, 156);
+      ctx.bezierCurveTo(-185, 192, -285, 225, -370, 325);
+    };
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(72,90,98,0.52)'; ctx.lineWidth = 46; drawBrookPath(); ctx.stroke();
+    ctx.strokeStyle = '#0d2a30'; ctx.lineWidth = 36; drawBrookPath(); ctx.stroke();
+    ctx.strokeStyle = '#13424a'; ctx.lineWidth = 24; drawBrookPath(); ctx.stroke();
+    // Subtle shimmering current ripples along stream
+    ctx.strokeStyle = 'rgba(125,211,200,0.22)'; ctx.lineWidth = 1.6; ctx.setLineDash([14, 18]);
+    ctx.lineDashOffset = -time * 22;
+    drawBrookPath(); ctx.stroke(); ctx.setLineDash([]);
+
+    // SW Moonlit Spirit Pond (銀月旁・太陰靈潭)
+    ctx.save(); ctx.translate(-128, 176);
+    ctx.fillStyle = '#334048'; ctx.beginPath(); ctx.ellipse(0, 0, 82, 46, -0.14, 0, Math.PI * 2); ctx.fill();
+    const pondG = ctx.createRadialGradient(-10, -4, 6, 0, 0, 74);
+    pondG.addColorStop(0, '#16494c'); pondG.addColorStop(0.6, '#0e2c33'); pondG.addColorStop(1, '#08181f');
+    ctx.fillStyle = pondG; ctx.beginPath(); ctx.ellipse(0, 0, 74, 39, -0.14, 0, Math.PI * 2); ctx.fill();
+    // Soft moon reflection shimmer on water
+    const rip = (time * 12) % 28;
+    ctx.strokeStyle = `rgba(216,180,254,${Math.max(0, 0.28 - rip / 110)})`; ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.ellipse(-18, -4, 8 + rip, (8 + rip) * 0.45, 0, 0, Math.PI * 2); ctx.stroke();
+    for (const [lx, ly, lr] of [[-44, 12, 7.5], [34, -14, 6.5], [-26, -18, 6], [42, 10, 7]]) {
+      ctx.fillStyle = '#124e42'; ctx.beginPath(); ctx.ellipse(lx, ly, lr, lr * 0.56, 0.3, 0.25, Math.PI * 2); ctx.fill();
+    }
     ctx.restore();
 
-    // Carved White-Jade & Bronze Perimeter Balustrades + Corner Newel Posts (漢白玉雕欄望柱)
-    ctx.strokeStyle = '#9f8145'; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 14); ctx.stroke();
-    ctx.strokeStyle = 'rgba(226,232,240,0.42)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.roundRect(bx + 4, by + 4, bw - 8, bh - 8, 11); ctx.stroke();
-    for (let px = bx + 20; px <= bx + bw - 20; px += 76) {
-      for (const py of [by, by + bh]) {
-        ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1;
-        ctx.fillRect(px - 3.5, py - 5, 7, 10); ctx.strokeRect(px - 3.5, py - 5, 7, 10);
-        ctx.fillStyle = '#d4af37'; ctx.beginPath(); ctx.arc(px, py - 5.5, 2.2, 0, Math.PI * 2); ctx.fill();
+    // Organic Winding Flagstone Mountain Paths (曲徑青石山道 — NO straight rigid cross!)
+    const drawSteppingCurve = (pts) => {
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+        const dist = Math.hypot(x1 - x0, y1 - y0), steps = Math.max(2, Math.floor(dist / 24));
+        const ang = Math.atan2(y1 - y0, x1 - x0);
+        for (let s = 0; s <= steps; s++) {
+          const t = s / steps, sx = x0 + (x1 - x0) * t, sy = y0 + (y1 - y0) * t;
+          ctx.save(); ctx.translate(sx, sy); ctx.rotate(ang + ((s % 2) ? 0.08 : -0.07));
+          ctx.fillStyle = 'rgba(130,145,152,0.16)'; ctx.strokeStyle = 'rgba(12,18,24,0.45)'; ctx.lineWidth = 1.0;
+          ctx.beginPath(); ctx.roundRect(-12, -16, 24, 32, 5); ctx.fill(); ctx.stroke();
+          ctx.restore();
+        }
       }
-    }
-    for (let py = by + 24; py <= by + bh - 24; py += 76) {
-      for (const px of [bx, bx + bw]) {
-        ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1;
-        ctx.fillRect(px - 4, py - 4, 8, 8); ctx.strokeRect(px - 4, py - 4, 8, 8);
-      }
-    }
-
-    // Ceremonial Carved Imperial Cloud-Jade Cross Walkways (青玉雲紋御道)
-    const drawPath = (x, y, w, h, vert) => {
-      ctx.fillStyle = '#193138'; ctx.fillRect(x, y, w, h);
-      ctx.strokeStyle = '#b5924c'; ctx.lineWidth = 1.8; ctx.strokeRect(x + 2, y + 2, w - 4, h - 4);
-      ctx.strokeStyle = 'rgba(226,232,240,0.14)'; ctx.lineWidth = 1;
-      if (vert) { for (let sy = y + 24; sy < y + h - 16; sy += 28) { ctx.beginPath(); ctx.moveTo(x + 6, sy); ctx.lineTo(x + w - 6, sy); ctx.stroke(); } }
-      else { for (let sx = x + 24; sx < x + w - 16; sx += 28) { ctx.beginPath(); ctx.moveTo(sx, y + 6); ctx.lineTo(sx, y + h - 6); ctx.stroke(); } }
     };
-    drawPath(-42, by + 12, 84, bh - 24, true);
-    drawPath(bx + 12, -36, bw - 24, 72, false);
+    drawSteppingCurve([[-22, -158], [-26, -70], [-22, 16], [4, 78], [142, 164]]);
+    drawSteppingCurve([[-280, -96], [-186, 16], [-94, 20], [-14, 16], [77, 29], [190, 44], [292, 52]]);
+    drawSteppingCurve([[138, 12], [206, -42], [258, -96]]);
+    drawSteppingCurve([[-34, 42], [-128, 96], [-216, 146]]);
 
-    // 3. Bespoke 《凡人修仙傳》 Architectural Landmarks for the 5 Market Districts!
-    const drawXianHall = (px, py, roofDk, roofHi, wallCol, glowCol, style) => {
-      ctx.save(); ctx.translate(px, py);
-      // Soft ground contact shadow + carved tiered stone plinth
-      ctx.fillStyle = 'rgba(4,8,14,0.48)'; ctx.beginPath(); ctx.ellipse(0, 22, 68, 16, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#475569'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.roundRect(-54, 10, 108, 13, 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.fillRect(-16, 12, 32, 11); // Carved stone stair
-      // Hall timber structure + illuminated carved lattice screen windows
-      ctx.fillStyle = wallCol; ctx.fillRect(-44, -18, 88, 29);
-      const wg = ctx.createRadialGradient(0, -3, 2, 0, -3, 28);
-      wg.addColorStop(0, glowCol); wg.addColorStop(1, 'rgba(0,0,0,0.08)');
-      ctx.fillStyle = wg; ctx.fillRect(-24, -13, 48, 23);
-      ctx.strokeStyle = '#5c3d22'; ctx.lineWidth = 0.9; ctx.strokeRect(-24, -13, 48, 23);
-      ctx.beginPath(); ctx.moveTo(-8, -13); ctx.lineTo(-8, 10); ctx.moveTo(8, -13); ctx.lineTo(8, 10); ctx.moveTo(-24, -2); ctx.lineTo(24, -2); ctx.stroke();
-      // 4 Lacquered wooden columns with golden brackets (斗拱)
-      for (const cx of [-41, -24, 20, 37]) {
-        ctx.fillStyle = style === 'moon' ? '#312e81' : '#7f1d1d'; ctx.fillRect(cx, -18, 4.5, 28);
-        ctx.fillStyle = '#d4af37'; ctx.fillRect(cx - 0.6, -18, 5.7, 2.2);
+    // Arched Weathered Bluestone Footbridge spanning perpendicularly over Jade Brook (青石曲水拱橋)
+    ctx.save(); ctx.translate(77, 29); ctx.rotate(0.656);
+    ctx.fillStyle = 'rgba(4,9,14,0.52)'; ctx.beginPath(); ctx.roundRect(-34, -18, 68, 42, 4); ctx.fill();
+    const brG = ctx.createLinearGradient(-32, 0, 32, 0);
+    brG.addColorStop(0, '#3e4a54'); brG.addColorStop(0.5, '#596773'); brG.addColorStop(1, '#3a4650');
+    ctx.fillStyle = brG; ctx.strokeStyle = '#1b242c'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.roundRect(-32, -20, 64, 40, 3); ctx.fill(); ctx.stroke();
+    // Carved stone bridge railings
+    ctx.fillStyle = '#7c8b96';
+    ctx.fillRect(-32, -22, 64, 4.5); ctx.fillRect(-32, 17.5, 64, 4.5);
+    ctx.strokeStyle = 'rgba(20,28,36,0.45)'; ctx.lineWidth = 1;
+    for (let sx = -22; sx <= 22; sx += 11) { ctx.beginPath(); ctx.moveTo(sx, -17); ctx.lineTo(sx, 17); ctx.stroke(); }
+    ctx.restore();
+    ctx.restore(); // end interior cliff clip
+
+    // Cascading Silver Waterfall spilling off the SW Cliff Edge into the Mist Abyss (懸崖飛瀑!)
+    ctx.save(); ctx.translate(-330, 282);
+    const wfG = ctx.createLinearGradient(0, 0, 0, 120);
+    wfG.addColorStop(0, 'rgba(186,230,228,0.58)'); wfG.addColorStop(0.5, 'rgba(125,211,200,0.30)'); wfG.addColorStop(1, 'rgba(125,211,200,0)');
+    ctx.fillStyle = wfG; ctx.fillRect(-16, 0, 32, 120);
+    ctx.strokeStyle = 'rgba(240,253,250,0.52)'; ctx.lineWidth = 1.6; ctx.setLineDash([10, 10]); ctx.lineDashOffset = -time * 55;
+    for (const wx of [-9, 0, 8]) { ctx.beginPath(); ctx.moveTo(wx, 2); ctx.lineTo(wx - 2, 108); ctx.stroke(); }
+    ctx.setLineDash([]);
+    const mistG = ctx.createRadialGradient(0, 18, 4, 0, 18, 44);
+    mistG.addColorStop(0, 'rgba(204,251,241,0.28)'); mistG.addColorStop(1, 'rgba(204,251,241,0)');
+    ctx.fillStyle = mistG; ctx.beginPath(); ctx.ellipse(0, 18, 44, 18, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // Subtle weathered stone perimeter cliff rim
+    ctx.strokeStyle = 'rgba(148,132,96,0.48)'; ctx.lineWidth = 2.6; traceCliffPolygon(0, 0, 0); ctx.stroke();
+
+    // 4. North Summit Ancient Teleportation Stone Dais & Twin Monoliths (太嶽山・上古傳送石壇)
+    ctx.save(); ctx.translate(0, -196);
+    ctx.fillStyle = 'rgba(6,11,16,0.45)'; ctx.beginPath(); ctx.ellipse(0, 14, 134, 52, 0, 0, Math.PI * 2); ctx.fill();
+    const daisG = ctx.createRadialGradient(0, 0, 14, 0, 0, 126);
+    daisG.addColorStop(0, '#334049'); daisG.addColorStop(0.75, '#222c34'); daisG.addColorStop(1, '#192128');
+    ctx.fillStyle = daisG; ctx.strokeStyle = 'rgba(176,152,102,0.65)'; ctx.lineWidth = 2.0;
+    ctx.beginPath(); ctx.ellipse(0, 8, 126, 46, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Carved stone archway behind 李化元 (restrained weathered dark-slate stone, antique bronze plaque)
+    ctx.fillStyle = '#2d3740'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.0;
+    ctx.fillRect(-68, -46, 9, 48); ctx.strokeRect(-68, -46, 9, 48);
+    ctx.fillRect(59, -46, 9, 48); ctx.strokeRect(59, -46, 9, 48);
+    ctx.fillStyle = '#1f2830'; ctx.fillRect(-78, -53, 156, 10); ctx.strokeRect(-78, -53, 156, 10);
+    ctx.fillStyle = '#1a2f33'; ctx.strokeStyle = '#a88c52'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(-88, -53); ctx.quadraticCurveTo(-40, -59, 0, -70); ctx.quadraticCurveTo(40, -59, 88, -53); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#14171a'; ctx.strokeStyle = '#a88c52'; ctx.lineWidth = 1.0;
+    ctx.fillRect(-30, -51, 60, 13); ctx.strokeRect(-30, -51, 60, 13);
+    ctx.fillStyle = '#e7d29b'; ctx.font = `900 9.5px ${BRUSH_FONT}`; ctx.textAlign = 'center';
+    ctx.fillText('黃楓谷仙坊', 0, -41.5);
+    ctx.restore();
+
+    // 5. Restrained Ink-Slate Xianxia Pavilions (素雅青瓦閣樓 — 遠離卡通色彩!)
+    const drawInkPavilion = (px, py, sc, roofCol, roofHi, glowCol, extra) => {
+      ctx.save(); ctx.translate(px, py); ctx.scale(sc, sc);
+      ctx.fillStyle = 'rgba(4,8,12,0.46)'; ctx.beginPath(); ctx.ellipse(0, 22, 64, 15, 0, 0, Math.PI * 2); ctx.fill();
+      // Weathered stone foundation plinth & steps
+      ctx.fillStyle = '#38434c'; ctx.strokeStyle = '#5c6b77'; ctx.lineWidth = 0.9;
+      ctx.beginPath(); ctx.roundRect(-52, 9, 104, 12, 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#4c5964'; ctx.fillRect(-14, 11, 28, 10);
+      // Dark cedar timber walls + warm muted rice-paper lattice glow
+      ctx.fillStyle = '#1c1816'; ctx.fillRect(-42, -18, 84, 28);
+      const wg = ctx.createRadialGradient(0, -4, 2, 0, -4, 24);
+      wg.addColorStop(0, glowCol); wg.addColorStop(1, 'rgba(0,0,0,0.12)');
+      ctx.fillStyle = wg; ctx.fillRect(-22, -13, 44, 21);
+      ctx.strokeStyle = '#3a2a1e'; ctx.lineWidth = 0.8; ctx.strokeRect(-22, -13, 44, 21);
+      ctx.beginPath(); ctx.moveTo(-7, -13); ctx.lineTo(-7, 8); ctx.moveTo(7, -13); ctx.lineTo(7, 8); ctx.moveTo(-22, -3); ctx.lineTo(22, -3); ctx.stroke();
+      // Dark lacquered timber columns
+      for (const cx of [-39, -22, 18, 35]) {
+        ctx.fillStyle = '#3b241c'; ctx.fillRect(cx, -18, 4, 27);
+        ctx.fillStyle = '#9f824a'; ctx.fillRect(cx - 0.4, -18, 4.8, 1.8);
       }
-      // Lower sweeping glazed-tile eave (下層琉璃飛簷) with subtle tile ribs
-      const rg = ctx.createLinearGradient(0, -48, 0, -10); rg.addColorStop(0, roofHi); rg.addColorStop(1, roofDk);
-      ctx.fillStyle = rg; ctx.strokeStyle = '#c9a24b'; ctx.lineWidth = 1.3;
+      // Graceful muted ink-slate double-eaved roof (青灰瓦飛簷)
+      const rg = ctx.createLinearGradient(0, -52, 0, -10); rg.addColorStop(0, roofHi); rg.addColorStop(1, roofCol);
+      ctx.fillStyle = rg; ctx.strokeStyle = 'rgba(172,148,96,0.72)'; ctx.lineWidth = 1.1;
       ctx.beginPath();
-      ctx.moveTo(-64, -14); ctx.quadraticCurveTo(-53, -15, -42, -28); ctx.lineTo(42, -28); ctx.quadraticCurveTo(53, -15, 64, -14);
-      ctx.quadraticCurveTo(32, -10, 0, -11); ctx.quadraticCurveTo(-32, -10, -64, -14); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 0.7;
-      for (let rx = -46; rx <= 46; rx += 9) { ctx.beginPath(); ctx.moveTo(rx * 0.85, -27); ctx.lineTo(rx * 1.12, -13); ctx.stroke(); }
-      // Second floor clerestory & ornate upturned upper eave (重簷歇山頂)
-      ctx.fillStyle = wallCol; ctx.fillRect(-26, -40, 52, 13);
-      ctx.fillStyle = glowCol; ctx.globalAlpha = 0.6; ctx.fillRect(-14, -37, 28, 7); ctx.globalAlpha = 1;
-      ctx.fillStyle = rg; ctx.strokeStyle = '#e7c976'; ctx.lineWidth = 1.4;
+      ctx.moveTo(-62, -13); ctx.quadraticCurveTo(-48, -16, -38, -27); ctx.lineTo(38, -27); ctx.quadraticCurveTo(48, -16, 62, -13);
+      ctx.quadraticCurveTo(30, -10, 0, -11); ctx.quadraticCurveTo(-30, -10, -62, -13); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1c1816'; ctx.fillRect(-24, -38, 48, 12);
+      ctx.fillStyle = rg;
       ctx.beginPath();
-      ctx.moveTo(-48, -36); ctx.quadraticCurveTo(-24, -41, 0, -59); ctx.quadraticCurveTo(24, -41, 48, -36);
-      ctx.quadraticCurveTo(22, -33, 0, -34); ctx.quadraticCurveTo(-22, -33, -48, -36); ctx.closePath(); ctx.fill(); ctx.stroke();
-      // Golden roof ridge finial (金頂吻獸寶珠) + swaying corner silk lanterns
-      ctx.fillStyle = '#e7c976'; ctx.beginPath(); ctx.moveTo(0, -67); ctx.lineTo(2.4, -59); ctx.lineTo(-2.4, -59); ctx.closePath(); ctx.fill();
-      ctx.beginPath(); ctx.arc(0, -60, 2.8, 0, Math.PI * 2); ctx.fill();
-      for (const lx of [-53, 53]) {
-        const sw = Math.sin(time * 2.4 + lx) * 1.4;
-        ctx.strokeStyle = '#b5924c'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(lx, -13); ctx.lineTo(lx + sw, -7); ctx.stroke();
-        ctx.fillStyle = style === 'moon' ? '#c084fc' : '#dc2626';
-        ctx.beginPath(); ctx.ellipse(lx + sw, -4.5, 2.6, 3.8, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(lx + sw, -4.5, 1.0, 0, Math.PI * 2); ctx.fill();
+      ctx.moveTo(-46, -35); ctx.quadraticCurveTo(-22, -40, 0, -55); ctx.quadraticCurveTo(22, -40, 46, -35);
+      ctx.quadraticCurveTo(20, -32, 0, -33); ctx.quadraticCurveTo(-20, -32, -46, -35); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Subtle antique roof finial & warm dim silk lanterns
+      ctx.fillStyle = '#b59656'; ctx.beginPath(); ctx.arc(0, -56, 2.2, 0, Math.PI * 2); ctx.fill();
+      for (const lx of [-49, 49]) {
+        const sw = Math.sin(time * 2.1 + lx) * 1.1;
+        ctx.strokeStyle = '#8a7042'; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(lx, -12); ctx.lineTo(lx + sw, -7); ctx.stroke();
+        ctx.fillStyle = '#a33327'; ctx.beginPath(); ctx.ellipse(lx + sw, -4.5, 2.2, 3.2, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(254,240,138,0.8)'; ctx.beginPath(); ctx.arc(lx + sw, -4.5, 0.9, 0, Math.PI * 2); ctx.fill();
       }
-      // District-specific authentic props!
-      if (style === 'medicine') {
-        // 墨居仁靈根殿旁：青銅香爐＋嫋嫋靈香青煙
-        ctx.fillStyle = '#475569'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 0.9;
-        ctx.beginPath(); ctx.ellipse(-54, 14, 9, 5.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = 'rgba(153,246,228,0.45)'; ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.moveTo(-54, 8); ctx.bezierCurveTo(-59, -4, -49 + Math.sin(time * 2) * 4, -14, -54, -26); ctx.stroke();
-      } else if (style === 'alchemy') {
-        // 辛如音煉丹坊旁：古銅丹爐＋靈陣地紋
-        ctx.strokeStyle = 'rgba(56,189,248,0.42)'; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.ellipse(-52, 16, 15, 7, 0, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = '#b45309'; ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 0.9;
-        ctx.beginPath(); ctx.ellipse(-52, 11, 8, 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      if (extra === 'alchemy') {
+        // Bronze alchemy cauldron & subtle engraved stone circle on SE terrace
+        ctx.strokeStyle = 'rgba(148,197,196,0.34)'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.ellipse(-56, 15, 16, 7.5, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#6b4226'; ctx.strokeStyle = '#bfa065'; ctx.lineWidth = 0.9;
+        ctx.beginPath(); ctx.ellipse(-56, 11, 7.5, 5.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
       ctx.restore();
     };
+    // 3 Asymmetric Scenic Landmarks (NW百寶青瓦閣, East松陰醫軒, SE煉丹小築)
+    drawInkPavilion(-346, -18, 0.94, '#1a2730', '#314857', 'rgba(245,212,135,0.44)', null);
+    drawInkPavilion(362, -24, 0.88, '#1a2c2b', '#2d4b48', 'rgba(167,224,208,0.38)', null);
+    drawInkPavilion(258, 212, 0.86, '#1c2633', '#2e4154', 'rgba(147,197,253,0.36)', 'alchemy');
 
-    // North Ancient Stone Teleportation Archway (上古秘境傳送石牌坊 behind 李化元)
-    ctx.save(); ctx.translate(0, -198);
-    ctx.fillStyle = '#334155'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
-    ctx.fillRect(-58, -42, 10, 56); ctx.strokeRect(-58, -42, 10, 56);
-    ctx.fillRect(48, -42, 10, 56); ctx.strokeRect(48, -42, 10, 56);
-    ctx.fillStyle = '#1e293b'; ctx.fillRect(-68, -48, 136, 11); ctx.strokeRect(-68, -48, 136, 11);
-    ctx.fillStyle = '#0f3d42'; ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.moveTo(-78, -48); ctx.quadraticCurveTo(-36, -54, 0, -66); ctx.quadraticCurveTo(36, -54, 78, -48); ctx.closePath(); ctx.fill(); ctx.stroke();
-    // Carved golden Daoist rune plaque on stone archway
-    ctx.fillStyle = '#1c1917'; ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 1.2;
-    ctx.fillRect(-25, -46, 50, 13); ctx.strokeRect(-25, -46, 50, 13);
-    ctx.fillStyle = '#fde68a'; ctx.font = `900 10px ${BRUSH_FONT}`; ctx.textAlign = 'center';
-    ctx.fillText('天南仙門', 0, -36);
+    // NW Ancient Engraved Core-Forging Monolith near 齊雲霄
+    ctx.save(); ctx.translate(-368, -124);
+    ctx.fillStyle = 'rgba(4,8,12,0.45)'; ctx.beginPath(); ctx.ellipse(0, 14, 24, 8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#2b3640'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.0;
+    ctx.beginPath(); ctx.moveTo(-14, 12); ctx.lineTo(-10, -28); ctx.lineTo(2, -36); ctx.lineTo(13, -24); ctx.lineTo(15, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(56,189,248,0.48)'; ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.moveTo(0, -24); ctx.lineTo(0, 4); ctx.moveTo(-6, -14); ctx.lineTo(6, -14); ctx.stroke();
     ctx.restore();
 
-    // 4 Bespoke Xianxia District Halls (寶光閣 / 靈根醫堂 / 玄月法寶閣 / 陣道煉丹軒)
-    drawXianHall(-285, -172, '#1e3a4c', '#336580', '#2b1c17', 'rgba(254,240,138,0.62)', 'treasure');
-    drawXianHall(285, -172, '#1d3633', '#2d5952', '#1d2424', 'rgba(153,246,228,0.52)', 'medicine');
-    drawXianHall(-295, 198, '#2c1747', '#582e8a', '#1b1429', 'rgba(216,180,254,0.56)', 'moon');
-    drawXianHall(295, 198, '#133a47', '#206378', '#17232b', 'rgba(125,211,252,0.56)', 'alchemy');
-
-    // 4. Ink-Wash Painterly Yellow-Maple Ancient Trees (水墨黃楓古樹 — Signature Huangfeng Valley Scenery!)
+    // 6. Signature Huangfeng Valley Ink-Wash Autumn Maple Trees, Mountain Pines & Eastern Bamboo Grove!
     const drawMapleTree = (tx, ty, sc) => {
-      const sw = Math.sin(time * 1.6 + tx * 0.03) * 2.2;
+      const sw = Math.sin(time * 1.4 + tx * 0.03) * 1.8;
       ctx.save(); ctx.translate(tx, ty); ctx.scale(sc, sc);
-      ctx.fillStyle = 'rgba(0,0,0,0.34)'; ctx.beginPath(); ctx.ellipse(0, 12, 34, 10, 0, 0, Math.PI * 2); ctx.fill();
-      // Gnarled calligraphic dark-ink trunk & reaching boughs
-      ctx.strokeStyle = '#231710'; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(-2, 11); ctx.bezierCurveTo(-5, -2, 4, -12, 1 + sw * 0.2, -26); ctx.stroke();
-      ctx.lineWidth = 2.6;
+      ctx.fillStyle = 'rgba(0,0,0,0.32)'; ctx.beginPath(); ctx.ellipse(0, 11, 32, 9, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#1e140e'; ctx.lineWidth = 5.0; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-2, 10); ctx.bezierCurveTo(-5, -2, 4, -12, 1 + sw * 0.2, -26); ctx.stroke();
+      ctx.lineWidth = 2.4;
       ctx.beginPath();
-      ctx.moveTo(-1, -10); ctx.quadraticCurveTo(-12, -16, -24 + sw * 0.4, -22);
-      ctx.moveTo(1, -14); ctx.quadraticCurveTo(12, -19, 24 + sw * 0.4, -26);
+      ctx.moveTo(-1, -10); ctx.quadraticCurveTo(-13, -16, -24 + sw * 0.4, -22);
+      ctx.moveTo(1, -14); ctx.quadraticCurveTo(13, -19, 24 + sw * 0.4, -26);
       ctx.moveTo(0, -18); ctx.lineTo(-9 + sw * 0.3, -34);
       ctx.stroke();
-      // Painterly serrated autumn maple foliage sprays (sharp organic layered brushstrokes — NOT puffy circles!)
+      // Muted sumi-e autumn crimson & ochre maple sprays (painterly, desaturated!)
       const sprays = [
-        [-24, -24, 18, 7.5, -0.22, '#7f1d1d', '#b45309'],
-        [22, -27, 19, 7.8, 0.18, '#9a3412', '#d97706'],
-        [-8, -36, 22, 8.8, -0.10, '#991b1b', '#ea580c'],
-        [10, -39, 18, 7.6, 0.14, '#b45309', '#f59e0b'],
-        [-2, -25, 17, 6.8, 0.04, '#c2410c', '#fbbf24'],
+        [-23, -23, 18, 7.2, -0.22, '#692218', '#9e471a'],
+        [21, -26, 19, 7.5, 0.18, '#7a2b17', '#b55b1c'],
+        [-8, -35, 21, 8.2, -0.10, '#7c2419', '#c2631e'],
+        [10, -38, 17, 7.2, 0.14, '#8f3f18', '#cf7b24'],
+        [-2, -25, 16, 6.5, 0.04, '#9a4319', '#d6892a'],
       ];
       for (const [cx, cy, rw, rh, rot, cDk, cHi] of sprays) {
-        ctx.save(); ctx.translate(cx + sw * 0.5, cy); ctx.rotate(rot);
+        ctx.save(); ctx.translate(cx + sw * 0.45, cy); ctx.rotate(rot);
         const fg = ctx.createLinearGradient(-rw, -rh, rw, rh);
-        fg.addColorStop(0, cHi); fg.addColorStop(0.55, cDk); fg.addColorStop(1, '#3b0a0a');
+        fg.addColorStop(0, cHi); fg.addColorStop(0.55, cDk); fg.addColorStop(1, '#2b0d09');
         ctx.fillStyle = fg;
         ctx.beginPath();
         ctx.moveTo(-rw, 1); ctx.lineTo(-rw * 0.62, -rh * 0.85); ctx.lineTo(-rw * 0.22, -rh * 0.45);
@@ -6101,75 +6195,74 @@
       }
       ctx.restore();
     };
-    drawMapleTree(-405, -248, 0.92); drawMapleTree(405, -248, 0.95);
-    drawMapleTree(-412, 95, 0.85);   drawMapleTree(412, 95, 0.88);
-    drawMapleTree(-405, 272, 0.82);  drawMapleTree(405, 272, 0.82);
+    const drawCliffPine = (px, py, sc) => {
+      ctx.save(); ctx.translate(px, py); ctx.scale(sc, sc);
+      ctx.fillStyle = 'rgba(0,0,0,0.30)'; ctx.beginPath(); ctx.ellipse(0, 10, 26, 8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#1b1714'; ctx.lineWidth = 4.2; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, 9); ctx.quadraticCurveTo(-6, -8, 4, -26); ctx.stroke();
+      ctx.lineWidth = 2.0; ctx.beginPath(); ctx.moveTo(-1, -12); ctx.lineTo(-20, -18); ctx.moveTo(2, -18); ctx.lineTo(20, -24); ctx.stroke();
+      for (const [cx, cy, rw, rh] of [[-18,-20,16,5.5],[18,-25,17,5.8],[2,-33,20,6.5],[-6,-27,14,5]]) {
+        ctx.fillStyle = '#16332c'; ctx.strokeStyle = '#0c1f1b'; ctx.lineWidth = 0.7;
+        ctx.beginPath(); ctx.ellipse(cx, cy, rw, rh, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    };
+    const drawBambooCluster = (bx, by) => {
+      const sw = Math.sin(time * 1.8 + bx * 0.04) * 2.4;
+      ctx.save(); ctx.translate(bx, by);
+      for (const [ox, h] of [[-10, 48], [-2, 56], [7, 44], [14, 38]]) {
+        ctx.strokeStyle = '#214d3e'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(ox, 4); ctx.quadraticCurveTo(ox + sw * 0.4, -h * 0.5, ox + sw, -h); ctx.stroke();
+        ctx.fillStyle = 'rgba(52,115,92,0.85)';
+        for (const [lx, ly, rot] of [[-5, -h + 4, -0.5], [5, -h + 8, 0.5], [-4, -h + 16, -0.4]]) {
+          ctx.save(); ctx.translate(ox + sw * 0.8 + lx, ly); ctx.rotate(rot);
+          ctx.beginPath(); ctx.ellipse(0, 0, 6.5, 1.8, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+      }
+      ctx.restore();
+    };
+    drawMapleTree(-412, -205, 0.96); drawMapleTree(-402, 72, 0.88); drawMapleTree(-322, 232, 0.82);
+    drawMapleTree(156, -242, 0.90);  drawCliffPine(398, -195, 0.92); drawCliffPine(394, 152, 0.88);
+    drawCliffPine(-165, -264, 0.84); drawCliffPine(68, 255, 0.82);
+    drawBambooCluster(224, -162); drawBambooCluster(324, -128); drawBambooCluster(344, 114);
 
-    // 5. Carved Stone Palace Lanterns (古風石燈籠)
-    for (const [lx, ly] of [[-122,-108],[122,-108],[-122,118],[122,118]]) {
-      const g = ctx.createRadialGradient(lx, ly - 18, 2, lx, ly - 18, 38);
-      g.addColorStop(0, 'rgba(254,240,138,0.68)'); g.addColorStop(0.5, 'rgba(245,158,11,0.18)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(lx, ly - 18, 38, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#475569'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 0.9;
-      ctx.fillRect(lx - 6, ly + 4, 12, 5); ctx.fillRect(lx - 2.5, ly - 14, 5, 18);
-      ctx.fillStyle = '#fde68a'; ctx.fillRect(lx - 4.5, ly - 23, 9, 9);
-      ctx.strokeStyle = '#334155'; ctx.strokeRect(lx - 4.5, ly - 23, 9, 9);
-      // Mini curved stone roof cap on lantern
-      ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.moveTo(lx - 9, ly - 22); ctx.quadraticCurveTo(lx, ly - 31, lx + 9, ly - 22); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // 7. Restrained Weathered Stone Lanterns along organic paths (古樸青石燈籠)
+    for (const [lx, ly] of [[-126,-126],[112,-112],[-148,78],[114,96],[226,-24]]) {
+      const g = ctx.createRadialGradient(lx, ly - 16, 2, lx, ly - 16, 30);
+      g.addColorStop(0, 'rgba(253,230,138,0.44)'); g.addColorStop(0.55, 'rgba(217,119,6,0.12)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(lx, ly - 16, 30, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#3f4c56'; ctx.strokeStyle = '#1b242c'; ctx.lineWidth = 0.8;
+      ctx.fillRect(lx - 5, ly + 3, 10, 4); ctx.fillRect(lx - 2, ly - 13, 4, 16);
+      ctx.fillStyle = '#f5d887'; ctx.fillRect(lx - 3.6, ly - 20, 7.2, 7.2);
+      ctx.fillStyle = '#53626e'; ctx.beginPath(); ctx.moveTo(lx - 7.5, ly - 19); ctx.quadraticCurveTo(lx, ly - 26, lx + 7.5, ly - 19); ctx.closePath(); ctx.fill(); ctx.stroke();
     }
 
-    // 6. Central Eight-Trigram Jade Spirit Pool & Monolith (八卦聚靈水池＋懸浮靈玉柱)
-    ctx.save(); ctx.translate(0, 6);
-    const ag = ctx.createRadialGradient(0, 0, 12, 0, 0, 96);
-    ag.addColorStop(0, 'rgba(45,212,191,0.34)'); ag.addColorStop(0.6, 'rgba(212,175,55,0.12)'); ag.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = ag; ctx.beginPath(); ctx.ellipse(0, 0, 102, 64, 0, 0, Math.PI * 2); ctx.fill();
-    // Carved stone octagonal rim + deep shimmering jade spirit water
-    ctx.fillStyle = '#334155'; ctx.strokeStyle = '#b5924c'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.ellipse(0, 0, 78, 50, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    const wp = ctx.createRadialGradient(0, 0, 6, 0, 0, 68);
-    wp.addColorStop(0, '#134e4a'); wp.addColorStop(0.65, '#0f2c33'); wp.addColorStop(1, '#0b1b24');
-    ctx.fillStyle = wp; ctx.beginPath(); ctx.ellipse(0, 0, 69, 43, 0, 0, Math.PI * 2); ctx.fill();
-    // Animated water ripples & rotating golden Bagua formation submerged beneath water
-    ctx.save(); ctx.scale(1, 0.62); ctx.rotate(time * 0.35);
-    ctx.strokeStyle = 'rgba(94,234,212,0.58)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, 0, 52, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = 'rgba(253,224,71,0.52)'; ctx.lineWidth = 1.4;
-    for (let i = 0; i < 8; i++) {
-      const a = (i * Math.PI) / 4;
-      ctx.beginPath(); ctx.moveTo(Math.cos(a) * 32, Math.sin(a) * 32); ctx.lineTo(Math.cos(a) * 52, Math.sin(a) * 52); ctx.stroke();
-    }
-    ctx.restore();
-    // Floating emerald lotus pads on spirit pool
-    for (const [lx, ly, lr] of [[-38, 16, 8], [40, -14, 7], [-32, -18, 6.5], [34, 18, 7.5]]) {
-      ctx.fillStyle = '#0f5c4d'; ctx.beginPath(); ctx.ellipse(lx, ly, lr, lr * 0.58, 0.2, 0.25, Math.PI * 2); ctx.fill();
-    }
-    // Faceted Translucent Jade Spirit Monolith Crystal floating above pool
-    const cy = -30 + Math.sin(time * 2.8) * 4.5;
-    const cg = ctx.createLinearGradient(-10, cy - 18, 10, cy + 18);
-    cg.addColorStop(0, '#ccfbf1'); cg.addColorStop(0.45, '#2dd4bf'); cg.addColorStop(1, '#0f766e');
-    ctx.fillStyle = cg; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(0, cy - 19); ctx.lineTo(10, cy - 2); ctx.lineTo(0, cy + 17); ctx.lineTo(-10, cy - 2); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.moveTo(0, cy - 19); ctx.lineTo(0, cy + 17); ctx.moveTo(-10, cy - 2); ctx.lineTo(10, cy - 2); ctx.stroke();
-    ctx.restore();
-
+    // 8. Draw NPCs, Pet & Player sorted naturally by Y depth!
     const near = getNearestTownNpc();
-    for (const npc of TOWN_NPCS) drawTownNpc(ctx, npc, time, near && near.id === npc.id);
     const townPet = getEquippedPet();
-    if (townPet) drawSpiritPet(ctx, townPlayer.x - townPlayer.dir * 30, townPlayer.y - 6 + Math.sin(time * 2.5) * 4, townPet, time, townPlayer.dir);
-    drawCultivator(ctx, townPlayer.x, townPlayer.y, saveData.char, townPlayer.dir, townPlayer.walkPhase, time, { scale: 1.22 });
+    const drawables = TOWN_NPCS.map(npc => ({ y: npc.y, fn: () => drawTownNpc(ctx, npc, time, near && near.id === npc.id) }));
+    drawables.push({
+      y: townPlayer.y,
+      fn: () => {
+        if (townPet) drawSpiritPet(ctx, townPlayer.x - townPlayer.dir * 30, townPlayer.y - 6 + Math.sin(time * 2.5) * 4, townPet, time, townPlayer.dir);
+        drawCultivator(ctx, townPlayer.x, townPlayer.y, saveData.char, townPlayer.dir, townPlayer.walkPhase, time, { scale: 1.22 });
+      },
+    });
+    drawables.sort((a, b) => a.y - b.y);
+    for (const d of drawables) d.fn();
 
-    // 7. Drifting Autumn Maple Leaves & Golden-Jade Spirit Motes (楓葉飄飛＋天地靈氣光點)
-    for (let i = 0; i < 14; i++) {
-      const fx = ((i * 87 + time * (16 + (i % 4) * 5)) % 920) - 460;
-      const fy = ((i * 61 + time * (11 + (i % 3) * 4)) % 620) - 310;
+    // 9. Subtle Drifting Autumn Maple Leaves & Mountain Spirit Fireflies (黃楓落葉與山嵐靈光)
+    for (let i = 0; i < 12; i++) {
+      const fx = ((i * 93 + time * (11 + (i % 4) * 3)) % 920) - 460;
+      const fy = ((i * 67 + time * (8 + (i % 3) * 3)) % 620) - 310;
       if (i % 2 === 0) {
-        ctx.save(); ctx.translate(fx, fy); ctx.rotate(time * 1.4 + i);
-        ctx.fillStyle = i % 4 === 0 ? 'rgba(234,88,12,0.78)' : 'rgba(245,158,11,0.72)';
-        ctx.beginPath(); ctx.moveTo(0, -4); ctx.lineTo(3, 0); ctx.lineTo(0, 4); ctx.lineTo(-3, 0); ctx.closePath(); ctx.fill();
+        ctx.save(); ctx.translate(fx, fy); ctx.rotate(time * 1.1 + i);
+        ctx.fillStyle = i % 4 === 0 ? 'rgba(180,72,24,0.62)' : 'rgba(202,120,34,0.56)';
+        ctx.beginPath(); ctx.moveTo(0, -3.5); ctx.lineTo(2.6, 0); ctx.lineTo(0, 3.5); ctx.lineTo(-2.6, 0); ctx.closePath(); ctx.fill();
         ctx.restore();
       } else {
-        ctx.fillStyle = i % 3 === 0 ? 'rgba(94,234,212,0.72)' : 'rgba(253,224,71,0.68)';
-        ctx.beginPath(); ctx.arc(fx, fy, 1.9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(125,211,200,0.48)' : 'rgba(245,216,135,0.44)';
+        ctx.beginPath(); ctx.arc(fx, fy, 1.5, 0, Math.PI * 2); ctx.fill();
       }
     }
     ctx.restore();
@@ -6189,7 +6282,7 @@
   window.addEventListener('resize', resizeCanvas); resizeCanvas();
 
   let scene = 'title', townTime = 0, activeModal = null, state = null;
-  let townPlayer = { x: 0, y: 115, dir: 1, walkPhase: 0 };
+  let townPlayer = { x: -22, y: 16, dir: 1, walkPhase: 0 };
   const keys = {};
   let autoHunt = false, pointerDown = false, pointerPos = { x: viewW / 2, y: viewH / 2 }, touchOrigin = null, touchCur = null;
 
@@ -6374,7 +6467,7 @@
       stage, isTrial: !!trialObj, trial: trialObj || null, tokenAwardedThisRun: null,
       time: 0, kills: 0, stonesEarned: 0, stonesCommitted: 0,
       wave: 1, maxWaves: maxW, waveTimer: waveDur, waveDuration: waveDur,
-      bossSpawned: false, stageCleared: false, postBossTimer: 0,
+      bossSpawned: false, stageCleared: false, postBossTimer: 0, endOpened: false,
       lootedThisRun: [], treasuresThisRun: [], coresThisRun: [], ticketsThisRun: 0, player: p,
       petUnit: { x: 26, y: 12, dir: 1 },
       nemesisEnabled: !trialObj && Math.random() < NEMESIS_STAGE_CHANCE,
@@ -6389,17 +6482,18 @@
 
   function spawnParticles(x, y, cnt, color, opts = {}) {
     if (!state || !state.particles) return;
-    const spd = opts.spd || 95, sz = opts.size || 3.2, life = opts.life || 0.42, kind = opts.kind || 'spark';
-    for (let i = 0; i < cnt; i++) {
-      if (state.particles.length >= 150) state.particles.shift();
+    const spd = opts.spd || 95, sz = (opts.size || 3.2) * 0.76, life = (opts.life || 0.42) * 0.85, kind = opts.kind || 'spark';
+    const capCnt = Math.min(cnt, state.particles.length > 60 ? 2 : cnt);
+    for (let i = 0; i < capCnt; i++) {
+      if (state.particles.length >= 85) state.particles.shift();
       const a = opts.ang != null ? (opts.ang + (Math.random() - 0.5) * (opts.spread || 1.2)) : Math.random() * Math.PI * 2;
       const v = spd * (0.45 + Math.random() * 0.85);
       state.particles.push({
         x: x + (Math.random() - 0.5) * (opts.jitter || 8),
         y: y + (Math.random() - 0.5) * (opts.jitter || 8),
         vx: Math.cos(a) * v, vy: Math.sin(a) * v + (opts.vyBias || 0),
-        r: sz * (0.65 + Math.random() * 0.65),
-        color, kind, life: life * (0.7 + Math.random() * 0.55), maxLife: life,
+        r: sz * (0.65 + Math.random() * 0.55),
+        color, kind, life: life * (0.7 + Math.random() * 0.50), maxLife: life,
       });
     }
   }
@@ -6433,8 +6527,8 @@
   }
   function addFloatText(x, y, text, color = '#fff', size = 14, isCrit = false) {
     if (!state) return;
-    if (state.floatTexts.length > 90) state.floatTexts.shift();
-    state.floatTexts.push({ x: x + (Math.random() - 0.5) * 14, y: y - 10, vy: isCrit ? -66 : -45, text, color, size, isCrit, life: isCrit ? 0.85 : 0.65, maxLife: isCrit ? 0.85 : 0.65 });
+    if (state.floatTexts.length >= 42) state.floatTexts.shift();
+    state.floatTexts.push({ x: x + (Math.random() - 0.5) * 14, y: y - 10, vy: isCrit ? -58 : -42, text, color, size: isCrit ? Math.min(16, size) : Math.min(12.5, size), isCrit, life: isCrit ? 0.72 : 0.54, maxLife: isCrit ? 0.72 : 0.54 });
   }
 
   // =========================================================================
@@ -6455,6 +6549,7 @@
     if (enemy.sunderTimer > 0) { effDef *= 0.45; dmg *= 1.10; }
     if (isCrit) effDef *= 0.70;
     dmg *= (1 - effDef);
+    if (enemy.guardTimer > 0) dmg *= 0.75; // Armored mob temporary guard shield (-25% dmg taken)
     if ((enemy.isBoss || enemy.isMiniBoss) && p.legPowers.has('leg_execute') && enemy.hp < enemy.maxHp * 0.30) dmg *= 1.35;
     if (isCrit) dmg *= p.critMult;
     dmg = enemy.eventRole === 'goblin' ? 1 : Math.max(1, Math.round(dmg));
@@ -6473,8 +6568,8 @@
     if (opts.leech) healPlayer(Math.max(2, Math.round(p.maxHp * opts.leech)), false);
 
     sfx.hit(isCrit);
-    addFloatText(enemy.x, enemy.y - enemy.r * 0.6, isCrit ? `${dmg}!` : `${dmg}`, isCrit ? '#fde047' : (opts.color || '#f8fafc'), isCrit ? 18 : 13, isCrit);
-    if (isCrit || Math.random() < 0.35) spawnParticles(enemy.x, enemy.y, isCrit ? 4 : 2, isCrit ? '#fde047' : (opts.color || (sk && sk.color) || '#5eead4'), { spd: isCrit ? 130 : 80, size: isCrit ? 3.5 : 2.5, life: 0.32 });
+    addFloatText(enemy.x, enemy.y - enemy.r * 0.6, isCrit ? `${dmg}!` : `${dmg}`, isCrit ? '#fde047' : (opts.color || '#f8fafc'), isCrit ? 15 : 12, isCrit);
+    if (isCrit || Math.random() < 0.15) spawnParticles(enemy.x, enemy.y, isCrit ? 2 : 1, isCrit ? '#fde047' : (opts.color || (sk && sk.color) || '#5eead4'), { spd: isCrit ? 115 : 70, size: isCrit ? 2.8 : 2.1, life: 0.26 });
 
     // Sword Sect Innate Trait 【劍心貫日・暴擊御雷】: crit fires a free homing golden Pixie Thunder Sword!
     if (!opts.isProc && isCrit && p.sectId === 'sword' && (p.swordTraitCd || 0) <= 0) {
@@ -6562,7 +6657,7 @@
         droppedCnt++;
       }
       sfx.loot(true);
-      showZoneToast(`🩸 伏誅強敵！【${e.name}】被斬殺！（1.5倍掉寶）`, droppedCnt > 0 ? `爆出 ${droppedCnt} 件高階未鑑定裝備與豐厚靈石！` : '斬殺魔道強敵，獲得 1.5 倍豐厚靈石與大量修為！');
+      showZoneToast(`🩸 伏誅強敵！【${e.name}】被斬殺！`, droppedCnt > 0 ? `爆出 ${droppedCnt} 件高階未鑑定裝備與豐厚靈石！` : '斬殺魔道強敵，獲得豐厚靈石與大量修為！');
     } else if (e.isMiniBoss) {
       eqDropChance = Math.min(0.68, 0.36 * p.lootMult);
       coreDropChance = Math.min(0.017, 0.009 * p.lootMult);
@@ -7482,6 +7577,15 @@
         : (mDef.ranged && mDef.proj ? { ...mDef.proj } : null);
     const projCfg = rawProjCfg ? { ...rawProjCfg, cd: Math.max(1.35, Number(((rawProjCfg.cd || 2.3) * rangedCdMult).toFixed(2))) } : null;
 
+    const shapeOrStyle = mDef.shape || mDef.style || '';
+    const mobSkill = (isBoss || isMini) ? null
+      : ['wolf','tiger','fox','assassin','yaksha','beetle','roc','bandit','tianque'].includes(shapeOrStyle) ? 'lunge'
+      : ['golem','boar','turtle','crab','knight','corpse_puppet','blood_jiangshi'].includes(shapeOrStyle) ? 'guard'
+      : ['toad','spider','vine','wraith','evil_cultivator','ghost_cultivator'].includes(shapeOrStyle) ? 'hazard'
+      : null;
+    const hazardElement = (mobKey.includes('flame') || mobKey.includes('corrupted') || mobKey.includes('magma')) ? 'flame'
+      : (mobKey.includes('frost') || mobKey.includes('ice')) ? 'frost' : 'venom';
+
     const enemy = {
       name: isBoss ? stg.bossName : isNemesis ? nem.fullName : isMini ? (stg.miniName || `${mDef.name}統領`) : mDef.name,
       kind: isBoss ? stg.bossKind : isNemesis ? 'nemesis' : mobKey,
@@ -7495,6 +7599,10 @@
       hp, maxHp: hp, def: traitDef, dmg, exp, runExp, stones,
       ranged: isRangedEnemy,
       projCfg,
+      mobSkill, hazardElement,
+      skillCd: mobSkill ? (3.2 + Math.random() * 4.0) : (isMini ? 3.4 : 0),
+      miniSkillPat: 0,
+      windupTimer: 0, dashTimer: 0, dashAng: 0, dashDist: 0, dashSpdMult: 2.3, guardTimer: 0,
       spd: isBoss
         ? Math.round(((stg.bossSpd || 94) + sIdx * 0.6) * realmSpdMult)
         : isNemesis
@@ -8046,8 +8154,10 @@
       showZoneToast(`🔒 【${REALMS[targetTier].name}】破境條件未齊！`, reason);
       return false;
     }
-    closeAllModals();
+    closeAllModals(false);
     document.getElementById('endOverlay').classList.add('hidden');
+    document.getElementById('levelUpOverlay').classList.add('hidden');
+    document.getElementById('eventChoiceOverlay').classList.add('hidden');
     activeModal = 'breakthrough'; sfx.breakthrough();
     const cont = document.getElementById('btContent'); cont.innerHTML = '';
     const mob = isMobUI();
@@ -8172,7 +8282,8 @@
       recalcStats(); p.hp = p.maxHp; p.invuln = 2.2; p.beamTimer = 2.2; state.shake = 12;
       syncPlayerToSave(true);
       state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 260, color: '#fde047', life: 0.65, maxLife: 0.65 });
-      for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= 260) dealDamage(e, 140 * tier, Object.keys(p.skills)[0], { knockback: 420, stun: 1.0 });
+      const blastSid = Object.keys(p.skills).find(id => SKILLS[id] && SKILLS[id].type === 'active') || Object.keys(p.skills)[0] || 'mortal_slash';
+      for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= 260) dealDamage(e, 140 * tier, blastSid, { knockback: 420, stun: 1.0 });
     } else {
       saveData.char.realmTier = p.realmTier;
       if (sectId) saveData.char.sectId = sectId;
@@ -8188,7 +8299,7 @@
     activeModal = null; renderHudAvatar();
     if (inCombat) updateHotbarUI();
     updateHud(1);
-    if (inCombat && state.stageCleared) openEndModal(true);
+    if (inCombat && state.stageCleared) { if (!state.endOpened) { state.endOpened = true; openEndModal(true); } }
     else if (inCombat) processPendingModals();
     return true;
   }
@@ -8757,15 +8868,18 @@
   // =========================================================================
   function computeAutoVector(p) {
     let ax = 0, ay = 0, esc = false, ex = 0, ey = 0;
-    // 1. Dodge boss/mini-boss red warning telegraphs &天劫雷雨 zones cleanly
+    // 1. Dodge boss/mini-boss red warning telegraphs, enemy hazard pools &天劫雷雨 zones cleanly
     let zx = 0, zy = 0;
     for (const z of state.zones) {
-      if (z.kind !== 'boss_telegraph' && z.kind !== 'event_lightning') continue;
+      if (z.kind !== 'boss_telegraph' && z.kind !== 'event_lightning' && z.kind !== 'enemy_hazard') continue;
       const dx = p.x - z.x, dy = p.y - z.y, d = Math.hypot(dx, dy) || 0.01;
-      if (d < z.r + 24) {
-        const w = Math.min(6.0, ((z.r + 24 - d) / (z.r + 24)) * 7.5 + 1.5);
+      const margin = z.kind === 'enemy_hazard' ? 14 : 24;
+      if (d < z.r + margin) {
+        const w = z.kind === 'enemy_hazard'
+          ? Math.min(3.5, ((z.r + margin - d) / (z.r + margin)) * 4.0 + 1.0)
+          : Math.min(6.0, ((z.r + margin - d) / (z.r + margin)) * 7.5 + 1.5);
         zx += (dx / d) * w; zy += (dy / d) * w;
-        if (d < z.r + 8 && z.life < 0.55) { esc = true; ex += dx / d; ey += dy / d; }
+        if (z.kind !== 'enemy_hazard' && d < z.r + 8 && z.life < 0.55) { esc = true; ex += dx / d; ey += dy / d; }
       }
     }
     const zl = Math.hypot(zx, zy);
@@ -8975,14 +9089,12 @@
     updateStageEvents(dt);
     if (activeModal) return;
 
-    // Stage / 10-Wave Trial Progression & 10-Second Post-Boss Loot Collection Countdown!
+    // Stage / 10-Wave Trial Progression & 5-Second Post-Boss Loot Collection Countdown + Wave-20 Boss Watchdog!
     const maxW = state.maxWaves || WAVES_PER_STAGE;
     const miniWaves = (state.isTrial && state.trial && state.trial.miniWaves) ? state.trial.miniWaves : [5, 10, 15];
     if (state.stageCleared) {
-      if (state.postBossTimer > 0) {
-        state.postBossTimer = Math.max(0, state.postBossTimer - dt);
-        if (state.postBossTimer <= 0 && !activeModal) { openEndModal(true); return; }
-      }
+      if (state.postBossTimer > 0) state.postBossTimer = Math.max(0, state.postBossTimer - dt);
+      if (state.postBossTimer <= 0 && !activeModal && !state.endOpened) { state.endOpened = true; openEndModal(true); return; }
     } else if (state.wave < maxW) {
       state.waveTimer -= dt;
       if (state.waveTimer <= 0) {
@@ -9009,8 +9121,24 @@
         if (state.nemesisEnabled && !state.nemesisSpawned && state.wave === state.nemesisWave && state.wave < maxW) {
           state.nemesisSpawned = true;
           const nem = spawnEnemy('nemesis'); sfx.boom(); state.shake = 10;
-          showZoneToast(`🩸 魔道伏殺！【${nem.name}】現身截殺！`, '強度為本關小王 3 倍・擊殺可獲 1.5 倍裝備／魔核／靈石掉落！');
+          showZoneToast(`🩸 魔道伏殺！【${nem.name}】現身截殺！`, '強度為本關小王 3 倍・擊殺可獲額外裝備、魔核與豐厚靈石！');
         }
+      }
+    } else if (state.wave >= maxW) {
+      // Wave-20 Boss Watchdog: never allow Wave 20 to stall without a living Boss!
+      if (!state.bossSpawned) {
+        state.bossSpawned = true;
+        const b = spawnEnemy('boss'); sfx.boom(); state.shake = 10;
+        showZoneToast(`${b.isHuman ? '⚔️' : '👹'} 第 ${maxW} / ${maxW} 波・最終首領【${b.name}】降臨！`, '擊殺後給予 5 秒撿寶時間並可立即結算或回城！');
+      } else if (!state.enemies.some(e => e.isBoss && !e.dead)) {
+        state.stageCleared = true;
+        state.postBossTimer = POST_BOSS_LOOT_SECONDS;
+        state.activeEvent = null;
+        if (!state.isTrial) {
+          if (!saveData.clearedStages.includes(state.stage.id)) saveData.clearedStages.push(state.stage.id);
+          saveData.unlockedStage = Math.max(saveData.unlockedStage, Math.min(STAGES.length, state.stage.id + 1));
+        }
+        syncPlayerToSave(true);
       }
     }
     // 1.5x Monster Density (1.95x total vs early baseline, cap 255) + 1.5x Sudden Monster Horde Surges (妖群突襲)!
@@ -9104,7 +9232,16 @@
     for (let i = state.zones.length - 1; i >= 0; i--) {
       const z = state.zones[i]; z.life -= dt; if (z.followPlayer) { z.x = p.x; z.y = p.y; }
       if (z.kind === 'boss_telegraph') {
-        if (z.life <= 0) { sfx.boom(); state.effects.push({ kind: 'ring', x: z.x, y: z.y, r: z.r, color: '#ef4444', life: 0.35, maxLife: 0.35 }); if (Math.hypot(p.x - z.x, p.y - z.y) <= z.r) hurtPlayer(z.dmg, true); state.zones.splice(i, 1); }
+        if (z.life <= 0) { sfx.boom(); state.effects.push({ kind: 'ring', x: z.x, y: z.y, r: z.r, color: '#ef4444', life: 0.30, maxLife: 0.30 }); if (Math.hypot(p.x - z.x, p.y - z.y) <= z.r) hurtPlayer(z.dmg, true); state.zones.splice(i, 1); }
+        continue;
+      }
+      if (z.kind === 'enemy_hazard') {
+        z.tick = (z.tick || 0) - dt;
+        if (z.tick <= 0) {
+          z.tick = z.tickRate || 0.65;
+          if (Math.hypot(p.x - z.x, p.y - z.y) <= z.r + 6) hurtPlayer(z.dmg, false);
+        }
+        if (z.life <= 0) state.zones.splice(i, 1);
         continue;
       }
       if (z.kind === 'event_lightning') {
@@ -9146,12 +9283,28 @@
       if (z.life <= 0) state.zones.splice(i, 1);
     }
 
-    // Enemies
+    // Enemies (+ Clean Archetype Skills: Lunge / Guard / Hazard Pool + Mini-Boss & 4-Pattern Boss Skills!)
+    let activeLungers = 0;
+    for (const _e of state.enemies) if (!_e.dead && !_e.isBoss && !_e.isMiniBoss && (_e.windupTimer > 0 || _e.dashTimer > 0)) activeLungers++;
+    let activeHazards = 0;
+    for (const _z of state.zones) if (_z.kind === 'enemy_hazard') activeHazards++;
+
     for (let i = state.enemies.length - 1; i >= 0; i--) {
       const e = state.enemies[i]; if (e.dead) { state.enemies.splice(i, 1); continue; }
       const d = Math.hypot(p.x - e.x, p.y - e.y);
-      if (!e.isBoss && !e.isMiniBoss && !e.isEventObj && e.eventRole !== 'bounty' && d > 1050) { const a = Math.random() * Math.PI * 2; e.x = p.x + Math.cos(a) * 620; e.y = p.y + Math.sin(a) * 620; }
+      // Prevent normal mobs & Boss/Mini-Boss from ever getting stranded far off-screen!
+      if (!e.isEventObj && e.eventRole !== 'bounty') {
+        if ((e.isBoss || e.isMiniBoss) && d > 1120) {
+          const ra = Math.atan2(e.y - p.y, e.x - p.x);
+          e.x = p.x + Math.cos(ra) * 520; e.y = p.y + Math.sin(ra) * 520;
+          e.kbVx = 0; e.kbVy = 0; e.dashTimer = 0; e.windupTimer = 0;
+          state.effects.push({ kind: 'ring', x: e.x, y: e.y, r: e.r * 1.8, color: e.color || '#ef4444', life: 0.32, maxLife: 0.32 });
+        } else if (!e.isBoss && !e.isMiniBoss && d > 1050) {
+          const ra = Math.random() * Math.PI * 2; e.x = p.x + Math.cos(ra) * 620; e.y = p.y + Math.sin(ra) * 620;
+        }
+      }
       if (e.hitFlash > 0) e.hitFlash -= dt; if (e.stunTimer > 0) e.stunTimer -= dt; if (e.freezeTimer > 0) e.freezeTimer -= dt; if (e.slowTimer > 0) e.slowTimer -= dt; if (e.sunderTimer > 0) e.sunderTimer -= dt;
+      if (e.guardTimer > 0) e.guardTimer = Math.max(0, e.guardTimer - dt);
       if (e.castGlow > 0) e.castGlow = Math.max(0, e.castGlow - dt);
       if (e.orbImm) for (const k in e.orbImm) e.orbImm[k] -= dt;
       if (e.eventRole === 'chest' || e.eventRole === 'pillar') { e.vx = 0; e.vy = 0; e.kbVx = 0; e.kbVy = 0; continue; }
@@ -9162,15 +9315,67 @@
         e.vx = Math.cos(fleeA) * gSpd * sm; e.vy = Math.sin(fleeA) * gSpd * sm;
         e.x += (e.vx + e.kbVx * 0.25) * dt; e.y += (e.vy + e.kbVy * 0.25) * dt;
         e.kbVx *= Math.pow(0.02, dt); e.kbVy *= Math.pow(0.02, dt);
-        if (Math.random() < dt * 8) spawnParticles(e.x, e.y, 1, '#fde047', { spd: 40, size: 2.5, life: 0.35 });
+        if (Math.random() < dt * 6) spawnParticles(e.x, e.y, 1, '#fde047', { spd: 35, size: 2.2, life: 0.30 });
         continue;
       }
       const a = Math.atan2(p.y - e.y, p.x - e.x);
+
+      // Handle telegraphed Dash/Lunge Windup & Execution (Boss / Mini-Boss / Swift Mobs)
+      if (e.windupTimer > 0) {
+        e.windupTimer -= dt;
+        e.vx = 0; e.vy = 0; e.kbVx *= Math.pow(0.02, dt); e.kbVy *= Math.pow(0.02, dt);
+        if (e.windupTimer <= 0) {
+          e.dashTimer = e.isBoss ? 0.36 : e.isMiniBoss ? 0.34 : 0.30;
+          e.dashSpdMult = e.isBoss ? 3.2 : e.isMiniBoss ? 2.6 : 2.25;
+        }
+        if (d <= e.r + 12) hurtPlayer(e.dmg, !!(e.isBoss || e.isMiniBoss));
+        continue;
+      }
+      if (e.dashTimer > 0) {
+        e.dashTimer -= dt;
+        const ds = e.spd * (e.dashSpdMult || 2.3) * Math.max(0.5, sm);
+        e.vx = Math.cos(e.dashAng) * ds; e.vy = Math.sin(e.dashAng) * ds;
+        e.x += e.vx * dt; e.y += e.vy * dt;
+        if (e.dashTimer <= 0 && e.isBoss) {
+          // Clean finishing crimson crescent slash at end of Boss Dash-Slash
+          state.effects.push({ kind: 'arc', x: e.x, y: e.y, ang: e.dashAng, r: 86, spread: 1.8, color: e.color || '#ef4444', life: 0.22, maxLife: 0.22 });
+          if (Math.hypot(p.x - e.x, p.y - e.y) <= 84) hurtPlayer(Math.round(e.dmg * 1.25), true);
+        }
+        if (d <= e.r + 14) hurtPlayer(e.isBoss ? Math.round(e.dmg * 1.15) : e.dmg, !!(e.isBoss || e.isMiniBoss));
+        continue;
+      }
+
       // Ranged monsters pause/strafe slower when within shooting range so they fight like true ranged attackers!
       const rangedHold = (e.ranged && !e.isMiniBoss && d > 155 && d < ((e.projCfg && e.projCfg.range) || 390) * 0.85) ? 0.42 : 1.0;
       const rageSpd = ((e.isBoss && e.enraged) ? 1.14 : 1.0) * (e.bountyEnraged ? 1.25 : 1.0) * (state.eventBuffs && state.eventBuffs.mistTimer > 0 ? 1.15 : 1.0);
       e.vx = Math.cos(a) * e.spd * sm * rangedHold * rageSpd; e.vy = Math.sin(a) * e.spd * sm * rangedHold * rageSpd;
       e.x += (e.vx + e.kbVx) * dt; e.y += (e.vy + e.kbVy) * dt; e.kbVx *= Math.pow(0.02, dt); e.kbVy *= Math.pow(0.02, dt);
+
+      // Normal Mob Archetype Skills (Strictly capped to keep combat crisp & uncluttered!)
+      if (!e.isBoss && !e.isMiniBoss && e.mobSkill && sm > 0) {
+        e.skillCd = (e.skillCd || 4) - dt;
+        if (e.skillCd <= 0) {
+          if (e.mobSkill === 'lunge' && d > 110 && d < 250 && activeLungers < 2) {
+            activeLungers++;
+            e.windupTimer = 0.46; e.dashAng = a; e.dashDist = Math.min(200, d + 32);
+            e.skillCd = 6.0 + Math.random() * 2.5;
+          } else if (e.mobSkill === 'guard' && e.hp < e.maxHp * 0.85 && e.guardTimer <= 0) {
+            e.guardTimer = 2.6;
+            e.skillCd = 7.8 + Math.random() * 2.2;
+          } else if (e.mobSkill === 'hazard' && d < 320 && activeHazards < 3) {
+            activeHazards++;
+            state.zones.push({
+              kind: 'enemy_hazard', elem: e.hazardElement || 'venom',
+              x: p.x + (Math.random() - 0.5) * 60, y: p.y + (Math.random() - 0.5) * 60,
+              r: 44, dmg: Math.max(4, Math.round(e.dmg * 0.42)), tick: 0.35, tickRate: 0.65, life: 3.4, maxLife: 3.4,
+            });
+            e.skillCd = 7.0 + Math.random() * 2.5;
+          } else {
+            e.skillCd = 1.4;
+          }
+        }
+      }
+
       if (e.ranged && sm > 0) {
         const pc = e.projCfg || { style:'orb', color:'#e879f9', spd:220, cd:2.5, cnt:1, spread:0, r:6.5, range:410 };
         if (d < (pc.range || 410)) {
@@ -9178,8 +9383,8 @@
           if (e.shootTimer <= 0.35 && e.shootTimer > 0) e.castGlow = 0.35;
           if (e.shootTimer <= 0) {
             e.shootTimer = pc.cd * (0.9 + Math.random() * 0.2);
-            // Screen-clutter guard: cap ambient normal-mob projectiles at 24 so combat stays crisp even during horde bursts!
-            const projCap = (e.isMiniBoss || e.isNemesis) ? 48 : 24;
+            // Screen-clutter guard: cap ambient normal-mob projectiles at 22 so combat stays crisp even during 1.5x horde bursts!
+            const projCap = (e.isMiniBoss || e.isNemesis) ? 44 : 22;
             if (state.enemyProjs.length < projCap) {
               const cnt = pc.cnt || 1, sp = pc.spread || 0;
               for (let k = 0; k < cnt; k++) {
@@ -9188,52 +9393,85 @@
                   style: pc.style || 'orb', x: e.x, y: e.y,
                   vx: Math.cos(pa) * pc.spd, vy: Math.sin(pa) * pc.spd,
                   r: pc.r || 6.5, dmg: Math.round(e.dmg * (e.isMiniBoss ? 0.95 : 0.88)),
-                  color: pc.color || '#e879f9', life: 2.7, homing: pc.homing || 0, isMajor: !!e.isMiniBoss,
+                  color: pc.color || '#e879f9', life: 2.6, homing: pc.homing || 0, isMajor: !!e.isMiniBoss,
                 });
-              }
-            }
-            if (e.isMiniBoss) {
-              e.miniVolley = (e.miniVolley || 0) + 1;
-              if (e.miniVolley % 2 === 0) {
-                state.zones.push({ kind: 'boss_telegraph', x: p.x + (Math.random() - 0.5) * 90, y: p.y + (Math.random() - 0.5) * 90, r: 74, dmg: Math.round(e.dmg * 1.45), life: 1.0, maxLife: 1.0 });
               }
             }
           }
         }
       }
+
+      // Mini-Boss / Nemesis Clean Tactical Skills (both melee & ranged Mini-Bosses!)
+      if (e.isMiniBoss && !e.isBoss && sm > 0) {
+        e.skillCd = (e.skillCd == null ? 3.5 : e.skillCd) - dt;
+        if (e.skillCd <= 0 && d < 440) {
+          e.skillCd = e.isNemesis ? 3.6 : 4.2;
+          e.miniSkillPat = ((e.miniSkillPat || 0) + 1) % 2;
+          if (!e.ranged && e.miniSkillPat === 0 && d > 95) {
+            // Melee Mini-Boss: Crisp Telegraphed Line Charge!
+            e.windupTimer = 0.58; e.dashAng = a; e.dashDist = Math.min(240, d + 40);
+          } else if (e.ranged && e.miniSkillPat === 1 && state.enemyProjs.length < 40) {
+            // Ranged Mini-Boss / Nemesis: Compact 6-orb ring pulse
+            for (let k = 0; k < 6; k++) {
+              const pa = a + (k / 6) * Math.PI * 2;
+              state.enemyProjs.push({ style:'orb', x: e.x, y: e.y, vx: Math.cos(pa) * 205, vy: Math.sin(pa) * 205, r: 7.2, dmg: Math.round(e.dmg * 0.90), color: e.color || '#c084fc', life: 2.6, isMajor: true });
+            }
+          } else {
+            // Clean single targeted warning ring
+            state.zones.push({ kind: 'boss_telegraph', x: p.x + (Math.random() - 0.5) * 70, y: p.y + (Math.random() - 0.5) * 70, r: 68, dmg: Math.round(e.dmg * 1.40), life: 1.0, maxLife: 1.0 });
+          }
+        }
+      }
+
       if (e.isBoss) {
         if (!e.enraged && e.hp < e.maxHp * 0.50) {
-          e.enraged = true; sfx.boom(); state.shake = Math.max(state.shake, 11);
-          showZoneToast(`🔥 首領狂暴！【${e.name}】氣勢暴漲！`, '移速提升、雙段彈幕加速並展開密集天罰紅圈，注意閃避！');
+          e.enraged = true; sfx.boom(); state.shake = Math.max(state.shake, 9);
+          showZoneToast(`🔥 首領狂暴！【${e.name}】氣勢暴漲！`, '移速提升、四段首領神通循環加速，注意走位閃避！');
         }
         e.bossSkillTimer -= dt;
         if (e.bossSkillTimer <= 0) {
-          const baseCd = Math.max(1.85, 2.85 - state.stage.id * 0.065);
-          e.bossSkillTimer = e.enraged ? baseCd * 0.78 : baseCd;
-          e.bossPattern = ((e.bossPattern || 0) + 1) % 2;
+          const baseCd = Math.max(1.95, 2.90 - state.stage.id * 0.06);
+          e.bossSkillTimer = e.enraged ? baseCd * 0.80 : baseCd;
+          e.bossPattern = ((e.bossPattern || 0) + 1) % 4;
           if (e.bossPattern === 0) {
-            // Pattern 0: Aimed fan barrage + 3 red warning zones!
-            const half = e.enraged ? 4 : 3;
-            for (let k = -half; k <= half; k++) {
-              const pa = a + k * 0.19;
-              state.enemyProjs.push({ style:'orb', x: e.x, y: e.y, vx: Math.cos(pa) * 255, vy: Math.sin(pa) * 255, r: 9.5, dmg: e.dmg, color: e.color, life: 3.1, isMajor: true });
+            // Pattern 0: Aimed fan barrage (5/7 bolts) + 2 (enraged 3) crisp warning zones
+            const half = e.enraged ? 3 : 2;
+            if (state.enemyProjs.length < 58) {
+              for (let k = -half; k <= half; k++) {
+                const pa = a + k * 0.20;
+                state.enemyProjs.push({ style:'orb', x: e.x, y: e.y, vx: Math.cos(pa) * 250, vy: Math.sin(pa) * 250, r: 8.5, dmg: e.dmg, color: e.color, life: 3.0, isMajor: true });
+              }
             }
-            const zCnt = e.enraged ? 4 : 3;
+            const zCnt = e.enraged ? 3 : 2;
             for (let k = 0; k < zCnt; k++) {
-              const ox = k === 0 ? 0 : (Math.random() - 0.5) * 240, oy = k === 0 ? 0 : (Math.random() - 0.5) * 240;
-              state.zones.push({ kind: 'boss_telegraph', x: p.x + ox, y: p.y + oy, r: 86, dmg: Math.round(e.dmg * 1.75), life: 1.0, maxLife: 1.0 });
+              const ox = k === 0 ? 0 : (Math.random() - 0.5) * 210, oy = k === 0 ? 0 : (Math.random() - 0.5) * 210;
+              state.zones.push({ kind: 'boss_telegraph', x: p.x + ox, y: p.y + oy, r: 78, dmg: Math.round(e.dmg * 1.65), life: 1.0, maxLife: 1.0 });
             }
+          } else if (e.bossPattern === 1) {
+            // Pattern 1: Compact radial ring (10/14) + 2 golden snipe lances
+            if (state.enemyProjs.length < 56) {
+              const ringCnt = e.enraged ? 14 : 10;
+              const rotOff = state.time * 0.7;
+              for (let k = 0; k < ringCnt; k++) {
+                const pa = rotOff + (k / ringCnt) * Math.PI * 2;
+                state.enemyProjs.push({ style:'flame', x: e.x, y: e.y, vx: Math.cos(pa) * 210, vy: Math.sin(pa) * 210, r: 7.8, dmg: Math.round(e.dmg * 0.90), color: e.color, life: 3.0, isMajor: true });
+              }
+              for (let k = -1; k <= 1; k += 2) {
+                const pa = a + k * 0.09;
+                state.enemyProjs.push({ style:'bolt', x: e.x, y: e.y, vx: Math.cos(pa) * 310, vy: Math.sin(pa) * 310, r: 7.8, dmg: Math.round(e.dmg * 1.15), color: '#fde047', life: 2.5, isMajor: true });
+              }
+            }
+          } else if (e.bossPattern === 2) {
+            // Pattern 2: Telegraphed Boss Dash-Slash (破空突襲斬 — crisp dashed trajectory, zero bullet spam!)
+            e.windupTimer = e.enraged ? 0.56 : 0.68;
+            e.dashAng = a;
+            e.dashDist = Math.min(310, Math.max(150, d + 45));
           } else {
-            // Pattern 1: Radial ring burst + fast aimed snipe lances!
-            const ringCnt = e.enraged ? 16 : 12;
-            const rotOff = state.time * 0.7;
-            for (let k = 0; k < ringCnt; k++) {
-              const pa = rotOff + (k / ringCnt) * Math.PI * 2;
-              state.enemyProjs.push({ style:'flame', x: e.x, y: e.y, vx: Math.cos(pa) * 215, vy: Math.sin(pa) * 215, r: 8.5, dmg: Math.round(e.dmg * 0.92), color: e.color, life: 3.2, isMajor: true });
-            }
-            for (let k = -1; k <= 1; k += 2) {
-              const pa = a + k * 0.08;
-              state.enemyProjs.push({ style:'bolt', x: e.x, y: e.y, vx: Math.cos(pa) * 315, vy: Math.sin(pa) * 315, r: 8.5, dmg: Math.round(e.dmg * 1.15), color: '#fde047', life: 2.6, isMajor: true });
+            // Pattern 3: Four-Direction Cross Formation (四象十字陣 — 4 clean compact circles with safe gaps!)
+            const baseRot = (Math.floor(state.time) % 2 === 0) ? 0 : Math.PI / 4;
+            for (let k = 0; k < 4; k++) {
+              const ca = baseRot + (k * Math.PI) / 2;
+              state.zones.push({ kind: 'boss_telegraph', x: p.x + Math.cos(ca) * 92, y: p.y + Math.sin(ca) * 92, r: 56, dmg: Math.round(e.dmg * 1.65), life: 1.05, maxLife: 1.05 });
             }
           }
         }
@@ -9695,152 +9933,101 @@
     ctx.save(); ctx.scale(cz, cz); ctx.translate(-camX, -camY);
     drawStageBiomeFloor(ctx, state.stage, camX, camY, visW, visH, state.time);
 
-    // 《凡人修仙傳》動畫風格陣法＆領域特效 (Donghua Daoist Formations & Artifact Domains)
+    // Refined, Decluttered Ink-Wash Daoist Formations & Readable Enemy Telegraphs
+    if (state.effects.length > 44) state.effects.splice(0, state.effects.length - 44);
     for (const z of state.zones) {
       const prog = 1 - z.life / z.maxLife;
       const fade = Math.min(1, z.life / 0.35);
-      ctx.save(); ctx.translate(z.x, z.y); ctx.globalAlpha = fade;
+      const isHostileZone = z.kind === 'boss_telegraph' || z.kind === 'event_lightning' || z.kind === 'enemy_hazard';
+      ctx.save(); ctx.translate(z.x, z.y); ctx.globalAlpha = isHostileZone ? fade * 0.88 : fade * 0.52;
       if (z.kind === 'boss_telegraph') {
-        ctx.fillStyle = 'rgba(220,38,38,0.22)'; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.6; ctx.stroke();
-        ctx.fillStyle = 'rgba(239,68,68,0.40)'; ctx.beginPath(); ctx.arc(0, 0, z.r * prog, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#fca5a5'; ctx.lineWidth = 1.3; ctx.setLineDash([7, 5]);
+        ctx.fillStyle = 'rgba(220,38,38,0.13)'; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(239,68,68,0.88)'; ctx.lineWidth = 1.8; ctx.stroke();
+        ctx.fillStyle = 'rgba(239,68,68,0.22)'; ctx.beginPath(); ctx.arc(0, 0, z.r * prog, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(252,165,165,0.65)'; ctx.lineWidth = 1.1; ctx.setLineDash([5, 5]);
         ctx.beginPath(); ctx.arc(0, 0, z.r * 0.72, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      } else if (z.kind === 'enemy_hazard') {
+        const hc = z.elem === 'flame' ? ['rgba(249,115,22,0.14)', '#fb923c'] : z.elem === 'frost' ? ['rgba(56,189,248,0.14)', '#7dd3fc'] : ['rgba(34,197,94,0.14)', '#4ade80'];
+        ctx.fillStyle = hc[0]; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = hc[1]; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
       } else if (z.kind === 'event_lightning') {
-        ctx.fillStyle = 'rgba(168,85,247,0.20)'; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2.6; ctx.stroke();
-        ctx.fillStyle = 'rgba(234,179,8,0.32)'; ctx.beginPath(); ctx.arc(0, 0, z.r * prog, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]);
-        ctx.beginPath(); ctx.arc(0, 0, z.r * 0.76, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-        ctx.font = '16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('⚡', 0, 6);
+        ctx.fillStyle = 'rgba(168,85,247,0.14)'; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 1.8; ctx.stroke();
+        ctx.fillStyle = 'rgba(234,179,8,0.22)'; ctx.beginPath(); ctx.arc(0, 0, z.r * prog, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '14px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('⚡', 0, 5);
       } else if (z.kind === 'ice_flame') {
-        // 虛天鼎・乾藍冰焰：湛藍靈焰漩渦＋八卦冰紋＋懸浮古銅虛天鼎！
-        const ig = ctx.createRadialGradient(0, 0, z.r * 0.1, 0, 0, z.r);
-        ig.addColorStop(0, 'rgba(224,242,254,0.34)'); ig.addColorStop(0.45, 'rgba(14,165,233,0.28)'); ig.addColorStop(0.82, 'rgba(29,78,216,0.22)'); ig.addColorStop(1, 'rgba(56,189,248,0)');
+        const ig = ctx.createRadialGradient(0, 0, z.r * 0.15, 0, 0, z.r);
+        ig.addColorStop(0, 'rgba(186,230,253,0.18)'); ig.addColorStop(0.65, 'rgba(14,165,233,0.14)'); ig.addColorStop(1, 'rgba(56,189,248,0)');
         ctx.fillStyle = ig; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
-        // Rotating Daoist Frost Hexagram Ring (High-Contrast Luminous Glow!)
-        ctx.save(); ctx.rotate(state.time * 1.4);
-        ctx.strokeStyle = 'rgba(56,189,248,0.55)'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.94, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = '#bae6fd'; ctx.lineWidth = 3.0; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.94, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.8;
+        ctx.save(); ctx.rotate(state.time * 1.1);
+        ctx.strokeStyle = 'rgba(186,230,253,0.68)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.94, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(125,211,252,0.45)'; ctx.lineWidth = 1.1;
         for (let k = 0; k < 2; k++) {
           ctx.beginPath();
           for (let v = 0; v < 3; v++) {
             const a = k * (Math.PI / 3) + (v * Math.PI * 2) / 3;
-            const px = Math.cos(a) * z.r * 0.82, py = Math.sin(a) * z.r * 0.82;
+            const px = Math.cos(a) * z.r * 0.80, py = Math.sin(a) * z.r * 0.80;
             if (v === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
           }
           ctx.closePath(); ctx.stroke();
         }
-        // Spiraling Sapphire Ice-Flame Petals (乾藍冰焰火瓣)
-        for (let k = 0; k < 10; k++) {
-          const a = (k / 10) * Math.PI * 2 + Math.sin(state.time * 4 + k) * 0.12;
-          const dist = z.r * (0.42 + ((k * 0.17 + state.time * 0.6) % 0.52));
-          ctx.save(); ctx.translate(Math.cos(a) * dist, Math.sin(a) * dist); ctx.rotate(a + 0.6);
-          ctx.fillStyle = k % 2 === 0 ? 'rgba(186,230,253,0.85)' : 'rgba(56,189,248,0.85)';
-          ctx.beginPath(); ctx.moveTo(9, 0); ctx.quadraticCurveTo(0, -4.5, -7, 0); ctx.quadraticCurveTo(0, 4.5, 9, 0); ctx.fill();
-          ctx.restore();
-        }
-        ctx.restore();
-        // Miniature Levitating Ancient Xutian Cauldron (懸浮虛天鼎) above player!
-        ctx.save(); ctx.translate(0, -48 + Math.sin(state.time * 5) * 4);
-        const cg = ctx.createRadialGradient(0, 0, 2, 0, 0, 20);
-        cg.addColorStop(0, 'rgba(125,211,252,0.85)'); cg.addColorStop(1, 'rgba(14,165,233,0)');
-        ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#0f3b52'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.arc(0, 2, 9.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#38bdf8'; ctx.fillRect(-8, -7, 16, 3.2);
-        ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.arc(-9.5, -5.5, 3, 0, Math.PI * 2); ctx.arc(9.5, -5.5, 3, 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
       } else if (z.kind === 'pagoda') {
-        // 金光鎮妖塔：八卦金光陣＋半透明懸浮三層黃金寶塔！
         const pg = ctx.createRadialGradient(0, 0, 6, 0, 0, z.r);
-        pg.addColorStop(0, 'rgba(254,240,138,0.42)'); pg.addColorStop(0.65, 'rgba(234,179,8,0.22)'); pg.addColorStop(1, 'rgba(234,179,8,0)');
+        pg.addColorStop(0, 'rgba(254,240,138,0.20)'); pg.addColorStop(0.7, 'rgba(234,179,8,0.10)'); pg.addColorStop(1, 'rgba(234,179,8,0)');
         ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
-        ctx.save(); ctx.rotate(state.time * 1.1);
-        ctx.strokeStyle = 'rgba(250,204,21,0.50)'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.94, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.94, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = 'rgba(254,240,138,0.75)'; ctx.lineWidth = 1.4;
+        ctx.save(); ctx.rotate(state.time * 0.9);
+        ctx.strokeStyle = 'rgba(254,240,138,0.72)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.94, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(254,240,138,0.38)'; ctx.lineWidth = 1.0;
         for (let k = 0; k < 8; k++) {
           const a = (k / 8) * Math.PI * 2;
-          ctx.beginPath(); ctx.moveTo(Math.cos(a) * z.r * 0.45, Math.sin(a) * z.r * 0.45); ctx.lineTo(Math.cos(a) * z.r * 0.94, Math.sin(a) * z.r * 0.94); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(Math.cos(a) * z.r * 0.65, Math.sin(a) * z.r * 0.65); ctx.lineTo(Math.cos(a) * z.r * 0.94, Math.sin(a) * z.r * 0.94); ctx.stroke();
         }
-        ctx.restore();
-        // Translucent Glowing 3-Tier Golden Pagoda Silhouette!
-        ctx.save(); ctx.translate(0, -14 + Math.sin(state.time * 4) * 3);
-        ctx.fillStyle = 'rgba(250,204,21,0.34)'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.8;
-        for (let tier = 0; tier < 3; tier++) {
-          const w = 26 - tier * 5.5, y = 10 - tier * 13;
-          ctx.beginPath(); ctx.moveTo(-w, y); ctx.lineTo(0, y - 10); ctx.lineTo(w, y); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.fillRect(-w * 0.65, y, w * 1.3, 6);
-        }
-        ctx.fillStyle = '#fffbeb'; ctx.beginPath(); ctx.arc(0, -29, 3.5, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       } else if (z.kind === 'array') {
-        // 聚靈殺陣：碧青旋轉八卦星陣＋陣眼符紋
         const ag = ctx.createRadialGradient(0, 0, 5, 0, 0, z.r);
-        ag.addColorStop(0, 'rgba(94,234,212,0.32)'); ag.addColorStop(1, 'rgba(6,182,212,0.04)');
+        ag.addColorStop(0, 'rgba(94,234,212,0.16)'); ag.addColorStop(1, 'rgba(6,182,212,0)');
         ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
-        ctx.save(); ctx.rotate(state.time * 1.6);
-        ctx.strokeStyle = 'rgba(45,212,191,0.52)'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.95, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = '#5eead4'; ctx.lineWidth = 3.0; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.95, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = '#99f6e4'; ctx.lineWidth = 1.3; ctx.setLineDash([9, 5]);
+        ctx.save(); ctx.rotate(state.time * 1.2);
+        ctx.strokeStyle = 'rgba(94,234,212,0.68)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.95, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(153,246,228,0.45)'; ctx.lineWidth = 1.0; ctx.setLineDash([8, 6]);
         ctx.beginPath(); ctx.arc(0, 0, z.r * 0.68, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-        for (let k = 0; k < 8; k++) {
-          const a = (k / 8) * Math.PI * 2;
-          ctx.beginPath(); ctx.moveTo(Math.cos(a) * z.r * 0.68, Math.sin(a) * z.r * 0.68); ctx.lineTo(Math.cos(a) * z.r * 0.95, Math.sin(a) * z.r * 0.95); ctx.stroke();
-        }
         ctx.restore();
       } else if (z.kind === 'void_rift') {
-        // 虛空裂縫：太虛黑洞漩渦＋裂空紫電
         const vg = ctx.createRadialGradient(0, 0, 4, 0, 0, z.r);
-        vg.addColorStop(0, 'rgba(15,5,32,0.92)'); vg.addColorStop(0.45, 'rgba(126,34,206,0.52)'); vg.addColorStop(0.85, 'rgba(192,132,252,0.22)'); vg.addColorStop(1, 'rgba(147,51,234,0)');
+        vg.addColorStop(0, 'rgba(15,5,32,0.52)'); vg.addColorStop(0.55, 'rgba(126,34,206,0.22)'); vg.addColorStop(1, 'rgba(147,51,234,0)');
         ctx.fillStyle = vg; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
-        ctx.save(); ctx.rotate(state.time * 4.5);
-        for (let k = 0; k < 4; k++) {
-          const sa = (k / 4) * Math.PI * 2;
-          ctx.strokeStyle = k % 2 === 0 ? '#e879f9' : '#a855f7'; ctx.lineWidth = 2.4;
-          ctx.beginPath(); ctx.arc(0, 0, z.r * (0.35 + k * 0.14), sa, sa + 1.8); ctx.stroke();
+        ctx.save(); ctx.rotate(state.time * 3.0);
+        for (let k = 0; k < 3; k++) {
+          const sa = (k / 3) * Math.PI * 2;
+          ctx.strokeStyle = k % 2 === 0 ? 'rgba(232,121,249,0.65)' : 'rgba(168,85,247,0.55)'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(0, 0, z.r * (0.42 + k * 0.18), sa, sa + 1.5); ctx.stroke();
         }
         ctx.restore();
       } else if (z.kind === 'blood_domain') {
-        // 血靈冥域：魔道血海六芒陣＋升騰血霧
         const bg = ctx.createRadialGradient(0, 0, 8, 0, 0, z.r);
-        bg.addColorStop(0, 'rgba(136,19,55,0.42)'); bg.addColorStop(0.7, 'rgba(225,29,72,0.24)'); bg.addColorStop(1, 'rgba(225,29,72,0)');
+        bg.addColorStop(0, 'rgba(136,19,55,0.22)'); bg.addColorStop(0.75, 'rgba(225,29,72,0.12)'); bg.addColorStop(1, 'rgba(225,29,72,0)');
         ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
-        ctx.save(); ctx.rotate(-state.time * 1.2);
-        ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.94, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = 'rgba(253,164,175,0.7)'; ctx.lineWidth = 1.5;
+        ctx.save(); ctx.rotate(-state.time * 0.9);
+        ctx.strokeStyle = 'rgba(244,63,94,0.68)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.94, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(253,164,175,0.35)'; ctx.lineWidth = 1.0;
         for (let k = 0; k < 6; k++) {
           const a1 = (k / 6) * Math.PI * 2, a2 = ((k + 2) / 6) * Math.PI * 2;
           ctx.beginPath(); ctx.moveTo(Math.cos(a1) * z.r * 0.85, Math.sin(a1) * z.r * 0.85); ctx.lineTo(Math.cos(a2) * z.r * 0.85, Math.sin(a2) * z.r * 0.85); ctx.stroke();
         }
         ctx.restore();
       } else if (z.kind === 'poison') {
-        // 腐骨碧毒霧：翻湧碧綠毒霧團＋氣泡
         const tg = ctx.createRadialGradient(0, 0, 4, 0, 0, z.r);
-        tg.addColorStop(0, 'rgba(74,222,128,0.40)'); tg.addColorStop(0.65, 'rgba(21,128,61,0.32)'); tg.addColorStop(1, 'rgba(34,197,94,0)');
+        tg.addColorStop(0, 'rgba(74,222,128,0.20)'); tg.addColorStop(0.7, 'rgba(21,128,61,0.12)'); tg.addColorStop(1, 'rgba(34,197,94,0)');
         ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = 'rgba(134,239,172,0.75)'; ctx.lineWidth = 1.8; ctx.setLineDash([6, 6]);
+        ctx.strokeStyle = 'rgba(134,239,172,0.52)'; ctx.lineWidth = 1.4; ctx.setLineDash([6, 6]);
         ctx.beginPath(); ctx.arc(0, 0, z.r * 0.9, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-        for (let k = 0; k < 6; k++) {
-          const a = k * 1.05 + state.time * 0.7, rr = z.r * (0.25 + (k % 3) * 0.22);
-          const br = 3 + ((state.time * 6 + k * 2) % 4);
-          ctx.strokeStyle = '#bef264'; ctx.lineWidth = 1.3;
-          ctx.beginPath(); ctx.arc(Math.cos(a) * rr, Math.sin(a) * rr, br, 0, Math.PI * 2); ctx.stroke();
-        }
       } else {
-        // 烈火爆裂符火海：朱砂火陣＋跳動靈火舌
         const fg = ctx.createRadialGradient(0, 0, 4, 0, 0, z.r);
-        fg.addColorStop(0, 'rgba(254,240,138,0.45)'); fg.addColorStop(0.55, 'rgba(249,115,22,0.34)'); fg.addColorStop(1, 'rgba(220,38,38,0)');
+        fg.addColorStop(0, 'rgba(254,240,138,0.20)'); fg.addColorStop(0.6, 'rgba(249,115,22,0.14)'); fg.addColorStop(1, 'rgba(220,38,38,0)');
         ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.92, 0, Math.PI * 2); ctx.stroke();
-        for (let k = 0; k < 6; k++) {
-          const a = k * 1.05 + state.time * 1.5, rr = z.r * 0.55;
-          ctx.fillStyle = k % 2 === 0 ? '#fde047' : '#fb923c';
-          ctx.beginPath(); ctx.arc(Math.cos(a) * rr, Math.sin(a) * rr - Math.abs(Math.sin(state.time * 8 + k)) * 7, 4.5, 0, Math.PI * 2); ctx.fill();
-        }
+        ctx.strokeStyle = 'rgba(251,146,60,0.58)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.92, 0, Math.PI * 2); ctx.stroke();
       }
       ctx.restore();
     }
@@ -10042,61 +10229,64 @@
           ctx.save(); ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3; ctx.globalAlpha = 0.45 + Math.sin(state.time * 12) * 0.25;
           ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 12, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
         }
+        if (e.windupTimer > 0) {
+          // Clean thin crimson dashed lunge/dash trajectory preview!
+          const dd = e.dashDist || 170;
+          const tx = e.x + Math.cos(e.dashAng) * dd, ty = e.y + Math.sin(e.dashAng) * dd;
+          ctx.save();
+          ctx.strokeStyle = e.isBoss ? 'rgba(239,68,68,0.82)' : 'rgba(248,113,113,0.65)';
+          ctx.lineWidth = e.isBoss ? 2.4 : 1.6; ctx.setLineDash([7, 5]);
+          ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(tx, ty); ctx.stroke(); ctx.setLineDash([]);
+          ctx.strokeStyle = 'rgba(252,165,165,0.75)'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(tx, ty, e.isBoss ? 14 : 9, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+        if (e.guardTimer > 0) {
+          // Clean thin translucent hexagon guard shield on armored mobs
+          ctx.save(); ctx.translate(e.x, e.y); ctx.strokeStyle = 'rgba(250,204,21,0.58)'; ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          for (let k = 0; k < 6; k++) {
+            const ha = (k / 6) * Math.PI * 2 + state.time * 0.8;
+            const hx = Math.cos(ha) * (e.r + 5.5), hy = Math.sin(ha) * (e.r + 5.5);
+            if (k === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+          }
+          ctx.closePath(); ctx.stroke(); ctx.restore();
+        }
         if (e.sunderTimer > 0) {
-          ctx.save(); ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.0; ctx.globalAlpha = 0.72; ctx.setLineDash([4, 3]);
+          ctx.save(); ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.6; ctx.globalAlpha = 0.65; ctx.setLineDash([4, 3]);
           ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 4.5, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
         }
         drawMonster(ctx, e, state.time);
       }
     }
 
-    // Orbiting Sect Artifacts (大庚八卦劍陣 / 玄鐵飛盾 — Donghua Signature Effects!)
+    // Orbiting Sect Artifacts (Refined & Clean — never obstructs player or enemy telegraphs!)
     for (const sid of ['dageng_array', 'iron_shields']) {
       const lv = p.skills[sid]; if (!lv) continue;
       const isSw = sid === 'dageng_array', cfg = getOrbitConfig(sid, lv, p);
-      // Draw the iconic rotating golden-jade formation ring connecting the orbiting artifacts!
       ctx.save(); ctx.translate(p.x, p.y);
-      ctx.strokeStyle = isSw ? 'rgba(253,224,71,0.35)' : 'rgba(234,179,8,0.28)';
-      ctx.lineWidth = isSw ? 2.2 : 1.8;
+      ctx.strokeStyle = isSw ? 'rgba(253,224,71,0.18)' : 'rgba(234,179,8,0.16)';
+      ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.arc(0, 0, cfg.rad, 0, Math.PI * 2); ctx.stroke();
-      if (isSw) {
-        ctx.rotate(-state.orbitAngle * 0.45);
-        ctx.strokeStyle = 'rgba(45,212,191,0.35)'; ctx.lineWidth = 1.3; ctx.setLineDash([8, 6]);
-        ctx.beginPath(); ctx.arc(0, 0, cfg.rad * 0.78, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-        for (let k = 0; k < 8; k++) {
-          const ga = (k / 8) * Math.PI * 2;
-          ctx.beginPath(); ctx.moveTo(Math.cos(ga) * cfg.rad * 0.78, Math.sin(ga) * cfg.rad * 0.78); ctx.lineTo(Math.cos(ga) * cfg.rad, Math.sin(ga) * cfg.rad); ctx.stroke();
-        }
-      }
       ctx.restore();
 
       for (let i = 0; i < cfg.cnt; i++) {
         const a = state.orbitAngle + (i * Math.PI * 2) / cfg.cnt, ox = p.x + Math.cos(a) * cfg.rad, oy = p.y + Math.sin(a) * cfg.rad;
-        // Bold Luminous Sword-Qi / Shield sweeping arc trail!
         ctx.save(); ctx.translate(p.x, p.y);
-        ctx.strokeStyle = isSw ? 'rgba(94,234,212,0.72)' : 'rgba(250,204,21,0.58)';
-        ctx.lineWidth = isSw ? 9 : 11; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.arc(0, 0, cfg.rad, a - 0.44, a); ctx.stroke();
-        ctx.strokeStyle = isSw ? '#fef08a' : '#ffffff'; ctx.lineWidth = 2.6;
-        ctx.beginPath(); ctx.arc(0, 0, cfg.rad, a - 0.28, a); ctx.stroke();
+        ctx.strokeStyle = isSw ? 'rgba(94,234,212,0.34)' : 'rgba(250,204,21,0.28)';
+        ctx.lineWidth = isSw ? 3.6 : 4.2; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(0, 0, cfg.rad, a - 0.30, a); ctx.stroke();
         ctx.restore();
 
-        ctx.save(); ctx.translate(ox, oy); ctx.rotate(a + Math.PI / 2); ctx.scale(1.22, 1.22);
-        const og = ctx.createRadialGradient(0, 0, 2, 0, 0, 18);
-        og.addColorStop(0, isSw ? 'rgba(94,234,212,0.75)' : 'rgba(253,224,71,0.75)'); og.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = og; ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.save(); ctx.translate(ox, oy); ctx.rotate(a + Math.PI / 2); ctx.scale(0.96, 0.96);
         if (isSw) {
-          // 青竹蜂雲劍 with emerald-gold blade + golden 辟邪神雷 glint!
-          ctx.fillStyle = '#10b981'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2.0;
-          ctx.beginPath(); ctx.moveTo(0, -19); ctx.lineTo(4.6, 6); ctx.lineTo(0, 13); ctx.lineTo(-4.6, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(0, -16); ctx.lineTo(0, 6); ctx.stroke();
-          ctx.fillStyle = '#fde047'; ctx.fillRect(-6.2, 4, 12.4, 2.6);
+          ctx.fillStyle = '#10b981'; ctx.strokeStyle = 'rgba(254,240,138,0.85)'; ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.moveTo(0, -15); ctx.lineTo(3.6, 5); ctx.lineTo(0, 10); ctx.lineTo(-3.6, 5); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fde047'; ctx.fillRect(-4.8, 3.2, 9.6, 2.0);
         } else {
-          // 玄鐵古盾 hexagonal Daoist bronze shield with glowing talisman core
-          ctx.fillStyle = '#d97706'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.2;
-          ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(11, -7); ctx.lineTo(11, 7); ctx.lineTo(0, 14); ctx.lineTo(-11, 7); ctx.lineTo(-11, -7); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(0, 0, 5.0, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#78350f'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(0, 0, 7.6, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#d97706'; ctx.strokeStyle = 'rgba(254,240,138,0.85)'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(0, -11); ctx.lineTo(8.8, -5.5); ctx.lineTo(8.8, 5.5); ctx.lineTo(0, 11); ctx.lineTo(-8.8, 5.5); ctx.lineTo(-8.8, -5.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(0, 0, 3.4, 0, Math.PI * 2); ctx.fill();
         }
         ctx.restore();
       }
@@ -10165,188 +10355,152 @@
       ctx.fillStyle = gr; ctx.fillRect(p.x - 28, p.y - 260, 56, 276);
     }
 
-    // 《凡人修仙傳》高顯眼度動畫飛劍／符籙／法術彈道 (Bold Luminous Player Projectiles — Clearly Pop Above Crowds!)
+    // Refined Crisp Player Projectiles (Adaptive Opacity Declutter during high-CDR spam!)
+    const projAlpha = state.projectiles.length > 28 ? 0.58 : state.projectiles.length > 14 ? 0.74 : 0.86;
     for (const pr of state.projectiles) {
-      ctx.save(); ctx.translate(pr.x, pr.y); ctx.rotate(Math.atan2(pr.vy, pr.vx));
-      // Universal bright luminous under-halo so every player skill stands out clearly!
-      const haloR = (pr.kind === 'wave' || pr.kind === 'beam_wave') ? pr.r * 1.15 : Math.max(15, pr.r * 2.1);
-      const hg = ctx.createRadialGradient(0, 0, 1, 0, 0, haloR);
-      hg.addColorStop(0, pr.color + '88'); hg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, haloR, 0, Math.PI * 2); ctx.fill();
-
+      ctx.save(); ctx.globalAlpha = projAlpha; ctx.translate(pr.x, pr.y); ctx.rotate(Math.atan2(pr.vy, pr.vx));
       if (pr.kind === 'sword') {
-        ctx.scale(1.26, 1.26);
-        // 青竹蜂雲劍：粗幅翡翠金芒劍氣尾流＋辟邪神雷金電弧！
-        const tg = ctx.createLinearGradient(-48, 0, 18, 0);
-        tg.addColorStop(0, 'rgba(45,212,191,0)'); tg.addColorStop(0.50, 'rgba(94,234,212,0.75)'); tg.addColorStop(1, '#ffffff');
+        const tg = ctx.createLinearGradient(-28, 0, 14, 0);
+        tg.addColorStop(0, 'rgba(45,212,191,0)'); tg.addColorStop(0.55, 'rgba(94,234,212,0.52)'); tg.addColorStop(1, '#ffffff');
         ctx.fillStyle = tg;
-        ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-48, -6.0); ctx.lineTo(-36, 0); ctx.lineTo(-48, 6.0); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#10b981'; ctx.strokeStyle = pr.color; ctx.lineWidth = 2.0;
-        ctx.beginPath(); ctx.moveTo(20, 0); ctx.lineTo(-10, -4.6); ctx.lineTo(-6, 0); ctx.lineTo(-10, 4.6); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(17, 0); ctx.lineTo(-6, 0); ctx.stroke();
-        ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(-22, -3); ctx.lineTo(-11, 4); ctx.lineTo(-1, -4); ctx.lineTo(10, 1.5); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-28, -3.4); ctx.lineTo(-20, 0); ctx.lineTo(-28, 3.4); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#10b981'; ctx.strokeStyle = pr.color; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(15, 0); ctx.lineTo(-7, -3.2); ctx.lineTo(-4, 0); ctx.lineTo(-7, 3.2); ctx.closePath(); ctx.fill(); ctx.stroke();
       } else if (pr.kind === 'needle' || pr.kind === 'dart' || pr.kind === 'bone' || pr.kind === 'feather') {
-        ctx.scale(1.28, 1.28);
-        const tg = ctx.createLinearGradient(-34, 0, 15, 0);
-        tg.addColorStop(0, 'rgba(255,255,255,0)'); tg.addColorStop(0.6, pr.color); tg.addColorStop(1, '#ffffff');
-        ctx.strokeStyle = tg; ctx.lineWidth = pr.kind === 'needle' ? 5.0 : 6.0; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-34, 0); ctx.lineTo(13, 0); ctx.stroke();
-        ctx.fillStyle = pr.color; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.35;
-        ctx.beginPath(); ctx.moveTo(17, 0); ctx.lineTo(-8, -4.2); ctx.lineTo(-4.5, 0); ctx.lineTo(-8, 4.2); ctx.closePath(); ctx.fill(); ctx.stroke();
+        const tg = ctx.createLinearGradient(-20, 0, 11, 0);
+        tg.addColorStop(0, 'rgba(255,255,255,0)'); tg.addColorStop(0.65, pr.color); tg.addColorStop(1, '#ffffff');
+        ctx.strokeStyle = tg; ctx.lineWidth = pr.kind === 'needle' ? 2.4 : 3.0; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-20, 0); ctx.lineTo(10, 0); ctx.stroke();
+        ctx.fillStyle = pr.color;
+        ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-5, -2.6); ctx.lineTo(-2.5, 0); ctx.lineTo(-5, 2.6); ctx.closePath(); ctx.fill();
       } else if (pr.kind === 'wind') {
-        ctx.scale(1.30, 1.30);
-        ctx.strokeStyle = pr.color + '80'; ctx.lineWidth = 13; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, 15, -1.12, 1.12); ctx.stroke();
-        ctx.strokeStyle = pr.color; ctx.lineWidth = 5.2; ctx.beginPath(); ctx.arc(0, 0, 15, -1.02, 1.02); ctx.stroke();
-        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(2.5, 0, 14, -0.82, 0.82); ctx.stroke();
+        ctx.strokeStyle = pr.color + '55'; ctx.lineWidth = 5.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, 13, -0.95, 0.95); ctx.stroke();
+        ctx.strokeStyle = pr.color; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(0, 0, 13, -0.88, 0.88); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.arc(1.5, 0, 12.5, -0.7, 0.7); ctx.stroke();
       } else if (pr.kind === 'talisman' || pr.kind === 'frost_talisman') {
         const isFrost = pr.kind === 'frost_talisman';
-        ctx.scale(1.25, 1.25);
-        const tg = ctx.createLinearGradient(-32, 0, 0, 0);
-        tg.addColorStop(0, 'rgba(255,255,255,0)'); tg.addColorStop(1, isFrost ? '#7dd3fc' : '#fb923c');
-        ctx.strokeStyle = tg; ctx.lineWidth = 7.5; ctx.beginPath(); ctx.moveTo(-32, 0); ctx.lineTo(0, 0); ctx.stroke();
-        ctx.rotate(state.time * 9);
-        ctx.fillStyle = isFrost ? '#e0f2fe' : '#fef08a'; ctx.strokeStyle = isFrost ? '#38bdf8' : '#ef4444'; ctx.lineWidth = 2.0;
-        ctx.beginPath(); ctx.roundRect(-6.5, -10.5, 13, 21, 2.2); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = isFrost ? '#0369a1' : '#b91c1c'; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(0, -7); ctx.lineTo(0, 7); ctx.moveTo(-3.8, -3); ctx.lineTo(3.8, -3); ctx.moveTo(-3.2, 2); ctx.lineTo(3.2, 0); ctx.lineTo(-2.5, 5.5); ctx.stroke();
+        const tg = ctx.createLinearGradient(-18, 0, 0, 0);
+        tg.addColorStop(0, 'rgba(255,255,255,0)'); tg.addColorStop(1, isFrost ? 'rgba(125,211,252,0.7)' : 'rgba(251,146,60,0.7)');
+        ctx.strokeStyle = tg; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(-18, 0); ctx.lineTo(0, 0); ctx.stroke();
+        ctx.rotate(state.time * 8);
+        ctx.fillStyle = isFrost ? '#e0f2fe' : '#fef08a'; ctx.strokeStyle = isFrost ? '#38bdf8' : '#ef4444'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.roundRect(-5, -8, 10, 16, 1.8); ctx.fill(); ctx.stroke();
       } else if (pr.kind === 'blade_disc') {
-        ctx.scale(1.28, 1.28);
-        ctx.rotate(state.time * 18);
+        ctx.rotate(state.time * 15);
         for (let k = 0; k < 3; k++) {
           ctx.rotate((Math.PI * 2) / 3);
-          ctx.strokeStyle = pr.color; ctx.lineWidth = 6.0; ctx.beginPath(); ctx.arc(0, 0, 12, 0, 1.4); ctx.stroke();
-          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(0, 0, 10.5, 0.1, 1.15); ctx.stroke();
+          ctx.strokeStyle = pr.color; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.arc(0, 0, 10, 0, 1.25); ctx.stroke();
+          ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, 9, 0.1, 1.0); ctx.stroke();
         }
       } else if (pr.kind === 'lotus') {
-        ctx.scale(1.28, 1.28);
-        ctx.rotate(state.time * 8); ctx.fillStyle = '#fef08a'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 1.4;
-        for (let k = 0; k < 8; k++) { ctx.rotate(Math.PI / 4); ctx.beginPath(); ctx.ellipse(7, 0, 6.8, 2.8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
-        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, 0, 4.0, 0, Math.PI * 2); ctx.fill();
+        ctx.rotate(state.time * 7); ctx.fillStyle = '#fef08a'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 1.0;
+        for (let k = 0; k < 6; k++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.ellipse(5.5, 0, 5.2, 2.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, 0, 2.8, 0, Math.PI * 2); ctx.fill();
       } else if (pr.kind === 'fire_orb' || pr.kind === 'core_flame') {
-        ctx.scale(1.26, 1.26);
-        const tg = ctx.createLinearGradient(-pr.r * 3.8, 0, pr.r, 0);
-        tg.addColorStop(0, 'rgba(249,115,22,0)'); tg.addColorStop(0.55, pr.color); tg.addColorStop(1, '#ffffff');
-        ctx.fillStyle = tg; ctx.beginPath(); ctx.moveTo(pr.r * 1.2, 0); ctx.lineTo(-pr.r * 3.8, -pr.r * 0.9); ctx.lineTo(-pr.r * 2.6, 0); ctx.lineTo(-pr.r * 3.8, pr.r * 0.9); ctx.closePath(); ctx.fill();
-        const fg = ctx.createRadialGradient(0, 0, 1.5, 0, 0, pr.r * 1.85);
-        fg.addColorStop(0, '#ffffff'); fg.addColorStop(0.42, '#fef08a'); fg.addColorStop(0.7, pr.color); fg.addColorStop(1, 'rgba(220,38,38,0)');
-        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, pr.r * 1.85, 0, Math.PI * 2); ctx.fill();
+        const tg = ctx.createLinearGradient(-pr.r * 2.4, 0, pr.r, 0);
+        tg.addColorStop(0, 'rgba(249,115,22,0)'); tg.addColorStop(0.6, pr.color); tg.addColorStop(1, '#ffffff');
+        ctx.fillStyle = tg; ctx.beginPath(); ctx.moveTo(pr.r, 0); ctx.lineTo(-pr.r * 2.4, -pr.r * 0.65); ctx.lineTo(-pr.r * 1.6, 0); ctx.lineTo(-pr.r * 2.4, pr.r * 0.65); ctx.closePath(); ctx.fill();
+        const fg = ctx.createRadialGradient(0, 0, 1, 0, 0, pr.r * 1.25);
+        fg.addColorStop(0, '#ffffff'); fg.addColorStop(0.5, '#fef08a'); fg.addColorStop(0.8, pr.color); fg.addColorStop(1, 'rgba(220,38,38,0)');
+        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, pr.r * 1.25, 0, Math.PI * 2); ctx.fill();
       } else if (pr.kind === 'soul') {
-        ctx.scale(1.26, 1.26);
-        const sg = ctx.createLinearGradient(-38, 0, 12, 0);
-        sg.addColorStop(0, 'rgba(88,28,135,0)'); sg.addColorStop(0.55, 'rgba(192,132,252,0.85)'); sg.addColorStop(1, '#ffffff');
+        const sg = ctx.createLinearGradient(-22, 0, 9, 0);
+        sg.addColorStop(0, 'rgba(88,28,135,0)'); sg.addColorStop(0.6, 'rgba(192,132,252,0.68)'); sg.addColorStop(1, '#ffffff');
         ctx.fillStyle = sg;
-        ctx.beginPath(); ctx.moveTo(13, 0); ctx.quadraticCurveTo(-8, -10.5, -38, Math.sin(state.time * 18 + pr.x) * 4.5); ctx.quadraticCurveTo(-8, 10.5, 13, 0); ctx.fill();
-        ctx.fillStyle = '#6b21a8'; ctx.strokeStyle = '#f5d0fe'; ctx.lineWidth = 1.8;
-        ctx.beginPath(); ctx.ellipse(2, 0, 10, 7.4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#5eead4'; ctx.beginPath(); ctx.arc(5.5, -2.4, 2.2, 0, Math.PI * 2); ctx.arc(5.5, 2.4, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(9, 0); ctx.quadraticCurveTo(-5, -6.8, -22, Math.sin(state.time * 14 + pr.x) * 3); ctx.quadraticCurveTo(-5, 6.8, 9, 0); ctx.fill();
+        ctx.fillStyle = '#6b21a8'; ctx.strokeStyle = '#f5d0fe'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.ellipse(1.5, 0, 7.2, 5.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       } else if (pr.kind === 'wave' || pr.kind === 'beam_wave') {
         const isBeam = pr.kind === 'beam_wave';
         if (isBeam) {
-          const bw = pr.r * 0.68;
-          ctx.fillStyle = pr.color + '80'; ctx.beginPath(); ctx.roundRect(-pr.r * 1.9, -bw, pr.r * 3.1, bw * 2, bw); ctx.fill();
-          ctx.fillStyle = pr.color; ctx.beginPath(); ctx.roundRect(-pr.r * 1.4, -bw * 0.60, pr.r * 2.5, bw * 1.2, bw * 0.60); ctx.fill();
-          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(-pr.r * 1.0, -bw * 0.30, pr.r * 1.9, bw * 0.6, bw * 0.30); ctx.fill();
+          const bw = pr.r * 0.36;
+          ctx.fillStyle = pr.color + '44'; ctx.beginPath(); ctx.roundRect(-pr.r * 1.4, -bw, pr.r * 2.4, bw * 2, bw); ctx.fill();
+          ctx.fillStyle = pr.color; ctx.beginPath(); ctx.roundRect(-pr.r * 1.0, -bw * 0.52, pr.r * 1.9, bw * 1.04, bw * 0.5); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.roundRect(-pr.r * 0.7, -bw * 0.24, pr.r * 1.4, bw * 0.48, bw * 0.24); ctx.fill();
         } else {
-          ctx.strokeStyle = pr.color + '88'; ctx.lineWidth = 22; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, pr.r * 0.84, -1.2, 1.2); ctx.stroke();
-          ctx.strokeStyle = pr.color; ctx.lineWidth = 11; ctx.beginPath(); ctx.arc(0, 0, pr.r * 0.84, -1.12, 1.12); ctx.stroke();
-          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3.8; ctx.beginPath(); ctx.arc(4, 0, pr.r * 0.84, -0.96, 0.96); ctx.stroke();
+          ctx.strokeStyle = pr.color + '48'; ctx.lineWidth = 8.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, pr.r * 0.80, -1.05, 1.05); ctx.stroke();
+          ctx.strokeStyle = pr.color; ctx.lineWidth = 3.8; ctx.beginPath(); ctx.arc(0, 0, pr.r * 0.80, -0.96, 0.96); ctx.stroke();
+          ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(2.5, 0, pr.r * 0.80, -0.82, 0.82); ctx.stroke();
         }
       } else {
-        ctx.fillStyle = pr.color; ctx.beginPath(); ctx.arc(0, 0, pr.r * 1.25, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, pr.r * 0.65, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = pr.color; ctx.beginPath(); ctx.arc(0, 0, pr.r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.arc(0, 0, pr.r * 0.45, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
     }
-    // Visually distinct, high-contrast enemy ranged projectiles!
+    // Crisp, High-Contrast Enemy Ranged Projectiles (cleanly distinct from subdued player VFX!)
     for (const ep of state.enemyProjs) {
       ctx.save(); ctx.translate(ep.x, ep.y);
       const ang = Math.atan2(ep.vy, ep.vx);
       ctx.rotate(ang);
-      // Outer danger glow so players clearly read incoming shots
-      ctx.fillStyle = 'rgba(239,68,68,0.34)';
-      ctx.beginPath(); ctx.arc(0, 0, ep.r + 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(239,68,68,0.20)';
+      ctx.beginPath(); ctx.arc(0, 0, ep.r + 3.0, 0, Math.PI * 2); ctx.fill();
       if (ep.style === 'dart' || ep.style === 'sword') {
-        ctx.fillStyle = ep.color; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(ep.r * 1.75, 0); ctx.lineTo(-ep.r * 0.9, -ep.r * 0.68); ctx.lineTo(-ep.r * 0.35, 0); ctx.lineTo(-ep.r * 0.9, ep.r * 0.68); ctx.closePath();
+        ctx.fillStyle = ep.color; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(ep.r * 1.6, 0); ctx.lineTo(-ep.r * 0.85, -ep.r * 0.6); ctx.lineTo(-ep.r * 0.3, 0); ctx.lineTo(-ep.r * 0.85, ep.r * 0.6); ctx.closePath();
         ctx.fill(); ctx.stroke();
       } else if (ep.style === 'bolt' || ep.style === 'beam') {
         ctx.fillStyle = ep.color;
-        ctx.beginPath(); ctx.roundRect(-ep.r * 1.7, -ep.r * 0.52, ep.r * 3.4, ep.r * 1.04, ep.r * 0.5); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(-ep.r * 1.5, -ep.r * 0.46, ep.r * 3.0, ep.r * 0.92, ep.r * 0.46); ctx.fill();
         ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.roundRect(-ep.r * 1.0, -ep.r * 0.24, ep.r * 2.0, ep.r * 0.48, ep.r * 0.24); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(-ep.r * 0.85, -ep.r * 0.20, ep.r * 1.7, ep.r * 0.40, ep.r * 0.20); ctx.fill();
       } else if (ep.style === 'skull') {
         ctx.fillStyle = ep.color; ctx.beginPath(); ctx.arc(0, 0, ep.r, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#1e1b4b'; ctx.beginPath(); ctx.arc(2, -2, 1.8, 0, Math.PI * 2); ctx.arc(2, 2, 1.8, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#f5d0fe'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(0, 0, ep.r, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#1e1b4b'; ctx.beginPath(); ctx.arc(2, -1.8, 1.5, 0, Math.PI * 2); ctx.arc(2, 1.8, 1.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#f5d0fe'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, ep.r, 0, Math.PI * 2); ctx.stroke();
       } else {
         ctx.fillStyle = ep.color; ctx.beginPath(); ctx.arc(0, 0, ep.r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#fffbeb'; ctx.lineWidth = 1.4; ctx.stroke();
-        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(1.5, 0, ep.r * 0.42, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#fffbeb'; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(1.2, 0, ep.r * 0.38, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
     }
 
-    // 《凡人修仙傳》動畫風格爆發特效 (Celestial Sword Thunder, Falling Golden Seal, Ink Slashes & Forked Lightning!)
+    // Refined Burst Effects (Subdued Ink-Wash Elegance — Clean even under 60%+ CDR!)
+    const fxScaleA = state.effects.length > 16 ? 0.44 : 0.62;
     for (const fx of state.effects) {
       const a = Math.max(0, fx.life / fx.maxLife), inv = 1 - a;
-      ctx.save(); ctx.globalAlpha = a;
+      ctx.save(); ctx.globalAlpha = a * fxScaleA;
       if (fx.kind === 'arc') {
         ctx.translate(fx.x, fx.y); ctx.rotate(fx.ang);
-        const h = fx.spread * 0.5, oR = fx.r * (0.90 + inv * 0.18), iR = oR * 0.48;
-        // Bold luminous outer glow + ink outline + blazing white leading edge!
-        ctx.strokeStyle = fx.color + '77'; ctx.lineWidth = 16; ctx.lineCap = 'round';
+        const h = fx.spread * 0.5, oR = fx.r * (0.90 + inv * 0.14), iR = oR * 0.62;
+        ctx.strokeStyle = fx.color + '55'; ctx.lineWidth = 6.0; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.arc(0, 0, oR * 0.96, -h, h); ctx.stroke();
-        ctx.strokeStyle = 'rgba(15,23,42,0.58)'; ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.arc(0, 0, oR + 3, -h, h); ctx.stroke();
         ctx.beginPath(); ctx.arc(0, 0, oR, -h, h); ctx.arc(0, 0, iR, h, -h, true); ctx.closePath();
         const sg = ctx.createRadialGradient(0, 0, iR, 0, 0, oR);
-        sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.45, fx.color); sg.addColorStop(0.88, '#ffffff'); sg.addColorStop(1, '#ffffff');
+        sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.6, fx.color + 'aa'); sg.addColorStop(1, 'rgba(255,255,255,0.85)');
         ctx.fillStyle = sg; ctx.fill();
-        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3.8; ctx.beginPath(); ctx.arc(0, 0, oR * 0.95, -h * 0.92, h * 0.92); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, oR * 0.96, -h * 0.90, h * 0.90); ctx.stroke();
       } else if (fx.kind === 'pillar') {
-        // 萬劍天劫／辟邪神雷／天罡降雷：寬幅金紫神光柱＋巨型神劍虛影＋雙重鋸齒閃電！
-        const gr = ctx.createLinearGradient(fx.x, fx.y + 14, fx.x, fx.y - 310);
-        gr.addColorStop(0, fx.color); gr.addColorStop(0.55, fx.color + 'aa'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.fillStyle = gr; ctx.fillRect(fx.x - fx.r * 0.44, fx.y - 310, fx.r * 0.88, 324);
-        ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fillRect(fx.x - fx.r * 0.14, fx.y - 300, fx.r * 0.28, 312);
-        const dropY = fx.y - 45 - a * 115;
-        ctx.save(); ctx.translate(fx.x, dropY); ctx.scale(1.24, 1.24);
-        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = fx.color; ctx.lineWidth = 3.0;
-        ctx.beginPath(); ctx.moveTo(0, 56); ctx.lineTo(12, -35); ctx.lineTo(0, -48); ctx.lineTo(-12, -35); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = fx.color; ctx.fillRect(-22, -38, 44, 6); ctx.fillRect(-4, -58, 8, 20);
-        ctx.restore();
-        ctx.strokeStyle = fx.color; ctx.lineWidth = 6.0; ctx.beginPath(); ctx.moveTo(fx.x, fx.y - 280);
-        for (let seg = 1; seg <= 6; seg++) { const jx = fx.x + Math.sin(seg * 4.7 + fx.x) * (seg === 6 ? 0 : 20); ctx.lineTo(jx, fx.y - 280 + seg * 46); }
+        const gr = ctx.createLinearGradient(fx.x, fx.y + 10, fx.x, fx.y - 180);
+        gr.addColorStop(0, fx.color + '88'); gr.addColorStop(0.55, fx.color + '33'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = gr; ctx.fillRect(fx.x - fx.r * 0.24, fx.y - 180, fx.r * 0.48, 190);
+        ctx.strokeStyle = fx.color; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(fx.x, fx.y - 175);
+        for (let seg = 1; seg <= 5; seg++) { const jx = fx.x + Math.sin(seg * 4.7 + fx.x) * (seg === 5 ? 0 : 12); ctx.lineTo(jx, fx.y - 175 + seg * 35); }
         ctx.stroke();
-        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.8; ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1.2; ctx.stroke();
         ctx.save(); ctx.translate(fx.x, fx.y); ctx.scale(1, 0.54);
-        ctx.fillStyle = fx.color + '44'; ctx.beginPath(); ctx.arc(0, 0, fx.r * (0.45 + inv * 0.72), 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = fx.color; ctx.lineWidth = 4.5; ctx.stroke();
-        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(0, 0, fx.r * (0.28 + inv * 0.55), 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = fx.color; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(0, 0, fx.r * (0.45 + inv * 0.55), 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
       } else if (fx.kind === 'seal') {
-        const fallOffset = Math.pow(a, 1.8) * 95;
-        const hw = fx.r * 0.74;
-        ctx.save(); ctx.translate(fx.x, fx.y); ctx.scale(1, 0.58);
-        ctx.fillStyle = 'rgba(250,204,21,0.32)'; ctx.beginPath(); ctx.arc(0, 0, fx.r * (0.48 + inv * 0.72), 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 5.5; ctx.stroke();
+        const fallOffset = Math.pow(a, 1.8) * 65;
+        const hw = fx.r * 0.48;
+        ctx.save(); ctx.translate(fx.x, fx.y); ctx.scale(1, 0.56);
+        ctx.strokeStyle = 'rgba(254,240,138,0.8)'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(0, 0, fx.r * (0.48 + inv * 0.55), 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
         ctx.save(); ctx.translate(fx.x, fx.y - fallOffset);
-        ctx.fillStyle = 'rgba(234,179,8,0.62)'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4.2;
-        ctx.beginPath(); ctx.roundRect(-hw, -hw * 0.78, hw * 2, hw * 1.56, 10); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.6;
-        ctx.strokeRect(-hw * 0.78, -hw * 0.58, hw * 1.56, hw * 1.16);
-        ctx.fillStyle = '#ffffff'; ctx.font = `900 ${Math.max(24, Math.round(hw * 0.92))}px ${BRUSH_FONT}`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('印', 0, 2);
+        ctx.fillStyle = 'rgba(234,179,8,0.32)'; ctx.strokeStyle = 'rgba(254,240,138,0.85)'; ctx.lineWidth = 2.0;
+        ctx.beginPath(); ctx.roundRect(-hw, -hw * 0.74, hw * 2, hw * 1.48, 7); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.font = `900 ${Math.max(18, Math.round(hw * 0.78))}px ${BRUSH_FONT}`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('印', 0, 1);
         ctx.restore();
       } else if (fx.kind === 'spin') {
-        ctx.translate(fx.x, fx.y); ctx.rotate(inv * Math.PI * 3.0);
+        ctx.translate(fx.x, fx.y); ctx.rotate(inv * Math.PI * 2.6);
         for (let k = 0; k < 4; k++) {
           const sa = (k * Math.PI * 2) / 4;
-          ctx.strokeStyle = fx.color + '66'; ctx.lineWidth = 20; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, fx.r * 0.90, sa, sa + 1.2); ctx.stroke();
-          ctx.strokeStyle = fx.color; ctx.lineWidth = 9.5; ctx.beginPath(); ctx.arc(0, 0, fx.r * 0.87, sa, sa + 1.15); ctx.stroke();
-          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.arc(0, 0, fx.r * 0.92, sa + 0.12, sa + 1.0); ctx.stroke();
+          ctx.strokeStyle = fx.color + '44'; ctx.lineWidth = 7.0; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, fx.r * 0.88, sa, sa + 1.0); ctx.stroke();
+          ctx.strokeStyle = fx.color; ctx.lineWidth = 3.0; ctx.beginPath(); ctx.arc(0, 0, fx.r * 0.86, sa, sa + 0.95); ctx.stroke();
+          ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, fx.r * 0.90, sa + 0.1, sa + 0.8); ctx.stroke();
         }
       } else if (fx.kind === 'lightning') {
         const drawBolt = (col, lw) => {
@@ -10354,39 +10508,35 @@
           for (let i = 0; i < fx.pts.length - 1; i++) {
             const p0 = fx.pts[i], p1 = fx.pts[i + 1];
             if (i === 0) ctx.moveTo(p0.x, p0.y);
-            const mx = (p0.x + p1.x) / 2 + Math.sin(i * 7.3 + state.time * 40) * 15;
-            const my = (p0.y + p1.y) / 2 + Math.cos(i * 5.1 + state.time * 40) * 15;
+            const mx = (p0.x + p1.x) / 2 + Math.sin(i * 7.3 + state.time * 36) * 11;
+            const my = (p0.y + p1.y) / 2 + Math.cos(i * 5.1 + state.time * 36) * 11;
             ctx.lineTo(mx, my); ctx.lineTo(p1.x, p1.y);
           }
           ctx.stroke();
         };
-        const boltOuter = fx.color ? (fx.color + 'bb') : 'rgba(165,180,252,0.78)';
-        const boltMid = fx.color || '#e0e7ff';
-        drawBolt(boltOuter, 12);
-        drawBolt(boltMid, 5.5);
-        drawBolt('#ffffff', 2.4);
+        drawBolt(fx.color ? (fx.color + '77') : 'rgba(165,180,252,0.55)', 4.8);
+        drawBolt(fx.color || '#e0e7ff', 2.2);
+        drawBolt('rgba(255,255,255,0.9)', 1.1);
         for (const pt of fx.pts) {
-          ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(pt.x, pt.y, 7.0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2); ctx.fill();
         }
       } else {
-        const rr = fx.r * (0.28 + inv * 0.80);
-        ctx.fillStyle = fx.color + '2c'; ctx.beginPath(); ctx.arc(fx.x, fx.y, rr, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = fx.color + '88'; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(fx.x, fx.y, rr, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = fx.color; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.arc(fx.x, fx.y, rr, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.0; ctx.beginPath(); ctx.arc(fx.x, fx.y, rr * 0.88, 0, Math.PI * 2); ctx.stroke();
+        const rr = fx.r * (0.30 + inv * 0.72);
+        ctx.fillStyle = fx.color + '14'; ctx.beginPath(); ctx.arc(fx.x, fx.y, rr, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = fx.color + '66'; ctx.lineWidth = 3.8; ctx.beginPath(); ctx.arc(fx.x, fx.y, rr, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = fx.color; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(fx.x, fx.y, rr, 0, Math.PI * 2); ctx.stroke();
       }
       ctx.restore();
     }
 
-    // Additive Donghua Energy Sparks & Spirit Petals (粒子靈光火花)
+    // Subtle Energy Sparks (Capped & Restrained)
     if (state.particles && state.particles.length) {
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
       for (const pt of state.particles) {
         const al = Math.max(0, pt.life / pt.maxLife);
-        ctx.globalAlpha = al * 0.9;
+        ctx.globalAlpha = al * 0.52;
         ctx.fillStyle = pt.color;
-        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r * (0.4 + al * 0.6), 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r * (0.4 + al * 0.55), 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
     }
@@ -10394,7 +10544,7 @@
     for (const f of state.floatTexts) {
       ctx.save(); ctx.globalAlpha = Math.min(1, f.life / (f.maxLife * 0.45));
       ctx.font = `900 ${f.size}px ${CALLIG_FONT}`; ctx.textAlign = 'center';
-      ctx.strokeStyle = 'rgba(0,0,0,0.82)'; ctx.lineWidth = 2.6;
+      ctx.strokeStyle = 'rgba(0,0,0,0.72)'; ctx.lineWidth = 1.8;
       ctx.strokeText(f.text, f.x, f.y); ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y); ctx.restore();
     }
     ctx.restore();
@@ -10413,9 +10563,10 @@
     const vig = ctx.createRadialGradient(viewW / 2, viewH / 2, Math.min(viewW, viewH) * 0.32, viewW / 2, viewH / 2, Math.max(viewW, viewH) * 0.72);
     vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, th.vig); ctx.fillStyle = vig; ctx.fillRect(0, 0, viewW, viewH);
 
-    // Off-Screen Valuable Drop & Active Event Directional Guide Arrows!
+    // Off-Screen Valuable Drop, Boss/Mini-Boss & Active Event Directional Guide Arrows!
     const hasEventTarget = !!(state.activeEvent && ['spring','chest','altar','goblin','pillars','bounty','merchant'].includes(state.activeEvent.kind));
-    if ((state.pickups && state.pickups.length) || hasEventTarget) {
+    const hasMajorEnemy = !!(state.enemies && state.enemies.some(e => !e.dead && (e.isBoss || e.isMiniBoss || e.isNemesis)));
+    if ((state.pickups && state.pickups.length) || hasEventTarget || hasMajorEnemy) {
       const arrows = [];
       const isMobView = viewW < 640;
       const padL = 32, padR = viewW - 32;
@@ -10427,6 +10578,14 @@
         if (sx >= 24 && sx <= viewW - 24 && sy >= 74 && sy <= viewH - 64) return;
         arrows.push({ sx, sy, dx: sx - cx, dy: sy - cy, dist: Math.hypot(tx - p.x, ty - p.y), color, icon, prio, pulse: true });
       };
+      if (hasMajorEnemy) {
+        for (const e of state.enemies) {
+          if (e.dead) continue;
+          if (e.isBoss) pushEventArrow(e.x, e.y, '#ef4444', e.isHuman ? '⚔️' : '👹', 12.0);
+          else if (e.isNemesis) pushEventArrow(e.x, e.y, '#f43f5e', '🩸', 11.2);
+          else if (e.isMiniBoss) pushEventArrow(e.x, e.y, '#c084fc', '⚜️', 10.2);
+        }
+      }
       if (state.activeEvent) {
         const ev = state.activeEvent;
         if (ev.kind === 'spring') pushEventArrow(ev.x, ev.y, '#2dd4bf', '🌿', 10.5);
@@ -10510,13 +10669,13 @@
   // =========================================================================
   let selectedBagUid = null, selectedEquipSlot = null, bagFilter = 'all', treasureFilter = 'all';
 
-  function closeAllModals() {
+  function closeAllModals(runPending = true) {
     ['stageOverlay','bagOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','compareOverlay'].forEach(id => document.getElementById(id).classList.add('hidden'));
     pendingDowngradeUid = null;
     socketPickerCtx = null;
     compareBagUid = null;
     activeModal = null;
-    if (scene === 'combat' && state) processPendingModals();
+    if (runPending && scene === 'combat' && state) processPendingModals();
   }
 
   let wipeConfirmArmed = false;
@@ -10718,7 +10877,7 @@
       closeAllModals(); renderHudAvatar(); updateHud(1);
       showZoneToast(`📥 已從【${sourceLabel}】載入存檔！`, `永久境界 Lv.${saveData.char.level}、裝備與法寶已全部還原！`);
     } else {
-      renderSaveModal(`✅ 已成功從【${sourceLabel}】還原存檔！點擊「踏入天南坊市」即可接續修仙！`);
+      renderSaveModal(`✅ 已成功從【${sourceLabel}】還原存檔！點擊「踏入黃楓谷仙坊」即可接續修仙！`);
     }
   }
 
@@ -10836,7 +10995,7 @@
         <div class="space-y-0.5 sm:space-y-1">
           <div class="flex items-center justify-between gap-1 text-[10px]">
             <span class="font-bold px-1.5 py-0.5 rounded bg-black/40" style="color:${sectObj ? sectObj.color : '#fde047'}">${sectObj ? `${sectObj.icon} ${sectObj.name}` : '✨ 全門派至寶'}</span>
-            <span class="font-mono font-black ${owned ? 'text-[#fde047]' : 'text-[#64748b]'}">${owned ? '✨ 已持有（唯一）' : '🔒 未獲得 (0.001%)'}</span>
+            <span class="font-mono font-black ${owned ? 'text-[#fde047]' : 'text-[#64748b]'}">${owned ? '✨ 已持有（唯一）' : '🔒 尚未獲得'}</span>
           </div>
           <div class="font-black text-xs sm:text-sm ${owned ? 'text-[#fef3c7]' : 'text-[#94a3b8]'}">${tr.icon} ${tr.name}</div>
           <div class="text-[10.5px] sm:text-[11px] ${owned ? 'text-[#e9d5ff]' : 'text-[#64748b]'} leading-snug">${tr.desc}</div>
@@ -10846,7 +11005,7 @@
             ? `<button class="xian-btn xian-btn-crimson py-1 sm:py-1.5 text-[11px] sm:text-xs w-full">卸下溫養</button>`
             : owned
               ? `<button class="xian-btn xian-btn-gold py-1 sm:py-1.5 text-[11px] sm:text-xs w-full" ${chk.ok ? '' : 'disabled'}>${chk.ok ? '✨ 祭煉溫養' : chk.reason}</button>`
-              : `<div class="text-[10px] text-center py-0.5 sm:py-1 rounded bg-black/30 text-[#94a3b8]">全敵 0.001% 不重複爆出</div>`}
+              : `<div class="text-[10px] text-center py-0.5 sm:py-1 rounded bg-black/30 text-[#94a3b8]">擊殺妖獸機緣不重複爆出</div>`}
         </div>`;
       const btn = card.querySelector('button');
       if (btn) btn.onclick = () => isEq ? unequipTreasure(tr.id) : equipTreasure(tr.id);
@@ -11021,12 +11180,9 @@
     const dropMinLv = Math.max(1, curLv - 10), dropMaxLv = Math.min(MAX_LEVEL, curLv + 10);
     slice.forEach(stg => {
       const lock = getStageLockState(stg, ch), clr = saveData.clearedStages.includes(stg.id);
-      const mobTbl = getStageRarityTable('mob', stg.id);
-      const rarePlusPct = Math.round(((mobTbl.find(x => x[0] === 'rare')?.[1] || 0) + (mobTbl.find(x => x[0] === 'legendary')?.[1] || 0)) * 100);
       const bossCore = CORE_MAP[`boss_${stg.id}`];
       const stageCores = [...stg.mobs.map(mk => CORE_MAP[mk]), bossCore].filter(Boolean);
       const hasMySectCore = !!(ch && ch.sectId && stageCores.some(mc => mc.sects && mc.sects.includes(ch.sectId)));
-      const sock2Bonus = Math.round(((stg.id - 1) / 19) * 15);
       const row = document.createElement('div');
       row.className = `rounded-xl border-2 ${mob ? 'p-2 gap-1.5' : 'p-3 gap-2'} flex flex-col sm:flex-row sm:items-center justify-between ${lock.ok ? 'bg-[#1a2433] border-[#8a703e]' : 'bg-[#141a24]/70 border-[#334155] opacity-60'}`;
       const mobTags = stg.mobs.map(mk => {
@@ -11049,7 +11205,6 @@
             <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#0f766e] text-white">${stg.code}</span>
             ${reqPill}
             <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#292110] text-[#fde047]">裝Lv.${dropMinLv}~${dropMaxLv}</span>
-            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#1c2333] text-[#facc15] border border-[#854d0e]">珍+${rarePlusPct}%${sock2Bonus > 0 ? `·雙孔+${sock2Bonus}%` : ''}</span>
             ${hasMySectCore ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#0c2d48] text-[#7dd3fc] border border-[#38bdf8]">💠本宗魔核</span>' : ''}
             ${clr ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#16a34a] text-white">✓</span>' : ''}
           </div>
@@ -11976,7 +12131,7 @@
     const have = saveData.petTickets || 0;
     if (have < count) {
       sfx.hurt();
-      showZoneToast('🎟️ 召靈券不足', `需 ${count} 張（現有 ${have} 張），打怪 0.01% 掉落`);
+      showZoneToast('🎟️ 召靈券不足', `需 ${count} 張（現有 ${have} 張），擊殺妖獸有機緣獲得`);
       return;
     }
     saveData.petTickets -= count;
@@ -12683,7 +12838,9 @@
     closeAllModals();
     ['titleOverlay','endOverlay','levelUpOverlay','breakthroughOverlay','eventChoiceOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     ['postBossActionBar','hudEventStrip'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
-    scene = 'town'; activeModal = null; state = null; townPlayer = { x: 0, y: 115, dir: 1, walkPhase: 0 };
+    scene = 'town'; activeModal = null; state = null; townPlayer = { x: -22, y: 16, dir: 1, walkPhase: 0 };
+    if (zoneToastTimer) { clearTimeout(zoneToastTimer); zoneToastTimer = null; }
+    const ztc = document.getElementById('zoneToastContainer'); if (ztc) ztc.innerHTML = '';
     document.getElementById('hudLayer').classList.remove('hidden');
     document.getElementById('townTopBanner').classList.remove('hidden');
     document.getElementById('townBottomBar').classList.remove('hidden');
@@ -12734,7 +12891,7 @@
   function returnToTown() {
     if (!state) return; syncPlayerToSave(true);
     const unidCnt = state.lootedThisRun.filter(x => !x.identified).length;
-    enterTown('🌀 已捏碎傳送符返回天南坊市！', `帶回 ${state.stonesEarned.toLocaleString()} 靈石與 ${state.lootedThisRun.length} 件裝備（${unidCnt} 件待鑑定）！`);
+    enterTown('🌀 已捏碎傳送符返回黃楓谷仙坊！', `帶回 ${state.stonesEarned.toLocaleString()} 靈石與 ${state.lootedThisRun.length} 件裝備（${unidCnt} 件待鑑定）！`);
   }
 
   function renderPauseSkills() {
@@ -12777,6 +12934,8 @@
   }
 
   function openEndModal(win) {
+    if (state) state.endOpened = true;
+    const pb = document.getElementById('postBossActionBar'); if (pb) pb.classList.add('hidden');
     activeModal = 'end'; syncPlayerToSave(true);
     const p = state.player, stg = state.stage, isTrial = !!(state.isTrial && state.trial), tr = isTrial ? state.trial : null;
     const nxt = isTrial ? null : STAGES[stg.id], mob = isMobUI();
