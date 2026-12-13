@@ -725,6 +725,7 @@
   .border-\[\#f97316\]\/60 { border-color: rgba(249, 115, 22, 0.6); }
   .border-\[\#facc15\] { border-color: #facc15; }
   .text-\[\#fef08a\] { color: #fef08a; }
+  .text-\[\#fdba74\] { color: #fdba74; }
   .max-w-\[110px\] { max-width: 110px; }
   .min-h-\[54px\] { min-height: 54px; }
   .min-h-\[150px\] { min-height: 150px; }
@@ -1674,7 +1675,7 @@
   // =========================================================================
   // req: 'realm' (unlocked by minTier 0..4) OR sectId ('sword'|'blade'|'artifact'|'talisman'|'spirit'|'ghost')
   const SKILLS = {
-    // ==================== 凡人境 (Tier 0, Lv.1+ — 21 招: 9 主動 + 12 心法) ====================
+    // ==================== 凡人境 (Tier 0, Lv.1+ — 29 招: 9 物理主動 + 6 法術主動 + 14 心法) ====================
     mortal_slash:       { id:'mortal_slash',       name:'凡鐵斬',       icon:'🗡️', color:'#cbd5e1', type:'active',  cat:'melee',  req:'realm',    minTier:0, maxLv:6, cd:1.00, dmg:19,  scale:0.18, desc:'穩健實用的凡俗劍招，朝前方劈出鐵劍弧光；Lv.4 劍氣微芒 +10 劍距' },
     throwing_dart:      { id:'throwing_dart',      name:'羅煙暗鏢',     icon:'🎯', color:'#94a3b8', type:'active',  cat:'ranged', req:'realm',    minTier:0, maxLv:6, cd:1.35, dmg:15,  scale:0.17, learnable:true, desc:'七玄門暗器絕活，連擲 1～3 枚疾速鐵鏢點殺敵人' },
     iron_sweep:         { id:'iron_sweep',         name:'象甲掃腿',     icon:'🌀', color:'#a8a29e', type:'active',  cat:'melee',  req:'realm',    minTier:0, maxLv:6, cd:2.05, dmg:21,  scale:0.17, learnable:true, desc:'運起象甲勁力橫掃周身小範圍，擊退撲近的妖狼與山賊' },
@@ -1684,10 +1685,19 @@
     pear_needles:       { id:'pear_needles',       name:'暴雨梨花針',   icon:'🌧️', color:'#cbd5e1', type:'active',  cat:'ranged', req:'realm',    minTier:0, maxLv:6, cd:1.60, dmg:13,  scale:0.16, learnable:true, desc:'暗器機關齊發扇形銀針雨，同時壓制前方多名敵人', castCfg:{ arch:'proj', pKind:'needle', cnt:3, cntPer:3, spread:0.16, spd:520, pr:5, pierce:1, life:0.85 } },
     silk_whip:          { id:'silk_whip',          name:'金絲纏腕',     icon:'🪢', color:'#facc15', type:'active',  cat:'melee',  req:'realm',    minTier:0, maxLv:6, cd:1.95, dmg:18,  scale:0.16, learnable:true, desc:'揮出玄鐵金絲在 2～4 名敵人間彈甩抽擊並施加緩速', castCfg:{ arch:'chain', jumps:2, jumpsPer:2, range:185, slow:1.2, col:'#fde047' } },
     mountain_fist:      { id:'mountain_fist',      name:'開山裂石拳',   icon:'👊', color:'#fdba74', type:'active',  cat:'melee',  req:'realm',    minTier:0, maxLv:6, cd:2.20, dmg:22,  scale:0.17, learnable:true, desc:'重拳砸地激起土黃勁氣環，震暈並擊飛身周敵人', castCfg:{ arch:'radial', fxKind:'ring', r:66, rPer:4, kb:165, stun:0.45 } },
+    // 凡人境初階法術主動 (6 招 — 與物理平衡，神手谷藥毒、墨府符咒與微弱靈火！)
+    ember_spark:        { id:'ember_spark',        name:'引火彈',       icon:'🔥', color:'#fb923c', type:'active',  cat:'magic',  req:'realm',    minTier:0, maxLv:6, cd:1.45, dmg:17,  scale:0.17, learnable:true, desc:'擲出丹火靈丸，命中目標後爆裂出小範圍赤焰灼傷敵群', castCfg:{ arch:'proj', pKind:'fire_orb', cnt:1, cntPer:3, spd:430, pr:7.5, pierce:1, life:1.05, explodeR:42 } },
+    ink_talisman:       { id:'ink_talisman',       name:'朱砂驅邪符',   icon:'📜', color:'#facc15', type:'active',  cat:'magic',  req:'realm',    minTier:0, maxLv:6, cd:1.30, dmg:13,  scale:0.16, learnable:true, desc:'揚手飛出追蹤妖邪的朱砂靈符，連發點殺周圍敵人', castCfg:{ arch:'proj', pKind:'needle', cnt:2, cntPer:3, spread:0.18, spd:480, pr:6, pierce:1, life:1.0, homing:true } },
+    frost_breath:       { id:'frost_breath',       name:'寒露凝霜術',   icon:'❄️', color:'#7dd3fc', type:'active',  cat:'magic',  req:'realm',    minTier:0, maxLv:6, cd:1.75, dmg:19,  scale:0.16, learnable:true, desc:'催動微弱寒氣向扇形範圍席捲冰霜，傷敵並附帶減速', castCfg:{ arch:'arc', r:70, rPer:4, spread:1.40, kb:95, slow:1.1 } },
+    spirit_pulse:       { id:'spirit_pulse',       name:'微靈震波',     icon:'💠', color:'#5eead4', type:'active',  cat:'magic',  req:'realm',    minTier:0, maxLv:6, cd:2.10, dmg:20,  scale:0.17, learnable:true, desc:'引動體內初生靈力向外震盪清輝環波，震退並微暈周身敵人', castCfg:{ arch:'radial', fxKind:'ring', r:66, rPer:4, kb:150, stun:0.35 } },
+    herb_miasma:        { id:'herb_miasma',        name:'百草毒霧',     icon:'🧪', color:'#4ade80', type:'active',  cat:'magic',  req:'realm',    minTier:0, maxLv:6, cd:2.55, dmg:11,  scale:0.16, learnable:true, desc:'神手谷藥理煉製的碧綠藥霧，在敵群腳下持續腐蝕並緩速', castCfg:{ arch:'zone', zKind:'poison', cnt:1, cntPer:4, r:54, rPer:4, dur:2.4 } },
+    spark_chain:        { id:'spark_chain',        name:'靜電靈弧',     icon:'⚡', color:'#38bdf8', type:'active',  cat:'magic',  req:'realm',    minTier:0, maxLv:6, cd:1.85, dmg:17,  scale:0.16, learnable:true, desc:'喚出青藍微雷在 2～4 名敵人間連續彈跳電擊', castCfg:{ arch:'chain', jumps:2, jumpsPer:2, range:185, col:'#7dd3fc' } },
     mortal_breath:      { id:'mortal_breath',      name:'吐納養氣',     icon:'🌿', color:'#4ade80', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ hpFlat:16, regen:1 },                     desc:'每級：最大氣血 +16、每秒回復氣血 +1' },
     cloud_step:         { id:'cloud_step',         name:'羅煙步法',     icon:'👟', color:'#94a3b8', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ speedPct:0.03, pickup:0.16 },             desc:'每級：移動速度 +3%、拾取範圍 +16%' },
     elephant_skin:      { id:'elephant_skin',      name:'象甲功',       icon:'🧱', color:'#78716c', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ armor:2, dmgReduce:0.01 },                desc:'每級：護體防禦 +2、最終減傷 +1%' },
     martial_focus:      { id:'martial_focus',      name:'江湖搏殺術',   icon:'💢', color:'#f87171', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ meleePct:0.03, critRate:0.01 },           desc:'每級：近戰傷害 +3%、暴擊率 +1%' },
+    spirit_root_sense:  { id:'spirit_root_sense',  name:'靈根初覺',     icon:'🔮', color:'#a78bfa', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ magicPct:0.03, critRate:0.01 },           desc:'每級：法術傷害 +3%、暴擊率 +1%' },
+    ink_rune_focus:     { id:'ink_rune_focus',     name:'符墨心神',     icon:'🖌️', color:'#38bdf8', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ magicPct:0.02, aoePct:0.02, cdr:0.01 },   desc:'每級：法術傷害 +2%、範圍 +2%、冷卻 -1%' },
     seven_mysteries_body:{ id:'seven_mysteries_body',name:'七玄煉體訣', icon:'🏋️', color:'#94a3b8', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ hpFlat:14, armor:2 },                     desc:'每級：最大氣血 +14、護體防禦 +2' },
     iron_will:          { id:'iron_will',          name:'武者鐵志',     icon:'🪨', color:'#a8a29e', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ dmgReduce:0.01, regen:1 },                desc:'每級：最終減傷 +1%、每秒回血 +1' },
     swift_foot:         { id:'swift_foot',         name:'輕功草上飛',   icon:'🍃', color:'#6ee7b7', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ speedPct:0.03, dodge:0.01 },              desc:'每級：移動速度 +3%、閃避率 +1%' },
@@ -1697,7 +1707,7 @@
     merchant_eye:       { id:'merchant_eye',       name:'墨府鑑寶術',   icon:'💰', color:'#facc15', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ stonePct:0.04, dropPct:0.03 },            desc:'每級：靈石 +4%、掉寶氣運 +3%' },
     martial_reflex:     { id:'martial_reflex',     name:'見招拆招',     icon:'🥋', color:'#7dd3fc', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ cdr:0.01, dodge:0.01, speedPct:0.01 },    desc:'每級：冷卻 -1%、閃避 +1%、移速 +1%' },
 
-    // ==================== 煉氣期 (Tier 1, Lv.10+ — 21 招: 10 主動 + 11 心法) ====================
+    // ==================== 煉氣期 (Tier 1, Lv.10+ — 28 招: 11 法術主動 + 6 物理主動 + 11 心法) ====================
     qi_needles:         { id:'qi_needles',         name:'青元飛針',     icon:'✨', color:'#5eead4', type:'active',  cat:'magic',  req:'realm',    minTier:1, maxLv:8, cd:1.15, dmg:26,  scale:0.18, desc:'煉氣期標誌法術，射出自動追蹤敵人的青玉靈氣飛針' },
     fire_orb:           { id:'fire_orb',           name:'基礎火彈術',   icon:'🔥', color:'#fb923c', type:'active',  cat:'magic',  req:'realm',    minTier:1, maxLv:8, cd:1.75, dmg:34,  scale:0.18, learnable:true, desc:'修仙界最經典的低階火法，命中後於小範圍爆裂灼傷敵群' },
     wind_blade:         { id:'wind_blade',         name:'青風刃術',     icon:'🍃', color:'#34d399', type:'active',  cat:'magic',  req:'realm',    minTier:1, maxLv:8, cd:1.30, dmg:28,  scale:0.18, learnable:true, desc:'揮出高速穿透的青色風刃，成排切割敵陣' },
@@ -1706,7 +1716,14 @@
     water_arrows:       { id:'water_arrows',       name:'寒水箭連射',   icon:'💧', color:'#38bdf8', type:'active',  cat:'magic',  req:'realm',    minTier:1, maxLv:8, cd:1.35, dmg:23,  scale:0.17, learnable:true, desc:'凝水成箭自動追蹤敵人並附帶水寒減速效果', castCfg:{ arch:'proj', pKind:'needle', cnt:2, cntPer:3, spread:0.14, spd:490, pr:6.5, pierce:1, life:1.1, homing:true, slow:1.3 } },
     earth_spikes:       { id:'earth_spikes',       name:'厚土地刺術',   icon:'🪨', color:'#d97706', type:'active',  cat:'magic',  req:'realm',    minTier:1, maxLv:8, cd:2.35, dmg:34,  scale:0.18, learnable:true, desc:'於敵群腳下突起岩刺貫穿爆裂，造成短暫震暈', castCfg:{ arch:'pillar', cnt:2, cntPer:3, r:52, rPer:3, stun:0.5 } },
     fire_serpent:       { id:'fire_serpent',       name:'赤焰火蛇術',   icon:'🐍', color:'#f97316', type:'active',  cat:'magic',  req:'realm',    minTier:1, maxLv:8, cd:1.90, dmg:31,  scale:0.18, learnable:true, desc:'放出追蹤敵人的靈動火蛇，撲中後引爆熾焰火圈', castCfg:{ arch:'proj', pKind:'fire_orb', cnt:1, cntPer:4, spd:390, pr:8.5, pierce:1, life:1.25, homing:true, explodeR:52 } },
+    palm_thunder:       { id:'palm_thunder',       name:'掌心雷訣',     icon:'⚡', color:'#fde047', type:'active',  cat:'magic',  req:'realm',    minTier:1, maxLv:8, cd:2.15, dmg:33,  scale:0.18, learnable:true, desc:'煉氣高階雷法！鎖定敵群轟落青紫掌心雷柱並附帶麻痺震暈', castCfg:{ arch:'pillar', cnt:2, cntPer:3, r:50, rPer:3, stun:0.45 } },
+    azure_flame_ring:   { id:'azure_flame_ring',   name:'青蓮靈火環',   icon:'🪷', color:'#2dd4bf', type:'active',  cat:'magic',  req:'realm',    minTier:1, maxLv:8, cd:2.20, dmg:28,  scale:0.18, learnable:true, desc:'周身綻放一圈熾熱青蓮靈焰，灼燒並震開撲近的妖潮', castCfg:{ arch:'radial', fxKind:'ring', r:82, rPer:5, kb:130 } },
     gold_slash:         { id:'gold_slash',         name:'庚金斬氣',     icon:'✨', color:'#facc15', type:'active',  cat:'ranged', req:'realm',    minTier:1, maxLv:8, cd:1.55, dmg:29,  scale:0.18, learnable:true, desc:'凝聚金靈氣斬出鋒銳月牙氣刃，穿透多排妖獸', castCfg:{ arch:'proj', pKind:'wind', cnt:1, cntPer:4, spread:0.18, spd:540, pr:12, pierce:3, life:1.0 } },
+    qi_saber_arc:       { id:'qi_saber_arc',       name:'靈罡破空斬',   icon:'⚔️', color:'#f87171', type:'active',  cat:'melee',  req:'realm',    minTier:1, maxLv:8, cd:1.35, dmg:30,  scale:0.18, learnable:true, desc:'以靈氣灌注兵刃劈出寬幅破空罡弧，橫掃前方敵群', castCfg:{ arch:'arc', r:78, rPer:4, spread:1.35, kb:115 } },
+    flying_needle_qi:   { id:'flying_needle_qi',   name:'御氣銀針',     icon:'🪡', color:'#e2e8f0', type:'active',  cat:'ranged', req:'realm',    minTier:1, maxLv:8, cd:1.40, dmg:21,  scale:0.17, learnable:true, desc:'以神識御使數枚淬靈銀針扇形齊射，高速穿透前排敵軍', castCfg:{ arch:'proj', pKind:'needle', cnt:3, cntPer:3, spread:0.15, spd:540, pr:6, pierce:2, life:0.95 } },
+    crushing_palm_qi:   { id:'crushing_palm_qi',   name:'撼山靈掌',     icon:'🖐️', color:'#fb923c', type:'active',  cat:'melee',  req:'realm',    minTier:1, maxLv:8, cd:2.15, dmg:34,  scale:0.18, learnable:true, desc:'靈氣化作巨掌拍擊地面，引發強震波擊飛並暈眩周圍敵人', castCfg:{ arch:'radial', fxKind:'ring', r:76, rPer:5, kb:180, stun:0.55 } },
+    whirl_blade_qi:     { id:'whirl_blade_qi',     name:'旋風罡刃',     icon:'🌀', color:'#cbd5e1', type:'active',  cat:'melee',  req:'realm',    minTier:1, maxLv:8, cd:1.85, dmg:29,  scale:0.18, learnable:true, desc:'運轉真元揮舞周身旋轉罡刃，360° 割裂並逼退貼身妖獸', castCfg:{ arch:'radial', fxKind:'spin', r:84, rPer:5, kb:125 } },
+    pierce_arrow_qi:    { id:'pierce_arrow_qi',    name:'破甲靈矢',     icon:'🏹', color:'#fde047', type:'active',  cat:'ranged', req:'realm',    minTier:1, maxLv:8, cd:1.50, dmg:31,  scale:0.18, learnable:true, desc:'以靈力凝成追蹤破甲箭矢，連續貫穿多名強敵', castCfg:{ arch:'proj', pKind:'dart', cnt:2, cntPer:3, spread:0.14, spd:560, pr:7, pierce:4, life:1.05, homing:true } },
     ice_shards:         { id:'ice_shards',         name:'玄冰錐雨',     icon:'🧊', color:'#7dd3fc', type:'active',  cat:'magic',  req:'realm',    minTier:1, maxLv:8, cd:1.65, dmg:25,  scale:0.17, learnable:true, desc:'扇形激射數枚晶瑩冰錐，穿透並冰緩前方目標', castCfg:{ arch:'proj', pKind:'feather', cnt:3, cntPer:3, spread:0.15, spd:510, pr:7, pierce:2, life:1.0, freeze:0.65 } },
     qi_focus:           { id:'qi_focus',           name:'引氣入體',     icon:'💧', color:'#5eead4', type:'passive', req:'realm',    minTier:1, maxLv:8, bonuses:{ atkPct:0.03, expPct:0.04 },               desc:'每級：全神通傷害 +3%、獲得修為經驗 +4%' },
     spirit_eye:         { id:'spirit_eye',         name:'靈目術',       icon:'👁️', color:'#38bdf8', type:'passive', req:'realm',    minTier:1, maxLv:8, bonuses:{ critRate:0.02, dropPct:0.04 },            desc:'每級：暴擊率 +2%、裝備掉寶率 +4%' },
@@ -1909,12 +1926,12 @@
     set:       { id:'set',       name:'仙門套裝', color:'#4ade80', css:'rar-set',       affixMin:3, affixMax:4, mult:1.85, needId:true,  idBase:240, sellBase:320, beam:'#22c55e' },
   };
 
-  // Option 2: Stage-Scaled Rarity Weights (Yellow+ [rare/legendary/set] halved across all sources; 0% Set on normal mobs!)
+  // Option 2: Stage-Scaled Rarity Weights (Yellow+ halved; Gamble legendary+ halved again!)
   const LOOT_RARITY_TABLES = {
     mob:    [['common', 0.68], ['magic', 0.28], ['rare', 0.035], ['legendary', 0.005]],
     mini:   [['magic', 0.71], ['rare', 0.16], ['legendary', 0.075], ['set', 0.055]],
     boss:   [['magic', 0.50], ['rare', 0.24], ['legendary', 0.15], ['set', 0.11]],
-    gamble: [['common', 0.779], ['magic', 0.200], ['rare', 0.014], ['legendary', 0.005], ['set', 0.002]],
+    gamble: [['common', 0.7825], ['magic', 0.200], ['rare', 0.014], ['legendary', 0.0025], ['set', 0.001]],
   };
   function getStageRarityTable(source = 'mob', stageId = 1) {
     if (source === 'gamble') return LOOT_RARITY_TABLES.gamble;
@@ -1927,11 +1944,14 @@
     }
     return [['common', 0.68 - 0.14 * t], ['magic', 0.28 + 0.08 * t], ['rare', 0.035 + 0.045 * t], ['legendary', 0.005 + 0.015 * t]];
   }
-  function rollLootRarity(source = 'mob', stageId = 1) {
+  function rollLootRarity(source = 'mob', stageId = 1, playerLv = null) {
+    const pLv = playerLv != null ? playerLv : ((saveData && saveData.char && saveData.char.level) || 1);
     const tbl = getStageRarityTable(source, stageId);
-    let r = Math.random();
-    for (const [rar, w] of tbl) { r -= w; if (r <= 0) return rar; }
-    return tbl[tbl.length - 1][0];
+    let r = Math.random(), rolled = tbl[tbl.length - 1][0];
+    for (const [rar, w] of tbl) { r -= w; if (r <= 0) { rolled = rar; break; } }
+    // Lv.20 Gate: Green Set gear never drops before character Lv.20 (downgraded to Yellow Rare!)
+    if (pLv < 20 && rolled === 'set') return 'rare';
+    return rolled;
   }
   // Drop item level scales strictly to Player's Current Level ±10 (clamped 1..100)!
   function rollDropItemLevel(playerLv, source = 'mob') {
@@ -2003,11 +2023,143 @@
     { id:'leg_dash',    name:'縮地秘紋', desc:'縮地衝刺冷卻縮短 35%，閃避更加從容' },
   ];
 
+  // 90 Pre-30 Universal Legendaries (15 per slot x 6 slots — Physical, Magic & Hybrid; usable before Lv.30 with NO sect!)
+  // Mildly stronger than Yellow Rare (1.72x vs 1.55x) and gracefully below Lv.30+ Endgame Sect Legendaries (1.95x + legPower)!
+  const PRE30_LEGENDARIES = {
+    weapon: [
+      // 7 Physical
+      { name:'七玄精鋼劍',   icon:'🗡️', kind:'phys',   bk:'meleePct',  bv:0.06, tag:'七玄鍛鋒' },
+      { name:'野狼斷月刀',   icon:'🔪', kind:'phys',   bk:'meleePct',  bv:0.07, tag:'狂刀破甲' },
+      { name:'神手碎金匕',   icon:'🗡️', kind:'phys',   bk:'critRate',  bv:0.04, tag:'疾刺要害' },
+      { name:'玄鐵重脊刃',   icon:'⚔️', kind:'phys',   bk:'atkPct',    bv:0.06, tag:'沉鋒猛劈' },
+      { name:'羅煙疾星弩',   icon:'🏹', kind:'phys',   bk:'rangedPct', bv:0.06, tag:'連珠暗箭' },
+      { name:'墨府金絲刺',   icon:'📍', kind:'phys',   bk:'rangedPct', bv:0.07, tag:'貫穿銀芒' },
+      { name:'百鍛虎煞戟',   icon:'🔱', kind:'phys',   bk:'critMult',  bv:0.10, tag:'裂甲重擊' },
+      // 7 Magic
+      { name:'青竹初靈杖',   icon:'🪄', kind:'magic',  bk:'magicPct',  bv:0.06, tag:'聚氣引靈' },
+      { name:'赤火珠法尺',   icon:'🔥', kind:'magic',  bk:'magicPct',  bv:0.07, tag:'赤焰灼流' },
+      { name:'太南寒玉扇',   icon:'🪭', kind:'magic',  bk:'cdr',       bv:0.04, tag:'清風催咒' },
+      { name:'長春木靈拂',   icon:'🌿', kind:'magic',  bk:'aoePct',    bv:0.06, tag:'生息廣域' },
+      { name:'玄冰凝露劍',   icon:'❄️', kind:'magic',  bk:'magicPct',  bv:0.06, tag:'寒霜侵骨' },
+      { name:'朱砂古符筆',   icon:'🖌️', kind:'magic',  bk:'critRate',  bv:0.04, tag:'靈墨破煞' },
+      { name:'紫電銅鈴杖',   icon:'⚡', kind:'magic',  bk:'aoePct',    bv:0.07, tag:'微雷擴散' },
+      // 1 Hybrid
+      { name:'神手谷靈鐵刃', icon:'⚔️', kind:'hybrid', bk:'bossPct',   bv:0.07, tag:'凡煉皆宜' },
+    ],
+    armor: [
+      // 7 Physical
+      { name:'象甲玄鐵衣',   icon:'🥋', kind:'phys',   bk:'armor',     bv:5,    tag:'銅皮鐵骨' },
+      { name:'黑鬃妖皮鎧',   icon:'🛡️', kind:'phys',   bk:'hpFlat',    bv:34,   tag:'厚皮護軀' },
+      { name:'七玄護心戰袍', icon:'🥋', kind:'phys',   bk:'meleePct',  bv:0.05, tag:'貼身搏殺' },
+      { name:'鐵傀殘鋼甲',   icon:'🛡️', kind:'phys',   bk:'dmgReduce', bv:0.03, tag:'玄鋼御傷' },
+      { name:'獵狼輕韌甲',   icon:'🥋', kind:'phys',   bk:'rangedPct', bv:0.05, tag:'林間獵手' },
+      { name:'山嶽玄石袍',   icon:'🥋', kind:'phys',   bk:'hpPct',     bv:0.06, tag:'穩如磐石' },
+      { name:'驚蛟夜行勁裝', icon:'🥋', kind:'phys',   bk:'dodge',     bv:0.03, tag:'潛影閃身' },
+      // 7 Magic
+      { name:'長春青葉道袍', icon:'👘', kind:'magic',  bk:'regen',     bv:3,    tag:'木靈生機' },
+      { name:'太南靈絲法衣', icon:'👘', kind:'magic',  bk:'magicPct',  bv:0.06, tag:'靈紋增法' },
+      { name:'百草藥香衫',   icon:'👘', kind:'magic',  bk:'hpPct',     bv:0.06, tag:'丹香養脈' },
+      { name:'流雲納氣袍',   icon:'👘', kind:'magic',  bk:'cdr',       bv:0.03, tag:'氣海回流' },
+      { name:'寒潭冰蠶法衣', icon:'👘', kind:'magic',  bk:'dmgReduce', bv:0.03, tag:'寒罩護體' },
+      { name:'赤炎紋綢袍',   icon:'👘', kind:'magic',  bk:'aoePct',    bv:0.06, tag:'炎浪擴張' },
+      { name:'墨府聚靈青衫', icon:'👘', kind:'magic',  bk:'magicPct',  bv:0.05, tag:'初探仙途' },
+      // 1 Hybrid
+      { name:'青牛鎮吉星衣', icon:'👘', kind:'hybrid', bk:'dropPct',   bv:0.07, tag:'福緣護身' },
+    ],
+    helm: [
+      // 7 Physical
+      { name:'七玄鐵額帶',   icon:'👑', kind:'phys',   bk:'meleePct',  bv:0.05, tag:'銳意臨敵' },
+      { name:'狼王骨紋冠',   icon:'👑', kind:'phys',   bk:'critRate',  bv:0.04, tag:'兇目鎖敵' },
+      { name:'玄鋼護額箍',   icon:'👑', kind:'phys',   bk:'armor',     bv:4,    tag:'堅額抗衝' },
+      { name:'鷹眼獵手巾',   icon:'👑', kind:'phys',   bk:'rangedPct', bv:0.06, tag:'百步穿楊' },
+      { name:'金絲束髮環',   icon:'👑', kind:'phys',   bk:'critMult',  bv:0.09, tag:'巧勁貫腦' },
+      { name:'墨府暗衛面罩', icon:'👑', kind:'phys',   bk:'dodge',     bv:0.03, tag:'暗影避鋒' },
+      { name:'銅甲武生盔',   icon:'👑', kind:'phys',   bk:'hpFlat',    bv:26,   tag:'穩健護首' },
+      // 7 Magic
+      { name:'靈目玉竹簪',   icon:'👑', kind:'magic',  bk:'magicPct',  bv:0.06, tag:'神識通明' },
+      { name:'太南清心道冠', icon:'👑', kind:'magic',  bk:'cdr',       bv:0.04, tag:'凝神速施' },
+      { name:'青蓮聚氣簪',   icon:'👑', kind:'magic',  bk:'aoePct',    bv:0.06, tag:'靈識廣布' },
+      { name:'紫雲觀星帽',   icon:'👑', kind:'magic',  bk:'critRate',  bv:0.04, tag:'星芒落咒' },
+      { name:'寒玉靜心額環', icon:'👑', kind:'magic',  bk:'regen',     bv:2,    tag:'清涼養神' },
+      { name:'赤火琉璃冠',   icon:'👑', kind:'magic',  bk:'critMult',  bv:0.09, tag:'烈焰法爆' },
+      { name:'五行玉節髮冠', icon:'👑', kind:'magic',  bk:'magicPct',  bv:0.05, tag:'五氣歸元' },
+      // 1 Hybrid
+      { name:'散修悟道斗笠', icon:'👑', kind:'hybrid', bk:'atkPct',    bv:0.05, tag:'自在逍遙' },
+    ],
+    boots: [
+      // 7 Physical
+      { name:'羅煙疾行靴',   icon:'🥾', kind:'phys',   bk:'speedPct',  bv:0.05, tag:'步履生煙' },
+      { name:'狼筋輕獵履',   icon:'🥾', kind:'phys',   bk:'dodge',     bv:0.03, tag:'林中閃躍' },
+      { name:'鐵掌踏山靴',   icon:'🥾', kind:'phys',   bk:'armor',     bv:4,    tag:'下盤穩固' },
+      { name:'追風暗衛履',   icon:'🥾', kind:'phys',   bk:'critRate',  bv:0.03, tag:'突襲搶攻' },
+      { name:'野豬韌皮戰靴', icon:'🥾', kind:'phys',   bk:'hpFlat',    bv:24,   tag:'耐戰耐衝' },
+      { name:'飛燕草上履',   icon:'🥾', kind:'phys',   bk:'rangedPct', bv:0.05, tag:'游射走位' },
+      { name:'裂石踏罡靴',   icon:'🥾', kind:'phys',   bk:'meleePct',  bv:0.05, tag:'踏步出拳' },
+      // 7 Magic
+      { name:'御氣青雲履',   icon:'🥾', kind:'magic',  bk:'speedPct',  bv:0.05, tag:'御風輕步' },
+      { name:'踏波寒水靴',   icon:'🥾', kind:'magic',  bk:'cdr',       bv:0.03, tag:'行雲流咒' },
+      { name:'靈藤纏風履',   icon:'🥾', kind:'magic',  bk:'regen',     bv:2,    tag:'步步回元' },
+      { name:'火雲踏焰靴',   icon:'🥾', kind:'magic',  bk:'magicPct',  bv:0.05, tag:'炎息隨行' },
+      { name:'太南浮光鞋',   icon:'🥾', kind:'magic',  bk:'dodge',     bv:0.03, tag:'靈光閃避' },
+      { name:'聚靈青布履',   icon:'🥾', kind:'magic',  bk:'aoePct',    bv:0.05, tag:'陣勢延伸' },
+      { name:'星塵引氣靴',   icon:'🥾', kind:'magic',  bk:'magicPct',  bv:0.06, tag:'氣脈貫足' },
+      // 1 Hybrid
+      { name:'行商萬里靈履', icon:'🥾', kind:'hybrid', bk:'stonePct',  bv:0.09, tag:'尋寶行腳' },
+    ],
+    ring: [
+      // 7 Physical
+      { name:'玄鐵力士戒',   icon:'💍', kind:'phys',   bk:'meleePct',  bv:0.06, tag:'臂力倍增' },
+      { name:'精鋼鷹爪指環', icon:'💍', kind:'phys',   bk:'rangedPct', bv:0.06, tag:'穩弦疾射' },
+      { name:'血狼牙骨戒',   icon:'💍', kind:'phys',   bk:'critRate',  bv:0.04, tag:'兇牙撕裂' },
+      { name:'破山銅紋戒',   icon:'💍', kind:'phys',   bk:'critMult',  bv:0.10, tag:'重創破防' },
+      { name:'墨府金算指環', icon:'💍', kind:'phys',   bk:'atkPct',    bv:0.05, tag:'巧勁精算' },
+      { name:'鐵甲護脈戒',   icon:'💍', kind:'phys',   bk:'armor',     bv:4,    tag:'硬氣護身' },
+      { name:'狂刀赤銅戒',   icon:'💍', kind:'phys',   bk:'bossPct',   bv:0.06, tag:'斬妖除魔' },
+      // 7 Magic
+      { name:'青玉凝靈戒',   icon:'💍', kind:'magic',  bk:'magicPct',  bv:0.06, tag:'靈力凝聚' },
+      { name:'赤火瑪瑙指環', icon:'💍', kind:'magic',  bk:'critMult',  bv:0.10, tag:'熾法暴傷' },
+      { name:'寒潭冰晶戒',   icon:'💍', kind:'magic',  bk:'cdr',       bv:0.04, tag:'寒心減冷' },
+      { name:'長春碧玉戒',   icon:'💍', kind:'magic',  bk:'regen',     bv:2,    tag:'靈泉溫養' },
+      { name:'雷紋紫銅戒',   icon:'💍', kind:'magic',  bk:'critRate',  bv:0.04, tag:'電光激法' },
+      { name:'太南拓域指環', icon:'💍', kind:'magic',  bk:'aoePct',    bv:0.06, tag:'法域寬廣' },
+      { name:'五行靈珠戒',   icon:'💍', kind:'magic',  bk:'magicPct',  bv:0.05, tag:'五靈調和' },
+      // 1 Hybrid
+      { name:'坊市聚寶納戒', icon:'💍', kind:'hybrid', bk:'dropPct',   bv:0.08, tag:'機緣倍增' },
+    ],
+    amulet: [
+      // 7 Physical
+      { name:'七玄護脈鐵牌', icon:'🧿', kind:'phys',   bk:'hpFlat',    bv:30,   tag:'氣血充盈' },
+      { name:'虎骨勇武墜',   icon:'🧿', kind:'phys',   bk:'meleePct',  bv:0.06, tag:'猛虎之勢' },
+      { name:'精鋼飛鏢吊墜', icon:'🧿', kind:'phys',   bk:'rangedPct', bv:0.06, tag:'暗器精準' },
+      { name:'玄龜殘甲珮',   icon:'🧿', kind:'phys',   bk:'dmgReduce', bv:0.03, tag:'固甲減傷' },
+      { name:'嗜戰紅銅符',   icon:'🧿', kind:'phys',   bk:'bossPct',   bv:0.07, tag:'迎戰妖王' },
+      { name:'疾風狼牙墜',   icon:'🧿', kind:'phys',   bk:'speedPct',  bv:0.04, tag:'身輕如燕' },
+      { name:'金剛護心鏡',   icon:'🧿', kind:'phys',   bk:'armor',     bv:5,    tag:'鐵壁護心' },
+      // 7 Magic
+      { name:'神手安神玉佩', icon:'🧿', kind:'magic',  bk:'regen',     bv:3,    tag:'定心回氣' },
+      { name:'暖陽火玉墜',   icon:'🧿', kind:'magic',  bk:'magicPct',  bv:0.06, tag:'純陽助法' },
+      { name:'玄冰凝神珮',   icon:'🧿', kind:'magic',  bk:'cdr',       bv:0.04, tag:'冰心速施' },
+      { name:'青蓮法印墜',   icon:'🧿', kind:'magic',  bk:'aoePct',    bv:0.06, tag:'蓮華展域' },
+      { name:'靈目碧玉符',   icon:'🧿', kind:'magic',  bk:'critRate',  bv:0.04, tag:'洞悉弱點' },
+      { name:'百草藥王牌',   icon:'🧿', kind:'magic',  bk:'hpPct',     bv:0.06, tag:'百毒不侵' },
+      { name:'太南陰陽玉佩', icon:'🧿', kind:'magic',  bk:'magicPct',  bv:0.05, tag:'陰陽相濟' },
+      // 1 Hybrid
+      { name:'凡塵問道古玉', icon:'🧿', kind:'hybrid', bk:'atkPct',    bv:0.06, tag:'大道初開' },
+    ],
+  };
+
+  const PRE30_AFFIX_BIASES = {
+    phys:   { fav:['meleePct','rangedPct','atkPct','critRate','critMult','hpFlat','armor','speedPct','dodge'], ban:['magicPct'] },
+    magic:  { fav:['magicPct','atkPct','cdr','aoePct','critRate','critMult','regen','hpFlat'],                 ban:['meleePct','rangedPct'] },
+    hybrid: { fav:['atkPct','hpPct','bossPct','critRate','cdr','speedPct','dropPct','stonePct'],               ban:[] },
+  };
+
   const SET_SLOTS = ['weapon', 'armor', 'helm', 'amulet']; // 4-piece sect sets!
 
   function getIdentifyCost(item) {
     const r = RARITIES[item.rarity];
     if (!r || !r.needId || item.identified) return 0;
+    if (item.pre30) return Math.round(135 + item.ilvl * 16);
     return Math.round(r.idBase + item.ilvl * (item.rarity === 'set' ? 28 : item.rarity === 'legendary' ? 24 : item.rarity === 'rare' ? 12 : 6));
   }
   function getSellValue(item) {
@@ -2032,34 +2184,61 @@
   };
 
   let nextItemUid = 1;
-  function generateItem(ilvl, forcedRarity = null, forcedSect = null, forcedSlot = null) {
+  function generateItem(ilvl, forcedRarity = null, forcedSect = null, forcedSlot = null, opts = null) {
     const lv = Math.max(1, Math.min(100, Math.round(ilvl)));
-    const rarity = forcedRarity || rollLootRarity('mob');
+    const pLv = (opts && opts.playerLv != null) ? opts.playerLv : ((saveData && saveData.char && saveData.char.level) || 1);
+    let rarity = forcedRarity || rollLootRarity('mob', 1, pLv);
+    // Lv.20 Gate: Green Set gear never drops before character Lv.20 unless forcedSect explicitly requested
+    if (rarity === 'set' && pLv < 20 && !forcedSect) rarity = 'rare';
     const rDef = RARITIES[rarity];
     const playerSect = (saveData && saveData.char && saveData.char.sectId) ? saveData.char.sectId : null;
 
-    // Pick slot & strong sect affinity (82% aligned to player's sect!)
+    // Pick slot
     let slot = forcedSlot || (rarity === 'set'
       ? SET_SLOTS[Math.floor(Math.random() * SET_SLOTS.length)]
       : EQUIP_SLOTS[Math.floor(Math.random() * EQUIP_SLOTS.length)].id);
+
+    // Pre-30 Universal Legendary vs Lv.20+ Sect-Specific Legendary!
+    // < Lv.20: 100% Universal Pre-30 Legendary (0% Sect Legendaries, 0% Green Sets)
+    // Lv.20-29: 55% Universal Pre-30 Legendary / 45% Lv.20+ Sect-Specific Legendary
+    // >= Lv.30: 100% Endgame Sect-Specific Legendary
+    let pre30Tpl = null;
+    if (rarity === 'legendary' && !forcedSect) {
+      const usePre30 = (opts && opts.forcePre30) ? true
+        : (opts && opts.forceSectLeg) ? false
+        : (pLv < 20 ? true : pLv < 30 ? (Math.random() < 0.55) : false);
+      if (usePre30) {
+        const pool = PRE30_LEGENDARIES[slot] || PRE30_LEGENDARIES.weapon;
+        pre30Tpl = pool[Math.floor(Math.random() * pool.length)];
+      }
+    }
 
     let sectReq = null;
     if (rarity === 'set') {
       if (forcedSect) sectReq = forcedSect;
       else if (playerSect && Math.random() < 0.82) sectReq = playerSect;
       else sectReq = SECT_LIST[Math.floor(Math.random() * SECT_LIST.length)].id;
-    } else if (slot === 'weapon') {
+    } else if (rarity === 'legendary' && !pre30Tpl) {
+      // Lv.20+ Sect-Specific Orange Legendary!
       if (forcedSect) sectReq = forcedSect;
       else if (playerSect && Math.random() < 0.82) sectReq = playerSect;
-      else if (lv >= 15 || Math.random() < 0.55) sectReq = SECT_LIST[Math.floor(Math.random() * SECT_LIST.length)].id;
+      else sectReq = SECT_LIST[Math.floor(Math.random() * SECT_LIST.length)].id;
+    } else if (slot === 'weapon' && !pre30Tpl) {
+      if (forcedSect) sectReq = forcedSect;
+      else if (playerSect && Math.random() < 0.82) sectReq = playerSect;
+      else if (pLv >= 20 && (lv >= 20 || Math.random() < 0.55)) sectReq = SECT_LIST[Math.floor(Math.random() * SECT_LIST.length)].id;
     }
     const buildSect = sectReq || playerSect;
-    const arch = buildSect ? SECT_ARCHETYPES[buildSect] : null;
+    const arch = pre30Tpl ? null : (buildSect ? SECT_ARCHETYPES[buildSect] : null);
+    const effMult = pre30Tpl ? 1.72 : rDef.mult; // Pre-30 Universal Legendary: 1.72x (stronger than Yellow 1.55x, gentler than Endgame 1.95x!)
 
     // Determine item name & icon
     const tierIdx = Math.min(3, Math.floor(lv / 26));
     let name = '', icon = EQUIP_SLOTS.find(s => s.id === slot).icon;
-    if (rarity === 'set') {
+    if (pre30Tpl) {
+      name = pre30Tpl.name;
+      icon = pre30Tpl.icon;
+    } else if (rarity === 'set') {
       const sObj = SECTS[sectReq];
       const slotSuffix = { weapon: sObj.weaponLabel, armor: '法袍', helm: '道冠', amulet: '玉佩' }[slot];
       name = `${sObj.setName.replace('套裝','')}・${slotSuffix}`;
@@ -2088,32 +2267,46 @@
     const pctInt = (v, cap = 120) => Math.min(cap, Math.max(1, Math.round(v * 100))) / 100;
     const baseStats = {};
     if (slot === 'weapon') {
-      baseStats.atkPct = pctInt((0.06 + lv * 0.0045) * rDef.mult * roll(), 220);
-      if (buildSect === 'sword' || buildSect === 'spirit') baseStats.rangedPct = pctInt((0.05 + lv * 0.0025) * rDef.mult * roll(), 95);
-      else if (buildSect === 'blade') baseStats.meleePct = pctInt((0.06 + lv * 0.0028) * rDef.mult * roll(), 95);
-      else if (buildSect === 'artifact' || buildSect === 'talisman' || buildSect === 'ghost') baseStats.magicPct = pctInt((0.05 + lv * 0.0026) * rDef.mult * roll(), 95);
+      baseStats.atkPct = pctInt((0.06 + lv * 0.0045) * effMult * roll(), 220);
+      if (!pre30Tpl) {
+        if (buildSect === 'sword' || buildSect === 'spirit') baseStats.rangedPct = pctInt((0.05 + lv * 0.0025) * effMult * roll(), 95);
+        else if (buildSect === 'blade') baseStats.meleePct = pctInt((0.06 + lv * 0.0028) * effMult * roll(), 95);
+        else if (buildSect === 'artifact' || buildSect === 'talisman' || buildSect === 'ghost') baseStats.magicPct = pctInt((0.05 + lv * 0.0026) * effMult * roll(), 95);
+      }
     } else if (slot === 'armor') {
-      baseStats.hpFlat = Math.max(8, Math.round((28 + lv * 5.8) * rDef.mult * roll()));
-      baseStats.armor  = Math.max(1, Math.round((2 + lv * 0.34) * rDef.mult * roll()));
+      baseStats.hpFlat = Math.max(8, Math.round((28 + lv * 5.8) * effMult * roll()));
+      baseStats.armor  = Math.max(1, Math.round((2 + lv * 0.34) * effMult * roll()));
     } else if (slot === 'helm') {
-      baseStats.hpFlat = Math.max(6, Math.round((16 + lv * 3.2) * rDef.mult * roll()));
-      baseStats.critRate = pctInt((0.02 + lv * 0.0007) * rDef.mult * roll(), 24);
+      baseStats.hpFlat = Math.max(6, Math.round((16 + lv * 3.2) * effMult * roll()));
+      baseStats.critRate = pctInt((0.02 + lv * 0.0007) * effMult * roll(), 24);
     } else if (slot === 'boots') {
-      baseStats.speedPct = pctInt((0.04 + lv * 0.0012) * rDef.mult * roll(), 36);
-      baseStats.dodge = pctInt((0.012 + lv * 0.00045) * rDef.mult * roll(), 18);
+      baseStats.speedPct = pctInt((0.04 + lv * 0.0012) * effMult * roll(), 36);
+      baseStats.dodge = pctInt((0.012 + lv * 0.00045) * effMult * roll(), 18);
     } else if (slot === 'ring') {
-      baseStats.critMult = pctInt((0.08 + lv * 0.0045) * rDef.mult * roll(), 180);
+      baseStats.critMult = pctInt((0.08 + lv * 0.0045) * effMult * roll(), 180);
     } else {
-      baseStats.regen = Math.max(1, Math.round((1 + lv * 0.22) * rDef.mult * roll()));
-      baseStats.bossPct = pctInt((0.05 + lv * 0.0025) * rDef.mult * roll(), 95);
+      baseStats.regen = Math.max(1, Math.round((1 + lv * 0.22) * effMult * roll()));
+      baseStats.bossPct = pctInt((0.05 + lv * 0.0025) * effMult * roll(), 95);
+    }
+    // Bake modest signature bonus for Pre-30 Universal Legendaries cleanly into baseStats!
+    if (pre30Tpl && pre30Tpl.bk) {
+      const k = pre30Tpl.bk;
+      const isFlat = ['hpFlat','armor','regen'].includes(k);
+      const addV = isFlat ? Math.max(1, Math.round(pre30Tpl.bv * (0.85 + lv * 0.02))) : pctInt(pre30Tpl.bv * (0.9 + lv * 0.008), 35);
+      baseStats[k] = (baseStats[k] || 0) + addV;
     }
 
-    // Random Diablo-style Affixes strongly tailored to the Sect's build archetype (floor & ceiling both scale with ilvl!)
+    // Random Diablo-style Affixes tailored to Sect OR Pre-30 phys/magic build archetype
     const afMinMult = 0.78 + (lv - 1) * 0.0010; // 0.78 -> 0.88
     const afMaxMult = 1.18 + (lv - 1) * 0.0022; // 1.18 -> 1.40
     const numAffixes = rDef.affixMin + Math.floor(Math.random() * (rDef.affixMax - rDef.affixMin + 1));
-    const allowedPool = arch ? AFFIX_POOL.filter(a => !arch.banAffixes.includes(a.key)) : [...AFFIX_POOL];
-    const favPool = arch ? allowedPool.filter(a => arch.favAffixes.includes(a.key)).sort(() => Math.random() - 0.5) : [];
+    const bias = pre30Tpl ? (PRE30_AFFIX_BIASES[pre30Tpl.kind] || PRE30_AFFIX_BIASES.hybrid) : null;
+    const allowedPool = bias
+      ? AFFIX_POOL.filter(a => !bias.ban.includes(a.key))
+      : arch ? AFFIX_POOL.filter(a => !arch.banAffixes.includes(a.key)) : [...AFFIX_POOL];
+    const favPool = bias
+      ? allowedPool.filter(a => bias.fav.includes(a.key)).sort(() => Math.random() - 0.5)
+      : arch ? allowedPool.filter(a => arch.favAffixes.includes(a.key)).sort(() => Math.random() - 0.5) : [];
     const restPool = allowedPool.filter(a => !favPool.includes(a)).sort(() => Math.random() - 0.5);
     const chosenKeys = new Set();
     const affixes = [];
@@ -2125,20 +2318,23 @@
       if (!af || chosenKeys.has(af.key)) continue;
       chosenKeys.add(af.key);
       const afRoll = afMinMult + Math.random() * (afMaxMult - afMinMult);
-      const raw = (af.base + lv * af.perLv) * afRoll * (0.85 + rDef.mult * 0.22);
+      const raw = (af.base + lv * af.perLv) * afRoll * (0.85 + effMult * 0.22);
       const scaledRaw = af.key === 'hpFlat' ? raw * 0.65 : af.key === 'armor' ? raw * 0.65 : raw;
       const val = ['hpFlat','armor','regen'].includes(af.key) ? Math.max(1, Math.round(scaledRaw)) : pctInt(scaledRaw, 95);
       affixes.push({ key: af.key, val });
     }
 
-    const legPower = rarity === 'legendary' ? LEGENDARY_POWERS[Math.floor(Math.random() * LEGENDARY_POWERS.length)].id : null;
+    const legPower = (rarity === 'legendary' && !pre30Tpl) ? LEGENDARY_POWERS[Math.floor(Math.random() * LEGENDARY_POWERS.length)].id : null;
     const sockets = rollSockets(rarity);
 
     return {
       uid: `itm_${Date.now().toString(36)}_${nextItemUid++}_${Math.floor(Math.random()*999)}`,
       slot, rarity, ilvl: lv, name, icon,
-      sectReq, // null or sectId (for set pieces & sect weapons)
+      sectReq, // null (universal / pre-30 legendary) or sectId (set pieces, sect weapons & Lv.20+ sect legendaries)
       setId: rarity === 'set' ? sectReq : null,
+      pre30: !!pre30Tpl,
+      pre30Kind: pre30Tpl ? pre30Tpl.kind : null,
+      pre30Tag: pre30Tpl ? pre30Tpl.tag : null,
       identified: !rDef.needId, // White items auto-identified; Blue/Yellow/Orange/Green NEED SPIRIT STONES!
       baseStats,
       affixes,
@@ -2150,9 +2346,10 @@
 
   function canEquipItem(item, ch) {
     if (!item || !item.identified) return { ok: false, reason: '須先花費靈石鑑定後才能穿戴！' };
-    if (item.sectReq && item.slot === 'weapon') {
-      if (!ch.sectId) return { ok: false, reason: `須達 Lv.30 築基踏入【${SECTS[item.sectReq].name}】方可御使` };
-      if (ch.sectId !== item.sectReq && ch.sectId !== 'rogue') return { ok: false, reason: `僅限【${SECTS[item.sectReq].name}】或散修御使` };
+    if (item.sectReq) {
+      const verb = item.slot === 'weapon' ? '御使' : '穿戴';
+      if (!ch.sectId) return { ok: false, reason: `須達 Lv.30 築基踏入【${SECTS[item.sectReq].name}】方可${verb}` };
+      if (ch.sectId !== item.sectReq && ch.sectId !== 'rogue') return { ok: false, reason: `僅限【${SECTS[item.sectReq].name}】或散修${verb}` };
     }
     if (item.setId && ch.sectId && item.setId !== ch.sectId) {
       return { ok: false, reason: `【${SECTS[item.setId].name}】專屬流派套裝` };
@@ -5904,7 +6101,7 @@
       eqDropChance = Math.min(0.95, 0.72 * p.lootMult);
       coreDropChance = eqDropChance * 0.25;
       if (Math.random() < eqDropChance) {
-        const item = generateItem(rollDropItemLevel(p.level, 'boss'), rollLootRarity('boss', stgId));
+        const item = generateItem(rollDropItemLevel(p.level, 'boss'), rollLootRarity('boss', stgId, p.level), null, null, { playerLv: p.level });
         state.pickups.push({ kind: 'loot', item, x: e.x + 18, y: e.y - 14 });
         sfx.loot(true);
         showZoneToast(`🎁 首領爆寶！【${e.name}】掉落 Lv.${item.ilvl} 未鑑定裝備！`, '把握 10 秒撿寶時間拾取，回天南坊市鑑定！');
@@ -5916,12 +6113,12 @@
       coreDropChance = miniEq * 0.25 * 1.5;
       let droppedCnt = 0;
       if (Math.random() < miniEq) {
-        const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId));
+        const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level), null, null, { playerLv: p.level });
         state.pickups.push({ kind: 'loot', item, x: e.x + 16, y: e.y - 10 });
         droppedCnt++;
       }
       if (Math.random() < miniEq * 0.5) {
-        const item2 = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId));
+        const item2 = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level), null, null, { playerLv: p.level });
         state.pickups.push({ kind: 'loot', item: item2, x: e.x - 14, y: e.y - 14 });
         droppedCnt++;
       }
@@ -5931,16 +6128,16 @@
       eqDropChance = Math.min(0.68, 0.36 * p.lootMult);
       coreDropChance = eqDropChance * 0.25;
       if (Math.random() < eqDropChance) {
-        const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId));
+        const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level), null, null, { playerLv: p.level });
         state.pickups.push({ kind: 'loot', item, x: e.x + 14, y: e.y - 8 });
         sfx.loot(true);
-        showZoneToast(`⚜️ 小王伏誅！【${e.name}】爆出 Lv.${item.ilvl} 未鑑定裝備！`, '擊殺秘境小王與首領皆有機會掉落【🟢 仙門綠裝套裝】！');
+        showZoneToast(`⚜️ 小王伏誅！【${e.name}】爆出 Lv.${item.ilvl} 未鑑定裝備！`, p.level >= 20 ? 'Lv.20+ 擊殺秘境小王與首領有機會掉落【🟢 仙門綠裝套裝】與【流派暗金】！' : '擊殺秘境小王有機會獲得【✨ 30等前通用暗金橘裝】！');
       }
     } else {
       eqDropChance = Math.min(0.018, 0.0050 * p.lootMult);
       coreDropChance = eqDropChance * 0.25;
       if (Math.random() < eqDropChance) {
-        const item = generateItem(rollDropItemLevel(p.level, 'mob'), rollLootRarity('mob', stgId));
+        const item = generateItem(rollDropItemLevel(p.level, 'mob'), rollLootRarity('mob', stgId, p.level), null, null, { playerLv: p.level });
         state.pickups.push({ kind: 'loot', item, x: e.x, y: e.y });
         if (item.rarity === 'legendary') {
           sfx.loot(true);
@@ -8867,7 +9064,7 @@
             ${Object.entries(it.baseStats).map(([k, v]) => `<div class="text-[#5eead4] truncate">◆ ${formatStatLine(k, v)}</div>`).join('')}
             ${it.affixes.slice(0, afLimit).map(a => `<div class="text-[#93c5fd] truncate">• ${formatStatLine(a.key, a.val)}</div>`).join('')}
             ${it.affixes.length > afLimit ? `<div class="text-[#64748b] text-[9px]">…共 ${it.affixes.length} 條詞綴</div>` : ''}
-            ${legObj ? `<div class="text-[#fb923c] font-bold truncate">🔥 ${legObj.name}</div>` : ''}
+            ${legObj ? `<div class="text-[#fb923c] font-bold truncate">🔥 ${legObj.name}</div>` : (it.pre30 && it.pre30Tag ? `<div class="text-[#fdba74] font-bold truncate">✨ 通用·${it.pre30Tag}</div>` : '')}
             ${it.setId ? `<div class="text-[#4ade80] font-bold truncate">🟢 ${SECTS[it.setId].setName}</div>` : ''}
             ${coreLines.length ? `<div class="text-[#7dd3fc] truncate border-t border-white/10 pt-0.5">${coreLines.join(' ')}</div>` : ''}
           </div>
@@ -9216,7 +9413,7 @@
     if (!item || !item.identified) return 0;
     const rank = RARITY_RANK[item.rarity] || 0;
     const m = getItemStatMap(item);
-    let sc = item.ilvl * (1 + rank * 0.35) + (item.legPower ? 35 : 0) + (item.setId ? 25 : 0) + (item.sockets || 0) * 14;
+    let sc = item.ilvl * (1 + rank * 0.35) + (item.legPower ? 35 : item.pre30 ? 18 : 0) + (item.setId ? 25 : 0) + (item.sockets || 0) * 14;
     for (const [k, v] of Object.entries(m)) {
       sc += ['hpFlat','armor','regen'].includes(k) ? v * 0.25 : v * 120;
     }
@@ -9360,9 +9557,10 @@
     if (saveData.bag.length >= 60) { showZoneToast('⚠️ 儲物袋已滿 (60/60)', '請先清理儲物袋！'); return; }
     if (saveData.stones < cost) { showZoneToast('💎 靈石不足！', `秘市賭寶需 ${cost.toLocaleString()} 靈石！`); return; }
     saveData.stones -= cost;
-    const rar = rollLootRarity('gamble');
-    const ilvl = rollDropItemLevel(saveData.char.level || 1, 'mob');
-    const it = generateItem(ilvl, rar);
+    const pLv = saveData.char.level || 1;
+    const rar = rollLootRarity('gamble', 1, pLv);
+    const ilvl = rollDropItemLevel(pLv, 'mob');
+    const it = generateItem(ilvl, rar, null, null, { playerLv: pLv });
     saveData.bag.unshift(it);
     selectedBagUid = it.uid; selectedEquipSlot = null;
     writeSave(); sfx.loot(rar === 'set' || rar === 'legendary');
@@ -10107,7 +10305,7 @@
         insp.innerHTML = `
           <div class="space-y-1">
             <div class="flex items-center justify-between gap-1"><span class="font-black text-xs sm:text-sm truncate" style="color:${rd.color}">❓ 未鑑定・${rd.name}${slName}</span><div class="flex items-center gap-1.5 shrink-0"><span class="font-mono text-xs text-[#cbd5e1]">Lv.${curItem.ilvl}</span>${mobBackHtml}</div></div>
-            <div class="text-[11px] sm:text-xs text-[#fde047] font-bold">${rd.affixMin}-${rd.affixMax} 條詞綴 · 0-2 洞${curItem.rarity === 'legendary' ? ' · 暗金特效' : curItem.rarity === 'set' ? ' · 套裝' : ''}</div>
+            <div class="text-[11px] sm:text-xs text-[#fde047] font-bold">${rd.affixMin}-${rd.affixMax} 條詞綴 · 0-2 洞${curItem.pre30 ? ' · 通用暗金' : curItem.rarity === 'legendary' ? ' · 暗金特效' : curItem.rarity === 'set' ? ' · 套裝' : ''}</div>
           </div>
           <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/10">
             <button id="btnInspId" class="xian-btn xian-btn-gold flex-1 py-1.5 sm:py-2 text-xs">🔍 鑑定 (💎 ${idCost.toLocaleString()})</button>
@@ -10120,7 +10318,11 @@
         const chk = canEquipItem(curItem, ch), sellVal = getSellValue(curItem);
         normalizeItemSockets(curItem);
         const legObj = curItem.legPower ? LEGENDARY_POWERS.find(l => l.id === curItem.legPower) : null;
-        const sectReqTxt = curItem.sectReq ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40 border border-[#6b5835] text-[#fde047]">${SECTS[curItem.sectReq].icon}${SECTS[curItem.sectReq].name}</span>` : '<span class="text-[10px] text-[#94a3b8]">通用</span>';
+        const sectReqTxt = curItem.sectReq
+          ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40 border border-[#6b5835] text-[#fde047]">${SECTS[curItem.sectReq].icon}${SECTS[curItem.sectReq].name}</span>`
+          : curItem.pre30
+            ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#2c1506;border:1px solid #fb923c;color:#fdba74">✨ 通用暗金·${curItem.pre30Kind === 'magic' ? '法術' : curItem.pre30Kind === 'phys' ? '物理' : '雙修'}</span>`
+            : '<span class="text-[10px] text-[#94a3b8]">通用</span>';
         const skCount = curItem.sockets || 0;
         const skBadge = skCount > 0 ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#0c2338] border border-[#38bdf8] text-[#7dd3fc]">${formatSocketPips(curItem)} ${skCount}洞</span>` : '';
         const statBoxCls = mob ? 'bg-black/30 rounded p-1.5 grid grid-cols-2 gap-1 text-[10px]' : 'bg-black/30 rounded p-2 space-y-0.5 text-[11px]';
@@ -10183,7 +10385,7 @@
             <div class="${statBoxCls}">
               ${Object.entries(curItem.baseStats).map(([k, v]) => `<div class="text-[#5eead4] truncate">◆ ${formatStatLine(k, v)}</div>`).join('')}
               ${curItem.affixes.map(a => `<div class="text-[#93c5fd] truncate">• ${formatStatLine(a.key, a.val)}</div>`).join('')}
-              ${legObj ? `<div class="col-span-full text-[#fb923c] font-bold pt-0.5 leading-snug ${mob ? 'truncate' : ''}">🔥【${legObj.name}】${legObj.desc}</div>` : ''}
+              ${legObj ? `<div class="col-span-full text-[#fb923c] font-bold pt-0.5 leading-snug ${mob ? 'truncate' : ''}">🔥【${legObj.name}】${legObj.desc}</div>` : (curItem.pre30 && curItem.pre30Tag ? `<div class="col-span-full text-[#fdba74] font-bold pt-0.5 truncate">✨【${curItem.pre30Tag}】凡煉通用暗金（30等前無門派可穿）</div>` : '')}
               ${curItem.setId ? `<div class="col-span-full text-[#4ade80] font-bold pt-0.5 truncate">🟢 ${SECTS[curItem.setId].setName}</div>` : ''}
             </div>
             ${socketsHtml}
