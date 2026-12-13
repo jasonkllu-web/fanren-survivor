@@ -2398,11 +2398,11 @@
   }
 
   const RARITIES = {
-    common:    { id:'common',    name:'凡品',   color:'#cbd5e1', css:'rar-common',    affixMin:0, affixMax:0, mult:1.0,  needId:false, idBase:0,   sellBase:18,  beam:null },
-    magic:     { id:'magic',     name:'靈品',   color:'#60a5fa', css:'rar-magic',     affixMin:1, affixMax:2, mult:1.25, needId:true,  idBase:35,  sellBase:45,  beam:'#3b82f6' },
-    rare:      { id:'rare',      name:'珍品',   color:'#facc15', css:'rar-rare',      affixMin:3, affixMax:4, mult:1.55, needId:true,  idBase:85,  sellBase:110, beam:'#eab308' },
+    common:    { id:'common',    name:'凡品',   color:'#cbd5e1', css:'rar-common',    affixMin:1, affixMax:1, mult:1.0,  needId:false, idBase:0,   sellBase:18,  beam:null },
+    magic:     { id:'magic',     name:'靈品',   color:'#60a5fa', css:'rar-magic',     affixMin:2, affixMax:2, mult:1.25, needId:true,  idBase:35,  sellBase:45,  beam:'#3b82f6' },
+    rare:      { id:'rare',      name:'珍品',   color:'#facc15', css:'rar-rare',      affixMin:3, affixMax:3, mult:1.55, needId:true,  idBase:85,  sellBase:110, beam:'#eab308' },
     legendary: { id:'legendary', name:'上古暗金', color:'#fb923c', css:'rar-legendary', affixMin:4, affixMax:4, mult:1.95, needId:true,  idBase:210, sellBase:280, beam:'#f97316' },
-    set:       { id:'set',       name:'仙門套裝', color:'#4ade80', css:'rar-set',       affixMin:3, affixMax:4, mult:1.85, needId:true,  idBase:240, sellBase:320, beam:'#22c55e' },
+    set:       { id:'set',       name:'仙門套裝', color:'#4ade80', css:'rar-set',       affixMin:4, affixMax:4, mult:1.85, needId:true,  idBase:240, sellBase:320, beam:'#22c55e' },
   };
 
   // Option 2: Stage-Scaled Rarity Weights (Gamble high-rarity odds cut another -50%!)
@@ -2819,38 +2819,49 @@
     const baseMaxMult = 1.12 + (lv - 1) * 0.0016; // 1.12 at Lv.1 -> 1.28 at Lv.100
     const roll = () => baseMinMult + Math.random() * (baseMaxMult - baseMinMult);
     const pctInt = (v, cap = 120) => Math.min(cap, Math.max(1, Math.round(v * 100))) / 100;
-    const baseStats = {};
+    // Random Diamond Affixes (隨機菱形詞條 ◆): 0~2 randomly rolled from slot's 2 primary candidates!
+    const diamondPool = [];
     if (slot === 'weapon') {
-      baseStats.atkPct = pctInt((0.06 + lv * 0.0045) * effMult * roll(), 220);
-      if (!pre30Tpl) {
-        if (buildSect === 'sword' || buildSect === 'spirit') baseStats.rangedPct = pctInt((0.05 + lv * 0.0025) * effMult * roll(), 95);
-        else if (buildSect === 'blade') baseStats.meleePct = pctInt((0.06 + lv * 0.0028) * effMult * roll(), 95);
-        else if (buildSect === 'artifact' || buildSect === 'talisman' || buildSect === 'ghost') baseStats.magicPct = pctInt((0.05 + lv * 0.0026) * effMult * roll(), 95);
-      }
+      diamondPool.push(['atkPct', pctInt((0.06 + lv * 0.0045) * effMult * roll(), 220)]);
+      if (buildSect === 'sword' || buildSect === 'spirit') diamondPool.push(['rangedPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 95)]);
+      else if (buildSect === 'blade') diamondPool.push(['meleePct', pctInt((0.06 + lv * 0.0028) * effMult * roll(), 95)]);
+      else if (buildSect === 'artifact' || buildSect === 'talisman' || buildSect === 'ghost') diamondPool.push(['magicPct', pctInt((0.05 + lv * 0.0026) * effMult * roll(), 95)]);
+      else diamondPool.push(['bossPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 95)]);
     } else if (slot === 'armor') {
-      baseStats.hpFlat = Math.max(8, Math.round((28 + lv * 5.8) * effMult * roll()));
-      baseStats.armor  = Math.max(1, Math.round((2 + lv * 0.34) * effMult * roll()));
+      diamondPool.push(['hpFlat', Math.max(8, Math.round((28 + lv * 5.8) * effMult * roll()))]);
+      diamondPool.push(['armor', Math.max(1, Math.round((2 + lv * 0.34) * effMult * roll()))]);
     } else if (slot === 'helm') {
-      baseStats.hpFlat = Math.max(6, Math.round((16 + lv * 3.2) * effMult * roll()));
-      baseStats.critRate = pctInt((0.02 + lv * 0.0007) * effMult * roll(), 24);
+      diamondPool.push(['hpFlat', Math.max(6, Math.round((16 + lv * 3.2) * effMult * roll()))]);
+      diamondPool.push(['critRate', pctInt((0.02 + lv * 0.0007) * effMult * roll(), 24)]);
     } else if (slot === 'boots') {
-      baseStats.speedPct = pctInt((0.04 + lv * 0.0012) * effMult * roll(), 36);
-      baseStats.dodge = pctInt((0.012 + lv * 0.00045) * effMult * roll(), 18);
+      diamondPool.push(['speedPct', pctInt((0.04 + lv * 0.0012) * effMult * roll(), 36)]);
+      diamondPool.push(['dodge', pctInt((0.012 + lv * 0.00045) * effMult * roll(), 18)]);
     } else if (slot === 'ring') {
-      baseStats.critMult = pctInt((0.08 + lv * 0.0045) * effMult * roll(), 180);
+      diamondPool.push(['critMult', pctInt((0.08 + lv * 0.0045) * effMult * roll(), 180)]);
+      diamondPool.push(['critRate', pctInt((0.018 + lv * 0.0006) * effMult * roll(), 22)]);
     } else {
-      baseStats.regen = Math.max(1, Math.round((1 + lv * 0.22) * effMult * roll()));
-      baseStats.bossPct = pctInt((0.05 + lv * 0.0025) * effMult * roll(), 95);
+      diamondPool.push(['regen', Math.max(1, Math.round((1 + lv * 0.22) * effMult * roll()))]);
+      diamondPool.push(['bossPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 95)]);
     }
-    // Bake modest signature bonus for Pre-30 Universal Legendaries cleanly into baseStats!
+    // Fold Pre-30 Universal Legendary signature bonus cleanly inside the 2-entry diamondPool (never exceeds 2 ◆ lines!)
     if (pre30Tpl && pre30Tpl.bk) {
       const k = pre30Tpl.bk;
       const isFlat = ['hpFlat','armor','regen'].includes(k);
       const addV = isFlat ? Math.max(1, Math.round(pre30Tpl.bv * (0.85 + lv * 0.02))) : pctInt(pre30Tpl.bv * (0.9 + lv * 0.008), 35);
-      baseStats[k] = (baseStats[k] || 0) + addV;
+      const match = diamondPool.find(e => e[0] === k);
+      if (match) match[1] += addV;
+      else if (diamondPool.length >= 2) diamondPool[1] = [k, addV];
+      else diamondPool.push([k, addV]);
+    }
+    const baseStats = {};
+    const numDiamond = Math.floor(Math.random() * 3); // 0, 1, or 2 random diamond affixes (◆)
+    const shuffledDiamond = diamondPool.sort(() => Math.random() - 0.5);
+    for (let i = 0; i < Math.min(numDiamond, shuffledDiamond.length); i++) {
+      const [dk, dv] = shuffledDiamond[i];
+      baseStats[dk] = dv;
     }
 
-    // Random Diablo-style Affixes tailored to Sect OR Pre-30 phys/magic build archetype
+    // Fixed-count Affixes (固定詞條 •): White=1, Blue=2, Yellow=3, Legendary/Set=4
     const afMinMult = 0.78 + (lv - 1) * 0.0010; // 0.78 -> 0.88
     const afMaxMult = 1.18 + (lv - 1) * 0.0022; // 1.18 -> 1.40
     const numAffixes = rDef.affixMin + Math.floor(Math.random() * (rDef.affixMax - rDef.affixMin + 1));
@@ -2864,7 +2875,7 @@
     const restPool = allowedPool.filter(a => !favPool.includes(a)).sort(() => Math.random() - 0.5);
     const chosenKeys = new Set();
     const affixes = [];
-    for (let i = 0; i < numAffixes; i++) {
+    while (affixes.length < numAffixes && (favPool.length || restPool.length)) {
       let af = null;
       if (favPool.length && Math.random() < 0.78) af = favPool.shift();
       else if (restPool.length) af = restPool.shift();
@@ -2923,7 +2934,7 @@
     { id:'bone',  code:'根骨', icon:'🛡️', color:'#16a34a', sects:'血焰刀門／法寶閣', perPt:'最大氣血 +10、護體防禦 +1', tenBonus:'每 10 點：氣血 +2%、減傷 +1%、回血 +1/s' },
     { id:'qi',    code:'靈力', icon:'🔮', color:'#7c3aed', sects:'天符門／法寶閣／鬼靈門', perPt:'法術／符毒 +1%', tenBonus:'每 10 點：法術 +3%、範圍 +4%、冷卻 -2%' },
     { id:'sense', code:'神識', icon:'👁️', color:'#d97706', sects:'青元劍宗／靈獸山', perPt:'飛劍／靈蟲 +1%', tenBonus:'每 10 點：飛劍／靈蟲 +3%、暴擊 +3%、對妖王 +3%、冷卻 -2%' },
-    { id:'luck',  code:'氣運', icon:'🍀', color:'#db2777', sects:'全門派暴擊打寶', perPt:'暴傷 +1%、掉寶 +1%、靈石 +1%', tenBonus:'每 10 點：暴擊 +3%、暴傷 +4%、掉寶 +5%' },
+    { id:'luck',  code:'氣運', icon:'🍀', color:'#db2777', sects:'全門派暴擊打寶', perPt:'暴傷 +1%、掉寶 +1%、靈石 +1%', tenBonus:'每 10 點：暴擊 +3%、暴傷 +4%、掉寶 +3%' },
   ];
   const MAX_ATTR_PTS = 70;
   function createDefaultAttrs() { return { body:0, agi:0, bone:0, qi:0, sense:0, luck:0 }; }
@@ -2938,7 +2949,7 @@
     { id:'haste', name:'清心凝神丹', icon:'⚡', max:20, baseCost:550, step:3,  unit:'%', sign:'-', desc:'每階永久 -3% 神通冷卻' },
     { id:'exp',   name:'合氣修煉丹', icon:'📘', max:20, baseCost:650, step:10, unit:'%', sign:'+', desc:'每階永久 +10% 獲得修為經驗' },
     { id:'stone', name:'聚寶納靈訣', icon:'💎', max:20, baseCost:450, step:15, unit:'%', sign:'+', desc:'每階永久 +15% 靈石掉落量' },
-    { id:'loot',  name:'尋寶靈瞳丹', icon:'🎁', max:10, baseCost:600, step:14, unit:'%', sign:'+', desc:'每階永久 +14% 高階裝備與套裝掉率' },
+    { id:'loot',  name:'尋寶靈瞳丹', icon:'🎁', max:10, baseCost:600, step:7,  unit:'%', sign:'+', desc:'每階永久 +7% 高階裝備與套裝掉率' },
   ];
   const ALCHEMY_COST_EXP = 1.60; // Exponential cost scaling per level up to Lv.20
   const DISPELL_PILL_DROP_RATE = 0.0001; // 散藥丹 0.01% per monster kill (Nemesis 1.5x)
@@ -7084,7 +7095,7 @@
     const uHaste = getAlchLv('haste') * 0.03;
     const uExp   = 1 + getAlchLv('exp') * 0.10;
     const uStone = 1 + getAlchLv('stone') * 0.15;
-    const uLoot  = 1 + getAlchLv('loot') * 0.14;
+    const uLoot  = 1 + getAlchLv('loot') * 0.07;
 
     const realm = REALMS[p.realmTier || 0] || REALMS[0];
 
@@ -7226,7 +7237,7 @@
     p.expMult = uExp * (1 + gSum.expPct + pSum.expPct + tm.expPct) * (eb && eb.mistTimer > 0 ? 1.50 : 1.0);
     p.runExpMult = 1 + pSum.expPct * 0.6;
     p.stoneMult = uStone * (1 + gSum.stonePct + pSum.stonePct + tm.stonePct + aL * 0.01) * (1 + (eb ? (eb.altarStonePct || 0) : 0)) * (eb && eb.mistTimer > 0 ? 1.50 : 1.0);
-    p.lootMult = uLoot * (1 + gSum.dropPct + pSum.dropPct + (tm.dropPct || 0) + aL * 0.01 + tL * 0.05) * (1 + (eb ? (eb.altarLootPct || 0) : 0));
+    p.lootMult = uLoot * (1 + gSum.dropPct + pSum.dropPct + (tm.dropPct || 0) + aL * 0.01 + tL * 0.03) * (1 + (eb ? (eb.altarLootPct || 0) : 0));
     p.dashMaxCd = Number(((legPowers.has('leg_dash') ? 1.65 : 2.5) * ((p.realmTier || 0) >= 2 ? 0.85 : 1) * Math.max(0.5, 1 - (tm.dashCdr || 0))).toFixed(2));
   }
 
@@ -13953,7 +13964,7 @@
         insp.innerHTML = `
           <div class="space-y-1">
             <div class="flex items-center justify-between gap-1"><div class="flex items-center gap-1.5 min-w-0"><span class="eq-slot-ico">${getItemSvgIcon(curItem)}</span><span class="font-black text-xs sm:text-sm truncate" style="color:${rd.color}">❓ 未鑑定・${rd.name}${slName}</span></div><div class="flex items-center gap-1.5 shrink-0"><span class="font-mono text-xs text-[#cbd5e1]">Lv.${curItem.ilvl}</span>${mobBackHtml}</div></div>
-            <div class="text-[11px] sm:text-xs text-[#fde047] font-bold">${rd.affixMin}-${rd.affixMax} 條詞綴 · 0-2 洞${curItem.pre30 ? ' · 通用暗金' : curItem.rarity === 'legendary' ? ' · 暗金特效' : curItem.rarity === 'set' ? ' · 套裝' : ''}</div>
+            <div class="text-[11px] sm:text-xs text-[#fde047] font-bold">${rd.affixMin === rd.affixMax ? `${rd.affixMin} 條固定詞條` : `${rd.affixMin}-${rd.affixMax} 條固定詞條`} · 0-2 隨機菱形詞條 · 0-2 洞${curItem.pre30 ? ' · 通用暗金' : curItem.rarity === 'legendary' ? ' · 暗金特效' : curItem.rarity === 'set' ? ' · 套裝' : ''}</div>
           </div>
           <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/10">
             <button id="btnInspId" class="xian-btn xian-btn-gold flex-1 py-1.5 sm:py-2 text-xs">🔍 鑑定 (💎 ${idCost.toLocaleString()})</button>
