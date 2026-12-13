@@ -96,8 +96,8 @@
 
   @keyframes pulseGlow { 0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(234,179,8,0.7)} 50%{transform:scale(1.07);box-shadow:0 0 0 5px rgba(234,179,8,0)} }
   .badge-pulse { animation: pulseGlow 1.6s ease-in-out infinite; }
-  @keyframes toastSlide { 0%{opacity:0;transform:translate(-50%,-10px)} 14%{opacity:1;transform:translate(-50%,0)} 82%{opacity:1;transform:translate(-50%,0)} 100%{opacity:0;transform:translate(-50%,-6px)} }
-  .zone-toast { animation: toastSlide 2.0s ease forwards; }
+  @keyframes toastSlide { 0%{opacity:0;transform:translate(-50%,-8px)} 8%{opacity:1;transform:translate(-50%,0)} 90%{opacity:1;transform:translate(-50%,0)} 100%{opacity:0;transform:translate(-50%,-6px)} }
+  .zone-toast { animation: toastSlide 2s ease forwards; }
 
   .hotbar-slot {
     width: 46px; height: 46px; background: rgba(20,27,38,0.95);
@@ -886,7 +886,7 @@
     </div>
   </div>
 
-  <div id="zoneToastContainer" class="fixed left-1/2 pointer-events-none z-20"></div>
+  <div id="zoneToastContainer" class="fixed left-1/2 pointer-events-none" style="z-index:60"></div>
 
   <!-- Town Nearby NPC Prompt Pill (Compact) -->
   <div id="townNearbyHint" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 xian-hud px-3 py-1.5 text-[11px] sm:text-xs font-black text-[#fef3c7] border-[#eab308] pointer-events-auto max-w-[82vw] text-center cursor-pointer"></div>
@@ -6013,14 +6013,17 @@
     writeSave(immediateCloud);
   }
 
+  const ZONE_TOAST_MS = 2000;
+  let zoneToastTimer = null;
   function showZoneToast(title, sub) {
     const c = document.getElementById('zoneToastContainer');
+    if (zoneToastTimer) { clearTimeout(zoneToastTimer); zoneToastTimer = null; }
     const d = document.createElement('div');
     d.className = 'zone-toast xian-hud px-3.5 py-1 text-center shadow-lg';
     const subHtml = (sub && viewW >= 640) ? `<div class="text-[11px] font-bold text-[#cbd5e1] mt-0.5">${sub}</div>` : '';
     d.innerHTML = `<div class="font-brush font-black text-xs sm:text-sm text-[#fde047] whitespace-nowrap">${title}</div>${subHtml}`;
     c.innerHTML = ''; c.appendChild(d);
-    setTimeout(() => { if (d.parentNode) d.remove(); }, 2100);
+    zoneToastTimer = setTimeout(() => { if (d.parentNode) d.remove(); zoneToastTimer = null; }, ZONE_TOAST_MS);
   }
   function addFloatText(x, y, text, color = '#fff', size = 14, isCrit = false) {
     if (!state) return;
