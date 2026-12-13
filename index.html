@@ -899,6 +899,17 @@
     .lb-row { padding: 5px 7px; gap: 6px; }
     .codex-res-bar { padding: 3px 7px; font-size: 9.5px; }
   }
+  .hotbar-slot.transmuted {
+    border-color: #fde047 !important;
+    background: linear-gradient(145deg, rgba(88,28,135,0.92), rgba(146,64,14,0.88)) !important;
+    box-shadow: 0 0 12px rgba(250,204,21,0.65), inset 0 0 8px rgba(216,180,254,0.45);
+  }
+  .transmute-pill {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 1px 6px; border-radius: 6px; font-size: 10px; font-weight: 900;
+    background: linear-gradient(90deg, #581c87 0%, #b45309 100%);
+    color: #fef08a; border: 1px solid #fde047;
+  }
 </style>
 </head>
 <body>
@@ -1788,17 +1799,20 @@
   // 1. CULTIVATION REALMS (凡人 -> Lv.10 煉氣 -> Lv.30 築基選六宗 -> Lv.60 結丹 -> Lv.100 元嬰)
   // =========================================================================
   const MAX_LEVEL = 100;
-  const BASE_MAX_ACTIVE_SKILLS = 4; // 凡人境主動神通上限 4 招，每提升 1 個大境界主動上限 +1（煉氣5/築基6/結丹7/元嬰8）
-  const MAX_PASSIVE_SKILLS = 4;     // 關卡中被動心法上限固定 4 招
+  const MAX_SKILL_LEVEL = 7;          // 所有關卡主動／被動技能上限統一為 Lv.7（滿 7 等有機緣質變，每場限 1 招）
+  const MAX_ACTIVE_SKILLS = 3;        // 全境界關卡主動神通上限固定 3 招
+  const BASE_MAX_ACTIVE_SKILLS = 3;
+  const MAX_PASSIVE_SKILLS = 2;       // 全境界關卡被動心法上限固定 2 招
+  const SKILL_TRANSMUTE_CHANCE = 0.35; // 技能升至 Lv.7 當下觸發質變的機率（每場最多僅 1 招能成功質變）
   const POST_BOSS_LOOT_SECONDS = 5.0;
   const WAVES_PER_STAGE = 20;
   const WAVE_DURATION = 20; // Seconds per wave (2x doubled: Waves 1..19 = 380s, Wave 20 = Stage Boss!)
   const REALMS = [
-    { tier: 0, name: '凡人境', short: '凡人', minLv: 1,   color: '#64748b', hpBonus: 0,    atkBonus: 0,    perkName: '凡胎肉身', perkDesc: '關卡主動 4 招、被動 4 招上限；尚待引氣入體，於凡俗磨礪根基', desc: '凡俗武者，擁 21 招凡人基礎武學與心法，蓄勢待發' },
-    { tier: 1, name: '煉氣期', short: '煉氣', minLv: 10,  color: '#0d9488', hpBonus: 70,   atkBonus: 0.22, perkName: '靈識初開・護體靈光', perkDesc: '主動神通上限 +1（增至 5 招）；拾取範圍 +25%、移速 +5%；每 18 秒自動凝聚【護體靈光】抵擋 1 次小怪受擊（首領／小王減傷 25%）', desc: '引氣入體！主動神通上限增至 5 招，解鎖 21 招煉氣期修仙法術與長春心法' },
-    { tier: 2, name: '築基期', short: '築基', minLv: 30,  color: '#2563eb', hpBonus: 180,  atkBonus: 0.52, perkName: '御風縮地・築基靈感', perkDesc: '主動神通上限 +1（增至 6 招）；瞬移冷卻 -15% 且原地殘留靈爆緩速敵人；每次局內選功法重骰次數增至 2 次', desc: '大道築基！主動神通上限增至 6 招，擇一踏入七大流派並解鎖築基通用功法！' },
-    { tier: 3, name: '結丹期', short: '結丹', minLv: 60,  color: '#d97706', hpBonus: 390,  atkBonus: 0.96, perkName: '金丹靈壓・丹紋破甲', perkDesc: '主動神通上限 +1（增至 7 招）；每 9.5 秒自動綻放金丹靈壓震退周圍小怪，並施加 3 秒【丹紋破甲】（受傷害 +10%）', desc: '凝結金丹！主動神通上限增至 7 招，解鎖結丹通用神通與宗門結丹絕學！' },
-    { tier: 4, name: '元嬰期', short: '元嬰', minLv: 100, color: '#9333ea', hpBonus: 720,  atkBonus: 1.66, perkName: '元嬰法相協戰・出竅保命', perkDesc: '主動神通上限 +1（增至 8 招）；元嬰法相每 3.2 秒降下金色天雷協戰；每場限 1 次瀕死【元嬰出竅】回 40% 血並瞬移脫險', desc: '碎丹成嬰！主動神通上限增至 8 招，解鎖元嬰大道與宗門終極神通！' },
+    { tier: 0, name: '凡人境', short: '凡人', minLv: 1,   color: '#64748b', hpBonus: 0,    atkBonus: 0,    perkName: '凡胎肉身', perkDesc: '關卡固定 3 主動＋2 被動上限（最高 Lv.7，滿等有機緣質變）；尚待引氣入體，於凡俗磨礪根基', desc: '凡俗武者，擁 29 招凡人基礎武學與心法，蓄勢待發' },
+    { tier: 1, name: '煉氣期', short: '煉氣', minLv: 10,  color: '#0d9488', hpBonus: 70,   atkBonus: 0.22, perkName: '靈識初開・護體靈光', perkDesc: '法寶溫養上限增至 3 件；拾取範圍 +25%、移速 +5%；每 18 秒自動凝聚【護體靈光】抵擋 1 次小怪受擊（首領／小王減傷 25%）', desc: '引氣入體！解鎖 28 招煉氣期修仙法術與長春心法，法寶溫養增至 3 件' },
+    { tier: 2, name: '築基期', short: '築基', minLv: 30,  color: '#2563eb', hpBonus: 180,  atkBonus: 0.52, perkName: '御風縮地・築基靈感', perkDesc: '法寶溫養上限增至 4 件；瞬移冷卻 -15% 且原地殘留靈爆緩速敵人；每次局內選功法重骰次數增至 2 次', desc: '大道築基！擇一踏入七大流派、解鎖築基神通與破境副本，法寶溫養增至 4 件！' },
+    { tier: 3, name: '結丹期', short: '結丹', minLv: 60,  color: '#d97706', hpBonus: 390,  atkBonus: 0.96, perkName: '金丹靈壓・丹紋破甲', perkDesc: '法寶溫養上限增至 5 件並解鎖無盡鎮魔塔；每 9.5 秒自動綻放金丹靈壓震退周圍小怪，並施加 3 秒【丹紋破甲】（受傷害 +10%）', desc: '凝結金丹！解鎖結丹神通、無盡鎮魔塔與宗門結丹絕學，法寶溫養增至 5 件！' },
+    { tier: 4, name: '元嬰期', short: '元嬰', minLv: 100, color: '#9333ea', hpBonus: 720,  atkBonus: 1.66, perkName: '元嬰法相協戰・出竅保命', perkDesc: '法寶溫養上限增至 6 件；元嬰法相每 3.2 秒降下金色天雷協戰；每場限 1 次瀕死【元嬰出竅】回 40% 血並瞬移脫險', desc: '碎丹成嬰！解鎖元嬰大道與宗門終極神通，法寶溫養增至 6 件！' },
   ];
   const REALM_THRESHOLDS = { 1: 10, 2: 30, 3: 60, 4: 100 };
 
@@ -1817,7 +1831,7 @@
   }
 
   function getMaxActiveSkills(p) {
-    return BASE_MAX_ACTIVE_SKILLS + Math.max(0, Math.min(4, (p && p.realmTier) || 0));
+    return MAX_ACTIVE_SKILLS;
   }
   function getActiveSkillIds(p) {
     return Object.keys((p && p.skills) || {}).filter(id => SKILLS[id] && SKILLS[id].type === 'active' && p.skills[id] > 0);
@@ -1835,21 +1849,23 @@
     if (activeIds.length >= maxAct) {
       const sect = p.sectId ? SECTS[p.sectId] : null;
       const sigSet = new Set(sect ? Object.values(sect.skills) : []);
+      const trId = state && state.transmutedSkillId;
       const ranked = activeIds.slice().sort((a, b) => {
-        const pri = (id) => id === 'mortal_slash' ? 0 : id === 'qi_needles' ? 1 : (!sigSet.has(id) ? 2 : 3);
+        const pri = (id) => id === trId ? 99 : id === 'mortal_slash' ? 0 : id === 'qi_needles' ? 1 : (!sigSet.has(id) ? 2 : 3);
         if (pri(a) !== pri(b)) return pri(a) - pri(b);
         const ta = (SKILLS[a] && SKILLS[a].minTier) || 0, tb = (SKILLS[b] && SKILLS[b].minTier) || 0;
         if (ta !== tb) return ta - tb;
         return (p.skills[a] || 0) - (p.skills[b] || 0);
       });
       replaced = ranked[0];
-      if (replaced) delete p.skills[replaced];
+      if (replaced && replaced !== trId) delete p.skills[replaced];
+      else return null;
     }
     p.skills[sid] = 1;
     return replaced;
   }
 
-  // Fresh starter skills granted at Wave 1 (Run Lv.1) based on Permanent Realm & Sect (respects dynamic active cap 4..8!)
+  // Fresh starter skills granted at Wave 1 (Run Lv.1): strictly 1 signature active so 2 active slots stay open for drafting!
   function pickRandomRogueActiveSkill(minTier, excludeMap = null, fallback = 'mortal_slash') {
     const pool = Object.keys(SKILLS).filter(id => {
       const s = SKILLS[id];
@@ -1864,20 +1880,21 @@
     const sect = ch.sectId ? SECTS[ch.sectId] : null;
     const sk = {};
     if (tier >= 2 && sect) {
+      const targetTier = Math.min(4, tier);
       if (ch.sectId === 'rogue') {
-        // 散修初始技能全隨機：依當前境界由全流派＋境界主動技能池各隨機抽取！
-        sk[pickRandomRogueActiveSkill(2, sk, sect.skills.zhuji)] = 1;
-        if (tier >= 3) sk[pickRandomRogueActiveSkill(3, sk, sect.skills.jiedan)] = 1;
-        if (tier >= 4) sk[pickRandomRogueActiveSkill(4, sk, sect.skills.yuanying)] = 1;
+        const fb = targetTier >= 4 ? sect.skills.yuanying : targetTier === 3 ? sect.skills.jiedan : sect.skills.zhuji;
+        sk[pickRandomRogueActiveSkill(targetTier, sk, fb)] = 1;
         return sk;
       }
-      sk[sect.skills.zhuji] = 1;
-      if (tier >= 3) sk[sect.skills.jiedan] = 1;
-      if (tier >= 4) sk[sect.skills.yuanying] = 1;
+      const sigId = targetTier >= 4 ? sect.skills.yuanying : targetTier === 3 ? sect.skills.jiedan : sect.skills.zhuji;
+      sk[sigId] = 1;
+      return sk;
+    }
+    if (tier >= 1) {
+      sk.qi_needles = 1;
       return sk;
     }
     sk.mortal_slash = 1;
-    if (tier >= 1) sk.qi_needles = 1;
     return sk;
   }
 
@@ -2238,8 +2255,58 @@
     ghost_scream_crit:  { id:'ghost_scream_crit',  name:'百鬼噬心',     icon:'😱', color:'#e879f9', type:'passive', req:'ghost',    minTier:3, maxLv:8, bonuses:{ critRate:0.02, critMult:0.07 },           desc:'每級：暴擊 +2%、暴傷 +7%' },
     nether_siphon:      { id:'nether_siphon',      name:'九幽吸靈',     icon:'🔮', color:'#a855f7', type:'passive', req:'ghost',    minTier:3, maxLv:8, bonuses:{ magicPct:0.04, regen:2, dropPct:0.03 },   desc:'每級：魔道 +4%、回血 +2/s、掉寶 +3%' },
     nether_lord:        { id:'nether_lord',        name:'幽冥鬼帝',     icon:'👑', color:'#c084fc', type:'passive', req:'ghost',    minTier:4, maxLv:8, bonuses:{ magicPct:0.05, critRate:0.02, dodge:0.02 }, desc:'每級：魔道 +5%、暴擊 +2%、閃避 +2%' },
-    underworld_sovereign:{ id:'underworld_sovereign',name:'幽冥大帝',   icon:'🌌', color:'#f43f5e', type:'passive', req:'ghost',    minTier:4, maxLv:8, bonuses:{ atkPct:0.04, aoePct:0.04, bossPct:0.04 }, desc:'每級：全傷 +4%、範圍 +4%、對首領 +4%' },
+    underworld_sovereign:{ id:'underworld_sovereign',name:'幽冥大帝',   icon:'🌌', color:'#f43f5e', type:'passive', req:'ghost',    minTier:4, maxLv:7, bonuses:{ atkPct:0.04, aoePct:0.04, bossPct:0.04 }, desc:'每級：全傷 +4%、範圍 +4%、對首領 +4%' },
   };
+  // Enforce unified Lv.7 max level across ALL active & passive skills, and allow drafting ALL unlocked actives!
+  for (const sk of Object.values(SKILLS)) {
+    sk.maxLv = MAX_SKILL_LEVEL;
+    if (sk.type === 'active') sk.learnable = true;
+  }
+
+  // ===== Lv.7 Skill Transmutation (神通／心法質變 — 滿 7 等當下機率觸發，每場限 1 招！) =====
+  function getSkillTransmuteMeta(sid) {
+    const sk = SKILLS[sid];
+    if (!sk) return { evoName: '道果質變', shortTag: '質變', summary: '' };
+    if (sk.type === 'active') {
+      const isOrbit = sid === 'dageng_array' || sid === 'iron_shields';
+      const prefix = sk.cat === 'melee' ? '破界・' : sk.cat === 'ranged' ? '絕影・' : '太虛・';
+      return {
+        evoName: `${prefix}${sk.name}`,
+        shortTag: '主動質變',
+        summary: isOrbit
+          ? '傷害 +65%、繞身數量 +3、範圍 +25%、轉速 +30%'
+          : '傷害 +65%、冷卻 -22%、範圍 +25%、額外齊發追蹤【質變道芒】並有機緣靈韻重擊！',
+      };
+    }
+    return {
+      evoName: `圓滿・${sk.name}`,
+      shortTag: '心法質變',
+      summary: '此心法全部加成翻倍（2×）＋ 額外全傷害 +12%、最大氣血 +12%、冷卻 -8%，並每 4.5 秒綻放【質變道韻環】震傷回血！',
+    };
+  }
+  function isSkillTransmuted(sid) {
+    return !!(state && state.transmutedSkillId === sid);
+  }
+  function triggerSkillTransmutation(sid, p) {
+    if (!state || !p || state.transmutedSkillId) return false;
+    const sk = SKILLS[sid];
+    if (!sk) return false;
+    state.transmutedSkillId = sid;
+    const meta = getSkillTransmuteMeta(sid);
+    state.transmutedInfo = meta;
+    if (sk.type === 'passive') p.transmuteAuraCd = 1.0;
+    recalcStats();
+    updateHotbarUI();
+    updateHud(1);
+    sfx.breakthrough();
+    state.shake = Math.max(state.shake, 11);
+    state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 175, color: '#fde047', life: 0.55, maxLife: 0.55 });
+    state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 120, color: '#c084fc', life: 0.48, maxLife: 0.48 });
+    spawnParticles(p.x, p.y, 16, '#fde047', { spd: 165, size: 4.0, life: 0.52 });
+    addFloatText(p.x, p.y - 54, `🌈【質變覺醒】${meta.evoName}！`, '#fde047', 16, true);
+    showZoneToast(`🌈 神通質變！【${sk.icon} ${sk.name}】蛻變為【${meta.evoName}】！`, meta.summary);
+    return true;
+  }
 
   function getSkillDmgInfo(sk) {
     if (!sk) return { label: '物法通用', short: '通', kind: 'util', bg: '#132a2e', bd: '#2dd4bf', fg: '#99f6e4', ico: '☯️' };
@@ -6991,14 +7058,24 @@
     const aB = at.body||0, aA = at.agi||0, aBo = at.bone||0, aQ = at.qi||0, aS = at.sense||0, aL = at.luck||0;
     const tB = Math.floor(aB/10), tA = Math.floor(aA/10), tBo = Math.floor(aBo/10), tQ = Math.floor(aQ/10), tS = Math.floor(aS/10), tL = Math.floor(aL/10);
 
-    // Data-Driven Passive Aggregator across ALL Realm & Sect Passives! (散修技能加成 +30% / 萬法歸宗 +45%!)
+    // Data-Driven Passive Aggregator across ALL Realm & Sect Passives! (散修技能加成 +30% / 萬法歸宗 +45% / Lv.7 心法質變 2×＋專屬道韻!)
     const roguePassMult = p.sectId === 'rogue' ? (p.specId === 'ro_omni' ? 1.45 : 1.30) : 1.0;
     const pSum = { hpFlat:0, regen:0, speedPct:0, pickup:0, atkPct:0, expPct:0, critRate:0, critMult:0, dropPct:0, rangedPct:0, meleePct:0, magicPct:0, cdr:0, bossPct:0, armor:0, dmgReduce:0, aoePct:0, dodge:0, stonePct:0 };
+    let hasTransmutedPassive = false;
+    const activeTrId = (state && state.player === p) ? state.transmutedSkillId : null;
     for (const [sid, slv] of Object.entries(p.skills || {})) {
       const sk = SKILLS[sid];
       if (!sk || sk.type !== 'passive' || !sk.bonuses || slv <= 0) continue;
-      for (const [k, v] of Object.entries(sk.bonuses)) if (k in pSum) pSum[k] += v * slv * roguePassMult;
+      const isTrPas = activeTrId === sid;
+      if (isTrPas) hasTransmutedPassive = true;
+      const trMult = isTrPas ? 2.0 : 1.0;
+      for (const [k, v] of Object.entries(sk.bonuses)) if (k in pSum) pSum[k] += v * slv * roguePassMult * trMult;
     }
+    if (hasTransmutedPassive) {
+      pSum.atkPct += 0.12;
+      pSum.cdr += 0.08;
+    }
+    const trPassiveHpPct = hasTransmutedPassive ? 0.12 : 0;
 
     const tm = getActiveTreasureMods(p);
     p.tMods = tm;
@@ -7006,7 +7083,7 @@
     const lvHp = (p.level - 1) * 8.5 + Math.pow(Math.max(0, p.level - 1), 1.18) * 0.30;
     const lvAtk = (p.level - 1) * 0.022 + Math.pow(Math.max(0, p.level - 1), 1.14) * 0.0036;
 
-    let maxHp = (95 + lvHp + realm.hpBonus + pSum.hpFlat * 0.72 + (p.bonusHp || 0) + (p.runBonusHp || 0) + gSum.hpFlat + aBo * 10 + aB * 4) * uHp * (1 + gSum.hpPct + set2HpPct + tm.hpPct + tBo * 0.02 + (p.sectId === 'blade' ? 0.22 : 0) + (p.specId === 'bl_vamp' ? 0.20 : 0));
+    let maxHp = (95 + lvHp + realm.hpBonus + pSum.hpFlat * 0.72 + (p.bonusHp || 0) + (p.runBonusHp || 0) + gSum.hpFlat + aBo * 10 + aB * 4) * uHp * (1 + gSum.hpPct + set2HpPct + tm.hpPct + trPassiveHpPct + tBo * 0.02 + (p.sectId === 'blade' ? 0.22 : 0) + (p.specId === 'bl_vamp' ? 0.20 : 0));
     const newMax = Math.round(maxHp);
     const diff = Math.max(0, newMax - (p.maxHp || 95));
     p.maxHp = newMax;
@@ -7065,10 +7142,12 @@
       // 4 Realm-Tier Signature Mechanics (Difficulty-Neutral Lore Perks!)
       qiVeilReady: (ch.realmTier || 0) >= 1, qiVeilCd: 0,
       jindanPulseCd: 5.0, nascentFireCd: 2.2, nascentCheatReady: (ch.realmTier || 0) >= 4,
+      transmuteAuraCd: 1.5,
     };
     return {
       stage, isTrial: !!trialObj, trial: trialObj || null, isEndless: !!isEndless, endlessClearedWave: 0,
       dailyKillsCommitted: 0, dailyClearCounted: false, tokenAwardedThisRun: null,
+      transmutedSkillId: null, transmutedInfo: null,
       time: 0, kills: 0, stonesEarned: 0, stonesCommitted: 0,
       wave: 1, maxWaves: maxW, waveTimer: waveDur, waveDuration: waveDur,
       bossSpawned: false, stageCleared: false, postBossTimer: 0, endOpened: false,
@@ -7564,12 +7643,13 @@
 
   function getOrbitConfig(sid, lv, p) {
     const isSw = sid === 'dageng_array', tm = p.tMods || {};
-    const extra = isSw
+    const isTr = isSkillTransmuted(sid);
+    const extra = (isTr ? 3 : 0) + (isSw
       ? (tm.dagengExtra || 0)
-      : ((p.sectId === 'artifact' && p.activeSetCnt >= 4 ? 2 : 0) + (p.specId === 'ar_orbit' ? 3 : 0) + (tm.shieldExtra || 0));
+      : ((p.sectId === 'artifact' && p.activeSetCnt >= 4 ? 2 : 0) + (p.specId === 'ar_orbit' ? 3 : 0) + (tm.shieldExtra || 0)));
     const cnt = (isSw ? (3 + Math.floor(lv / 2)) : (3 + Math.floor(lv / 3))) + extra;
-    const rad = ((isSw ? 72 : 64) + lv * 4) * p.aoeMult * (!isSw && p.specId === 'ar_orbit' ? 1.3 : 1);
-    return { cnt, rad, icd: isSw ? 0.38 : 0.42 };
+    const rad = ((isSw ? 72 : 64) + lv * 4) * p.aoeMult * (!isSw && p.specId === 'ar_orbit' ? 1.3 : 1) * (isTr ? 1.25 : 1.0);
+    return { cnt, rad, icd: (isSw ? 0.38 : 0.42) * (isTr ? 0.80 : 1.0) };
   }
 
   function findDensestEnemy(x, y, maxD) {
@@ -7584,13 +7664,15 @@
     return best;
   }
 
-  function castSkill(sid, lv, isEcho = false) {
+  function castSkill(sid, rawLv, isEcho = false) {
     const p = state.player, sk = SKILLS[sid]; if (!sk || sk.type !== 'active') return;
+    const isTr = isSkillTransmuted(sid);
+    const lv = isTr ? (rawLv + 2) : rawLv;
     const scaleRate = sk.scale != null ? sk.scale : 0.22;
-    const baseDmg = sk.dmg * (1 + (lv - 1) * scaleRate) * (lv >= sk.maxLv && p.realmTier >= 4 && sk.req !== 'any' ? 1.2 : 1);
-    const aoe = p.aoeMult, near = findNearest(p.x, p.y, 480, 1)[0];
+    const baseDmg = sk.dmg * (1 + (rawLv - 1) * scaleRate) * (rawLv >= sk.maxLv && p.realmTier >= 4 && sk.req !== 'any' ? 1.2 : 1) * (isTr ? 1.65 : 1.0);
+    const aoe = p.aoeMult * (isTr ? 1.25 : 1.0), near = findNearest(p.x, p.y, 480, 1)[0];
     const aim = near ? Math.atan2(near.y - p.y, near.x - p.x) : (p.dir < 0 ? Math.PI : 0);
-    const swPierce = p.sectId === 'sword' ? 2 : 0;
+    const swPierce = (p.sectId === 'sword' ? 2 : 0) + (isTr ? 2 : 0);
     const spExtra = p.sectId === 'spirit' ? 1 : 0;
     const spSpdMult = p.sectId === 'spirit' ? 1.25 : 1.0;
     p.castFlash = 0.22; p.castFlashCol = sk.color || '#fde047';
@@ -8081,11 +8163,27 @@
       }
     }
 
+    // Lv.7 Active Skill Transmutation Bonus: Clean Homing Dao Bolts + 35% Resonance Echo!
+    if (!isEcho && isTr) {
+      const boltTargets = findNearest(p.x, p.y, 540, 2);
+      boltTargets.forEach((bt, bi) => {
+        const ba = Math.atan2(bt.y - p.y, bt.x - p.x) + (bi === 0 ? -0.14 : 0.14);
+        state.projectiles.push({
+          kind: 'sword', x: p.x, y: p.y, vx: Math.cos(ba) * 600, vy: Math.sin(ba) * 600,
+          r: 8.5, dmg: Math.max(24, baseDmg * 0.55), sid, pierce: 3, hitSet: new Set(),
+          color: '#fde047', life: 1.05, homing: true,
+        });
+      });
+      if (Math.random() < 0.35) {
+        addFloatText(p.x, p.y - 40, '🌈 質變靈韻重擊！', '#fde047', 13, true);
+        castSkill(sid, rawLv, true);
+      }
+    }
     // Talisman Sect Innate Trait 【雙符連發】: 24% chance to instantly echo-cast any magic skill!
     if (!isEcho && p.sectId === 'talisman' && sk.cat === 'magic' && Math.random() < 0.24) {
       addFloatText(p.x, p.y - 36, '📜 雙符連發！', '#c4b5fd', 14, true);
       spawnParticles(p.x, p.y, 6, '#a5b4fc', { spd: 120, size: 3.4, life: 0.32 });
-      castSkill(sid, lv, true);
+      castSkill(sid, rawLv, true);
     }
     // Rogue 4-piece Set 【百家歸一】: 22% chance on any active skill cast to fire a homing prismatic Five-Element Sword-Qi!
     if (!isEcho && p.sectId === 'rogue' && p.activeSetCnt >= 4 && Math.random() < 0.22) {
@@ -8100,20 +8198,21 @@
 
   function updateOrbitingSkills(dt) {
     const p = state.player;
-    const speedBoost = (p.sectId === 'artifact' && p.activeSetCnt >= 4) ? 1.45 : 1.0;
+    const anyOrbitTr = isSkillTransmuted('dageng_array') || isSkillTransmuted('iron_shields');
+    const speedBoost = ((p.sectId === 'artifact' && p.activeSetCnt >= 4) ? 1.45 : 1.0) * (anyOrbitTr ? 1.30 : 1.0);
     state.orbitAngle += dt * 3.0 * speedBoost;
     for (const sid of ['dageng_array', 'iron_shields']) {
       const lv = p.skills[sid]; if (!lv) continue;
-      const isSword = sid === 'dageng_array';
+      const isSword = sid === 'dageng_array', isTr = isSkillTransmuted(sid);
       const sk = SKILLS[sid], cfg = getOrbitConfig(sid, lv, p);
-      const dmg = sk.dmg * (1 + (lv - 1) * (sk.scale || 0.22));
+      const dmg = sk.dmg * (1 + (lv - 1) * (sk.scale || 0.22)) * (isTr ? 1.65 : 1.0);
       for (let i = 0; i < cfg.cnt; i++) {
         const a = state.orbitAngle + (i * Math.PI * 2) / cfg.cnt, ox = p.x + Math.cos(a) * cfg.rad, oy = p.y + Math.sin(a) * cfg.rad;
         for (const e of state.enemies) {
           if (e.dead || (e.orbImm && e.orbImm[sid] > 0)) continue;
-          if (Math.hypot(e.x - ox, e.y - oy) <= e.r + 17) {
+          if (Math.hypot(e.x - ox, e.y - oy) <= e.r + (isTr ? 21 : 17)) {
             e.orbImm = e.orbImm || {}; e.orbImm[sid] = cfg.icd;
-            dealDamage(e, dmg, sid, { knockback: isSword ? 75 : 220, color: isSword ? '#38bdf8' : '#fde047' });
+            dealDamage(e, dmg, sid, { knockback: isSword ? 75 : 220, color: isTr ? '#fde047' : (isSword ? '#38bdf8' : '#fde047') });
           }
         }
       }
@@ -8377,7 +8476,7 @@
     const d0 = curLv > 0 ? Math.round(sk.dmg * (1 + (curLv - 1) * sc)) : 0;
     const d1 = Math.round(sk.dmg * (1 + (nextLv - 1) * sc));
     const lines = [curLv > 0 ? `基礎威力：${d0} → <b>${d1}</b> (+${Math.round(((d1 - d0) / Math.max(1, d0)) * 100)}%)` : `基礎威力：<b>${d1}</b> · 冷卻 ${sk.cd}s`];
-    if (sid === 'mortal_slash') lines.push(`前劈半徑：${58 + curLv * 4 + (curLv >= 4 ? 10 : 0)} → <b>${58 + nextLv * 4 + (nextLv >= 4 ? 10 : 0)}</b>${nextLv === 4 ? ' · <span class="text-[#5eead4] font-black">劍氣微芒 (+10 劍距)！</span>' : '（單向前劈，上限 Lv.6）'}`);
+    if (sid === 'mortal_slash') lines.push(`前劈半徑：${58 + curLv * 4 + (curLv >= 4 ? 10 : 0)} → <b>${58 + nextLv * 4 + (nextLv >= 4 ? 10 : 0)}</b>${nextLv === 4 ? ' · <span class="text-[#5eead4] font-black">劍氣微芒 (+10 劍距)！</span>' : '（單向前劈，上限 Lv.7）'}`);
     else if (sid === 'qi_needles') lines.push(`飛針數：${2 + Math.floor(curLv / 3)} → <b>${2 + Math.floor(nextLv / 3)}</b>${nextLv === 5 ? ' · <span class="text-[#fde047] font-black">穿透 +1！</span>' : ''}`);
     else if (sid === 'fire_orb') lines.push(`爆裂半徑：${48 + curLv * 4} → <b>${48 + nextLv * 4}</b>${nextLv === 5 ? ' · <span class="text-[#fde047] font-black">雙火彈齊發！</span>' : ''}`);
     else if (sid === 'bamboo_swords') lines.push(`飛劍數：${2 + Math.floor((curLv + 1) / 2)} → <b>${2 + Math.floor((nextLv + 1) / 2)}</b> · 穿透 ${2 + Math.floor(nextLv / 3)}`);
@@ -8542,7 +8641,7 @@
       if (curLv === 0 && actCnt < maxAct) {
         score += actCnt < Math.min(3, maxAct) ? 28 : 18;
       } else if (curLv > 0) {
-        score += 18 + curLv * 3.5;
+        score += 18 + curLv * 3.5 + (curLv === MAX_SKILL_LEVEL - 1 && state && !state.transmutedSkillId ? 15 : 0);
       }
       // Subtle base power tie-breaker
       if (sk.dmg) score += Math.min(18, sk.dmg / 12);
@@ -8577,7 +8676,7 @@
       if (curLv === 0 && pasCnt < MAX_PASSIVE_SKILLS) {
         score += actCnt >= Math.min(3, maxAct) ? 22 : 10;
       } else if (curLv > 0) {
-        score += 14 + curLv * 3;
+        score += 14 + curLv * 3 + (curLv === MAX_SKILL_LEVEL - 1 && state && !state.transmutedSkillId ? 15 : 0);
       }
     }
     return score;
@@ -8599,16 +8698,25 @@
       const sk = SKILLS[c.id];
       if (!sk) return false;
       const curLv = p.skills[c.id] || 0, nxt = curLv + 1;
+      if (curLv >= sk.maxLv) return false;
       if (sk.type === 'active' && curLv === 0 && getActiveSkillIds(p).length >= getMaxActiveSkills(p)) return false;
       if (sk.type === 'passive' && curLv === 0 && getPassiveSkillIds(p).length >= MAX_PASSIVE_SKILLS) return false;
       p.skills[c.id] = nxt;
-      recalcStats(); updateHotbarUI(); updateHud(1);
-      if (isAuto) {
-        sfx.gem();
-        const tag = curLv === 0 ? '新習' : `Lv.${nxt}`;
-        const typeLbl = sk.type === 'active' ? '主動' : '被動';
-        addFloatText(p.x, p.y - 44, `🤖 [${typeLbl}] ${sk.icon}${sk.name} ${tag}`, sk.type === 'active' ? '#fde047' : '#7dd3fc', 13, true);
-        showZoneToast(`🤖 自動選取${typeLbl}功法【${sk.icon} ${sk.name} ${tag}】`, sk.desc);
+      let didTransmute = false;
+      if (nxt === MAX_SKILL_LEVEL && state && !state.transmutedSkillId) {
+        if (Math.random() < SKILL_TRANSMUTE_CHANCE) {
+          didTransmute = triggerSkillTransmutation(c.id, p);
+        }
+      }
+      if (!didTransmute) {
+        recalcStats(); updateHotbarUI(); updateHud(1);
+        if (isAuto) {
+          sfx.gem();
+          const tag = curLv === 0 ? '新習' : `Lv.${nxt}`;
+          const typeLbl = sk.type === 'active' ? '主動' : '被動';
+          addFloatText(p.x, p.y - 44, `🤖 [${typeLbl}] ${sk.icon}${sk.name} ${tag}`, sk.type === 'active' ? '#fde047' : '#7dd3fc', 13, true);
+          showZoneToast(`🤖 自動選取${typeLbl}功法【${sk.icon} ${sk.name} ${tag}】`, sk.desc);
+        }
       }
       return true;
     } else {
@@ -8664,9 +8772,16 @@
     document.getElementById('lvlUpTitle').innerHTML = `<span class="whitespace-nowrap">${mobLvl ? `功法 Lv.${p.runLevel}` : `選擇功法 · 局內 Lv.${p.runLevel}`}</span>${actBadge}${pasBadge}`;
     const unspent = getUnspentStatPoints(p);
     const note = document.getElementById('lvlUpStatNote');
-    if (unspent > 0) {
+    const trId = state && state.transmutedSkillId;
+    const noteParts = [];
+    if (unspent > 0) noteParts.push(`<span>✨ 尚有 <b>${unspent}</b> 靈根點未配</span>`);
+    if (trId && SKILLS[trId]) {
+      const m = state.transmutedInfo || getSkillTransmuteMeta(trId);
+      noteParts.push(`<span class="transmute-pill">🌈 本場已質變：${SKILLS[trId].icon}${m.evoName}</span>`);
+    }
+    if (noteParts.length) {
       note.classList.remove('hidden');
-      note.innerHTML = `<span>✨ 尚有 <b>${unspent}</b> 靈根點未配</span>`;
+      note.innerHTML = noteParts.join('');
     } else {
       note.classList.add('hidden');
     }
@@ -8686,6 +8801,11 @@
         const reqLabel = sk.req === 'realm' ? `${REALMS[sk.minTier || 0].short}` : `${SECTS[sk.req].name}`;
         const deltaTxt = getSkillDeltaText(c.id, curLv, nxt);
         const showDelta = deltaTxt && !deltaTxt.includes(sk.desc);
+        const canRollTransmute = (nxt === MAX_SKILL_LEVEL && state && !state.transmutedSkillId);
+        const lvPillTxt = curLv === 0 ? '新習' : (nxt === MAX_SKILL_LEVEL ? `Lv.${curLv}→7 滿` : `Lv.${curLv}→${nxt}`);
+        const transmuteHintHtml = canRollTransmute
+          ? `<div class="mt-1 rounded px-2 py-1 text-[10px] sm:text-[10.5px] font-black text-[#fef08a] border border-[#fde047]/80" style="background:linear-gradient(90deg,rgba(88,28,135,0.78),rgba(146,64,14,0.75))">🌈 升至 Lv.7 有機緣觸發【${sk.type === 'active' ? '神通質變' : '心法質變'}】（每場限 1 招）</div>`
+          : '';
         btn.innerHTML = `
           <div class="w-full">
             <div class="flex items-center justify-between gap-1.5">
@@ -8697,12 +8817,13 @@
                 </div>
               </div>
               <div class="flex flex-col items-end gap-0.5 shrink-0">
-                <span class="text-[10px] font-black px-1.5 py-0.5 rounded shrink-0 ${sk.type === 'active' ? 'bg-[#b45309] text-white' : 'bg-[#0f766e] text-white'}">${curLv === 0 ? '新習' : `Lv.${curLv}→${nxt}`}</span>
+                <span class="text-[10px] font-black px-1.5 py-0.5 rounded shrink-0 ${canRollTransmute ? 'bg-[#7e22ce] text-[#fef08a] border border-[#fde047]' : (sk.type === 'active' ? 'bg-[#b45309] text-white' : 'bg-[#0f766e] text-white')}">${lvPillTxt}</span>
                 ${recPill}
               </div>
             </div>
             <p class="lvl-card-desc text-xs text-[#cbd5e1] mt-1.5">${sk.desc}</p>
             ${showDelta ? `<div class="lvl-card-delta mt-1.5 rounded bg-[#0f1622] border border-[#475569] px-2 py-1 text-[11px] text-[#93c5fd]">${deltaTxt}</div>` : ''}
+            ${transmuteHintHtml}
           </div>
         `;
         btn.onclick = () => {
@@ -8991,7 +9112,7 @@
 
     const subMsg = tier === 2 && sectId
       ? `已拜入【${SECTS[sectId].name}】，法寶溫養增至 ${getMaxEquippedTreasures(p)} 件，儲物袋獲贈未鑑定本命兵器！`
-      : `主動神通上限增至 ${getMaxActiveSkills(p)} 招、法寶溫養增至 ${getMaxEquippedTreasures(p)} 件！`;
+      : `法寶溫養上限增至 ${getMaxEquippedTreasures(p)} 件，並解鎖【${REALMS[tier].perkName}】位階特效！`;
     showZoneToast(`⚡ 境界突破！【${REALMS[tier].name}】`, subMsg);
     document.getElementById('breakthroughOverlay').classList.add('hidden');
     activeModal = null; renderHudAvatar();
@@ -9776,12 +9897,36 @@
     else { const ml = Math.hypot(mx, my); if (ml > 0) { p.vx = (mx / ml) * effSpd; p.vy = (my / ml) * effSpd; if (Math.abs(mx) > 0.1) p.dir = mx < 0 ? -1 : 1; p.walkPhase += dt * 11; } else { p.vx = 0; p.vy = 0; } }
     p.x += p.vx * dt; p.y += p.vy * dt;
 
+    // Lv.7 Passive Transmutation Exclusive Dao Aura (每 4.5s 綻放質變道韻環：震傷緩速＋回血 3%!)
+    if (state.transmutedSkillId && SKILLS[state.transmutedSkillId] && SKILLS[state.transmutedSkillId].type === 'passive' && !state.stageCleared) {
+      p.transmuteAuraCd = (p.transmuteAuraCd || 0) - dt;
+      if (p.transmuteAuraCd <= 0) {
+        const ar = Math.round(138 * (p.aoeMult || 1));
+        let hitCnt = 0;
+        for (const e of state.enemies) {
+          if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= ar + e.r) {
+            hitCnt++;
+            dealDamage(e, Math.round(30 + p.level * 1.15), 'transmute_aura', { isProc: true, slow: 1.2, knockback: 95, color: '#fde047' });
+          }
+        }
+        if (hitCnt > 0) {
+          p.transmuteAuraCd = 4.5;
+          healPlayer(Math.max(4, Math.round(p.maxHp * 0.03)), false);
+          state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: ar, color: '#fde047', life: 0.42, maxLife: 0.42 });
+          spawnParticles(p.x, p.y, 8, '#e879f9', { spd: 130, size: 3.0, life: 0.34 });
+        } else {
+          p.transmuteAuraCd = 0.6;
+        }
+      }
+    }
+
     // Auto-cast Active Skills
     for (const [sid, lv] of Object.entries(p.skills)) {
       const sk = SKILLS[sid]; if (!sk || sk.type !== 'active' || sid === 'dageng_array' || sid === 'iron_shields') continue;
       p.skillTimers[sid] = (p.skillTimers[sid] || 0) - dt;
       if (p.skillTimers[sid] <= 0) {
-        p.skillTimers[sid] = Math.max(0.24, sk.cd * (1 - p.cdr));
+        const trCdMult = isSkillTransmuted(sid) ? 0.78 : 1.0;
+        p.skillTimers[sid] = Math.max(0.20, sk.cd * trCdMult * (1 - p.cdr));
         castSkill(sid, lv);
       }
     }
@@ -11041,31 +11186,31 @@
       }
     }
 
-    // Orbiting Sect Artifacts (Refined & Clean — never obstructs player or enemy telegraphs!)
+    // Orbiting Sect Artifacts (Refined & Clean — subtle gold-violet halo when Lv.7 Transmuted!)
     for (const sid of ['dageng_array', 'iron_shields']) {
       const lv = p.skills[sid]; if (!lv) continue;
-      const isSw = sid === 'dageng_array', cfg = getOrbitConfig(sid, lv, p);
+      const isSw = sid === 'dageng_array', isTr = isSkillTransmuted(sid), cfg = getOrbitConfig(sid, lv, p);
       ctx.save(); ctx.translate(p.x, p.y);
-      ctx.strokeStyle = isSw ? 'rgba(253,224,71,0.18)' : 'rgba(234,179,8,0.16)';
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = isTr ? 'rgba(250,204,21,0.34)' : (isSw ? 'rgba(253,224,71,0.18)' : 'rgba(234,179,8,0.16)');
+      ctx.lineWidth = isTr ? 1.8 : 1.2;
       ctx.beginPath(); ctx.arc(0, 0, cfg.rad, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
 
       for (let i = 0; i < cfg.cnt; i++) {
         const a = state.orbitAngle + (i * Math.PI * 2) / cfg.cnt, ox = p.x + Math.cos(a) * cfg.rad, oy = p.y + Math.sin(a) * cfg.rad;
         ctx.save(); ctx.translate(p.x, p.y);
-        ctx.strokeStyle = isSw ? 'rgba(94,234,212,0.34)' : 'rgba(250,204,21,0.28)';
-        ctx.lineWidth = isSw ? 3.6 : 4.2; ctx.lineCap = 'round';
+        ctx.strokeStyle = isTr ? 'rgba(232,121,249,0.44)' : (isSw ? 'rgba(94,234,212,0.34)' : 'rgba(250,204,21,0.28)');
+        ctx.lineWidth = isTr ? 4.4 : (isSw ? 3.6 : 4.2); ctx.lineCap = 'round';
         ctx.beginPath(); ctx.arc(0, 0, cfg.rad, a - 0.30, a); ctx.stroke();
         ctx.restore();
 
-        ctx.save(); ctx.translate(ox, oy); ctx.rotate(a + Math.PI / 2); ctx.scale(0.96, 0.96);
+        ctx.save(); ctx.translate(ox, oy); ctx.rotate(a + Math.PI / 2); ctx.scale(isTr ? 1.08 : 0.96, isTr ? 1.08 : 0.96);
         if (isSw) {
-          ctx.fillStyle = '#10b981'; ctx.strokeStyle = 'rgba(254,240,138,0.85)'; ctx.lineWidth = 1.3;
+          ctx.fillStyle = isTr ? '#fde047' : '#10b981'; ctx.strokeStyle = isTr ? '#e879f9' : 'rgba(254,240,138,0.85)'; ctx.lineWidth = isTr ? 1.6 : 1.3;
           ctx.beginPath(); ctx.moveTo(0, -15); ctx.lineTo(3.6, 5); ctx.lineTo(0, 10); ctx.lineTo(-3.6, 5); ctx.closePath(); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#fde047'; ctx.fillRect(-4.8, 3.2, 9.6, 2.0);
         } else {
-          ctx.fillStyle = '#d97706'; ctx.strokeStyle = 'rgba(254,240,138,0.85)'; ctx.lineWidth = 1.4;
+          ctx.fillStyle = isTr ? '#f59e0b' : '#d97706'; ctx.strokeStyle = isTr ? '#e879f9' : 'rgba(254,240,138,0.85)'; ctx.lineWidth = isTr ? 1.7 : 1.4;
           ctx.beginPath(); ctx.moveTo(0, -11); ctx.lineTo(8.8, -5.5); ctx.lineTo(8.8, 5.5); ctx.lineTo(0, 11); ctx.lineTo(-8.8, 5.5); ctx.lineTo(-8.8, -5.5); ctx.closePath(); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(0, 0, 3.4, 0, Math.PI * 2); ctx.fill();
         }
@@ -14408,8 +14553,11 @@
     if (pauseMobPage >= totalPages) pauseMobPage = totalPages - 1;
     const slice = mob ? entries.slice(pauseMobPage * perPage, (pauseMobPage + 1) * perPage) : entries;
     document.getElementById('pauseSkillsList').innerHTML = slice.map(([sid, lv]) => {
-      const sk = SKILLS[sid], d = p.damageLog[sid] || 0;
-      return `<div class="flex justify-between items-center gap-1 bg-[#141c28] border border-[#334155] rounded px-2 py-1 sm:px-2.5 sm:py-1.5"><span class="inline-flex items-center gap-1 min-w-0 truncate"><b>${sk.icon} ${sk.name}</b> ${renderSkillDmgBadge(sk, true)} <span class="text-[#5eead4] font-mono">Lv.${lv}</span></span><span class="font-mono text-[#94a3b8] shrink-0">${d > 0 ? `傷害 ${d.toLocaleString()}` : '心法被動'}</span></div>`;
+      const sk = SKILLS[sid], d = p.damageLog[sid] || 0, isTr = isSkillTransmuted(sid);
+      const trMeta = isTr ? (state.transmutedInfo || getSkillTransmuteMeta(sid)) : null;
+      const trBadge = isTr ? '<span class="transmute-pill">🌈質變</span>' : '';
+      const rightTxt = sk.type === 'passive' ? (isTr ? '心法2×＋道韻' : '心法被動') : (d > 0 ? `傷害 ${d.toLocaleString()}` : (isTr ? '神通質變' : '傷害 0'));
+      return `<div class="flex justify-between items-center gap-1 ${isTr ? 'bg-[#261438] border-[#fde047]' : 'bg-[#141c28] border-[#334155]'} border rounded px-2 py-1 sm:px-2.5 sm:py-1.5"><span class="inline-flex items-center gap-1 min-w-0 truncate"><b>${sk.icon} ${isTr ? trMeta.evoName : sk.name}</b> ${trBadge}${renderSkillDmgBadge(sk, true)} <span class="text-[#5eead4] font-mono">${isTr ? '✦Lv.7' : `Lv.${lv}`}</span></span><span class="font-mono text-[#94a3b8] shrink-0">${rightTxt}</span></div>`;
     }).join('');
     const pg = document.getElementById('pauseMobPager');
     if (pg) {
@@ -14488,12 +14636,13 @@
       ? allBadges.slice(0, maxB).join('') + (allBadges.length > maxB ? `<span class="px-1.5 py-0.5 rounded bg-[#1e293b] text-[#fde047] font-bold">…共 ${allBadges.length} 件</span>` : '')
       : '<span class="text-[#64748b]">本場尚未拾獲裝備、魔核或法寶</span>';
     const specialLabels = {
-      nascent_soul: { icon:'👑', name:'元嬰法相天雷', color:'#fde047' },
-      wind_dash:    { icon:'🌬️', name:'築基御風殘影', color:'#38bdf8' },
+      nascent_soul:   { icon:'👑', name:'元嬰法相天雷', color:'#fde047' },
+      wind_dash:      { icon:'🌬️', name:'築基御風殘影', color:'#38bdf8' },
+      transmute_aura: { icon:'🌈', name:'心法質變道韻環', color:'#e879f9' },
     };
     const barCap = isShortMob() ? 3 : (mob ? 4 : 6);
     const sorted = Object.entries(p.damageLog).sort((a, b) => b[1] - a[1]).slice(0, barCap), maxD = sorted.length ? sorted[0][1] : 1;
-    document.getElementById('endDamageBars').innerHTML = sorted.map(([sid, dmg]) => { const sk = SKILLS[sid] || specialLabels[sid] || { icon:'⚡', name:'法寶特效', color:'#f59e0b' }; const tagHtml = SKILLS[sid] ? ` ${renderSkillDmgBadge(SKILLS[sid], true)}` : ''; return `<div class="text-[11px] sm:text-xs"><div class="flex justify-between items-center font-bold mb-0.5"><span class="inline-flex items-center gap-1">${sk.icon} ${sk.name}${tagHtml}</span><span class="font-mono">${dmg.toLocaleString()}</span></div><div class="bar-track h-1.5 sm:h-2 w-full"><div style="width:${Math.max(4, Math.round((dmg/maxD)*100))}%;background:${sk.color}" class="h-full"></div></div></div>`; }).join('');
+    document.getElementById('endDamageBars').innerHTML = sorted.map(([sid, dmg]) => { const sk = SKILLS[sid] || specialLabels[sid] || { icon:'⚡', name:'法寶特效', color:'#f59e0b' }; const isTr = isSkillTransmuted(sid); const trTag = isTr ? ' <span class="transmute-pill">🌈質變</span>' : ''; const tagHtml = SKILLS[sid] ? ` ${renderSkillDmgBadge(SKILLS[sid], true)}` : ''; return `<div class="text-[11px] sm:text-xs"><div class="flex justify-between items-center font-bold mb-0.5"><span class="inline-flex items-center gap-1">${sk.icon} ${isTr ? (state.transmutedInfo ? state.transmutedInfo.evoName : sk.name) : sk.name}${trTag}${tagHtml}</span><span class="font-mono">${dmg.toLocaleString()}</span></div><div class="bar-track h-1.5 sm:h-2 w-full"><div style="width:${Math.max(4, Math.round((dmg/maxD)*100))}%;background:${sk.color}" class="h-full"></div></div></div>`; }).join('');
     const row = document.getElementById('endActionRow'); row.innerHTML = '';
     row.className = mob ? 'grid grid-cols-2 gap-1.5 pt-0.5' : 'flex flex-col sm:flex-row gap-2.5 pt-1';
     if (isEnd) {
@@ -14557,21 +14706,30 @@
     actives.forEach(([sid, lv]) => {
       const sk = SKILLS[sid];
       const dInfo = getSkillDmgInfo(sk);
-      const s = document.createElement('div'); s.className = 'hotbar-slot';
-      s.title = `[${dInfo.label}] ${sk.name} Lv.${lv} — ${sk.desc}`;
+      const isTr = isSkillTransmuted(sid);
+      const trMeta = isTr ? (state.transmutedInfo || getSkillTransmuteMeta(sid)) : null;
+      const s = document.createElement('div'); s.className = `hotbar-slot${isTr ? ' transmuted' : ''}`;
+      s.title = isTr
+        ? `🌈【質變覺醒】${trMeta.evoName} Lv.${lv} — ${trMeta.summary}`
+        : `[${dInfo.label}] ${sk.name} Lv.${lv}/${MAX_SKILL_LEVEL} — ${sk.desc}`;
       s.style.borderColor = '#eab308';
-      s.innerHTML = `<span class="absolute top-0 left-0 font-black px-1 rounded-br leading-none" style="background:${dInfo.bg};color:${dInfo.fg};font-size:8.5px;border-right:1px solid ${dInfo.bd};border-bottom:1px solid ${dInfo.bd}">${dInfo.short}</span><span class="text-lg leading-none">${sk.icon}</span><div class="cd-mask absolute inset-x-0 bottom-0 bg-black/55 pointer-events-none" data-skill="${sid}" style="height:0%"></div><span class="absolute bottom-0 right-0 text-[9px] font-mono font-black px-1 bg-black/80 text-[#fde047] rounded-tl">Lv${lv}</span>`;
+      s.innerHTML = `<span class="absolute top-0 left-0 font-black px-1 rounded-br leading-none" style="background:${isTr ? '#7e22ce' : dInfo.bg};color:${isTr ? '#fef08a' : dInfo.fg};font-size:8.5px;border-right:1px solid ${isTr ? '#fde047' : dInfo.bd};border-bottom:1px solid ${isTr ? '#fde047' : dInfo.bd}">${isTr ? '🌈' : dInfo.short}</span><span class="text-lg leading-none">${sk.icon}</span><div class="cd-mask absolute inset-x-0 bottom-0 bg-black/55 pointer-events-none" data-skill="${sid}" style="height:0%"></div><span class="absolute bottom-0 right-0 text-[9px] font-mono font-black px-1 ${isTr ? 'bg-[#7e22ce]/95 text-[#fef08a]' : 'bg-black/80 text-[#fde047]'} rounded-tl">${isTr ? '✦7' : `Lv${lv}`}</span>`;
       bar.appendChild(s);
     });
     for (let ei = actives.length; ei < maxAct; ei++) {
       const es = document.createElement('div'); es.className = 'hotbar-slot opacity-45';
       es.style.borderStyle = 'dashed'; es.style.borderColor = '#64748b'; es.style.background = 'rgba(15,23,42,0.55)';
-      es.title = `空餘神通格（目前境界上限 ${maxAct} 招）`;
+      es.title = `空餘神通格（上限 ${maxAct} 招）`;
       es.innerHTML = `<span class="text-[10px] font-mono font-black text-[#64748b]">空</span>`;
       bar.appendChild(es);
     }
     const strip = document.getElementById('hudSetStrip');
     const chips = [];
+    if (state.transmutedSkillId && SKILLS[state.transmutedSkillId]) {
+      const tsk = SKILLS[state.transmutedSkillId];
+      const tmInfo = state.transmutedInfo || getSkillTransmuteMeta(state.transmutedSkillId);
+      chips.push(`<span class="text-[11px] font-black px-2 py-0.5 rounded border border-[#fde047] text-[#fef08a]" style="background:linear-gradient(90deg,rgba(88,28,135,0.92),rgba(146,64,14,0.9))">🌈 質變：${tsk.icon}${tmInfo.evoName}</span>`);
+    }
     if (passives.length > 0) {
       const sumLv = passives.reduce((a, [, lv]) => a + lv, 0);
       chips.push(`<span class="text-[11px] font-black px-2 py-0.5 rounded bg-[#142030]/95 border border-[#38bdf8] text-[#7dd3fc]">📘 已修心法 ${passives.length}/${MAX_PASSIVE_SKILLS} (總 Lv.${sumLv})</span>`);
