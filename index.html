@@ -524,6 +524,8 @@
     #bossHud { width: 100% !important; max-width: 340px; margin-top: 3px !important; padding: 3px 8px !important; }
     #bossHud .boss-bar-track { height: 8px !important; }
     .hotbar-slot { width: 35px !important; height: 35px !important; border-radius: 6px !important; flex-shrink: 0; }
+    #hudHotbar.hotbar-compact .hotbar-slot { width: 30px !important; height: 30px !important; }
+    #hudHotbar.hotbar-compact { gap: 2px !important; padding: 2px !important; }
     #hudHotbar {
       flex-wrap: nowrap !important; overflow-x: auto; max-width: calc(100vw - 84px) !important;
       padding: 3px !important; gap: 3px !important; scrollbar-width: none;
@@ -1507,15 +1509,16 @@
   // 1. CULTIVATION REALMS (凡人 -> Lv.10 煉氣 -> Lv.30 築基選六宗 -> Lv.60 結丹 -> Lv.100 元嬰)
   // =========================================================================
   const MAX_LEVEL = 100;
-  const MAX_ACTIVE_SKILLS = 4; // 關卡中主動神通技能上限（最多 4 招）
+  const BASE_MAX_ACTIVE_SKILLS = 4; // 凡人境主動神通上限 4 招，每提升 1 個大境界主動上限 +1（煉氣5/築基6/結丹7/元嬰8）
+  const MAX_PASSIVE_SKILLS = 4;     // 關卡中被動心法上限固定 4 招
   const WAVES_PER_STAGE = 20;
   const WAVE_DURATION = 20; // Seconds per wave (2x doubled: Waves 1..19 = 380s, Wave 20 = Stage Boss!)
   const REALMS = [
-    { tier: 0, name: '凡人境', short: '凡人', minLv: 1,   color: '#64748b', hpBonus: 0,    atkBonus: 0,    perkName: '凡胎肉身', perkDesc: '尚待引氣入體，於凡俗磨礪根基', desc: '凡俗武者，擁 21 招凡人基礎武學與心法，蓄勢待發' },
-    { tier: 1, name: '煉氣期', short: '煉氣', minLv: 10,  color: '#0d9488', hpBonus: 70,   atkBonus: 0.22, perkName: '靈識初開・護體靈光', perkDesc: '拾取範圍 +25%、移速 +5%；每 18 秒自動凝聚【護體靈光】抵擋 1 次小怪受擊並輕微震退（承受首領／小王重擊改為減傷 25%）', desc: '引氣入體！解鎖 21 招煉氣期修仙法術與長春心法' },
-    { tier: 2, name: '築基期', short: '築基', minLv: 30,  color: '#2563eb', hpBonus: 180,  atkBonus: 0.52, perkName: '御風縮地・築基靈感', perkDesc: '瞬移冷卻 -15% 且原地殘留靈爆緩速敵人；每次局內選功法重骰次數增至 2 次', desc: '大道築基！擇一踏入七大流派（六宗＋自由散修）並解鎖築基通用功法！' },
-    { tier: 3, name: '結丹期', short: '結丹', minLv: 60,  color: '#d97706', hpBonus: 390,  atkBonus: 0.96, perkName: '金丹靈壓・丹紋破甲', perkDesc: '每 9.5 秒自動綻放金丹靈壓震退周圍小怪，並對範圍內敵人施加 3 秒【丹紋破甲】（受傷害 +10%）', desc: '凝結金丹！解鎖結丹通用神通與宗門結丹絕學！' },
-    { tier: 4, name: '元嬰期', short: '元嬰', minLv: 100, color: '#9333ea', hpBonus: 720,  atkBonus: 1.66, perkName: '元嬰法相協戰・出竅保命', perkDesc: '元嬰法相每 3.2 秒自動降下金色天雷協戰補刀；每場限 1 次瀕死【元嬰出竅】回復 40% 氣血並瞬移脫險', desc: '碎丹成嬰！解鎖元嬰大道與宗門終極神通，滿級後永久修為悟道可持續獲得靈根點！' },
+    { tier: 0, name: '凡人境', short: '凡人', minLv: 1,   color: '#64748b', hpBonus: 0,    atkBonus: 0,    perkName: '凡胎肉身', perkDesc: '關卡主動 4 招、被動 4 招上限；尚待引氣入體，於凡俗磨礪根基', desc: '凡俗武者，擁 21 招凡人基礎武學與心法，蓄勢待發' },
+    { tier: 1, name: '煉氣期', short: '煉氣', minLv: 10,  color: '#0d9488', hpBonus: 70,   atkBonus: 0.22, perkName: '靈識初開・護體靈光', perkDesc: '主動神通上限 +1（增至 5 招）；拾取範圍 +25%、移速 +5%；每 18 秒自動凝聚【護體靈光】抵擋 1 次小怪受擊（首領／小王減傷 25%）', desc: '引氣入體！主動神通上限增至 5 招，解鎖 21 招煉氣期修仙法術與長春心法' },
+    { tier: 2, name: '築基期', short: '築基', minLv: 30,  color: '#2563eb', hpBonus: 180,  atkBonus: 0.52, perkName: '御風縮地・築基靈感', perkDesc: '主動神通上限 +1（增至 6 招）；瞬移冷卻 -15% 且原地殘留靈爆緩速敵人；每次局內選功法重骰次數增至 2 次', desc: '大道築基！主動神通上限增至 6 招，擇一踏入七大流派並解鎖築基通用功法！' },
+    { tier: 3, name: '結丹期', short: '結丹', minLv: 60,  color: '#d97706', hpBonus: 390,  atkBonus: 0.96, perkName: '金丹靈壓・丹紋破甲', perkDesc: '主動神通上限 +1（增至 7 招）；每 9.5 秒自動綻放金丹靈壓震退周圍小怪，並施加 3 秒【丹紋破甲】（受傷害 +10%）', desc: '凝結金丹！主動神通上限增至 7 招，解鎖結丹通用神通與宗門結丹絕學！' },
+    { tier: 4, name: '元嬰期', short: '元嬰', minLv: 100, color: '#9333ea', hpBonus: 720,  atkBonus: 1.66, perkName: '元嬰法相協戰・出竅保命', perkDesc: '主動神通上限 +1（增至 8 招）；元嬰法相每 3.2 秒降下金色天雷協戰；每場限 1 次瀕死【元嬰出竅】回 40% 血並瞬移脫險', desc: '碎丹成嬰！主動神通上限增至 8 招，解鎖元嬰大道與宗門終極神通！' },
   ];
   const REALM_THRESHOLDS = { 1: 10, 2: 30, 3: 60, 4: 100 };
 
@@ -1533,16 +1536,23 @@
     return Math.round(35 + rlv * 38 + Math.pow(rlv, 2.15) * 8.5);
   }
 
+  function getMaxActiveSkills(p) {
+    return BASE_MAX_ACTIVE_SKILLS + Math.max(0, Math.min(4, (p && p.realmTier) || 0));
+  }
   function getActiveSkillIds(p) {
     return Object.keys((p && p.skills) || {}).filter(id => SKILLS[id] && SKILLS[id].type === 'active' && p.skills[id] > 0);
+  }
+  function getPassiveSkillIds(p) {
+    return Object.keys((p && p.skills) || {}).filter(id => SKILLS[id] && SKILLS[id].type === 'passive' && p.skills[id] > 0);
   }
 
   function grantBreakthroughActiveSkill(p, sid) {
     if (!p || !sid || !SKILLS[sid]) return null;
     if (p.skills[sid]) return null;
     const activeIds = getActiveSkillIds(p);
+    const maxAct = getMaxActiveSkills(p);
     let replaced = null;
-    if (activeIds.length >= MAX_ACTIVE_SKILLS) {
+    if (activeIds.length >= maxAct) {
       const sect = p.sectId ? SECTS[p.sectId] : null;
       const sigSet = new Set(sect ? Object.values(sect.skills) : []);
       const ranked = activeIds.slice().sort((a, b) => {
@@ -1559,7 +1569,7 @@
     return replaced;
   }
 
-  // Fresh starter skills granted at Wave 1 (Run Lv.1) based on Permanent Realm & Sect (respects MAX_ACTIVE_SKILLS = 4!)
+  // Fresh starter skills granted at Wave 1 (Run Lv.1) based on Permanent Realm & Sect (respects dynamic active cap 4..8!)
   function getStarterSkillsForChar(ch) {
     if (!ch) return { mortal_slash: 1 };
     const tier = ch.realmTier || 0;
@@ -7290,10 +7300,15 @@
     rerollBtn.textContent = levelUpRerollsLeft <= 0 ? '🔄 已重骰' : (levelUpRerollsLeft > 1 ? `🔄 重骰(${levelUpRerollsLeft})` : '🔄 重骰');
     rerollBtn.onclick = () => { if (levelUpRerollsLeft <= 0) return; levelUpRerollsLeft--; sfx.gem(); openLevelUpModal(true); };
 
+    const maxAct = getMaxActiveSkills(p);
     const activeIds = getActiveSkillIds(p);
-    const activeFull = activeIds.length >= MAX_ACTIVE_SKILLS;
+    const passiveIds = getPassiveSkillIds(p);
+    const activeFull = activeIds.length >= maxAct;
+    const passiveFull = passiveIds.length >= MAX_PASSIVE_SKILLS;
     const mobLvl = isMobUI();
-    document.getElementById('lvlUpTitle').innerHTML = `<span class="whitespace-nowrap">${mobLvl ? `功法 Lv.${p.runLevel}` : `選擇功法 · 局內 Lv.${p.runLevel}`}</span><span class="ml-1.5 whitespace-nowrap shrink-0 text-[10px] sm:text-xs font-mono font-black px-1.5 py-0.5 rounded ${activeFull ? 'bg-[#7c2d12] text-[#fed7aa] border border-[#f97316]' : 'bg-[#064e3b] text-[#a7f3d0] border border-[#10b981]'}">主動 ${activeIds.length}/${MAX_ACTIVE_SKILLS}${activeFull ? ' 滿' : ''}</span>`;
+    const actBadge = `<span class="ml-1 whitespace-nowrap shrink-0 text-[10px] sm:text-xs font-mono font-black px-1.5 py-0.5 rounded ${activeFull ? 'bg-[#7c2d12] text-[#fed7aa] border border-[#f97316]' : 'bg-[#064e3b] text-[#a7f3d0] border border-[#10b981]'}">${mobLvl ? '主' : '主動'} ${activeIds.length}/${maxAct}${activeFull && !mobLvl ? ' 滿' : ''}</span>`;
+    const pasBadge = `<span class="ml-1 whitespace-nowrap shrink-0 text-[10px] sm:text-xs font-mono font-black px-1.5 py-0.5 rounded ${passiveFull ? 'bg-[#7c2d12] text-[#fed7aa] border border-[#f97316]' : 'bg-[#0c2d48] text-[#7dd3fc] border border-[#38bdf8]'}">${mobLvl ? '被' : '被動'} ${passiveIds.length}/${MAX_PASSIVE_SKILLS}${passiveFull && !mobLvl ? ' 滿' : ''}</span>`;
+    document.getElementById('lvlUpTitle').innerHTML = `<span class="whitespace-nowrap">${mobLvl ? `功法 Lv.${p.runLevel}` : `選擇功法 · 局內 Lv.${p.runLevel}`}</span>${actBadge}${pasBadge}`;
     const unspent = getUnspentStatPoints(p);
     const note = document.getElementById('lvlUpStatNote');
     if (unspent > 0) {
@@ -7303,12 +7318,13 @@
       note.classList.add('hidden');
     }
 
-    // Smart weighted skill pool: respects MAX_ACTIVE_SKILLS = 4 (once 4 actives owned, only upgrades existing actives + passives!)
+    // Smart weighted skill pool: respects dynamic active cap (4 + realmTier) AND fixed 4 passive cap!
     const allEligible = Object.keys(SKILLS).filter(id => {
       const sk = SKILLS[id], cur = p.skills[id] || 0;
       if (!isSkillAllowed(id, p) || cur >= sk.maxLv) return false;
       if (sk.type === 'active') return cur > 0 || (!activeFull && !!sk.learnable);
-      return sk.type === 'passive';
+      if (sk.type === 'passive') return cur > 0 || !passiveFull;
+      return false;
     });
     const scoreSkill = (id) => {
       const sk = SKILLS[id], cur = p.skills[id] || 0;
@@ -7359,7 +7375,8 @@
           </div>
         `;
         btn.onclick = () => {
-          if (sk.type === 'active' && curLv === 0 && getActiveSkillIds(p).length >= MAX_ACTIVE_SKILLS) return;
+          if (sk.type === 'active' && curLv === 0 && getActiveSkillIds(p).length >= getMaxActiveSkills(p)) return;
+          if (sk.type === 'passive' && curLv === 0 && getPassiveSkillIds(p).length >= MAX_PASSIVE_SKILLS) return;
           p.skills[c.id] = nxt; recalcStats(); document.getElementById('levelUpOverlay').classList.add('hidden'); activeModal = null; updateHotbarUI(); updateHud(1); processPendingModals();
         };
       } else {
@@ -11057,7 +11074,7 @@
     const actCnt = entries.filter(([sid]) => SKILLS[sid] && SKILLS[sid].type === 'active').length;
     const pasCnt = entries.filter(([sid]) => SKILLS[sid] && SKILLS[sid].type === 'passive').length;
     const pt = document.getElementById('pauseSkillsTitle');
-    if (pt) pt.textContent = `本場功法（主動 ${actCnt}/${MAX_ACTIVE_SKILLS} · 心法 ${pasCnt}）`;
+    if (pt) pt.textContent = `本場功法（主動 ${actCnt}/${getMaxActiveSkills(p)} · 被動 ${pasCnt}/${MAX_PASSIVE_SKILLS}）`;
     const perPage = isShortMob() ? 4 : 6;
     const totalPages = Math.max(1, Math.ceil(entries.length / perPage));
     if (pauseMobPage >= totalPages) pauseMobPage = totalPages - 1;
@@ -11142,6 +11159,8 @@
   }
   function updateHotbarUI() {
     if (!state) return; const p = state.player, bar = document.getElementById('hudHotbar'); bar.innerHTML = '';
+    const maxAct = getMaxActiveSkills(p);
+    bar.classList.toggle('hotbar-compact', maxAct >= 7);
     const actives = Object.entries(p.skills).filter(([sid]) => SKILLS[sid] && SKILLS[sid].type === 'active');
     const passives = Object.entries(p.skills).filter(([sid]) => SKILLS[sid] && SKILLS[sid].type === 'passive');
     actives.forEach(([sid, lv]) => {
@@ -11153,10 +11172,10 @@
       s.innerHTML = `<span class="absolute top-0 left-0 font-black px-1 rounded-br leading-none" style="background:${dInfo.bg};color:${dInfo.fg};font-size:8.5px;border-right:1px solid ${dInfo.bd};border-bottom:1px solid ${dInfo.bd}">${dInfo.short}</span><span class="text-lg leading-none">${sk.icon}</span><div class="cd-mask absolute inset-x-0 bottom-0 bg-black/55 pointer-events-none" data-skill="${sid}" style="height:0%"></div><span class="absolute bottom-0 right-0 text-[9px] font-mono font-black px-1 bg-black/80 text-[#fde047] rounded-tl">Lv${lv}</span>`;
       bar.appendChild(s);
     });
-    for (let ei = actives.length; ei < MAX_ACTIVE_SKILLS; ei++) {
+    for (let ei = actives.length; ei < maxAct; ei++) {
       const es = document.createElement('div'); es.className = 'hotbar-slot opacity-45';
       es.style.borderStyle = 'dashed'; es.style.borderColor = '#64748b'; es.style.background = 'rgba(15,23,42,0.55)';
-      es.title = `空餘神通格（上限 ${MAX_ACTIVE_SKILLS} 招）`;
+      es.title = `空餘神通格（目前境界上限 ${maxAct} 招）`;
       es.innerHTML = `<span class="text-[10px] font-mono font-black text-[#64748b]">空</span>`;
       bar.appendChild(es);
     }
@@ -11164,7 +11183,7 @@
     const chips = [];
     if (passives.length > 0) {
       const sumLv = passives.reduce((a, [, lv]) => a + lv, 0);
-      chips.push(`<span class="text-[11px] font-black px-2 py-0.5 rounded bg-[#142030]/95 border border-[#38bdf8] text-[#7dd3fc]">📘 已修心法 ${passives.length} 種 (總 Lv.${sumLv})</span>`);
+      chips.push(`<span class="text-[11px] font-black px-2 py-0.5 rounded bg-[#142030]/95 border border-[#38bdf8] text-[#7dd3fc]">📘 已修心法 ${passives.length}/${MAX_PASSIVE_SKILLS} (總 Lv.${sumLv})</span>`);
     }
     if (p.sectId && p.activeSetCnt >= 2) {
       chips.push(`<span class="text-[11px] font-black px-2 py-0.5 rounded bg-[#0e2117]/95 border border-[#22c55e] text-[#4ade80]">🟢 ${SECTS[p.sectId].setName} (${p.activeSetCnt}/4)</span>`);
