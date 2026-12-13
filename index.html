@@ -1495,8 +1495,8 @@
         <div id="petActiveBox" class="lg:col-span-5 bg-[#0c241c] border border-[#10b981] rounded-xl p-2 sm:p-2.5 flex flex-col justify-between gap-1.5"></div>
         <div id="petGachaBox" class="lg:col-span-7 bg-[#141c28] border border-[#f472b6] rounded-xl p-2 sm:p-2.5 space-y-1.5">
           <div class="flex items-center justify-between gap-1 flex-wrap text-[10px] sm:text-xs">
-            <span class="font-black text-[#fbcfe8]">🎰 召靈壇（掉券 0.04%）</span>
-            <span class="text-[9.5px] sm:text-[10.5px] font-bold text-[#94a3b8]">凡78%·靈14%·王6%·<b class="text-[#facc15]">真靈2%</b>·<b class="text-[#f472b6]">5~9階僅合成</b></span>
+            <span class="font-black text-[#fbcfe8]">🎰 召靈壇（掉券 0.008%）</span>
+            <span class="text-[9.5px] sm:text-[10.5px] font-bold text-[#94a3b8]">凡95.6%·靈2.8%·王1.2%·<b class="text-[#facc15]">真靈0.4%</b>·<b class="text-[#f472b6]">5~9階僅合成</b></span>
           </div>
           <!-- Group 1: Summon Draw Buttons -->
           <div class="grid grid-cols-2 gap-1.5">
@@ -2052,12 +2052,12 @@
     set:       { id:'set',       name:'仙門套裝', color:'#4ade80', css:'rar-set',       affixMin:3, affixMax:4, mult:1.85, needId:true,  idBase:240, sellBase:320, beam:'#22c55e' },
   };
 
-  // Option 2: Stage-Scaled Rarity Weights (Yellow+ halved; Gamble legendary+ halved again!)
+  // Option 2: Stage-Scaled Rarity Weights (Gamble high-rarity odds cut -80%!)
   const LOOT_RARITY_TABLES = {
     mob:    [['common', 0.68], ['magic', 0.28], ['rare', 0.035], ['legendary', 0.005]],
     mini:   [['magic', 0.71], ['rare', 0.16], ['legendary', 0.075], ['set', 0.055]],
     boss:   [['magic', 0.50], ['rare', 0.24], ['legendary', 0.15], ['set', 0.11]],
-    gamble: [['common', 0.7825], ['magic', 0.200], ['rare', 0.014], ['legendary', 0.0025], ['set', 0.001]],
+    gamble: [['common', 0.9565], ['magic', 0.040], ['rare', 0.0028], ['legendary', 0.0005], ['set', 0.0002]],
   };
   function getStageRarityTable(source = 'mob', stageId = 1) {
     if (source === 'gamble') return LOOT_RARITY_TABLES.gamble;
@@ -2790,9 +2790,9 @@
   }
 
   // =========================================================================
-  // 6B. 25 SECT-ALIGNED CELESTIAL TREASURES (通天法寶 — FIXED 0.05% DROP RATE!)
+  // 6B. 25 SECT-ALIGNED CELESTIAL TREASURES (通天法寶 — FIXED 0.01% DROP RATE!)
   // =========================================================================
-  const TREASURE_DROP_RATE = 0.0005; // Strictly fixed 0.05% per enemy kill (halved from 0.1%)!
+  const TREASURE_DROP_RATE = 0.0001; // Strictly fixed 0.01% per enemy kill (-80% from 0.05%; Nemesis 1.5x = 0.015%)!
   const MAX_EQUIPPED_TREASURES = 3;
   const MAX_TREASURE_REFINE = 5;
 
@@ -2835,7 +2835,7 @@
   function canEquipTreasure(tid, ch) {
     const t = TREASURE_MAP[tid];
     if (!t) return { ok: false, reason: '未知法寶' };
-    if (!saveData.treasures[tid]) return { ok: false, reason: '尚未獲得此法寶（全敵固定 0.05% 掉落）' };
+    if (!saveData.treasures[tid]) return { ok: false, reason: '尚未獲得此法寶（全敵固定 0.01% 掉落）' };
     if (!t.sect) return { ok: true, reason: '' };
     if (!ch.sectId) return { ok: false, reason: `須達 Lv.30 築基拜入【${SECTS[t.sect].name}】方可溫養` };
     if (ch.sectId !== t.sect && ch.sectId !== 'rogue') return { ok: false, reason: `僅限【${SECTS[t.sect].name}】或散修祭煉生效` };
@@ -3092,18 +3092,18 @@
   }
 
   // =========================================================================
-  // 6D. 90 SPIRIT PETS (10 FAMILIES x 9 TIERS — 0.04% TICKET DROP + 4-TO-1 SYNTHESIS FOR T5..T9!)
+  // 6D. 90 SPIRIT PETS (10 FAMILIES x 9 TIERS — 0.008% TICKET DROP + 4-TO-1 SYNTHESIS FOR T5..T9!)
   // =========================================================================
-  const PET_TICKET_DROP_RATE = 0.0004; // 0.04% per monster kill (-90% from 0.4%; Nemesis 1.5x = 0.06%)
+  const PET_TICKET_DROP_RATE = 0.00008; // 0.008% per monster kill (-80% from 0.04%; Nemesis 1.5x = 0.012%)
   const PET_SHARD_TICKET_COST = 20;    // 20 靈寵碎片 -> 1 張召靈券
   const PET_GACHA_MAX_TIER = 4;        // Tiers 1..4 obtainable via gacha & shard craft; Tiers 5..9 SYNTHESIS ONLY!
   const PET_SYNTH_COST = 4;            // 相同稀有度 4 隻相同靈寵 -> 合成高 1 階同系靈寵
   const PET_TIERS = [
     null,
-    { tier:1, name:'凡獸級', short:'凡獸', badge:'🔵', color:'#60a5fa', border:'#3b82f6', bg:'linear-gradient(160deg,#182842 0%,#101929 100%)', weight:0.78, dupShards:5,     craftCost:25,   synthOnly:false, lootRad:330, scale:0.95 },
-    { tier:2, name:'靈獸級', short:'靈獸', badge:'🟣', color:'#c084fc', border:'#a855f7', bg:'linear-gradient(160deg,#2a1842 0%,#171026 100%)', weight:0.14, dupShards:15,    craftCost:75,   synthOnly:false, lootRad:390, scale:1.06 },
-    { tier:3, name:'妖王級', short:'妖王', badge:'🟠', color:'#fb923c', border:'#f97316', bg:'linear-gradient(160deg,#3d2010 0%,#21120a 100%)', weight:0.06, dupShards:45,    craftCost:200,  synthOnly:false, lootRad:455, scale:1.18 },
-    { tier:4, name:'真靈級', short:'真靈', badge:'👑', color:'#facc15', border:'#eab308', bg:'linear-gradient(160deg,#47230d 0%,#260e0e 100%)', weight:0.02, dupShards:120,   craftCost:500,  synthOnly:false, lootRad:520, scale:1.30 },
+    { tier:1, name:'凡獸級', short:'凡獸', badge:'🔵', color:'#60a5fa', border:'#3b82f6', bg:'linear-gradient(160deg,#182842 0%,#101929 100%)', weight:0.956, dupShards:5,     craftCost:25,   synthOnly:false, lootRad:330, scale:0.95 },
+    { tier:2, name:'靈獸級', short:'靈獸', badge:'🟣', color:'#c084fc', border:'#a855f7', bg:'linear-gradient(160deg,#2a1842 0%,#171026 100%)', weight:0.028, dupShards:15,    craftCost:75,   synthOnly:false, lootRad:390, scale:1.06 },
+    { tier:3, name:'妖王級', short:'妖王', badge:'🟠', color:'#fb923c', border:'#f97316', bg:'linear-gradient(160deg,#3d2010 0%,#21120a 100%)', weight:0.012, dupShards:45,    craftCost:200,  synthOnly:false, lootRad:455, scale:1.18 },
+    { tier:4, name:'真靈級', short:'真靈', badge:'👑', color:'#facc15', border:'#eab308', bg:'linear-gradient(160deg,#47230d 0%,#260e0e 100%)', weight:0.004, dupShards:120,   craftCost:500,  synthOnly:false, lootRad:520, scale:1.30 },
     { tier:5, name:'聖獸級', short:'聖獸', badge:'🔴', color:'#fb7185', border:'#e11d48', bg:'linear-gradient(160deg,#4c0d1f 0%,#260812 100%)', weight:0,    dupShards:360,   craftCost:null, synthOnly:true,  lootRad:575, scale:1.36 },
     { tier:6, name:'仙獸級', short:'仙獸', badge:'💠', color:'#2dd4bf', border:'#14b8a6', bg:'linear-gradient(160deg,#0b3b38 0%,#071f1e 100%)', weight:0,    dupShards:1080,  craftCost:null, synthOnly:true,  lootRad:630, scale:1.42 },
     { tier:7, name:'神獸級', short:'神獸', badge:'🔮', color:'#e879f9', border:'#d946ef', bg:'linear-gradient(160deg,#441054 0%,#1f0829 100%)', weight:0,    dupShards:3200,  craftCost:null, synthOnly:true,  lootRad:690, scale:1.48 },
@@ -3308,7 +3308,7 @@
       equipped: { weapon: null, armor: null, helm: null, boots: null, ring: null, amulet: null },
       bag: [],
       cores: {},              // { [coreId]: [t1Qty, t2Qty, t3Qty] }
-      petTickets: 0,          // 靈寵召靈券 (0.04% monster drop!)
+      petTickets: 0,          // 靈寵召靈券 (0.008% monster drop!)
       petShards: 0,           // 靈寵碎片（重複靈寵分解獲得，可兌換靈寵或召靈券）
       pets: {},               // { [petId]: pullCount }
       equippedPet: null,      // active petId (auto-loots & grants % buffs!)
@@ -6428,26 +6428,26 @@
     spawnParticles(e.x, e.y, e.isBoss ? 18 : e.isMiniBoss ? 10 : 4, e.isBoss ? '#fde047' : e.color, { spd: e.isBoss ? 190 : 115, size: e.isBoss ? 4.5 : 3.0, life: 0.45 });
     state.stonesEarned += Math.round(e.stones * p.stoneMult);
 
-    // FIXED 0.05% DROP RATE FOR THE 25 CELESTIAL TREASURES (1.5x = 0.075% on Nemesis!)
+    // FIXED 0.01% DROP RATE FOR THE 25 CELESTIAL TREASURES (-80%; 1.5x = 0.015% on Nemesis!)
     if (Math.random() < (e.isNemesis ? TREASURE_DROP_RATE * 1.5 : TREASURE_DROP_RATE)) {
       const tr = rollTreasureDrop(p);
       state.pickups.push({ kind: 'treasure', treasureId: tr.id, x: e.x + 14, y: e.y - 10 });
       sfx.breakthrough();
       showZoneToast(`🌈 逆天機緣！爆出通天法寶【${tr.icon} ${tr.name}】！`, '快循著紫金仙光拾取，按 [T] 開啟通天法寶閣溫養祭煉！');
     }
-    // FIXED 0.04% DROP RATE FOR SPIRIT PET GACHA TICKETS (-90% from 0.4%; 1.5x = 0.06% on Nemesis!)
+    // FIXED 0.008% DROP RATE FOR SPIRIT PET GACHA TICKETS (-80% from 0.04%; 1.5x = 0.012% on Nemesis!)
     if (Math.random() < (e.isNemesis ? PET_TICKET_DROP_RATE * 1.5 : PET_TICKET_DROP_RATE)) {
       state.pickups.push({ kind: 'pet_ticket', x: e.x - 12, y: e.y + 12 });
       sfx.gem();
       if (e.isBoss || e.isMiniBoss) showZoneToast('🎟️ 靈寵召靈券掉落！', '拾取後至主城找「柳玉・靈獸齋」召靈與 4 合 1 合成！');
     }
 
-    // Equip Drops (Yellow+ halved; stage-scaled rarity weights + Player Level ±10 ilvl!) & Monster Core Drops (halved -> 25% of equip rate!)
+    // Equip Drops (-80% across Mob/Mini/Nemesis/Boss!) & Monster Core Drops (25% of equip rate -> also -80%!)
     const stgId = state.stage ? state.stage.id : 1;
     let eqDropChance = 0;
     let coreDropChance = 0;
     if (e.isBoss) {
-      eqDropChance = state.isTrial ? 1.0 : Math.min(0.95, 0.72 * p.lootMult);
+      eqDropChance = state.isTrial ? 0.20 : Math.min(0.19, 0.144 * p.lootMult);
       coreDropChance = eqDropChance * 0.25;
       if (Math.random() < eqDropChance) {
         const item = generateItem(rollDropItemLevel(p.level, 'boss'), rollLootRarity('boss', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
@@ -6457,7 +6457,7 @@
       }
     } else if (e.isNemesis) {
       // Nemesis Evil Cult Elder / Assassin: EXACT 1.5x Mini-Boss drops (primary roll + 50% bonus roll + 1.5x core rate)!
-      const miniEq = Math.min(0.68, 0.36 * p.lootMult);
+      const miniEq = Math.min(0.136, 0.072 * p.lootMult);
       eqDropChance = miniEq * 1.5;
       coreDropChance = miniEq * 0.25 * 1.5;
       let droppedCnt = 0;
@@ -6474,7 +6474,7 @@
       sfx.loot(true);
       showZoneToast(`🩸 伏誅強敵！【${e.name}】被斬殺！（1.5倍掉寶）`, droppedCnt > 0 ? `爆出 ${droppedCnt} 件高階未鑑定裝備與豐厚靈石！` : '斬殺魔道強敵，獲得 1.5 倍豐厚靈石與大量修為！');
     } else if (e.isMiniBoss) {
-      eqDropChance = Math.min(0.68, 0.36 * p.lootMult);
+      eqDropChance = Math.min(0.136, 0.072 * p.lootMult);
       coreDropChance = eqDropChance * 0.25;
       if (Math.random() < eqDropChance) {
         const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
@@ -6483,7 +6483,7 @@
         showZoneToast(`⚜️ 小王伏誅！【${e.name}】爆出 Lv.${item.ilvl} 未鑑定裝備！`, p.level >= 20 ? 'Lv.20+ 擊殺秘境小王與首領有機會掉落【🟢 仙門綠裝套裝】與【流派暗金】！' : '擊殺秘境小王有機會獲得【✨ 30等前通用暗金橘裝】！');
       }
     } else {
-      eqDropChance = Math.min(0.018, 0.0050 * p.lootMult);
+      eqDropChance = Math.min(0.0036, 0.0010 * p.lootMult);
       coreDropChance = eqDropChance * 0.25;
       if (Math.random() < eqDropChance) {
         const item = generateItem(rollDropItemLevel(p.level, 'mob'), rollLootRarity('mob', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
@@ -10033,7 +10033,7 @@
         <div class="space-y-0.5 sm:space-y-1">
           <div class="flex items-center justify-between gap-1 text-[10px]">
             <span class="font-bold px-1.5 py-0.5 rounded bg-black/40" style="color:${sectObj ? sectObj.color : '#fde047'}">${sectObj ? `${sectObj.icon} ${sectObj.name}` : '✨ 全門派至寶'}</span>
-            <span class="font-mono font-black ${owned ? 'text-[#fde047]' : 'text-[#64748b]'}">${owned ? `煉化 Lv.${rLv}/${MAX_TREASURE_REFINE} (${multPct}%)` : '🔒 未獲得 (0.05%)'}</span>
+            <span class="font-mono font-black ${owned ? 'text-[#fde047]' : 'text-[#64748b]'}">${owned ? `煉化 Lv.${rLv}/${MAX_TREASURE_REFINE} (${multPct}%)` : '🔒 未獲得 (0.01%)'}</span>
           </div>
           <div class="font-black text-xs sm:text-sm ${owned ? 'text-[#fef3c7]' : 'text-[#94a3b8]'}">${tr.icon} ${tr.name}</div>
           <div class="text-[10.5px] sm:text-[11px] ${owned ? 'text-[#e9d5ff]' : 'text-[#64748b]'} leading-snug">${tr.desc}</div>
@@ -10043,7 +10043,7 @@
             ? `<button class="xian-btn xian-btn-crimson py-1 sm:py-1.5 text-[11px] sm:text-xs w-full">卸下溫養</button>`
             : owned
               ? `<button class="xian-btn xian-btn-gold py-1 sm:py-1.5 text-[11px] sm:text-xs w-full" ${chk.ok ? '' : 'disabled'}>${chk.ok ? '✨ 祭煉溫養' : chk.reason}</button>`
-              : `<div class="text-[10px] text-center py-0.5 sm:py-1 rounded bg-black/30 text-[#94a3b8]">全敵 0.05% 機緣爆出</div>`}
+              : `<div class="text-[10px] text-center py-0.5 sm:py-1 rounded bg-black/30 text-[#94a3b8]">全敵 0.01% 機緣爆出</div>`}
         </div>`;
       const btn = card.querySelector('button');
       if (btn) btn.onclick = () => isEq ? unequipTreasure(tr.id) : equipTreasure(tr.id);
@@ -11044,7 +11044,7 @@
     const have = saveData.petTickets || 0;
     if (have < count) {
       sfx.hurt();
-      showZoneToast('🎟️ 召靈券不足', `需 ${count} 張（現有 ${have} 張），打怪 0.04% 掉落`);
+      showZoneToast('🎟️ 召靈券不足', `需 ${count} 張（現有 ${have} 張），打怪 0.008% 掉落`);
       return;
     }
     saveData.petTickets -= count;
