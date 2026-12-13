@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>凡人修仙傳：倖存者</title>
+<title>凡人修仙傳：倖存者 正式版 1.0</title>
 <meta name="description" content="凡人修仙傳主題倖存者網頁遊戲：煉氣・築基七流派・結丹・元嬰。" />
 <style>
   /* ===== Standalone Preflight (Calligraphy Typography + Offline Fallback) ===== */
@@ -465,18 +465,18 @@
     #authGateOverlay .xian-window, #titleOverlay .xian-window, #stageOverlay .xian-window, #bagOverlay .xian-window,
     #treasureOverlay .xian-window, #alchemyOverlay .xian-window, #breakthroughOverlay .xian-window,
     #pauseOverlay .xian-window, #saveOverlay .xian-window, #endOverlay .xian-window,
-    #equipConfirmOverlay .xian-window, #coreOverlay .xian-window, #socketPickerOverlay .xian-window, #petOverlay .xian-window, #compareOverlay .xian-window, #eventChoiceOverlay .xian-window {
+    #equipConfirmOverlay .xian-window, #coreOverlay .xian-window, #socketPickerOverlay .xian-window, #petOverlay .xian-window, #compareOverlay .xian-window, #eventChoiceOverlay .xian-window, #dailyOverlay .xian-window, #leaderboardOverlay .xian-window {
       max-height: 95dvh !important;
     }
     #authGateOverlay .xian-scroll, #titleOverlay .xian-scroll, #stageOverlay .xian-scroll, #bagOverlay .xian-scroll,
     #treasureOverlay .xian-scroll, #alchemyOverlay .xian-scroll, #breakthroughOverlay .xian-scroll,
     #pauseOverlay .xian-scroll, #saveOverlay .xian-scroll, #endOverlay .xian-scroll,
-    #equipConfirmOverlay .xian-scroll, #coreOverlay .xian-scroll, #socketPickerOverlay .xian-scroll, #petOverlay .xian-scroll, #compareOverlay .xian-scroll, #eventChoiceOverlay .xian-scroll {
+    #equipConfirmOverlay .xian-scroll, #coreOverlay .xian-scroll, #socketPickerOverlay .xian-scroll, #petOverlay .xian-scroll, #compareOverlay .xian-scroll, #eventChoiceOverlay .xian-scroll, #dailyOverlay .xian-scroll, #leaderboardOverlay .xian-scroll {
       overflow: hidden !important; padding: 7px 9px !important;
     }
     #authGateOverlay .xian-scroll > * + *, #titleOverlay .xian-scroll > * + *, #saveOverlay .xian-scroll > * + *, #endOverlay .xian-scroll > * + *,
     #bagOverlay .xian-scroll > * + *, #treasureOverlay .xian-scroll > * + *, #alchemyOverlay .xian-scroll > * + *,
-    #pauseOverlay .xian-scroll > * + *, #coreOverlay .xian-scroll > * + *, #socketPickerOverlay .xian-scroll > * + *, #petOverlay .xian-scroll > * + *, #compareOverlay .xian-scroll > * + *, #eventChoiceOverlay .xian-scroll > * + * { margin-top: 6px !important; }
+    #pauseOverlay .xian-scroll > * + *, #coreOverlay .xian-scroll > * + *, #socketPickerOverlay .xian-scroll > * + *, #petOverlay .xian-scroll > * + *, #compareOverlay .xian-scroll > * + *, #eventChoiceOverlay .xian-scroll > * + *, #dailyOverlay .xian-scroll > * + *, #leaderboardOverlay .xian-scroll > * + * { margin-top: 6px !important; }
     #titleHeroCanvas { width: 78px !important; height: 78px !important; }
     #titleOverlay h1 { font-size: 1.35rem !important; }
     #endHeader { padding: 8px 12px !important; }
@@ -857,6 +857,48 @@
   .border-\[\#fb923c\] { border-color: #fb923c; }
   .text-\[\#fed7aa\] { color: #fed7aa; }
   .opacity-60 { opacity: 0.6; }
+  .ver-pill-10 {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 1px 7px; border-radius: 9999px; font-size: 10.5px; font-weight: 900;
+    background: linear-gradient(90deg, #9a6816 0%, #ca8a04 100%);
+    color: #fffbeb; border: 1px solid #fef08a; box-shadow: 0 0 10px rgba(250,204,21,0.35);
+    white-space: nowrap;
+  }
+  .codex-res-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    padding: 4px 9px; border-radius: 8px; font-size: 10.5px; font-weight: 800;
+    background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(234, 179, 8, 0.55); color: #fef3c7;
+  }
+  .max-w-3xl { max-width: 48rem; }
+  .h-1\.5 { height: 0.375rem; }
+  .lb-tabs-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .lb-tab-btn {
+    border-radius: 8px; padding: 6px 4px; font-weight: 900; font-size: 11px; line-height: 1.1;
+    border: 1px solid #475569; background: #141c28; color: #cbd5e1; cursor: pointer;
+    transition: transform 0.08s ease, filter 0.12s ease; text-align: center; white-space: nowrap;
+  }
+  .lb-tab-btn:hover { filter: brightness(1.12); }
+  .lb-tab-btn.active {
+    background: linear-gradient(180deg, #1b5c50 0%, #0f3a34 100%);
+    color: #fef08a; border-color: #eab308; box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
+  }
+  .lb-row {
+    display: grid; grid-template-columns: 30px minmax(0,1fr) auto; align-items: center; gap: 8px;
+    padding: 6px 9px; border-radius: 9px; border: 1px solid #334155; background: #131b27;
+  }
+  .lb-row.lb-me { border-color: #eab308; background: linear-gradient(90deg, rgba(133,77,14,0.32), rgba(20,28,40,0.94)); box-shadow: inset 0 0 10px rgba(250,204,21,0.16); }
+  .lb-row.lb-top1 { border-color: #fde047; background: linear-gradient(90deg, rgba(161,98,7,0.38), rgba(20,28,40,0.94)); }
+  .lb-row.lb-top2 { border-color: #cbd5e1; }
+  .lb-row.lb-top3 { border-color: #fb923c; }
+  .checkin-grid-7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  @media (max-width: 639px) {
+    .checkin-grid-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+    .checkin-grid-7 > :last-child { grid-column: span 2; }
+    .lb-tabs-4 { gap: 4px; }
+    .lb-tab-btn { padding: 5px 2px; font-size: 10px; }
+    .lb-row { padding: 5px 7px; gap: 6px; }
+    .codex-res-bar { padding: 3px 7px; font-size: 9.5px; }
+  }
 </style>
 </head>
 <body>
@@ -928,6 +970,18 @@
         <div class="font-brush font-black text-base text-[#fef3c7] flex items-center justify-center gap-1.5">
           <span>⛰️</span><span>黃楓谷仙坊</span>
         </div>
+      </div>
+      <div id="townSocialBar" class="hidden mt-1 pointer-events-auto flex items-center justify-center gap-1.5">
+        <button id="btnTownDaily" class="xian-btn xian-btn-gold px-2.5 py-1 text-[11px] sm:text-xs flex items-center gap-1 relative whitespace-nowrap">
+          <span>📅 每日懸賞</span>
+          <span id="hudDailyBadge" class="hidden badge-pulse px-1 rounded-full bg-[#ef4444] text-white font-mono text-[9px] leading-tight">1</span>
+        </button>
+        <button id="btnTownRank" class="xian-btn px-2.5 py-1 text-[11px] sm:text-xs flex items-center gap-1 border-[#eab308] text-[#fde047] whitespace-nowrap">
+          <span>🏆 天南仙榜</span>
+        </button>
+        <button id="btnTownEndless" class="xian-btn px-2.5 py-1 text-[11px] sm:text-xs flex items-center gap-1 border-[#c084fc] text-[#e9d5ff] whitespace-nowrap">
+          <span>🗼 無盡塔</span>
+        </button>
       </div>
 
       <div id="combatTopBanner" class="hidden flex flex-col items-center w-full">
@@ -1019,14 +1073,21 @@
     <div class="xian-header-gold px-4 py-2.5 flex items-center justify-center gap-2">
       <span class="text-base">☁️</span>
       <span class="font-brush font-black tracking-widest text-sm sm:text-base">登入 Google 帳號・同步仙籍</span>
+      <span class="ver-pill-10">正式版 1.0</span>
     </div>
     <div class="p-3.5 sm:p-5 xian-scroll space-y-2.5 sm:space-y-3 text-center">
-      <div class="rounded-xl border border-[#8a703e] bg-gradient-to-b from-[#172334] to-[#0f1622] p-3 space-y-1">
-        <div class="font-brush text-xl sm:text-2xl font-black text-[#fef3c7] tracking-widest">凡人修仙傳：倖存者</div>
+      <div class="rounded-xl border border-[#8a703e] bg-gradient-to-b from-[#172334] to-[#0f1622] p-3 space-y-1.5">
+        <div class="flex items-center justify-center gap-2 flex-wrap">
+          <div class="font-brush text-xl sm:text-2xl font-black text-[#fef3c7] tracking-widest">凡人修仙傳：倖存者</div>
+          <span class="ver-pill-10">✨ 正式版 1.0</span>
+        </div>
         <div class="text-[11px] sm:text-xs font-bold text-[#5eead4]">凡人 → 煉氣 → 築基七流派 → 結丹 → 元嬰</div>
         <p class="text-[11px] text-[#cbd5e1] leading-relaxed pt-0.5">
           請先登入 <b class="text-[#fde047]">Google 帳號</b>，修為、裝備、魔核、靈寵與通天法寶將自動雲端存檔，手機與電腦即時互通不掉檔！
         </p>
+        <div class="rounded-lg border px-2 py-1 text-[10.5px] font-bold text-[#fed7aa]" style="background:rgba(67,20,7,0.75);border-color:rgba(251,146,60,0.65);">
+          🎉 正式版 1.0 盛大開服！全體紀錄已統一重置・新增【🏆 天南仙榜】【🗼 無盡鎮魔塔】【📅 每日懸賞】【📖 圖鑑共鳴】
+        </div>
       </div>
       <div id="authGateStatus" class="hidden rounded-lg border border-[#334155] bg-[#101827] px-2.5 py-2 text-[11px] font-bold text-[#cbd5e1] text-left leading-snug"></div>
       <button id="btnGoogleSignIn" class="google-signin-btn">
@@ -1047,6 +1108,7 @@
     <div class="xian-header-gold px-4 py-2.5 flex items-center justify-center gap-2">
       <span class="text-lg">☯️</span>
       <span class="font-brush font-black tracking-widest text-base sm:text-lg">凡人修仙傳</span>
+      <span class="ver-pill-10">正式版 1.0</span>
     </div>
     <div class="p-4 sm:p-5 xian-scroll space-y-3">
       <div class="rounded-lg border border-[#9f8145] bg-gradient-to-br from-[#1b293b] via-[#151e2c] to-[#1e1a12] p-3 sm:p-4">
@@ -1056,9 +1118,12 @@
             <span id="titleHeroLabel" class="font-brush text-xs font-black text-[#fde047] mt-0.5">青元劍宗・元嬰修士</span>
           </div>
           <div class="text-center sm:text-left flex-1">
-            <h1 class="font-brush text-2xl sm:text-3xl font-black text-[#fef3c7] tracking-widest">凡人修仙傳：倖存者</h1>
+            <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+              <h1 class="font-brush text-2xl sm:text-3xl font-black text-[#fef3c7] tracking-widest">凡人修仙傳：倖存者</h1>
+              <span class="ver-pill-10">✨ 正式版 1.0</span>
+            </div>
             <p class="text-xs sm:text-sm font-bold text-[#5eead4] mt-1">
-              凡人 → 煉氣 → 築基七流派 → 結丹 → 元嬰
+              凡人 → 煉氣 → 築基七流派 → 結丹 → 元嬰 · 無盡衝層＆天南仙榜
             </p>
           </div>
         </div>
@@ -1102,9 +1167,10 @@
 <div id="stageOverlay" class="fixed inset-0 z-40 hidden flex items-center justify-center p-2 sm:p-3 bg-black/78 backdrop-blur-sm">
   <div class="xian-window w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh]">
     <div class="xian-header px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-        <button id="btnStageTabMain" class="xian-btn xian-btn-jade px-2.5 sm:px-3.5 py-1 text-[11px] sm:text-xs whitespace-nowrap">🌀 二十大秘境</button>
-        <button id="btnStageTabTrial" class="xian-btn px-2.5 sm:px-3.5 py-1 text-[11px] sm:text-xs whitespace-nowrap border-[#eab308] text-[#fde047]">🏯 破境副本(6)</button>
+      <div class="flex items-center gap-1 sm:gap-2 min-w-0 flex-wrap">
+        <button id="btnStageTabMain" class="xian-btn xian-btn-jade px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap">🌀 秘境(20)</button>
+        <button id="btnStageTabTrial" class="xian-btn px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap border-[#eab308] text-[#fde047]">🏯 破境副本(6)</button>
+        <button id="btnStageTabEndless" class="xian-btn px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap border-[#c084fc] text-[#e9d5ff]">🗼 無盡鎮魔塔</button>
       </div>
       <button id="btnCloseStages" class="xian-btn px-2.5 py-1 text-xs shrink-0">✕</button>
     </div>
@@ -1119,6 +1185,9 @@
         <div id="trialMobRealmTabs" class="mob-only-bar items-center justify-between gap-1"></div>
         <div id="trialListContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-1.5 sm:gap-2"></div>
         <div id="trialMobPager" class="mob-only-bar items-center justify-between gap-2 pt-0.5"></div>
+      </div>
+      <div id="stageEndlessSection" class="hidden space-y-2.5">
+        <div id="endlessTowerPanel" class="rounded-xl border-2 border-[#a855f7] p-3 sm:p-5 space-y-3" style="background:linear-gradient(155deg,#201233 0%,#121724 100%);"></div>
       </div>
     </div>
   </div>
@@ -1239,8 +1308,12 @@
         <div id="statsRowsList" class="lg:col-span-7 space-y-1.5"></div>
         <div id="statsDeskSide" class="lg:col-span-5 bg-[#141c28] border border-[#6b5835] rounded-xl p-3 flex flex-col justify-between gap-2">
           <div>
-            <div class="font-black text-sm text-[#fef3c7] border-b border-[#334155] pb-1 mb-2">⚔️ 綜合戰力</div>
+            <div class="font-black text-sm text-[#fef3c7] border-b border-[#334155] pb-1 mb-2 flex items-center justify-between gap-1">
+              <span>⚔️ 綜合戰力</span>
+              <span id="statsPowerVal" class="font-mono text-xs text-[#fde047]">0</span>
+            </div>
             <div id="statsSummaryPanel" class="grid grid-cols-2 gap-1.5 text-xs"></div>
+            <div id="statsCodexResBox" class="mt-2 codex-res-bar"></div>
           </div>
           <div id="statsSectHint" class="text-[11px] text-[#cbd5e1] bg-[#1c2636] rounded-lg p-2 border border-[#475569]"></div>
         </div>
@@ -1277,6 +1350,7 @@
         </div>
         <div id="equippedTreasureGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2"></div>
       </div>
+      <div id="treasureCodexResBar" class="codex-res-bar"></div>
       <!-- Owned / Codex Section -->
       <div id="treasureCodexSection" class="space-y-1.5 sm:space-y-2">
         <div id="treasureModeBar" class="hud-desktop-only flex items-center gap-1.5 pb-1 border-b border-[#334155] text-xs"></div>
@@ -1517,6 +1591,7 @@
       </div>
       <!-- Desktop Separated Mode Tabs -->
       <div id="coreModeBar" class="hud-desktop-only flex items-center gap-1.5 pb-1 border-b border-[#334155] text-xs"></div>
+      <div id="coreCodexResBar" class="codex-res-bar"></div>
       <!-- Filters (Slot & Sect — Strictly Separated from Mode Tabs) -->
       <div id="coreFilterWrap" class="space-y-1">
         <div id="coreModeAndSlotBar" class="flex flex-wrap items-center gap-1 text-[10.5px] sm:text-xs"></div>
@@ -1598,12 +1673,74 @@
         </div>
       </div>
       <!-- Bottom: Filterable & Paginated 90-Pet Vault / Synthesis / Codex -->
+      <div id="petCodexResBar" class="codex-res-bar"></div>
       <div id="petListSection" class="space-y-1.5">
         <div id="petFilterBar" class="flex flex-wrap items-center gap-1 text-[10px] sm:text-xs"></div>
         <div id="petSynthBanner" class="hidden rounded-lg border border-[#f97316]/70 bg-[#261409] px-2.5 py-1.5 flex items-center justify-between gap-2 text-[10px] sm:text-xs"></div>
         <div id="petGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
         <div id="petPager" class="flex items-center justify-between gap-2 pt-0.5"></div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DAILY QUESTS & 7-DAY CHECK-IN MODAL ==================== -->
+<div id="dailyOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
+  <div class="xian-window w-full max-w-3xl overflow-hidden flex flex-col max-h-[92vh] border-[#eab308]">
+    <div class="xian-header-gold px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2">
+      <div class="font-brush font-black text-sm sm:text-base whitespace-nowrap">📅 每日仙途懸賞・七日簽到</div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="dailyDateTag" class="font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#fde047]/60 text-[#fde047] px-2 py-0.5 rounded">今日</span>
+        <button id="btnCloseDaily" class="xian-btn px-2.5 py-1 text-xs">✕</button>
+      </div>
+    </div>
+    <div class="p-2.5 sm:p-4 xian-scroll space-y-2.5">
+      <!-- Mobile 2-Tab Switcher (Quests / 7-Day Check-in) -->
+      <div id="dailyMobTabs" class="mob-only-bar mob-grid-2 gap-1">
+        <button data-dailytab="quests" class="mob-tab-btn active">📜 每日懸賞</button>
+        <button data-dailytab="checkin" class="mob-tab-btn">📆 七日簽到</button>
+      </div>
+      <!-- 7-Day Check-in Section -->
+      <div id="dailyCheckinSection" class="rounded-xl border border-[#eab308]/75 bg-[#1a160c] p-2.5 space-y-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="font-black text-xs sm:text-sm text-[#fde047]">📆 七日仙緣簽到 <span id="checkinStreakTag" class="font-mono text-[10.5px] text-[#5eead4] ml-1">第 0/7 日</span></span>
+          <button id="btnClaimCheckin" class="xian-btn xian-btn-gold px-3 py-1 text-[11px] sm:text-xs">✨ 立即簽到</button>
+        </div>
+        <div id="checkinGrid" class="checkin-grid-7"></div>
+      </div>
+      <!-- 3 Daily Quests + All-Clear Bonus -->
+      <div id="dailyQuestsSection" class="space-y-2">
+        <div id="dailyBonusBar" class="rounded-xl border-2 border-[#f97316] p-2.5 flex items-center justify-between gap-2 flex-wrap" style="background:linear-gradient(90deg,rgba(67,20,7,0.88),rgba(20,28,40,0.92));"></div>
+        <div id="dailyQuestsList" class="space-y-1.5"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== GLOBAL LEADERBOARD (天南仙榜) MODAL ==================== -->
+<div id="leaderboardOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
+  <div class="xian-window w-full max-w-3xl overflow-hidden flex flex-col max-h-[92vh] border-[#eab308]">
+    <div class="xian-header-gold px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2">
+      <div class="font-brush font-black text-sm sm:text-base whitespace-nowrap">🏆 天南仙榜・正式版 1.0</div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnRefreshLb" class="xian-btn px-2 py-0.5 text-[11px]">🔄 刷新</button>
+        <button id="btnCloseLb" class="xian-btn px-2.5 py-1 text-xs">✕</button>
+      </div>
+    </div>
+    <div class="p-2.5 sm:p-4 xian-scroll space-y-2">
+      <!-- 4 Ranking Tabs -->
+      <div id="lbTabsBar" class="lb-tabs-4">
+        <button data-lbtab="endless" class="lb-tab-btn active">🗼 無盡塔</button>
+        <button data-lbtab="power" class="lb-tab-btn">⚔️ 戰力</button>
+        <button data-lbtab="realm" class="lb-tab-btn">⚡ 境界</button>
+        <button data-lbtab="codex" class="lb-tab-btn">📖 圖鑑</button>
+      </div>
+      <!-- Current Player Self Summary Strip -->
+      <div id="lbMyCard" class="rounded-xl border border-[#eab308] bg-[#1b1910] px-2.5 py-2 text-[11px] sm:text-xs"></div>
+      <!-- Status / Firestore Rule Hint if needed -->
+      <div id="lbStatusBox" class="hidden rounded-lg border border-[#475569] bg-[#101826] px-2.5 py-2 text-[10.5px] text-[#cbd5e1] leading-snug"></div>
+      <!-- Top 20 Scrollable Rows -->
+      <div id="lbListContainer" class="space-y-1.5" style="max-height:46vh;overflow-y:auto;"></div>
     </div>
   </div>
 </div>
@@ -2217,15 +2354,30 @@
     trial_jd_2: { main: 1.40, rare: 1.32 },
     trial_yy_1: { main: 1.40, rare: 1.35 },
   };
-  function getStageWaveDropMultipliers(stageId = 1, wave = 1, isTrial = false, trialId = null) {
+  const ENDLESS_REQ_REALM_TIER = 3; // 結丹期解鎖無盡鎮魔塔
+  const ENDLESS_DIFF_MULT = 1.2;    // 無盡鎮魔塔全體妖獸與首領難度較普通關卡提升 1.2 倍
+  function getEndlessStageForWave(wave = 1) {
+    // 結丹後開放：1～24 層每 3 層映照第 13～20 關（結丹初期 → 元嬰終極戰），25 層起固定映照第 20 關並指數強化
+    const w = Math.max(1, Math.round(wave || 1));
+    const idx = Math.min(STAGES.length - 1, 12 + Math.floor((w - 1) / 3));
+    return STAGES[idx] || STAGES[12] || STAGES[0];
+  }
+  function getStageWaveDropMultipliers(stageId = 1, wave = 1, isTrial = false, trialId = null, isEndless = false) {
     const s = Math.max(1, Math.min(20, Math.round(stageId || 1)));
     const stageMainBase = 1.00 + (s - 1) * 0.10 + (s >= 7 ? 0.15 : 0) + (s >= 13 ? 0.20 : 0) + (s >= 19 ? 0.25 : 0);
     const stageRareBase = 1.00 + (s - 1) * 0.05 + (s >= 7 ? 0.10 : 0) + (s >= 13 ? 0.12 : 0) + (s >= 19 ? 0.13 : 0);
     const tb = (isTrial && trialId && TRIAL_DROP_BONUSES[trialId]) ? TRIAL_DROP_BONUSES[trialId] : { main: 1, rare: 1 };
-    const maxW = isTrial ? 10 : WAVES_PER_STAGE;
-    const w = Math.max(1, Math.min(maxW, Math.round(wave || 1)));
-    const waveMult = isTrial ? (1 + (w - 1) * 0.06) : (1 + (w - 1) * 0.03);
-    const waveQualBoost = maxW > 1 ? ((w - 1) / (maxW - 1)) * 0.25 : 0; // +0% (Wave 1) -> +25% (Final Wave)
+    let waveMult, waveQualBoost;
+    if (isEndless) {
+      const ew = Math.max(1, Math.round(wave || 1));
+      waveMult = Math.min(3.0, 1 + (ew - 1) * 0.03) * 1.15;
+      waveQualBoost = Math.min(0.35, (ew - 1) * 0.015);
+    } else {
+      const maxW = isTrial ? 10 : WAVES_PER_STAGE;
+      const w = Math.max(1, Math.min(maxW, Math.round(wave || 1)));
+      waveMult = isTrial ? (1 + (w - 1) * 0.06) : (1 + (w - 1) * 0.03);
+      waveQualBoost = maxW > 1 ? ((w - 1) / (maxW - 1)) * 0.25 : 0; // +0% (Wave 1) -> +25% (Final Wave)
+    }
     const stageMain = stageMainBase * tb.main;
     const stageRare = stageRareBase * tb.rare;
     return { stageMain, stageRare, waveMult, mainMult: stageMain * waveMult, rareMult: stageRare * waveMult, waveQualBoost };
@@ -3289,6 +3441,10 @@
     if (!Array.isArray(saveData.cores[coreId])) saveData.cores[coreId] = [0, 0, 0];
     const ti = Math.max(0, Math.min(MAX_CORE_TIER - 1, tier - 1));
     saveData.cores[coreId][ti] = Math.max(0, (saveData.cores[coreId][ti] || 0) + qty);
+    if (qty > 0) {
+      if (!saveData.coreCodex) saveData.coreCodex = {};
+      saveData.coreCodex[coreId] = true;
+    }
   }
   function getTotalCoreStats() {
     let totalOwned = 0, uniqueOwned = 0;
@@ -3545,9 +3701,120 @@
   }
 
   // =========================================================================
-  // 7. PERSISTENT SAVE DATA
+  // 7. PERSISTENT SAVE DATA (正式版 1.0 · SAVE_EPOCH = 2 一次性重置)
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
+  const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
+  const GAME_VERSION_LABEL = '正式版 1.0';
+  let saveEpochWipedNotice = false;
+  function isSaveEpochCurrent(obj) {
+    return !!(obj && typeof obj === 'object' && (Number(obj.resetEpoch) || 1) >= SAVE_EPOCH);
+  }
+  function getTodayDateKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  function createDefaultDaily(dateKey = getTodayDateKey()) {
+    return { dateKey, kills: 0, clears: 0, crafts: 0, claimed: { q1: false, q2: false, q3: false, bonus: false } };
+  }
+  function createDefaultCheckin() {
+    return { day: 0, lastDate: '' };
+  }
+  const DAILY_QUEST_DEFS = [
+    { id: 'q1', field: 'kills',  target: 300, icon: '⚔️', name: '斬妖除魔', desc: '今日累計擊殺 300 隻妖獸',           rewardTxt: '💎 +2,000 · 🧩 +10', reward: { stones: 2000, petShards: 10 } },
+    { id: 'q2', field: 'clears', target: 1,   icon: '🌀', name: '秘境歷練', desc: '通關任意秘境／副本，或無盡塔達 5 層', rewardTxt: '☄️ +1 隕鐵 · 💎 +1,500', reward: { meteorIron: 1, stones: 1500 } },
+    { id: 'q3', field: 'crafts', target: 3,   icon: '🔨', name: '煉器悟道', desc: '鑑定／強化／賭寶／煉丹／煉核累計 3 次', rewardTxt: '🧩 +15 · 💎 +1,500', reward: { petShards: 15, stones: 1500 } },
+  ];
+  const DAILY_BONUS_REWARD = { petTickets: 1, meteorIron: 1 };
+  const CHECKIN_REWARDS = [
+    { day: 1, icon: '💎', label: '1,500 靈石',   reward: { stones: 1500 } },
+    { day: 2, icon: '🧩', label: '15 碎片',      reward: { petShards: 15 } },
+    { day: 3, icon: '☄️', label: '隕鐵 ×1',      reward: { meteorIron: 1 } },
+    { day: 4, icon: '💎', label: '3,000 靈石',   reward: { stones: 3000 } },
+    { day: 5, icon: '🧩', label: '25 碎片',      reward: { petShards: 25 } },
+    { day: 6, icon: '☄️', label: '隕鐵 ×2',      reward: { meteorIron: 2 } },
+    { day: 7, icon: '🎟️', label: '2券＋2隕鐵',   reward: { petTickets: 2, meteorIron: 2 } },
+  ];
+  function getCodexBonuses(sv = null) {
+    const s = sv || (typeof saveData !== 'undefined' ? saveData : null);
+    const trCnt = Object.keys((s && s.treasures) || {}).filter(id => s.treasures[id] > 0 && TREASURE_MAP[id]).length;
+    const petSet = new Set();
+    for (const [id, v] of Object.entries((s && s.petCodex) || {})) if (v && PET_MAP[id]) petSet.add(id);
+    for (const [id, v] of Object.entries((s && s.pets) || {})) if (v > 0 && PET_MAP[id]) petSet.add(id);
+    const petCnt = petSet.size;
+    const coreSet = new Set();
+    for (const [id, v] of Object.entries((s && s.coreCodex) || {})) if (v && CORE_MAP[id]) coreSet.add(id);
+    for (const [id, arr] of Object.entries((s && s.cores) || {})) if (CORE_MAP[id] && Array.isArray(arr) && ((arr[0] || 0) + (arr[1] || 0) + (arr[2] || 0)) > 0) coreSet.add(id);
+    for (const sl of EQUIP_SLOTS) {
+      const it = s && s.equipped && s.equipped[sl.id];
+      if (it && Array.isArray(it.socketed)) for (const sk of it.socketed) if (sk && CORE_MAP[sk.id]) coreSet.add(sk.id);
+    }
+    const coreCnt = coreSet.size;
+    return {
+      trCnt, trMax: TREASURES.length, atkPct: trCnt * 0.01,
+      petCnt, petMax: PETS.length, hpPct: petCnt * 0.01,
+      coreCnt, coreMax: MONSTER_CORES.length, dropPct: coreCnt * 0.01, stonePct: coreCnt * 0.01,
+      totalUnlocked: trCnt + petCnt + coreCnt,
+      totalMax: TREASURES.length + PETS.length + MONSTER_CORES.length,
+    };
+  }
+  function markPetCodex(pid) {
+    if (!PET_MAP[pid] || !saveData) return;
+    if (!saveData.petCodex) saveData.petCodex = {};
+    saveData.petCodex[pid] = true;
+  }
+  function ensureDailyState() {
+    if (!saveData) return createDefaultDaily();
+    const today = getTodayDateKey();
+    if (!saveData.daily || saveData.daily.dateKey !== today) {
+      saveData.daily = createDefaultDaily(today);
+    }
+    if (!saveData.daily.claimed || typeof saveData.daily.claimed !== 'object') {
+      saveData.daily.claimed = { q1: false, q2: false, q3: false, bonus: false };
+    }
+    if (!saveData.checkin || typeof saveData.checkin !== 'object') {
+      saveData.checkin = createDefaultCheckin();
+    }
+    return saveData.daily;
+  }
+  function recordDailyProgress(field, delta = 1, shouldSave = false) {
+    if (!saveData || delta <= 0) return;
+    const d = ensureDailyState();
+    if (field === 'kills' || field === 'clears' || field === 'crafts') {
+      d[field] = Math.max(0, (Number(d[field]) || 0) + delta);
+      if (shouldSave) writeSave();
+    }
+  }
+  function canClaimCheckinToday() {
+    if (!saveData) return false;
+    ensureDailyState();
+    return saveData.checkin.lastDate !== getTodayDateKey();
+  }
+  function getDailyClaimableCount() {
+    if (!saveData) return 0;
+    const d = ensureDailyState();
+    let cnt = canClaimCheckinToday() ? 1 : 0;
+    let allDone = true;
+    for (const q of DAILY_QUEST_DEFS) {
+      const done = (d[q.field] || 0) >= q.target;
+      if (!done) allDone = false;
+      if (done && !d.claimed[q.id]) cnt++;
+    }
+    if (allDone && !d.claimed.bonus) cnt++;
+    return cnt;
+  }
+  function computeCombatPower(chOverride = null) {
+    const base = chOverride || ((scene === 'combat' && state) ? state.player : saveData.char);
+    const snap = { ...createDefaultChar(), ...base, maxHp: 120, hp: 120 };
+    recalcStats(snap);
+    const critFactor = 1 + snap.critRate * Math.max(0, snap.critMult - 1);
+    const cdrFactor = 1 / Math.max(0.28, 1 - snap.cdr);
+    const catFactor = 1 + Math.max(0, Math.max(snap.meleeMult, snap.magicMult, snap.rangedMult) - 1) * 0.45;
+    const offScore = snap.atkMult * 1200 * critFactor * cdrFactor * catFactor;
+    const defScore = snap.maxHp * 0.45 + snap.armor * 14 + snap.dmgReduce * 1800 + snap.dodge * 1200;
+    const progScore = (snap.realmTier || 0) * 1500 + (snap.level || 1) * 25 + (snap.paragon || 0) * 60;
+    return Math.max(100, Math.round(offScore + defScore + progScore));
+  }
   function createDefaultChar() {
     return {
       level: 1, exp: 0, expToNext: getExpToNext(1), paragon: 0,
@@ -3559,8 +3826,10 @@
   }
   function normalizeSaveObject(p) {
     const def = {
+      resetEpoch: SAVE_EPOCH,
       stones: 120,
       unlockedStage: 1,
+      bestEndlessWave: 0,     // 🗼 無盡鎮魔塔最高通關層數
       clearedStages: [],
       clearedTrials: [],      // 已通關的 6 大破境試煉副本 ID
       tokens: {},             // 永久破境信物（不可出售、不可丟棄！）{ [tokenId]: true }
@@ -3568,15 +3837,19 @@
       equipped: { weapon: null, armor: null, helm: null, boots: null, ring: null, ring2: null, amulet: null },
       bag: [],
       cores: {},              // { [coreId]: [t1Qty, t2Qty, t3Qty] }
-      petTickets: 0,          // 靈寵召靈券 (0.01% monster drop!)
+      coreCodex: {},          // 永久解鎖魔核種類圖鑑 { [coreId]: true }
+      petTickets: 0,          // 靈寵召靈券
       petShards: 0,           // 靈寵碎片（重複靈寵分解獲得，可兌換靈寵或召靈券）
-      dispellPills: 0,        // 散藥丹（散去煉丹藥力並全額返還靈石，0.01% monster drop!）
-      marrowPills: 0,         // 洗髓丹（洗髓重置靈根配點，0.01% monster drop!）
+      dispellPills: 0,        // 散藥丹
+      marrowPills: 0,         // 洗髓丹
       meteorIron: 0,          // 天外隕鐵（強化裝備，掉率與魔核相同！）
       pets: {},               // { [petId]: pullCount }
+      petCodex: {},           // 永久解鎖靈寵圖鑑 { [petId]: true }（合成後不掉圖鑑加成！）
       equippedPet: null,      // active petId (auto-loots & grants % buffs!)
       treasures: {},          // { [treasureId]: 1 } (唯一法寶，不再疊加精煉)
       equippedTreasures: [],  // up to 2 + realmTier active attuned treasure IDs (2..6)
+      daily: createDefaultDaily(),
+      checkin: createDefaultCheckin(),
       char: createDefaultChar(),
       lastSavedAt: null,
     };
@@ -3639,9 +3912,44 @@
         if (lv > 0) normAlchemy[u.id] = lv;
       }
     }
+    const normPetCodex = {};
+    if (p.petCodex && typeof p.petCodex === 'object') {
+      for (const [pid, v] of Object.entries(p.petCodex)) if (PET_MAP[pid] && v) normPetCodex[pid] = true;
+    }
+    for (const pid of Object.keys(normPets)) normPetCodex[pid] = true;
+    const normCoreCodex = {};
+    if (p.coreCodex && typeof p.coreCodex === 'object') {
+      for (const [cid, v] of Object.entries(p.coreCodex)) if (CORE_MAP[cid] && v) normCoreCodex[cid] = true;
+    }
+    for (const cid of Object.keys(normCores)) normCoreCodex[cid] = true;
+    for (const sl of EQUIP_SLOTS) {
+      const eqIt = normEq[sl.id];
+      if (eqIt && Array.isArray(eqIt.socketed)) for (const sk of eqIt.socketed) if (sk && CORE_MAP[sk.id]) normCoreCodex[sk.id] = true;
+    }
+    const todayKey = getTodayDateKey();
+    const rawDaily = (p.daily && typeof p.daily === 'object' && p.daily.dateKey === todayKey) ? p.daily : null;
+    const normDaily = rawDaily ? {
+      dateKey: todayKey,
+      kills: Math.max(0, Math.round(Number(rawDaily.kills) || 0)),
+      clears: Math.max(0, Math.round(Number(rawDaily.clears) || 0)),
+      crafts: Math.max(0, Math.round(Number(rawDaily.crafts) || 0)),
+      claimed: {
+        q1: !!(rawDaily.claimed && rawDaily.claimed.q1),
+        q2: !!(rawDaily.claimed && rawDaily.claimed.q2),
+        q3: !!(rawDaily.claimed && rawDaily.claimed.q3),
+        bonus: !!(rawDaily.claimed && rawDaily.claimed.bonus),
+      },
+    } : createDefaultDaily(todayKey);
+    const rawCk = (p.checkin && typeof p.checkin === 'object') ? p.checkin : {};
+    const normCheckin = {
+      day: Math.max(0, Math.min(7, Math.round(Number(rawCk.day) || 0))),
+      lastDate: typeof rawCk.lastDate === 'string' ? rawCk.lastDate : '',
+    };
     return {
+      resetEpoch: SAVE_EPOCH,
       stones: Math.max(0, Math.round(Number(p.stones) || 0)),
       unlockedStage: Math.max(1, Math.min(STAGES.length, Math.round(Number(p.unlockedStage) || 1))),
+      bestEndlessWave: Math.max(0, Math.round(Number(p.bestEndlessWave) || 0)),
       clearedStages: Array.isArray(p.clearedStages) ? p.clearedStages.filter(n => Number.isFinite(n) && n >= 1 && n <= STAGES.length) : [],
       clearedTrials: normClearedTrials,
       tokens: normTokens,
@@ -3649,15 +3957,19 @@
       equipped: normEq,
       bag: normBag,
       cores: normCores,
+      coreCodex: normCoreCodex,
       petTickets: Math.max(0, Math.round(Number(p.petTickets) || 0)),
       petShards: Math.max(0, Math.round(Number(p.petShards) || 0)),
       dispellPills: Math.max(0, Math.round(Number(p.dispellPills) || 0)),
       marrowPills: Math.max(0, Math.round(Number(p.marrowPills) || 0)),
       meteorIron: Math.max(0, Math.round(Number(p.meteorIron) || 0)),
       pets: normPets,
+      petCodex: normPetCodex,
       equippedPet: eqPet,
       treasures: normTreasures,
       equippedTreasures: normEqTreasures,
+      daily: normDaily,
+      checkin: normCheckin,
       char: ch,
       lastSavedAt: p.lastSavedAt || null,
     };
@@ -3744,12 +4056,19 @@
     const cands = [];
     try {
       const raw = localStorage.getItem(sk);
-      if (raw) cands.push(normalizeSaveObject(JSON.parse(raw)));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (isSaveEpochCurrent(parsed)) cands.push(normalizeSaveObject(parsed));
+        else if (parsed && parsed.char) saveEpochWipedNotice = true;
+      }
     } catch (_) {}
     try {
       if (typeof window.name === 'string' && window.name.startsWith(wp)) {
         const parsed = JSON.parse(window.name.slice(wp.length));
-        if (parsed && parsed.char) cands.push(normalizeSaveObject(parsed));
+        if (parsed && parsed.char) {
+          if (isSaveEpochCurrent(parsed)) cands.push(normalizeSaveObject(parsed));
+          else saveEpochWipedNotice = true;
+        }
       }
     } catch (_) {}
     if (!cands.length) return normalizeSaveObject(null);
@@ -3762,16 +4081,27 @@
     const cands = [];
     try {
       const raw = localStorage.getItem(sk);
-      if (raw) { const o = normalizeSaveObject(JSON.parse(raw)); cands.push({ obj: o, src: '本機快取' }); }
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (isSaveEpochCurrent(parsed)) cands.push({ obj: normalizeSaveObject(parsed), src: '本機快取' });
+        else if (parsed && parsed.char) saveEpochWipedNotice = true;
+      }
     } catch (_) {}
     try {
       const idbRaw = await idbReadSave(400, sk);
-      if (idbRaw) { const o = normalizeSaveObject(JSON.parse(idbRaw)); cands.push({ obj: o, src: 'IndexedDB' }); }
+      if (idbRaw) {
+        const parsed = JSON.parse(idbRaw);
+        if (isSaveEpochCurrent(parsed)) cands.push({ obj: normalizeSaveObject(parsed), src: 'IndexedDB' });
+        else if (parsed && parsed.char) saveEpochWipedNotice = true;
+      }
     } catch (_) {}
     try {
       if (typeof window.name === 'string' && window.name.startsWith(wp)) {
-        const o = normalizeSaveObject(JSON.parse(window.name.slice(wp.length)));
-        cands.push({ obj: o, src: '視窗暫存' });
+        const parsed = JSON.parse(window.name.slice(wp.length));
+        if (parsed && parsed.char) {
+          if (isSaveEpochCurrent(parsed)) cands.push({ obj: normalizeSaveObject(parsed), src: '視窗暫存' });
+          else saveEpochWipedNotice = true;
+        }
       }
     } catch (_) {}
     if (!cands.length) return null;
@@ -3969,22 +4299,51 @@
     fbWriteInFlight = true; fbWriteQueued = false; fbDirty = false;
     fbSyncState = 'syncing'; fbSyncError = ''; updateAccountSyncUI();
     try {
+      saveData.resetEpoch = SAVE_EPOCH;
+      const cdx = getCodexBonuses(saveData);
+      const cp = computeCombatPower(saveData.char);
+      const srvTs = (window.firebase && firebase.firestore && firebase.firestore.FieldValue)
+        ? firebase.firestore.FieldValue.serverTimestamp() : Date.now();
       const payload = {
         uid: fbUser.uid,
         email: fbUser.email || '',
         displayName: fbUser.displayName || 'Google 道友',
         level: saveData.char.level,
+        paragon: saveData.char.paragon || 0,
         realmTier: saveData.char.realmTier || 0,
         sectId: saveData.char.sectId || null,
         unlockedStage: saveData.unlockedStage || 1,
+        bestEndlessWave: saveData.bestEndlessWave || 0,
+        combatPower: cp,
+        codexTotal: cdx.totalUnlocked,
         stones: saveData.stones || 0,
         lastSavedAt: Number(saveData.lastSavedAt) || Date.now(),
-        schemaVersion: 2,
+        resetEpoch: SAVE_EPOCH,
+        schemaVersion: 3,
         saveJson: JSON.stringify(saveData),
-        updatedAt: (window.firebase && firebase.firestore && firebase.firestore.FieldValue)
-          ? firebase.firestore.FieldValue.serverTimestamp() : Date.now(),
+        updatedAt: srvTs,
       };
       await fbDb.collection('players').doc(fbUser.uid).set(payload, { merge: true });
+      // Public Leaderboard summary doc (non-sensitive display fields only; isolated try/catch so saves never fail!)
+      try {
+        await fbDb.collection('leaderboard').doc(fbUser.uid).set({
+          uid: fbUser.uid,
+          displayName: fbUser.displayName || 'Google 道友',
+          level: saveData.char.level,
+          paragon: saveData.char.paragon || 0,
+          realmTier: saveData.char.realmTier || 0,
+          sectId: saveData.char.sectId || null,
+          unlockedStage: saveData.unlockedStage || 1,
+          bestEndlessWave: saveData.bestEndlessWave || 0,
+          combatPower: cp,
+          codexTreasures: cdx.trCnt,
+          codexPets: cdx.petCnt,
+          codexCores: cdx.coreCnt,
+          codexTotal: cdx.totalUnlocked,
+          resetEpoch: SAVE_EPOCH,
+          updatedAt: srvTs,
+        }, { merge: true });
+      } catch (_) {}
       fbLastCloudAt = Date.now();
       fbSyncState = 'synced'; fbSyncError = '';
       updateAccountSyncUI();
@@ -4015,6 +4374,12 @@
     if (typeof data.saveJson === 'string' && data.saveJson) rawObj = JSON.parse(data.saveJson);
     else if (data.char) rawObj = data;
     if (!rawObj) return null;
+    // One-time 正式版 1.0 wipe check: ignore pre-1.0 saves (resetEpoch < SAVE_EPOCH)!
+    const effEpoch = Math.max(Number(rawObj.resetEpoch) || 1, Number(data.resetEpoch) || 1);
+    if (effEpoch < SAVE_EPOCH) {
+      saveEpochWipedNotice = true;
+      return null;
+    }
     fbLastPullHadDupTreasures = hasDuplicateTreasuresInRaw(rawObj);
     const norm = normalizeSaveObject(rawObj);
     if (!norm.lastSavedAt && data.lastSavedAt) norm.lastSavedAt = Number(data.lastSavedAt) || Date.now();
@@ -4048,9 +4413,11 @@
         }
       }
       saveData = adopted;
-      // Persist to per-UID local cache and ensure cloud has latest (also cleans legacy duplicate treasures on cloud!)
+      saveData.resetEpoch = SAVE_EPOCH;
+      if (!saveData.lastSavedAt) saveData.lastSavedAt = Date.now();
+      // Persist to per-UID local cache and ensure cloud has latest (also overwrites pre-1.0 wiped saves!)
       writeLocalCacheOnly();
-      if (!cloudObj || migratedLegacy || fbLastPullHadDupTreasures || (Number(saveData.lastSavedAt) || 0) > (Number(cloudObj.lastSavedAt) || 0)) {
+      if (!cloudObj || migratedLegacy || saveEpochWipedNotice || fbLastPullHadDupTreasures || (Number(saveData.lastSavedAt) || 0) > (Number(cloudObj.lastSavedAt) || 0)) {
         await fbPushCloudSave();
       } else {
         fbLastCloudAt = Date.now(); fbSyncState = 'synced';
@@ -4058,7 +4425,12 @@
       refreshTitleSummary();
       updateAccountSyncUI();
       closeAuthGate();
-      if (migratedLegacy) showZoneToast('☁️ 已將本機進度綁定至 Google 帳號！', `永久 Lv.${saveData.char.level} 已同步上傳雲端`);
+      if (saveEpochWipedNotice) {
+        saveEpochWipedNotice = false;
+        showZoneToast('🎉 歡迎來到《凡人修仙傳：倖存者》正式版 1.0！', '全服舊版紀錄已統一重置，祝道友重登仙道高峰！');
+      } else if (migratedLegacy) {
+        showZoneToast('☁️ 已將本機進度綁定至 Google 帳號！', `永久 Lv.${saveData.char.level} 已同步上傳雲端`);
+      }
     } catch (e) {
       const localFound = await readLatestLocalSave();
       if (localFound && localFound.obj) saveData = localFound.obj;
@@ -4168,7 +4540,9 @@
     idbReadSave().then(raw => {
       if (!raw || fbUser) return;
       try {
-        const idbObj = normalizeSaveObject(JSON.parse(raw));
+        const parsed = JSON.parse(raw);
+        if (!isSaveEpochCurrent(parsed)) { saveEpochWipedNotice = true; writeLocalCacheOnly(); return; }
+        const idbObj = normalizeSaveObject(parsed);
         if ((Number(idbObj.lastSavedAt) || 0) > (Number(saveData.lastSavedAt) || 0)) {
           saveData = idbObj;
           refreshTitleSummary();
@@ -4196,6 +4570,7 @@
     }
     const parsed = JSON.parse(jsonStr);
     if (!parsed || typeof parsed !== 'object' || !parsed.char) throw new Error('存檔格式不正確（缺少角色資料）');
+    if (!isSaveEpochCurrent(parsed)) throw new Error('此為正式版 1.0 重置前的舊版存檔，無法匯入！');
     return normalizeSaveObject(parsed);
   }
   function getAlchLv(id) { return saveData.alchemy[id] || 0; }
@@ -6585,6 +6960,12 @@
       gSum.atkPct += 0.15;
       gSum.hpPct += 0.15;
     }
+    // 📖 圖鑑收集共鳴永久加成（每件法寶 +1%全傷 / 每隻靈寵 +1%氣血 / 每種魔核 +1%掉寶與靈石）!
+    const codexB = getCodexBonuses(saveData);
+    gSum.atkPct += codexB.atkPct;
+    gSum.hpPct += codexB.hpPct;
+    gSum.dropPct += codexB.dropPct;
+    gSum.stonePct += codexB.stonePct;
 
     const setCounts = getActiveSetCounts();
     const mySetCnt = p.sectId ? (setCounts[p.sectId] || 0) : 0;
@@ -6662,10 +7043,10 @@
     p.dashMaxCd = Number(((legPowers.has('leg_dash') ? 1.65 : 2.5) * ((p.realmTier || 0) >= 2 ? 0.85 : 1) * Math.max(0.5, 1 - (tm.dashCdr || 0))).toFixed(2));
   }
 
-  function createCombatState(stageId, trialObj = null) {
-    const stage = trialObj ? trialObj : (STAGES[stageId - 1] || STAGES[0]), ch = saveData.char;
-    const maxW = trialObj ? (trialObj.maxWaves || 10) : WAVES_PER_STAGE;
-    const waveDur = trialObj ? (trialObj.waveDuration || 18) : WAVE_DURATION;
+  function createCombatState(stageId, trialObj = null, isEndless = false) {
+    const stage = isEndless ? getEndlessStageForWave(1) : (trialObj ? trialObj : (STAGES[stageId - 1] || STAGES[0])), ch = saveData.char;
+    const maxW = isEndless ? 999999 : (trialObj ? (trialObj.maxWaves || 10) : WAVES_PER_STAGE);
+    const waveDur = isEndless ? 16 : (trialObj ? (trialObj.waveDuration || 18) : WAVE_DURATION);
     const p = {
       x: 0, y: 0, vx: 0, vy: 0, dir: 1, walkPhase: 0,
       // Permanent Cultivation Level (Realms & Spirit Root Stat Points — saved permanently)
@@ -6686,19 +7067,20 @@
       jindanPulseCd: 5.0, nascentFireCd: 2.2, nascentCheatReady: (ch.realmTier || 0) >= 4,
     };
     return {
-      stage, isTrial: !!trialObj, trial: trialObj || null, tokenAwardedThisRun: null,
+      stage, isTrial: !!trialObj, trial: trialObj || null, isEndless: !!isEndless, endlessClearedWave: 0,
+      dailyKillsCommitted: 0, dailyClearCounted: false, tokenAwardedThisRun: null,
       time: 0, kills: 0, stonesEarned: 0, stonesCommitted: 0,
       wave: 1, maxWaves: maxW, waveTimer: waveDur, waveDuration: waveDur,
       bossSpawned: false, stageCleared: false, postBossTimer: 0, endOpened: false,
       lootedThisRun: [], treasuresThisRun: [], coresThisRun: [], ticketsThisRun: 0, dispellPillsThisRun: 0, marrowPillsThisRun: 0, ironThisRun: 0, autoPickNextType: 'active', player: p,
       petUnit: { x: 26, y: 12, dir: 1 },
-      nemesisEnabled: !trialObj && Math.random() < NEMESIS_STAGE_CHANCE,
+      nemesisEnabled: !trialObj && !isEndless && Math.random() < NEMESIS_STAGE_CHANCE,
       nemesisWave: 6 + Math.floor(Math.random() * 13),
       nemesisSpawned: false,
       enemies: [], projectiles: [], enemyProjs: [], zones: [], effects: [], particles: [], pickups: [], floatTexts: [], summons: [],
       orbitAngle: 0, spawnTimer: 0, hordeCd: 18 + Math.random() * 14, pendingRealms: [], pendingLevelUps: 0, lastPts: 0, shake: 0,
       eventBuffs: { altarAtkPct:0, altarLootPct:0, altarStonePct:0, altarRiskTimer:0, springCdrTimer:0, bountyCritTimer:0, merchantShield:0, mistTimer:0, tideTimer:0 },
-      activeEvent: null, usedEventTypes: [], usedModalEvent: false, eventSchedule: buildEventSchedule(!!trialObj), eventCooldown: 0,
+      activeEvent: null, usedEventTypes: [], usedModalEvent: false, eventSchedule: isEndless ? [] : buildEventSchedule(!!trialObj), eventCooldown: 0,
     };
   }
 
@@ -6732,6 +7114,14 @@
     };
     const delta = Math.max(0, state.stonesEarned - state.stonesCommitted);
     saveData.stones += delta; state.stonesCommitted = state.stonesEarned;
+    const dk = Math.max(0, (state.kills || 0) - (state.dailyKillsCommitted || 0));
+    if (dk > 0) {
+      recordDailyProgress('kills', dk, false);
+      state.dailyKillsCommitted = state.kills || 0;
+    }
+    if (state.isEndless && (state.endlessClearedWave || 0) > (saveData.bestEndlessWave || 0)) {
+      saveData.bestEndlessWave = state.endlessClearedWave;
+    }
     writeSave(immediateCloud);
   }
 
@@ -6834,7 +7224,7 @@
     state.stonesEarned += Math.round(e.stones * p.stoneMult);
 
     const stgId = state.stage ? state.stage.id : 1;
-    const dropM = getStageWaveDropMultipliers(stgId, state.wave, state.isTrial, state.trial ? state.trial.trialId : null);
+    const dropM = getStageWaveDropMultipliers(stgId, state.wave, state.isTrial, state.trial ? state.trial.trialId : null, !!state.isEndless);
     const nemMult = e.isNemesis ? 1.5 : 1.0;
 
     // Celestial Treasures (unique, never drops owned) — scaled by Stage × Wave rareMult (1.5x on Nemesis)
@@ -6942,10 +7332,38 @@
         const a = (i / 6) * Math.PI * 2;
         state.pickups.push({ kind: 'exp', x: e.x + Math.cos(a) * 28, y: e.y + Math.sin(a) * 28, val: Math.round(e.exp / 6), runVal: Math.round((e.runExp || 200) / 6), tier: 3 });
       }
-      if (!state.stageCleared) {
+      if (state.isEndless) {
+        const floor = state.wave;
+        state.endlessClearedWave = Math.max(state.endlessClearedWave || 0, floor);
+        const isNewRec = state.endlessClearedWave > (saveData.bestEndlessWave || 0);
+        if (isNewRec) saveData.bestEndlessWave = state.endlessClearedWave;
+        const bonusStones = Math.round((300 + floor * 120) * (p.stoneMult || 1));
+        const bonusShards = 3 + Math.floor(floor / 5) * 2;
+        state.stonesEarned += bonusStones;
+        saveData.petShards = (saveData.petShards || 0) + bonusShards;
+        const gotIron = (floor % 10 === 0);
+        if (gotIron) {
+          saveData.meteorIron = (saveData.meteorIron || 0) + 1;
+          state.ironThisRun = (state.ironThisRun || 0) + 1;
+        }
+        if (floor >= 5 && !state.dailyClearCounted) {
+          state.dailyClearCounted = true;
+          recordDailyProgress('clears', 1, false);
+        }
+        state.waveTimer = Math.min(state.waveTimer, 1.5);
+        syncPlayerToSave(true); sfx.breakthrough();
+        showZoneToast(
+          `🗼 第 ${floor} 層鎮塔首領【${e.name}】伏誅！${isNewRec ? ' 🎉刷新紀錄！' : ''}`,
+          `里程碑獎勵：💎 +${bonusStones.toLocaleString()} · 🧩 +${bonusShards}${gotIron ? ' · ☄️ +1 天外隕鐵！' : ''}`
+        );
+      } else if (!state.stageCleared) {
         state.stageCleared = true;
         state.postBossTimer = POST_BOSS_LOOT_SECONDS;
         state.activeEvent = null;
+        if (!state.dailyClearCounted) {
+          state.dailyClearCounted = true;
+          recordDailyProgress('clears', 1, false);
+        }
         if (state.isTrial && state.trial) {
           const tr = state.trial;
           if (!Array.isArray(saveData.clearedTrials)) saveData.clearedTrials = [];
@@ -7708,26 +8126,33 @@
   function spawnEnemy(rank = 'mob', spawnOpts = null) {
     const rk = rank === true ? 'boss' : rank === false ? 'mob' : rank;
     const isBoss = rk === 'boss', isNemesis = rk === 'nemesis', isMini = rk === 'mini' || isNemesis;
-    const stg = state.stage, p = state.player;
+    const p = state.player;
+    const w = state ? (state.wave || 1) : 1;
+    const isEnd = !!(state && state.isEndless);
+    const stg = isEnd ? getEndlessStageForWave(w) : state.stage;
     const ang = (spawnOpts && typeof spawnOpts.ang === 'number') ? spawnOpts.ang : (Math.random() * Math.PI * 2);
     const dist = (spawnOpts && typeof spawnOpts.dist === 'number') ? spawnOpts.dist : (Math.max(viewW, viewH) * 0.56 + 75 + Math.random() * 70);
     const mobKey = isMini ? (stg.miniKind || stg.mobs[0]) : stg.mobs[Math.floor(Math.random() * stg.mobs.length)];
     const mDef = MOB_TYPES[mobKey] || Object.values(MOB_TYPES)[0];
     const nem = isNemesis ? NEMESIS_POOL[Math.floor(Math.random() * NEMESIS_POOL.length)] : null;
     const sIdx = stg.id - 1;
-    const w = state ? (state.wave || 1) : 1;
     const maxW = state ? (state.maxWaves || WAVES_PER_STAGE) : WAVES_PER_STAGE;
     const isTr = !!(state && state.isTrial && state.trial);
     const trDef = isTr ? state.trial : null;
-    // Intra-stage wave ramp (20 waves for normal stages; 10 high-pressure waves for pinnacle trials!)
+    // Intra-stage wave ramp (20 waves normal; 10 waves pinnacle trials; Endless 結丹起 3-floor/stage + 1.2x + exponential post-24!)
     const waveProg = Math.min(1, Math.max(0, (w - 1) / Math.max(1, maxW - 1)));
-    const waveMult = isTr
-      ? (0.95 + waveProg * 0.75)
-      : (0.78 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.056 + Math.max(0, w - WAVES_PER_STAGE) * 0.11);
-    const dmgWaveMult = isTr
-      ? (1.00 + waveProg * 0.28)
-      : (0.92 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.020 + Math.max(0, w - WAVES_PER_STAGE) * 0.05);
-    const endlessBossMult = w > maxW ? (1 + (w - maxW) * 0.14) : 1;
+    const endSubW = w <= 24 ? ((w - 1) % 3) : 2;
+    const waveMult = isEnd
+      ? (1.00 + endSubW * 0.14)
+      : isTr
+        ? (0.95 + waveProg * 0.75)
+        : (0.78 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.056 + Math.max(0, w - WAVES_PER_STAGE) * 0.11);
+    const dmgWaveMult = isEnd
+      ? (1.00 + endSubW * 0.05)
+      : isTr
+        ? (1.00 + waveProg * 0.28)
+        : (0.92 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.020 + Math.max(0, w - WAVES_PER_STAGE) * 0.05);
+    const endlessBossMult = (!isEnd && w > maxW) ? (1 + (w - maxW) * 0.14) : 1;
     // Calibrated 20-stage x 20-wave difficulty curve + 6 Pinnacle Trial Dungeons:
     // Eliminates post-築基 one-shots by matching realm step-ups (Lv.30 / Lv.60 / Lv.100) to player multi-layer power spikes!
     const traitHpMult = isBoss
@@ -7793,12 +8218,17 @@
             ? miniDmg
             : Math.round(172.8 * Math.pow(1.175, z) * rDmg * trDmg * dmgWaveMult);
     }
-    // Permanent EXP scaled for kill density; Trial Dungeons boost Run EXP 1.95x so full skill builds come online by Wave 10!
+    if (isEnd) {
+      const overW = Math.max(0, w - 24);
+      hp = Math.round(hp * ENDLESS_DIFF_MULT * Math.pow(1.16, overW));
+      dmg = Math.round(dmg * ENDLESS_DIFF_MULT * Math.pow(1.09, overW));
+    }
+    // Permanent EXP scaled for kill density; Endless & Trials boost Run EXP so full skill builds come online quickly!
     const permScale = stg.id <= 2 ? 0.30 : stg.id <= 5 ? 0.20 : 0.14;
     const basePermExp = Math.max(2, Math.round(stg.mobExp * permScale));
     const miniExp = Math.round(basePermExp * 14);
     const exp = isBoss ? Math.round(basePermExp * 36) : isNemesis ? Math.round(miniExp * 2.2) : isMini ? miniExp : basePermExp;
-    const runExpScale = isTr ? 1.95 : 1.0;
+    const runExpScale = isEnd ? 2.20 : (isTr ? 1.95 : 1.0);
     const runExp = Math.round((isBoss ? 220 : isNemesis ? (145 + w * 5) : isMini ? (95 + w * 4) : (12 + Math.min(w, 25) * 1.1)) * runExpScale);
     const miniStones = Math.max(1, Math.round(21 * Math.pow(1.18, sIdx)));
     const stones = isBoss
@@ -8615,7 +9045,7 @@
   function rollEventBonusLoot(x, y, eqChance, coreChance, tixChance = 0, bonusShards = 0) {
     if (!state) return;
     const p = state.player, stgId = state.stage ? state.stage.id : 1;
-    const dropM = getStageWaveDropMultipliers(stgId, state.wave, state.isTrial, state.trial ? state.trial.trialId : null);
+    const dropM = getStageWaveDropMultipliers(stgId, state.wave, state.isTrial, state.trial ? state.trial.trialId : null, !!state.isEndless);
     if (Math.random() < Math.min(1.0, eqChance)) {
       const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId });
       state.pickups.push({ kind: 'loot', item, x: x + 16, y: y - 10 });
@@ -9365,6 +9795,40 @@
     if (state.stageCleared) {
       if (state.postBossTimer > 0) state.postBossTimer = Math.max(0, state.postBossTimer - dt);
       if (state.postBossTimer <= 0 && !activeModal && !state.endOpened) { state.endOpened = true; openEndModal(true); return; }
+    } else if (state.isEndless) {
+      const bossAlive = state.enemies.some(e => e.isBoss && !e.dead);
+      if (!bossAlive) {
+        state.waveTimer -= dt;
+        if (state.waveTimer <= 0) {
+          state.endlessClearedWave = Math.max(state.endlessClearedWave || 0, state.wave);
+          if (state.endlessClearedWave > (saveData.bestEndlessWave || 0)) {
+            saveData.bestEndlessWave = state.endlessClearedWave;
+          }
+          if (state.endlessClearedWave >= 5 && !state.dailyClearCounted) {
+            state.dailyClearCounted = true;
+            recordDailyProgress('clears', 1, false);
+          }
+          state.wave++;
+          state.stage = getEndlessStageForWave(state.wave);
+          state.waveTimer = state.waveDuration;
+          if (state.kills > 0) gainPermExp(Math.max(2, Math.round(state.stage.mobExp * 0.50)));
+          if (state.wave % 5 === 0) {
+            const b = spawnEnemy('boss'); sfx.boom(); state.shake = 10;
+            const ironNote = state.wave % 10 === 0 ? '・擊殺必得 ☄️ 天外隕鐵！' : '';
+            showZoneToast(`🗼 無盡第 ${state.wave} 層・鎮塔首領【${b.name}】降臨！`, `擊敗首領領取里程碑獎勵並續攀高層${ironNote}`);
+          } else if (state.wave % 5 === 3) {
+            const mb = spawnEnemy('mini'); sfx.boom(); state.shake = 6;
+            showZoneToast(`⚜️ 無盡第 ${state.wave} 層・鎮塔護法【${mb.name}】現身！`, `當前境界映照：${state.stage.name}`);
+          } else {
+            const nextBossF = Math.ceil(state.wave / 5) * 5;
+            showZoneToast(`🗼 無盡鎮魔塔・第 ${state.wave} 層`, `${state.stage.name} · 距鎮塔首領還有 ${nextBossF - state.wave} 層`);
+          }
+          if (state.wave % 4 === 0 && !state.activeEvent && !activeModal) {
+            triggerStageEvent();
+          }
+          syncPlayerToSave(false);
+        }
+      }
     } else if (state.wave < maxW) {
       state.waveTimer -= dt;
       if (state.waveTimer <= 0) {
@@ -10990,7 +11454,7 @@
   let selectedBagUid = null, selectedEquipSlot = null, bagFilter = 'all', treasureFilter = 'all';
 
   function closeAllModals(runPending = true) {
-    ['stageOverlay','bagOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','compareOverlay'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    ['stageOverlay','bagOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','compareOverlay','dailyOverlay','leaderboardOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     pendingDowngradeUid = null;
     pendingDowngradeSlot = null;
     socketPickerCtx = null;
@@ -11062,6 +11526,7 @@
   let coreMobTab = 'owned', coreMode = 'owned', coreSlotFilter = 'all', coreSectFilter = 'all', corePage = 0, selectedCoreId = null;
   let petMobTab = 'owned', petMode = 'owned', petTierFilter = 0, petPage = 0, lastPetPulls = [];
   let socketPickerCtx = null, socketPickerPage = 0, compareBagUid = null, compareTargetSlot = null;
+  let dailyMobTab = 'quests', lbActiveTab = 'endless', lbEntries = [], lbLoading = false, lbErrMsg = '', lbLastFetchAt = 0;
 
   function closeCompareModal() {
     compareBagUid = null;
@@ -11253,6 +11718,11 @@
     const ownedCount = ownedIds.length;
     const univCount = TREASURES.filter(t => t.sect === null).length;
     document.getElementById('treasureOwnedTag').textContent = `已收錄 ${ownedCount} / ${TREASURES.length}`;
+    const trCdxBar = document.getElementById('treasureCodexResBar');
+    if (trCdxBar) {
+      const cdx = getCodexBonuses(saveData);
+      trCdxBar.innerHTML = `<span>📖 圖鑑共鳴：已收錄 <b class="font-mono text-[#fde047]">${cdx.trCnt}/${cdx.trMax}</b> 件</span><span class="text-[#5eead4]">永久 ⚔️ 全傷害 <b class="font-mono">+${Math.round(cdx.atkPct * 100)}%</b>（每收錄 1 件 +1%）</span>`;
+    }
     const attTitle = document.getElementById('treasureAttunedTitle');
     if (attTitle) {
       attTitle.textContent = `✨ 本命溫養（${saveData.equippedTreasures.length}/${maxTr} 件 · ${curRealm.short}${ (ch.realmTier || 0) < 4 ? ' · 升境+1' : '圓滿'}）`;
@@ -11526,24 +11996,88 @@
     renderMobPager(pager, trialMobPage, totalPages, (np) => { trialMobPage = np; renderStageModal(); });
   }
 
+  function renderEndlessTowerTab(ch, mob) {
+    const panel = document.getElementById('endlessTowerPanel');
+    if (!panel) return;
+    const best = saveData.bestEndlessWave || 0;
+    const cp = computeCombatPower(ch);
+    const r = REALMS[ch.realmTier || 0] || REALMS[0];
+    const sect = ch.sectId ? SECTS[ch.sectId] : null;
+    const unlocked = (ch.realmTier || 0) >= ENDLESS_REQ_REALM_TIER;
+    const nextTen = Math.max(10, (Math.floor(best / 10) + 1) * 10);
+    panel.innerHTML = `
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-white/10 pb-2.5">
+        <div>
+          <div class="font-brush font-black text-base sm:text-xl text-[#f3e8ff] flex items-center gap-1.5 flex-wrap">
+            <span>🗼</span><span>無盡鎮魔塔</span>
+            <span class="ver-pill-10">${unlocked ? '結丹已解鎖' : '🔒 結丹期解鎖'}</span>
+          </div>
+          <div class="text-[11px] sm:text-xs text-[#cbd5e1] mt-0.5">結丹期以上專屬高難無盡衝層（普通關卡 <b>1.2 倍</b>強度）· 最高層數角逐【🏆 天南仙榜】！</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="rounded-lg bg-black/45 border border-[#c084fc] px-3 py-1.5 text-center">
+            <div class="text-[9.5px] text-[#d8b4fe] font-bold">個人最高紀錄</div>
+            <div class="font-mono font-black text-sm sm:text-lg text-[#fde047]">第 ${best} 層</div>
+          </div>
+          <div class="rounded-lg bg-black/45 border border-[#eab308]/70 px-3 py-1.5 text-center">
+            <div class="text-[9.5px] text-[#fde047] font-bold">當前綜合戰力</div>
+            <div class="font-mono font-black text-sm sm:text-lg text-[#5eead4]">${cp.toLocaleString()}</div>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] sm:text-xs">
+        <div class="rounded-lg bg-black/35 border border-[#a855f7]/50 p-2.5 space-y-1">
+          <div class="font-black text-[#e9d5ff]">⚔️ 層數與 1.2× 難度</div>
+          <div class="text-[#cbd5e1] leading-snug">每 16 秒推進一層；1～24 層依序映照 <b>第 13～20 關（結丹→元嬰）× 1.2 倍</b>，<b>25 層起進入修羅極限模式</b>，氣血與傷害持續指數疊加！</div>
+        </div>
+        <div class="rounded-lg bg-black/35 border border-[#eab308]/50 p-2.5 space-y-1">
+          <div class="font-black text-[#fde047]">🎁 鎮塔首領里程碑</div>
+          <div class="text-[#cbd5e1] leading-snug">每 <b>5 層</b>降臨鎮塔首領，擊敗即領大量 💎 靈石＋🧩 靈寵碎片；每 <b>10 層</b>更<b>必得 ☄️ 天外隕鐵 ×1</b>（下個目標：第 ${nextTen} 層）！</div>
+        </div>
+        <div class="rounded-lg bg-black/35 border border-[#14b8a6]/50 p-2.5 space-y-1">
+          <div class="font-black text-[#5eead4]">📜 進入條件與修士</div>
+          <div class="text-[#cbd5e1] leading-snug"><b>${sect ? sect.name + '・' : ''}${r.name} Lv.${ch.level}</b><br/>${unlocked ? '✅ 已達結丹期，可隨時進塔衝榜！通達第 5 層亦計入每日懸賞。' : '🔒 須先突破至 <b class="text-[#fde047]">結丹期（Lv.60＋築基 3 信物）</b> 方可踏入此塔！'}</div>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2 pt-1">
+        <button id="btnStartEndlessTower" class="xian-btn ${unlocked ? 'xian-btn-gold' : ''} font-brush flex-1 py-2.5 text-sm sm:text-base tracking-wider" ${unlocked ? '' : 'disabled'}>${unlocked ? '🗼 踏入無盡鎮魔塔（結丹第 1 層起攀）' : `🔒 須突破【結丹期】解鎖（目前：${r.name} Lv.${ch.level}）`}</button>
+        <button id="btnEndlessOpenRank" class="xian-btn px-4 py-2.5 text-xs sm:text-sm border-[#eab308] text-[#fde047] shrink-0">🏆 查看天南仙榜</button>
+      </div>`;
+    panel.querySelector('#btnStartEndlessTower').onclick = () => enterEndlessTower();
+    panel.querySelector('#btnEndlessOpenRank').onclick = () => { closeAllModals(); openLeaderboardModal('endless'); };
+  }
+
   function renderStageModal() {
     const ch = saveData.char, mob = isMobUI();
     const btnMain = document.getElementById('btnStageTabMain');
     const btnTrial = document.getElementById('btnStageTabTrial');
+    const btnEndless = document.getElementById('btnStageTabEndless');
     const mainSec = document.getElementById('stageMainSection');
     const trialSec = document.getElementById('stageTrialSection');
+    const endlessSec = document.getElementById('stageEndlessSection');
     const ownedTokCnt = TRIAL_TOKENS.filter(t => hasTrialToken(t.id)).length;
     const nxtBt = getNextBreakthroughStatus(ch);
     const needTokAlert = !!(nxtBt && nxtBt.lvOk && !nxtBt.tokensOk);
     if (btnMain && btnTrial) {
-      btnMain.className = `xian-btn ${stageModalTab === 'stages' ? 'xian-btn-jade' : ''} px-2 sm:px-3 py-1 text-[11px] sm:text-xs whitespace-nowrap`;
-      btnTrial.className = `xian-btn ${stageModalTab === 'trials' ? 'xian-btn-gold' : ''} px-2 sm:px-3 py-1 text-[11px] sm:text-xs whitespace-nowrap`;
+      btnMain.className = `xian-btn ${stageModalTab === 'stages' ? 'xian-btn-jade' : ''} px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap`;
+      btnTrial.className = `xian-btn ${stageModalTab === 'trials' ? 'xian-btn-gold' : ''} px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap`;
       btnTrial.textContent = `🏯 破境副本(${ownedTokCnt}/6)${needTokAlert ? '❗' : ''}`;
+    }
+    if (btnEndless) {
+      const endUnlocked = (ch.realmTier || 0) >= ENDLESS_REQ_REALM_TIER;
+      btnEndless.className = `xian-btn ${stageModalTab === 'endless' ? 'xian-btn-gold' : ''} px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap border-[#c084fc] ${stageModalTab === 'endless' ? '' : 'text-[#e9d5ff]'}`;
+      const bestF = saveData.bestEndlessWave || 0;
+      btnEndless.textContent = !endUnlocked ? '🔒 無盡塔(結丹)' : (bestF > 0 ? `🗼 無盡塔(${bestF}層)` : '🗼 無盡鎮魔塔');
     }
     if (mainSec) mainSec.classList.toggle('hidden', stageModalTab !== 'stages');
     if (trialSec) trialSec.classList.toggle('hidden', stageModalTab !== 'trials');
+    if (endlessSec) endlessSec.classList.toggle('hidden', stageModalTab !== 'endless');
     if (stageModalTab === 'trials') {
       renderTrialDungeonsTab(ch, mob);
+      return;
+    }
+    if (stageModalTab === 'endless') {
+      renderEndlessTowerTab(ch, mob);
       return;
     }
 
@@ -11628,8 +12162,9 @@
   }
 
   function openStageModal(initialTab = 'stages') {
+    closeAllModals(false);
     activeModal = 'stages';
-    stageModalTab = (initialTab === 'trials') ? 'trials' : 'stages';
+    stageModalTab = (initialTab === 'trials' || initialTab === 'endless') ? initialTab : 'stages';
     const curTier = (saveData.char && saveData.char.realmTier) || 0;
     trialRealmFilter = curTier >= 4 ? 4 : curTier === 3 ? 3 : 2;
     trialMobPage = 0;
@@ -11661,6 +12196,7 @@
     if (saveData.stones < cost) { showZoneToast('💎 靈石不足！', `鑑定此件需 ${cost.toLocaleString()} 靈石，可出售白/藍裝或下秘境斬妖獲取！`); return; }
     saveData.stones -= cost;
     item.identified = true;
+    recordDailyProgress('crafts', 1, false);
     writeSave(); sfx.loot(item.rarity === 'set' || item.rarity === 'legendary');
     const skTxt = (item.sockets || 0) > 0 ? `（含 ${item.sockets} 魔核孔洞！）` : '';
     showZoneToast(`🔍 鑑定成功！【${item.name}】`, `詞綴已揭露${skTxt}（消耗 ${cost} 靈石）`);
@@ -11704,6 +12240,7 @@
     else item.affixes[pick.idx].val = newVal;
     saveData.meteorIron = haveIron - 1;
     item.enhance = curEnh + 1;
+    recordDailyProgress('crafts', 1, false);
     if (state) recalcStats();
     writeSave(true); sfx.breakthrough();
     const def = AFFIX_POOL.find(a => a.key === pick.key);
@@ -12044,6 +12581,7 @@
     saveData.bag.unshift(...rolled);
     selectedBagUid = bestItem ? bestItem.uid : null;
     selectedEquipSlot = null;
+    recordDailyProgress('crafts', actual, false);
     writeSave();
     if (counts.legendary > 0 || counts.set > 0) sfx.breakthrough();
     else sfx.loot(counts.rare > 0);
@@ -12191,6 +12729,7 @@
       sfx.hurt();
       showZoneToast(`💥 煉化失敗（${Math.round(chance * 100)}%）`, `保留 1 顆主核，消耗 ${lost} 顆祭品與 ${cost} 💎`);
     }
+    recordDailyProgress('crafts', 1, false);
     writeSave(); renderCoreModal(); updateHud(1);
   }
 
@@ -12218,6 +12757,11 @@
 
     document.getElementById('coreOwnedTag').textContent = mob ? `${st.uniqueOwned}/${MONSTER_CORES.length}` : `${st.uniqueOwned} / ${MONSTER_CORES.length} 種 (庫存 ${st.totalOwned})`;
     document.getElementById('coreStonesVal').textContent = saveData.stones.toLocaleString();
+    const coreCdxBar = document.getElementById('coreCodexResBar');
+    if (coreCdxBar) {
+      const cdx = getCodexBonuses(saveData);
+      coreCdxBar.innerHTML = `<span>📖 魔核圖鑑共鳴：已解鎖 <b class="font-mono text-[#7dd3fc]">${cdx.coreCnt}/${cdx.coreMax}</b> 種</span><span class="text-[#5eead4]">永久 🎁 掉寶 <b class="font-mono">+${Math.round(cdx.dropPct * 100)}%</b> · 💎 靈石 <b class="font-mono">+${Math.round(cdx.stonePct * 100)}%</b>（消耗不掉）</span>`;
+    }
 
     const cTabs = document.querySelectorAll('#coreMobTabs .mob-tab-btn');
     if (cTabs[0]) cTabs[0].textContent = `💠 已持有(${st.totalOwned})`;
@@ -12507,6 +13051,7 @@
     const rem = cnt - consumed;
     if (rem > 0) saveData.pets[pid] = rem; else delete saveData.pets[pid];
     saveData.pets[nextPet.id] = (saveData.pets[nextPet.id] || 0) + times;
+    markPetCodex(nextPet.id);
     if ((saveData.equippedPet === pid && rem <= 0) || !saveData.equippedPet) saveData.equippedPet = nextPet.id;
     if (state) { recalcStats(); updateHotbarUI(); }
     writeSave(true); sfx.breakthrough();
@@ -12535,6 +13080,7 @@
         const nextPid = `${fam.id}_t${tier + 1}`;
         const nextPet = PET_MAP[nextPid];
         saveData.pets[nextPid] = (saveData.pets[nextPid] || 0) + times;
+        markPetCodex(nextPid);
         totalSynth += times;
         upgradedFamBest[fam.id] = nextPid;
         if (!topPet || nextPet.tier > topPet.tier) topPet = nextPet;
@@ -12568,6 +13114,7 @@
     const extra = cnt - 1;
     const gain = extra * PET_TIERS[pet.tier].dupShards;
     saveData.pets[pid] = 1;
+    markPetCodex(pid);
     saveData.petShards = (saveData.petShards || 0) + gain;
     writeSave(true); sfx.gem();
     showZoneToast(`♻️ 分解重複【${pet.name}】×${extra}`, `獲得 +${gain} 🧩 靈寵碎片`);
@@ -12610,6 +13157,7 @@
     saveData.petShards = have - td.craftCost;
     if (!saveData.pets) saveData.pets = {};
     saveData.pets[pid] = 1;
+    markPetCodex(pid);
     if (!saveData.equippedPet) saveData.equippedPet = pid;
     if (state) { recalcStats(); updateHotbarUI(); }
     writeSave(true); sfx.breakthrough();
@@ -12647,6 +13195,7 @@
       const prev = saveData.pets[pet.id] || 0;
       const isNew = prev === 0;
       saveData.pets[pet.id] = prev + 1;
+      markPetCodex(pet.id);
       if (!isNew) dupCnt++;
       if (!saveData.equippedPet) saveData.equippedPet = pet.id;
       if (pet.tier > bestTier) bestTier = pet.tier;
@@ -12684,6 +13233,11 @@
     document.getElementById('petTicketsVal').textContent = tix;
     document.getElementById('petShardsVal').textContent = shards;
     document.getElementById('petOwnedTag').textContent = `${ownedIds.length}/${PETS.length}`;
+    const petCdxBar = document.getElementById('petCodexResBar');
+    if (petCdxBar) {
+      const cdx = getCodexBonuses(saveData);
+      petCdxBar.innerHTML = `<span>📖 靈寵圖鑑共鳴：永久解鎖 <b class="font-mono text-[#6ee7b7]">${cdx.petCnt}/${cdx.petMax}</b> 隻</span><span class="text-[#5eead4]">永久 ❤️ 最大氣血 <b class="font-mono">+${Math.round(cdx.hpPct * 100)}%</b>（升階合成不掉加成）</span>`;
+    }
 
     const pTabs = document.querySelectorAll('#petMobTabs .mob-tab-btn');
     pTabs.forEach(b => {
@@ -13265,7 +13819,7 @@
 
   function openStatsModal() {
     if (scene !== 'town' && scene !== 'combat') return;
-    if (activeModal === 'pause') document.getElementById('pauseOverlay').classList.add('hidden');
+    closeAllModals(false);
     activeModal = 'stats'; renderStatsModal(); document.getElementById('statsOverlay').classList.remove('hidden');
   }
 
@@ -13377,6 +13931,13 @@
       ['💨 閃避', `${Math.round(p.dodge*100)}%`], ['🎁 掉寶', `${Math.round(p.lootMult*100)}%`],
     ];
     document.getElementById('statsSummaryPanel').innerHTML = sum.map(([k, v]) => `<div class="flex justify-between bg-[#0f1622] border border-[#334155] rounded px-2 py-1"><span class="text-[#94a3b8]">${k}</span><span class="font-mono font-black text-[#fde047]">${v}</span></div>`).join('');
+    const pwEl = document.getElementById('statsPowerVal');
+    if (pwEl) pwEl.textContent = computeCombatPower(p).toLocaleString();
+    const stCdx = document.getElementById('statsCodexResBox');
+    if (stCdx) {
+      const cdx = getCodexBonuses(saveData);
+      stCdx.innerHTML = `<span>📖 圖鑑共鳴 <b class="font-mono text-[#fde047]">${cdx.totalUnlocked}/${cdx.totalMax}</b></span><span class="text-[#5eead4] font-mono">🏺傷+${Math.round(cdx.atkPct * 100)}% · 🐾血+${Math.round(cdx.hpPct * 100)}% · 💠寶/石+${Math.round(cdx.dropPct * 100)}%</span>`;
+    }
     const mobSum = [sum[0], sum[2], sum[1], sum[8], sum[6], sum[11]];
     const mobSumEl = document.getElementById('statsMobSummary');
     if (mobSumEl) mobSumEl.innerHTML = mobSum.map(([k, v]) => `<div class="flex justify-between items-center bg-[#0f1622] border border-[#334155] rounded px-1.5 py-0.5"><span class="text-[#94a3b8]">${k}</span><span class="font-mono font-black text-[#fde047]">${v}</span></div>`).join('');
@@ -13416,10 +13977,336 @@
       const curBonus = `${u.sign}${lv * u.step}${u.unit}`;
       const d = document.createElement('div'); d.className = `bg-[#141c28] border border-[#6b5835] rounded-lg ${mob ? 'p-2 gap-1.5' : 'p-3 gap-2'} flex flex-col justify-between`;
       d.innerHTML = `<div><div class="flex justify-between items-center gap-1"><span class="font-black text-xs sm:text-sm text-[#fef3c7] truncate">${u.icon} ${u.name}</span><span class="font-mono text-[11px] text-[#5eead4] shrink-0">${lv}/${u.max}</span></div><p class="text-[10.5px] sm:text-xs text-[#94a3b8] mt-0.5 leading-snug">${u.desc}</p><div class="text-[10.5px] sm:text-[11px] font-mono font-bold text-[#fde047] mt-0.5">累計：${curBonus}</div></div><button class="xian-btn ${can ? 'xian-btn-gold' : ''} py-1.5 text-[11px] sm:text-xs w-full" ${can ? '' : 'disabled'}>${isMax ? '已達圓滿' : `煉化 (${cost.toLocaleString()}💎)`}</button>`;
-      d.querySelector('button').onclick = () => { if (!can) return; saveData.stones -= cost; saveData.alchemy[u.id] = lv + 1; writeSave(); sfx.loot(false); renderAlchemyModal(); updateHud(1); };
+      d.querySelector('button').onclick = () => { if (!can) return; saveData.stones -= cost; saveData.alchemy[u.id] = lv + 1; recordDailyProgress('crafts', 1, false); writeSave(); sfx.loot(false); renderAlchemyModal(); updateHud(1); };
       g.appendChild(d);
     });
     renderMobPager(document.getElementById('alchemyMobPager'), alchemyMobPage, totalPages, (np) => { alchemyMobPage = np; renderAlchemyModal(); });
+  }
+
+  // ===== Daily Quests, 7-Day Check-in & Global Leaderboard (天南仙榜) =====
+  function escHtml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function grantRewardBundle(rew) {
+    if (!rew || !saveData) return '';
+    const parts = [];
+    if (rew.stones) { saveData.stones = (saveData.stones || 0) + rew.stones; parts.push(`💎 +${rew.stones.toLocaleString()}`); }
+    if (rew.petShards) { saveData.petShards = (saveData.petShards || 0) + rew.petShards; parts.push(`🧩 +${rew.petShards}`); }
+    if (rew.meteorIron) { saveData.meteorIron = (saveData.meteorIron || 0) + rew.meteorIron; parts.push(`☄️ +${rew.meteorIron}`); }
+    if (rew.petTickets) { saveData.petTickets = (saveData.petTickets || 0) + rew.petTickets; parts.push(`🎟️ +${rew.petTickets}`); }
+    return parts.join(' · ');
+  }
+
+  function openDailyModal() {
+    if (scene !== 'town' && scene !== 'combat') return;
+    closeAllModals(false);
+    activeModal = 'daily';
+    ensureDailyState();
+    renderDailyModal();
+    document.getElementById('dailyOverlay').classList.remove('hidden');
+  }
+  function claimDailyCheckin() {
+    ensureDailyState();
+    const today = getTodayDateKey();
+    if (saveData.checkin.lastDate === today) {
+      showZoneToast('📆 今日已簽到過囉！', '明日零點後即可再領下一日仙緣！');
+      return false;
+    }
+    const nextDay = ((saveData.checkin.day || 0) % 7) + 1;
+    const def = CHECKIN_REWARDS[nextDay - 1] || CHECKIN_REWARDS[0];
+    saveData.checkin.day = nextDay;
+    saveData.checkin.lastDate = today;
+    const txt = grantRewardBundle(def.reward);
+    writeSave(true); sfx.breakthrough();
+    showZoneToast(`📆 第 ${nextDay} 日簽到成功！`, `獲得 ${txt}`);
+    renderDailyModal(); updateHud(1);
+    return true;
+  }
+  function claimDailyQuest(qid) {
+    const d = ensureDailyState();
+    const q = DAILY_QUEST_DEFS.find(x => x.id === qid);
+    if (!q) return false;
+    if (d.claimed[qid]) return false;
+    if ((d[q.field] || 0) < q.target) {
+      sfx.hurt();
+      showZoneToast('📜 尚未達成懸賞目標', `${q.name}：目前 ${d[q.field] || 0} / ${q.target}`);
+      return false;
+    }
+    d.claimed[qid] = true;
+    const txt = grantRewardBundle(q.reward);
+    writeSave(true); sfx.breakthrough();
+    showZoneToast(`📜 完成每日懸賞【${q.name}】！`, `獲得 ${txt}`);
+    renderDailyModal(); updateHud(1);
+    return true;
+  }
+  function claimDailyBonus() {
+    const d = ensureDailyState();
+    if (d.claimed.bonus) return false;
+    const allDone = DAILY_QUEST_DEFS.every(q => (d[q.field] || 0) >= q.target);
+    if (!allDone) {
+      sfx.hurt();
+      showZoneToast('🎁 尚有每日懸賞未完成', '完成全部 3 項每日懸賞即可領取全解大獎！');
+      return false;
+    }
+    d.claimed.bonus = true;
+    const txt = grantRewardBundle(DAILY_BONUS_REWARD);
+    writeSave(true); sfx.breakthrough();
+    showZoneToast('🎁 每日全解大獎已收入儲物袋！', `獲得 ${txt}`);
+    renderDailyModal(); updateHud(1);
+    return true;
+  }
+  function renderDailyModal() {
+    const d = ensureDailyState();
+    const ck = saveData.checkin;
+    const mob = isMobUI();
+    const canCk = canClaimCheckinToday();
+    const curDay = ck.day || 0;
+    const nextDay = (curDay % 7) + 1;
+    const dateTag = document.getElementById('dailyDateTag');
+    if (dateTag) dateTag.textContent = d.dateKey;
+
+    document.querySelectorAll('#dailyMobTabs .mob-tab-btn').forEach(b => {
+      const t = b.dataset.dailytab;
+      b.classList.toggle('active', t === dailyMobTab);
+    });
+    const ckSec = document.getElementById('dailyCheckinSection');
+    const qSec = document.getElementById('dailyQuestsSection');
+    if (ckSec) ckSec.classList.toggle('mob-pane-hidden', mob && dailyMobTab !== 'checkin');
+    if (qSec) qSec.classList.toggle('mob-pane-hidden', mob && dailyMobTab !== 'quests');
+
+    const streakEl = document.getElementById('checkinStreakTag');
+    if (streakEl) streakEl.textContent = `已簽 ${curDay}/7 日`;
+    const ckBtn = document.getElementById('btnClaimCheckin');
+    if (ckBtn) {
+      ckBtn.disabled = !canCk;
+      ckBtn.className = `xian-btn ${canCk ? 'xian-btn-gold' : ''} px-3 py-1 text-[11px] sm:text-xs`;
+      ckBtn.textContent = canCk ? `✨ 領取第 ${nextDay} 日` : '✓ 今日已簽到';
+      ckBtn.onclick = claimDailyCheckin;
+    }
+    const ckGrid = document.getElementById('checkinGrid');
+    if (ckGrid) {
+      ckGrid.innerHTML = '';
+      CHECKIN_REWARDS.forEach(item => {
+        const claimed = canCk ? (curDay < 7 && item.day <= curDay) : (item.day <= curDay);
+        const isToday = canCk && item.day === nextDay;
+        const card = document.createElement('div');
+        card.className = `rounded-lg border p-1.5 text-center flex flex-col items-center justify-between gap-0.5 ${isToday ? 'border-[#fde047] bg-[#2c2108] cursor-pointer' : claimed ? 'border-[#16a34a]/70 bg-[#0d2217] opacity-80' : 'border-[#334155] bg-[#121822]'}`;
+        card.innerHTML = `
+          <div class="text-[9.5px] font-mono font-black ${isToday ? 'text-[#fde047]' : claimed ? 'text-[#4ade80]' : 'text-[#94a3b8]'}">D${item.day}${claimed ? ' ✓' : isToday ? ' ★' : ''}</div>
+          <div class="text-base sm:text-lg leading-none">${item.icon}</div>
+          <div class="text-[9.5px] sm:text-[10px] font-bold text-[#fef3c7] leading-tight">${item.label}</div>`;
+        if (isToday) card.onclick = claimDailyCheckin;
+        ckGrid.appendChild(card);
+      });
+    }
+
+    const doneCnt = DAILY_QUEST_DEFS.filter(q => (d[q.field] || 0) >= q.target).length;
+    const allDone = doneCnt >= DAILY_QUEST_DEFS.length;
+    const bonusBar = document.getElementById('dailyBonusBar');
+    if (bonusBar) {
+      const bonusClaimed = !!d.claimed.bonus;
+      bonusBar.innerHTML = `
+        <div class="min-w-0">
+          <div class="font-black text-xs sm:text-sm text-[#fde047]">🎁 每日全解大獎（完成進度 ${doneCnt}/${DAILY_QUEST_DEFS.length}）</div>
+          <div class="text-[10.5px] sm:text-xs text-[#fed7aa]">完成全部 3 項懸賞即送：<b>🎟️ 靈寵召靈券 ×1 ＋ ☄️ 天外隕鐵 ×1</b></div>
+        </div>
+        <button id="btnClaimDailyBonus" class="xian-btn ${allDone && !bonusClaimed ? 'xian-btn-gold' : ''} px-3 py-1.5 text-xs shrink-0" ${allDone && !bonusClaimed ? '' : 'disabled'}>${bonusClaimed ? '✓ 已領取' : allDone ? '✨ 領取大獎' : `進度 ${doneCnt}/3`}</button>`;
+      const bb = bonusBar.querySelector('#btnClaimDailyBonus');
+      if (bb) bb.onclick = claimDailyBonus;
+    }
+
+    const qList = document.getElementById('dailyQuestsList');
+    if (qList) {
+      qList.innerHTML = '';
+      DAILY_QUEST_DEFS.forEach(q => {
+        const cur = Math.min(q.target, d[q.field] || 0);
+        const pct = Math.min(100, Math.round((cur / Math.max(1, q.target)) * 100));
+        const done = (d[q.field] || 0) >= q.target;
+        const claimed = !!d.claimed[q.id];
+        const row = document.createElement('div');
+        row.className = `rounded-xl border ${done && !claimed ? 'border-[#eab308] bg-[#1e1a0e]' : claimed ? 'border-[#166534] bg-[#0f1d16] opacity-85' : 'border-[#334155] bg-[#141c28]'} p-2.5 flex items-center justify-between gap-2.5`;
+        row.innerHTML = `
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-black text-xs sm:text-sm text-[#fef3c7] truncate">${q.icon} ${q.name}</span>
+              <span class="font-mono font-black text-[11px] ${done ? 'text-[#4ade80]' : 'text-[#5eead4]'} shrink-0">${cur} / ${q.target}</span>
+            </div>
+            <div class="text-[10.5px] text-[#94a3b8]">${q.desc} · <b class="text-[#fde047]">${q.rewardTxt}</b></div>
+            <div class="bar-track h-1.5 w-full"><div style="width:${pct}%;background:${done ? '#22c55e' : '#eab308'}" class="h-full"></div></div>
+          </div>
+          <button class="xian-btn ${done && !claimed ? 'xian-btn-jade' : ''} px-3 py-1.5 text-xs shrink-0" ${done && !claimed ? '' : 'disabled'}>${claimed ? '✓ 已領' : done ? '✨ 領取' : '進行中'}</button>`;
+        const qb = row.querySelector('button');
+        if (qb) qb.onclick = () => claimDailyQuest(q.id);
+        qList.appendChild(row);
+      });
+    }
+  }
+
+  function buildSelfLeaderboardEntry() {
+    const ch = (scene === 'combat' && state) ? state.player : saveData.char;
+    const cdx = getCodexBonuses(saveData);
+    return {
+      uid: (fbUser && fbUser.uid) ? fbUser.uid : '__local_self__',
+      displayName: (fbUser && (fbUser.displayName || fbUser.email)) ? (fbUser.displayName || fbUser.email.split('@')[0]) : '本機道友（我）',
+      level: ch.level || 1,
+      paragon: ch.paragon || 0,
+      realmTier: ch.realmTier || 0,
+      sectId: ch.sectId || null,
+      unlockedStage: saveData.unlockedStage || 1,
+      bestEndlessWave: saveData.bestEndlessWave || 0,
+      combatPower: computeCombatPower(ch),
+      codexTreasures: cdx.trCnt,
+      codexPets: cdx.petCnt,
+      codexCores: cdx.coreCnt,
+      codexTotal: cdx.totalUnlocked,
+      resetEpoch: SAVE_EPOCH,
+      isSelf: true,
+    };
+  }
+  function openLeaderboardModal(tab = 'endless') {
+    if (scene !== 'town' && scene !== 'combat') return;
+    closeAllModals(false);
+    activeModal = 'leaderboard';
+    lbActiveTab = ['endless', 'power', 'realm', 'codex'].includes(tab) ? tab : 'endless';
+    document.getElementById('leaderboardOverlay').classList.remove('hidden');
+    renderLeaderboardModal();
+    fetchGlobalLeaderboard(false);
+  }
+  async function fetchGlobalLeaderboard(force = false) {
+    const now = Date.now();
+    if (!force && lbEntries.length > 0 && now - lbLastFetchAt < 20000) {
+      renderLeaderboardModal();
+      return;
+    }
+    const selfRow = buildSelfLeaderboardEntry();
+    if (!fbDb || !fbUser) {
+      lbEntries = [selfRow];
+      lbLoading = false;
+      lbErrMsg = '💾 目前為本機離線模式，僅顯示您自己的修煉成績；登入 Google 帳號後即可與全服道友同榜競逐！';
+      renderLeaderboardModal();
+      return;
+    }
+    lbLoading = true; lbErrMsg = '';
+    renderLeaderboardModal();
+    try {
+      await fbPushCloudSave();
+      const snap = await fbDb.collection('leaderboard').get();
+      const rows = [];
+      snap.forEach(doc => {
+        const d = doc.data();
+        if (!d || (Number(d.resetEpoch) || 1) < SAVE_EPOCH) return;
+        rows.push({
+          uid: d.uid || doc.id,
+          displayName: d.displayName || '無名道友',
+          level: Number(d.level) || 1,
+          paragon: Number(d.paragon) || 0,
+          realmTier: Number(d.realmTier) || 0,
+          sectId: d.sectId || null,
+          unlockedStage: Number(d.unlockedStage) || 1,
+          bestEndlessWave: Number(d.bestEndlessWave) || 0,
+          combatPower: Number(d.combatPower) || 0,
+          codexTotal: Number(d.codexTotal) || 0,
+          resetEpoch: Number(d.resetEpoch) || SAVE_EPOCH,
+          isSelf: (d.uid || doc.id) === fbUser.uid,
+        });
+      });
+      const idx = rows.findIndex(r => r.uid === selfRow.uid);
+      if (idx >= 0) rows[idx] = selfRow; else rows.push(selfRow);
+      lbEntries = rows;
+      lbLastFetchAt = Date.now();
+      lbErrMsg = '';
+    } catch (err) {
+      lbEntries = [selfRow];
+      lbErrMsg = (err && err.code === 'permission-denied')
+        ? '⚠️ 尚未開啟 Firestore `leaderboard` 集合公開讀取規則，目前先顯示個人紀錄！請於 Firebase Firestore Rules 新增 `match /leaderboard/{userId}` 規則即可啟用全服排行榜。'
+        : `⚠️ 暫時無法連線天南仙榜（${(err && err.message) || '網路異常'}），目前顯示個人最新紀錄。`;
+    } finally {
+      lbLoading = false;
+      renderLeaderboardModal();
+    }
+  }
+  function sortLeaderboardEntries(list, tab) {
+    const arr = list.slice();
+    arr.sort((a, b) => {
+      if (tab === 'endless') return (b.bestEndlessWave - a.bestEndlessWave) || (b.combatPower - a.combatPower) || (b.level - a.level);
+      if (tab === 'power') return (b.combatPower - a.combatPower) || (b.bestEndlessWave - a.bestEndlessWave) || (b.level - a.level);
+      if (tab === 'realm') return (b.realmTier - a.realmTier) || (b.level - a.level) || (b.paragon - a.paragon) || (b.combatPower - a.combatPower);
+      return (b.codexTotal - a.codexTotal) || (b.combatPower - a.combatPower);
+    });
+    return arr;
+  }
+  function formatLbMetric(row, tab) {
+    if (tab === 'endless') return `<span class="font-mono font-black text-[#e9d5ff]">🗼 第 ${row.bestEndlessWave || 0} 層</span>`;
+    if (tab === 'power') return `<span class="font-mono font-black text-[#fde047]">⚔️ ${(row.combatPower || 0).toLocaleString()}</span>`;
+    if (tab === 'realm') {
+      const r = REALMS[row.realmTier || 0] || REALMS[0];
+      const pg = (row.paragon || 0) > 0 ? `+${row.paragon}` : '';
+      return `<span class="font-mono font-black text-[#5eead4]">${r.short} Lv.${row.level || 1}${pg}</span>`;
+    }
+    return `<span class="font-mono font-black text-[#f472b6]">📖 ${row.codexTotal || 0} / ${TREASURES.length + PETS.length + MONSTER_CORES.length}</span>`;
+  }
+  function renderLeaderboardModal() {
+    document.querySelectorAll('#lbTabsBar .lb-tab-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.lbtab === lbActiveTab);
+    });
+    const selfRow = buildSelfLeaderboardEntry();
+    const baseList = lbEntries.length ? lbEntries.map(r => (r.uid === selfRow.uid ? selfRow : r)) : [selfRow];
+    if (!baseList.some(r => r.uid === selfRow.uid)) baseList.push(selfRow);
+    const sorted = sortLeaderboardEntries(baseList, lbActiveTab);
+    const myRank = sorted.findIndex(r => r.uid === selfRow.uid) + 1;
+
+    const myCard = document.getElementById('lbMyCard');
+    if (myCard) {
+      const r = REALMS[selfRow.realmTier || 0] || REALMS[0];
+      const sec = selfRow.sectId && SECTS[selfRow.sectId] ? SECTS[selfRow.sectId].name : '散修／未入宗';
+      myCard.innerHTML = `
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2 py-0.5 rounded bg-[#854d0e] text-[#fef08a] font-mono font-black shrink-0">我的名次 #${myRank}</span>
+            <span class="font-black text-[#fef3c7] truncate">${escHtml(selfRow.displayName)}</span>
+            <span class="text-[10px] text-[#94a3b8] shrink-0">${sec} · ${r.short} Lv.${selfRow.level}</span>
+          </div>
+          <div class="shrink-0">${formatLbMetric(selfRow, lbActiveTab)}</div>
+        </div>`;
+    }
+
+    const stBox = document.getElementById('lbStatusBox');
+    if (stBox) {
+      if (lbLoading) {
+        stBox.classList.remove('hidden');
+        stBox.textContent = '⏳ 正在向天南仙榜讀取全服修仙者戰績…';
+      } else if (lbErrMsg) {
+        stBox.classList.remove('hidden');
+        stBox.textContent = lbErrMsg;
+      } else {
+        stBox.classList.add('hidden');
+      }
+    }
+
+    const cont = document.getElementById('lbListContainer');
+    if (cont) {
+      cont.innerHTML = '';
+      const top20 = sorted.slice(0, 20);
+      top20.forEach((row, idx) => {
+        const rank = idx + 1;
+        const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
+        const r = REALMS[row.realmTier || 0] || REALMS[0];
+        const sec = row.sectId && SECTS[row.sectId] ? `${SECTS[row.sectId].icon}${SECTS[row.sectId].name.replace('黃楓・','')}` : '凡途修士';
+        const el = document.createElement('div');
+        el.className = `lb-row${row.uid === selfRow.uid ? ' lb-me' : ''}${rank === 1 ? ' lb-top1' : rank === 2 ? ' lb-top2' : rank === 3 ? ' lb-top3' : ''}`;
+        el.innerHTML = `
+          <div class="text-center font-mono font-black ${rank <= 3 ? 'text-base' : 'text-xs text-[#94a3b8]'}">${medal}</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="font-black text-xs sm:text-sm text-[#fef3c7] truncate">${escHtml(row.displayName)}</span>
+              ${row.uid === selfRow.uid ? '<span class="text-[9px] font-black px-1 py-0.5 rounded bg-[#ca8a04] text-[#fffbeb] shrink-0">我</span>' : ''}
+            </div>
+            <div class="text-[10px] text-[#94a3b8] truncate">${sec} · ${r.short} Lv.${row.level || 1} · 戰力 ${(row.combatPower || 0).toLocaleString()}</div>
+          </div>
+          <div class="text-right text-xs sm:text-sm shrink-0">${formatLbMetric(row, lbActiveTab)}</div>`;
+        cont.appendChild(el);
+      });
+    }
   }
 
   // =========================================================================
@@ -13435,11 +14322,16 @@
     const ztc = document.getElementById('zoneToastContainer'); if (ztc) ztc.innerHTML = '';
     document.getElementById('hudLayer').classList.remove('hidden');
     document.getElementById('townTopBanner').classList.remove('hidden');
+    const tsb = document.getElementById('townSocialBar'); if (tsb) tsb.classList.remove('hidden');
     document.getElementById('townBottomBar').classList.remove('hidden');
     ['btnToggleMute','btnHudSave'].forEach(id => document.getElementById(id).classList.remove('hud-combat-hide-mob'));
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause','hudLvPenalty'].forEach(id => document.getElementById(id).classList.add('hidden'));
     renderHudAvatar(); updateHud(1);
     if (t1) showZoneToast(t1, t2 || '');
+    else if (saveEpochWipedNotice) {
+      saveEpochWipedNotice = false;
+      showZoneToast('🎉 歡迎來到《凡人修仙傳：倖存者》正式版 1.0！', '舊版紀錄已統一重置，祝道友重登天南仙榜！');
+    }
   }
 
   function enterStage(stageId) {
@@ -13452,7 +14344,7 @@
     }
     closeAllModals(); sfx.init(); scene = 'combat'; activeModal = null;
     state = createCombatState(stageId); recalcStats(); state.player.hp = state.player.maxHp;
-    ['townTopBanner','townBottomBar','townNearbyHint'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    ['townTopBanner','townSocialBar','townBottomBar','townNearbyHint'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     ['btnToggleMute','btnHudSave'].forEach(id => document.getElementById(id).classList.add('hud-combat-hide-mob'));
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
@@ -13471,12 +14363,29 @@
     }
     closeAllModals(); sfx.init(); scene = 'combat'; activeModal = null;
     state = createCombatState(tr.id, tr); recalcStats(); state.player.hp = state.player.maxHp;
-    ['townTopBanner','townBottomBar','townNearbyHint'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    ['townTopBanner','townSocialBar','townBottomBar','townNearbyHint'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     ['btnToggleMute','btnHudSave'].forEach(id => document.getElementById(id).classList.add('hud-combat-hide-mob'));
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
     const tok = TRIAL_TOKEN_MAP[tr.tokenId];
     showZoneToast(`🏯 ${tr.name}`, `${tr.maxWaves} 波破境巔峰試煉 · 通關必得【${tok ? tok.icon + ' ' + tok.name : '破境信物'}】！`);
+    return true;
+  }
+
+  function enterEndlessTower() {
+    if ((saveData.char.realmTier || 0) < ENDLESS_REQ_REALM_TIER) {
+      sfx.hurt();
+      showZoneToast('🔒 無盡鎮魔塔禁制未解！', `須突破至【${REALMS[ENDLESS_REQ_REALM_TIER].name}】方可踏入無盡鎮魔塔！`);
+      return false;
+    }
+    closeAllModals(); sfx.init(); scene = 'combat'; activeModal = null;
+    state = createCombatState(1, null, true); recalcStats(); state.player.hp = state.player.maxHp;
+    ['townTopBanner','townSocialBar','townBottomBar','townNearbyHint'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    ['btnToggleMute','btnHudSave'].forEach(id => document.getElementById(id).classList.add('hud-combat-hide-mob'));
+    ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+    renderHudAvatar(); updateHotbarUI(); updateHud(1);
+    const bestF = saveData.bestEndlessWave || 0;
+    showZoneToast('🗼 踏入無盡鎮魔塔・第 1 層（1.2× 難度）', `1～24 層映照結丹至元嬰秘境 · 每 5 層首領、每 10 層必得隕鐵！（紀錄：第 ${bestF} 層）`);
     return true;
   }
 
@@ -13529,11 +14438,16 @@
     if (state) state.endOpened = true;
     const pb = document.getElementById('postBossActionBar'); if (pb) pb.classList.add('hidden');
     activeModal = 'end'; syncPlayerToSave(true);
-    const p = state.player, stg = state.stage, isTrial = !!(state.isTrial && state.trial), tr = isTrial ? state.trial : null;
-    const nxt = isTrial ? null : STAGES[stg.id], mob = isMobUI();
+    const p = state.player, stg = state.stage, isTrial = !!(state.isTrial && state.trial), tr = isTrial ? state.trial : null, isEnd = !!state.isEndless;
+    const nxt = (isTrial || isEnd) ? null : STAGES[stg.id], mob = isMobUI();
     const maxW = state.maxWaves || WAVES_PER_STAGE;
     const nxtBt = getNextBreakthroughStatus(saveData.char);
-    if (isTrial) {
+    if (isEnd) {
+      const clearedF = state.endlessClearedWave || 0;
+      const bestF = saveData.bestEndlessWave || 0;
+      document.getElementById('endHeadline').textContent = `🗼 無盡鎮魔塔・通關第 ${clearedF} 層`;
+      document.getElementById('endSubline').textContent = `止步於第 ${state.wave} 層 · 歷史最高紀錄：第 ${bestF} 層（已自動同步至天南仙榜）！本場靈石與掉寶 100% 保留！`;
+    } else if (isTrial) {
       const tokAward = state.tokenAwardedThisRun && state.tokenAwardedThisRun.token;
       document.getElementById('endHeadline').textContent = win ? `🏆 ${tr.name} 通關！` : '💀 破境試煉失敗・傳送符護主回城';
       document.getElementById('endSubline').textContent = win
@@ -13549,9 +14463,10 @@
           : '恭喜制霸天南二十大修仙秘境！')
         : '本場靈石、裝備、魔核與永久修為皆 100% 保留！可回前面秘境刷裝備與魔核強化戰力！';
     }
+    const waveSummaryTxt = isEnd ? `第${state.endlessClearedWave || 0}層·最高${saveData.bestEndlessWave || 0}層` : `第${state.wave}/${maxW}波·Lv.${p.runLevel}`;
     document.getElementById('endSummaryGrid').innerHTML = `
       <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">永久境界</div><div class="font-black text-xs sm:text-sm text-[#fde047]">${REALMS[p.realmTier].short} Lv.${p.level}</div></div>
-      <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">波數 / 局內</div><div class="font-mono font-black text-xs sm:text-sm text-[#facc15]">第${state.wave}/${maxW}波·Lv.${p.runLevel}</div></div>
+      <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">${isEnd ? '無盡層數' : '波數 / 局內'}</div><div class="font-mono font-black text-xs sm:text-sm text-[#facc15]">${waveSummaryTxt}</div></div>
       <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">斬殺妖獸</div><div class="font-mono font-black text-xs sm:text-sm text-[#f87171]">${state.kills}</div></div>
       <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">獲得靈石</div><div class="font-mono font-black text-xs sm:text-sm text-[#5eead4]">+${state.stonesEarned.toLocaleString()}</div></div>`;
     const dl = document.getElementById('endDropsList');
@@ -13581,7 +14496,18 @@
     document.getElementById('endDamageBars').innerHTML = sorted.map(([sid, dmg]) => { const sk = SKILLS[sid] || specialLabels[sid] || { icon:'⚡', name:'法寶特效', color:'#f59e0b' }; const tagHtml = SKILLS[sid] ? ` ${renderSkillDmgBadge(SKILLS[sid], true)}` : ''; return `<div class="text-[11px] sm:text-xs"><div class="flex justify-between items-center font-bold mb-0.5"><span class="inline-flex items-center gap-1">${sk.icon} ${sk.name}${tagHtml}</span><span class="font-mono">${dmg.toLocaleString()}</span></div><div class="bar-track h-1.5 sm:h-2 w-full"><div style="width:${Math.max(4, Math.round((dmg/maxD)*100))}%;background:${sk.color}" class="h-full"></div></div></div>`; }).join('');
     const row = document.getElementById('endActionRow'); row.innerHTML = '';
     row.className = mob ? 'grid grid-cols-2 gap-1.5 pt-0.5' : 'flex flex-col sm:flex-row gap-2.5 pt-1';
-    if (isTrial) {
+    if (isEnd) {
+      const br = document.createElement('button');
+      br.className = `xian-btn xian-btn-gold ${mob ? 'col-span-full py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`;
+      br.textContent = '🔄 再次衝層';
+      br.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterEndlessTower(); };
+      row.appendChild(br);
+      const bk = document.createElement('button');
+      bk.className = `xian-btn ${mob ? 'py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'} border-[#eab308] text-[#fde047]`;
+      bk.textContent = '🏆 天南仙榜';
+      bk.onclick = () => { enterTown(); openLeaderboardModal('endless'); };
+      row.appendChild(bk);
+    } else if (isTrial) {
       if (win && nxtBt && nxtBt.ok) {
         const b = document.createElement('button');
         b.className = `xian-btn xian-btn-gold ${mob ? 'col-span-full py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`;
@@ -13718,6 +14644,18 @@
       const el = document.getElementById(id);
       if (el) { if (petTix > 0) { el.textContent = petTix; el.classList.remove('hidden'); } else el.classList.add('hidden'); }
     }
+    const dailyBadge = document.getElementById('hudDailyBadge');
+    if (dailyBadge) {
+      const dCnt = getDailyClaimableCount();
+      if (dCnt > 0) { dailyBadge.textContent = dCnt; dailyBadge.classList.remove('hidden'); }
+      else dailyBadge.classList.add('hidden');
+    }
+    const btnTownEnd = document.getElementById('btnTownEndless');
+    if (btnTownEnd) {
+      const endOk = (pObj.realmTier || 0) >= ENDLESS_REQ_REALM_TIER;
+      btnTownEnd.innerHTML = endOk ? '<span>🗼 無盡塔</span>' : '<span>🔒 無盡塔</span>';
+      btnTownEnd.classList.toggle('opacity-60', !endOk);
+    }
 
     if (scene === 'town') {
       document.getElementById('hudStones').textContent = saveData.stones.toLocaleString();
@@ -13730,7 +14668,9 @@
     document.getElementById('hudRunLvMini').textContent = `Lv.${pObj.runLevel || 1}`;
     const maxW = state.maxWaves || WAVES_PER_STAGE;
     const miniWaves = (state.isTrial && state.trial && state.trial.miniWaves) ? state.trial.miniWaves : [5, 10, 15];
-    document.getElementById('hudWaveBadge').textContent = state.wave <= maxW ? `${state.wave}/${maxW}波` : `無盡${state.wave}波`;
+    document.getElementById('hudWaveBadge').textContent = state.isEndless
+      ? `🗼 無盡 ${state.wave} 層`
+      : (state.wave <= maxW ? `${state.wave}/${maxW}波` : `無盡${state.wave}波`);
     document.getElementById('hudTimer').textContent = formatTime(state.time);
     const goalEl = document.getElementById('hudStageGoal');
     const pbBar = document.getElementById('postBossActionBar');
@@ -13745,7 +14685,16 @@
       }
     } else {
       if (pbBar) pbBar.classList.add('hidden');
-      if (state.wave >= maxW) {
+      if (state.isEndless) {
+        const bossUp = state.enemies.some(e => e.isBoss && !e.dead);
+        if (bossUp) {
+          goalEl.textContent = '👹 鎮塔首領';
+          goalEl.style.background = '#b91c1c';
+        } else {
+          goalEl.textContent = `下層 ${formatTime(Math.max(0, state.waveTimer))}`;
+          goalEl.style.background = '#7e22ce';
+        }
+      } else if (state.wave >= maxW) {
         goalEl.textContent = '⚔️ 首領';
         goalEl.style.background = '#b91c1c';
       } else if (miniWaves.includes(state.wave)) {
@@ -13756,7 +14705,9 @@
         goalEl.style.background = '#0f766e';
       }
     }
-    document.getElementById('hudZone').textContent = state.isTrial ? `🏯 ${state.trial.name}` : state.stage.name;
+    document.getElementById('hudZone').textContent = state.isEndless
+      ? `🗼 無盡塔 · ${state.stage.name}`
+      : (state.isTrial ? `🏯 ${state.trial.name}` : state.stage.name);
     // Active Event & Event Buffs Compact HUD Strip
     const evStrip = document.getElementById('hudEventStrip');
     if (evStrip) {
@@ -13872,6 +14823,18 @@
   document.getElementById('btnBagOpenCores').onclick = () => { sfx.init(); openCoreModal(); };
   document.getElementById('btnStageTabMain').onclick = () => { sfx.init(); stageModalTab = 'stages'; renderStageModal(); };
   document.getElementById('btnStageTabTrial').onclick = () => { sfx.init(); stageModalTab = 'trials'; renderStageModal(); };
+  const btnStageEnd = document.getElementById('btnStageTabEndless');
+  if (btnStageEnd) btnStageEnd.onclick = () => { sfx.init(); stageModalTab = 'endless'; renderStageModal(); };
+  const btnTDaily = document.getElementById('btnTownDaily');
+  if (btnTDaily) btnTDaily.onclick = () => { sfx.init(); openDailyModal(); };
+  const btnTRank = document.getElementById('btnTownRank');
+  if (btnTRank) btnTRank.onclick = () => { sfx.init(); openLeaderboardModal('endless'); };
+  const btnTEndless = document.getElementById('btnTownEndless');
+  if (btnTEndless) btnTEndless.onclick = () => { sfx.init(); openStageModal('endless'); };
+  const btnRefLb = document.getElementById('btnRefreshLb');
+  if (btnRefLb) btnRefLb.onclick = () => { sfx.init(); fetchGlobalLeaderboard(true); };
+  document.querySelectorAll('#dailyMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { dailyMobTab = b.dataset.dailytab; renderDailyModal(); });
+  document.querySelectorAll('#lbTabsBar .lb-tab-btn').forEach(b => b.onclick = () => { sfx.init(); lbActiveTab = b.dataset.lbtab; renderLeaderboardModal(); });
   document.getElementById('hudRealmGoal').onclick = () => {
     if (activeModal) return;
     const ch = (scene === 'combat' && state) ? state.player : saveData.char;
@@ -13879,7 +14842,7 @@
     if (nxtBt && nxtBt.ok) { sfx.init(); openBreakthroughModal(nxtBt.targetTier); return; }
     if (scene === 'town' && (ch.realmTier || 0) >= 2) { sfx.init(); openStageModal('trials'); }
   };
-  ['btnCloseStages','btnCloseBag','btnCloseTreasure','btnCloseStats','btnCloseAlchemy','btnCloseSave','btnCloseCore','btnClosePet','btnResume'].forEach(id => document.getElementById(id).onclick = closeAllModals);
+  ['btnCloseStages','btnCloseBag','btnCloseTreasure','btnCloseStats','btnCloseAlchemy','btnCloseSave','btnCloseCore','btnClosePet','btnCloseDaily','btnCloseLb','btnResume'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = closeAllModals; });
   document.getElementById('btnCloseSocketPicker').onclick = closeSocketPicker;
   document.getElementById('btnCloseCompare').onclick = closeCompareModal;
   document.getElementById('btnPetPull1').onclick = () => drawPetGacha(1);
@@ -14133,6 +15096,8 @@
     else if (activeModal === 'pets') renderPetModal();
     else if (activeModal === 'treasure') renderTreasureModal();
     else if (activeModal === 'alchemy') renderAlchemyModal();
+    else if (activeModal === 'daily') renderDailyModal();
+    else if (activeModal === 'leaderboard') renderLeaderboardModal();
     else if (activeModal === 'pause') renderPauseSkills();
     else if (activeModal === 'save') applySaveMobTab();
     if (socketPickerCtx) renderSocketPicker();
@@ -14144,6 +15109,7 @@
     if (!unid.length) return;
     if (saveData.stones < total) { showZoneToast('💎 靈石不足！', `全部鑑定需 ${total.toLocaleString()} 靈石，請單件鑑定或先出售裝備！`); return; }
     saveData.stones -= total; unid.forEach(it => it.identified = true);
+    recordDailyProgress('crafts', unid.length, false);
     writeSave(); sfx.loot(true); showZoneToast(`🔍 已全數鑑定 ${unid.length} 件法寶！`, `共花費 ${total.toLocaleString()} 靈石`);
     renderBagModal(); updateHud(1);
   };
