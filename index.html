@@ -1269,13 +1269,13 @@
         <button data-trtab="attuned" class="mob-tab-btn">🏺 溫養</button>
         <button data-trtab="codex" class="mob-tab-btn">📖 圖鑑</button>
       </div>
-      <!-- 3 Active Attuned Treasure Slots -->
+      <!-- Dynamic Realm-Scaled Active Attuned Treasure Slots (2 + realmTier: 2..6) -->
       <div id="treasureAttunedSection" class="bg-[#181226] border border-[#7e22ce] rounded-xl p-2 sm:p-2.5 space-y-1.5 sm:space-y-2">
         <div class="flex items-center justify-between flex-wrap gap-1">
-          <span class="font-black text-xs sm:text-sm text-[#fde047]">✨ 本命溫養（最多 3 件）</span>
+          <span id="treasureAttunedTitle" class="font-black text-xs sm:text-sm text-[#fde047]">✨ 本命溫養（0/2 件）</span>
           <span id="treasureSectNote" class="text-[10px] text-[#d8b4fe]">11 件通用法寶・其餘依流派生效</span>
         </div>
-        <div id="equippedTreasureGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-2"></div>
+        <div id="equippedTreasureGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2"></div>
       </div>
       <!-- Owned / Codex Section -->
       <div id="treasureCodexSection" class="space-y-1.5 sm:space-y-2">
@@ -2994,9 +2994,14 @@
   // =========================================================================
   // 6B. 25 SECT-ALIGNED CELESTIAL TREASURES (通天法寶 — FIXED 0.001% UNIQUE DROP!)
   // =========================================================================
-  const TREASURE_DROP_RATE = 0.00001; // Strictly fixed 0.001% per enemy kill (-90% from 0.01%; Nemesis 1.5x = 0.0015%; never duplicates!)
-  const MAX_EQUIPPED_TREASURES = 3;
+  const TREASURE_DROP_RATE = 0.00001; // Base rate before Stage × Wave rareMult (1.5x on Nemesis; never duplicates!)
+  const BASE_EQUIPPED_TREASURES = 2;  // 凡人 2 件，每升一階多穿 1 件（凡人2 / 煉氣3 / 築基4 / 結丹5 / 元嬰6）
   const MAX_TREASURE_REFINE = 1; // Unique treasures only — duplicate stacking & refinement removed!
+  function getMaxEquippedTreasures(ch = null) {
+    const target = ch || ((typeof state !== 'undefined' && state && state.player) ? state.player : (typeof saveData !== 'undefined' && saveData ? saveData.char : null));
+    const tier = Math.max(0, Math.min(4, Math.floor((target && target.realmTier) || 0)));
+    return BASE_EQUIPPED_TREASURES + tier;
+  }
 
   const TREASURES = [
     // 11 Universal Supreme Treasures (全門派通用 — 含掌天瓶＋10 件全新不綁定門派古寶!)
@@ -3099,13 +3104,17 @@
       beetleExtra:0, puppetBounces:0, puppetRad:0, soulExtra:0, soulPierce:0, toxicDmg:0, bloodDomainLeech:1,
     };
     const eqList = (saveData && Array.isArray(saveData.equippedTreasures)) ? saveData.equippedTreasures : [];
+    const maxTr = getMaxEquippedTreasures(ch);
     const seen = new Set();
+    let applied = 0;
     for (const tid of eqList) {
+      if (applied >= maxTr) break;
       if (seen.has(tid)) continue;
       seen.add(tid);
       const t = TREASURE_MAP[tid];
       if (!t || !saveData.treasures[tid]) continue;
       if (t.sect && (!ch || (ch.sectId !== t.sect && ch.sectId !== 'rogue'))) continue;
+      applied++;
       // Strictly 1.0x unique effect (duplicate refinement bonus completely removed)
       for (const [k, v] of Object.entries(t.stats || {})) if (k in out) out[k] += v;
       for (const [k, v] of Object.entries(t.mods || {})) {
@@ -3557,7 +3566,7 @@
       pets: {},               // { [petId]: pullCount }
       equippedPet: null,      // active petId (auto-loots & grants % buffs!)
       treasures: {},          // { [treasureId]: 1 } (唯一法寶，不再疊加精煉)
-      equippedTreasures: [],  // up to 3 active attuned treasure IDs
+      equippedTreasures: [],  // up to 2 + realmTier active attuned treasure IDs (2..6)
       char: createDefaultChar(),
       lastSavedAt: null,
     };
@@ -3611,7 +3620,7 @@
       }
     }
     const normEqTreasures = Array.isArray(p.equippedTreasures)
-      ? Array.from(new Set(p.equippedTreasures.filter(id => TREASURE_MAP[id] && normTreasures[id] > 0))).slice(0, MAX_EQUIPPED_TREASURES)
+      ? Array.from(new Set(p.equippedTreasures.filter(id => TREASURE_MAP[id] && normTreasures[id] > 0))).slice(0, getMaxEquippedTreasures(ch))
       : [];
     const normAlchemy = {};
     if (p.alchemy && typeof p.alchemy === 'object') {
@@ -8421,7 +8430,7 @@
           <div class="text-3xl sm:text-4xl">💧</div>
           <div class="font-black text-lg sm:text-xl text-[#5eead4]">凡塵蛻變・煉氣初期</div>
           <div class="bg-[#0e2124] border border-[#2dd4bf] rounded-lg p-2.5 text-left text-xs"><b class="text-[#5eead4]">💧 位階專屬特效【${REALMS[1].perkName}】：</b><span class="text-[#e2e8f0]">${REALMS[1].perkDesc}</span></div>
-          <p class="text-xs text-[#cbd5e1] leading-relaxed">立即習得 <b>✨ 青元飛針</b>，主動上限增至 <b>5 招</b>，解鎖全部 <b>21 招煉氣期功法</b>與 +5 靈根點！</p>
+          <p class="text-xs text-[#cbd5e1] leading-relaxed">立即習得 <b>✨ 青元飛針</b>，主動上限增至 <b>5 招</b>、法寶溫養增至 <b>3 件</b>，解鎖全部 <b>21 招煉氣期功法</b>與 +5 靈根點！</p>
           <button id="btnConfirmBt" class="xian-btn xian-btn-jade w-full py-2.5 text-sm">凝氣突破・踏入煉氣期！</button>
         </div>`;
       cont.querySelector('#btnConfirmBt').onclick = () => completeBreakthrough(1, null, null);
@@ -8436,7 +8445,7 @@
       // Lv.60 結丹期（須集齊 3 個築基副本信物！）
       const s = SECTS[p.sectId || 'sword'], sk2 = SKILLS[s.skills.jiedan];
       document.getElementById('btTitle').textContent = `🌟 Lv.60 凝結金丹！【${s.name}・結丹期】`;
-      document.getElementById('btSubtitle').textContent = '三大築基破境信物齊聚！靈力液化凝成無瑕金丹，解鎖結丹核心神通與第 7 招主動格！';
+      document.getElementById('btSubtitle').textContent = '三大築基破境信物齊聚！靈力液化凝成無瑕金丹，解鎖結丹核心神通、第 7 招主動格與第 5 格法寶溫養！';
       document.getElementById('btTag').textContent = 'LV.60 結丹期';
       cont.innerHTML = `
         <div class="bg-[#1f1a10] border-2 border-[#eab308] rounded-xl p-3.5 sm:p-5 text-center space-y-2.5 max-w-lg mx-auto">
@@ -8455,7 +8464,7 @@
       // Lv.100 元嬰期（須集齊 2 個結丹副本信物！）+ 雙道果專精二選一!
       const s = SECTS[p.sectId || 'sword'], sk3 = SKILLS[s.skills.yuanying];
       document.getElementById('btTitle').textContent = `👑 Lv.100 碎丹成嬰！【${s.name}・元嬰老祖】`;
-      document.getElementById('btSubtitle').textContent = '兩大結丹信物圓滿共鳴！解鎖元嬰終極神通、第 8 招主動格與道果專精！';
+      document.getElementById('btSubtitle').textContent = '兩大結丹信物圓滿共鳴！解鎖元嬰終極神通、第 8 招主動格、第 6 格法寶溫養與道果專精！';
       document.getElementById('btTag').textContent = 'LV.100 元嬰期';
       cont.innerHTML = `
         <div class="space-y-2 sm:space-y-3">
@@ -8541,8 +8550,8 @@
     }
 
     const subMsg = tier === 2 && sectId
-      ? `已拜入【${SECTS[sectId].name}】，儲物袋獲贈未鑑定本命法寶兵器！`
-      : `主動神通上限增至 ${getMaxActiveSkills(p)} 招，氣血與神通大幅強化！`;
+      ? `已拜入【${SECTS[sectId].name}】，法寶溫養增至 ${getMaxEquippedTreasures(p)} 件，儲物袋獲贈未鑑定本命兵器！`
+      : `主動神通上限增至 ${getMaxActiveSkills(p)} 招、法寶溫養增至 ${getMaxEquippedTreasures(p)} 件！`;
     showZoneToast(`⚡ 境界突破！【${REALMS[tier].name}】`, subMsg);
     document.getElementById('breakthroughOverlay').classList.add('hidden');
     activeModal = null; renderHudAvatar();
@@ -9799,7 +9808,7 @@
           const cur = saveData.treasures[tid] || 0;
           if (cur === 0) {
             saveData.treasures[tid] = 1;
-            if (saveData.equippedTreasures.length < MAX_EQUIPPED_TREASURES && canEquipTreasure(tid, p).ok && !saveData.equippedTreasures.includes(tid)) {
+            if (saveData.equippedTreasures.length < getMaxEquippedTreasures(p) && canEquipTreasure(tid, p).ok && !saveData.equippedTreasures.includes(tid)) {
               saveData.equippedTreasures.push(tid); recalcStats();
             }
             addFloatText(fx, fy - 38, `🏺 新獲唯一法寶！${tr.name}`, '#e879f9', 16, true);
@@ -11206,8 +11215,10 @@
     const chk = canEquipTreasure(tid, ch);
     if (!chk.ok) { showZoneToast('⚠️ 無法溫養此法寶', chk.reason); return; }
     if (saveData.equippedTreasures.includes(tid)) return;
-    if (saveData.equippedTreasures.length >= MAX_EQUIPPED_TREASURES) {
-      showZoneToast('⚠️ 本命溫養欄已滿 (3/3)', '請先卸下一件已溫養法寶再替換！'); return;
+    const maxTr = getMaxEquippedTreasures(ch);
+    if (saveData.equippedTreasures.length >= maxTr) {
+      const nextHint = (ch.realmTier || 0) < 4 ? '（突破下一境界可多穿 1 件！）' : '';
+      showZoneToast(`⚠️ 本命溫養欄已滿 (${maxTr}/${maxTr})`, `請先卸下一件已溫養法寶再替換！${nextHint}`); return;
     }
     saveData.equippedTreasures.push(tid);
     if (state) recalcStats();
@@ -11225,22 +11236,28 @@
   function renderTreasureModal() {
     const ch = (scene === 'combat' && state) ? state.player : saveData.char;
     const mob = isMobUI();
+    const maxTr = getMaxEquippedTreasures(ch);
+    const curRealm = REALMS[ch.realmTier || 0] || REALMS[0];
     const ownedIds = Object.keys(saveData.treasures || {}).filter(id => saveData.treasures[id] > 0 && TREASURE_MAP[id]);
     const ownedCount = ownedIds.length;
     const univCount = TREASURES.filter(t => t.sect === null).length;
     document.getElementById('treasureOwnedTag').textContent = `已收錄 ${ownedCount} / ${TREASURES.length}`;
+    const attTitle = document.getElementById('treasureAttunedTitle');
+    if (attTitle) {
+      attTitle.textContent = `✨ 本命溫養（${saveData.equippedTreasures.length}/${maxTr} 件 · ${curRealm.short}${ (ch.realmTier || 0) < 4 ? ' · 升境+1' : '圓滿'}）`;
+    }
     document.getElementById('treasureSectNote').textContent = ch.sectId === 'rogue'
-      ? `散修：可溫養全流派＋${univCount} 件通用＋4 件散修專用（最多 3 件）`
+      ? `散修：可溫養全流派＋${univCount} 件通用＋4 件散修專用（凡人2件，每升一階 +1 件）`
       : ch.sectId
-        ? `${SECTS[ch.sectId].name}：本門＋${univCount} 件通用法寶（最多 3 件）`
-        : `築基前可溫養 ${univCount} 件通用法寶（最多 3 件）`;
+        ? `${SECTS[ch.sectId].name}：本門＋${univCount} 件通用法寶（凡人2件，每升一階 +1 件）`
+        : `築基前可溫養 ${univCount} 件通用法寶（凡人2件，每升一階 +1 件）`;
 
     // Mobile 3-tab visibility (Owned / Attuned / Codex)
     const trTabs = document.querySelectorAll('#treasureMobTabs .mob-tab-btn');
     trTabs.forEach(b => {
       const t = b.dataset.trtab;
       if (t === 'owned') b.textContent = `✨ 已持有(${ownedCount})`;
-      else if (t === 'attuned') b.textContent = `🏺 溫養(${saveData.equippedTreasures.length}/3)`;
+      else if (t === 'attuned') b.textContent = `🏺 溫養(${saveData.equippedTreasures.length}/${maxTr})`;
       else if (t === 'codex') b.textContent = `📖 圖鑑(${TREASURES.length})`;
       b.classList.toggle('active', t === treasureMobTab);
     });
@@ -11263,15 +11280,27 @@
       }
     }
 
-    // 3 Active Attuned Slots
+    // Dynamic Realm-Scaled Active Attuned Slots (2..6)
     const eqGrid = document.getElementById('equippedTreasureGrid'); eqGrid.innerHTML = '';
-    for (let i = 0; i < MAX_EQUIPPED_TREASURES; i++) {
+    const deskCols = maxTr === 2 ? 'sm:grid-cols-2' : maxTr === 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-3';
+    const mobCols = maxTr >= 4 ? 'grid-cols-2' : 'grid-cols-1';
+    eqGrid.className = `grid ${mobCols} ${deskCols} gap-1.5 sm:gap-2`;
+    const compactCard = maxTr >= 4;
+    for (let i = 0; i < maxTr; i++) {
       const tid = saveData.equippedTreasures[i];
       const tr = tid ? TREASURE_MAP[tid] : null;
       const d = document.createElement('div');
       if (tr) {
         const sectTag = tr.sect ? `${SECTS[tr.sect].icon}${SECTS[tr.sect].name}` : '✨通用';
-        if (mob) {
+        if (mob && compactCard) {
+          d.className = 'rounded-lg border-2 border-[#c084fc] bg-gradient-to-br from-[#2e1065] to-[#1a102b] p-1.5 flex flex-col justify-between gap-1 min-w-0';
+          d.innerHTML = `
+            <div class="min-w-0">
+              <div class="flex items-center justify-between gap-1 text-[9.5px]"><span class="font-black text-[11px] text-[#fef3c7] truncate">${tr.icon}${tr.name}</span><span class="text-[#d8b4fe] shrink-0">${tr.sect ? SECTS[tr.sect].icon : '✨'}</span></div>
+              <div class="text-[9.5px] text-[#e9d5ff] truncate mt-0.5">${tr.desc}</div>
+            </div>
+            <button class="xian-btn py-0.5 text-[10px] w-full">卸下</button>`;
+        } else if (mob) {
           d.className = 'rounded-lg border-2 border-[#c084fc] bg-gradient-to-br from-[#2e1065] to-[#1a102b] p-2 flex items-center justify-between gap-2';
           d.innerHTML = `
             <div class="min-w-0 flex-1">
@@ -11280,22 +11309,22 @@
             </div>
             <button class="xian-btn px-2 py-1 text-[10.5px] shrink-0">卸下</button>`;
         } else {
-          d.className = 'rounded-lg border-2 border-[#c084fc] bg-gradient-to-br from-[#2e1065] to-[#1a102b] p-2.5 flex flex-col justify-between gap-1';
+          d.className = `rounded-lg border-2 border-[#c084fc] bg-gradient-to-br from-[#2e1065] to-[#1a102b] ${compactCard ? 'p-2' : 'p-2.5'} flex flex-col justify-between gap-1 min-w-0`;
           d.innerHTML = `
-            <div>
-              <div class="flex items-center justify-between text-[10px]">
-                <span class="font-bold text-[#d8b4fe]">${sectTag}</span>
-                <span class="font-mono font-black px-1.5 py-0.5 rounded bg-black/40 text-[#fde047]">✨ 唯一持有</span>
+            <div class="min-w-0">
+              <div class="flex items-center justify-between text-[10px] gap-1">
+                <span class="font-bold text-[#d8b4fe] truncate">${sectTag}</span>
+                <span class="font-mono font-black px-1.5 py-0.5 rounded bg-black/40 text-[#fde047] shrink-0">✨ 唯一</span>
               </div>
-              <div class="font-black text-sm text-[#fef3c7] mt-0.5">${tr.icon} ${tr.name}</div>
-              <div class="text-[11px] text-[#e9d5ff] mt-0.5">${tr.desc}</div>
+              <div class="font-black ${compactCard ? 'text-xs' : 'text-sm'} text-[#fef3c7] mt-0.5 truncate">${tr.icon} ${tr.name}</div>
+              <div class="${compactCard ? 'text-[10px]' : 'text-[11px]'} text-[#e9d5ff] mt-0.5 leading-snug">${tr.desc}</div>
             </div>
             <button class="xian-btn py-1 text-[11px] w-full">卸下法寶</button>`;
         }
         d.querySelector('button').onclick = () => unequipTreasure(tid);
       } else {
-        d.className = `rounded-lg border border-dashed border-[#6b21a8] bg-[#120d1d] ${mob ? 'p-2 min-h-[48px]' : 'p-3 min-h-[86px]'} text-center flex flex-col items-center justify-center`;
-        d.innerHTML = `<span class="text-xs font-bold text-[#a855f7]">🏺 空槽 #${i + 1}</span><span class="text-[10px] text-[#64748b] mt-0.5">點已持有法寶溫養</span>`;
+        d.className = `rounded-lg border border-dashed border-[#6b21a8] bg-[#120d1d] ${mob ? (compactCard ? 'p-1.5 min-h-[54px]' : 'p-2 min-h-[48px]') : (compactCard ? 'p-2 min-h-[70px]' : 'p-3 min-h-[86px]')} text-center flex flex-col items-center justify-center`;
+        d.innerHTML = `<span class="text-xs font-bold text-[#a855f7]">🏺 空槽 #${i + 1}</span><span class="text-[10px] text-[#64748b] mt-0.5">${mob && compactCard ? '點已持有溫養' : '點已持有法寶溫養'}</span>`;
       }
       eqGrid.appendChild(d);
     }
@@ -13613,7 +13642,7 @@
     if (p.sectId && p.activeSetCnt >= 2) {
       chips.push(`<span class="text-[11px] font-black px-2 py-0.5 rounded bg-[#0e2117]/95 border border-[#22c55e] text-[#4ade80]">🟢 ${SECTS[p.sectId].setName} (${p.activeSetCnt}/4)</span>`);
     }
-    for (const tid of (saveData.equippedTreasures || [])) {
+    for (const tid of (saveData.equippedTreasures || []).slice(0, getMaxEquippedTreasures(p))) {
       const tr = TREASURE_MAP[tid];
       if (tr && (!tr.sect || tr.sect === p.sectId)) chips.push(`<span class="text-[11px] font-black px-2 py-0.5 rounded bg-[#23103a]/95 border border-[#c084fc] text-[#f3e8ff]">${tr.icon} ${tr.name}</span>`);
     }
