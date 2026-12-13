@@ -873,7 +873,7 @@
             <span>🐾 靈寵</span><span id="hudPetTicketBadge" class="hidden badge-pulse px-1 rounded-full bg-[#ec4899] text-white font-mono text-[9px]">0</span>
           </button>
           <button id="btnHudTreasure" class="xian-btn px-1.5 py-0.5 text-[10px] flex items-center gap-1 border-[#c084fc] text-[#e9d5ff]">
-            <span>🏺 法寶</span><span id="hudTreasureBadge" class="font-mono text-[9px] text-[#fde047]">0/25</span>
+            <span>🏺 法寶</span><span id="hudTreasureBadge" class="font-mono text-[9px] text-[#fde047]">0/39</span>
           </button>
         </div>
       </div>
@@ -952,7 +952,7 @@
       <button id="dockBag" class="xian-btn xian-btn-gold town-dock-btn"><span class="town-dock-ico">🎒</span><span>裝備</span><span id="dockUnidBadge" class="hidden badge-pulse town-dock-badge">0</span></button>
       <button id="dockCores" class="xian-btn town-dock-btn border-[#38bdf8] text-[#e0f2fe]"><span class="town-dock-ico">💠</span><span>魔核</span><span id="dockCoreCount" class="town-dock-sub text-[#7dd3fc]">0</span></button>
       <button id="dockPets" class="xian-btn town-dock-btn border-[#10b981] text-[#a7f3d0]"><span class="town-dock-ico">🐾</span><span>靈寵</span><span id="dockPetCount" class="town-dock-sub text-[#6ee7b7]">0/90</span><span id="dockPetTicketBadge" class="hidden badge-pulse town-dock-badge" style="background:#db2777;">0</span></button>
-      <button id="dockTreasure" class="xian-btn town-dock-btn border-[#c084fc] text-[#f3e8ff]"><span class="town-dock-ico">🏺</span><span>法寶</span><span id="dockTreasureCount" class="town-dock-sub">0/25</span></button>
+      <button id="dockTreasure" class="xian-btn town-dock-btn border-[#c084fc] text-[#f3e8ff]"><span class="town-dock-ico">🏺</span><span>法寶</span><span id="dockTreasureCount" class="town-dock-sub">0/39</span></button>
       <button id="dockStats" class="xian-btn town-dock-btn"><span class="town-dock-ico">☯️</span><span>靈根</span><span id="dockStatPtsBadge" class="hidden badge-pulse town-dock-badge">+0</span></button>
       <button id="dockAlchemy" class="xian-btn town-dock-btn"><span class="town-dock-ico">⚗️</span><span>煉丹</span></button>
     </div>
@@ -1039,7 +1039,7 @@
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-bold">
         <div class="bg-[#1b2432] border border-[#5c4e33] rounded-lg p-2"><div class="text-[10px] text-[#94a3b8]">境界</div><div id="titleCurChar" class="text-[#fde047] mt-0.5">凡人 Lv.1</div></div>
         <div class="bg-[#1b2432] border border-[#5c4e33] rounded-lg p-2"><div class="text-[10px] text-[#94a3b8]">秘境</div><div id="titleStageProg" class="font-mono text-[#5eead4] mt-0.5">1 / 20</div></div>
-        <div class="bg-[#1b2432] border border-[#5c4e33] rounded-lg p-2"><div class="text-[10px] text-[#94a3b8]">裝備・法寶</div><div id="titleEqProg" class="font-mono text-[#e879f9] mt-0.5">0/6 · 0/25</div></div>
+        <div class="bg-[#1b2432] border border-[#5c4e33] rounded-lg p-2"><div class="text-[10px] text-[#94a3b8]">裝備・法寶</div><div id="titleEqProg" class="font-mono text-[#e879f9] mt-0.5">0/6 · 0/39</div></div>
         <div class="bg-[#1b2432] border border-[#5c4e33] rounded-lg p-2"><div class="text-[10px] text-[#94a3b8]">靈石</div><div id="titleStones" class="font-mono text-[#5eead4] mt-0.5">0 💎</div></div>
       </div>
 
@@ -1057,18 +1057,18 @@
 
 <!-- ==================== STAGE SELECT & PINNACLE TRIAL DUNGEONS MODAL ==================== -->
 <div id="stageOverlay" class="fixed inset-0 z-40 hidden flex items-center justify-center p-2 sm:p-3 bg-black/78 backdrop-blur-sm">
-  <div class="xian-window w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]">
-    <div class="xian-header px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2">
+  <div class="xian-window w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh]">
+    <div class="xian-header px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-        <button id="btnStageTabMain" class="xian-btn xian-btn-jade px-2 sm:px-3 py-1 text-[11px] sm:text-xs whitespace-nowrap">🌀 二十大秘境</button>
-        <button id="btnStageTabTrial" class="xian-btn px-2 sm:px-3 py-1 text-[11px] sm:text-xs whitespace-nowrap border-[#eab308] text-[#fde047]">🏯 破境副本(6)</button>
+        <button id="btnStageTabMain" class="xian-btn xian-btn-jade px-2.5 sm:px-3.5 py-1 text-[11px] sm:text-xs whitespace-nowrap">🌀 二十大秘境</button>
+        <button id="btnStageTabTrial" class="xian-btn px-2.5 sm:px-3.5 py-1 text-[11px] sm:text-xs whitespace-nowrap border-[#eab308] text-[#fde047]">🏯 破境副本(6)</button>
       </div>
       <button id="btnCloseStages" class="xian-btn px-2.5 py-1 text-xs shrink-0">✕</button>
     </div>
-    <div class="p-2.5 sm:p-4 xian-scroll space-y-2">
-      <div id="stageMainSection" class="space-y-1.5 sm:space-y-2">
+    <div class="p-2.5 sm:p-4 xian-scroll space-y-2.5">
+      <div id="stageMainSection" class="space-y-2">
         <div id="stageMobRealmTabs" class="mob-only-bar items-center justify-between gap-1"></div>
-        <div id="stageListContainer" class="space-y-1.5 sm:space-y-2"></div>
+        <div id="stageListContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         <div id="stageMobPager" class="mob-only-bar items-center justify-between gap-2 pt-0.5"></div>
       </div>
       <div id="stageTrialSection" class="hidden space-y-1.5 sm:space-y-2">
@@ -1207,32 +1207,34 @@
   </div>
 </div>
 
-<!-- ==================== 25 CELESTIAL TREASURES VAULT MODAL (FIXED 0.001% UNIQUE DROP) ==================== -->
+<!-- ==================== 39 CELESTIAL TREASURES VAULT MODAL ==================== -->
 <div id="treasureOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
   <div class="xian-window w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh] border-[#a855f7]">
     <div class="xian-header px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2" style="background:linear-gradient(90deg,#2e1065 0%,#581c87 50%,#2e1065 100%);border-color:#c084fc;">
       <div class="font-brush font-black text-sm sm:text-base text-[#fef3c7]">🏺 通天法寶閣</div>
       <div class="flex items-center gap-2 shrink-0">
-        <span id="treasureOwnedTag" class="font-mono font-black text-xs bg-black/40 border border-[#c084fc] text-[#fde047] px-2 py-0.5 rounded">0 / 25</span>
+        <span id="treasureOwnedTag" class="font-mono font-black text-xs bg-black/40 border border-[#c084fc] text-[#fde047] px-2 py-0.5 rounded">0 / 39</span>
         <button id="btnCloseTreasure" class="xian-btn px-2.5 py-1 text-xs">✕</button>
       </div>
     </div>
     <div class="p-2.5 sm:p-4 xian-scroll space-y-2.5">
-      <!-- Mobile 2-Tab Switcher for Treasures -->
-      <div id="treasureMobTabs" class="mob-only-bar mob-grid-2 gap-1">
-        <button data-trtab="attuned" class="mob-tab-btn active">✨ 本命溫養</button>
-        <button data-trtab="codex" class="mob-tab-btn">🏺 法寶圖鑑</button>
+      <!-- Mobile 3-Tab Switcher for Treasures (Owned First!) -->
+      <div id="treasureMobTabs" class="mob-only-bar mob-grid-3 gap-1">
+        <button data-trtab="owned" class="mob-tab-btn active">✨ 已持有</button>
+        <button data-trtab="attuned" class="mob-tab-btn">🏺 溫養</button>
+        <button data-trtab="codex" class="mob-tab-btn">📖 圖鑑</button>
       </div>
       <!-- 3 Active Attuned Treasure Slots -->
       <div id="treasureAttunedSection" class="bg-[#181226] border border-[#7e22ce] rounded-xl p-2 sm:p-2.5 space-y-1.5 sm:space-y-2">
         <div class="flex items-center justify-between flex-wrap gap-1">
           <span class="font-black text-xs sm:text-sm text-[#fde047]">✨ 本命溫養（最多 3 件）</span>
-          <span id="treasureSectNote" class="text-[10px] text-[#d8b4fe]">掌天瓶通用・其餘依流派生效</span>
+          <span id="treasureSectNote" class="text-[10px] text-[#d8b4fe]">11 件通用法寶・其餘依流派生效</span>
         </div>
         <div id="equippedTreasureGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-2"></div>
       </div>
-      <!-- Codex Section -->
+      <!-- Owned / Codex Section -->
       <div id="treasureCodexSection" class="space-y-1.5 sm:space-y-2">
+        <div id="treasureModeBar" class="hud-desktop-only flex items-center gap-1.5 pb-1 border-b border-[#334155] text-xs"></div>
         <div id="treasureFilterBar" class="flex flex-wrap items-center gap-1 text-[11px] sm:text-xs"></div>
         <div id="treasureCodexGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5 sm:gap-2"></div>
         <div id="treasureMobPager" class="mob-only-bar items-center justify-between gap-2 pt-0.5"></div>
@@ -1518,10 +1520,10 @@
       </div>
     </div>
     <div class="p-2.5 sm:p-4 xian-scroll space-y-2">
-      <!-- Mobile 4-Tab Switcher (Zero Scrollbar!) -->
+      <!-- Mobile 4-Tab Switcher (Owned First!) -->
       <div id="petMobTabs" class="mob-only-bar mob-grid-4 gap-1">
-        <button data-pettab="gacha" class="mob-tab-btn active">🎰 召靈</button>
-        <button data-pettab="owned" class="mob-tab-btn">🐾 持有</button>
+        <button data-pettab="owned" class="mob-tab-btn active">🐾 持有</button>
+        <button data-pettab="gacha" class="mob-tab-btn">🎰 召靈</button>
         <button data-pettab="synth" class="mob-tab-btn">🔥 合成</button>
         <button data-pettab="codex" class="mob-tab-btn">📖 圖鑑</button>
       </div>
@@ -2842,8 +2844,18 @@
   const MAX_TREASURE_REFINE = 1; // Unique treasures only — duplicate stacking & refinement removed!
 
   const TREASURES = [
-    // 1 Universal Supreme Treasure (全門派通用)
-    { id:'zhangtian_bottle',    sect:null,       icon:'🏺', name:'掌天瓶（小綠瓶）',   desc:'凝聚天地綠液：全神通傷害 +18%、修為經驗 +25%、每秒回復 +2% 最大氣血',          stats:{ atkPct:0.18, expPct:0.25, regenPct:0.02 },  mods:{} },
+    // 11 Universal Supreme Treasures (全門派通用 — 含掌天瓶＋10 件全新不綁定門派古寶!)
+    { id:'zhangtian_bottle',    sect:null,       icon:'🏺', name:'掌天瓶（小綠瓶）',   desc:'凝聚天地綠液：全神通傷害 +18%、修為經驗 +25%、每秒回復 +2% 最大氣血',          stats:{ atkPct:0.18, expPct:0.25, regenPct:0.02 },    mods:{} },
+    { id:'fenglei_wings',       sect:null,       icon:'🪽', name:'風雷翅',             desc:'上古風雷靈翼：禦風移速 +22%、閃避率 +12%、全神通冷卻縮減 -10%',                stats:{ speedPct:0.22, dodge:0.12, cdr:0.10 },        mods:{} },
+    { id:'jinque_yushu',        sect:null,       icon:'📜', name:'金闕玉書',           desc:'仙界真言銀蝌文：全神通傷害 +20%、修為經驗 +22%、對首領／小王增傷 +18%',        stats:{ atkPct:0.20, expPct:0.22, bossPct:0.18 },     mods:{} },
+    { id:'xuantian_fruit',      sect:null,       icon:'🍎', name:'玄天仙藤果',         desc:'天地靈根奇果：最大氣血 +28%、每秒回復 +1.8% 最大氣血、最終減傷 +10%',           stats:{ hpPct:0.28, regenPct:0.018, dmgReduce:0.10 }, mods:{} },
+    { id:'haotian_mirror',      sect:null,       icon:'🪞', name:'昊天古鏡',           desc:'照破虛妄靈鏡：神識暴擊率 +14%、暴擊傷害 +36%、神通範圍 +16%',                  stats:{ critRate:0.14, critMult:0.36, aoePct:0.16 },  mods:{} },
+    { id:'tiansha_armor',       sect:null,       icon:'🛡️', name:'天煞鎮獄甲',         desc:'古魔玄金護甲：護體防禦 +32、最終減傷 +15%、最大氣血 +20%',                      stats:{ armor:32, dmgReduce:0.15, hpPct:0.20 },       mods:{} },
+    { id:'dingling_pearl',      sect:null,       icon:'🔮', name:'定靈神珠',           desc:'鎮壓天地靈氣：全神通冷卻縮減 -16%、神通範圍 +20%、護體防禦 +18',                stats:{ cdr:0.16, aoePct:0.20, armor:18 },            mods:{} },
+    { id:'wannian_lingru',      sect:null,       icon:'💧', name:'萬年靈乳玉瓶',       desc:'地肺靈脈精華：每秒回復 +10/s、最大氣血 +22%、修為經驗 +20%',                    stats:{ regen:10, hpPct:0.22, expPct:0.20 },          mods:{} },
+    { id:'tiannan_bowl',        sect:null,       icon:'🪙', name:'天南聚寶盆',         desc:'奇珍納財靈器：靈石獲取 +35%、掉寶氣運 +25%、拾取範圍 +35%',                    stats:{ stonePct:0.35, dropPct:0.25, pickupPct:0.35 },mods:{} },
+    { id:'suokong_talisman',    sect:null,       icon:'🌀', name:'破界縮地符印',       desc:'空間遁法古印：禦風移速 +16%、閃避率 +10%、縮地瞬移冷卻 -28%',                  stats:{ speedPct:0.16, dodge:0.10 },                  mods:{ dashCdr:0.28 } },
+    { id:'yinyang_gourd',       sect:null,       icon:'🍶', name:'乾坤陰陽葫',         desc:'陰陽二氣化兵：全神通傷害 +16%、暴擊傷害 +32%、對首領／小王增傷 +22%',           stats:{ atkPct:0.16, critMult:0.32, bossPct:0.22 },   mods:{} },
     // 4 青元劍宗 (sword)
     { id:'qingzhu_mother',      sect:'sword',    icon:'🎋', name:'青竹蜂雲母劍',       desc:'青竹蜂雲劍額外齊射 +2 柄、飛劍傷害 +22%',                                      stats:{ rangedPct:0.22 },                           mods:{ bambooExtra:2 } },
     { id:'dageng_diagram',      sect:'sword',    icon:'📜', name:'大庚劍陣圖錄',       desc:'大庚劍陣額外 +2 柄飛劍、範圍 +15%、暴擊傷害 +30%',                             stats:{ aoePct:0.15, critMult:0.30 },               mods:{ dagengExtra:2 } },
@@ -2874,6 +2886,11 @@
     { id:'green_venom_pearl',   sect:'ghost',    icon:'🟢', name:'碧磷腐骨毒珠',       desc:'毒霧與冥域持續傷害額外 +30%、範圍 +26%',                                       stats:{ aoePct:0.26 },                              mods:{ toxicDmg:0.30 } },
     { id:'xuanyin_mirror',      sect:'ghost',    icon:'🪞', name:'玄陰聚魂魔鏡',       desc:'暴擊率 +12%、暴擊傷害 +40%、閃避率 +10%',                                      stats:{ critRate:0.12, critMult:0.40, dodge:0.10 }, mods:{} },
     { id:'blood_sea_chalice',   sect:'ghost',    icon:'🍷', name:'血海冥神古盞',       desc:'血靈冥域吸血翻倍、最大氣血 +22%、對首領增傷 +24%',                             stats:{ hpPct:0.22, bossPct:0.24 },                 mods:{ bloodDomainLeech:2 } },
+    // 4 散修專用 (rogue)
+    { id:'sanxiu_wanfa_scroll', sect:'rogue',    icon:'☯️', name:'萬法歸宗殘卷',       desc:'散修專用：全神通傷害 +26%、近戰／法術／飛劍全系增傷 +18%',                     stats:{ atkPct:0.26, meleePct:0.18, magicPct:0.18, rangedPct:0.18 }, mods:{} },
+    { id:'yeyou_cloak',         sect:'rogue',    icon:'🧥', name:'無相雲遊道袍',       desc:'散修專用：閃避率 +15%、禦風移速 +18%、最大氣血 +18%、受擊反震衝擊波',         stats:{ dodge:0.15, speedPct:0.18, hpPct:0.18 },    mods:{ thornsNova:true } },
+    { id:'baijia_spirit_ring',  sect:'rogue',    icon:'💍', name:'百家靈戒',           desc:'散修專用：全神通冷卻縮減 -16%、神識暴擊率 +15%、暴擊傷害 +40%',                 stats:{ cdr:0.16, critRate:0.15, critMult:0.40 },   mods:{} },
+    { id:'hunyuan_dao_seal',    sect:'rogue',    icon:'💠', name:'混元散仙道印',       desc:'散修專用：對首領／小王增傷 +32%、神通範圍 +24%、最終減傷 +12%',                 stats:{ bossPct:0.32, aoePct:0.24, dmgReduce:0.12 },mods:{} },
   ];
   const TREASURE_MAP = Object.fromEntries(TREASURES.map(t => [t.id, t]));
 
@@ -2883,6 +2900,10 @@
     if (!saveData.treasures[tid]) return { ok: false, reason: '尚未獲得此法寶（擊殺妖獸有機緣不重複掉落）' };
     if (!t.sect) return { ok: true, reason: '' };
     if (!ch.sectId) return { ok: false, reason: `須達 Lv.30 築基拜入【${SECTS[t.sect].name}】方可溫養` };
+    if (t.sect === 'rogue') {
+      if (ch.sectId !== 'rogue') return { ok: false, reason: '僅限【☯️ 散修】專用祭煉生效' };
+      return { ok: true, reason: '' };
+    }
     if (ch.sectId !== t.sect && ch.sectId !== 'rogue') return { ok: false, reason: `僅限【${SECTS[t.sect].name}】或散修祭煉生效` };
     return { ok: true, reason: '' };
   }
@@ -2901,11 +2922,14 @@
       }
     }
     const unowned = TREASURES.filter(t => !ownedSet.has(t.id));
-    if (!unowned.length) return null; // All 25 treasures already owned — never drop duplicates!
-    // 75% strong sect build affinity among unowned treasures (falls back to any unowned once sect treasures are complete)
-    if (ch && ch.sectId && ch.sectId !== 'rogue' && Math.random() < 0.75) {
-      const sectPool = unowned.filter(t => t.sect === ch.sectId || t.sect === null);
-      if (sectPool.length) return sectPool[Math.floor(Math.random() * sectPool.length)];
+    if (!unowned.length) return null; // All 39 treasures already owned — never drop duplicates!
+    // Sect build affinity among unowned treasures (falls back to any unowned once complete)
+    if (ch && ch.sectId) {
+      const affChance = ch.sectId === 'rogue' ? 0.55 : 0.75;
+      if (Math.random() < affChance) {
+        const sectPool = unowned.filter(t => t.sect === ch.sectId || t.sect === null);
+        if (sectPool.length) return sectPool[Math.floor(Math.random() * sectPool.length)];
+      }
     }
     return unowned[Math.floor(Math.random() * unowned.length)];
   }
@@ -2914,7 +2938,7 @@
     const out = {
       atkPct:0, meleePct:0, magicPct:0, rangedPct:0, hpPct:0, armor:0, dmgReduce:0, cdr:0,
       speedPct:0, critRate:0, critMult:0, dodge:0, regen:0, regenPct:0, aoePct:0, bossPct:0,
-      stonePct:0, expPct:0,
+      stonePct:0, expPct:0, dropPct:0, pickupPct:0, dashCdr:0,
       bambooExtra:0, dagengExtra:0, swordPierce:0, thornsNova:false, bladeLeechMult:1,
       cauldronDmg:0, shieldExtra:0, sealDmg:0, thunderJumps:0, fiveThunderDmg:0,
       beetleExtra:0, puppetBounces:0, puppetRad:0, soulExtra:0, soulPierce:0, toxicDmg:0, bloodDomainLeech:1,
@@ -6453,12 +6477,12 @@
     p.regen = Math.max(1, Math.round(1 + p.level * 0.08 + pSum.regen * 0.60 + gSum.regen * 0.70 + tm.regen * 0.70 + p.maxHp * tm.regenPct * 0.55 + tBo));
     p.aoeMult = Math.min(2.35, 1 + gSum.aoePct + pSum.aoePct + set2Aoe + tm.aoePct + tQ * 0.04 + (p.sectId === 'blade' ? 0.22 : p.sectId === 'artifact' ? 0.20 : 0) + (p.specId === 'bl_crit' || p.specId === 'ta_array' || p.specId === 'gh_toxic' ? 0.35 : 0));
     p.dmgReduce = Math.min(0.42, pSum.dmgReduce * 0.75 + gSum.dmgReduce + tm.dmgReduce * 0.8 + tBo * 0.01 + (p.specId === 'bl_vamp' ? 0.10 : 0));
-    p.pickupRadius = Math.round(96 * (1 + pSum.pickup) * ((p.realmTier || 0) >= 1 ? 1.25 : 1));
+    p.pickupRadius = Math.round(96 * (1 + pSum.pickup + (tm.pickupPct || 0)) * ((p.realmTier || 0) >= 1 ? 1.25 : 1));
     p.expMult = uExp * (1 + gSum.expPct + pSum.expPct + tm.expPct) * (eb && eb.mistTimer > 0 ? 1.50 : 1.0);
     p.runExpMult = 1 + pSum.expPct * 0.6;
     p.stoneMult = uStone * (1 + gSum.stonePct + pSum.stonePct + tm.stonePct + aL * 0.01) * (1 + (eb ? (eb.altarStonePct || 0) : 0)) * (eb && eb.mistTimer > 0 ? 1.50 : 1.0);
-    p.lootMult = uLoot * (1 + gSum.dropPct + pSum.dropPct + aL * 0.01 + tL * 0.05) * (1 + (eb ? (eb.altarLootPct || 0) : 0));
-    p.dashMaxCd = Number(((legPowers.has('leg_dash') ? 1.65 : 2.5) * ((p.realmTier || 0) >= 2 ? 0.85 : 1)).toFixed(2));
+    p.lootMult = uLoot * (1 + gSum.dropPct + pSum.dropPct + (tm.dropPct || 0) + aL * 0.01 + tL * 0.05) * (1 + (eb ? (eb.altarLootPct || 0) : 0));
+    p.dashMaxCd = Number(((legPowers.has('leg_dash') ? 1.65 : 2.5) * ((p.realmTier || 0) >= 2 ? 0.85 : 1) * Math.max(0.5, 1 - (tm.dashCdr || 0))).toFixed(2));
   }
 
   function createCombatState(stageId, trialObj = null) {
@@ -10785,7 +10809,7 @@
         <div class="bg-[#0e1520] rounded p-1.5 border border-[#334155]"><div class="text-[10px] text-[#94a3b8]">解鎖／通關秘境</div><div class="font-mono font-black text-[#5eead4]">${saveData.unlockedStage} / ${STAGES.length}（破${saveData.clearedStages.length}）</div></div>
         <div class="bg-[#0e1520] rounded p-1.5 border border-[#334155]"><div class="text-[10px] text-[#94a3b8]">持有靈石</div><div class="font-mono font-black text-[#5eead4]">${saveData.stones.toLocaleString()} 💎</div></div>
         <div class="bg-[#0e1520] rounded p-1.5 border border-[#334155]"><div class="text-[10px] text-[#94a3b8]">裝備／儲物袋</div><div class="font-mono font-black text-[#fde047]">${eqCnt}/6 · ${saveData.bag.length}/60</div></div>
-        <div class="bg-[#0e1520] rounded p-1.5 border border-[#334155]"><div class="text-[10px] text-[#94a3b8]">法寶／靈寵</div><div class="font-mono font-black text-[#e879f9]">${trOwned}/25 · ${petCnt}/${PETS.length}</div></div>
+        <div class="bg-[#0e1520] rounded p-1.5 border border-[#334155]"><div class="text-[10px] text-[#94a3b8]">法寶／靈寵</div><div class="font-mono font-black text-[#e879f9]">${trOwned}/${TREASURES.length} · ${petCnt}/${PETS.length}</div></div>
       </div>`;
     document.getElementById('saveCodeBox').value = encodeSaveCode(saveData);
     setSaveStatus(statusText, isErr);
@@ -10799,10 +10823,10 @@
   const isShortMob = () => window.innerWidth < 640 && window.innerHeight < 700;
   let stageModalTab = 'stages', trialRealmFilter = 2, trialMobPage = 0;
   let stageMobPage = 0, bagMobTab = 'equipped', bagMobPage = 0;
-  let treasureMobTab = 'attuned', treasureMobPage = 0;
+  let treasureMobTab = 'owned', treasureMode = 'owned', treasureMobPage = 0;
   let alchemyMobPage = 0, pauseMobPage = 0, saveMobTab = 'quick';
   let coreMobTab = 'owned', coreMode = 'owned', coreSlotFilter = 'all', coreSectFilter = 'all', corePage = 0, selectedCoreId = null;
-  let petMobTab = 'gacha', petMode = 'all', petTierFilter = 0, petPage = 0, lastPetPulls = [];
+  let petMobTab = 'owned', petMode = 'owned', petTierFilter = 0, petPage = 0, lastPetPulls = [];
   let socketPickerCtx = null, socketPickerPage = 0, compareBagUid = null;
 
   function closeCompareModal() {
@@ -10948,7 +10972,7 @@
     if (scene !== 'town' && scene !== 'combat') return;
     if (activeModal === 'pause') document.getElementById('pauseOverlay').classList.add('hidden');
     activeModal = 'treasure';
-    treasureMobTab = 'attuned'; treasureMobPage = 0;
+    treasureMode = 'owned'; treasureMobTab = 'owned'; treasureFilter = 'all'; treasureMobPage = 0;
     renderTreasureModal();
     document.getElementById('treasureOverlay').classList.remove('hidden');
   }
@@ -10977,21 +11001,43 @@
   function renderTreasureModal() {
     const ch = (scene === 'combat' && state) ? state.player : saveData.char;
     const mob = isMobUI();
-    const ownedCount = Object.keys(saveData.treasures || {}).filter(id => saveData.treasures[id] > 0 && TREASURE_MAP[id]).length;
+    const ownedIds = Object.keys(saveData.treasures || {}).filter(id => saveData.treasures[id] > 0 && TREASURE_MAP[id]);
+    const ownedCount = ownedIds.length;
+    const univCount = TREASURES.filter(t => t.sect === null).length;
     document.getElementById('treasureOwnedTag').textContent = `已收錄 ${ownedCount} / ${TREASURES.length}`;
     document.getElementById('treasureSectNote').textContent = ch.sectId === 'rogue'
-      ? '散修：全流派皆可溫養（最多 3 件）'
+      ? `散修：可溫養全流派＋${univCount} 件通用＋4 件散修專用（最多 3 件）`
       : ch.sectId
-        ? `${SECTS[ch.sectId].name}：本門＋掌天瓶（最多 3 件）`
-        : '築基前僅限掌天瓶（最多 3 件）';
+        ? `${SECTS[ch.sectId].name}：本門＋${univCount} 件通用法寶（最多 3 件）`
+        : `築基前可溫養 ${univCount} 件通用法寶（最多 3 件）`;
 
-    // Mobile 2-tab visibility
-    document.querySelectorAll('#treasureMobTabs .mob-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.trtab === treasureMobTab));
+    // Mobile 3-tab visibility (Owned / Attuned / Codex)
     const trTabs = document.querySelectorAll('#treasureMobTabs .mob-tab-btn');
-    if (trTabs[0]) trTabs[0].textContent = `✨ 本命溫養 (${saveData.equippedTreasures.length}/3)`;
-    if (trTabs[1]) trTabs[1].textContent = `🏺 法寶圖鑑 (${ownedCount}/25)`;
+    trTabs.forEach(b => {
+      const t = b.dataset.trtab;
+      if (t === 'owned') b.textContent = `✨ 已持有(${ownedCount})`;
+      else if (t === 'attuned') b.textContent = `🏺 溫養(${saveData.equippedTreasures.length}/3)`;
+      else if (t === 'codex') b.textContent = `📖 圖鑑(${TREASURES.length})`;
+      b.classList.toggle('active', t === treasureMobTab);
+    });
     document.getElementById('treasureAttunedSection').classList.toggle('mob-pane-hidden', mob && treasureMobTab !== 'attuned');
-    document.getElementById('treasureCodexSection').classList.toggle('mob-pane-hidden', mob && treasureMobTab !== 'codex');
+    document.getElementById('treasureCodexSection').classList.toggle('mob-pane-hidden', mob && treasureMobTab === 'attuned');
+
+    // Desktop Mode Bar (已持有 / 法寶圖鑑)
+    const showOwnedOnly = mob ? (treasureMobTab === 'owned') : (treasureMode === 'owned');
+    const modeBar = document.getElementById('treasureModeBar');
+    if (modeBar) {
+      modeBar.innerHTML = '';
+      if (!mob) {
+        [['owned', `✨ 已持有 (${ownedCount})`], ['codex', `📖 法寶圖鑑 (${TREASURES.length})`]].forEach(([m, lbl]) => {
+          const b = document.createElement('button');
+          const act = treasureMode === m;
+          b.className = `px-3 py-1 rounded-lg border cursor-pointer font-black transition ${act ? 'bg-[#7e22ce] text-white border-[#e879f9]' : 'bg-[#141c28] text-[#cbd5e1] border-[#475569]'}`;
+          b.textContent = lbl; b.onclick = () => { treasureMode = m; treasureFilter = 'all'; treasureMobPage = 0; renderTreasureModal(); };
+          modeBar.appendChild(b);
+        });
+      }
+    }
 
     // 3 Active Attuned Slots
     const eqGrid = document.getElementById('equippedTreasureGrid'); eqGrid.innerHTML = '';
@@ -11025,55 +11071,79 @@
         d.querySelector('button').onclick = () => unequipTreasure(tid);
       } else {
         d.className = `rounded-lg border border-dashed border-[#6b21a8] bg-[#120d1d] ${mob ? 'p-2 min-h-[48px]' : 'p-3 min-h-[86px]'} text-center flex flex-col items-center justify-center`;
-        d.innerHTML = `<span class="text-xs font-bold text-[#a855f7]">🏺 空槽 #${i + 1}</span><span class="text-[10px] text-[#64748b] mt-0.5">點圖鑑溫養</span>`;
+        d.innerHTML = `<span class="text-xs font-bold text-[#a855f7]">🏺 空槽 #${i + 1}</span><span class="text-[10px] text-[#64748b] mt-0.5">點已持有法寶溫養</span>`;
       }
       eqGrid.appendChild(d);
     }
 
-    // Sect Filter Bar
+    // Sect Filter Bar (Hidden cleanly when viewing Owned with 0 owned treasures!)
     const fBar = document.getElementById('treasureFilterBar'); fBar.innerHTML = '';
-    const filters = [['all', mob ? '全部' : `全部 (${TREASURES.length})`], ['universal', mob ? '✨通用' : '✨ 通用 (1)'], ...SECT_LIST.filter(s => TREASURES.some(t => t.sect === s.id)).map(s => [s.id, mob ? `${s.icon}${s.name.replace('黃楓・','').slice(0,2)}` : `${s.icon} ${s.name}`])];
-    filters.forEach(([fid, lbl]) => {
-      const b = document.createElement('button');
-      b.className = `px-2 py-0.5 sm:px-2.5 sm:py-1 rounded border cursor-pointer font-bold text-[10.5px] sm:text-xs ${treasureFilter === fid ? 'bg-[#7e22ce] text-white border-[#e879f9]' : 'bg-[#1e293b] text-[#cbd5e1] border-[#475569]'}`;
-      b.textContent = lbl; b.onclick = () => { treasureFilter = fid; treasureMobPage = 0; renderTreasureModal(); }; fBar.appendChild(b);
-    });
+    const hideFilter = showOwnedOnly && ownedCount === 0;
+    fBar.classList.toggle('hidden', hideFilter);
+    if (!hideFilter) {
+      const basePool = showOwnedOnly ? TREASURES.filter(t => (saveData.treasures[t.id] || 0) > 0) : TREASURES;
+      const baseUniv = basePool.filter(t => t.sect === null).length;
+      const filters = [
+        ['all', mob ? '全部' : `全部 (${basePool.length})`],
+        ['universal', mob ? '✨通用' : `✨ 通用 (${baseUniv})`],
+        ...SECT_LIST.filter(s => TREASURES.some(t => t.sect === s.id)).map(s => [s.id, mob ? `${s.icon}${s.name.replace('黃楓・','').slice(0,2)}` : `${s.icon} ${s.name}`]),
+      ];
+      filters.forEach(([fid, lbl]) => {
+        const b = document.createElement('button');
+        b.className = `px-2 py-0.5 sm:px-2.5 sm:py-1 rounded border cursor-pointer font-bold text-[10.5px] sm:text-xs ${treasureFilter === fid ? 'bg-[#7e22ce] text-white border-[#e879f9]' : 'bg-[#1e293b] text-[#cbd5e1] border-[#475569]'}`;
+        b.textContent = lbl; b.onclick = () => { treasureFilter = fid; treasureMobPage = 0; renderTreasureModal(); }; fBar.appendChild(b);
+      });
+    }
 
-    // 25 Treasures Codex Grid (Paginated on Mobile -> Zero Scrollbar!)
-    const list = TREASURES.filter(t => treasureFilter === 'all' ? true : treasureFilter === 'universal' ? t.sect === null : t.sect === treasureFilter);
+    // Treasures Grid (Owned-only or Full 39-Treasure Codex)
+    const list = TREASURES.filter(t => {
+      if (showOwnedOnly && !((saveData.treasures[t.id] || 0) > 0)) return false;
+      if (treasureFilter === 'all') return true;
+      if (treasureFilter === 'universal') return t.sect === null;
+      return t.sect === treasureFilter;
+    });
     const perPage = isShortMob() ? 2 : 3;
     const totalPages = Math.max(1, Math.ceil(list.length / perPage));
     if (treasureMobPage >= totalPages) treasureMobPage = totalPages - 1;
     const pageList = mob ? list.slice(treasureMobPage * perPage, (treasureMobPage + 1) * perPage) : list;
 
     const grid = document.getElementById('treasureCodexGrid'); grid.innerHTML = '';
-    pageList.forEach(tr => {
-      const owned = (saveData.treasures[tr.id] || 0) > 0;
-      const isEq = saveData.equippedTreasures.includes(tr.id);
-      const chk = canEquipTreasure(tr.id, ch);
-      const sectObj = tr.sect ? SECTS[tr.sect] : null;
-      const card = document.createElement('div');
-      card.className = `rounded-xl border-2 ${mob ? 'p-2 gap-1' : 'p-3 gap-2'} flex flex-col justify-between ${isEq ? 'border-[#fde047] bg-[#2a1548]' : owned ? 'border-[#a855f7] bg-[#1c1430]' : 'border-[#334155] bg-[#121722]/75 opacity-75'}`;
-      card.innerHTML = `
-        <div class="space-y-0.5 sm:space-y-1">
-          <div class="flex items-center justify-between gap-1 text-[10px]">
-            <span class="font-bold px-1.5 py-0.5 rounded bg-black/40" style="color:${sectObj ? sectObj.color : '#fde047'}">${sectObj ? `${sectObj.icon} ${sectObj.name}` : '✨ 全門派至寶'}</span>
-            <span class="font-mono font-black ${owned ? 'text-[#fde047]' : 'text-[#64748b]'}">${owned ? '✨ 已持有（唯一）' : '🔒 尚未獲得'}</span>
+    if (!pageList.length) {
+      grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-[#94a3b8] space-y-2">
+        <div>${showOwnedOnly ? (ownedCount === 0 ? '尚未持有任何通天法寶，前往秘境斬殺妖獸機緣獲取' : '此篩選條件下尚無已持有法寶') : '此條件無符合法寶'}</div>
+        ${showOwnedOnly ? `<button id="btnTreasureJumpCodex" class="xian-btn xian-btn-gold px-3 py-1 text-xs">📖 查看 ${TREASURES.length} 件法寶圖鑑</button>` : ''}
+      </div>`;
+      const jb = grid.querySelector('#btnTreasureJumpCodex');
+      if (jb) jb.onclick = () => { treasureMode = 'codex'; treasureMobTab = 'codex'; treasureFilter = 'all'; treasureMobPage = 0; renderTreasureModal(); };
+    } else {
+      pageList.forEach(tr => {
+        const owned = (saveData.treasures[tr.id] || 0) > 0;
+        const isEq = saveData.equippedTreasures.includes(tr.id);
+        const chk = canEquipTreasure(tr.id, ch);
+        const sectObj = tr.sect ? SECTS[tr.sect] : null;
+        const card = document.createElement('div');
+        card.className = `rounded-xl border-2 ${mob ? 'p-2 gap-1' : 'p-3 gap-2'} flex flex-col justify-between ${isEq ? 'border-[#fde047] bg-[#2a1548]' : owned ? 'border-[#a855f7] bg-[#1c1430]' : 'border-[#334155] bg-[#121722]/75 opacity-75'}`;
+        card.innerHTML = `
+          <div class="space-y-0.5 sm:space-y-1">
+            <div class="flex items-center justify-between gap-1 text-[10px]">
+              <span class="font-bold px-1.5 py-0.5 rounded bg-black/40" style="color:${sectObj ? sectObj.color : '#fde047'}">${sectObj ? `${sectObj.icon} ${sectObj.name}${tr.sect === 'rogue' ? '專用' : ''}` : '✨ 全門派通用'}</span>
+              <span class="font-mono font-black ${owned ? 'text-[#fde047]' : 'text-[#64748b]'}">${owned ? '✨ 已持有（唯一）' : '🔒 尚未獲得'}</span>
+            </div>
+            <div class="font-black text-xs sm:text-sm ${owned ? 'text-[#fef3c7]' : 'text-[#94a3b8]'}">${tr.icon} ${tr.name}</div>
+            <div class="text-[10.5px] sm:text-[11px] ${owned ? 'text-[#e9d5ff]' : 'text-[#64748b]'} leading-snug">${tr.desc}</div>
           </div>
-          <div class="font-black text-xs sm:text-sm ${owned ? 'text-[#fef3c7]' : 'text-[#94a3b8]'}">${tr.icon} ${tr.name}</div>
-          <div class="text-[10.5px] sm:text-[11px] ${owned ? 'text-[#e9d5ff]' : 'text-[#64748b]'} leading-snug">${tr.desc}</div>
-        </div>
-        <div>
-          ${isEq
-            ? `<button class="xian-btn xian-btn-crimson py-1 sm:py-1.5 text-[11px] sm:text-xs w-full">卸下溫養</button>`
-            : owned
-              ? `<button class="xian-btn xian-btn-gold py-1 sm:py-1.5 text-[11px] sm:text-xs w-full" ${chk.ok ? '' : 'disabled'}>${chk.ok ? '✨ 祭煉溫養' : chk.reason}</button>`
-              : `<div class="text-[10px] text-center py-0.5 sm:py-1 rounded bg-black/30 text-[#94a3b8]">擊殺妖獸機緣不重複爆出</div>`}
-        </div>`;
-      const btn = card.querySelector('button');
-      if (btn) btn.onclick = () => isEq ? unequipTreasure(tr.id) : equipTreasure(tr.id);
-      grid.appendChild(card);
-    });
+          <div>
+            ${isEq
+              ? `<button class="xian-btn xian-btn-crimson py-1 sm:py-1.5 text-[11px] sm:text-xs w-full">卸下溫養</button>`
+              : owned
+                ? `<button class="xian-btn xian-btn-gold py-1 sm:py-1.5 text-[11px] sm:text-xs w-full" ${chk.ok ? '' : 'disabled'}>${chk.ok ? '✨ 祭煉溫養' : chk.reason}</button>`
+                : `<div class="text-[10px] text-center py-0.5 sm:py-1 rounded bg-black/30 text-[#94a3b8]">擊殺妖獸機緣不重複爆出</div>`}
+          </div>`;
+        const btn = card.querySelector('button');
+        if (btn) btn.onclick = () => isEq ? unequipTreasure(tr.id) : equipTreasure(tr.id);
+        grid.appendChild(card);
+      });
+    }
     renderMobPager(document.getElementById('treasureMobPager'), treasureMobPage, totalPages, (np) => { treasureMobPage = np; renderTreasureModal(); });
   }
 
@@ -11239,45 +11309,56 @@
     }
 
     const slice = mob ? STAGES.slice(stageMobPage * perPage, (stageMobPage + 1) * perPage) : STAGES;
-    const curLv = Math.max(1, Math.min(MAX_LEVEL, ch.level || 1));
-    const dropMinLv = Math.max(1, curLv - 10), dropMaxLv = Math.min(MAX_LEVEL, curLv + 10);
     slice.forEach(stg => {
       const lock = getStageLockState(stg, ch), clr = saveData.clearedStages.includes(stg.id);
       const bossCore = CORE_MAP[`boss_${stg.id}`];
       const stageCores = [...stg.mobs.map(mk => CORE_MAP[mk]), bossCore].filter(Boolean);
       const hasMySectCore = !!(ch && ch.sectId && stageCores.some(mc => mc.sects && mc.sects.includes(ch.sectId)));
-      const row = document.createElement('div');
-      row.className = `rounded-xl border-2 ${mob ? 'p-2 gap-1.5' : 'p-3 gap-2'} flex flex-col sm:flex-row sm:items-center justify-between ${lock.ok ? 'bg-[#1a2433] border-[#8a703e]' : 'bg-[#141a24]/70 border-[#334155] opacity-60'}`;
-      const mobTags = stg.mobs.map(mk => {
-        const md = MOB_TYPES[mk], mc = CORE_MAP[mk];
-        const sb = mc ? `[${SLOT_BADGE_MAP[mc.slot]}]` : '';
-        const myHit = !!(ch && ch.sectId && mc && mc.sects && mc.sects.includes(ch.sectId));
-        return `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${myHit ? 'ring-1 ring-[#38bdf8] ' : ''}${md.human ? 'bg-[#312238] text-[#f9a8d4] border border-[#9d174d]/60' : 'bg-[#1a2c24] text-[#86efac] border border-[#166534]/60'}">${md.human ? '🧑' : '🐾'}${md.ranged ? '🏹' : ''}${md.name}<span class="text-[#7dd3fc]">${sb}</span></span>`;
-      }).join(' ');
-      const bossTag = stg.bossKind === 'human_boss' ? '⚔️首領' : '👹妖王';
-      const bossSlotTag = bossCore ? `[${SLOT_BADGE_MAP[bossCore.slot]}核]` : '';
+      const card = document.createElement('div');
+      const acc = (stg.theme && stg.theme.acc) || '#eab308';
+      const bgA = (stg.theme && stg.theme.a) || '#1c2636';
+      const bgB = (stg.theme && stg.theme.b) || '#121822';
+      card.className = `rounded-xl border-2 ${mob ? 'p-3 gap-2' : 'p-4 gap-2.5'} flex flex-col justify-between transition ${lock.ok ? 'border-[#8a703e]' : 'border-[#334155] opacity-60'}`;
+      card.style.background = lock.ok
+        ? `linear-gradient(145deg, ${bgA} 0%, ${bgB} 68%, #101620 100%)`
+        : 'linear-gradient(145deg, #161c26 0%, #0f141c 100%)';
+      if (lock.ok) card.style.borderLeft = `4px solid ${acc}`;
+      const bossTag = stg.bossKind === 'human_boss' ? '⚔️ 首領' : '👹 妖王';
+      const bossSlotTag = bossCore ? ` · ${SLOT_BADGE_MAP[bossCore.slot]}核` : '';
       const reqPill = lock.ok
         ? (lock.lvOk
-          ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#14332a] text-[#5eead4] border border-[#0f766e]">推薦 Lv.${stg.recLv}</span>`
-          : `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#431407] text-[#fdba74] border border-[#f97316]">⚡越級 · 推薦 Lv.${stg.recLv}</span>`)
-        : `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#1e293b] text-[#94a3b8]">推薦 Lv.${stg.recLv}</span>`;
-      row.innerHTML = `
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="font-black text-xs sm:text-sm text-[#fef3c7]">${stg.name}</span>
-            <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#0f766e] text-white">${stg.code}</span>
-            ${reqPill}
-            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#292110] text-[#fde047]">裝Lv.${dropMinLv}~${dropMaxLv}</span>
-            ${hasMySectCore ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#0c2d48] text-[#7dd3fc] border border-[#38bdf8]">💠本宗魔核</span>' : ''}
-            ${clr ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#16a34a] text-white">✓</span>' : ''}
+          ? `<span class="text-[10.5px] font-black px-2 py-0.5 rounded bg-black/40 text-[#5eead4] border border-[#0f766e]">推薦 Lv.${stg.recLv}</span>`
+          : `<span class="text-[10.5px] font-black px-2 py-0.5 rounded text-[#fdba74] border border-[#f97316]" style="background:rgba(67,20,7,0.9)">⚡ 越級 · 推薦 Lv.${stg.recLv}</span>`)
+        : `<span class="text-[10.5px] font-black px-2 py-0.5 rounded bg-black/40 text-[#94a3b8] border border-[#475569]">推薦 Lv.${stg.recLv}</span>`;
+      const numStr = String(stg.id).padStart(2, '0');
+      card.innerHTML = `
+        <div class="space-y-2 min-w-0">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono font-black text-xs px-2 py-1 rounded-lg bg-black/40 border shrink-0" style="border-color:${lock.ok ? acc : '#475569'};color:${lock.ok ? acc : '#94a3b8'}">${numStr}</span>
+              <div class="min-w-0">
+                <div class="font-brush font-black text-sm sm:text-base text-[#fef3c7] truncate leading-tight">${stg.name}</div>
+                <div class="flex items-center gap-1.5 flex-wrap mt-1">
+                  <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40 border border-white/10 text-[#e2e8f0]">${stg.code}</span>
+                  ${reqPill}
+                  ${hasMySectCore ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded text-[#7dd3fc] border border-[#38bdf8]" style="background:rgba(12,45,72,0.9)">💠 本宗魔核</span>' : ''}
+                </div>
+              </div>
+            </div>
+            ${clr ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#16a34a] text-white shrink-0">✓ 已通關</span>' : ''}
           </div>
-          <div class="flex items-center gap-1 flex-wrap mt-1">${mobTags}</div>
-          <div class="text-[10.5px] sm:text-xs text-[#94a3b8] mt-1 truncate">⚜️<b class="text-[#e879f9]">${stg.miniName}</b> · ${bossTag}<b class="text-[#fb923c]">${stg.bossName}</b><span class="text-[#fde047]">${bossSlotTag}</span> · ${stg.mobExp}修為</div>
+          <div class="rounded-lg bg-black/35 border border-white/10 px-2.5 py-2 space-y-1 text-[11px] sm:text-xs">
+            <div class="flex items-center justify-between gap-2"><span class="text-[#94a3b8] shrink-0">⚜️ 護法小王</span><span class="font-black text-[#e879f9] truncate">${stg.miniName}</span></div>
+            <div class="flex items-center justify-between gap-2"><span class="text-[#94a3b8] shrink-0">${bossTag}</span><span class="font-black text-[#fb923c] truncate">${stg.bossName}<span class="text-[#fde047] font-bold">${bossSlotTag}</span></span></div>
+          </div>
         </div>
-        <button class="xian-btn ${lock.ok ? (clr ? 'xian-btn-gold' : 'xian-btn-jade') : ''} px-3 py-1.5 sm:px-4 sm:py-2 text-xs shrink-0" ${lock.ok ? '' : 'disabled'}>${lock.ok ? (clr ? '🎁 回刷裝／魔核' : '⚔️ 挑戰秘境') : lock.shortBtn}</button>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+          <span class="text-[10.5px] sm:text-xs font-bold text-[#cbd5e1]">🌀 20 波試煉 · <b class="font-mono text-[#5eead4]">${stg.mobExp}</b> 修為</span>
+          <button class="xian-btn ${lock.ok ? (clr ? 'xian-btn-gold' : 'xian-btn-jade') : ''} px-3.5 sm:px-4 py-1.5 text-xs shrink-0" ${lock.ok ? '' : 'disabled'}>${lock.ok ? (clr ? '🔄 重遊秘境' : '⚔️ 踏入秘境') : lock.shortBtn}</button>
+        </div>
       `;
-      if (lock.ok) row.querySelector('button').onclick = () => enterStage(stg.id);
-      cont.appendChild(row);
+      if (lock.ok) card.querySelector('button').onclick = () => enterStage(stg.id);
+      cont.appendChild(card);
     });
     renderMobPager(document.getElementById('stageMobPager'), stageMobPage, totalPages, (np) => { stageMobPage = np; renderStageModal(); });
   }
@@ -11772,9 +11853,8 @@
     if (activeModal === 'bag') document.getElementById('bagOverlay').classList.add('hidden');
     activeModal = 'cores';
     if (!keepFilters) {
-      const st = getTotalCoreStats();
-      coreMobTab = st.totalOwned > 0 ? 'owned' : 'codex';
-      coreMode = st.totalOwned > 0 ? 'owned' : 'all';
+      coreMobTab = 'owned';
+      coreMode = 'owned';
       coreSlotFilter = 'all'; coreSectFilter = 'all';
     }
     corePage = 0;
@@ -11814,8 +11894,8 @@
       }
     }
 
-    // Visibility toggles: On synthesis view with 0 fusable cores -> hide filters cleanly!
-    document.getElementById('coreFilterWrap').classList.toggle('hidden', isFuseView && fusableCores.length === 0);
+    // Visibility toggles: Hide filters cleanly when Synthesis has 0 fusable OR Owned has 0 owned!
+    document.getElementById('coreFilterWrap').classList.toggle('hidden', (isFuseView && fusableCores.length === 0) || (showOwnedOnly && st.totalOwned === 0));
     document.getElementById('coreFilterWrap').classList.toggle('mob-pane-hidden', mob && coreMobTab === 'fuse');
     document.getElementById('coreListSection').classList.toggle('mob-pane-hidden', mob && coreMobTab === 'fuse');
     document.getElementById('coreFuseSection').classList.toggle('mob-pane-hidden', mob && coreMobTab !== 'fuse');
@@ -11848,7 +11928,7 @@
       return true;
     });
 
-    if (isFuseView) {
+    if (isFuseView || showOwnedOnly) {
       if (!list.length) selectedCoreId = null;
       else if (!selectedCoreId || !list.some(c => c.id === selectedCoreId)) selectedCoreId = list[0].id;
     } else {
@@ -11933,8 +12013,8 @@
 
     // Detail & Synthesis Panel
     const det = document.getElementById('coreDetailBox');
-    if (isFuseView && (!selectedCoreId || !isCoreFusable(selectedCoreId))) {
-      // 合成頁無可合成項目時，保持乾淨空白！
+    if ((isFuseView && (!selectedCoreId || !isCoreFusable(selectedCoreId))) || (showOwnedOnly && !list.length)) {
+      // 合成頁無可合成項目，或已持有頁為 0 時，右側保持乾淨空白（不顯示任何魔核）！
       det.className = 'min-w-0 rounded-xl border border-dashed border-[#334155]/60 bg-[#0d131d]/40 min-h-[160px] flex-1';
       det.innerHTML = '';
       return;
@@ -12003,7 +12083,9 @@
     if (activeModal === 'pause') document.getElementById('pauseOverlay').classList.add('hidden');
     activeModal = 'pets';
     petPage = 0;
-    petMobTab = 'gacha';
+    petTierFilter = 0;
+    petMode = 'owned';
+    petMobTab = 'owned';
     renderPetModal();
     document.getElementById('petOverlay').classList.remove('hidden');
   }
@@ -12245,9 +12327,12 @@
     document.getElementById('petOwnedTag').textContent = `${ownedIds.length}/${PETS.length}`;
 
     const pTabs = document.querySelectorAll('#petMobTabs .mob-tab-btn');
-    if (pTabs[1]) pTabs[1].textContent = `🐾 持有(${ownedIds.length})`;
-    if (pTabs[2]) pTabs[2].textContent = synSt.fusable.length > 0 ? `🔥 合成(${synSt.fusable.length})` : '🔥 合成';
-    pTabs.forEach(b => b.classList.toggle('active', b.dataset.pettab === petMobTab));
+    pTabs.forEach(b => {
+      const t = b.dataset.pettab;
+      if (t === 'owned') b.textContent = `🐾 持有(${ownedIds.length})`;
+      else if (t === 'synth') b.textContent = synSt.fusable.length > 0 ? `🔥 合成(${synSt.fusable.length})` : '🔥 合成';
+      b.classList.toggle('active', t === petMobTab);
+    });
 
     document.getElementById('petTopSection').classList.toggle('mob-pane-hidden', mob && petMobTab !== 'gacha');
     document.getElementById('petListSection').classList.toggle('mob-pane-hidden', mob && petMobTab === 'gacha');
@@ -12324,7 +12409,7 @@
     const fBar = document.getElementById('petFilterBar'); fBar.innerHTML = '';
     if (!mob) {
       fBar.className = 'flex flex-wrap items-center gap-1 text-xs';
-      [['all', `📖 圖鑑(${PETS.length})`], ['owned', `🐾 已擁有(${ownedIds.length})`], ['synth', `🔥 合成(${synSt.fusable.length})`]].forEach(([m, lbl]) => {
+      [['owned', `🐾 已擁有(${ownedIds.length})`], ['synth', `🔥 合成(${synSt.fusable.length})`], ['all', `📖 圖鑑(${PETS.length})`]].forEach(([m, lbl]) => {
         const b = document.createElement('button');
         const activeCls = m === 'synth' ? 'bg-[#9a3412] text-[#fef08a] border-[#f97316]' : 'bg-[#065f46] text-white border-[#10b981]';
         b.className = `px-2 py-0.5 rounded border cursor-pointer font-bold ${petMode === m ? activeCls : 'bg-[#1e293b] text-[#cbd5e1] border-[#475569]'}`;
@@ -13338,6 +13423,8 @@
   });
   window.addEventListener('pointermove', (e) => { pointerPos = { x: e.clientX, y: e.clientY }; if (touchOrigin && e.pointerType === 'touch') touchCur = { x: e.clientX, y: e.clientY }; });
   window.addEventListener('pointerup', () => { pointerDown = false; touchOrigin = null; touchCur = null; });
+  window.addEventListener('pointercancel', () => { pointerDown = false; touchOrigin = null; touchCur = null; });
+  window.addEventListener('blur', () => { pointerDown = false; touchOrigin = null; touchCur = null; for (const k in keys) keys[k] = false; });
 
   document.getElementById('btnEnterTown').onclick = () => { sfx.init(); enterTown(); };
   document.getElementById('dockStages').onclick = () => { sfx.init(); openStageModal(); };
@@ -13614,7 +13701,7 @@
   document.querySelectorAll('#bagMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { bagMobTab = b.dataset.bagtab; renderBagModal(); });
   document.querySelectorAll('#coreMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { coreMobTab = b.dataset.coretab; corePage = 0; renderCoreModal(); });
   document.querySelectorAll('#petMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { petMobTab = b.dataset.pettab; petPage = 0; renderPetModal(); });
-  document.querySelectorAll('#treasureMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { treasureMobTab = b.dataset.trtab; renderTreasureModal(); });
+  document.querySelectorAll('#treasureMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { treasureMobTab = b.dataset.trtab; treasureMobPage = 0; renderTreasureModal(); });
   document.querySelectorAll('#saveMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { saveMobTab = b.dataset.savetab; applySaveMobTab(); });
   window.addEventListener('resize', () => {
     if (activeModal === 'stages') renderStageModal();
@@ -13768,11 +13855,14 @@
     else if (mx === 0 && my === 0 && pointerDown) { const dx = pointerPos.x - viewW / 2, dy = pointerPos.y - viewH / 2; if (Math.hypot(dx, dy) > 18) { mx = dx; my = dy; } }
     const l = Math.hypot(mx, my);
     if (l > 0) {
-      const nx = townPlayer.x + (mx / l) * 195 * dt, ny = townPlayer.y + (my / l) * 195 * dt;
-      if (Math.hypot(nx / 78, (ny - 6) / 52) > 1.0) {
-        townPlayer.x = Math.max(TOWN_BOUNDS.minX, Math.min(TOWN_BOUNDS.maxX, nx));
-        townPlayer.y = Math.max(TOWN_BOUNDS.minY, Math.min(TOWN_BOUNDS.maxY, ny));
-      }
+      const clampX = (v) => Math.max(TOWN_BOUNDS.minX, Math.min(TOWN_BOUNDS.maxX, v));
+      const clampY = (v) => Math.max(TOWN_BOUNDS.minY, Math.min(TOWN_BOUNDS.maxY, v));
+      // Smooth sliding around the SW Moonlit Spirit Pond (-128, 176); old central-pond blocker removed!
+      const isTownWalkable = (x, y) => Math.hypot((x + 128) / 64, (y - 176) / 33) > 1.0;
+      const nx = clampX(townPlayer.x + (mx / l) * 205 * dt), ny = clampY(townPlayer.y + (my / l) * 205 * dt);
+      if (isTownWalkable(nx, ny)) { townPlayer.x = nx; townPlayer.y = ny; }
+      else if (isTownWalkable(nx, townPlayer.y)) { townPlayer.x = nx; }
+      else if (isTownWalkable(townPlayer.x, ny)) { townPlayer.y = ny; }
       if (Math.abs(mx) > 0.1) townPlayer.dir = mx < 0 ? -1 : 1;
       townPlayer.walkPhase += dt * 11;
     }
