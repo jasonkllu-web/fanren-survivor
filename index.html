@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>凡人修仙傳：倖存者</title>
-<meta name="description" content="凡人修仙傳主題倖存者網頁遊戲：煉氣・築基六宗・結丹・元嬰。" />
+<meta name="description" content="凡人修仙傳主題倖存者網頁遊戲：煉氣・築基七流派・結丹・元嬰。" />
 <style>
   /* ===== Standalone Preflight (Calligraphy Typography + Offline Fallback) ===== */
   *,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#475569;}h1,h2,h3,p{margin:0;}button,input,textarea{font-family:inherit;font-size:100%;line-height:inherit;color:inherit;margin:0;padding:0;background:transparent;}canvas{display:block;}
@@ -1188,10 +1188,11 @@
       <div id="bagInventorySection" class="min-w-0 space-y-1.5 sm:space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-1.5 bg-[#141c28] border border-[#475569] rounded-lg px-2 py-1.5 text-[11px] sm:text-xs">
           <div class="flex items-center gap-1 flex-wrap" id="bagFilterBar"></div>
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <button id="btnIdAll" class="xian-btn xian-btn-gold px-2 py-1 text-[11px] sm:text-xs">🔍 全鑑定(<span id="idAllCostText">0</span>💎)</button>
+          <div class="flex items-center gap-1 sm:gap-1.5 flex-wrap">
+            <button id="btnIdAll" class="xian-btn xian-btn-gold px-1.5 sm:px-2 py-1 text-[10.5px] sm:text-xs">🔍 全鑑定(<span id="idAllCostText">0</span>💎)</button>
             <span class="h-4 w-px bg-[#475569]"></span>
-            <button id="btnSellJunk" class="xian-btn xian-btn-crimson px-2 py-1 text-[11px] sm:text-xs">💰 售白/藍</button>
+            <button id="btnSellJunk" class="xian-btn xian-btn-crimson px-1.5 sm:px-2 py-1 text-[10.5px] sm:text-xs">💰 售白/藍</button>
+            <button id="btnSellUnusable" class="xian-btn xian-btn-crimson px-1.5 sm:px-2 py-1 text-[10.5px] sm:text-xs" title="一鍵販賣儲物袋中已鑑定但目前無法穿戴的裝備（自動保護未鑑定、已強化與已鑲魔核裝備）">🚫 售不能穿</button>
           </div>
         </div>
         <div id="bagGrid" class="bag-icon-grid"></div>
@@ -2207,20 +2208,64 @@
     boss:   [['magic', 0.50], ['rare', 0.24], ['legendary', 0.15], ['set', 0.11]],
     gamble: [['common', 0.91965], ['magic', 0.050], ['rare', 0.030], ['legendary', 0.00025], ['set', 0.00010]],
   };
-  function getStageRarityTable(source = 'mob', stageId = 1) {
+  // Stage × Wave Drop-Rate & Quality Multipliers (strictly monotonic S1..S20 + 6 Pinnacle Trials!)
+  const TRIAL_DROP_BONUSES = {
+    trial_zj_1: { main: 1.20, rare: 1.15 },
+    trial_zj_2: { main: 1.30, rare: 1.22 },
+    trial_zj_3: { main: 1.40, rare: 1.30 },
+    trial_jd_1: { main: 1.30, rare: 1.25 },
+    trial_jd_2: { main: 1.40, rare: 1.32 },
+    trial_yy_1: { main: 1.40, rare: 1.35 },
+  };
+  function getStageWaveDropMultipliers(stageId = 1, wave = 1, isTrial = false, trialId = null) {
+    const s = Math.max(1, Math.min(20, Math.round(stageId || 1)));
+    const stageMainBase = 1.00 + (s - 1) * 0.10 + (s >= 7 ? 0.15 : 0) + (s >= 13 ? 0.20 : 0) + (s >= 19 ? 0.25 : 0);
+    const stageRareBase = 1.00 + (s - 1) * 0.05 + (s >= 7 ? 0.10 : 0) + (s >= 13 ? 0.12 : 0) + (s >= 19 ? 0.13 : 0);
+    const tb = (isTrial && trialId && TRIAL_DROP_BONUSES[trialId]) ? TRIAL_DROP_BONUSES[trialId] : { main: 1, rare: 1 };
+    const maxW = isTrial ? 10 : WAVES_PER_STAGE;
+    const w = Math.max(1, Math.min(maxW, Math.round(wave || 1)));
+    const waveMult = isTrial ? (1 + (w - 1) * 0.06) : (1 + (w - 1) * 0.03);
+    const waveQualBoost = maxW > 1 ? ((w - 1) / (maxW - 1)) * 0.25 : 0; // +0% (Wave 1) -> +25% (Final Wave)
+    const stageMain = stageMainBase * tb.main;
+    const stageRare = stageRareBase * tb.rare;
+    return { stageMain, stageRare, waveMult, mainMult: stageMain * waveMult, rareMult: stageRare * waveMult, waveQualBoost };
+  }
+  function getStageRarityTable(source = 'mob', stageId = 1, waveQualBoost = 0) {
     if (source === 'gamble') return LOOT_RARITY_TABLES.gamble;
     const t = Math.max(0, Math.min(1, ((stageId || 1) - 1) / 19));
+    const qb = Math.max(0, Math.min(0.40, Number(waveQualBoost) || 0));
+    let tbl;
     if (source === 'boss') {
-      return [['magic', 0.50], ['rare', 0.24 - 0.08 * t], ['legendary', 0.15 + 0.04 * t], ['set', 0.11 + 0.04 * t]];
+      tbl = [['magic', 0.50], ['rare', 0.24 - 0.08 * t], ['legendary', 0.15 + 0.04 * t], ['set', 0.11 + 0.04 * t]];
+    } else if (source === 'mini') {
+      tbl = [['magic', 0.71 - 0.08 * t], ['rare', 0.16 + 0.01 * t], ['legendary', 0.075 + 0.0375 * t], ['set', 0.055 + 0.0325 * t]];
+    } else {
+      tbl = [['common', 0.68 - 0.14 * t], ['magic', 0.28 + 0.08 * t], ['rare', 0.035 + 0.045 * t], ['legendary', 0.005 + 0.015 * t]];
     }
-    if (source === 'mini') {
-      return [['magic', 0.71 - 0.08 * t], ['rare', 0.16 + 0.01 * t], ['legendary', 0.075 + 0.0375 * t], ['set', 0.055 + 0.0325 * t]];
+    if (qb > 0) {
+      let added = 0;
+      for (const row of tbl) {
+        if (row[0] === 'legendary' || row[0] === 'set') {
+          const d = row[1] * qb;
+          row[1] += d;
+          added += d;
+        }
+      }
+      for (const lowKey of ['common', 'magic', 'rare']) {
+        if (added <= 0) break;
+        const lowRow = tbl.find(r => r[0] === lowKey);
+        if (lowRow && lowRow[1] > 0.05) {
+          const take = Math.min(lowRow[1] - 0.05, added);
+          lowRow[1] -= take;
+          added -= take;
+        }
+      }
     }
-    return [['common', 0.68 - 0.14 * t], ['magic', 0.28 + 0.08 * t], ['rare', 0.035 + 0.045 * t], ['legendary', 0.005 + 0.015 * t]];
+    return tbl;
   }
-  function rollLootRarity(source = 'mob', stageId = 1, playerLv = null) {
+  function rollLootRarity(source = 'mob', stageId = 1, playerLv = null, waveQualBoost = 0) {
     const pLv = playerLv != null ? playerLv : ((saveData && saveData.char && saveData.char.level) || 1);
-    const tbl = getStageRarityTable(source, stageId);
+    const tbl = getStageRarityTable(source, stageId, waveQualBoost);
     let r = Math.random(), rolled = tbl[tbl.length - 1][0];
     for (const [rar, w] of tbl) { r -= w; if (r <= 0) { rolled = rar; break; } }
     // Lv.20 Gate: Green Set gear never drops before character Lv.20 (downgraded to Yellow Rare!)
@@ -6769,8 +6814,12 @@
     spawnParticles(e.x, e.y, e.isBoss ? 18 : e.isMiniBoss ? 10 : 4, e.isBoss ? '#fde047' : e.color, { spd: e.isBoss ? 190 : 115, size: e.isBoss ? 4.5 : 3.0, life: 0.45 });
     state.stonesEarned += Math.round(e.stones * p.stoneMult);
 
-    // FIXED 0.001% UNIQUE DROP RATE FOR THE 25 CELESTIAL TREASURES (-90% from 0.01%; 1.5x = 0.0015% on Nemesis; never drops owned!)
-    if (Math.random() < (e.isNemesis ? TREASURE_DROP_RATE * 1.5 : TREASURE_DROP_RATE)) {
+    const stgId = state.stage ? state.stage.id : 1;
+    const dropM = getStageWaveDropMultipliers(stgId, state.wave, state.isTrial, state.trial ? state.trial.trialId : null);
+    const nemMult = e.isNemesis ? 1.5 : 1.0;
+
+    // Celestial Treasures (unique, never drops owned) — scaled by Stage × Wave rareMult (1.5x on Nemesis)
+    if (Math.random() < TREASURE_DROP_RATE * dropM.rareMult * nemMult) {
       const tr = rollTreasureDrop(p);
       if (tr) {
         state.pickups.push({ kind: 'treasure', treasureId: tr.id, x: e.x + 14, y: e.y - 10 });
@@ -6778,70 +6827,69 @@
         showZoneToast(`🌈 逆天機緣！爆出通天法寶【${tr.icon} ${tr.name}】！`, '快循著紫金仙光拾取，按 [T] 開啟通天法寶閣溫養祭煉！');
       }
     }
-    // FIXED 0.01% DROP RATE FOR SPIRIT PET GACHA TICKETS (1.5x = 0.015% on Nemesis!)
-    if (Math.random() < (e.isNemesis ? PET_TICKET_DROP_RATE * 1.5 : PET_TICKET_DROP_RATE)) {
+    // Spirit Pet Gacha Tickets — scaled by Stage × Wave rareMult (1.5x on Nemesis)
+    if (Math.random() < PET_TICKET_DROP_RATE * dropM.rareMult * nemMult) {
       state.pickups.push({ kind: 'pet_ticket', x: e.x - 12, y: e.y + 12 });
       sfx.gem();
       if (e.isBoss || e.isMiniBoss) showZoneToast('🎟️ 靈寵召靈券掉落！', '拾取後至主城找「柳玉・靈獸齋」召靈與 4 合 1 合成！');
     }
-    // FIXED 0.01% DROP RATE FOR DISPELL PILL (散藥丹 — 煉丹散去藥力返還靈石!)
-    if (Math.random() < (e.isNemesis ? DISPELL_PILL_DROP_RATE * 1.5 : DISPELL_PILL_DROP_RATE)) {
+    // Dispell Pill (散藥丹) — scaled by Stage × Wave rareMult (1.5x on Nemesis)
+    if (Math.random() < DISPELL_PILL_DROP_RATE * dropM.rareMult * nemMult) {
       state.pickups.push({ kind: 'dispell_pill', x: e.x + 14, y: e.y + 14 });
       sfx.loot(true);
       showZoneToast('🧪 奇珍掉落！【散藥丹】現世！', '拾取後可於「辛如音・煉丹坊」散去藥力並全額返還靈石！');
     }
-    // FIXED 0.01% DROP RATE FOR MARROW PILL (洗髓丹 — 靈根洗髓重置配點!)
-    if (Math.random() < (e.isNemesis ? MARROW_PILL_DROP_RATE * 1.5 : MARROW_PILL_DROP_RATE)) {
+    // Marrow Pill (洗髓丹) — scaled by Stage × Wave rareMult (1.5x on Nemesis)
+    if (Math.random() < MARROW_PILL_DROP_RATE * dropM.rareMult * nemMult) {
       state.pickups.push({ kind: 'marrow_pill', x: e.x - 16, y: e.y - 12 });
       sfx.loot(true);
       showZoneToast('💊 奇珍掉落！【洗髓丹】現世！', '拾取後可於「墨居仁・靈根殿」洗髓重置靈根配點！');
     }
 
-    // Equip Drops (Mob 0.5% / Mini 36% / Nemesis 1.5x / Boss 72% / Trial Boss 100%) — Monster Core Drops decoupled & unchanged!
-    const stgId = state.stage ? state.stage.id : 1;
+    // Equip, Monster Core & Meteoric Iron Drops — scaled by Stage × Wave mainMult (caps scaled proportionally!)
     let eqDropChance = 0;
     let coreDropChance = 0;
     if (e.isBoss) {
-      eqDropChance = state.isTrial ? 1.0 : Math.min(0.95, 0.72 * p.lootMult);
-      coreDropChance = state.isTrial ? 0.025 : Math.min(0.02375, 0.018 * p.lootMult);
+      eqDropChance = state.isTrial ? 1.0 : Math.min(1.0, Math.min(0.95, 0.72 * p.lootMult) * dropM.mainMult);
+      coreDropChance = state.isTrial ? Math.min(0.35, 0.025 * dropM.mainMult) : Math.min(0.35, Math.min(0.02375, 0.018 * p.lootMult) * dropM.mainMult);
       if (Math.random() < eqDropChance) {
-        const item = generateItem(rollDropItemLevel(p.level, 'boss'), rollLootRarity('boss', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
+        const item = generateItem(rollDropItemLevel(p.level, 'boss'), rollLootRarity('boss', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId });
         state.pickups.push({ kind: 'loot', item, x: e.x + 18, y: e.y - 14 });
         sfx.loot(true);
         if (!state.isTrial) showZoneToast(`🎁 首領爆寶！【${e.name}】掉落 Lv.${item.ilvl} 未鑑定裝備！`, '把握 5 秒撿寶時間拾取，或直接點回城／立即結算！');
       }
     } else if (e.isNemesis) {
-      // Nemesis Evil Cult Elder / Assassin: EXACT 1.5x Mini-Boss drops (primary roll + 50% bonus roll + 1.5x core rate)!
-      const miniEq = Math.min(0.68, 0.36 * p.lootMult);
+      // Nemesis Evil Cult Elder / Assassin: 1.5x Mini-Boss drops (primary + 50% secondary + 1.5x core/iron rate)!
+      const miniEq = Math.min(1.0, Math.min(0.68, 0.36 * p.lootMult) * dropM.mainMult);
       eqDropChance = miniEq * 1.5;
-      coreDropChance = Math.min(0.017, 0.009 * p.lootMult) * 1.5;
+      coreDropChance = Math.min(0.50, Math.min(0.017, 0.009 * p.lootMult) * 1.5 * dropM.mainMult);
       let droppedCnt = 0;
       if (Math.random() < miniEq) {
-        const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
+        const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId });
         state.pickups.push({ kind: 'loot', item, x: e.x + 16, y: e.y - 10 });
         droppedCnt++;
       }
-      if (Math.random() < miniEq * 0.5) {
-        const item2 = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
+      if (Math.random() < Math.min(1.0, miniEq * 0.5)) {
+        const item2 = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId });
         state.pickups.push({ kind: 'loot', item: item2, x: e.x - 14, y: e.y - 14 });
         droppedCnt++;
       }
       sfx.loot(true);
       showZoneToast(`🩸 伏誅強敵！【${e.name}】被斬殺！`, droppedCnt > 0 ? `爆出 ${droppedCnt} 件高階未鑑定裝備與豐厚靈石！` : '斬殺魔道強敵，獲得豐厚靈石與大量修為！');
     } else if (e.isMiniBoss) {
-      eqDropChance = Math.min(0.68, 0.36 * p.lootMult);
-      coreDropChance = Math.min(0.017, 0.009 * p.lootMult);
+      eqDropChance = Math.min(1.0, Math.min(0.68, 0.36 * p.lootMult) * dropM.mainMult);
+      coreDropChance = Math.min(0.35, Math.min(0.017, 0.009 * p.lootMult) * dropM.mainMult);
       if (Math.random() < eqDropChance) {
-        const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
+        const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId });
         state.pickups.push({ kind: 'loot', item, x: e.x + 14, y: e.y - 8 });
         sfx.loot(true);
         showZoneToast(`⚜️ 小王伏誅！【${e.name}】爆出 Lv.${item.ilvl} 未鑑定裝備！`, p.level >= 20 ? 'Lv.20+ 擊殺秘境小王與首領有機會掉落【🟢 仙門綠裝套裝】與【流派暗金】！' : '擊殺秘境小王有機會獲得【✨ 30等前通用暗金橘裝】！');
       }
     } else {
-      eqDropChance = Math.min(0.018, 0.005 * p.lootMult);
-      coreDropChance = Math.min(0.00045, 0.000125 * p.lootMult);
+      eqDropChance = Math.min(0.15, Math.min(0.018, 0.005 * p.lootMult) * dropM.mainMult);
+      coreDropChance = Math.min(0.02, Math.min(0.00045, 0.000125 * p.lootMult) * dropM.mainMult);
       if (Math.random() < eqDropChance) {
-        const item = generateItem(rollDropItemLevel(p.level, 'mob'), rollLootRarity('mob', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
+        const item = generateItem(rollDropItemLevel(p.level, 'mob'), rollLootRarity('mob', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId });
         state.pickups.push({ kind: 'loot', item, x: e.x, y: e.y });
         if (item.rarity === 'legendary') {
           sfx.loot(true);
@@ -8548,16 +8596,17 @@
   function rollEventBonusLoot(x, y, eqChance, coreChance, tixChance = 0, bonusShards = 0) {
     if (!state) return;
     const p = state.player, stgId = state.stage ? state.stage.id : 1;
-    if (Math.random() < eqChance) {
-      const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
+    const dropM = getStageWaveDropMultipliers(stgId, state.wave, state.isTrial, state.trial ? state.trial.trialId : null);
+    if (Math.random() < Math.min(1.0, eqChance)) {
+      const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId });
       state.pickups.push({ kind: 'loot', item, x: x + 16, y: y - 10 });
     }
-    if (Math.random() < coreChance) {
+    if (Math.random() < Math.min(0.50, coreChance * dropM.mainMult)) {
       const mobs = (state.stage && state.stage.mobs) || [];
       const mk = mobs[Math.floor(Math.random() * mobs.length)];
       if (mk && CORE_MAP[mk]) state.pickups.push({ kind: 'core', coreId: mk, x: x - 16, y: y - 10 });
     }
-    if (tixChance > 0 && Math.random() < tixChance) {
+    if (tixChance > 0 && Math.random() < Math.min(0.15, tixChance * dropM.rareMult)) {
       state.pickups.push({ kind: 'pet_ticket', x: x, y: y + 14 });
     }
     if (bonusShards > 0) {
@@ -13109,6 +13158,17 @@
     const idAllCost = unidItems.reduce((s, it) => s + getIdentifyCost(it), 0);
     document.getElementById('idAllCostText').textContent = idAllCost.toLocaleString();
     document.getElementById('btnIdAll').disabled = unidItems.length === 0;
+    const sellUnusableBtn = document.getElementById('btnSellUnusable');
+    if (sellUnusableBtn) {
+      const unusableCnt = saveData.bag.filter(it => {
+        if (!it || !it.identified) return false;
+        const hasCore = (it.socketed || []).some(Boolean);
+        const isEnh = (it.enhance || 0) > 0;
+        return !hasCore && !isEnh && !canEquipItem(it, ch).ok;
+      }).length;
+      sellUnusableBtn.textContent = unusableCnt > 0 ? `🚫 售不能穿(${unusableCnt})` : '🚫 售不能穿';
+      sellUnusableBtn.classList.toggle('opacity-60', unusableCnt === 0);
+    }
 
     const fBar = document.getElementById('bagFilterBar'); fBar.innerHTML = '';
     [['all',`全部(${saveData.bag.length}/${MAX_BAG_SLOTS})`],['unid',`未鑑定(${unidItems.length})`],['set','🟢套裝'],['legendary','🟠暗金'],['rare','🟡珍品']].forEach(([fid, lbl]) => {
@@ -14060,6 +14120,24 @@
     showZoneToast(`💎 售出 ${cnt} 件白／藍裝！`, `獲得 +${gain.toLocaleString()} 靈石`);
     renderBagModal(); updateHud(1);
   };
+  const btnSellUnusable = document.getElementById('btnSellUnusable');
+  if (btnSellUnusable) {
+    btnSellUnusable.onclick = () => {
+      const ch = (scene === 'combat' && state) ? state.player : saveData.char;
+      let gain = 0, cnt = 0;
+      saveData.bag = saveData.bag.filter(it => {
+        if (!it || !it.identified) return true;
+        const hasCore = (it.socketed || []).some(Boolean);
+        const isEnh = (it.enhance || 0) > 0;
+        if (!hasCore && !isEnh && !canEquipItem(it, ch).ok) { gain += getSellValue(it); cnt++; return false; }
+        return true;
+      });
+      if (!cnt) { showZoneToast('沒有不可穿戴的已鑑定裝備', '未鑑定、已強化與已鑲嵌魔核的裝備已自動保護不會誤賣！'); return; }
+      saveData.stones += gain; selectedBagUid = null; writeSave(); sfx.gem();
+      showZoneToast(`🚫 售出 ${cnt} 件無法穿戴裝備！`, `獲得 +${gain.toLocaleString()} 靈石`);
+      renderBagModal(); updateHud(1);
+    };
+  }
   const doResetStats = () => {
     const t = (scene === 'combat' && state) ? state.player : saveData.char;
     if (getSpentStatPoints(t.attrs) <= 0) return;
