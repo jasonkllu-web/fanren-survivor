@@ -814,6 +814,49 @@
     .town-dock-btn { width: 64px; padding: 6px 4px; font-size: 11px; }
     .town-dock-ico { font-size: 17px; }
   }
+  /* Clean 10-per-row Diablo x Xianxia Icon Bag Grid */
+  .bag-icon-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
+  .bag-tile {
+    position: relative; aspect-ratio: 1 / 1; border-radius: 8px; border: 2px solid #475569;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    overflow: hidden; user-select: none; padding: 3px;
+  }
+  .bag-tile:hover { transform: translateY(-2px); filter: brightness(1.15); }
+  .bag-tile.selected { outline: 2px solid #ffffff; outline-offset: 1px; box-shadow: 0 0 12px rgba(255,255,255,0.55); z-index: 2; }
+  .bag-tile svg { width: 80%; height: 80%; display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.75)); }
+  .bag-tile.is-unid svg { opacity: 0.72; }
+  .bag-tile-unid {
+    position: absolute; top: 2px; right: 2px; font-size: 9px; font-weight: 900; line-height: 1;
+    color: #fef08a; background: rgba(12,18,30,0.92); border-radius: 3px; padding: 1px 3px;
+    border: 1px solid rgba(250,204,21,0.75); pointer-events: none;
+  }
+  .bag-tile-enh {
+    position: absolute; top: 2px; left: 2px; font-size: 8.5px; font-weight: 900; line-height: 1;
+    color: #fed7aa; background: rgba(67,20,7,0.92); border-radius: 3px; padding: 1px 2.5px;
+    border: 1px solid rgba(251,146,60,0.8); pointer-events: none;
+  }
+  .bag-tile-socks {
+    position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 2px; pointer-events: none;
+  }
+  .bag-sock-pip { width: 5px; height: 5px; border-radius: 999px; border: 1px solid #38bdf8; background: rgba(8,14,24,0.88); }
+  .bag-sock-pip.filled { background: #38bdf8; box-shadow: 0 0 4px #38bdf8; }
+  .bag-sock-pip.boss { border-color: #fde047; background: #fde047; box-shadow: 0 0 4px #fde047; }
+  .eq-slot-ico { width: 22px; height: 22px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .eq-slot-ico svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,0.65)); }
+  @media (max-width: 639px) {
+    .bag-icon-grid { gap: 3px; }
+    .bag-tile { border-radius: 5px; border-width: 1.5px; padding: 1.5px; }
+    .bag-tile svg { width: 86%; height: 86%; }
+    .bag-tile-unid { font-size: 7.5px; padding: 0.5px 2px; top: 1px; right: 1px; }
+    .bag-tile-enh { font-size: 6.5px; padding: 0.5px 1.5px; top: 1px; left: 1px; }
+    .bag-sock-pip { width: 3.5px; height: 3.5px; }
+    .eq-slot-ico { width: 18px; height: 18px; }
+  }
+  .border-\[\#fb923c\] { border-color: #fb923c; }
+  .text-\[\#fed7aa\] { color: #fed7aa; }
+  .opacity-60 { opacity: 0.6; }
 </style>
 </head>
 <body>
@@ -1039,7 +1082,7 @@
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-bold">
         <div class="bg-[#1b2432] border border-[#5c4e33] rounded-lg p-2"><div class="text-[10px] text-[#94a3b8]">境界</div><div id="titleCurChar" class="text-[#fde047] mt-0.5">凡人 Lv.1</div></div>
         <div class="bg-[#1b2432] border border-[#5c4e33] rounded-lg p-2"><div class="text-[10px] text-[#94a3b8]">秘境</div><div id="titleStageProg" class="font-mono text-[#5eead4] mt-0.5">1 / 20</div></div>
-        <div class="bg-[#1b2432] border border-[#5c4e33] rounded-lg p-2"><div class="text-[10px] text-[#94a3b8]">裝備・法寶</div><div id="titleEqProg" class="font-mono text-[#e879f9] mt-0.5">0/6 · 0/39</div></div>
+        <div class="bg-[#1b2432] border border-[#5c4e33] rounded-lg p-2"><div class="text-[10px] text-[#94a3b8]">裝備・法寶</div><div id="titleEqProg" class="font-mono text-[#e879f9] mt-0.5">0/7 · 0/39</div></div>
         <div class="bg-[#1b2432] border border-[#5c4e33] rounded-lg p-2"><div class="text-[10px] text-[#94a3b8]">靈石</div><div id="titleStones" class="font-mono text-[#5eead4] mt-0.5">0 💎</div></div>
       </div>
 
@@ -1084,12 +1127,13 @@
 <!-- ==================== DIABLO-STYLE INVENTORY, EQUIPMENT, IDENTIFICATION & GAMBLE MODAL ==================== -->
 <div id="bagOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/80 backdrop-blur-sm">
   <div class="xian-window w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh]">
-    <div class="xian-header-gold px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-1.5">
-      <div class="font-brush font-black text-sm sm:text-base whitespace-nowrap">🎒 儲物袋<span class="hud-desktop-only">與鑑定</span></div>
+    <div class="xian-header-gold px-2.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-1">
+      <div class="font-brush font-black text-sm sm:text-base whitespace-nowrap">🎒<span class="hud-desktop-only"> 儲物袋與鑑定</span></div>
       <div class="flex items-center gap-1 sm:gap-2 shrink-0">
-        <button id="btnAutoEquip" class="xian-btn xian-btn-jade px-1.5 sm:px-2 py-0.5 text-[10.5px] sm:text-[11px] whitespace-nowrap" title="一鍵穿上最高品階（同階比最高素質）裝備">⚡<span class="hud-desktop-only"> 一鍵</span>穿裝</button>
-        <button id="btnBagOpenCores" class="xian-btn px-1.5 sm:px-2 py-0.5 text-[10.5px] sm:text-[11px] border-[#38bdf8] text-[#bae6fd] whitespace-nowrap">💠 魔核<span class="hud-desktop-only">煉化</span></button>
-        <span class="font-mono font-black text-[11px] sm:text-xs bg-black/40 border border-[#5eead4]/50 text-[#5eead4] px-1.5 sm:px-2 py-0.5 rounded">💎 <span id="bagStonesVal">0</span></span>
+        <button id="btnAutoEquip" class="xian-btn xian-btn-jade px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] whitespace-nowrap" title="一鍵穿上最高品階（同階比最高素質）裝備">⚡<span class="hud-desktop-only"> 一鍵</span>穿裝</button>
+        <button id="btnBagOpenCores" class="xian-btn px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] border-[#38bdf8] text-[#bae6fd] whitespace-nowrap" title="魔核煉化">💠<span class="hud-desktop-only"> 魔核煉化</span></button>
+        <span class="font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#fb923c] text-[#fdba74] px-1.5 sm:px-2 py-0.5 rounded whitespace-nowrap" title="天外隕鐵（強化裝備，最高 +5）">☄️<span id="bagIronVal">0</span></span>
+        <span class="font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#5eead4]/50 text-[#5eead4] px-1.5 sm:px-2 py-0.5 rounded whitespace-nowrap">💎<span id="bagStonesVal">0</span></span>
         <button id="btnCloseBag" class="xian-btn px-2 sm:px-2.5 py-1 text-xs">✕</button>
       </div>
     </div>
@@ -1110,7 +1154,7 @@
             <span class="font-black text-xs sm:text-sm text-[#fde047]">⚔️ 已穿戴裝備</span>
             <span id="bagSectTag" class="text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#233247] text-[#5eead4] truncate">尚未選流派</span>
           </div>
-          <div id="equippedGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 sm:gap-2"></div>
+          <div id="equippedGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
           <div id="activeSetBonusBox" class="rounded-lg border border-[#166534] bg-[#0f2419] px-2 py-1 text-[10.5px] sm:text-[11px] text-[#86efac]"></div>
           <div id="bagTokensStrip" class="hidden hud-desktop-only rounded-lg border border-[#eab308]/70 bg-[#21190b] px-2 py-1 text-[10.5px] text-[#fde047]"></div>
           <div class="mob-only-bar items-center justify-between gap-1 bg-[#1f1a10] border border-[#b5924c] rounded-lg px-2 py-1.5">
@@ -1150,8 +1194,8 @@
             <button id="btnSellJunk" class="xian-btn xian-btn-crimson px-2 py-1 text-[11px] sm:text-xs">💰 售白/藍</button>
           </div>
         </div>
-        <div id="bagGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-1.5 sm:gap-2"></div>
-        <div id="bagMobPager" class="mob-only-bar items-center justify-between gap-2 pt-0.5"></div>
+        <div id="bagGrid" class="bag-icon-grid"></div>
+        <div id="bagMobPager" class="flex items-center justify-between gap-2 pt-0.5"></div>
       </div>
     </div>
   </div>
@@ -1513,9 +1557,10 @@
     <div class="xian-header px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-1.5" style="background:linear-gradient(90deg,#064e3b 0%,#047857 50%,#064e3b 100%);border-color:#10b981;">
       <div class="font-brush font-black text-sm sm:text-base text-[#fef3c7] whitespace-nowrap">🐾 靈寵</div>
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <button id="btnPetQuickRankUp" class="xian-btn px-1.5 sm:px-2.5 py-0.5 text-[10px] sm:text-xs border-[#f97316] text-[#fed7aa] whitespace-nowrap" title="將所有滿 4 隻相同的靈寵自動連環往上升階">⬆️ 一鍵升階</button>
         <span class="font-mono font-black text-[10.5px] sm:text-xs bg-[#2b1024] border border-[#f472b6] text-[#fbcfe8] px-1.5 py-0.5 rounded">🎟️ <span id="petTicketsVal">0</span></span>
         <span class="font-mono font-black text-[10.5px] sm:text-xs bg-[#241b0a] border border-[#eab308] text-[#fde047] px-1.5 py-0.5 rounded">🧩 <span id="petShardsVal">0</span></span>
-        <span id="petOwnedTag" class="font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#10b981] text-[#6ee7b7] px-1.5 py-0.5 rounded">0/90</span>
+        <span id="petOwnedTag" class="hud-desktop-only font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#10b981] text-[#6ee7b7] px-1.5 py-0.5 rounded">0/90</span>
         <button id="btnClosePet" class="xian-btn px-2 py-1 text-xs">✕</button>
       </div>
     </div>
@@ -1543,7 +1588,7 @@
           <!-- Group 2: Shard Exchange, 4-to-1 Synthesis & Duplicate Dismantle Controls -->
           <div class="grid grid-cols-3 gap-1.5 pt-1.5 border-t border-[#334155]">
             <button id="btnPetShardTicket" class="xian-btn py-1 text-[10px] sm:text-xs border-[#eab308] text-[#fde047]">🧩 20碎換1券</button>
-            <button id="btnSynthAllPets" class="xian-btn py-1 text-[10px] sm:text-xs border-[#f97316] text-[#fed7aa]">🔥 無可合成</button>
+            <button id="btnSynthAllPets" class="xian-btn py-1 text-[10px] sm:text-xs border-[#f97316] text-[#fed7aa]">⬆️ 無可升階</button>
             <button id="btnDismantleAllPets" class="xian-btn xian-btn-crimson py-1 text-[10px] sm:text-xs">♻️ 無重複</button>
           </div>
           <div id="petPullResultBox" class="bg-black/35 border border-[#334155] rounded-lg p-1.5 text-[10px] sm:text-[11px] text-[#94a3b8]">
@@ -1667,12 +1712,27 @@
   }
 
   // Fresh starter skills granted at Wave 1 (Run Lv.1) based on Permanent Realm & Sect (respects dynamic active cap 4..8!)
+  function pickRandomRogueActiveSkill(minTier, excludeMap = null, fallback = 'mortal_slash') {
+    const pool = Object.keys(SKILLS).filter(id => {
+      const s = SKILLS[id];
+      return s && s.type === 'active' && (s.minTier || 0) === minTier && !(excludeMap && excludeMap[id]);
+    });
+    return pool.length ? pool[Math.floor(Math.random() * pool.length)] : fallback;
+  }
+
   function getStarterSkillsForChar(ch) {
     if (!ch) return { mortal_slash: 1 };
     const tier = ch.realmTier || 0;
     const sect = ch.sectId ? SECTS[ch.sectId] : null;
     const sk = {};
     if (tier >= 2 && sect) {
+      if (ch.sectId === 'rogue') {
+        // 散修初始技能全隨機：依當前境界由全流派＋境界主動技能池各隨機抽取！
+        sk[pickRandomRogueActiveSkill(2, sk, sect.skills.zhuji)] = 1;
+        if (tier >= 3) sk[pickRandomRogueActiveSkill(3, sk, sect.skills.jiedan)] = 1;
+        if (tier >= 4) sk[pickRandomRogueActiveSkill(4, sk, sect.skills.yuanying)] = 1;
+        return sk;
+      }
       sk[sect.skills.zhuji] = 1;
       if (tier >= 3) sk[sect.skills.jiedan] = 1;
       if (tier >= 4) sk[sect.skills.yuanying] = 1;
@@ -2073,14 +2133,64 @@
   // =========================================================================
   // 4. DIABLO-STYLE RANDOM LOOT, IDENTIFICATION & SECT SET SYSTEM!
   // =========================================================================
+  const MAX_BAG_SLOTS = 500;
+  const MAX_ENHANCE_LV = 5;
+  function getItemDisplayName(item) {
+    if (!item) return '';
+    if (!item.identified) return `未鑑定${(RARITIES[item.rarity] || RARITIES.common).name}`;
+    const enh = Math.max(0, Math.min(MAX_ENHANCE_LV, Math.round(Number(item.enhance) || 0)));
+    return enh > 0 ? `${item.name} +${enh}` : item.name;
+  }
   const EQUIP_SLOTS = [
-    { id: 'weapon', name: '本命兵器', icon: '⚔️' },
-    { id: 'armor',  name: '護體法袍', icon: '🥋' },
-    { id: 'helm',   name: '道冠頭飾', icon: '👑' },
-    { id: 'boots',  name: '禦風法靴', icon: '🥾' },
-    { id: 'ring',   name: '儲物靈戒', icon: '💍' },
-    { id: 'amulet', name: '護身玉佩', icon: '🧿' },
+    { id: 'weapon', name: '本命兵器', icon: '⚔️', itemSlot: 'weapon' },
+    { id: 'armor',  name: '護體法袍', icon: '🥋', itemSlot: 'armor' },
+    { id: 'helm',   name: '道冠頭飾', icon: '👑', itemSlot: 'helm' },
+    { id: 'boots',  name: '禦風法靴', icon: '🥾', itemSlot: 'boots' },
+    { id: 'ring',   name: '靈戒・左', icon: '💍', itemSlot: 'ring' },
+    { id: 'ring2',  name: '靈戒・右', icon: '💍', itemSlot: 'ring', dupSlot: true },
+    { id: 'amulet', name: '護身玉佩', icon: '🧿', itemSlot: 'amulet' },
   ];
+  const ITEM_SLOTS = EQUIP_SLOTS.filter(s => !s.dupSlot);
+  function getItemSlotDef(slotId) { return EQUIP_SLOTS.find(s => s.id === slotId) || EQUIP_SLOTS[0]; }
+  function getItemSlotDisplayName(slotId) {
+    if (slotId === 'ring') return '儲物靈戒';
+    return getItemSlotDef(slotId).name;
+  }
+  function getItemSvgIcon(item, colorOverride = null) {
+    const rd = (item && RARITIES[item.rarity]) || RARITIES.common;
+    const c = colorOverride || rd.color;
+    const slot = item ? (item.slot || item.itemSlot || 'weapon') : 'weapon';
+    const sect = item ? (item.sectReq || '') : '';
+    const hi = 'rgba(255,255,255,0.74)';
+    const ink = '#0b1018';
+    let body = '';
+    if (slot === 'weapon') {
+      if (sect === 'blade') {
+        body = `<path d="M24 6C21 11 17 17 11 21L13 23C19 19 24 14 26 7Z" fill="${c}" stroke="${ink}" stroke-width="1.3"/><path d="M23 9C20 13 17 17 13 20" stroke="${hi}" stroke-width="1.1" fill="none"/><path d="M9 19L15 25" stroke="#fde047" stroke-width="2" stroke-linecap="round"/><path d="M11 22L6 27" stroke="#92400e" stroke-width="2.6" stroke-linecap="round"/><circle cx="5.5" cy="27.5" r="1.7" fill="#fde047"/>`;
+      } else if (sect === 'artifact') {
+        body = `<ellipse cx="16" cy="11" rx="8.5" ry="2.8" fill="${c}" stroke="${ink}" stroke-width="1.3"/><path d="M8.5 11.5C8 19 11 23 16 23C21 23 24 19 23.5 11.5Z" fill="${c}" stroke="${ink}" stroke-width="1.3"/><path d="M12 22.5L10.5 27M20 22.5L21.5 27M16 23V27" stroke="${c}" stroke-width="2" stroke-linecap="round"/><path d="M6.5 11C5 11 5 15 7.8 15M25.5 11C27 11 27 15 24.2 15" fill="none" stroke="#fde047" stroke-width="1.5"/><circle cx="16" cy="17" r="2.2" fill="${hi}" opacity="0.65"/>`;
+      } else if (sect === 'talisman') {
+        body = `<rect x="9" y="5" width="14" height="22" rx="2" fill="${c}" stroke="${ink}" stroke-width="1.4"/><rect x="7.5" y="4.5" width="17" height="3" rx="1.2" fill="#fde047" stroke="${ink}" stroke-width="1"/><rect x="7.5" y="24.5" width="17" height="3" rx="1.2" fill="#fde047" stroke="${ink}" stroke-width="1"/><path d="M16 10V22M12.5 13H19.5M13 18.5L16 15.5L19 18.5" stroke="${ink}" stroke-width="1.6" stroke-linecap="round" fill="none"/>`;
+      } else if (sect === 'spirit') {
+        body = `<circle cx="16" cy="11" r="4.2" fill="${c}" stroke="${ink}" stroke-width="1.3"/><circle cx="16" cy="20.5" r="6.8" fill="${c}" stroke="${ink}" stroke-width="1.3"/><path d="M14 6.8H18" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/><path d="M11.5 15.2H20.5" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/><path d="M13 18.5C13 16.8 14.5 16 16 16" stroke="${hi}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+      } else if (sect === 'ghost') {
+        body = `<path d="M10 5V27" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/><path d="M11 7H24L20.5 13L24 19H11Z" fill="${c}" stroke="${ink}" stroke-width="1.3"/><circle cx="16.5" cy="13" r="2.3" fill="${ink}"/><circle cx="16.5" cy="13" r="1" fill="${hi}"/>`;
+      } else {
+        body = `<path d="M25 5L22 13L13 22L10 19L19 10Z" fill="${c}" stroke="${ink}" stroke-width="1.3"/><path d="M23.5 6.5L12.5 17.5" stroke="${hi}" stroke-width="1.1"/><path d="M8.5 17L15 23.5" stroke="#fde047" stroke-width="2.3" stroke-linecap="round"/><path d="M11 21L6.5 25.5" stroke="#78350f" stroke-width="2.6" stroke-linecap="round"/><circle cx="5.5" cy="26.5" r="1.8" fill="#fde047"/>`;
+      }
+    } else if (slot === 'armor') {
+      body = `<path d="M11 6L6 10L8.5 15L11 13.5V26.5H21V13.5L23.5 15L26 10L21 6L16 11Z" fill="${c}" stroke="${ink}" stroke-width="1.3" stroke-linejoin="round"/><path d="M12.5 7.5L16 12L19.5 7.5" fill="none" stroke="#fde047" stroke-width="1.5"/><path d="M11 17.5H21" stroke="#fde047" stroke-width="2.2"/><path d="M16 17.5V25.5" stroke="${hi}" stroke-width="1.1" opacity="0.65"/>`;
+    } else if (slot === 'helm') {
+      body = `<path d="M6 22L8 11L12.5 15.5L16 8L19.5 15.5L24 11L26 22Z" fill="${c}" stroke="${ink}" stroke-width="1.3" stroke-linejoin="round"/><rect x="6.5" y="21.5" width="19" height="3.5" rx="1.2" fill="#fde047" stroke="${ink}" stroke-width="1.1"/><circle cx="16" cy="17.5" r="2.3" fill="${hi}" stroke="${ink}" stroke-width="1"/>`;
+    } else if (slot === 'boots') {
+      body = `<path d="M11 6H19V18L25.5 21C26.5 21.5 26.5 25.5 24.5 25.5H9.5V19.5L11 18Z" fill="${c}" stroke="${ink}" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.5 24H25.5" stroke="#fde047" stroke-width="2"/><path d="M11 10.5L6.5 8.5M11 13.5L6 12.5" stroke="${hi}" stroke-width="1.5" stroke-linecap="round"/>`;
+    } else if (slot === 'ring') {
+      body = `<circle cx="16" cy="18" r="8.2" fill="none" stroke="${c}" stroke-width="3.6"/><circle cx="16" cy="18" r="8.2" fill="none" stroke="${ink}" stroke-width="1"/><polygon points="16,4.5 21,9.5 16,13.5 11,9.5" fill="${hi}" stroke="${ink}" stroke-width="1.2"/><polygon points="16,6 19.5,9.5 16,12 12.5,9.5" fill="${c}"/>`;
+    } else {
+      body = `<path d="M16 4V8" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="15.5" r="8" fill="${c}" stroke="${ink}" stroke-width="1.4"/><circle cx="16" cy="15.5" r="3" fill="${ink}" stroke="#fde047" stroke-width="1.2"/><path d="M16 23.5V28M13.5 24.5L12 28M18.5 24.5L20 28" stroke="#ef4444" stroke-width="1.4" stroke-linecap="round"/>`;
+    }
+    return `<svg viewBox="0 0 32 32" aria-hidden="true">${body}</svg>`;
+  }
 
   const RARITIES = {
     common:    { id:'common',    name:'凡品',   color:'#cbd5e1', css:'rar-common',    affixMin:0, affixMax:0, mult:1.0,  needId:false, idBase:0,   sellBase:18,  beam:null },
@@ -2376,7 +2486,7 @@
     // Pick slot
     let slot = forcedSlot || (rarity === 'set'
       ? SET_SLOTS[Math.floor(Math.random() * SET_SLOTS.length)]
-      : EQUIP_SLOTS[Math.floor(Math.random() * EQUIP_SLOTS.length)].id);
+      : ITEM_SLOTS[Math.floor(Math.random() * ITEM_SLOTS.length)].id);
 
     // Pre-30 Universal Legendary vs Lv.20+ Sect-Specific Legendary!
     // < Lv.20: 100% Universal Pre-30 Legendary (0% Sect Legendaries, 0% Green Sets)
@@ -2414,7 +2524,7 @@
 
     // Determine item name & icon
     const tierIdx = Math.min(3, Math.floor(lv / 26));
-    let name = '', icon = EQUIP_SLOTS.find(s => s.id === slot).icon;
+    let name = '', icon = getItemSlotDef(slot).icon;
     if (pre30Tpl) {
       name = pre30Tpl.name;
       icon = pre30Tpl.icon;
@@ -3173,6 +3283,7 @@
       if (!s || typeof s !== 'object' || !CORE_MAP[s.id]) return null;
       return { id: s.id, tier: Math.max(1, Math.min(MAX_CORE_TIER, Math.round(Number(s.tier) || 1))) };
     });
+    it.enhance = Math.max(0, Math.min(MAX_ENHANCE_LV, Math.round(Number(it.enhance) || 0)));
     return it;
   }
 
@@ -3390,13 +3501,14 @@
       clearedTrials: [],      // 已通關的 6 大破境試煉副本 ID
       tokens: {},             // 永久破境信物（不可出售、不可丟棄！）{ [tokenId]: true }
       alchemy: {},
-      equipped: { weapon: null, armor: null, helm: null, boots: null, ring: null, amulet: null },
+      equipped: { weapon: null, armor: null, helm: null, boots: null, ring: null, ring2: null, amulet: null },
       bag: [],
       cores: {},              // { [coreId]: [t1Qty, t2Qty, t3Qty] }
       petTickets: 0,          // 靈寵召靈券 (0.01% monster drop!)
       petShards: 0,           // 靈寵碎片（重複靈寵分解獲得，可兌換靈寵或召靈券）
       dispellPills: 0,        // 散藥丹（散去煉丹藥力並全額返還靈石，0.01% monster drop!）
       marrowPills: 0,         // 洗髓丹（洗髓重置靈根配點，0.01% monster drop!）
+      meteorIron: 0,          // 天外隕鐵（強化裝備，掉率與魔核相同！）
       pets: {},               // { [petId]: pullCount }
       equippedPet: null,      // active petId (auto-loots & grants % buffs!)
       treasures: {},          // { [treasureId]: 1 } (唯一法寶，不再疊加精煉)
@@ -3418,7 +3530,7 @@
     delete ch.skills; // Run-drafted skills are strictly ephemeral per stage run!
     const normEq = { ...def.equipped, ...(p.equipped || {}) };
     for (const sl of EQUIP_SLOTS) if (normEq[sl.id]) normEq[sl.id] = normalizeItemSockets(normEq[sl.id]);
-    const normBag = Array.isArray(p.bag) ? p.bag.slice(0, 60).map(it => normalizeItemSockets(it)) : [];
+    const normBag = Array.isArray(p.bag) ? p.bag.slice(0, MAX_BAG_SLOTS).map(it => normalizeItemSockets(it)) : [];
     const normCores = {};
     if (p.cores && typeof p.cores === 'object') {
       for (const [cid, arr] of Object.entries(p.cores)) {
@@ -3477,6 +3589,7 @@
       petShards: Math.max(0, Math.round(Number(p.petShards) || 0)),
       dispellPills: Math.max(0, Math.round(Number(p.dispellPills) || 0)),
       marrowPills: Math.max(0, Math.round(Number(p.marrowPills) || 0)),
+      meteorIron: Math.max(0, Math.round(Number(p.meteorIron) || 0)),
       pets: normPets,
       equippedPet: eqPet,
       treasures: normTreasures,
@@ -6513,7 +6626,7 @@
       time: 0, kills: 0, stonesEarned: 0, stonesCommitted: 0,
       wave: 1, maxWaves: maxW, waveTimer: waveDur, waveDuration: waveDur,
       bossSpawned: false, stageCleared: false, postBossTimer: 0, endOpened: false,
-      lootedThisRun: [], treasuresThisRun: [], coresThisRun: [], ticketsThisRun: 0, dispellPillsThisRun: 0, marrowPillsThisRun: 0, player: p,
+      lootedThisRun: [], treasuresThisRun: [], coresThisRun: [], ticketsThisRun: 0, dispellPillsThisRun: 0, marrowPillsThisRun: 0, ironThisRun: 0, autoPickNextType: 'active', player: p,
       petUnit: { x: 26, y: 12, dir: 1 },
       nemesisEnabled: !trialObj && Math.random() < NEMESIS_STAGE_CHANCE,
       nemesisWave: 6 + Math.floor(Math.random() * 13),
@@ -6732,7 +6845,7 @@
         state.pickups.push({ kind: 'loot', item, x: e.x, y: e.y });
         if (item.rarity === 'legendary') {
           sfx.loot(true);
-          showZoneToast('✨ 絕世掉寶！上古暗金光柱降臨！', `未鑑定 Lv.${item.ilvl}【${EQUIP_SLOTS.find(s=>s.id===item.slot).name}】，快去拾取！`);
+          showZoneToast('✨ 絕世掉寶！上古暗金光柱降臨！', `未鑑定 Lv.${item.ilvl}【${getItemSlotDisplayName(item.slot)}】，快去拾取！`);
         }
       }
     }
@@ -6748,6 +6861,12 @@
         sfx.loot(false);
         showZoneToast(`💠 魔核掉落！【${cDef.name}】`, `鑲嵌部位：${SLOT_SHORT_MAP[cDef.slot]}（${formatCoreTierDesc(cDef, 1, true)}）`);
       }
+    }
+    // Meteoric Iron (隕鐵) Drop: EXACT same drop rate as Monster Core (coreDropChance)!
+    if (coreDropChance > 0 && Math.random() < coreDropChance) {
+      state.pickups.push({ kind: 'meteor_iron', x: e.x + 14, y: e.y + 10 });
+      sfx.loot(true);
+      showZoneToast('☄️ 奇材掉落！【天外隕鐵】現世！', '拾取後可於「儲物袋」強化裝備（隨機現有屬性 +30%，最高 +5）！');
     }
 
     if (e.isBoss) {
@@ -7990,8 +8109,9 @@
       if (isAuto) {
         sfx.gem();
         const tag = curLv === 0 ? '新習' : `Lv.${nxt}`;
-        addFloatText(p.x, p.y - 44, `🤖 自動推薦：${sk.icon}${sk.name} ${tag}`, '#fde047', 13, true);
-        showZoneToast(`🤖 自動選取推薦功法【${sk.icon} ${sk.name} ${tag}】`, sk.desc);
+        const typeLbl = sk.type === 'active' ? '主動' : '被動';
+        addFloatText(p.x, p.y - 44, `🤖 [${typeLbl}] ${sk.icon}${sk.name} ${tag}`, sk.type === 'active' ? '#fde047' : '#7dd3fc', 13, true);
+        showZoneToast(`🤖 自動選取${typeLbl}功法【${sk.icon} ${sk.name} ${tag}】`, sk.desc);
       }
       return true;
     } else {
@@ -8009,9 +8129,21 @@
     if (!state || !state.player) return null;
     const p = state.player;
     const choices = (existingChoices && existingChoices.length) ? existingChoices : rollLevelUpChoices(p);
-    const bestIdx = pickBestLevelUpChoiceIndex(choices, p);
+    // Strict alternating order: Active -> Passive -> Active -> Passive (falls back cleanly when one type is full/maxed!)
+    const wantType = state.autoPickNextType || 'active';
+    let bestIdx = -1, bestScore = -Infinity;
+    for (let i = 0; i < choices.length; i++) {
+      const c = choices[i];
+      if (!c || c.kind !== 'skill' || !SKILLS[c.id] || SKILLS[c.id].type !== wantType) continue;
+      const sc = scoreRecommendedChoice(c, p);
+      if (sc > -500 && sc > bestScore) { bestScore = sc; bestIdx = i; }
+    }
+    if (bestIdx < 0) bestIdx = pickBestLevelUpChoiceIndex(choices, p);
     const picked = choices[bestIdx] || choices[0];
     applyLevelUpChoice(picked, p, true);
+    if (picked && picked.kind === 'skill' && SKILLS[picked.id]) {
+      state.autoPickNextType = SKILLS[picked.id].type === 'active' ? 'passive' : 'active';
+    }
     return picked;
   }
 
@@ -8134,8 +8266,11 @@
           ${compact ? '' : `<p class="text-xs leading-relaxed text-[#cbd5e1]">${s.desc}</p>`}
           <div class="rounded px-2 py-1 border border-[#eab308] bg-[#292110] ${compact ? 'text-[10px] leading-snug' : 'text-[11px]'} text-[#fef3c7]"><b class="text-[#fde047]">${s.traitIcon} ${s.traitName}：</b>${s.traitDesc}</div>
           <div class="space-y-1 ${compact ? 'text-[10px]' : 'text-[11px]'}">
-            <div class="bg-[#0f1622] rounded px-2 py-1 border border-[#334155] flex justify-between gap-1 flex-wrap items-center"><span class="inline-flex items-center gap-1"><b class="text-[#5eead4]">築基：</b>${sk1.icon}${sk1.name} ${renderSkillDmgBadge(sk1, true)}</span><span>${skillScopeTxt}</span></div>
-            <div class="bg-[#0f1622] rounded px-2 py-1 border border-[#334155] flex justify-between gap-1 flex-wrap items-center"><span class="inline-flex items-center gap-1"><b class="text-[#fde047]">結丹：</b>${sk2.icon}${sk2.name} ${renderSkillDmgBadge(sk2, true)}</span><span class="inline-flex items-center gap-1"><b class="text-[#e879f9]">元嬰：</b>${sk3.icon}${sk3.name} ${renderSkillDmgBadge(sk3, true)}</span></div>
+            ${s.id === 'rogue'
+              ? `<div class="bg-[#0f1622] rounded px-2 py-1 border border-[#334155] flex justify-between gap-1 flex-wrap items-center"><span class="inline-flex items-center gap-1"><b class="text-[#5eead4]">初始神通：</b>🎲 每場全流派隨機抽取</span><span>${skillScopeTxt}</span></div>
+                 <div class="bg-[#0f1622] rounded px-2 py-1 border border-[#334155] flex justify-between gap-1 flex-wrap items-center"><span class="inline-flex items-center gap-1"><b class="text-[#fde047]">結丹：</b>🎲 隨機結丹神通</span><span class="inline-flex items-center gap-1"><b class="text-[#e879f9]">元嬰：</b>🎲 隨機元嬰神通</span></div>`
+              : `<div class="bg-[#0f1622] rounded px-2 py-1 border border-[#334155] flex justify-between gap-1 flex-wrap items-center"><span class="inline-flex items-center gap-1"><b class="text-[#5eead4]">築基：</b>${sk1.icon}${sk1.name} ${renderSkillDmgBadge(sk1, true)}</span><span>${skillScopeTxt}</span></div>
+                 <div class="bg-[#0f1622] rounded px-2 py-1 border border-[#334155] flex justify-between gap-1 flex-wrap items-center"><span class="inline-flex items-center gap-1"><b class="text-[#fde047]">結丹：</b>${sk2.icon}${sk2.name} ${renderSkillDmgBadge(sk2, true)}</span><span class="inline-flex items-center gap-1"><b class="text-[#e879f9]">元嬰：</b>${sk3.icon}${sk3.name} ${renderSkillDmgBadge(sk3, true)}</span></div>`}
             <div class="bg-[#0e2117] rounded px-2 py-1 border border-[#166534] text-[#86efac] ${compact ? 'truncate' : ''}"><b>🟢 ${s.setName}：</b>${s.set4Desc}</div>
           </div>
         </div>`;
@@ -8313,7 +8448,7 @@
 
     if (tier === 2 && sectId) {
       // Welcome gift: 1 Unidentified Rare sect weapon into bag!
-      if (saveData.bag.length < 60) {
+      if (saveData.bag.length < MAX_BAG_SLOTS) {
         saveData.bag.push(generateItem(30, 'rare', sectId, 'weapon'));
       }
     }
@@ -8325,15 +8460,24 @@
       }
       if (tier === 2 && sectId) {
         const s = SECTS[sectId];
-        grantBreakthroughActiveSkill(p, s.skills.zhuji);
+        const sid2 = sectId === 'rogue' ? pickRandomRogueActiveSkill(2, p.skills, s.skills.zhuji) : s.skills.zhuji;
+        grantBreakthroughActiveSkill(p, sid2);
         if (sectId === 'artifact') { p.aegisReady = true; p.aegisCd = 0; }
       }
       if (tier === 3) {
-        if (p.sectId) { const s = SECTS[p.sectId]; grantBreakthroughActiveSkill(p, s.skills.jiedan); }
+        if (p.sectId) {
+          const s = SECTS[p.sectId];
+          const sid3 = p.sectId === 'rogue' ? pickRandomRogueActiveSkill(3, p.skills, s.skills.jiedan) : s.skills.jiedan;
+          grantBreakthroughActiveSkill(p, sid3);
+        }
         p.jindanPulseCd = 3.0;
       }
       if (tier === 4) {
-        if (p.sectId) { const s = SECTS[p.sectId]; grantBreakthroughActiveSkill(p, s.skills.yuanying); }
+        if (p.sectId) {
+          const s = SECTS[p.sectId];
+          const sid4 = p.sectId === 'rogue' ? pickRandomRogueActiveSkill(4, p.skills, s.skills.yuanying) : s.skills.yuanying;
+          grantBreakthroughActiveSkill(p, sid4);
+        }
         p.nascentCheatReady = true; p.nascentFireCd = 1.5;
       }
       recalcStats(); p.hp = p.maxHp; p.invuln = 2.2; p.beamTimer = 2.2; state.shake = 12;
@@ -8726,7 +8870,7 @@
           icon:'🎁', title:'黑市未鑑定盲盒', cost:cGear, tagCol:'#ca8a04',
           desc:'當場入手 1 件高階未鑑定裝備（採用小王品質權重，直接收入儲物袋）！',
           apply: () => {
-            if (saveData.bag.length >= 60) { showZoneToast('⚠️ 儲物袋已滿 (60/60)', '請先清理儲物袋！'); return false; }
+            if (saveData.bag.length >= MAX_BAG_SLOTS) { showZoneToast(`⚠️ 儲物袋已滿 (${MAX_BAG_SLOTS}/${MAX_BAG_SLOTS})`, '請先清理儲物袋！'); return false; }
             if (!spendCombatStones(cGear)) return false;
             const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stg.id, p.level), null, null, { playerLv: p.level, stageId: stg.id });
             saveData.bag.push(item); state.lootedThisRun.push(item); writeSave(); sfx.loot(true);
@@ -9009,14 +9153,14 @@
       let sc = -1;
       if (pk.kind === 'treasure') sc = 25000 - d;
       else if (pk.kind === 'magnet') sc = 15000 - d;
-      else if (pk.kind === 'loot' || pk.kind === 'core' || pk.kind === 'ticket' || pk.kind === 'pet_ticket' || pk.kind === 'dispell_pill' || pk.kind === 'marrow_pill' || pk.kind === 'trial_token') sc = 13000 - d;
+      else if (pk.kind === 'loot' || pk.kind === 'core' || pk.kind === 'meteor_iron' || pk.kind === 'ticket' || pk.kind === 'pet_ticket' || pk.kind === 'dispell_pill' || pk.kind === 'marrow_pill' || pk.kind === 'trial_token') sc = 13000 - d;
       else if (pk.kind === 'potion' && p.hp < p.maxHp * 0.68 && d < 460) sc = 4500 - d;
       else if (pk.kind === 'exp' && !majorE && d < 320 && close <= 1) sc = 600 - d;
       if (sc > bestSc) { bestSc = sc; bestPk = pk; }
     }
     if (bestPk) {
       const dx = bestPk.x - p.x, dy = bestPk.y - p.y, d = Math.hypot(dx, dy) || 1;
-      const pull = (bestPk.kind === 'loot' || bestPk.kind === 'core' || bestPk.kind === 'ticket' || bestPk.kind === 'pet_ticket' || bestPk.kind === 'dispell_pill' || bestPk.kind === 'marrow_pill' || bestPk.kind === 'trial_token' || bestPk.kind === 'magnet' || bestPk.kind === 'treasure') ? 4.4 : 1.6;
+      const pull = (bestPk.kind === 'loot' || bestPk.kind === 'core' || bestPk.kind === 'meteor_iron' || bestPk.kind === 'ticket' || bestPk.kind === 'pet_ticket' || bestPk.kind === 'dispell_pill' || bestPk.kind === 'marrow_pill' || bestPk.kind === 'trial_token' || bestPk.kind === 'magnet' || bestPk.kind === 'treasure') ? 4.4 : 1.6;
       ax += (dx / d) * pull; ay += (dy / d) * pull;
     } else if (state.activeEvent && (state.activeEvent.kind === 'spring' || ((state.activeEvent.kind === 'chest' || state.activeEvent.kind === 'altar' || state.activeEvent.kind === 'merchant') && !state.activeEvent.opened))) {
       const ev = state.activeEvent;
@@ -9594,6 +9738,12 @@
         writeSave(); sfx.loot(true);
         addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}💊 洗髓丹 +1`, '#38bdf8', 15, true);
         updateHud(1);
+      } else if (pk.kind === 'meteor_iron') {
+        saveData.meteorIron = (saveData.meteorIron || 0) + 1;
+        state.ironThisRun = (state.ironThisRun || 0) + 1;
+        writeSave(); sfx.loot(true);
+        addFloatText(fx, fy - 36, `${byPet ? '🐾' : ''}☄️ 天外隕鐵 +1`, '#fb923c', 15, true);
+        updateHud(1);
       } else if (pk.kind === 'treasure') {
         const tid = pk.treasureId, tr = TREASURE_MAP[tid];
         if (tr) {
@@ -9624,7 +9774,7 @@
         }
       } else if (pk.kind === 'loot') {
         const it = pk.item, rd = RARITIES[it.rarity];
-        if (saveData.bag.length < 60) {
+        if (saveData.bag.length < MAX_BAG_SLOTS) {
           saveData.bag.push(it); state.lootedThisRun.push(it); writeSave(); sfx.loot(it.rarity === 'set' || it.rarity === 'legendary');
           addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}${it.icon} ${it.identified ? it.name : `未鑑定${rd.name}`}`, rd.color, 15, true);
         } else {
@@ -9640,7 +9790,7 @@
       const pu = state.petUnit, ptDef = PET_TIERS[activePet.tier] || PET_TIERS[1];
       const petSpd = p.speed; // 固定與主角相同移速
       const maxSearch = ptDef.lootRad * (state.stageCleared ? 1.8 : 1);
-      const prio = { trial_token: 8, treasure: 7, pet_ticket: 6, dispell_pill: 6, marrow_pill: 6, core: 5, loot: 4, magnet: 3, potion: 2, exp: 1 };
+      const prio = { trial_token: 8, treasure: 7, pet_ticket: 6, dispell_pill: 6, marrow_pill: 6, meteor_iron: 5, core: 5, loot: 4, magnet: 3, potion: 2, exp: 1 };
       let bestIdx = -1, bestPri = -1, bestD = Infinity;
       for (let i = 0; i < state.pickups.length; i++) {
         const pk = state.pickups[i];
@@ -10209,6 +10359,19 @@
         ctx.strokeStyle = isDisp ? '#2dd4bf' : '#38bdf8'; ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.roundRect(pk.x - lw / 2, pk.y - 30 + bob, lw, 17, 4); ctx.fill(); ctx.stroke();
         ctx.fillStyle = isDisp ? '#99f6e4' : '#bae6fd'; ctx.fillText(lbl, pk.x, pk.y - 18 + bob);
+      } else if (pk.kind === 'meteor_iron') {
+        const h = 190;
+        const gr = ctx.createLinearGradient(pk.x, pk.y, pk.x, pk.y - h);
+        gr.addColorStop(0, 'rgba(251,146,60,0.92)'); gr.addColorStop(0.5, 'rgba(253,224,71,0.42)'); gr.addColorStop(1, 'rgba(251,146,60,0)');
+        ctx.fillStyle = gr; ctx.fillRect(pk.x - 13, pk.y - h, 26, h);
+        ctx.fillStyle = 'rgba(255,247,237,0.82)'; ctx.fillRect(pk.x - 2.5, pk.y - h * 0.82, 5, h * 0.82);
+        ctx.font = '20px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('☄️', pk.x, pk.y + 6 + bob);
+        const lbl = '☄️ 天外隕鐵';
+        ctx.font = `900 10.5px ${CALLIG_FONT}`;
+        const lw = ctx.measureText(lbl).width + 12;
+        ctx.fillStyle = 'rgba(44,20,8,0.94)'; ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect(pk.x - lw / 2, pk.y - 30 + bob, lw, 17, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fed7aa'; ctx.fillText(lbl, pk.x, pk.y - 18 + bob);
       } else if (pk.kind === 'loot') {
         const it = pk.item, rd = RARITIES[it.rarity];
         if (rd.beam) {
@@ -10702,6 +10865,7 @@
         else if (pk.kind === 'pet_ticket') { color = '#f472b6'; icon = '🎟️'; prio = 7; pulse = true; }
         else if (pk.kind === 'dispell_pill') { color = '#2dd4bf'; icon = '🧪'; prio = 7; pulse = true; }
         else if (pk.kind === 'marrow_pill') { color = '#38bdf8'; icon = '💊'; prio = 7; pulse = true; }
+        else if (pk.kind === 'meteor_iron') { color = '#fb923c'; icon = '☄️'; prio = 7; pulse = true; }
         else if (pk.kind === 'magnet') { color = '#38bdf8'; icon = '🧲'; prio = 4; }
         const dx = sx - cx, dy = sy - cy, dist = Math.hypot(pk.x - p.x, pk.y - p.y);
         arrows.push({ sx, sy, dx, dy, dist, color, icon, prio, pulse });
@@ -10759,6 +10923,7 @@
   function closeAllModals(runPending = true) {
     ['stageOverlay','bagOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','compareOverlay'].forEach(id => document.getElementById(id).classList.add('hidden'));
     pendingDowngradeUid = null;
+    pendingDowngradeSlot = null;
     socketPickerCtx = null;
     compareBagUid = null;
     activeModal = null;
@@ -10771,7 +10936,7 @@
     document.getElementById('titleCurChar').textContent = `${s ? s.name + '・' : ''}${r.short} Lv.${ch.level}`;
     document.getElementById('titleStageProg').textContent = `${saveData.unlockedStage} / ${STAGES.length}`;
     const trOwned = Object.keys(saveData.treasures || {}).filter(id => saveData.treasures[id] > 0 && TREASURE_MAP[id]).length;
-    document.getElementById('titleEqProg').textContent = `${Object.values(saveData.equipped).filter(Boolean).length}/6 · ${trOwned}/${TREASURES.length}`;
+    document.getElementById('titleEqProg').textContent = `${Object.values(saveData.equipped).filter(Boolean).length}/${EQUIP_SLOTS.length} · ${trOwned}/${TREASURES.length}`;
     document.getElementById('titleStones').textContent = `${saveData.stones.toLocaleString()} 💎`;
   }
 
@@ -10808,7 +10973,7 @@
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 pt-1 text-center">
         <div class="bg-[#0e1520] rounded p-1.5 border border-[#334155]"><div class="text-[10px] text-[#94a3b8]">解鎖／通關秘境</div><div class="font-mono font-black text-[#5eead4]">${saveData.unlockedStage} / ${STAGES.length}（破${saveData.clearedStages.length}）</div></div>
         <div class="bg-[#0e1520] rounded p-1.5 border border-[#334155]"><div class="text-[10px] text-[#94a3b8]">持有靈石</div><div class="font-mono font-black text-[#5eead4]">${saveData.stones.toLocaleString()} 💎</div></div>
-        <div class="bg-[#0e1520] rounded p-1.5 border border-[#334155]"><div class="text-[10px] text-[#94a3b8]">裝備／儲物袋</div><div class="font-mono font-black text-[#fde047]">${eqCnt}/6 · ${saveData.bag.length}/60</div></div>
+        <div class="bg-[#0e1520] rounded p-1.5 border border-[#334155]"><div class="text-[10px] text-[#94a3b8]">裝備／儲物袋</div><div class="font-mono font-black text-[#fde047]">${eqCnt}/${EQUIP_SLOTS.length} · ${saveData.bag.length}/${MAX_BAG_SLOTS}</div></div>
         <div class="bg-[#0e1520] rounded p-1.5 border border-[#334155]"><div class="text-[10px] text-[#94a3b8]">法寶／靈寵</div><div class="font-mono font-black text-[#e879f9]">${trOwned}/${TREASURES.length} · ${petCnt}/${PETS.length}</div></div>
       </div>`;
     document.getElementById('saveCodeBox').value = encodeSaveCode(saveData);
@@ -10827,17 +10992,19 @@
   let alchemyMobPage = 0, pauseMobPage = 0, saveMobTab = 'quick';
   let coreMobTab = 'owned', coreMode = 'owned', coreSlotFilter = 'all', coreSectFilter = 'all', corePage = 0, selectedCoreId = null;
   let petMobTab = 'owned', petMode = 'owned', petTierFilter = 0, petPage = 0, lastPetPulls = [];
-  let socketPickerCtx = null, socketPickerPage = 0, compareBagUid = null;
+  let socketPickerCtx = null, socketPickerPage = 0, compareBagUid = null, compareTargetSlot = null;
 
   function closeCompareModal() {
     compareBagUid = null;
+    compareTargetSlot = null;
     document.getElementById('compareOverlay').classList.add('hidden');
   }
 
-  function openCompareModal(bagUid) {
+  function openCompareModal(bagUid, targetSlot = null) {
     const cand = saveData.bag.find(x => x.uid === bagUid && x.identified);
     if (!cand) { showZoneToast('⚠️ 須先鑑定裝備', '請先花費靈石鑑定裝備後再進行並列比較！'); return; }
     compareBagUid = bagUid;
+    compareTargetSlot = (cand.slot === 'ring' && (targetSlot === 'ring' || targetSlot === 'ring2')) ? targetSlot : null;
     renderCompareModal();
     document.getElementById('compareOverlay').classList.remove('hidden');
   }
@@ -10847,20 +11014,28 @@
     const cand = saveData.bag.find(x => x.uid === compareBagUid);
     if (!cand || !cand.identified) { closeCompareModal(); return; }
     const ch = (scene === 'combat' && state) ? state.player : saveData.char;
-    const eq = saveData.equipped[cand.slot] || null;
+    const eqSlot = getTargetEquipSlotForItem(cand, ch, compareTargetSlot);
+    const eq = saveData.equipped[eqSlot] || null;
     const mob = isMobUI(), shortM = isShortMob();
-    const slName = EQUIP_SLOTS.find(s => s.id === cand.slot).name;
+    const slName = cand.slot === 'ring' ? getItemSlotDef(eqSlot).name : getItemSlotDisplayName(cand.slot);
     document.getElementById('cmpModalTitle').textContent = `⚖️ ${slName}・並列比較`;
 
-    // Cycle buttons if multiple identified bag items exist for this slot
     const sameSlotList = saveData.bag.filter(x => x.slot === cand.slot && x.identified);
     const curIdx = sameSlotList.findIndex(x => x.uid === cand.uid);
     const cyc = document.getElementById('cmpCycleBtns');
+    const ringToggleHtml = cand.slot === 'ring'
+      ? `<button id="btnCmpRingL" class="xian-btn ${eqSlot === 'ring' ? 'xian-btn-gold' : ''} px-1.5 py-0.5 text-[10px]">左戒</button><button id="btnCmpRingR" class="xian-btn ${eqSlot === 'ring2' ? 'xian-btn-gold' : ''} px-1.5 py-0.5 text-[10px]">右戒</button>`
+      : '';
+    const listCycHtml = sameSlotList.length > 1
+      ? `<button id="btnCmpPrev" class="xian-btn px-1.5 py-0.5 text-[10px]">◀</button><span class="font-mono text-[10px] text-[#fef3c7]">${curIdx + 1}/${sameSlotList.length}</span><button id="btnCmpNext" class="xian-btn px-1.5 py-0.5 text-[10px]">▶</button>`
+      : '';
+    cyc.innerHTML = ringToggleHtml + listCycHtml;
+    const bRL = cyc.querySelector('#btnCmpRingL'); if (bRL) bRL.onclick = () => { compareTargetSlot = 'ring'; renderCompareModal(); };
+    const bRR = cyc.querySelector('#btnCmpRingR'); if (bRR) bRR.onclick = () => { compareTargetSlot = 'ring2'; renderCompareModal(); };
     if (sameSlotList.length > 1) {
-      cyc.innerHTML = `<button id="btnCmpPrev" class="xian-btn px-1.5 py-0.5 text-[10px]">◀</button><span class="font-mono text-[10px] text-[#fef3c7]">${curIdx + 1}/${sameSlotList.length}</span><button id="btnCmpNext" class="xian-btn px-1.5 py-0.5 text-[10px]">▶</button>`;
       cyc.querySelector('#btnCmpPrev').onclick = () => { compareBagUid = sameSlotList[(curIdx - 1 + sameSlotList.length) % sameSlotList.length].uid; renderCompareModal(); };
       cyc.querySelector('#btnCmpNext').onclick = () => { compareBagUid = sameSlotList[(curIdx + 1) % sameSlotList.length].uid; renderCompareModal(); };
-    } else cyc.innerHTML = '';
+    }
 
     const buildCard = (it, tag, isLeft) => {
       if (!it) {
@@ -10883,7 +11058,7 @@
             <span class="font-black px-1 py-0.5 rounded bg-black/40 ${isLeft ? 'text-[#cbd5e1]' : 'text-[#fde047]'}">${tag}</span>
             <span class="font-mono font-bold text-[#cbd5e1]">Lv.${it.ilvl}</span>
           </div>
-          <div class="font-black text-[11px] sm:text-xs truncate" style="color:${rd.color}">${it.icon} ${it.name}</div>
+          <div class="font-black text-[11px] sm:text-xs truncate" style="color:${rd.color}">${it.icon} ${getItemDisplayName(it)}</div>
           <div class="flex items-center justify-between gap-1 text-[9.5px] text-[#94a3b8]">
             <span style="color:${rd.color}" class="font-bold">${rd.name}</span>
             <span class="text-[#7dd3fc] font-black">${skTxt}</span>
@@ -10920,9 +11095,9 @@
       <button id="btnCmpEquip" class="xian-btn ${cmp.downgrade.isDowngrade ? 'xian-btn-gold' : 'xian-btn-jade'} py-1.5 sm:py-2 text-xs" ${chk.ok ? '' : 'disabled'}>${chk.ok ? (cmp.downgrade.isDowngrade ? '⚠️ 換上（較低階）' : '⚔️ 換上此裝備') : chk.reason}</button>`;
     act.querySelector('#btnCmpCancel').onclick = closeCompareModal;
     act.querySelector('#btnCmpEquip').onclick = () => {
-      const uid = cand.uid;
+      const uid = cand.uid, tSlot = eqSlot;
       closeCompareModal();
-      equipBagItem(uid);
+      equipBagItem(uid, false, tSlot);
     };
   }
 
@@ -11403,13 +11578,61 @@
     renderBagModal(); updateHud(1);
   }
 
+  function enhanceItem(item) {
+    if (!item || !item.identified) return false;
+    normalizeItemSockets(item);
+    const curEnh = item.enhance || 0;
+    if (curEnh >= MAX_ENHANCE_LV) {
+      sfx.hurt();
+      showZoneToast(`☄️ 已達強化上限 (+${MAX_ENHANCE_LV})`, `【${getItemDisplayName(item)}】已淬煉至極致！`);
+      return false;
+    }
+    const haveIron = saveData.meteorIron || 0;
+    if (haveIron < 1) {
+      sfx.hurt();
+      showZoneToast('☄️ 天外隕鐵不足！', '強化裝備需消耗 1 塊【天外隕鐵】（擊殺秘境妖獸與首領有機緣掉落）！');
+      return false;
+    }
+    const entries = [];
+    for (const [k, v] of Object.entries(item.baseStats || {})) {
+      if (typeof v === 'number' && v > 0) entries.push({ src: 'base', key: k, val: v });
+    }
+    (item.affixes || []).forEach((a, idx) => {
+      if (a && typeof a.val === 'number' && a.val > 0) entries.push({ src: 'affix', idx, key: a.key, val: a.val });
+    });
+    if (!entries.length) {
+      sfx.hurt();
+      showZoneToast('⚠️ 無法強化此裝備', '此裝備目前沒有可強化的數值詞綴！');
+      return false;
+    }
+    const pick = entries[Math.floor(Math.random() * entries.length)];
+    const isFlat = ['hpFlat', 'armor', 'regen'].includes(pick.key);
+    const oldVal = pick.val;
+    const newVal = isFlat
+      ? Math.max(oldVal + 1, Math.round(oldVal * 1.30))
+      : Math.max(Math.round(oldVal * 100) + 1, Math.round(oldVal * 1.30 * 100)) / 100;
+    if (pick.src === 'base') item.baseStats[pick.key] = newVal;
+    else item.affixes[pick.idx].val = newVal;
+    saveData.meteorIron = haveIron - 1;
+    item.enhance = curEnh + 1;
+    if (state) recalcStats();
+    writeSave(true); sfx.breakthrough();
+    const def = AFFIX_POOL.find(a => a.key === pick.key);
+    const lbl = def ? def.label : (STAT_SHORT_LABELS[pick.key] || pick.key);
+    const oldTxt = def ? def.fmt(oldVal) : `+${oldVal}`;
+    const newTxt = def ? def.fmt(newVal) : `+${newVal}`;
+    showZoneToast(`☄️ 強化成功！【${getItemDisplayName(item)}】`, `${lbl} 隨機淬煉 +30%（${oldTxt} → ${newTxt}）`);
+    renderBagModal(); updateHud(1);
+    return true;
+  }
+
   const RARITY_RANK = { common: 0, magic: 1, rare: 2, set: 3, legendary: 4 };
   const STAT_SHORT_LABELS = {
     atkPct:'全傷', meleePct:'近戰', magicPct:'法術', rangedPct:'飛劍', hpFlat:'氣血', hpPct:'血量%',
     armor:'防禦', dmgReduce:'減傷', cdr:'冷卻', speedPct:'移速', critRate:'暴率', critMult:'暴傷',
     dodge:'閃避', regen:'回血', aoePct:'範圍', bossPct:'王傷', stonePct:'靈石', dropPct:'掉寶', expPct:'修為',
   };
-  let pendingDowngradeUid = null;
+  let pendingDowngradeUid = null, pendingDowngradeSlot = null;
 
   function formatSocketPips(item) {
     if (!item) return '';
@@ -11433,7 +11656,7 @@
     if (!item || !item.identified) return 0;
     const rank = RARITY_RANK[item.rarity] || 0;
     const m = getItemStatMap(item);
-    let sc = item.ilvl * (1 + rank * 0.35) + (item.legPower ? 35 : item.pre30 ? 18 : 0) + (item.setId ? 25 : 0) + (item.sockets || 0) * 14;
+    let sc = item.ilvl * (1 + rank * 0.35) + (item.legPower ? 35 : item.pre30 ? 18 : 0) + (item.setId ? 25 : 0) + (item.sockets || 0) * 14 + (item.enhance || 0) * 8;
     for (const [k, v] of Object.entries(m)) {
       sc += ['hpFlat','armor','regen'].includes(k) ? v * 0.25 : v * 120;
     }
@@ -11479,10 +11702,22 @@
     return (a.ilvl || 0) - (b.ilvl || 0);
   }
 
+  function getTargetEquipSlotForItem(item, ch = null, preferredSlot = null) {
+    if (!item) return null;
+    if (item.slot !== 'ring') return item.slot;
+    if (preferredSlot === 'ring' || preferredSlot === 'ring2') return preferredSlot;
+    if (!saveData.equipped.ring) return 'ring';
+    if (!saveData.equipped.ring2) return 'ring2';
+    const targetCh = ch || ((scene === 'combat' && state) ? state.player : saveData.char);
+    return compareAutoEquipCandidate(saveData.equipped.ring, saveData.equipped.ring2, targetCh) <= 0 ? 'ring' : 'ring2';
+  }
+
   function findAutoEquipUpgrades(ch = null) {
     const targetCh = ch || ((scene === 'combat' && state) ? state.player : saveData.char);
     const upgrades = [];
+    // Single-slot items (weapon, armor, helm, boots, amulet)
     for (const sl of EQUIP_SLOTS) {
+      if (sl.itemSlot === 'ring') continue;
       const cur = saveData.equipped[sl.id] || null;
       let best = null;
       for (const it of saveData.bag) {
@@ -11493,6 +11728,26 @@
       if (best && (!cur || compareAutoEquipCandidate(best, cur, targetCh) > 0)) {
         upgrades.push({ slot: sl.id, slotName: sl.name, nextItem: best, prevItem: cur });
       }
+    }
+    // Dual Ring slots (ring + ring2): pick the TOP 2 distinct rings across equipped + bag!
+    const ringSlots = ['ring', 'ring2'];
+    const curL = saveData.equipped.ring || null;
+    const curR = saveData.equipped.ring2 || null;
+    const bagRings = saveData.bag.filter(it => it && it.slot === 'ring' && it.identified && canEquipItem(it, targetCh).ok);
+    const pool = [...(curL ? [curL] : []), ...(curR ? [curR] : []), ...bagRings];
+    pool.sort((a, b) => compareAutoEquipCandidate(b, a, targetCh));
+    const want = pool.slice(0, 2);
+    const keepL = curL && want.some(w => w.uid === curL.uid);
+    const keepR = curR && want.some(w => w.uid === curR.uid);
+    const incoming = want.filter(w => (!keepL || w.uid !== curL.uid) && (!keepR || w.uid !== curR.uid));
+    let incIdx = 0;
+    for (const rSlot of ringSlots) {
+      const kept = (rSlot === 'ring' ? keepL : keepR);
+      if (kept) continue;
+      const nextRing = incoming[incIdx++];
+      if (!nextRing) continue;
+      const prevRing = saveData.equipped[rSlot] || null;
+      upgrades.push({ slot: rSlot, slotName: getItemSlotDef(rSlot).name, nextItem: nextRing, prevItem: prevRing });
     }
     return upgrades;
   }
@@ -11589,22 +11844,24 @@
 
   function closeEquipConfirmModal() {
     pendingDowngradeUid = null;
+    pendingDowngradeSlot = null;
     document.getElementById('equipConfirmOverlay').classList.add('hidden');
   }
 
-  function openEquipConfirmModal(newItem, oldItem, cmp) {
+  function openEquipConfirmModal(newItem, oldItem, cmp, targetSlot = null) {
     pendingDowngradeUid = newItem.uid;
+    pendingDowngradeSlot = targetSlot || newItem.slot;
     const nRd = RARITIES[newItem.rarity], oRd = RARITIES[oldItem.rarity];
     document.getElementById('eqConfirmReason').textContent = `⚠️ ${cmp.downgrade.reasons.join(' · ')}，確定要換上較低階裝備嗎？`;
     document.getElementById('eqConfirmCards').innerHTML = `
       <div class="rounded-lg border-2 p-2 ${oRd.css}">
         <div class="text-[10px] font-bold text-[#94a3b8]">目前穿戴（高階）</div>
-        <div class="font-black text-xs truncate mt-0.5" style="color:${oRd.color}">${oldItem.icon} ${oldItem.name}</div>
+        <div class="font-black text-xs truncate mt-0.5" style="color:${oRd.color}">${oldItem.icon} ${getItemDisplayName(oldItem)}</div>
         <div class="text-[10px] font-mono text-[#cbd5e1] mt-0.5">${oRd.name} · Lv.${oldItem.ilvl}</div>
       </div>
       <div class="rounded-lg border-2 p-2 ${nRd.css}">
         <div class="text-[10px] font-bold text-[#fca5a5]">即將換上（低階）</div>
-        <div class="font-black text-xs truncate mt-0.5" style="color:${nRd.color}">${newItem.icon} ${newItem.name}</div>
+        <div class="font-black text-xs truncate mt-0.5" style="color:${nRd.color}">${newItem.icon} ${getItemDisplayName(newItem)}</div>
         <div class="text-[10px] font-mono text-[#cbd5e1] mt-0.5">${nRd.name} · Lv.${newItem.ilvl}</div>
       </div>`;
     const deltaItems = [
@@ -11617,25 +11874,26 @@
     document.getElementById('equipConfirmOverlay').classList.remove('hidden');
   }
 
-  function equipBagItem(uid, forceConfirm = false) {
+  function equipBagItem(uid, forceConfirm = false, targetSlot = null) {
     const idx = saveData.bag.findIndex(x => x.uid === uid); if (idx === -1) return false;
     const item = saveData.bag[idx], ch = (scene === 'combat' && state) ? state.player : saveData.char;
     const chk = canEquipItem(item, ch);
     if (!chk.ok) { showZoneToast('⚠️ 無法穿戴', chk.reason); return false; }
-    const old = saveData.equipped[item.slot];
+    const eqSlot = getTargetEquipSlotForItem(item, ch, targetSlot);
+    const old = saveData.equipped[eqSlot];
     if (old && !forceConfirm) {
       const cmp = buildItemComparison(item, old, ch);
       if (cmp.downgrade.isDowngrade) {
         sfx.hurt();
-        openEquipConfirmModal(item, old, cmp);
+        openEquipConfirmModal(item, old, cmp, eqSlot);
         return false;
       }
     }
     closeEquipConfirmModal();
     saveData.bag.splice(idx, 1);
-    saveData.equipped[item.slot] = item;
+    saveData.equipped[eqSlot] = item;
     if (old) saveData.bag.push(old);
-    selectedBagUid = null; selectedEquipSlot = item.slot;
+    selectedBagUid = null; selectedEquipSlot = eqSlot;
     if (state) recalcStats();
     writeSave(); sfx.gem();
     renderBagModal(); updateHud(1);
@@ -11644,7 +11902,7 @@
 
   function unequipSlot(slotId) {
     const it = saveData.equipped[slotId]; if (!it) return;
-    if (saveData.bag.length >= 60) { showZoneToast('⚠️ 儲物袋已滿 (60/60)', '請先出售多餘裝備！'); return; }
+    if (saveData.bag.length >= MAX_BAG_SLOTS) { showZoneToast(`⚠️ 儲物袋已滿 (${MAX_BAG_SLOTS}/${MAX_BAG_SLOTS})`, '請先出售多餘裝備！'); return; }
     saveData.equipped[slotId] = null; saveData.bag.push(it);
     selectedEquipSlot = null; selectedBagUid = it.uid;
     if (state) recalcStats();
@@ -11661,15 +11919,15 @@
     saveData.bag.splice(idx, 1); saveData.stones += val;
     if (selectedBagUid === uid) selectedBagUid = null;
     writeSave(); sfx.gem();
-    showZoneToast(`💎 出售換得 +${val.toLocaleString()} 靈石`, `已出售 ${it.identified ? it.name : '未鑑定裝備'}${returned ? `（自動返還 ${returned} 顆鑲嵌魔核！）` : ''}`);
+    showZoneToast(`💎 出售換得 +${val.toLocaleString()} 靈石`, `已出售 ${it.identified ? getItemDisplayName(it) : '未鑑定裝備'}${returned ? `（自動返還 ${returned} 顆鑲嵌魔核！）` : ''}`);
     renderBagModal(); updateHud(1);
   }
 
   function gambleMysteryItem(count = 1) {
     const req = Math.max(1, Math.round(Number(count) || 1));
     const unitCost = getGambleCost();
-    const freeSlots = 60 - saveData.bag.length;
-    if (freeSlots <= 0) { showZoneToast('⚠️ 儲物袋已滿 (60/60)', '請先清理儲物袋（可點「💰 售白/藍」）！'); return false; }
+    const freeSlots = MAX_BAG_SLOTS - saveData.bag.length;
+    if (freeSlots <= 0) { showZoneToast(`⚠️ 儲物袋已滿 (${MAX_BAG_SLOTS}/${MAX_BAG_SLOTS})`, '請先清理儲物袋（可點「💰 售白/藍」）！'); return false; }
     const actual = Math.min(req, freeSlots);
     const totalCost = unitCost * actual;
     if (saveData.stones < totalCost) {
@@ -11770,7 +12028,7 @@
     const slotName = SLOT_SHORT_MAP[item.slot] || item.slot;
     const mob = isMobUI();
     document.getElementById('socketPickerTitle').textContent = `💠 鑲嵌【${slotName}】魔核（孔 ${slotIdx + 1}/${item.sockets}）`;
-    document.getElementById('socketPickerSub').textContent = `目標裝備：${item.icon} ${item.name}（僅顯示已持有且相容「${slotName}」部位的魔核；首領王核同種唯一生效）`;
+    document.getElementById('socketPickerSub').textContent = `目標裝備：${item.icon} ${getItemDisplayName(item)}（僅顯示已持有且相容「${slotName}」部位的魔核；首領王核同種唯一生效）`;
 
     const candidates = [];
     for (const c of MONSTER_CORES) {
@@ -11902,7 +12160,7 @@
 
     // Slot Filter Bar (Strictly filters only — no mode buttons mixed in!)
     const slotBar = document.getElementById('coreModeAndSlotBar'); slotBar.innerHTML = '';
-    [['all', '全部位'], ...EQUIP_SLOTS.map(s => [s.id, mob ? SLOT_BADGE_MAP[s.id] : `${s.icon}${SLOT_SHORT_MAP[s.id]}`])].forEach(([sid, lbl]) => {
+    [['all', '全部位'], ...ITEM_SLOTS.map(s => [s.id, mob ? SLOT_BADGE_MAP[s.id] : `${s.icon}${SLOT_SHORT_MAP[s.id]}`])].forEach(([sid, lbl]) => {
       const b = document.createElement('button');
       b.className = `px-1.5 sm:px-2 py-0.5 sm:py-1 rounded border cursor-pointer font-bold ${coreSlotFilter === sid ? 'bg-[#0f766e] text-white border-[#5eead4]' : 'bg-[#141c28] text-[#cbd5e1] border-[#475569]'}`;
       b.textContent = lbl; b.onclick = () => { coreSlotFilter = sid; corePage = 0; renderCoreModal(); }; slotBar.appendChild(b);
@@ -12122,13 +12380,23 @@
   function getPetSynthSummary() {
     const fusable = [];
     let totalOps = 0;
-    for (const pt of PETS) {
-      if (pt.tier >= MAX_PET_TIER) continue;
-      const cnt = (saveData.pets && saveData.pets[pt.id]) || 0;
-      if (cnt >= PET_SYNTH_COST) {
-        const ops = Math.floor(cnt / PET_SYNTH_COST);
-        fusable.push({ pet: pt, cnt, ops, nextPet: PET_MAP[`${pt.familyId}_t${pt.tier + 1}`] });
-        totalOps += ops;
+    const sim = {};
+    for (const [k, v] of Object.entries(saveData.pets || {})) sim[k] = v || 0;
+    for (let tier = 1; tier < MAX_PET_TIER; tier++) {
+      for (const fam of PET_FAMILIES) {
+        const pid = `${fam.id}_t${tier}`;
+        const curCnt = (saveData.pets && saveData.pets[pid]) || 0;
+        const simCnt = sim[pid] || 0;
+        if (simCnt >= PET_SYNTH_COST) {
+          const ops = Math.floor(simCnt / PET_SYNTH_COST);
+          const nextPid = `${fam.id}_t${tier + 1}`;
+          sim[pid] = simCnt - ops * PET_SYNTH_COST;
+          sim[nextPid] = (sim[nextPid] || 0) + ops;
+          totalOps += ops;
+          if (curCnt >= PET_SYNTH_COST) {
+            fusable.push({ pet: PET_MAP[pid], cnt: curCnt, ops: Math.floor(curCnt / PET_SYNTH_COST), nextPet: PET_MAP[nextPid] });
+          }
+        }
       }
     }
     return { fusable, totalOps };
@@ -12184,11 +12452,12 @@
       }
     }
     if (totalSynth <= 0) {
-      showZoneToast('🔥 目前無可合成靈寵', `需持有同系同階 ${PET_SYNTH_COST} 隻才可合成進階`);
-      return;
+      showZoneToast('⬆️ 目前無可升階靈寵', `需持有同系同階 ${PET_SYNTH_COST} 隻才可合成升階`);
+      return 0;
     }
-    if (eqBefore && !(saveData.pets[eqBefore.id] > 0) && upgradedFamBest[eqBefore.familyId]) {
-      saveData.equippedPet = upgradedFamBest[eqBefore.familyId];
+    if (eqBefore && upgradedFamBest[eqBefore.familyId]) {
+      const upPet = PET_MAP[upgradedFamBest[eqBefore.familyId]];
+      if (upPet && upPet.tier > eqBefore.tier) saveData.equippedPet = upPet.id;
     } else if (!saveData.equippedPet && topPet) {
       saveData.equippedPet = topPet.id;
     }
@@ -12196,10 +12465,11 @@
     writeSave(true); sfx.breakthrough();
     const topTd = PET_TIERS[topPet.tier];
     showZoneToast(
-      `🔥 一鍵合成進階 ${totalSynth} 次！`,
+      `⬆️ 一鍵升階完成（連環升階 ${totalSynth} 次）！`,
       `最高獲得【${topTd.short}・${topPet.name}】 · ${formatPetStats(topPet, true)}`
     );
     renderPetModal(); updateHud(1);
+    return totalSynth;
   }
 
   function dismantleDuplicatePet(pid) {
@@ -12330,9 +12600,16 @@
     pTabs.forEach(b => {
       const t = b.dataset.pettab;
       if (t === 'owned') b.textContent = `🐾 持有(${ownedIds.length})`;
-      else if (t === 'synth') b.textContent = synSt.fusable.length > 0 ? `🔥 合成(${synSt.fusable.length})` : '🔥 合成';
+      else if (t === 'synth') b.textContent = synSt.totalOps > 0 ? `🔥 合成(${synSt.totalOps})` : '🔥 合成';
       b.classList.toggle('active', t === petMobTab);
     });
+    const quickUpBtn = document.getElementById('btnPetQuickRankUp');
+    if (quickUpBtn) {
+      quickUpBtn.disabled = synSt.totalOps <= 0;
+      quickUpBtn.className = `xian-btn ${synSt.totalOps > 0 ? 'xian-btn-gold' : ''} px-1.5 sm:px-2.5 py-0.5 text-[10px] sm:text-xs border-[#f97316] text-[#fed7aa] whitespace-nowrap`;
+      quickUpBtn.textContent = synSt.totalOps > 0 ? `⬆️ 一鍵升階(${synSt.totalOps})` : '⬆️ 一鍵升階';
+      quickUpBtn.onclick = synthesizeAllPets;
+    }
 
     document.getElementById('petTopSection').classList.toggle('mob-pane-hidden', mob && petMobTab !== 'gacha');
     document.getElementById('petListSection').classList.toggle('mob-pane-hidden', mob && petMobTab === 'gacha');
@@ -12372,8 +12649,8 @@
     const synAllBtn = document.getElementById('btnSynthAllPets');
     if (synAllBtn) {
       synAllBtn.disabled = synSt.totalOps <= 0;
-      synAllBtn.className = `xian-btn ${synSt.totalOps > 0 ? 'xian-btn-gold' : ''} py-1 text-[10px] sm:text-xs border-[#f97316]`;
-      synAllBtn.textContent = synSt.totalOps > 0 ? `🔥 一鍵合成(${synSt.totalOps})` : '🔥 無可合成';
+      synAllBtn.className = `xian-btn ${synSt.totalOps > 0 ? 'xian-btn-gold' : ''} py-1 text-[10px] sm:text-xs border-[#f97316] text-[#fed7aa]`;
+      synAllBtn.textContent = synSt.totalOps > 0 ? `⬆️ 一鍵升階(${synSt.totalOps})` : '⬆️ 無可升階';
       synAllBtn.onclick = synthesizeAllPets;
     }
     const disAllBtn = document.getElementById('btnDismantleAllPets');
@@ -12409,7 +12686,7 @@
     const fBar = document.getElementById('petFilterBar'); fBar.innerHTML = '';
     if (!mob) {
       fBar.className = 'flex flex-wrap items-center gap-1 text-xs';
-      [['owned', `🐾 已擁有(${ownedIds.length})`], ['synth', `🔥 合成(${synSt.fusable.length})`], ['all', `📖 圖鑑(${PETS.length})`]].forEach(([m, lbl]) => {
+      [['owned', `🐾 已擁有(${ownedIds.length})`], ['synth', `🔥 合成(${synSt.totalOps})`], ['all', `📖 圖鑑(${PETS.length})`]].forEach(([m, lbl]) => {
         const b = document.createElement('button');
         const activeCls = m === 'synth' ? 'bg-[#9a3412] text-[#fef08a] border-[#f97316]' : 'bg-[#065f46] text-white border-[#10b981]';
         b.className = `px-2 py-0.5 rounded border cursor-pointer font-bold ${petMode === m ? activeCls : 'bg-[#1e293b] text-[#cbd5e1] border-[#475569]'}`;
@@ -12450,7 +12727,7 @@
       if (isSynthView) {
         synBanner.innerHTML = `
           <span class="font-bold text-[#fed7aa] truncate">${mob ? `🔥 相同 <b>${PET_SYNTH_COST} 隻</b>合高 1 階（5～9階限合）` : `🔥 相同 <b>${PET_SYNTH_COST} 隻</b>同階同系合成高一階（5～9 階僅限合成）`}</span>
-          <button id="btnBannerSynthAll" class="xian-btn ${synSt.totalOps > 0 ? 'xian-btn-gold' : ''} px-2.5 py-0.5 text-[10px] sm:text-xs shrink-0" ${synSt.totalOps > 0 ? '' : 'disabled'}>🔥 一鍵全合${synSt.totalOps > 0 ? `(${synSt.totalOps})` : ''}</button>`;
+          <button id="btnBannerSynthAll" class="xian-btn ${synSt.totalOps > 0 ? 'xian-btn-gold' : ''} px-2.5 py-0.5 text-[10px] sm:text-xs shrink-0" ${synSt.totalOps > 0 ? '' : 'disabled'}>⬆️ 一鍵升階${synSt.totalOps > 0 ? `(${synSt.totalOps})` : ''}</button>`;
         synBanner.querySelector('#btnBannerSynthAll').onclick = synthesizeAllPets;
       }
     }
@@ -12603,6 +12880,7 @@
     const mob = isMobUI();
     if (state) syncPlayerToSave();
     document.getElementById('bagStonesVal').textContent = saveData.stones.toLocaleString();
+    const biv = document.getElementById('bagIronVal'); if (biv) biv.textContent = (saveData.meteorIron || 0).toLocaleString();
     const btnAutoEq = document.getElementById('btnAutoEquip');
     if (btnAutoEq) {
       const upCnt = findAutoEquipUpgrades(ch).length;
@@ -12623,14 +12901,14 @@
     // Mobile 3-Tab Visibility (Zero Scrollbar!)
     const eqCnt = EQUIP_SLOTS.filter(sl => !!saveData.equipped[sl.id]).length;
     const bTabs = document.querySelectorAll('#bagMobTabs .mob-tab-btn');
-    if (bTabs[0]) bTabs[0].textContent = `⚔️ 已穿(${eqCnt}/6)`;
-    if (bTabs[1]) bTabs[1].textContent = `🎒 儲物袋(${saveData.bag.length})`;
+    if (bTabs[0]) bTabs[0].textContent = `⚔️ 已穿(${eqCnt}/${EQUIP_SLOTS.length})`;
+    if (bTabs[1]) bTabs[1].textContent = `🎒 儲物袋(${saveData.bag.length}/${MAX_BAG_SLOTS})`;
     bTabs.forEach(b => b.classList.toggle('active', b.dataset.bagtab === bagMobTab));
     document.getElementById('bagEquippedSection').classList.toggle('mob-pane-hidden', mob && bagMobTab !== 'equipped');
     document.getElementById('bagInspectorSection').classList.toggle('mob-pane-hidden', mob && bagMobTab !== 'inspect');
     document.getElementById('bagInventorySection').classList.toggle('mob-pane-hidden', mob && bagMobTab !== 'bag');
 
-    // 1. 6 Equipped Slots
+    // 1. 7 Equipped Slots (incl. Dual Rings: 靈戒・左 & 靈戒・右!)
     const eqGrid = document.getElementById('equippedGrid'); eqGrid.innerHTML = '';
     EQUIP_SLOTS.forEach(sl => {
       const it = saveData.equipped[sl.id];
@@ -12638,12 +12916,15 @@
       if (it) {
         const rd = RARITIES[it.rarity];
         const skPips = formatSocketPips(it);
-        d.className = `rounded-lg border-2 ${mob ? 'p-1.5' : 'p-2'} cursor-pointer transition ${rd.css} ${selectedEquipSlot === sl.id ? 'ring-2 ring-white' : ''}`;
-        d.innerHTML = `<div class="flex items-center justify-between text-[10px]"><span class="text-[#94a3b8]">${sl.name}</span><span class="font-mono" style="color:${rd.color}">Lv.${it.ilvl}</span></div><div class="font-black text-xs truncate mt-0.5" style="color:${rd.color}">${it.icon} ${it.name}</div><div class="eq-affix-sub flex items-center justify-between text-[10px] text-[#cbd5e1] mt-0.5"><span class="truncate">${it.affixes.length}詞綴</span>${skPips ? `<span class="text-[#38bdf8] font-black shrink-0">${skPips}</span>` : ''}</div>`;
+        d.className = `rounded-lg border-2 p-1.5 cursor-pointer transition ${rd.css} ${selectedEquipSlot === sl.id ? 'ring-2 ring-white' : ''}`;
+        d.innerHTML = `
+          <div class="flex items-center justify-between text-[9.5px]"><span class="text-[#94a3b8] truncate">${sl.name}</span><span class="font-mono shrink-0" style="color:${rd.color}">${(it.enhance || 0) > 0 ? `<b style="color:#fdba74">+${it.enhance}</b> ` : ''}Lv.${it.ilvl}</span></div>
+          <div class="flex items-center gap-1 mt-0.5 min-w-0"><span class="eq-slot-ico">${getItemSvgIcon(it)}</span><span class="font-black text-[11px] truncate" style="color:${rd.color}">${getItemDisplayName(it)}</span></div>
+          <div class="eq-affix-sub flex items-center justify-between text-[9.5px] text-[#cbd5e1] mt-0.5"><span class="truncate">${it.affixes.length}詞綴</span>${skPips ? `<span class="text-[#38bdf8] font-black shrink-0">${skPips}</span>` : ''}</div>`;
         d.onclick = () => { selectedEquipSlot = sl.id; selectedBagUid = null; if (mob) bagMobTab = 'inspect'; renderBagModal(); };
       } else {
-        d.className = `rounded-lg border border-dashed border-[#475569] bg-[#0f1622] ${mob ? 'p-1.5 min-h-[54px]' : 'p-2 min-h-[62px]'} text-center flex flex-col items-center justify-center`;
-        d.innerHTML = `<span class="text-xs text-[#64748b] font-bold">${sl.icon} ${sl.name}</span><span class="text-[10px] text-[#475569]">未裝備</span>`;
+        d.className = `rounded-lg border border-dashed border-[#475569] bg-[#0f1622] p-1.5 min-h-[54px] text-center flex flex-col items-center justify-center gap-0.5`;
+        d.innerHTML = `<span class="eq-slot-ico" style="opacity:0.42">${getItemSvgIcon({ slot: sl.itemSlot, rarity: 'common' }, '#64748b')}</span><span class="text-[10px] text-[#64748b] font-bold">${sl.name}</span>`;
       }
       eqGrid.appendChild(d);
     });
@@ -12686,13 +12967,16 @@
       insp.className = 'bg-[#141c28] border-2 border-[#6b5835] rounded-xl p-3 flex-1 flex flex-col justify-center text-center text-xs text-[#94a3b8] min-h-[150px]';
       insp.innerHTML = '尚無裝備，可前往秘境或賭寶獲取';
     } else {
-      const rd = RARITIES[curItem.rarity], slName = EQUIP_SLOTS.find(s => s.id === curItem.slot).name;
+      const rd = RARITIES[curItem.rarity];
+      const slName = fromEquipped && selectedEquipSlot ? getItemSlotDef(selectedEquipSlot).name : getItemSlotDisplayName(curItem.slot);
+      const targetEqSlot = !fromEquipped ? getTargetEquipSlotForItem(curItem, ch) : selectedEquipSlot;
+      const bothRingsFull = !fromEquipped && curItem.slot === 'ring' && !!saveData.equipped.ring && !!saveData.equipped.ring2;
       insp.className = `min-w-0 border-2 rounded-xl ${mob ? 'p-2 gap-1.5' : 'p-3 gap-2'} flex-1 flex flex-col justify-between ${rd.css}`;
       if (!curItem.identified) {
         const idCost = getIdentifyCost(curItem), sellVal = getSellValue(curItem);
         insp.innerHTML = `
           <div class="space-y-1">
-            <div class="flex items-center justify-between gap-1"><span class="font-black text-xs sm:text-sm truncate" style="color:${rd.color}">❓ 未鑑定・${rd.name}${slName}</span><div class="flex items-center gap-1.5 shrink-0"><span class="font-mono text-xs text-[#cbd5e1]">Lv.${curItem.ilvl}</span>${mobBackHtml}</div></div>
+            <div class="flex items-center justify-between gap-1"><div class="flex items-center gap-1.5 min-w-0"><span class="eq-slot-ico">${getItemSvgIcon(curItem)}</span><span class="font-black text-xs sm:text-sm truncate" style="color:${rd.color}">❓ 未鑑定・${rd.name}${slName}</span></div><div class="flex items-center gap-1.5 shrink-0"><span class="font-mono text-xs text-[#cbd5e1]">Lv.${curItem.ilvl}</span>${mobBackHtml}</div></div>
             <div class="text-[11px] sm:text-xs text-[#fde047] font-bold">${rd.affixMin}-${rd.affixMax} 條詞綴 · 0-2 洞${curItem.pre30 ? ' · 通用暗金' : curItem.rarity === 'legendary' ? ' · 暗金特效' : curItem.rarity === 'set' ? ' · 套裝' : ''}</div>
           </div>
           <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/10">
@@ -12713,8 +12997,17 @@
             : '<span class="text-[10px] text-[#94a3b8]">通用</span>';
         const skCount = curItem.sockets || 0;
         const skBadge = skCount > 0 ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#0c2338] border border-[#38bdf8] text-[#7dd3fc]">${formatSocketPips(curItem)} ${skCount}洞</span>` : '';
+        const curEnh = curItem.enhance || 0;
+        const enhBadge = curEnh > 0 ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#2c1408;border:1px solid #fb923c;color:#fed7aa">☄️ +${curEnh}/${MAX_ENHANCE_LV}</span>` : '';
+        const haveIron = saveData.meteorIron || 0;
+        const canEnhNow = curEnh < MAX_ENHANCE_LV && haveIron >= 1;
+        const enhanceBarHtml = `
+          <div class="flex items-center justify-between gap-1.5 bg-black/30 rounded px-2 py-1 border" style="border-color:rgba(251,146,60,0.52)">
+            <span class="text-[10px] font-bold text-[#fed7aa] truncate">☄️ 隕鐵強化 <b>+${curEnh}/${MAX_ENHANCE_LV}</b>${curEnh < MAX_ENHANCE_LV ? ' · 隨機1項+30%' : ' · 已圓滿'}</span>
+            <button id="btnInspEnhance" class="xian-btn ${canEnhNow ? 'xian-btn-gold' : ''} px-2 py-0.5 text-[10px] sm:text-[10.5px] shrink-0${curEnh < MAX_ENHANCE_LV && !canEnhNow ? ' opacity-60' : ''}" ${curEnh >= MAX_ENHANCE_LV ? 'disabled' : ''}>${curEnh >= MAX_ENHANCE_LV ? '已滿 +5' : `🔨 強化+${curEnh + 1} (1☄️)`}</button>
+          </div>`;
         const statBoxCls = mob ? 'bg-black/30 rounded p-1.5 grid grid-cols-2 gap-1 text-[10px]' : 'bg-black/30 rounded p-2 space-y-0.5 text-[11px]';
-        const eqCur = !fromEquipped ? saveData.equipped[curItem.slot] : null;
+        const eqCur = !fromEquipped ? (saveData.equipped[targetEqSlot] || null) : null;
         const cmp = !fromEquipped ? buildItemComparison(curItem, eqCur, ch) : null;
         let socketsHtml = '';
         if (skCount > 0) {
@@ -12749,10 +13042,11 @@
               ...cmp.diffs.slice(0, maxD).map(d => `<div class="${d.better ? 'text-[#4ade80]' : 'text-[#f87171]'} font-bold truncate">${d.better ? '▲' : '▼'} ${d.txt}</div>`),
               ...cmp.traitChanges.slice(0, isShortMob() ? 1 : (mob ? 2 : 4)).map(t => `<div class="col-span-full ${t.better ? 'text-[#4ade80]' : 'text-[#f87171]'} font-bold truncate">${t.better ? '▲' : '▼'} ${t.text}</div>`),
             ].join('');
+            const eqTagLbl = curItem.slot === 'ring' ? `現穿${targetEqSlot === 'ring2' ? '右戒' : '左戒'}` : '現穿';
             cmpHtml = `
               <div id="itemCompareBox" class="bg-[#0e1520]/90 border ${cmp.downgrade.isDowngrade ? 'border-[#f59e0b]' : 'border-[#334155]'} rounded p-1.5 space-y-0.5">
                 <div class="flex items-center justify-between gap-1 text-[10px]">
-                  <span class="text-[#94a3b8] truncate">⚖️ 現穿：<b style="color:${eRd.color}">${eqCur.icon}${eqCur.name}</b> <span class="font-mono">Lv.${eqCur.ilvl}</span></span>
+                  <span class="text-[#94a3b8] truncate">⚖️ ${eqTagLbl}：<b style="color:${eRd.color}">${getItemDisplayName(eqCur)}</b> <span class="font-mono">Lv.${eqCur.ilvl}</span></span>
                   <div class="flex items-center gap-1 shrink-0">
                     ${cmp.downgrade.isDowngrade ? '<span class="px-1 rounded bg-[#78350f] text-[#fde047] font-black">⚠️降階</span>' : '<span class="px-1 rounded bg-[#14532d] text-[#86efac] font-black">可換</span>'}
                     <button id="btnOpenSideCmp" class="xian-btn xian-btn-gold px-1.5 py-0.5 text-[9.5px]">⚖️ 並列比較</button>
@@ -12761,40 +13055,49 @@
                 <div class="grid grid-cols-2 gap-1 text-[10px]">${deltaHtml || '<div class="col-span-full text-[#94a3b8]">數值相同</div>'}</div>
               </div>`;
           } else {
-            cmpHtml = '<div id="itemCompareBox" class="rounded bg-[#0e2117] border border-[#166534] px-2 py-1 text-[10px] font-bold text-[#86efac]">✨ 空部位（可直接穿戴）</div>';
+            const emptyLbl = curItem.slot === 'ring' ? (targetEqSlot === 'ring2' ? '✨ 空右戒（可直接穿戴）' : '✨ 空左戒（可直接穿戴）') : '✨ 空部位（可直接穿戴）';
+            cmpHtml = `<div id="itemCompareBox" class="rounded bg-[#0e2117] border border-[#166534] px-2 py-1 text-[10px] font-bold text-[#86efac]">${emptyLbl}</div>`;
           }
         }
         const isDown = !!(cmp && cmp.downgrade && cmp.downgrade.isDowngrade);
         const sameSlotBagCand = fromEquipped ? saveData.bag.find(x => x.slot === curItem.slot && x.identified) : null;
+        const equipActionHtml = fromEquipped
+          ? `<div class="flex items-center gap-1.5 flex-1">${sameSlotBagCand ? `<button id="btnInspCmpBag" class="xian-btn xian-btn-gold px-2.5 py-1.5 sm:py-2 text-xs shrink-0">⚖️ 比較儲物袋</button>` : ''}<button id="btnInspUneq" class="xian-btn flex-1 py-1.5 sm:py-2 text-xs">卸下</button></div>`
+          : (bothRingsFull
+            ? `<button id="btnInspEqL" class="xian-btn xian-btn-jade flex-1 py-1.5 sm:py-2 text-[11px] sm:text-xs" ${chk.ok ? '' : 'disabled'}>💍 換左戒</button><button id="btnInspEqR" class="xian-btn xian-btn-gold flex-1 py-1.5 sm:py-2 text-[11px] sm:text-xs" ${chk.ok ? '' : 'disabled'}>💍 換右戒</button><button id="btnInspSell" class="xian-btn xian-btn-crimson px-2.5 py-1.5 sm:py-2 text-xs shrink-0">💰 +${sellVal}💎</button>`
+            : `<button id="btnInspEq" class="xian-btn ${isDown ? 'xian-btn-gold' : 'xian-btn-jade'} flex-1 py-1.5 sm:py-2 text-xs" ${chk.ok ? '' : 'disabled'}>${isDown ? '⚠️ 換裝（較低階）' : (curItem.slot === 'ring' ? `💍 穿戴(${targetEqSlot === 'ring2' ? '右戒' : '左戒'})` : '⚔️ 穿戴')}</button><span class="h-5 w-px bg-[#475569]"></span><button id="btnInspSell" class="xian-btn xian-btn-crimson px-3 py-1.5 sm:py-2 text-xs shrink-0">💰 售 +${sellVal}💎</button>`);
         insp.innerHTML = `
           <div class="space-y-1 min-w-0">
-            <div class="flex items-center justify-between gap-1"><span class="font-black text-xs sm:text-sm truncate" style="color:${rd.color}">${curItem.icon} ${curItem.name}</span><div class="flex items-center gap-1.5 shrink-0"><span class="font-mono text-[11px] text-[#cbd5e1]">Lv.${curItem.ilvl}</span>${mobBackHtml}</div></div>
-            <div class="flex items-center gap-1 flex-wrap"><span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40" style="color:${rd.color}">${rd.name}・${slName}</span>${sectReqTxt}${skBadge}</div>
+            <div class="flex items-center justify-between gap-1"><div class="flex items-center gap-1.5 min-w-0"><span class="eq-slot-ico">${getItemSvgIcon(curItem)}</span><span class="font-black text-xs sm:text-sm truncate" style="color:${rd.color}">${getItemDisplayName(curItem)}</span></div><div class="flex items-center gap-1.5 shrink-0"><span class="font-mono text-[11px] text-[#cbd5e1]">Lv.${curItem.ilvl}</span>${mobBackHtml}</div></div>
+            <div class="flex items-center gap-1 flex-wrap"><span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40" style="color:${rd.color}">${rd.name}・${slName}</span>${sectReqTxt}${enhBadge}${skBadge}</div>
             <div class="${statBoxCls}">
               ${Object.entries(curItem.baseStats).map(([k, v]) => `<div class="text-[#5eead4] truncate">◆ ${formatStatLine(k, v)}</div>`).join('')}
               ${curItem.affixes.map(a => `<div class="text-[#93c5fd] truncate">• ${formatStatLine(a.key, a.val)}</div>`).join('')}
               ${legObj ? `<div class="col-span-full text-[#fb923c] font-bold pt-0.5 leading-snug ${mob ? 'truncate' : ''}">🔥【${legObj.name}】${legObj.desc}</div>` : (curItem.pre30 && curItem.pre30Tag ? `<div class="col-span-full text-[#fdba74] font-bold pt-0.5 truncate">✨【${curItem.pre30Tag}】凡煉通用暗金（30等前無門派可穿）</div>` : '')}
               ${curItem.setId ? `<div class="col-span-full text-[#4ade80] font-bold pt-0.5 truncate">🟢 ${SECTS[curItem.setId].setName}</div>` : ''}
             </div>
+            ${enhanceBarHtml}
             ${socketsHtml}
             ${cmpHtml}
             ${!fromEquipped && !chk.ok ? `<div class="text-[10.5px] font-bold text-[#fca5a5] truncate">⚠️ ${chk.reason}</div>` : ''}
           </div>
-          <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/10">
-            ${fromEquipped
-              ? `<div class="flex items-center gap-1.5 flex-1">${sameSlotBagCand ? `<button id="btnInspCmpBag" class="xian-btn xian-btn-gold px-2.5 py-1.5 sm:py-2 text-xs shrink-0">⚖️ 比較儲物袋</button>` : ''}<button id="btnInspUneq" class="xian-btn flex-1 py-1.5 sm:py-2 text-xs">卸下</button></div>`
-              : `<button id="btnInspEq" class="xian-btn ${isDown ? 'xian-btn-gold' : 'xian-btn-jade'} flex-1 py-1.5 sm:py-2 text-xs" ${chk.ok ? '' : 'disabled'}>${isDown ? '⚠️ 換裝（較低階）' : '⚔️ 穿戴'}</button><span class="h-5 w-px bg-[#475569]"></span><button id="btnInspSell" class="xian-btn xian-btn-crimson px-3 py-1.5 sm:py-2 text-xs shrink-0">💰 售 +${sellVal}💎</button>`}
+          <div class="flex items-center justify-between gap-1.5 pt-1.5 border-t border-white/10">
+            ${equipActionHtml}
           </div>`;
+        const bEnh = insp.querySelector('#btnInspEnhance');
+        if (bEnh) bEnh.onclick = () => enhanceItem(curItem);
         insp.querySelectorAll('button[data-insk]').forEach(b => b.onclick = () => openSocketPicker(curItem, Number(b.dataset.insk)));
         insp.querySelectorAll('button[data-unsk]').forEach(b => b.onclick = () => unsocketCoreFromItem(curItem, Number(b.dataset.unsk)));
         const sideCmpBtn = insp.querySelector('#btnOpenSideCmp');
-        if (sideCmpBtn) sideCmpBtn.onclick = () => openCompareModal(curItem.uid);
+        if (sideCmpBtn) sideCmpBtn.onclick = () => openCompareModal(curItem.uid, targetEqSlot);
         const eqCmpBagBtn = insp.querySelector('#btnInspCmpBag');
-        if (eqCmpBagBtn && sameSlotBagCand) eqCmpBagBtn.onclick = () => openCompareModal(sameSlotBagCand.uid);
-        if (fromEquipped) insp.querySelector('#btnInspUneq').onclick = () => unequipSlot(curItem.slot);
+        if (eqCmpBagBtn && sameSlotBagCand) eqCmpBagBtn.onclick = () => openCompareModal(sameSlotBagCand.uid, selectedEquipSlot);
+        if (fromEquipped) insp.querySelector('#btnInspUneq').onclick = () => unequipSlot(selectedEquipSlot || curItem.slot);
         else {
-          insp.querySelector('#btnInspEq').onclick = () => equipBagItem(curItem.uid);
-          insp.querySelector('#btnInspSell').onclick = () => sellBagItem(curItem.uid);
+          const bEq = insp.querySelector('#btnInspEq'); if (bEq) bEq.onclick = () => equipBagItem(curItem.uid, false, targetEqSlot);
+          const bEqL = insp.querySelector('#btnInspEqL'); if (bEqL) bEqL.onclick = () => equipBagItem(curItem.uid, false, 'ring');
+          const bEqR = insp.querySelector('#btnInspEqR'); if (bEqR) bEqR.onclick = () => equipBagItem(curItem.uid, false, 'ring2');
+          const bSell = insp.querySelector('#btnInspSell'); if (bSell) bSell.onclick = () => sellBagItem(curItem.uid);
         }
       }
       const bk = insp.querySelector('#btnInspBackMob');
@@ -12808,37 +13111,56 @@
     document.getElementById('btnIdAll').disabled = unidItems.length === 0;
 
     const fBar = document.getElementById('bagFilterBar'); fBar.innerHTML = '';
-    [['all',`全部(${saveData.bag.length})`],['unid',`未鑑定(${unidItems.length})`],['set','🟢套裝'],['legendary','🟠暗金'],['rare','🟡珍品']].forEach(([fid, lbl]) => {
+    [['all',`全部(${saveData.bag.length}/${MAX_BAG_SLOTS})`],['unid',`未鑑定(${unidItems.length})`],['set','🟢套裝'],['legendary','🟠暗金'],['rare','🟡珍品']].forEach(([fid, lbl]) => {
       const b = document.createElement('button');
       b.className = `px-1.5 sm:px-2 py-0.5 sm:py-1 rounded border cursor-pointer font-bold text-[10.5px] sm:text-xs ${bagFilter === fid ? 'bg-[#0f766e] text-white border-[#5eead4]' : 'bg-[#1e293b] text-[#cbd5e1] border-[#475569]'}`;
       b.textContent = lbl; b.onclick = () => { bagFilter = fid; bagMobPage = 0; renderBagModal(); }; fBar.appendChild(b);
     });
 
-    // 4. Bag Grid (Paginated on Mobile -> Zero Scrollbar!)
+    // 4. Clean 10-Per-Row Icon Bag Grid (50 items = 5 rows x 10 per page on BOTH Desktop & Mobile!)
     const list = saveData.bag.filter(it => bagFilter === 'all' ? true : bagFilter === 'unid' ? !it.identified : it.rarity === bagFilter);
-    const perPage = isShortMob() ? 4 : 6;
+    const perPage = 50;
     const totalPages = Math.max(1, Math.ceil(list.length / perPage));
     if (bagMobPage >= totalPages) bagMobPage = totalPages - 1;
-    const pageList = mob ? list.slice(bagMobPage * perPage, (bagMobPage + 1) * perPage) : list;
+    const pageList = list.slice(bagMobPage * perPage, (bagMobPage + 1) * perPage);
 
     const grid = document.getElementById('bagGrid'); grid.innerHTML = '';
     if (!pageList.length) {
       grid.innerHTML = '<div class="col-span-full text-center py-6 text-xs text-[#64748b]">此分類目前沒有裝備</div>';
     } else {
       pageList.forEach(it => {
-        const rd = RARITIES[it.rarity], slName = EQUIP_SLOTS.find(s => s.id === it.slot).name;
-        const skPips = formatSocketPips(it);
-        const card = document.createElement('div');
-        card.className = `rounded-lg border-2 ${mob ? 'p-1.5' : 'p-2'} cursor-pointer transition hover:-translate-y-0.5 ${rd.css} ${selectedBagUid === it.uid ? 'ring-2 ring-white' : ''}`;
-        card.innerHTML = `
-          <div class="flex items-center justify-between text-[10px]"><span style="color:${rd.color}" class="font-black">${it.identified ? rd.name : '❓未鑑定'}</span><span class="font-mono text-[#94a3b8]">Lv${it.ilvl}</span></div>
-          <div class="font-black text-xs truncate mt-0.5" style="color:${rd.color}">${it.icon} ${it.identified ? it.name : slName}</div>
-          <div class="flex items-center justify-between text-[10px] text-[#94a3b8] mt-0.5"><span class="truncate">${it.identified ? (it.sectReq ? SECTS[it.sectReq].name : '通用') : `鑑定 ${getIdentifyCost(it)}💎`}</span>${skPips ? `<span class="text-[#38bdf8] font-black shrink-0">${skPips}</span>` : ''}</div>`;
-        card.onclick = () => { selectedBagUid = it.uid; selectedEquipSlot = null; if (mob) bagMobTab = 'inspect'; renderBagModal(); };
-        grid.appendChild(card);
+        const rd = RARITIES[it.rarity], slName = getItemSlotDisplayName(it.slot);
+        const skCnt = it.sockets || 0;
+        let sockHtml = '';
+        if (skCnt > 0) {
+          const pips = Array.from({ length: skCnt }, (_, si) => {
+            const s = (it.socketed || [])[si];
+            const isBoss = !!(s && CORE_MAP[s.id] && CORE_MAP[s.id].isBoss);
+            return `<span class="bag-sock-pip${s ? (isBoss ? ' boss' : ' filled') : ''}"></span>`;
+          }).join('');
+          sockHtml = `<div class="bag-tile-socks">${pips}</div>`;
+        }
+        const tile = document.createElement('div');
+        const enhTag = (it.identified && (it.enhance || 0) > 0) ? `<span class="bag-tile-enh">+${it.enhance}</span>` : '';
+        tile.className = `bag-tile ${rd.css}${!it.identified ? ' is-unid' : ''}${selectedBagUid === it.uid ? ' selected' : ''}`;
+        tile.title = `${it.identified ? getItemDisplayName(it) : `未鑑定・${rd.name}${slName}`} (Lv.${it.ilvl})`;
+        tile.innerHTML = `${getItemSvgIcon(it)}${enhTag}${!it.identified ? '<span class="bag-tile-unid">?</span>' : ''}${sockHtml}`;
+        tile.onclick = () => { selectedBagUid = it.uid; selectedEquipSlot = null; if (mob) bagMobTab = 'inspect'; renderBagModal(); };
+        grid.appendChild(tile);
       });
     }
-    renderMobPager(document.getElementById('bagMobPager'), bagMobPage, totalPages, (np) => { bagMobPage = np; renderBagModal(); });
+    const pagerEl = document.getElementById('bagMobPager');
+    if (pagerEl) {
+      if (totalPages <= 1) pagerEl.innerHTML = '';
+      else {
+        pagerEl.innerHTML = `
+          <button data-bp="prev" class="xian-btn px-2.5 py-1 text-[11px]" ${bagMobPage <= 0 ? 'disabled' : ''}>◀ 上一頁</button>
+          <span class="font-mono font-black text-[11px] text-[#fde047]">第 ${bagMobPage + 1} / ${totalPages} 頁（共 ${list.length} 件）</span>
+          <button data-bp="next" class="xian-btn px-2.5 py-1 text-[11px]" ${bagMobPage >= totalPages - 1 ? 'disabled' : ''}>下一頁 ▶</button>`;
+        pagerEl.querySelector('[data-bp="prev"]').onclick = () => { if (bagMobPage > 0) { bagMobPage--; renderBagModal(); } };
+        pagerEl.querySelector('[data-bp="next"]').onclick = () => { if (bagMobPage < totalPages - 1) { bagMobPage++; renderBagModal(); } };
+      }
+    }
   }
 
   function openStatsModal() {
@@ -13141,6 +13463,7 @@
     const pillBadges = [
       ...((state.dispellPillsThisRun || 0) > 0 ? [`<span class="px-1.5 py-0.5 rounded border border-[#2dd4bf] bg-[#0b2926] text-[#99f6e4] font-black">🧪 散藥丹 ×${state.dispellPillsThisRun}</span>`] : []),
       ...((state.marrowPillsThisRun || 0) > 0 ? [`<span class="px-1.5 py-0.5 rounded border border-[#38bdf8] bg-[#0c2338] text-[#bae6fd] font-black">💊 洗髓丹 ×${state.marrowPillsThisRun}</span>`] : []),
+      ...((state.ironThisRun || 0) > 0 ? [`<span class="px-1.5 py-0.5 rounded border border-[#f97316] text-[#fed7aa] font-black" style="background:#2c1408">☄️ 天外隕鐵 ×${state.ironThisRun}</span>`] : []),
     ];
     const coreBadges = (state.coresThisRun || []).map(cid => { const c = CORE_MAP[cid]; return c ? `<span class="px-1.5 py-0.5 rounded border font-black" style="border-color:${c.isBoss ? '#f59e0b' : '#38bdf8'};color:${c.isBoss ? '#fde047' : '#7dd3fc'}">${c.isBoss ? '👑' : '💠'}${c.name}</span>` : ''; });
     const eqBadges = state.lootedThisRun.map(it => `<span class="px-1.5 py-0.5 rounded border font-bold" style="border-color:${RARITIES[it.rarity].color};color:${RARITIES[it.rarity].color}">${it.icon}${it.identified ? it.name : `未鑑定${RARITIES[it.rarity].name}`}</span>`);
@@ -13464,7 +13787,7 @@
   document.getElementById('btnPetShardTicket').onclick = () => exchangeShardsForTicket();
   document.getElementById('btnCloseEquipConfirm').onclick = closeEquipConfirmModal;
   document.getElementById('btnEqConfirmCancel').onclick = closeEquipConfirmModal;
-  document.getElementById('btnEqConfirmProceed').onclick = () => { if (pendingDowngradeUid) equipBagItem(pendingDowngradeUid, true); };
+  document.getElementById('btnEqConfirmProceed').onclick = () => { if (pendingDowngradeUid) equipBagItem(pendingDowngradeUid, true, pendingDowngradeSlot); };
   document.getElementById('btnTitleSave').onclick = () => { sfx.init(); openSaveModal(); };
   document.getElementById('btnHudSave').onclick = () => { sfx.init(); if (activeModal === 'save') closeAllModals(); else if (!activeModal || activeModal === 'pause') openSaveModal(); };
   document.getElementById('btnPauseSave').onclick = () => openSaveModal();
@@ -13672,7 +13995,7 @@
     b.classList.toggle('auto-on', autoHunt);
     b.innerHTML = autoHunt ? '🤖<span class="hud-desktop-only"> 巡獵:開</span>' : '🤖<span class="hud-desktop-only"> 巡獵</span>';
     if (autoHunt) {
-      showZoneToast('🤖 自動巡獵開啟！', '已啟用自動戰鬥＋升級自動選取推薦功法！');
+      showZoneToast('🤖 自動巡獵開啟！', '已啟用自動戰鬥＋升級交替自動選取主動／被動功法！');
       if (scene === 'combat' && state && activeModal === 'levelup') {
         autoPickRecommendedSkill(lastLevelUpChoices);
         lastLevelUpChoices = null;
@@ -13728,10 +14051,11 @@
     let gain = 0, cnt = 0;
     saveData.bag = saveData.bag.filter(it => {
       const hasCore = (it.socketed || []).some(Boolean);
-      if ((it.rarity === 'common' || it.rarity === 'magic') && !hasCore) { gain += getSellValue(it); cnt++; return false; }
+      const isEnh = (it.enhance || 0) > 0;
+      if ((it.rarity === 'common' || it.rarity === 'magic') && !hasCore && !isEnh) { gain += getSellValue(it); cnt++; return false; }
       return true;
     });
-    if (!cnt) { showZoneToast('沒有可售出的白／藍裝', '黃裝、暗金、套裝與已鑲嵌魔核的裝備已自動保護不會誤賣！'); return; }
+    if (!cnt) { showZoneToast('沒有可售出的白／藍裝', '黃裝、暗金、套裝、已強化與已鑲嵌魔核的裝備已自動保護不會誤賣！'); return; }
     saveData.stones += gain; selectedBagUid = null; writeSave(); sfx.gem();
     showZoneToast(`💎 售出 ${cnt} 件白／藍裝！`, `獲得 +${gain.toLocaleString()} 靈石`);
     renderBagModal(); updateHud(1);
@@ -13767,7 +14091,7 @@
       const it = saveData.equipped[sl.id];
       if (it && !canEquipItem(it, ch).ok) {
         saveData.equipped[sl.id] = null;
-        if (saveData.bag.length < 60) saveData.bag.push(it);
+        if (saveData.bag.length < MAX_BAG_SLOTS) saveData.bag.push(it);
       }
     }
     saveData.equippedTreasures = (saveData.equippedTreasures || []).filter(tid => canEquipTreasure(tid, ch).ok);
