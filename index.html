@@ -1166,7 +1166,7 @@
         <span class="hud-mobile-only text-[11px] font-bold bg-black/35 border border-[#f59e0b] text-[#fde047] px-2 py-0.5 rounded">餘 <b id="statsUnspentMob" class="font-mono text-[#f87171]">0</b> 點</span>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btnResetStatsMob" class="hud-mobile-only xian-btn px-2 py-0.5 text-[11px] text-[#fca5a5]">洗髓</button>
+        <button id="btnResetStatsMob" class="hud-mobile-only xian-btn px-2 py-0.5 text-[11px] text-[#fca5a5]">💊洗髓(<span id="statsMarrowMob">0</span>)</button>
         <button id="btnRebirthMob" class="hud-mobile-only xian-btn xian-btn-crimson px-2 py-0.5 text-[11px]">轉宗</button>
         <button id="btnCloseStats" class="xian-btn px-2.5 py-1 text-xs shrink-0">✕</button>
       </div>
@@ -1184,7 +1184,8 @@
           <span id="statsNextBonusHint" class="text-[10px] px-1.5 py-0.5 rounded bg-[#292110] border border-[#b5924c] text-[#fde047]">下個 +5：Lv.10</span>
         </div>
         <div class="flex items-center gap-1.5">
-          <button id="btnResetStats" class="xian-btn px-2 py-1 text-xs text-[#fca5a5]">🔄 洗髓</button>
+          <span class="text-[11px] font-mono font-black px-2 py-1 rounded bg-[#0c2233] border border-[#38bdf8]/60 text-[#7dd3fc]" title="洗髓丹（用於洗髓重置靈根配點）">💊 <span id="statsMarrowVal">0</span></span>
+          <button id="btnResetStats" class="xian-btn px-2 py-1 text-xs text-[#fca5a5]">🔄 洗髓 (1丹)</button>
           <button id="btnRebirth" class="xian-btn xian-btn-crimson px-2 py-1 text-xs">♻️ 轉宗重修</button>
         </div>
       </div>
@@ -1245,7 +1246,8 @@
   <div class="xian-window w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
     <div class="xian-header-gold px-4 py-2.5 flex items-center justify-between">
       <div class="font-brush font-black text-base">⚗️ 煉丹坊</div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <span class="font-mono font-black text-xs bg-[#0d2827] border border-[#2dd4bf]/60 px-2 py-0.5 rounded text-[#2dd4bf]" title="散藥丹（用於散去藥力並全額返還靈石）">🧪 <span id="alchemyDispellPills">0</span></span>
         <span class="font-mono font-black text-xs bg-black/35 px-2 py-0.5 rounded text-[#5eead4]">💎 <span id="alchemyStones">0</span></span>
         <button id="btnCloseAlchemy" class="xian-btn px-2.5 py-1 text-xs">✕</button>
       </div>
@@ -1253,8 +1255,9 @@
     <div class="p-3 sm:p-4 xian-scroll space-y-2.5">
       <div id="alchemyGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
       <div id="alchemyMobPager" class="mob-only-bar items-center justify-between gap-2"></div>
-      <div class="pt-0.5 flex justify-end">
-        <button id="btnResetAlchemy" class="text-xs text-[#fca5a5] underline font-bold cursor-pointer">散去藥力返還靈石</button>
+      <div class="pt-1 border-t border-[#334155]/70 flex items-center justify-between gap-2 flex-wrap">
+        <span class="text-[10.5px] sm:text-xs text-[#94a3b8]">🧪 散去藥力須消耗 1 顆<b class="text-[#2dd4bf]">散藥丹</b>（返還全部靈石）</span>
+        <button id="btnResetAlchemy" class="xian-btn xian-btn-crimson px-2.5 py-1 text-[11px] sm:text-xs shrink-0">🧪 散去藥力 (1丹)</button>
       </div>
     </div>
   </div>
@@ -2546,6 +2549,7 @@
     { id:'sense', code:'神識', icon:'👁️', color:'#d97706', sects:'青元劍宗／靈獸山', perPt:'飛劍／靈蟲 +1%', tenBonus:'每 10 點：飛劍／靈蟲 +3%、暴擊 +3%、對妖王 +3%、冷卻 -2%' },
     { id:'luck',  code:'氣運', icon:'🍀', color:'#db2777', sects:'全門派暴擊打寶', perPt:'暴傷 +1%、掉寶 +1%、靈石 +1%', tenBonus:'每 10 點：暴擊 +3%、暴傷 +4%、掉寶 +5%' },
   ];
+  const MAX_ATTR_PTS = 70;
   function createDefaultAttrs() { return { body:0, agi:0, bone:0, qi:0, sense:0, luck:0 }; }
   function getLevelStatGain(lv) { return lv <= 1 ? 0 : (lv % 10 === 0 ? 5 : 1); }
   function getTotalStatPoints(lv, paragon = 0) { return (lv <= 1 ? 0 : ((lv - 1) + Math.floor(lv / 10) * 4)) + (paragon || 0); }
@@ -2553,13 +2557,16 @@
   function getUnspentStatPoints(pObj) { return pObj ? Math.max(0, getTotalStatPoints(pObj.level || 1, pObj.paragon || 0) - getSpentStatPoints(pObj.attrs)) : 0; }
 
   const ALCHEMY_UPGRADES = [
-    { id:'hp',    name:'洗髓伐毛丹', icon:'❤️', max:10, baseCost:120, step:6,  unit:'%', sign:'+', desc:'每階永久 +6% 最大氣血' },
-    { id:'atk',   name:'聚靈增元丹', icon:'⚔️', max:10, baseCost:150, step:7,  unit:'%', sign:'+', desc:'每階永久 +7% 全神通傷害' },
-    { id:'haste', name:'清心凝神丹', icon:'⚡', max:8,  baseCost:160, step:3,  unit:'%', sign:'-', desc:'每階永久 -3% 神通冷卻' },
-    { id:'exp',   name:'合氣修煉丹', icon:'📘', max:8,  baseCost:180, step:10, unit:'%', sign:'+', desc:'每階永久 +10% 獲得修為經驗' },
-    { id:'stone', name:'聚寶納靈訣', icon:'💎', max:10, baseCost:140, step:15, unit:'%', sign:'+', desc:'每階永久 +15% 靈石掉落量' },
-    { id:'loot',  name:'尋寶靈瞳丹', icon:'🎁', max:10, baseCost:170, step:14, unit:'%', sign:'+', desc:'每階永久 +14% 高階裝備與套裝掉率' },
+    { id:'hp',    name:'洗髓伐毛丹', icon:'❤️', max:20, baseCost:400, step:6,  unit:'%', sign:'+', desc:'每階永久 +6% 最大氣血' },
+    { id:'atk',   name:'聚靈增元丹', icon:'⚔️', max:20, baseCost:500, step:7,  unit:'%', sign:'+', desc:'每階永久 +7% 全神通傷害' },
+    { id:'haste', name:'清心凝神丹', icon:'⚡', max:20, baseCost:550, step:3,  unit:'%', sign:'-', desc:'每階永久 -3% 神通冷卻' },
+    { id:'exp',   name:'合氣修煉丹', icon:'📘', max:20, baseCost:650, step:10, unit:'%', sign:'+', desc:'每階永久 +10% 獲得修為經驗' },
+    { id:'stone', name:'聚寶納靈訣', icon:'💎', max:20, baseCost:450, step:15, unit:'%', sign:'+', desc:'每階永久 +15% 靈石掉落量' },
+    { id:'loot',  name:'尋寶靈瞳丹', icon:'🎁', max:20, baseCost:600, step:14, unit:'%', sign:'+', desc:'每階永久 +14% 高階裝備與套裝掉率' },
   ];
+  const ALCHEMY_COST_EXP = 1.60; // Exponential cost scaling per level up to Lv.20
+  const DISPELL_PILL_DROP_RATE = 0.0001; // 散藥丹 0.01% per monster kill (Nemesis 1.5x)
+  const MARROW_PILL_DROP_RATE  = 0.0001; // 洗髓丹 0.01% per monster kill (Nemesis 1.5x)
 
   // =========================================================================
   // 6. 20 CULTIVATION REALM STAGES (60 Unique Non-Repeating 《凡人修仙傳》 Monsters — Every Stage Distinct!)
@@ -3364,6 +3371,8 @@
       cores: {},              // { [coreId]: [t1Qty, t2Qty, t3Qty] }
       petTickets: 0,          // 靈寵召靈券 (0.01% monster drop!)
       petShards: 0,           // 靈寵碎片（重複靈寵分解獲得，可兌換靈寵或召靈券）
+      dispellPills: 0,        // 散藥丹（散去煉丹藥力並全額返還靈石，0.01% monster drop!）
+      marrowPills: 0,         // 洗髓丹（洗髓重置靈根配點，0.01% monster drop!）
       pets: {},               // { [petId]: pullCount }
       equippedPet: null,      // active petId (auto-loots & grants % buffs!)
       treasures: {},          // { [treasureId]: 1 } (唯一法寶，不再疊加精煉)
@@ -3378,6 +3387,9 @@
     ch.realmTier = Math.max(0, Math.min(4, Math.round(Number(ch.realmTier) || 0)));
     ch.sectId = (ch.sectId && SECTS[ch.sectId]) ? ch.sectId : null;
     ch.attrs = { ...createDefaultAttrs(), ...(ch.attrs || {}) };
+    for (const aDef of ATTR_DEFS) {
+      ch.attrs[aDef.id] = Math.max(0, Math.min(MAX_ATTR_PTS, Math.round(Number(ch.attrs[aDef.id]) || 0)));
+    }
     ch.expToNext = getExpToNext(ch.level);
     delete ch.skills; // Run-drafted skills are strictly ephemeral per stage run!
     const normEq = { ...def.equipped, ...(p.equipped || {}) };
@@ -3420,18 +3432,27 @@
     const normEqTreasures = Array.isArray(p.equippedTreasures)
       ? Array.from(new Set(p.equippedTreasures.filter(id => TREASURE_MAP[id] && normTreasures[id] > 0))).slice(0, MAX_EQUIPPED_TREASURES)
       : [];
+    const normAlchemy = {};
+    if (p.alchemy && typeof p.alchemy === 'object') {
+      for (const u of ALCHEMY_UPGRADES) {
+        const lv = Math.max(0, Math.min(u.max, Math.round(Number(p.alchemy[u.id]) || 0)));
+        if (lv > 0) normAlchemy[u.id] = lv;
+      }
+    }
     return {
       stones: Math.max(0, Math.round(Number(p.stones) || 0)),
       unlockedStage: Math.max(1, Math.min(STAGES.length, Math.round(Number(p.unlockedStage) || 1))),
       clearedStages: Array.isArray(p.clearedStages) ? p.clearedStages.filter(n => Number.isFinite(n) && n >= 1 && n <= STAGES.length) : [],
       clearedTrials: normClearedTrials,
       tokens: normTokens,
-      alchemy: (p.alchemy && typeof p.alchemy === 'object') ? p.alchemy : {},
+      alchemy: normAlchemy,
       equipped: normEq,
       bag: normBag,
       cores: normCores,
       petTickets: Math.max(0, Math.round(Number(p.petTickets) || 0)),
       petShards: Math.max(0, Math.round(Number(p.petShards) || 0)),
+      dispellPills: Math.max(0, Math.round(Number(p.dispellPills) || 0)),
+      marrowPills: Math.max(0, Math.round(Number(p.marrowPills) || 0)),
       pets: normPets,
       equippedPet: eqPet,
       treasures: normTreasures,
@@ -3977,7 +3998,7 @@
     return normalizeSaveObject(parsed);
   }
   function getAlchLv(id) { return saveData.alchemy[id] || 0; }
-  function getAlchCost(u, lv) { return Math.round(u.baseCost * Math.pow(1.52, lv)); }
+  function getAlchCost(u, lv) { return Math.round(u.baseCost * Math.pow(ALCHEMY_COST_EXP, lv)); }
 
   // =========================================================================
   // 8. WEB AUDIO XIANXIA PENTATONIC SYNTHESIZER
@@ -6468,7 +6489,7 @@
       time: 0, kills: 0, stonesEarned: 0, stonesCommitted: 0,
       wave: 1, maxWaves: maxW, waveTimer: waveDur, waveDuration: waveDur,
       bossSpawned: false, stageCleared: false, postBossTimer: 0, endOpened: false,
-      lootedThisRun: [], treasuresThisRun: [], coresThisRun: [], ticketsThisRun: 0, player: p,
+      lootedThisRun: [], treasuresThisRun: [], coresThisRun: [], ticketsThisRun: 0, dispellPillsThisRun: 0, marrowPillsThisRun: 0, player: p,
       petUnit: { x: 26, y: 12, dir: 1 },
       nemesisEnabled: !trialObj && Math.random() < NEMESIS_STAGE_CHANCE,
       nemesisWave: 6 + Math.floor(Math.random() * 13),
@@ -6625,6 +6646,18 @@
       state.pickups.push({ kind: 'pet_ticket', x: e.x - 12, y: e.y + 12 });
       sfx.gem();
       if (e.isBoss || e.isMiniBoss) showZoneToast('🎟️ 靈寵召靈券掉落！', '拾取後至主城找「柳玉・靈獸齋」召靈與 4 合 1 合成！');
+    }
+    // FIXED 0.01% DROP RATE FOR DISPELL PILL (散藥丹 — 煉丹散去藥力返還靈石!)
+    if (Math.random() < (e.isNemesis ? DISPELL_PILL_DROP_RATE * 1.5 : DISPELL_PILL_DROP_RATE)) {
+      state.pickups.push({ kind: 'dispell_pill', x: e.x + 14, y: e.y + 14 });
+      sfx.loot(true);
+      showZoneToast('🧪 奇珍掉落！【散藥丹】現世！', '拾取後可於「辛如音・煉丹坊」散去藥力並全額返還靈石！');
+    }
+    // FIXED 0.01% DROP RATE FOR MARROW PILL (洗髓丹 — 靈根洗髓重置配點!)
+    if (Math.random() < (e.isNemesis ? MARROW_PILL_DROP_RATE * 1.5 : MARROW_PILL_DROP_RATE)) {
+      state.pickups.push({ kind: 'marrow_pill', x: e.x - 16, y: e.y - 12 });
+      sfx.loot(true);
+      showZoneToast('💊 奇珍掉落！【洗髓丹】現世！', '拾取後可於「墨居仁・靈根殿」洗髓重置靈根配點！');
     }
 
     // Equip Drops (Mob 0.5% / Mini 36% / Nemesis 1.5x / Boss 72% / Trial Boss 100%) — Monster Core Drops decoupled & unchanged!
@@ -8952,14 +8985,14 @@
       let sc = -1;
       if (pk.kind === 'treasure') sc = 25000 - d;
       else if (pk.kind === 'magnet') sc = 15000 - d;
-      else if (pk.kind === 'loot' || pk.kind === 'core' || pk.kind === 'ticket') sc = 12000 - d;
+      else if (pk.kind === 'loot' || pk.kind === 'core' || pk.kind === 'ticket' || pk.kind === 'pet_ticket' || pk.kind === 'dispell_pill' || pk.kind === 'marrow_pill' || pk.kind === 'trial_token') sc = 13000 - d;
       else if (pk.kind === 'potion' && p.hp < p.maxHp * 0.68 && d < 460) sc = 4500 - d;
       else if (pk.kind === 'exp' && !majorE && d < 320 && close <= 1) sc = 600 - d;
       if (sc > bestSc) { bestSc = sc; bestPk = pk; }
     }
     if (bestPk) {
       const dx = bestPk.x - p.x, dy = bestPk.y - p.y, d = Math.hypot(dx, dy) || 1;
-      const pull = (bestPk.kind === 'loot' || bestPk.kind === 'core' || bestPk.kind === 'ticket' || bestPk.kind === 'pet_ticket' || bestPk.kind === 'trial_token' || bestPk.kind === 'magnet' || bestPk.kind === 'treasure') ? 4.4 : 1.6;
+      const pull = (bestPk.kind === 'loot' || bestPk.kind === 'core' || bestPk.kind === 'ticket' || bestPk.kind === 'pet_ticket' || bestPk.kind === 'dispell_pill' || bestPk.kind === 'marrow_pill' || bestPk.kind === 'trial_token' || bestPk.kind === 'magnet' || bestPk.kind === 'treasure') ? 4.4 : 1.6;
       ax += (dx / d) * pull; ay += (dy / d) * pull;
     } else if (state.activeEvent && (state.activeEvent.kind === 'spring' || ((state.activeEvent.kind === 'chest' || state.activeEvent.kind === 'altar' || state.activeEvent.kind === 'merchant') && !state.activeEvent.opened))) {
       const ev = state.activeEvent;
@@ -9525,6 +9558,18 @@
         writeSave(); sfx.loot(true);
         addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}🎟️ 靈寵召靈券 +1`, '#f472b6', 15, true);
         updateHud(1);
+      } else if (pk.kind === 'dispell_pill') {
+        saveData.dispellPills = (saveData.dispellPills || 0) + 1;
+        state.dispellPillsThisRun = (state.dispellPillsThisRun || 0) + 1;
+        writeSave(); sfx.loot(true);
+        addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}🧪 散藥丹 +1`, '#2dd4bf', 15, true);
+        updateHud(1);
+      } else if (pk.kind === 'marrow_pill') {
+        saveData.marrowPills = (saveData.marrowPills || 0) + 1;
+        state.marrowPillsThisRun = (state.marrowPillsThisRun || 0) + 1;
+        writeSave(); sfx.loot(true);
+        addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}💊 洗髓丹 +1`, '#38bdf8', 15, true);
+        updateHud(1);
       } else if (pk.kind === 'treasure') {
         const tid = pk.treasureId, tr = TREASURE_MAP[tid];
         if (tr) {
@@ -9571,7 +9616,7 @@
       const pu = state.petUnit, ptDef = PET_TIERS[activePet.tier] || PET_TIERS[1];
       const petSpd = p.speed; // 固定與主角相同移速
       const maxSearch = ptDef.lootRad * (state.stageCleared ? 1.8 : 1);
-      const prio = { trial_token: 8, treasure: 7, pet_ticket: 6, core: 5, loot: 4, magnet: 3, potion: 2, exp: 1 };
+      const prio = { trial_token: 8, treasure: 7, pet_ticket: 6, dispell_pill: 6, marrow_pill: 6, core: 5, loot: 4, magnet: 3, potion: 2, exp: 1 };
       let bestIdx = -1, bestPri = -1, bestD = Infinity;
       for (let i = 0; i < state.pickups.length; i++) {
         const pk = state.pickups[i];
@@ -10124,6 +10169,22 @@
         ctx.fillStyle = 'rgba(42,12,32,0.92)'; ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.roundRect(pk.x - lw / 2, pk.y - 30 + bob, lw, 17, 4); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#fbcfe8'; ctx.fillText(lbl, pk.x, pk.y - 18 + bob);
+      } else if (pk.kind === 'dispell_pill' || pk.kind === 'marrow_pill') {
+        const isDisp = pk.kind === 'dispell_pill';
+        const h = 185;
+        const gr = ctx.createLinearGradient(pk.x, pk.y, pk.x, pk.y - h);
+        gr.addColorStop(0, isDisp ? 'rgba(45,212,191,0.88)' : 'rgba(56,189,248,0.88)');
+        gr.addColorStop(0.5, 'rgba(253,224,71,0.42)');
+        gr.addColorStop(1, 'rgba(45,212,191,0)');
+        ctx.fillStyle = gr; ctx.fillRect(pk.x - 12, pk.y - h, 24, h);
+        ctx.font = '20px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(isDisp ? '🧪' : '💊', pk.x, pk.y + 6 + bob);
+        const lbl = isDisp ? '🧪 散藥丹' : '💊 洗髓丹';
+        ctx.font = `900 10.5px ${CALLIG_FONT}`;
+        const lw = ctx.measureText(lbl).width + 12;
+        ctx.fillStyle = isDisp ? 'rgba(8,36,34,0.94)' : 'rgba(10,26,44,0.94)';
+        ctx.strokeStyle = isDisp ? '#2dd4bf' : '#38bdf8'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.roundRect(pk.x - lw / 2, pk.y - 30 + bob, lw, 17, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = isDisp ? '#99f6e4' : '#bae6fd'; ctx.fillText(lbl, pk.x, pk.y - 18 + bob);
       } else if (pk.kind === 'loot') {
         const it = pk.item, rd = RARITIES[it.rarity];
         if (rd.beam) {
@@ -10615,6 +10676,8 @@
           prio = isB ? 9 : 6; pulse = isB;
         } else if (pk.kind === 'trial_token') { color = '#fde047'; icon = '🏅'; prio = 11; pulse = true; }
         else if (pk.kind === 'pet_ticket') { color = '#f472b6'; icon = '🎟️'; prio = 7; pulse = true; }
+        else if (pk.kind === 'dispell_pill') { color = '#2dd4bf'; icon = '🧪'; prio = 7; pulse = true; }
+        else if (pk.kind === 'marrow_pill') { color = '#38bdf8'; icon = '💊'; prio = 7; pulse = true; }
         else if (pk.kind === 'magnet') { color = '#38bdf8'; icon = '🧲'; prio = 4; }
         const dx = sx - cx, dy = sy - cy, dist = Math.hypot(pk.x - p.x, pk.y - p.y);
         arrows.push({ sx, sy, dx, dy, dist, color, icon, prio, pulse });
@@ -12751,8 +12814,19 @@
     document.getElementById('statsTotalVal').textContent = total;
     document.getElementById('statsNextBonusHint').textContent = p.level >= MAX_LEVEL ? `👑 元嬰圓滿 (+${p.paragon || 0})` : `下個 +5：Lv.${nextTen}`;
     const hasSpent = getSpentStatPoints(p.attrs) > 0;
-    document.getElementById('btnResetStats').disabled = !hasSpent;
-    const mobRst = document.getElementById('btnResetStatsMob'); if (mobRst) mobRst.disabled = !hasSpent;
+    const marrowPills = saveData.marrowPills || 0;
+    const mvDesk = document.getElementById('statsMarrowVal'); if (mvDesk) mvDesk.textContent = marrowPills;
+    const mvMob = document.getElementById('statsMarrowMob'); if (mvMob) mvMob.textContent = marrowPills;
+    const rstDesk = document.getElementById('btnResetStats');
+    if (rstDesk) {
+      rstDesk.disabled = !hasSpent;
+      rstDesk.classList.toggle('opacity-60', hasSpent && marrowPills <= 0);
+    }
+    const mobRst = document.getElementById('btnResetStatsMob');
+    if (mobRst) {
+      mobRst.disabled = !hasSpent;
+      mobRst.classList.toggle('opacity-60', hasSpent && marrowPills <= 0);
+    }
     // 「轉宗」按鈕僅於築基期以上（realmTier >= 2）顯示，避免未築基誤觸！
     const canRespecSect = (p.realmTier || 0) >= 2;
     const rbDesk = document.getElementById('btnRebirth');
@@ -12764,24 +12838,24 @@
       : `<div class="mt-1 text-[#94a3b8]">💧 突破 <b>Lv.10 煉氣</b> 解鎖【${REALMS[1].perkName}】位階專屬特效！</div>`;
     document.getElementById('statsSectHint').innerHTML = (sect
       ? `<div>${sect.recAttr}</div><div class="mt-1 text-[#fde047]"><b>${sect.traitIcon} ${sect.traitName}：</b>${sect.traitDesc}</div>`
-      : '<div>💡 Lv.30 築基選宗後可隨時免費洗髓重置！</div>') + activePerksHtml;
+      : `<div>💡 各項靈根上限 <b>${MAX_ATTR_PTS}</b> 點；洗髓重置需消耗 1 顆【💊 洗髓丹】（擊殺妖獸有機緣獲得）！</div>`) + activePerksHtml;
 
     const arch = p.sectId ? SECT_ARCHETYPES[p.sectId] : null;
     const rows = document.getElementById('statsRowsList'); rows.innerHTML = '';
     ATTR_DEFS.forEach(a => {
-      const val = (p.attrs && p.attrs[a.id]) || 0, tens = Math.floor(val / 10);
+      const val = (p.attrs && p.attrs[a.id]) || 0, tens = Math.floor(val / 10), isCap = val >= MAX_ATTR_PTS;
       const isCore = !!(arch && arch.coreAttrs.includes(a.id));
       const row = document.createElement('div');
       row.className = `stat-row bg-[#141c28] border ${isCore ? 'border-[#eab308]' : 'border-[#475569]'} rounded-xl p-2.5 flex items-center justify-between gap-2`;
       row.innerHTML = `
         <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-black px-1.5 py-0.5 rounded text-white" style="background:${a.color}">${a.icon} ${a.code}</span><span class="font-mono font-black text-sm sm:text-base text-[#5eead4]">${val}</span>${isCore ? '<span class="text-[10px] font-black px-1 py-0.5 rounded bg-[#9a6816] text-[#fffbeb]">⭐<span class="hud-desktop-only">核心</span></span>' : ''}${tens > 0 ? `<span class="text-[10px] font-black px-1 py-0.5 rounded bg-[#422006] text-[#fde047] border border-[#ca8a04]">×${tens}</span>` : `<span class="text-[10px] text-[#64748b]">${val % 10}/10</span>`}<span class="hud-desktop-only text-[10px] text-[#94a3b8]">${a.sects}</span></div>
+          <div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-black px-1.5 py-0.5 rounded text-white" style="background:${a.color}">${a.icon} ${a.code}</span><span class="font-mono font-black text-sm sm:text-base ${isCap ? 'text-[#fde047]' : 'text-[#5eead4]'}">${val}<span class="text-[10.5px] text-[#64748b] font-bold">/${MAX_ATTR_PTS}</span></span>${isCap ? '<span class="text-[9.5px] font-black px-1 py-0.5 rounded bg-[#854d0e] text-[#fef08a]">圓滿</span>' : ''}${isCore ? '<span class="text-[10px] font-black px-1 py-0.5 rounded bg-[#9a6816] text-[#fffbeb]">⭐<span class="hud-desktop-only">核心</span></span>' : ''}${tens > 0 ? `<span class="text-[10px] font-black px-1 py-0.5 rounded bg-[#422006] text-[#fde047] border border-[#ca8a04]">×${tens}</span>` : `<span class="text-[10px] text-[#64748b]">${val % 10}/10</span>`}<span class="hud-desktop-only text-[10px] text-[#94a3b8]">${a.sects}</span></div>
           <div class="stat-row-per text-[11px] text-[#cbd5e1] mt-0.5">${a.perPt}</div>
           <div class="stat-row-ten text-[10px] text-[#f5d376]">⭐ ${a.tenBonus}</div>
         </div>
         <div class="flex gap-1 sm:gap-1.5 shrink-0">
-          <button data-st="${a.id}" data-amt="1" class="stat-btn xian-btn xian-btn-jade px-2.5 py-1.5 text-xs font-mono" ${unspent >= 1 ? '' : 'disabled'}>+1</button>
-          <button data-st="${a.id}" data-amt="5" class="stat-btn xian-btn xian-btn-gold px-2.5 py-1.5 text-xs font-mono" ${unspent >= 5 ? '' : 'disabled'}>+5</button>
+          <button data-st="${a.id}" data-amt="1" class="stat-btn xian-btn xian-btn-jade px-2.5 py-1.5 text-xs font-mono" ${!isCap && unspent >= 1 ? '' : 'disabled'}>+1</button>
+          <button data-st="${a.id}" data-amt="5" class="stat-btn xian-btn xian-btn-gold px-2.5 py-1.5 text-xs font-mono" ${!isCap && unspent >= 5 ? '' : 'disabled'}>+5</button>
         </div>`;
       row.querySelectorAll('button[data-st]').forEach(b => b.onclick = () => allocateAttr(b.dataset.st, Number(b.dataset.amt)));
       rows.appendChild(row);
@@ -12803,8 +12877,10 @@
 
   function allocateAttr(id, amt) {
     const t = (scene === 'combat' && state) ? state.player : saveData.char;
-    const add = Math.min(getUnspentStatPoints(t), amt); if (add <= 0) return;
-    t.attrs[id] = (t.attrs[id] || 0) + add;
+    const cur = (t.attrs && t.attrs[id]) || 0;
+    const room = Math.max(0, MAX_ATTR_PTS - cur);
+    const add = Math.min(getUnspentStatPoints(t), amt, room); if (add <= 0) return;
+    t.attrs[id] = cur + add;
     if (state) { recalcStats(); syncPlayerToSave(); } else { saveData.char.attrs = { ...t.attrs }; writeSave(); }
     sfx.gem(); renderStatsModal(); updateHud(1);
   }
@@ -12814,6 +12890,15 @@
   }
   function renderAlchemyModal() {
     document.getElementById('alchemyStones').textContent = saveData.stones.toLocaleString();
+    const dispCnt = saveData.dispellPills || 0;
+    const dpEl = document.getElementById('alchemyDispellPills'); if (dpEl) dpEl.textContent = dispCnt;
+    const totalAlchLv = ALCHEMY_UPGRADES.reduce((s, u) => s + getAlchLv(u.id), 0);
+    const rstBtn = document.getElementById('btnResetAlchemy');
+    if (rstBtn) {
+      rstBtn.disabled = totalAlchLv <= 0;
+      rstBtn.textContent = totalAlchLv <= 0 ? '🧪 尚無藥力可散' : `🧪 散去藥力 (1丹 · 餘${dispCnt})`;
+      rstBtn.classList.toggle('opacity-60', totalAlchLv > 0 && dispCnt <= 0);
+    }
     const g = document.getElementById('alchemyGrid'); g.innerHTML = '';
     const mob = isMobUI(), perPage = 4;
     const totalPages = Math.max(1, Math.ceil(ALCHEMY_UPGRADES.length / perPage));
@@ -12968,9 +13053,13 @@
       : [];
     const trBadges = (state.treasuresThisRun || []).map(tid => { const trObj = TREASURE_MAP[tid]; return trObj ? `<span class="px-1.5 py-0.5 rounded border-2 border-[#fde047] bg-[#2e1065] text-[#fde047] font-black">🏺 ${trObj.name}</span>` : ''; });
     const tixBadges = (state.ticketsThisRun || 0) > 0 ? [`<span class="px-1.5 py-0.5 rounded border border-[#f472b6] bg-[#2b1024] text-[#fbcfe8] font-black">🎟️ 召靈券 ×${state.ticketsThisRun}</span>`] : [];
+    const pillBadges = [
+      ...((state.dispellPillsThisRun || 0) > 0 ? [`<span class="px-1.5 py-0.5 rounded border border-[#2dd4bf] bg-[#0b2926] text-[#99f6e4] font-black">🧪 散藥丹 ×${state.dispellPillsThisRun}</span>`] : []),
+      ...((state.marrowPillsThisRun || 0) > 0 ? [`<span class="px-1.5 py-0.5 rounded border border-[#38bdf8] bg-[#0c2338] text-[#bae6fd] font-black">💊 洗髓丹 ×${state.marrowPillsThisRun}</span>`] : []),
+    ];
     const coreBadges = (state.coresThisRun || []).map(cid => { const c = CORE_MAP[cid]; return c ? `<span class="px-1.5 py-0.5 rounded border font-black" style="border-color:${c.isBoss ? '#f59e0b' : '#38bdf8'};color:${c.isBoss ? '#fde047' : '#7dd3fc'}">${c.isBoss ? '👑' : '💠'}${c.name}</span>` : ''; });
     const eqBadges = state.lootedThisRun.map(it => `<span class="px-1.5 py-0.5 rounded border font-bold" style="border-color:${RARITIES[it.rarity].color};color:${RARITIES[it.rarity].color}">${it.icon}${it.identified ? it.name : `未鑑定${RARITIES[it.rarity].name}`}</span>`);
-    const allBadges = [...tokBadges, ...trBadges, ...tixBadges, ...coreBadges, ...eqBadges];
+    const allBadges = [...tokBadges, ...trBadges, ...tixBadges, ...pillBadges, ...coreBadges, ...eqBadges];
     const maxB = isShortMob() ? 2 : (mob ? 4 : 20);
     dl.innerHTML = allBadges.length
       ? allBadges.slice(0, maxB).join('') + (allBadges.length > maxB ? `<span class="px-1.5 py-0.5 rounded bg-[#1e293b] text-[#fde047] font-bold">…共 ${allBadges.length} 件</span>` : '')
@@ -13562,8 +13651,17 @@
   };
   const doResetStats = () => {
     const t = (scene === 'combat' && state) ? state.player : saveData.char;
+    if (getSpentStatPoints(t.attrs) <= 0) return;
+    if ((saveData.marrowPills || 0) < 1) {
+      sfx.hurt();
+      showZoneToast('💊 洗髓丹不足！', '洗髓重置靈根配點需消耗 1 顆【洗髓丹】（擊殺妖獸有機緣獲得）！');
+      return;
+    }
+    saveData.marrowPills -= 1;
     t.attrs = createDefaultAttrs();
     if (state) { recalcStats(); syncPlayerToSave(); } else { saveData.char.attrs = createDefaultAttrs(); writeSave(); }
+    sfx.breakthrough();
+    showZoneToast('💊 洗髓伐骨成功！', `已消耗 1 顆洗髓丹並退還全部靈根配點（剩餘 ${saveData.marrowPills} 顆）`);
     renderStatsModal(); updateHud(1);
   };
   function applyRespecSect(newSectId, newSpecId = null) {
@@ -13646,8 +13744,19 @@
   document.getElementById('btnRebirth').onclick = doRebirth;
   document.getElementById('btnRebirthMob').onclick = doRebirth;
   document.getElementById('btnResetAlchemy').onclick = () => {
-    let ref = 0; ALCHEMY_UPGRADES.forEach(u => { const lv = getAlchLv(u.id); for (let i = 0; i < lv; i++) ref += getAlchCost(u, i); });
-    saveData.stones += ref; saveData.alchemy = {}; writeSave(); renderAlchemyModal(); updateHud(1);
+    let ref = 0, totLv = 0;
+    ALCHEMY_UPGRADES.forEach(u => { const lv = getAlchLv(u.id); totLv += lv; for (let i = 0; i < lv; i++) ref += getAlchCost(u, i); });
+    if (totLv <= 0) return;
+    if ((saveData.dispellPills || 0) < 1) {
+      sfx.hurt();
+      showZoneToast('🧪 散藥丹不足！', '散去煉丹藥力並全額返還靈石需消耗 1 顆【散藥丹】（擊殺妖獸有機緣獲得）！');
+      return;
+    }
+    saveData.dispellPills -= 1;
+    saveData.stones += ref; saveData.alchemy = {}; writeSave();
+    sfx.breakthrough();
+    showZoneToast('🧪 散去藥力成功！', `已消耗 1 顆散藥丹，全額返還 +${ref.toLocaleString()} 靈石（剩餘 ${saveData.dispellPills} 顆）`);
+    renderAlchemyModal(); updateHud(1);
   };
 
   function updateTown(dt) {
