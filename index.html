@@ -713,6 +713,10 @@
   @media (min-width: 1024px) {
     #trialListContainer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+  .lvl-card-rec {
+    border-color: #eab308 !important;
+    box-shadow: inset 0 0 14px rgba(250,204,21,0.22), 0 0 12px rgba(234,179,8,0.28);
+  }
   @media (max-width: 639px) {
     #realmTokensBar { padding: 3px 6px !important; font-size: 10px !important; line-height: 1.2 !important; }
     #trialTokenBanner { padding: 5px 7px !important; font-size: 10.5px !important; }
@@ -918,7 +922,7 @@
         </div>
         <button id="btnToggleMute" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="音效">🔊</button>
         <button id="btnHudSave" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="存檔與 Google 雲端同步">💾<span class="hud-desktop-only"> 存檔</span><span id="hudCloudDot" class="hidden inline-block w-2 h-2 rounded-full ml-0.5 align-middle"></span></button>
-        <button id="btnToggleAuto" class="hidden hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="自動巡獵">🤖<span class="hud-desktop-only"> 巡獵</span></button>
+        <button id="btnToggleAuto" class="hidden hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="自動巡獵＋自動選取推薦功法 [G]">🤖<span class="hud-desktop-only"> 巡獵</span></button>
         <button id="btnReturnTown" class="hidden hud-ctrl-btn xian-btn xian-btn-jade px-2 py-1 text-xs" title="回坊市">🌀<span class="hud-desktop-only"> 回坊市</span></button>
         <button id="btnPause" class="hidden hud-ctrl-btn xian-btn px-2 py-1 text-xs relative" title="暫停／選單">
           <span class="hud-desktop-only">暫停</span><span class="hud-mobile-only">⏸</span>
@@ -2683,10 +2687,10 @@
       name:'試煉一・古傳送陣寒潭蛟巢',
       lore:'越國魔道六宗入寇前夕，深入古修遺址傳送陣秘窟，力斬化形邊緣的寒潭千年墨蛟祖！',
       maxWaves:10, waveDuration:18, miniWaves:[4, 7],
-      mobHpMult:1.35, miniHpMult:1.50, bossHpMultScale:1.80, dmgMult:1.18,
+      mobHpMult:1.45, miniHpMult:1.50, bossHpMultScale:1.55, dmgMult:1.18,
       biome:'scarlet_ruins', miniName:'燕家堡・鬼靈暗衛統領', miniKind:'ghost_sect_disciple',
       bossName:'寒潭千年墨蛟祖', bossKind:'snake', bossStyle:'storm_serpent', bossCol:'#0ea5e9',
-      bossSpd:106, bossHpMult:1.05, bossDef:0.24, mobExp:760,
+      bossSpd:106, bossHpMult:1.05, bossDef:0.35, mobExp:760,
       mobs:['tianque_disciple','copper_golem','blood_zombie'],
       tokenId:'token_zj_1',
       theme:{ a:'#162b32', b:'#0e1d22', road:'#364c52', acc:'#38bdf8', vig:'rgba(4,16,24,0.56)', atm:'#7dd3fc' },
@@ -2697,10 +2701,10 @@
       name:'試煉二・天星城古魔祭壇',
       lore:'橫渡傳送陣初入亂星海，於內星海聖山斬破逆星盟與六級裂風青鵬皇聯手血祭大陣！',
       maxWaves:10, waveDuration:18, miniWaves:[4, 7],
-      mobHpMult:1.65, miniHpMult:1.80, bossHpMultScale:2.25, dmgMult:1.28,
+      mobHpMult:1.75, miniHpMult:1.85, bossHpMultScale:1.95, dmgMult:1.28,
       biome:'star_sea_coast', miniName:'逆星盟・黑衣護法長老', miniKind:'star_palace_guard',
       bossName:'六級妖尊・裂風青鵬皇', bossKind:'boss_demon', bossStyle:'yaksha', bossCol:'#6366f1',
-      bossSpd:112, bossHpMult:1.05, bossDef:0.26, mobExp:840,
+      bossSpd:112, bossHpMult:1.05, bossDef:0.38, mobExp:840,
       mobs:['star_palace_guard','sea_crab','wind_roc'],
       tokenId:'token_zj_2',
       theme:{ a:'#18203a', b:'#101629', road:'#3c4566', acc:'#818cf8', vig:'rgba(8,10,28,0.58)', atm:'#a5b4fc' },
@@ -2711,10 +2715,10 @@
       name:'試煉三・虛天殿降塵靈參道',
       lore:'三百年一開虛天殿前關！硬抗冰火雙煞古傀與蠻胡子血魔投影，奪取結丹靈藥九曲靈參！',
       maxWaves:10, waveDuration:18, miniWaves:[4, 7],
-      mobHpMult:2.00, miniHpMult:2.15, bossHpMultScale:2.75, dmgMult:1.38,
+      mobHpMult:2.10, miniHpMult:2.25, bossHpMultScale:2.35, dmgMult:1.38,
       biome:'ice_fire_corridor', miniName:'虛天・冰火雙煞古傀王', miniKind:'ice_puppet',
       bossName:'虛天殿・蠻胡子血魔投影', bossKind:'human_boss', bossStyle:'blood_master', bossCol:'#e11d48',
-      bossSpd:102, bossHpMult:1.08, bossDef:0.28, mobExp:920,
+      bossSpd:102, bossHpMult:1.08, bossDef:0.41, mobExp:920,
       mobs:['ice_puppet','frost_spider','flame_toad'],
       tokenId:'token_zj_3',
       theme:{ a:'#2a162b', b:'#1a0e1d', road:'#4c314f', acc:'#f43f5e', vig:'rgba(24,6,22,0.58)', atm:'#fda4af' },
@@ -2726,10 +2730,10 @@
       name:'試煉四・墜魔谷靈燭封魂壇',
       lore:'墜魔谷上古魔隙震動！以結丹圓滿之姿闖入古魔核心祭壇，鎮壓衝破封印的血焰六臂魔尊！',
       maxWaves:10, waveDuration:18, miniWaves:[4, 7],
-      mobHpMult:1.45, miniHpMult:1.65, bossHpMultScale:1.90, dmgMult:1.22,
+      mobHpMult:1.40, miniHpMult:1.45, bossHpMultScale:1.45, dmgMult:1.20,
       biome:'devilfall_rift', miniName:'南隴侯・魔化護法', miniKind:'corrupted_cultivator',
       bossName:'古魔分魂・血焰六臂魔尊', bossKind:'boss_demon', bossStyle:'flame_demon', bossCol:'#f97316',
-      bossSpd:98, bossHpMult:1.10, bossDef:0.32, mobExp:4200,
+      bossSpd:98, bossHpMult:1.10, bossDef:0.42, mobExp:4200,
       mobs:['outer_demon_grunt','magma_golem','corrupted_cultivator'],
       tokenId:'token_jd_1',
       theme:{ a:'#2c1212', b:'#1c0a0a', road:'#4a2824', acc:'#fb923c', vig:'rgba(34,6,6,0.60)', atm:'#fdba74' },
@@ -2740,10 +2744,10 @@
       name:'試煉五・慕蘭法戰碎丹雷劫台',
       lore:'慕蘭草原法士大舉犯境！坐鎮落雲宗護山大陣硬撼慕蘭大上師聖禽法相，引天雷碎丹成嬰！',
       maxWaves:10, waveDuration:18, miniWaves:[4, 7],
-      mobHpMult:1.80, miniHpMult:2.05, bossHpMultScale:2.45, dmgMult:1.34,
+      mobHpMult:1.75, miniHpMult:1.85, bossHpMultScale:1.90, dmgMult:1.30,
       biome:'kunwu_seal_hall', miniName:'慕蘭草原・四大神師先鋒', miniKind:'mulan_shaman',
       bossName:'慕蘭大上師・聖禽法相', bossKind:'human_boss', bossStyle:'wentianren', bossCol:'#a855f7',
-      bossSpd:108, bossHpMult:1.08, bossDef:0.35, mobExp:4800,
+      bossSpd:108, bossHpMult:1.08, bossDef:0.45, mobExp:4800,
       mobs:['mulan_shaman','kunwu_knight','reverse_star_elder'],
       tokenId:'token_jd_2',
       theme:{ a:'#1b1a36', b:'#111024', road:'#3c3861', acc:'#c084fc', vig:'rgba(14,8,30,0.60)', atm:'#e9d5ff' },
@@ -2755,10 +2759,10 @@
       name:'試煉六・昆吾山鎮魔塔元剎魔祖',
       lore:'人界篇終極一戰！大晉昆吾山封印裂開，以元嬰大圓滿死戰上古真魔「元剎聖祖分身」，證道半步化神！',
       maxWaves:10, waveDuration:18, miniWaves:[4, 7],
-      mobHpMult:1.85, miniHpMult:2.20, bossHpMultScale:2.80, dmgMult:1.40,
+      mobHpMult:1.70, miniHpMult:1.85, bossHpMultScale:1.95, dmgMult:1.32,
       biome:'celestial_blood_domain', miniName:'鎮魔塔・銀翅夜叉魔皇', miniKind:'blood_yaksha',
       bossName:'上古魔祖・元剎聖祖分身', bossKind:'boss_demon', bossStyle:'primordial', bossCol:'#eab308',
-      bossSpd:108, bossHpMult:1.15, bossDef:0.40, mobExp:7500,
+      bossSpd:108, bossHpMult:1.15, bossDef:0.48, mobExp:7500,
       mobs:['true_demon_guard','blood_yaksha','primordial_wraith'],
       tokenId:'token_yy_1',
       theme:{ a:'#221426', b:'#140b18', road:'#442e47', acc:'#facc15', vig:'rgba(24,8,20,0.64)', atm:'#fde047' },
@@ -6362,7 +6366,7 @@
     const rogueSkillMult = (p.sectId === 'rogue' && sk) ? (p.specId === 'ro_omni' ? 1.45 : 1.30) : 1;
     let dmg = rawDmg * p.atkMult * catMult * bladeBerserk * rogueSkillMult * ((enemy.isBoss || enemy.isMiniBoss) ? p.bossMult : 1) * sup.outMult * (0.92 + Math.random() * 0.16);
     // Archetype Defense mitigation: tanky/armored monsters reduce incoming hits; Sunder & Crits pierce defense!
-    let effDef = Math.max(0, Math.min(0.45, enemy.def || 0));
+    let effDef = Math.max(0, Math.min(0.55, enemy.def || 0));
     if (enemy.sunderTimer > 0) { effDef *= 0.45; dmg *= 1.10; }
     if (isCrit) effDef *= 0.70;
     dmg *= (1 - effDef);
@@ -6376,7 +6380,8 @@
     if (opts.freeze) enemy.freezeTimer = Math.max(enemy.freezeTimer, enemy.isBoss ? 0.4 : opts.freeze);
     if (opts.slow) enemy.slowTimer = Math.max(enemy.slowTimer, opts.slow);
     if (opts.knockback && !enemy.isBoss) {
-      const kbScale = (enemy.isMiniBoss || enemy.isNemesis) ? 0.25 : 1.0;
+      const highRealm = state.isTrial || (state.stage && state.stage.id >= 7);
+      const kbScale = (enemy.isMiniBoss || enemy.isNemesis) ? (highRealm ? 0.20 : 0.25) : (highRealm ? 0.68 : 1.0);
       const a = Math.atan2(enemy.y - p.y, enemy.x - p.x);
       enemy.kbVx += Math.cos(a) * opts.knockback * kbScale; enemy.kbVy += Math.sin(a) * opts.knockback * kbScale;
     }
@@ -7265,29 +7270,28 @@
     // Intra-stage wave ramp (20 waves for normal stages; 10 high-pressure waves for pinnacle trials!)
     const waveProg = Math.min(1, Math.max(0, (w - 1) / Math.max(1, maxW - 1)));
     const waveMult = isTr
-      ? (0.85 + waveProg * 0.60)
-      : (0.72 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.042 + Math.max(0, w - WAVES_PER_STAGE) * 0.085);
+      ? (0.95 + waveProg * 0.75)
+      : (0.78 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.056 + Math.max(0, w - WAVES_PER_STAGE) * 0.11);
     const dmgWaveMult = isTr
-      ? (0.94 + waveProg * 0.24)
-      : (0.88 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.014 + Math.max(0, w - WAVES_PER_STAGE) * 0.04);
+      ? (1.00 + waveProg * 0.28)
+      : (0.92 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.020 + Math.max(0, w - WAVES_PER_STAGE) * 0.05);
     const endlessBossMult = w > maxW ? (1 + (w - maxW) * 0.14) : 1;
     // Calibrated 20-stage x 20-wave difficulty curve + 6 Pinnacle Trial Dungeons:
-    // Stages 1..6 (凡人/煉氣): preserves Pre-30 tension;
-    // Stages 7..20 (築基/結丹/元嬰): strictly monotonic realm step-ups absorbing Lv.30+ sect spikes & rewarding gear/core farming!
+    // Eliminates post-築基 one-shots by matching realm step-ups (Lv.30 / Lv.60 / Lv.100) to player multi-layer power spikes!
     const traitHpMult = isBoss
       ? (stg.bossHpMult || 1.0)
       : isNemesis
         ? (nem.hpMult || 1.0)
         : (mDef.hpMult || 1.0);
-    const realmDefBonus = isTr ? 0 : (stg.id >= 19 ? 0.12 : stg.id >= 13 ? 0.08 : stg.id >= 7 ? 0.05 : 0);
+    const realmDefBonus = (isTr && isBoss) ? 0 : (isTr ? 0.10 : (stg.id >= 19 ? 0.16 : stg.id >= 13 ? 0.12 : stg.id >= 7 ? 0.08 : 0.03));
     const baseDef = isBoss
-      ? (stg.bossDef != null ? stg.bossDef : 0.16)
+      ? (stg.bossDef != null ? stg.bossDef : 0.20)
       : isNemesis
-        ? (nem.def != null ? nem.def : 0.12)
+        ? (nem.def != null ? nem.def : 0.16)
         : isMini
-          ? Math.min(0.42, (mDef.def || 0.08) + (isTr ? 0.10 : 0.05))
-          : Math.min(0.40, (mDef.def || 0.08) + (isTr ? 0.06 : 0));
-    const traitDef = Math.min(0.45, baseDef + realmDefBonus);
+          ? Math.min(0.46, (mDef.def || 0.10) + (isTr ? 0.12 : 0.07))
+          : Math.min(0.42, (mDef.def || 0.08) + (isTr ? 0.08 : 0.02));
+    const traitDef = Math.min(0.55, baseDef + realmDefBonus);
 
     let hp, dmg;
     if (stg.id <= 6 && !isTr) {
@@ -7295,47 +7299,47 @@
       const bossMidBell = 1 + Math.pow(arc, 0.72) * 5.0;
       const mobMidBell = 1 + Math.pow(arc, 0.85) * 1.65;
       const lateScale = 1 + (sIdx / 19) * 2.05;
-      const introEase = stg.id === 1 ? 0.78 : stg.id === 2 ? 0.90 : 1.0;
-      const miniHp = Math.round(360 * Math.pow(1.425, sIdx) * (1 + (bossMidBell - 1) * 0.62) * introEase * waveMult);
-      const miniDmg = Math.round(23 * Math.pow(1.212, sIdx) * dmgWaveMult);
+      const introEase = stg.id === 1 ? 0.80 : stg.id === 2 ? 0.90 : 1.0;
+      const miniHp = Math.round(740 * Math.pow(1.42, sIdx) * (1 + (bossMidBell - 1) * 0.62) * introEase * waveMult);
+      const miniDmg = Math.round(42 * Math.pow(1.285, sIdx) * dmgWaveMult);
       hp = isBoss
-        ? Math.round(1380 * Math.pow(1.455, sIdx) * bossMidBell * lateScale * endlessBossMult * traitHpMult)
+        ? Math.round(1750 * Math.pow(1.41, sIdx) * bossMidBell * lateScale * endlessBossMult * traitHpMult)
         : isNemesis
           ? Math.round(miniHp * 3.0 * traitHpMult)
           : isMini
             ? Math.round(miniHp * traitHpMult)
-            : Math.round(35 * Math.pow(1.395, sIdx) * mobMidBell * introEase * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
+            : Math.round(95 * Math.pow(1.42, sIdx) * mobMidBell * introEase * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
       dmg = isBoss
-        ? Math.round(34 * Math.pow(1.215, sIdx))
+        ? Math.round(64 * Math.pow(1.290, sIdx))
         : isNemesis
           ? Math.round(miniDmg * 1.75)
           : isMini
             ? miniDmg
-            : Math.round(12 * Math.pow(1.208, sIdx) * dmgWaveMult);
+            : Math.round(24 * Math.pow(1.285, sIdx) * dmgWaveMult);
     } else {
       const z = Math.max(0, stg.id - 7); // 0..13 (Stages 7..20)
-      const rHp = (stg.id >= 13 ? 1.32 : 1.0) * (stg.id >= 19 ? 1.30 : 1.0);
-      const rDmg = (stg.id >= 13 ? 1.16 : 1.0) * (stg.id >= 19 ? 1.16 : 1.0);
+      const rHp = (stg.id >= 13 ? 2.15 : 1.0) * (stg.id >= 19 ? 1.08 : 1.0) * (stg.id >= 20 ? 1.15 : 1.0);
+      const rDmg = (stg.id >= 13 ? 1.15 : 1.0) * (stg.id >= 19 ? 1.10 : 1.0) * (stg.id >= 20 ? 1.12 : 1.0);
       const trMobHp = trDef ? (trDef.mobHpMult || 1.0) : 1.0;
       const trMiniHp = trDef ? (trDef.miniHpMult || 1.0) : 1.0;
       const trBossHp = trDef ? (trDef.bossHpMultScale || 1.0) : 1.0;
       const trDmg = trDef ? (trDef.dmgMult || 1.0) : 1.0;
-      const miniHp = Math.round(31000 * Math.pow(1.45, z) * rHp * trMiniHp * waveMult);
-      const miniDmg = Math.round(128 * Math.pow(1.228, z) * rDmg * trDmg * dmgWaveMult);
+      const miniHp = Math.round(185000 * Math.pow(1.41, z) * rHp * trMiniHp * waveMult);
+      const miniDmg = Math.round(260 * Math.pow(1.178, z) * rDmg * trDmg * dmgWaveMult);
       hp = isBoss
-        ? Math.round(340000 * Math.pow(1.46, z) * rHp * trBossHp * endlessBossMult * traitHpMult)
+        ? Math.round(1150000 * Math.pow(1.41, z) * rHp * trBossHp * endlessBossMult * traitHpMult)
         : isNemesis
           ? Math.round(miniHp * 3.0 * traitHpMult)
           : isMini
             ? Math.round(miniHp * traitHpMult)
-            : Math.round(2000 * Math.pow(1.43, z) * rHp * trMobHp * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
+            : Math.round(18500 * Math.pow(1.42, z) * rHp * trMobHp * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
       dmg = isBoss
-        ? Math.round(195 * Math.pow(1.230, z) * rDmg * trDmg)
+        ? Math.round(430 * Math.pow(1.180, z) * rDmg * trDmg)
         : isNemesis
           ? Math.round(miniDmg * 1.75)
           : isMini
             ? miniDmg
-            : Math.round(68 * Math.pow(1.225, z) * rDmg * trDmg * dmgWaveMult);
+            : Math.round(160 * Math.pow(1.175, z) * rDmg * trDmg * dmgWaveMult);
     }
     // Permanent EXP scaled for kill density; Trial Dungeons boost Run EXP 1.95x so full skill builds come online by Wave 10!
     const permScale = stg.id <= 2 ? 0.30 : stg.id <= 5 ? 0.20 : 0.14;
@@ -7354,12 +7358,15 @@
           : Math.max(1, Math.round((4 + stg.id * 2.5) * 0.5));
 
     // Mini-bosses only use ranged attacks if their underlying species is ranged (keeps max 2-3 ranged species per map!)
+    const realmSpdMult = isTr ? 1.16 : (stg.id >= 19 ? 1.16 : stg.id >= 13 ? 1.11 : stg.id >= 7 ? 1.06 : 1.0);
+    const rangedCdMult = isTr ? 0.80 : (stg.id >= 13 ? 0.85 : stg.id >= 7 ? 0.90 : 0.95);
     const isRangedEnemy = isBoss ? false : isNemesis ? true : !!mDef.ranged;
-    const projCfg = isNemesis
+    const rawProjCfg = isNemesis
       ? { ...nem.proj }
       : (isMini && mDef.ranged && mDef.proj)
-        ? { ...mDef.proj, cnt: Math.min(3, Math.max(2, mDef.proj.cnt || 2)), spread: 0.22, cd: Math.max(2.15, (mDef.proj.cd || 2.3)), r: 7.5, range: 455 }
-        : (mDef.ranged && mDef.proj ? mDef.proj : null);
+        ? { ...mDef.proj, cnt: Math.min(3, Math.max(2, mDef.proj.cnt || 2)), spread: 0.22, cd: Math.max(2.0, (mDef.proj.cd || 2.3)), r: 7.5, range: 455 }
+        : (mDef.ranged && mDef.proj ? { ...mDef.proj } : null);
+    const projCfg = rawProjCfg ? { ...rawProjCfg, cd: Math.max(1.35, Number(((rawProjCfg.cd || 2.3) * rangedCdMult).toFixed(2))) } : null;
 
     const enemy = {
       name: isBoss ? stg.bossName : isNemesis ? nem.fullName : isMini ? (stg.miniName || `${mDef.name}統領`) : mDef.name,
@@ -7375,16 +7382,16 @@
       ranged: isRangedEnemy,
       projCfg,
       spd: isBoss
-        ? Math.round((stg.bossSpd || 94) + sIdx * 0.6)
+        ? Math.round(((stg.bossSpd || 94) + sIdx * 0.6) * realmSpdMult)
         : isNemesis
-          ? Math.round((nem.spd || 94) + sIdx * 0.4)
+          ? Math.round(((nem.spd || 94) + sIdx * 0.4) * realmSpdMult)
           : isMini
-            ? Math.round(mDef.spd * 1.08)
-            : Math.round(mDef.spd * (0.94 + Math.random() * 0.12)),
+            ? Math.round(mDef.spd * 1.08 * realmSpdMult)
+            : Math.round(mDef.spd * (0.94 + Math.random() * 0.12) * realmSpdMult),
       isBoss, isMiniBoss: isMini, isNemesis, enraged: false, bossPattern: 0, miniVolley: 0, castGlow: 0,
       seed: Math.random() * 99, hitFlash: 0, stunTimer: 0, freezeTimer: 0, slowTimer: 0, sunderTimer: 0,
-      shootTimer: isNemesis ? 1.25 : isMini ? 1.5 : (projCfg ? (0.8 + Math.random() * projCfg.cd) : 2.6),
-      bossSkillTimer: 2.2, dead: false,
+      shootTimer: isNemesis ? 1.10 : isMini ? 1.35 : (projCfg ? (0.7 + Math.random() * projCfg.cd) : 2.4),
+      bossSkillTimer: isTr ? 1.7 : (stg.id >= 7 ? 1.9 : 2.15), dead: false,
     };
     state.enemies.push(enemy);
     return enemy;
@@ -7460,8 +7467,12 @@
 
   function processPendingModals() {
     if (scene !== 'combat' || !state || activeModal) return;
-    if (state.pendingRealms.length > 0) openBreakthroughModal(state.pendingRealms.shift());
-    else if (state.pendingLevelUps > 0) { state.pendingLevelUps--; openLevelUpModal(); }
+    if (state.pendingRealms.length > 0) { openBreakthroughModal(state.pendingRealms.shift()); return; }
+    while (state.pendingLevelUps > 0 && autoHunt && !activeModal && state.pendingRealms.length === 0) {
+      state.pendingLevelUps--;
+      autoPickRecommendedSkill();
+    }
+    if (state.pendingLevelUps > 0 && !activeModal) { state.pendingLevelUps--; openLevelUpModal(); }
   }
 
   function getSkillDeltaText(sid, curLv, nextLv) {
@@ -7545,7 +7556,186 @@
     return lines.join('<br>');
   }
 
-  let levelUpRerollsLeft = 1;
+  let levelUpRerollsLeft = 1, lastLevelUpChoices = null;
+
+  function rollLevelUpChoices(p) {
+    const maxAct = getMaxActiveSkills(p);
+    const activeIds = getActiveSkillIds(p);
+    const passiveIds = getPassiveSkillIds(p);
+    const activeFull = activeIds.length >= maxAct;
+    const passiveFull = passiveIds.length >= MAX_PASSIVE_SKILLS;
+
+    // Smart weighted skill pool: respects dynamic active cap (4 + realmTier) AND fixed 4 passive cap!
+    const allEligible = Object.keys(SKILLS).filter(id => {
+      const sk = SKILLS[id], cur = p.skills[id] || 0;
+      if (!isSkillAllowed(id, p) || cur >= sk.maxLv) return false;
+      if (sk.type === 'active') return cur > 0 || (!activeFull && !!sk.learnable);
+      if (sk.type === 'passive') return cur > 0 || !passiveFull;
+      return false;
+    });
+    const scoreSkill = (id) => {
+      const sk = SKILLS[id], cur = p.skills[id] || 0;
+      let w = Math.random();
+      if (sk.minTier === (p.realmTier || 0)) w += 0.90; // Strongly surface newly unlocked realm tier skills!
+      if (p.sectId === 'rogue' && sk.req !== 'realm' && sk.req !== 'any') w += 0.52; // 散修均衡混抽全流派神通與心法！
+      else if (p.sectId && sk.req === p.sectId) w += 0.72; // Surface chosen sect's 20 exclusive skills!
+      if (cur > 0) w += 0.38;                           // Let players comfortably rank up chosen build skills!
+      else if (sk.type === 'active') w += 0.28;         // Encourage discovering fresh active skills!
+      return w;
+    };
+    const actPool = allEligible.filter(id => SKILLS[id].type === 'active').sort((a, b) => scoreSkill(b) - scoreSkill(a));
+    const pasPool = allEligible.filter(id => SKILLS[id].type === 'passive').sort((a, b) => scoreSkill(b) - scoreSkill(a));
+    const fallbacks = [
+      { kind:'stat', statKey:'atk',  name:'本場殺意增幅', icon:'⚔️', desc:'本場提升 +5% 全神通傷害並回復 25% 氣血', apply:()=>{ p.runBonusAtk += 0.05; } },
+      { kind:'stat', statKey:'hp',   name:'本場氣血灌注', icon:'❤️', desc:'本場提升 +45 最大氣血並回復 35% 氣血',   apply:()=>{ p.runBonusHp += 45; } },
+      { kind:'stat', statKey:'crit', name:'本場神識暴發', icon:'👁️', desc:'本場提升 +2% 暴擊率與 +3% 全神通傷害',   apply:()=>{ p.runBonusCrit += 0.02; p.runBonusAtk += 0.03; } },
+    ];
+    const choices = [];
+    const pickFrom = (arr) => { while (arr.length) { const id = arr.shift(); if (!choices.some(c => c.id === id)) return { kind: 'skill', id }; } return null; };
+    const c1 = pickFrom(actPool) || pickFrom(pasPool); if (c1) choices.push(c1);
+    const c2 = pickFrom(pasPool) || pickFrom(actPool); if (c2) choices.push(c2);
+    const c3 = (Math.random() < 0.55 ? (pickFrom(actPool) || pickFrom(pasPool)) : (pickFrom(pasPool) || pickFrom(actPool))); if (c3) choices.push(c3);
+    while (choices.length < 3) choices.push(fallbacks[choices.length % fallbacks.length]);
+    return choices;
+  }
+
+  function scoreRecommendedChoice(choice, p) {
+    if (!choice || !p) return -999;
+    const hpRatio = p.hp / Math.max(1, p.maxHp || 1);
+    const lowHp = hpRatio < 0.62;
+    const isTrial = !!(state && state.isTrial);
+    if (choice.kind === 'stat') {
+      if (choice.statKey === 'hp') return lowHp ? 32 : 12;
+      if (choice.statKey === 'atk') return 22;
+      return 20;
+    }
+    const sk = SKILLS[choice.id];
+    if (!sk) return -999;
+    const curLv = p.skills[choice.id] || 0;
+    const maxAct = getMaxActiveSkills(p);
+    const actCnt = getActiveSkillIds(p).length;
+    const pasCnt = getPassiveSkillIds(p).length;
+    // Enforce hard slot caps so recommendation is always legal
+    if (sk.type === 'active' && curLv === 0 && actCnt >= maxAct) return -999;
+    if (sk.type === 'passive' && curLv === 0 && pasCnt >= MAX_PASSIVE_SKILLS) return -999;
+    if (curLv >= sk.maxLv) return -999;
+
+    const sect = p.sectId ? SECTS[p.sectId] : null;
+    const sigSet = new Set(sect ? Object.values(sect.skills) : []);
+    const sectCatMap = { sword:'ranged', spirit:'ranged', blade:'melee', artifact:'magic', talisman:'magic', ghost:'magic' };
+    const mults = { melee: p.meleeMult || 1, magic: p.magicMult || 1, ranged: p.rangedMult || 1 };
+    const domCat = (p.sectId && sectCatMap[p.sectId])
+      ? sectCatMap[p.sectId]
+      : Object.entries(mults).sort((a, b) => b[1] - a[1])[0][0];
+
+    let score = 0;
+    // 1. Realm tier alignment (strongly favor current-realm high-tier skills!)
+    const sTier = sk.minTier || 0;
+    score += sTier * 15;
+    if (sTier === (p.realmTier || 0)) score += 26;
+    else if (sTier < (p.realmTier || 0) - 1 && curLv === 0) score -= 18;
+
+    // 2. Sect signature & sect exclusive affinity
+    if (sigSet.has(sk.id)) score += 55;
+    if (p.sectId && p.sectId !== 'rogue' && sk.req === p.sectId) score += 38;
+    else if (p.sectId === 'rogue' && sk.req !== 'realm' && sk.req !== 'any') score += 16;
+
+    // 3. Active vs Passive synergy & build-filling strategy
+    if (sk.type === 'active') {
+      if (sk.cat === domCat) score += 24 + Math.min(22, Math.max(0, (mults[sk.cat] - 1) * 14));
+      else if (p.sectId && p.sectId !== 'rogue' && sk.cat && sk.cat !== domCat) score -= 10;
+      if (curLv === 0 && actCnt < maxAct) {
+        score += actCnt < Math.min(3, maxAct) ? 28 : 18;
+      } else if (curLv > 0) {
+        score += 18 + curLv * 3.5;
+      }
+      // Subtle base power tie-breaker
+      if (sk.dmg) score += Math.min(18, sk.dmg / 12);
+    } else {
+      const bn = sk.bonuses || {};
+      const statWeights = {
+        atkPct: 32,
+        [domCat + 'Pct']: 30,
+        cdr: 26,
+        critRate: 24,
+        critMult: 22,
+        bossPct: isTrial ? 24 : 16,
+        aoePct: 16,
+        dmgReduce: (lowHp || isTrial) ? 28 : 16,
+        hpFlat: (lowHp || isTrial) ? 22 : 13,
+        armor: (lowHp || isTrial) ? 20 : 12,
+        dodge: (lowHp || isTrial) ? 20 : 12,
+        regen: lowHp ? 22 : 10,
+        speedPct: 10,
+        expPct: 8,
+        dropPct: 7,
+        stonePct: 5,
+        pickup: 4,
+      };
+      for (const k of Object.keys(bn)) {
+        if (k in statWeights) score += statWeights[k];
+        else if (k === 'meleePct' || k === 'magicPct' || k === 'rangedPct') {
+          if (p.sectId && p.sectId !== 'rogue' && k !== (domCat + 'Pct')) score -= 30;
+          else score += 8;
+        }
+      }
+      if (curLv === 0 && pasCnt < MAX_PASSIVE_SKILLS) {
+        score += actCnt >= Math.min(3, maxAct) ? 22 : 10;
+      } else if (curLv > 0) {
+        score += 14 + curLv * 3;
+      }
+    }
+    return score;
+  }
+
+  function pickBestLevelUpChoiceIndex(choices, p) {
+    if (!choices || !choices.length) return 0;
+    let bestIdx = 0, bestScore = -Infinity;
+    for (let i = 0; i < choices.length; i++) {
+      const sc = scoreRecommendedChoice(choices[i], p);
+      if (sc > bestScore) { bestScore = sc; bestIdx = i; }
+    }
+    return bestIdx;
+  }
+
+  function applyLevelUpChoice(c, p, isAuto = false) {
+    if (!c || !p) return false;
+    if (c.kind === 'skill') {
+      const sk = SKILLS[c.id];
+      if (!sk) return false;
+      const curLv = p.skills[c.id] || 0, nxt = curLv + 1;
+      if (sk.type === 'active' && curLv === 0 && getActiveSkillIds(p).length >= getMaxActiveSkills(p)) return false;
+      if (sk.type === 'passive' && curLv === 0 && getPassiveSkillIds(p).length >= MAX_PASSIVE_SKILLS) return false;
+      p.skills[c.id] = nxt;
+      recalcStats(); updateHotbarUI(); updateHud(1);
+      if (isAuto) {
+        sfx.gem();
+        const tag = curLv === 0 ? '新習' : `Lv.${nxt}`;
+        addFloatText(p.x, p.y - 44, `🤖 自動推薦：${sk.icon}${sk.name} ${tag}`, '#fde047', 13, true);
+        showZoneToast(`🤖 自動選取推薦功法【${sk.icon} ${sk.name} ${tag}】`, sk.desc);
+      }
+      return true;
+    } else {
+      c.apply(); recalcStats(); healPlayer(Math.round(p.maxHp * 0.28), false); updateHud(1);
+      if (isAuto) {
+        sfx.gem();
+        addFloatText(p.x, p.y - 44, `🤖 自動強化：${c.icon}${c.name}`, '#4ade80', 13, true);
+        showZoneToast(`🤖 自動強化【${c.icon} ${c.name}】`, c.desc);
+      }
+      return true;
+    }
+  }
+
+  function autoPickRecommendedSkill(existingChoices = null) {
+    if (!state || !state.player) return null;
+    const p = state.player;
+    const choices = (existingChoices && existingChoices.length) ? existingChoices : rollLevelUpChoices(p);
+    const bestIdx = pickBestLevelUpChoiceIndex(choices, p);
+    const picked = choices[bestIdx] || choices[0];
+    applyLevelUpChoice(picked, p, true);
+    return picked;
+  }
+
   function openLevelUpModal(isReroll = false) {
     activeModal = 'levelup';
     const p = state.player;
@@ -7573,41 +7763,16 @@
       note.classList.add('hidden');
     }
 
-    // Smart weighted skill pool: respects dynamic active cap (4 + realmTier) AND fixed 4 passive cap!
-    const allEligible = Object.keys(SKILLS).filter(id => {
-      const sk = SKILLS[id], cur = p.skills[id] || 0;
-      if (!isSkillAllowed(id, p) || cur >= sk.maxLv) return false;
-      if (sk.type === 'active') return cur > 0 || (!activeFull && !!sk.learnable);
-      if (sk.type === 'passive') return cur > 0 || !passiveFull;
-      return false;
-    });
-    const scoreSkill = (id) => {
-      const sk = SKILLS[id], cur = p.skills[id] || 0;
-      let w = Math.random();
-      if (sk.minTier === (p.realmTier || 0)) w += 0.90; // Strongly surface newly unlocked realm tier skills!
-      if (p.sectId === 'rogue' && sk.req !== 'realm' && sk.req !== 'any') w += 0.52; // 散修均衡混抽全流派神通與心法！
-      else if (p.sectId && sk.req === p.sectId) w += 0.72; // Surface chosen sect's 20 exclusive skills!
-      if (cur > 0) w += 0.38;                           // Let players comfortably rank up chosen build skills!
-      else if (sk.type === 'active') w += 0.28;         // Encourage discovering fresh active skills!
-      return w;
-    };
-    const actPool = allEligible.filter(id => SKILLS[id].type === 'active').sort((a, b) => scoreSkill(b) - scoreSkill(a));
-    const pasPool = allEligible.filter(id => SKILLS[id].type === 'passive').sort((a, b) => scoreSkill(b) - scoreSkill(a));
-    const fallbacks = [
-      { kind:'stat', name:'本場殺意增幅', icon:'⚔️', desc:'本場提升 +5% 全神通傷害並回復 25% 氣血', apply:()=>{ p.runBonusAtk += 0.05; } },
-      { kind:'stat', name:'本場氣血灌注', icon:'❤️', desc:'本場提升 +45 最大氣血並回復 35% 氣血',   apply:()=>{ p.runBonusHp += 45; } },
-      { kind:'stat', name:'本場神識暴發', icon:'👁️', desc:'本場提升 +2% 暴擊率與 +3% 全神通傷害',   apply:()=>{ p.runBonusCrit += 0.02; p.runBonusAtk += 0.03; } },
-    ];
-    const choices = [];
-    const pickFrom = (arr) => { while (arr.length) { const id = arr.shift(); if (!choices.some(c => c.id === id)) return { kind: 'skill', id }; } return null; };
-    const c1 = pickFrom(actPool) || pickFrom(pasPool); if (c1) choices.push(c1);
-    const c2 = pickFrom(pasPool) || pickFrom(actPool); if (c2) choices.push(c2);
-    const c3 = (Math.random() < 0.55 ? (pickFrom(actPool) || pickFrom(pasPool)) : (pickFrom(pasPool) || pickFrom(actPool))); if (c3) choices.push(c3);
-    while (choices.length < 3) choices.push(fallbacks[choices.length % fallbacks.length]);
+    const choices = rollLevelUpChoices(p);
+    lastLevelUpChoices = choices;
+    const recIdx = pickBestLevelUpChoiceIndex(choices, p);
 
     const grid = document.getElementById('lvlUpChoices'); grid.innerHTML = '';
     choices.forEach((c, idx) => {
-      const btn = document.createElement('button'); btn.className = 'xian-card lvl-card p-3 text-left flex flex-col justify-between gap-1.5';
+      const isRec = idx === recIdx;
+      const btn = document.createElement('button');
+      btn.className = `xian-card lvl-card ${isRec ? 'lvl-card-rec' : ''} p-3 text-left flex flex-col justify-between gap-1.5`;
+      const recPill = isRec ? '<span class="text-[9.5px] font-black px-1.5 py-0.5 rounded bg-[#9a6816] text-[#fffbeb] border border-[#fde047] shrink-0">⭐推薦</span>' : '';
       if (c.kind === 'skill') {
         const sk = SKILLS[c.id], curLv = p.skills[c.id] || 0, nxt = curLv + 1;
         const reqLabel = sk.req === 'realm' ? `${REALMS[sk.minTier || 0].short}` : `${SECTS[sk.req].name}`;
@@ -7623,16 +7788,21 @@
                   <div class="flex items-center gap-1 flex-wrap mt-0.5"><span class="text-[10px] font-bold text-[#5eead4] leading-none">${reqLabel}${sk.type === 'active' ? '神通' : '心法'}</span>${renderSkillDmgBadge(sk, false)}</div>
                 </div>
               </div>
-              <span class="text-[10px] font-black px-1.5 py-0.5 rounded shrink-0 ${sk.type === 'active' ? 'bg-[#b45309] text-white' : 'bg-[#0f766e] text-white'}">${curLv === 0 ? '新習' : `Lv.${curLv}→${nxt}`}</span>
+              <div class="flex flex-col items-end gap-0.5 shrink-0">
+                <span class="text-[10px] font-black px-1.5 py-0.5 rounded shrink-0 ${sk.type === 'active' ? 'bg-[#b45309] text-white' : 'bg-[#0f766e] text-white'}">${curLv === 0 ? '新習' : `Lv.${curLv}→${nxt}`}</span>
+                ${recPill}
+              </div>
             </div>
             <p class="lvl-card-desc text-xs text-[#cbd5e1] mt-1.5">${sk.desc}</p>
             ${showDelta ? `<div class="lvl-card-delta mt-1.5 rounded bg-[#0f1622] border border-[#475569] px-2 py-1 text-[11px] text-[#93c5fd]">${deltaTxt}</div>` : ''}
           </div>
         `;
         btn.onclick = () => {
-          if (sk.type === 'active' && curLv === 0 && getActiveSkillIds(p).length >= getMaxActiveSkills(p)) return;
-          if (sk.type === 'passive' && curLv === 0 && getPassiveSkillIds(p).length >= MAX_PASSIVE_SKILLS) return;
-          p.skills[c.id] = nxt; recalcStats(); document.getElementById('levelUpOverlay').classList.add('hidden'); activeModal = null; updateHotbarUI(); updateHud(1); processPendingModals();
+          if (!applyLevelUpChoice(c, p, false)) return;
+          lastLevelUpChoices = null;
+          document.getElementById('levelUpOverlay').classList.add('hidden');
+          activeModal = null;
+          processPendingModals();
         };
       } else {
         btn.innerHTML = `
@@ -7642,12 +7812,21 @@
                 <span class="lvl-card-ico text-xl shrink-0">${c.icon}</span>
                 <div class="lvl-card-title font-brush font-black text-sm sm:text-base text-[#fef3c7] truncate">${c.name}</div>
               </div>
-              <span class="text-[10px] font-black px-1.5 py-0.5 rounded shrink-0 bg-[#16a34a] text-white">強化</span>
+              <div class="flex flex-col items-end gap-0.5 shrink-0">
+                <span class="text-[10px] font-black px-1.5 py-0.5 rounded shrink-0 bg-[#16a34a] text-white">強化</span>
+                ${recPill}
+              </div>
             </div>
             <p class="lvl-card-desc text-xs text-[#cbd5e1] mt-1.5">${c.desc}</p>
           </div>
         `;
-        btn.onclick = () => { c.apply(); recalcStats(); healPlayer(Math.round(p.maxHp * 0.28), false); document.getElementById('levelUpOverlay').classList.add('hidden'); activeModal = null; updateHud(1); processPendingModals(); };
+        btn.onclick = () => {
+          applyLevelUpChoice(c, p, false);
+          lastLevelUpChoices = null;
+          document.getElementById('levelUpOverlay').classList.add('hidden');
+          activeModal = null;
+          processPendingModals();
+        };
       }
       grid.appendChild(btn);
     });
@@ -11903,11 +12082,12 @@
     if (k === 't' && (scene === 'town' || scene === 'combat')) { if (activeModal === 'treasure') closeAllModals(); else if (!activeModal) openTreasureModal(); return; }
     if (k === 'c' && (scene === 'town' || scene === 'combat')) { if (activeModal === 'stats') closeAllModals(); else if (!activeModal) openStatsModal(); return; }
     if (activeModal === 'levelup' && ['1','2','3'].includes(k)) { const bs = document.querySelectorAll('#lvlUpChoices button'); if (bs[Number(k)-1]) bs[Number(k)-1].click(); return; }
+    if (activeModal === 'levelup' && k === 'g') { toggleAutoHunt(); return; }
     if (k === 'escape') { if (socketPickerCtx) { closeSocketPicker(); return; } if (compareBagUid) { closeCompareModal(); return; } if (pendingDowngradeUid) { closeEquipConfirmModal(); return; } if (activeModal && activeModal !== 'levelup' && activeModal !== 'breakthrough' && activeModal !== 'end') closeAllModals(); else if (scene === 'combat' && !activeModal) openPauseModal(); return; }
     if (scene === 'town' && !activeModal && (k === 'e' || k === ' ' || k === 'enter')) { const n = getNearestTownNpc(); if (n) { e.preventDefault(); sfx.init(); n.action(); } }
     if (scene === 'combat' && !activeModal) {
       if (k === ' ' || k === 'shift') { e.preventDefault(); triggerDash(); }
-      else if (k === 'g') { autoHunt = !autoHunt; const b = document.getElementById('btnToggleAuto'); b.classList.toggle('auto-on', autoHunt); b.innerHTML = autoHunt ? '🤖<span class="hud-desktop-only"> 巡獵:開</span>' : '🤖<span class="hud-desktop-only"> 巡獵</span>'; }
+      else if (k === 'g') toggleAutoHunt();
       else if (k === 'b') returnToTown();
     }
   });
@@ -12156,7 +12336,27 @@
   document.getElementById('btnPause').onclick = () => { if (scene === 'combat' && !activeModal) openPauseModal(); };
   document.getElementById('btnDashAction').onclick = () => { if (scene === 'combat' && !activeModal) triggerDash(); };
   document.getElementById('btnToggleMute').onclick = () => { sfx.init(); sfx.muted = !sfx.muted; document.getElementById('btnToggleMute').textContent = sfx.muted ? '🔇' : '🔊'; };
-  document.getElementById('btnToggleAuto').onclick = () => { autoHunt = !autoHunt; const b = document.getElementById('btnToggleAuto'); b.classList.toggle('auto-on', autoHunt); b.innerHTML = autoHunt ? '🤖<span class="hud-desktop-only"> 巡獵:開</span>' : '🤖<span class="hud-desktop-only"> 巡獵</span>'; };
+  function toggleAutoHunt() {
+    autoHunt = !autoHunt;
+    const b = document.getElementById('btnToggleAuto');
+    b.classList.toggle('auto-on', autoHunt);
+    b.innerHTML = autoHunt ? '🤖<span class="hud-desktop-only"> 巡獵:開</span>' : '🤖<span class="hud-desktop-only"> 巡獵</span>';
+    if (autoHunt) {
+      showZoneToast('🤖 自動巡獵開啟！', '已啟用自動戰鬥＋升級自動選取推薦功法！');
+      if (scene === 'combat' && state && activeModal === 'levelup') {
+        autoPickRecommendedSkill(lastLevelUpChoices);
+        lastLevelUpChoices = null;
+        document.getElementById('levelUpOverlay').classList.add('hidden');
+        activeModal = null;
+        processPendingModals();
+      } else if (scene === 'combat' && state && !activeModal) {
+        processPendingModals();
+      }
+    } else {
+      showZoneToast('🤖 自動巡獵已關閉', '升級時將恢復手動選擇功法');
+    }
+  }
+  document.getElementById('btnToggleAuto').onclick = toggleAutoHunt;
   document.getElementById('btnGambleItem').onclick = () => { gambleMysteryItem(); if (isMobUI()) { bagMobTab = 'inspect'; renderBagModal(); } };
   const btnGambleMob = document.getElementById('btnGambleItemMob');
   if (btnGambleMob) btnGambleMob.onclick = () => { gambleMysteryItem(); if (isMobUI()) { bagMobTab = 'inspect'; renderBagModal(); } };
