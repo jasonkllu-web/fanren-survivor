@@ -573,9 +573,15 @@
   }
   @media (max-width: 639px) and (max-height: 700px) {
     #statsOverlay .xian-header { padding: 4px 8px !important; }
-    #statsOverlay .stat-row { padding: 3.5px 6px !important; }
+    #statsOverlay .stats-body > * + * { margin-top: 3.5px !important; }
+    #statsOverlay #statsRowsList > * + * { margin-top: 3px !important; }
+    #statsOverlay .stat-row { padding: 2.5px 6px !important; }
     #statsOverlay .stat-row-per { font-size: 9.5px !important; }
     #statsOverlay #statsMobSummary { padding: 3px 5px !important; font-size: 9.5px !important; }
+    #realmTokensBar { padding: 2.5px 6px !important; font-size: 9.5px !important; line-height: 1.2 !important; }
+    #trialTokenBanner { padding: 4px 6px !important; font-size: 10px !important; }
+    .trial-card { padding: 6px 8px !important; }
+    .trial-lore-text { font-size: 9.5px !important; line-height: 1.22 !important; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
     #titleHeroCanvas { width: 62px !important; height: 62px !important; }
     .lvl-card { padding: 6px 8px !important; }
     .lvl-card-desc { -webkit-line-clamp: 1 !important; }
@@ -678,6 +684,41 @@
   .w-2 { width: 0.5rem; }
   .h-2 { height: 0.5rem; }
   .object-cover { object-fit: cover; }
+  .bg-\[\#1f180b\] { background-color: #1f180b; }
+  .bg-\[\#21190b\] { background-color: #21190b; }
+  .bg-\[\#1e180c\] { background-color: #1e180c; }
+  .border-\[\#eab308\]\/80 { border-color: rgba(234,179,8,0.80); }
+  .border-\[\#eab308\]\/75 { border-color: rgba(234,179,8,0.75); }
+  .border-\[\#eab308\]\/70 { border-color: rgba(234,179,8,0.70); }
+  .trial-card {
+    background: linear-gradient(155deg, #1b2232 0%, #121722 100%);
+    border: 2px solid #9a7b3b;
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  }
+  .trial-card-cleared { border-color: #22c55e; background: linear-gradient(155deg, #13251e 0%, #0f1817 100%); }
+  .trial-card-locked { border-color: #334155; background: rgba(18,24,34,0.72); opacity: 0.65; }
+  .token-chip {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 1px 6px; border-radius: 6px; font-size: 10px; font-weight: 800; white-space: nowrap;
+  }
+  .token-chip-owned { background: #2c210a; border: 1px solid #eab308; color: #fde047; }
+  .token-chip-miss  { background: #141b26; border: 1px dashed #475569; color: #94a3b8; }
+  .bt-ready-pill {
+    cursor: pointer; background: linear-gradient(90deg, #9a6816 0%, #ca8a04 100%);
+    color: #fffbeb !important; border: 1px solid #fef08a; border-radius: 6px; padding: 0 5px;
+    font-weight: 900; box-shadow: 0 0 10px rgba(250,204,21,0.55);
+  }
+  @media (min-width: 1024px) {
+    #trialListContainer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 639px) {
+    #realmTokensBar { padding: 3px 6px !important; font-size: 10px !important; line-height: 1.2 !important; }
+    #trialTokenBanner { padding: 5px 7px !important; font-size: 10.5px !important; }
+    .trial-card { padding: 7px 9px !important; gap: 4px !important; }
+    .trial-lore-text { font-size: 10px !important; line-height: 1.25 !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  }
   .inline-block { display: inline-block; }
   .align-middle { vertical-align: middle; }
   .ml-0\.5 { margin-left: 0.125rem; }
@@ -1004,17 +1045,28 @@
   </div>
 </div>
 
-<!-- ==================== STAGE SELECT MODAL (20 CULTIVATION REALMS) ==================== -->
+<!-- ==================== STAGE SELECT & PINNACLE TRIAL DUNGEONS MODAL ==================== -->
 <div id="stageOverlay" class="fixed inset-0 z-40 hidden flex items-center justify-center p-2 sm:p-3 bg-black/78 backdrop-blur-sm">
   <div class="xian-window w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]">
-    <div class="xian-header px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-      <div class="font-brush font-black text-sm sm:text-base">🌀 二十大修仙秘境</div>
+    <div class="xian-header px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+        <button id="btnStageTabMain" class="xian-btn xian-btn-jade px-2 sm:px-3 py-1 text-[11px] sm:text-xs whitespace-nowrap">🌀 二十大秘境</button>
+        <button id="btnStageTabTrial" class="xian-btn px-2 sm:px-3 py-1 text-[11px] sm:text-xs whitespace-nowrap border-[#eab308] text-[#fde047]">🏯 破境副本(6)</button>
+      </div>
       <button id="btnCloseStages" class="xian-btn px-2.5 py-1 text-xs shrink-0">✕</button>
     </div>
     <div class="p-2.5 sm:p-4 xian-scroll space-y-2">
-      <div id="stageMobRealmTabs" class="mob-only-bar items-center justify-between gap-1"></div>
-      <div id="stageListContainer" class="space-y-1.5 sm:space-y-2"></div>
-      <div id="stageMobPager" class="mob-only-bar items-center justify-between gap-2 pt-0.5"></div>
+      <div id="stageMainSection" class="space-y-1.5 sm:space-y-2">
+        <div id="stageMobRealmTabs" class="mob-only-bar items-center justify-between gap-1"></div>
+        <div id="stageListContainer" class="space-y-1.5 sm:space-y-2"></div>
+        <div id="stageMobPager" class="mob-only-bar items-center justify-between gap-2 pt-0.5"></div>
+      </div>
+      <div id="stageTrialSection" class="hidden space-y-1.5 sm:space-y-2">
+        <div id="trialTokenBanner" class="rounded-xl border border-[#eab308]/80 bg-[#1f180b] px-2.5 py-1.5 sm:px-3 sm:py-2 space-y-1"></div>
+        <div id="trialMobRealmTabs" class="mob-only-bar items-center justify-between gap-1"></div>
+        <div id="trialListContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-1.5 sm:gap-2"></div>
+        <div id="trialMobPager" class="mob-only-bar items-center justify-between gap-2 pt-0.5"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -1049,6 +1101,7 @@
           </div>
           <div id="equippedGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 sm:gap-2"></div>
           <div id="activeSetBonusBox" class="rounded-lg border border-[#166534] bg-[#0f2419] px-2 py-1 text-[10.5px] sm:text-[11px] text-[#86efac]"></div>
+          <div id="bagTokensStrip" class="hidden hud-desktop-only rounded-lg border border-[#eab308]/70 bg-[#21190b] px-2 py-1 text-[10.5px] text-[#fde047]"></div>
           <div class="mob-only-bar items-center justify-between gap-2 bg-[#1f1a10] border border-[#b5924c] rounded-lg px-2 py-1.5">
             <span class="font-black text-[11px] text-[#fde047]">🎲 寶光閣賭寶</span>
             <button id="btnGambleItemMob" class="xian-btn xian-btn-gold px-2.5 py-1 text-[11px] shrink-0">賭寶 (💎 <span id="gambleCostTextMob">180</span>)</button>
@@ -1102,6 +1155,8 @@
     <div class="stats-body p-2.5 sm:p-4 xian-scroll space-y-2.5">
       <!-- Realm Progression Strip -->
       <div id="realmProgressBar" class="grid grid-cols-5 gap-1 text-center text-[10px] sm:text-[11px] font-black"></div>
+      <!-- Breakthrough Tokens & Ready Action Strip -->
+      <div id="realmTokensBar" class="hidden rounded-lg border border-[#eab308]/75 bg-[#1e180c] px-2.5 py-1.5 text-[10.5px] sm:text-xs"></div>
 
       <div class="stats-info-bar hud-desktop-only flex flex-wrap items-center justify-between gap-2 bg-[#141c28] border border-[#6b5835] rounded-lg px-3 py-2 text-xs font-bold">
         <div class="flex flex-wrap items-center gap-2.5">
@@ -2602,6 +2657,135 @@
   }
 
   // =========================================================================
+  // 6A. 6 LORE PINNACLE TRIAL DUNGEONS (築基3 / 結丹2 / 元嬰1) & PERMANENT TOKENS!
+  // =========================================================================
+  const TRIAL_TOKENS = [
+    { id:'token_zj_1', realmReq:2, forTier:3, icon:'🐉', name:'千年墨蛟妖丹', short:'墨蛟妖丹', trialId:'trial_zj_1', desc:'寒潭千年墨蛟本命妖丹，築基升結丹破境信物（不可出售・不可丟棄）' },
+    { id:'token_zj_2', realmReq:2, forTier:3, icon:'🌟', name:'星海凝丹玉簡', short:'凝丹玉簡', trialId:'trial_zj_2', desc:'天星城秘傳結丹心訣玉簡，築基升結丹破境信物（不可出售・不可丟棄）' },
+    { id:'token_zj_3', realmReq:2, forTier:3, icon:'🌿', name:'九曲靈參降塵丹', short:'降塵靈丹', trialId:'trial_zj_3', desc:'萬年九曲靈參煉製降塵丹，築基升結丹破境信物（不可出售・不可丟棄）' },
+    { id:'token_jd_1', realmReq:3, forTier:4, icon:'🔥', name:'血焰古魔元核', short:'古魔元核', trialId:'trial_jd_1', desc:'封存太古真魔本源煞氣，結丹升元嬰破境信物（不可出售・不可丟棄）' },
+    { id:'token_jd_2', realmReq:3, forTier:4, icon:'⚡', name:'九曲凝嬰雷劫符', short:'凝嬰劫符', trialId:'trial_jd_2', desc:'引導碎丹化嬰紫霄雷劫，結丹升元嬰破境信物（不可出售・不可丟棄）' },
+    { id:'token_yy_1', realmReq:4, forTier:null, icon:'👑', name:'昆吾化神飛升印', short:'化神道印', trialId:'trial_yy_1', desc:'斬殺元剎聖祖分身所獲人界至尊道印（不可出售・不可丟棄 · 永久全傷+15%・氣血+15%）' },
+  ];
+  const TRIAL_TOKEN_MAP = Object.fromEntries(TRIAL_TOKENS.map(t => [t.id, t]));
+  const REALM_REQUIRED_TOKENS = {
+    1: [],
+    2: [],
+    3: ['token_zj_1', 'token_zj_2', 'token_zj_3'], // 築基 → 結丹：須集齊 3 個築基副本信物！
+    4: ['token_jd_1', 'token_jd_2'],               // 結丹 → 元嬰：須集齊 2 個結丹副本信物！
+  };
+
+  const TRIAL_DUNGEONS = [
+    // === 築基期 3 大破境副本（接近築基期上限 Lv.55~59 強度才打得贏！）===
+    {
+      trialId:'trial_zj_1', isTrial:true, id:12, reqRealmTier:2, targetBreakthroughTier:3,
+      orderLabel:'築基副本 I', code:'築基巔峰・結丹試煉 I', recLv:55,
+      name:'試煉一・古傳送陣寒潭蛟巢',
+      lore:'越國魔道六宗入寇前夕，深入古修遺址傳送陣秘窟，力斬化形邊緣的寒潭千年墨蛟祖！',
+      maxWaves:10, waveDuration:18, miniWaves:[4, 7],
+      mobHpMult:1.35, miniHpMult:1.50, bossHpMultScale:1.80, dmgMult:1.18,
+      biome:'scarlet_ruins', miniName:'燕家堡・鬼靈暗衛統領', miniKind:'ghost_sect_disciple',
+      bossName:'寒潭千年墨蛟祖', bossKind:'snake', bossStyle:'storm_serpent', bossCol:'#0ea5e9',
+      bossSpd:106, bossHpMult:1.05, bossDef:0.24, mobExp:760,
+      mobs:['tianque_disciple','copper_golem','blood_zombie'],
+      tokenId:'token_zj_1',
+      theme:{ a:'#162b32', b:'#0e1d22', road:'#364c52', acc:'#38bdf8', vig:'rgba(4,16,24,0.56)', atm:'#7dd3fc' },
+    },
+    {
+      trialId:'trial_zj_2', isTrial:true, id:12, reqRealmTier:2, targetBreakthroughTier:3,
+      orderLabel:'築基副本 II', code:'築基巔峰・結丹試煉 II', recLv:57,
+      name:'試煉二・天星城古魔祭壇',
+      lore:'橫渡傳送陣初入亂星海，於內星海聖山斬破逆星盟與六級裂風青鵬皇聯手血祭大陣！',
+      maxWaves:10, waveDuration:18, miniWaves:[4, 7],
+      mobHpMult:1.65, miniHpMult:1.80, bossHpMultScale:2.25, dmgMult:1.28,
+      biome:'star_sea_coast', miniName:'逆星盟・黑衣護法長老', miniKind:'star_palace_guard',
+      bossName:'六級妖尊・裂風青鵬皇', bossKind:'boss_demon', bossStyle:'yaksha', bossCol:'#6366f1',
+      bossSpd:112, bossHpMult:1.05, bossDef:0.26, mobExp:840,
+      mobs:['star_palace_guard','sea_crab','wind_roc'],
+      tokenId:'token_zj_2',
+      theme:{ a:'#18203a', b:'#101629', road:'#3c4566', acc:'#818cf8', vig:'rgba(8,10,28,0.58)', atm:'#a5b4fc' },
+    },
+    {
+      trialId:'trial_zj_3', isTrial:true, id:12, reqRealmTier:2, targetBreakthroughTier:3,
+      orderLabel:'築基副本 III', code:'築基極限・結丹試煉 III', recLv:59,
+      name:'試煉三・虛天殿降塵靈參道',
+      lore:'三百年一開虛天殿前關！硬抗冰火雙煞古傀與蠻胡子血魔投影，奪取結丹靈藥九曲靈參！',
+      maxWaves:10, waveDuration:18, miniWaves:[4, 7],
+      mobHpMult:2.00, miniHpMult:2.15, bossHpMultScale:2.75, dmgMult:1.38,
+      biome:'ice_fire_corridor', miniName:'虛天・冰火雙煞古傀王', miniKind:'ice_puppet',
+      bossName:'虛天殿・蠻胡子血魔投影', bossKind:'human_boss', bossStyle:'blood_master', bossCol:'#e11d48',
+      bossSpd:102, bossHpMult:1.08, bossDef:0.28, mobExp:920,
+      mobs:['ice_puppet','frost_spider','flame_toad'],
+      tokenId:'token_zj_3',
+      theme:{ a:'#2a162b', b:'#1a0e1d', road:'#4c314f', acc:'#f43f5e', vig:'rgba(24,6,22,0.58)', atm:'#fda4af' },
+    },
+    // === 結丹期 2 大破境副本（接近結丹期上限 Lv.92~99 強度才打得贏！）===
+    {
+      trialId:'trial_jd_1', isTrial:true, id:18, reqRealmTier:3, targetBreakthroughTier:4,
+      orderLabel:'結丹副本 I', code:'結丹巔峰・元嬰試煉 I', recLv:94,
+      name:'試煉四・墜魔谷靈燭封魂壇',
+      lore:'墜魔谷上古魔隙震動！以結丹圓滿之姿闖入古魔核心祭壇，鎮壓衝破封印的血焰六臂魔尊！',
+      maxWaves:10, waveDuration:18, miniWaves:[4, 7],
+      mobHpMult:1.45, miniHpMult:1.65, bossHpMultScale:1.90, dmgMult:1.22,
+      biome:'devilfall_rift', miniName:'南隴侯・魔化護法', miniKind:'corrupted_cultivator',
+      bossName:'古魔分魂・血焰六臂魔尊', bossKind:'boss_demon', bossStyle:'flame_demon', bossCol:'#f97316',
+      bossSpd:98, bossHpMult:1.10, bossDef:0.32, mobExp:4200,
+      mobs:['outer_demon_grunt','magma_golem','corrupted_cultivator'],
+      tokenId:'token_jd_1',
+      theme:{ a:'#2c1212', b:'#1c0a0a', road:'#4a2824', acc:'#fb923c', vig:'rgba(34,6,6,0.60)', atm:'#fdba74' },
+    },
+    {
+      trialId:'trial_jd_2', isTrial:true, id:18, reqRealmTier:3, targetBreakthroughTier:4,
+      orderLabel:'結丹副本 II', code:'結丹極限・元嬰試煉 II', recLv:98,
+      name:'試煉五・慕蘭法戰碎丹雷劫台',
+      lore:'慕蘭草原法士大舉犯境！坐鎮落雲宗護山大陣硬撼慕蘭大上師聖禽法相，引天雷碎丹成嬰！',
+      maxWaves:10, waveDuration:18, miniWaves:[4, 7],
+      mobHpMult:1.80, miniHpMult:2.05, bossHpMultScale:2.45, dmgMult:1.34,
+      biome:'kunwu_seal_hall', miniName:'慕蘭草原・四大神師先鋒', miniKind:'mulan_shaman',
+      bossName:'慕蘭大上師・聖禽法相', bossKind:'human_boss', bossStyle:'wentianren', bossCol:'#a855f7',
+      bossSpd:108, bossHpMult:1.08, bossDef:0.35, mobExp:4800,
+      mobs:['mulan_shaman','kunwu_knight','reverse_star_elder'],
+      tokenId:'token_jd_2',
+      theme:{ a:'#1b1a36', b:'#111024', road:'#3c3861', acc:'#c084fc', vig:'rgba(14,8,30,0.60)', atm:'#e9d5ff' },
+    },
+    // === 元嬰期 1 大終極副本（接近元嬰期極限 Lv.100+ 滿配才打得贏！）===
+    {
+      trialId:'trial_yy_1', isTrial:true, id:20, reqRealmTier:4, targetBreakthroughTier:null,
+      orderLabel:'元嬰終極副本', code:'元嬰極限・昆吾鎮魔絕戰', recLv:100,
+      name:'試煉六・昆吾山鎮魔塔元剎魔祖',
+      lore:'人界篇終極一戰！大晉昆吾山封印裂開，以元嬰大圓滿死戰上古真魔「元剎聖祖分身」，證道半步化神！',
+      maxWaves:10, waveDuration:18, miniWaves:[4, 7],
+      mobHpMult:1.85, miniHpMult:2.20, bossHpMultScale:2.80, dmgMult:1.40,
+      biome:'celestial_blood_domain', miniName:'鎮魔塔・銀翅夜叉魔皇', miniKind:'blood_yaksha',
+      bossName:'上古魔祖・元剎聖祖分身', bossKind:'boss_demon', bossStyle:'primordial', bossCol:'#eab308',
+      bossSpd:108, bossHpMult:1.15, bossDef:0.40, mobExp:7500,
+      mobs:['true_demon_guard','blood_yaksha','primordial_wraith'],
+      tokenId:'token_yy_1',
+      theme:{ a:'#221426', b:'#140b18', road:'#442e47', acc:'#facc15', vig:'rgba(24,8,20,0.64)', atm:'#fde047' },
+    },
+  ];
+  const TRIAL_MAP = Object.fromEntries(TRIAL_DUNGEONS.map(tr => [tr.trialId, tr]));
+
+  function hasTrialToken(tokenId) {
+    return !!(saveData && saveData.tokens && saveData.tokens[tokenId]);
+  }
+  function getBreakthroughReqStatus(targetTier, ch = saveData.char) {
+    const needLv = REALM_THRESHOLDS[targetTier] || 1;
+    const curLv = (ch && ch.level) || 1;
+    const lvOk = curLv >= needLv;
+    const reqTokens = REALM_REQUIRED_TOKENS[targetTier] || [];
+    const ownedTokens = reqTokens.filter(tid => hasTrialToken(tid));
+    const missingTokens = reqTokens.filter(tid => !hasTrialToken(tid));
+    const tokensOk = missingTokens.length === 0;
+    return { targetTier, ok: lvOk && tokensOk, lvOk, needLv, curLv, tokensOk, reqTokens, ownedTokens, missingTokens };
+  }
+  function getNextBreakthroughStatus(ch = saveData.char) {
+    const curTier = (ch && ch.realmTier) || 0;
+    if (curTier >= 4) return null;
+    return getBreakthroughReqStatus(curTier + 1, ch);
+  }
+
+  // =========================================================================
   // 6B. 25 SECT-ALIGNED CELESTIAL TREASURES (通天法寶 — FIXED 0.05% DROP RATE!)
   // =========================================================================
   const TREASURE_DROP_RATE = 0.0005; // Strictly fixed 0.05% per enemy kill (halved from 0.1%)!
@@ -3114,6 +3298,8 @@
       stones: 120,
       unlockedStage: 1,
       clearedStages: [],
+      clearedTrials: [],      // 已通關的 6 大破境試煉副本 ID
+      tokens: {},             // 永久破境信物（不可出售、不可丟棄！）{ [tokenId]: true }
       alchemy: {},
       equipped: { weapon: null, armor: null, helm: null, boots: null, ring: null, amulet: null },
       bag: [],
@@ -3157,11 +3343,20 @@
         if (n > 0) normPets[pid] = n;
       }
     }
+    const normTokens = {};
+    if (p.tokens && typeof p.tokens === 'object') {
+      for (const [tid, v] of Object.entries(p.tokens)) {
+        if (TRIAL_TOKEN_MAP[tid] && v) normTokens[tid] = true;
+      }
+    }
+    const normClearedTrials = Array.isArray(p.clearedTrials) ? p.clearedTrials.filter(id => !!TRIAL_MAP[id]) : [];
     const eqPet = (p.equippedPet && normPets[p.equippedPet] > 0) ? p.equippedPet : null;
     return {
       stones: Math.max(0, Math.round(Number(p.stones) || 0)),
       unlockedStage: Math.max(1, Math.min(STAGES.length, Math.round(Number(p.unlockedStage) || 1))),
       clearedStages: Array.isArray(p.clearedStages) ? p.clearedStages.filter(n => Number.isFinite(n) && n >= 1 && n <= STAGES.length) : [],
+      clearedTrials: normClearedTrials,
+      tokens: normTokens,
       alchemy: (p.alchemy && typeof p.alchemy === 'object') ? p.alchemy : {},
       equipped: normEq,
       bag: normBag,
@@ -3286,7 +3481,7 @@
     return (obj.char.level > 1) || (obj.unlockedStage > 1) || (obj.clearedStages && obj.clearedStages.length > 0)
       || (obj.bag && obj.bag.length > 0) || Object.values(obj.equipped || {}).some(Boolean)
       || Object.keys(obj.treasures || {}).length > 0 || Object.keys(obj.cores || {}).length > 0
-      || Object.keys(obj.pets || {}).length > 0 || (obj.petShards > 0) || (obj.stones !== 120 && obj.stones > 0);
+      || Object.keys(obj.pets || {}).length > 0 || (obj.petShards > 0) || Object.keys(obj.tokens || {}).length > 0 || (obj.stones !== 120 && obj.stones > 0);
   }
   function escHtml(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -5986,6 +6181,11 @@
     if (eqPet && eqPet.stats) {
       for (const [k, v] of Object.entries(eqPet.stats)) if (k in gSum) gSum[k] += v;
     }
+    // 元嬰終極副本信物【👑 昆吾化神飛升印】永久加成 (+15% 全傷, +15% 氣血)!
+    if (hasTrialToken('token_yy_1')) {
+      gSum.atkPct += 0.15;
+      gSum.hpPct += 0.15;
+    }
 
     const setCounts = getActiveSetCounts();
     const mySetCnt = p.sectId ? (setCounts[p.sectId] || 0) : 0;
@@ -6060,8 +6260,10 @@
     p.dashMaxCd = Number(((legPowers.has('leg_dash') ? 1.65 : 2.5) * ((p.realmTier || 0) >= 2 ? 0.85 : 1)).toFixed(2));
   }
 
-  function createCombatState(stageId) {
-    const stage = STAGES[stageId - 1] || STAGES[0], ch = saveData.char;
+  function createCombatState(stageId, trialObj = null) {
+    const stage = trialObj ? trialObj : (STAGES[stageId - 1] || STAGES[0]), ch = saveData.char;
+    const maxW = trialObj ? (trialObj.maxWaves || 10) : WAVES_PER_STAGE;
+    const waveDur = trialObj ? (trialObj.waveDuration || 18) : WAVE_DURATION;
     const p = {
       x: 0, y: 0, vx: 0, vy: 0, dir: 1, walkPhase: 0,
       // Permanent Cultivation Level (Realms & Spirit Root Stat Points — saved permanently)
@@ -6082,12 +6284,13 @@
       jindanPulseCd: 5.0, nascentFireCd: 2.2, nascentCheatReady: (ch.realmTier || 0) >= 4,
     };
     return {
-      stage, time: 0, kills: 0, stonesEarned: 0, stonesCommitted: 0,
-      wave: 1, maxWaves: WAVES_PER_STAGE, waveTimer: WAVE_DURATION, waveDuration: WAVE_DURATION,
+      stage, isTrial: !!trialObj, trial: trialObj || null, tokenAwardedThisRun: null,
+      time: 0, kills: 0, stonesEarned: 0, stonesCommitted: 0,
+      wave: 1, maxWaves: maxW, waveTimer: waveDur, waveDuration: waveDur,
       bossSpawned: false, stageCleared: false, postBossTimer: 0,
       lootedThisRun: [], treasuresThisRun: [], coresThisRun: [], ticketsThisRun: 0, player: p,
       petUnit: { x: 26, y: 12, dir: 1 },
-      nemesisEnabled: Math.random() < NEMESIS_STAGE_CHANCE,
+      nemesisEnabled: !trialObj && Math.random() < NEMESIS_STAGE_CHANCE,
       nemesisWave: 6 + Math.floor(Math.random() * 13),
       nemesisSpawned: false,
       enemies: [], projectiles: [], enemyProjs: [], zones: [], effects: [], particles: [], pickups: [], floatTexts: [], summons: [],
@@ -6239,13 +6442,13 @@
     let eqDropChance = 0;
     let coreDropChance = 0;
     if (e.isBoss) {
-      eqDropChance = Math.min(0.95, 0.72 * p.lootMult);
+      eqDropChance = state.isTrial ? 1.0 : Math.min(0.95, 0.72 * p.lootMult);
       coreDropChance = eqDropChance * 0.25;
       if (Math.random() < eqDropChance) {
         const item = generateItem(rollDropItemLevel(p.level, 'boss'), rollLootRarity('boss', stgId, p.level), null, null, { playerLv: p.level, stageId: stgId });
         state.pickups.push({ kind: 'loot', item, x: e.x + 18, y: e.y - 14 });
         sfx.loot(true);
-        showZoneToast(`🎁 首領爆寶！【${e.name}】掉落 Lv.${item.ilvl} 未鑑定裝備！`, '把握 10 秒撿寶時間拾取，回天南坊市鑑定！');
+        if (!state.isTrial) showZoneToast(`🎁 首領爆寶！【${e.name}】掉落 Lv.${item.ilvl} 未鑑定裝備！`, '把握 10 秒撿寶時間拾取，回天南坊市鑑定！');
       }
     } else if (e.isNemesis) {
       // Nemesis Evil Cult Elder / Assassin: EXACT 1.5x Mini-Boss drops (primary roll + 50% bonus roll + 1.5x core rate)!
@@ -6309,14 +6512,41 @@
       if (!state.stageCleared) {
         state.stageCleared = true;
         state.postBossTimer = 10.0;
-        if (!saveData.clearedStages.includes(state.stage.id)) saveData.clearedStages.push(state.stage.id);
-        saveData.unlockedStage = Math.max(saveData.unlockedStage, Math.min(STAGES.length, state.stage.id + 1));
-        // Clear hostile bullets, red zones & disperse remaining mobs so player gets a crisp 10s loot collection window!
-        state.enemyProjs = [];
-        state.zones = state.zones.filter(z => z.kind !== 'boss_telegraph');
-        for (const rem of state.enemies) { if (!rem.dead && !rem.isBoss) { rem.dead = true; state.effects.push({ kind: 'pop', x: rem.x, y: rem.y, r: rem.r * 1.2, color: '#fde047', life: 0.25, maxLife: 0.25 }); } }
-        syncPlayerToSave(); sfx.breakthrough();
-        showZoneToast(`👑 首領【${e.name}】伏誅！10 秒撿取掉寶時間！`, '快將地上裝備、法寶與修為拾取完畢，倒數 10 秒結束後結算本關！');
+        if (state.isTrial && state.trial) {
+          const tr = state.trial;
+          if (!Array.isArray(saveData.clearedTrials)) saveData.clearedTrials = [];
+          if (!saveData.clearedTrials.includes(tr.trialId)) saveData.clearedTrials.push(tr.trialId);
+          if (!saveData.tokens) saveData.tokens = {};
+          const tok = TRIAL_TOKEN_MAP[tr.tokenId];
+          const isFirst = tok ? !saveData.tokens[tr.tokenId] : false;
+          if (tok) {
+            saveData.tokens[tr.tokenId] = true;
+            state.tokenAwardedThisRun = { token: tok, isFirst };
+            state.pickups.push({ kind: 'trial_token', tokenId: tok.id, x: e.x, y: e.y - 16 });
+          }
+          recalcStats();
+          state.enemyProjs = [];
+          state.zones = state.zones.filter(z => z.kind !== 'boss_telegraph');
+          for (const rem of state.enemies) { if (!rem.dead && !rem.isBoss) { rem.dead = true; state.effects.push({ kind: 'pop', x: rem.x, y: rem.y, r: rem.r * 1.2, color: '#fde047', life: 0.25, maxLife: 0.25 }); } }
+          syncPlayerToSave(true); sfx.breakthrough();
+          const nxtBt = getNextBreakthroughStatus(p);
+          const btReadyHint = (nxtBt && nxtBt.ok)
+            ? `⚡ 【${REALMS[nxtBt.targetTier].name}】破境條件已集齊，結算後即可立即突破！`
+            : '已永久收入仙籍（不可出售・不可丟棄），把握 10 秒撿取掉寶！';
+          showZoneToast(
+            tok ? `🏅 副本通關！獲得破境信物【${tok.icon} ${tok.name}】` : `👑 副本首領【${e.name}】伏誅！`,
+            btReadyHint
+          );
+        } else {
+          if (!saveData.clearedStages.includes(state.stage.id)) saveData.clearedStages.push(state.stage.id);
+          saveData.unlockedStage = Math.max(saveData.unlockedStage, Math.min(STAGES.length, state.stage.id + 1));
+          // Clear hostile bullets, red zones & disperse remaining mobs so player gets a crisp 10s loot collection window!
+          state.enemyProjs = [];
+          state.zones = state.zones.filter(z => z.kind !== 'boss_telegraph');
+          for (const rem of state.enemies) { if (!rem.dead && !rem.isBoss) { rem.dead = true; state.effects.push({ kind: 'pop', x: rem.x, y: rem.y, r: rem.r * 1.2, color: '#fde047', life: 0.25, maxLife: 0.25 }); } }
+          syncPlayerToSave(); sfx.breakthrough();
+          showZoneToast(`👑 首領【${e.name}】伏誅！10 秒撿取掉寶時間！`, '快將地上裝備、法寶與修為拾取完畢，倒數 10 秒結束後結算本關！');
+        }
       }
     } else if (e.isMiniBoss) {
       state.shake = Math.max(state.shake, 8);
@@ -7029,11 +7259,19 @@
     const nem = isNemesis ? NEMESIS_POOL[Math.floor(Math.random() * NEMESIS_POOL.length)] : null;
     const sIdx = stg.id - 1;
     const w = state ? (state.wave || 1) : 1;
-    // Intra-stage 20-wave ramp: Wave 1 starts gentle (0.72x) for fresh Run Lv.1, ramps cleanly to 1.52x by Wave 20!
-    const waveMult = 0.72 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.042 + Math.max(0, w - WAVES_PER_STAGE) * 0.085;
-    const dmgWaveMult = 0.88 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.014 + Math.max(0, w - WAVES_PER_STAGE) * 0.04;
-    const endlessBossMult = w > WAVES_PER_STAGE ? (1 + (w - WAVES_PER_STAGE) * 0.14) : 1;
-    // Calibrated 20-stage x 20-wave difficulty curve:
+    const maxW = state ? (state.maxWaves || WAVES_PER_STAGE) : WAVES_PER_STAGE;
+    const isTr = !!(state && state.isTrial && state.trial);
+    const trDef = isTr ? state.trial : null;
+    // Intra-stage wave ramp (20 waves for normal stages; 10 high-pressure waves for pinnacle trials!)
+    const waveProg = Math.min(1, Math.max(0, (w - 1) / Math.max(1, maxW - 1)));
+    const waveMult = isTr
+      ? (0.85 + waveProg * 0.60)
+      : (0.72 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.042 + Math.max(0, w - WAVES_PER_STAGE) * 0.085);
+    const dmgWaveMult = isTr
+      ? (0.94 + waveProg * 0.24)
+      : (0.88 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.014 + Math.max(0, w - WAVES_PER_STAGE) * 0.04);
+    const endlessBossMult = w > maxW ? (1 + (w - maxW) * 0.14) : 1;
+    // Calibrated 20-stage x 20-wave difficulty curve + 6 Pinnacle Trial Dungeons:
     // Stages 1..6 (凡人/煉氣): preserves Pre-30 tension;
     // Stages 7..20 (築基/結丹/元嬰): strictly monotonic realm step-ups absorbing Lv.30+ sect spikes & rewarding gear/core farming!
     const traitHpMult = isBoss
@@ -7041,18 +7279,18 @@
       : isNemesis
         ? (nem.hpMult || 1.0)
         : (mDef.hpMult || 1.0);
-    const realmDefBonus = stg.id >= 19 ? 0.12 : stg.id >= 13 ? 0.08 : stg.id >= 7 ? 0.05 : 0;
+    const realmDefBonus = isTr ? 0 : (stg.id >= 19 ? 0.12 : stg.id >= 13 ? 0.08 : stg.id >= 7 ? 0.05 : 0);
     const baseDef = isBoss
       ? (stg.bossDef != null ? stg.bossDef : 0.16)
       : isNemesis
         ? (nem.def != null ? nem.def : 0.12)
         : isMini
-          ? Math.min(0.40, (mDef.def || 0.08) + 0.05)
-          : (mDef.def || 0.08);
+          ? Math.min(0.42, (mDef.def || 0.08) + (isTr ? 0.10 : 0.05))
+          : Math.min(0.40, (mDef.def || 0.08) + (isTr ? 0.06 : 0));
     const traitDef = Math.min(0.45, baseDef + realmDefBonus);
 
     let hp, dmg;
-    if (stg.id <= 6) {
+    if (stg.id <= 6 && !isTr) {
       const arc = Math.sin((sIdx / 19) * Math.PI);
       const bossMidBell = 1 + Math.pow(arc, 0.72) * 5.0;
       const mobMidBell = 1 + Math.pow(arc, 0.85) * 1.65;
@@ -7075,32 +7313,37 @@
             ? miniDmg
             : Math.round(12 * Math.pow(1.208, sIdx) * dmgWaveMult);
     } else {
-      const z = stg.id - 7; // 0..13 (Stages 7..20)
+      const z = Math.max(0, stg.id - 7); // 0..13 (Stages 7..20)
       const rHp = (stg.id >= 13 ? 1.32 : 1.0) * (stg.id >= 19 ? 1.30 : 1.0);
       const rDmg = (stg.id >= 13 ? 1.16 : 1.0) * (stg.id >= 19 ? 1.16 : 1.0);
-      const miniHp = Math.round(31000 * Math.pow(1.45, z) * rHp * waveMult);
-      const miniDmg = Math.round(128 * Math.pow(1.228, z) * rDmg * dmgWaveMult);
+      const trMobHp = trDef ? (trDef.mobHpMult || 1.0) : 1.0;
+      const trMiniHp = trDef ? (trDef.miniHpMult || 1.0) : 1.0;
+      const trBossHp = trDef ? (trDef.bossHpMultScale || 1.0) : 1.0;
+      const trDmg = trDef ? (trDef.dmgMult || 1.0) : 1.0;
+      const miniHp = Math.round(31000 * Math.pow(1.45, z) * rHp * trMiniHp * waveMult);
+      const miniDmg = Math.round(128 * Math.pow(1.228, z) * rDmg * trDmg * dmgWaveMult);
       hp = isBoss
-        ? Math.round(340000 * Math.pow(1.46, z) * rHp * endlessBossMult * traitHpMult)
+        ? Math.round(340000 * Math.pow(1.46, z) * rHp * trBossHp * endlessBossMult * traitHpMult)
         : isNemesis
           ? Math.round(miniHp * 3.0 * traitHpMult)
           : isMini
             ? Math.round(miniHp * traitHpMult)
-            : Math.round(2000 * Math.pow(1.43, z) * rHp * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
+            : Math.round(2000 * Math.pow(1.43, z) * rHp * trMobHp * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
       dmg = isBoss
-        ? Math.round(195 * Math.pow(1.230, z) * rDmg)
+        ? Math.round(195 * Math.pow(1.230, z) * rDmg * trDmg)
         : isNemesis
           ? Math.round(miniDmg * 1.75)
           : isMini
             ? miniDmg
-            : Math.round(68 * Math.pow(1.225, z) * rDmg * dmgWaveMult);
+            : Math.round(68 * Math.pow(1.225, z) * rDmg * trDmg * dmgWaveMult);
     }
-    // Permanent EXP scaled for 20-wave kill density (brisk in Mortal/Qi early game, authentic cultivation pace later!)
+    // Permanent EXP scaled for kill density; Trial Dungeons boost Run EXP 1.95x so full skill builds come online by Wave 10!
     const permScale = stg.id <= 2 ? 0.30 : stg.id <= 5 ? 0.20 : 0.14;
     const basePermExp = Math.max(2, Math.round(stg.mobExp * permScale));
     const miniExp = Math.round(basePermExp * 14);
     const exp = isBoss ? Math.round(basePermExp * 36) : isNemesis ? Math.round(miniExp * 2.2) : isMini ? miniExp : basePermExp;
-    const runExp = isBoss ? 220 : isNemesis ? Math.round(145 + w * 5) : isMini ? Math.round(95 + w * 4) : Math.round(12 + Math.min(w, 25) * 1.1);
+    const runExpScale = isTr ? 1.95 : 1.0;
+    const runExp = Math.round((isBoss ? 220 : isNemesis ? (145 + w * 5) : isMini ? (95 + w * 4) : (12 + Math.min(w, 25) * 1.1)) * runExpScale);
     const miniStones = Math.max(1, Math.round(21 * Math.pow(1.18, sIdx)));
     const stones = isBoss
       ? Math.max(1, Math.round(48 * Math.pow(1.20, sIdx)))
@@ -7164,8 +7407,20 @@
         const effT = Math.max(p.realmTier, p.queuedTier);
         if (effT === 0 && p.level >= REALM_THRESHOLDS[1]) { p.queuedTier = 1; state.pendingRealms.push(1); }
         else if (effT === 1 && p.level >= REALM_THRESHOLDS[2]) { p.queuedTier = 2; state.pendingRealms.push(2); }
-        else if (effT === 2 && p.level >= REALM_THRESHOLDS[3]) { p.queuedTier = 3; state.pendingRealms.push(3); }
-        else if (effT === 3 && p.level >= REALM_THRESHOLDS[4]) { p.queuedTier = 4; state.pendingRealms.push(4); }
+        else if (effT === 2 && p.level >= REALM_THRESHOLDS[3]) {
+          const req3 = getBreakthroughReqStatus(3, p);
+          if (req3.ok) { p.queuedTier = 3; state.pendingRealms.push(3); }
+          else if (p.level === REALM_THRESHOLDS[3]) {
+            showZoneToast(`⚠️ 修為已達 Lv.60！尚缺結丹破境信物 (${req3.ownedTokens.length}/${req3.reqTokens.length})`, '請至「秘境 → 🏯 破境副本」通關三大築基副本集齊信物！');
+          }
+        }
+        else if (effT === 3 && p.level >= REALM_THRESHOLDS[4]) {
+          const req4 = getBreakthroughReqStatus(4, p);
+          if (req4.ok) { p.queuedTier = 4; state.pendingRealms.push(4); }
+          else if (p.level === REALM_THRESHOLDS[4]) {
+            showZoneToast(`⚠️ 修為已達 Lv.100！尚缺元嬰破境信物 (${req4.ownedTokens.length}/${req4.reqTokens.length})`, '請至「秘境 → 🏯 破境副本」通關兩大結丹副本集齊信物！');
+          }
+        }
       } else {
         // Lv.100 元嬰期永久悟道：每滿一條永久 +1 靈根點！
         p.paragon = (p.paragon || 0) + 1;
@@ -7485,8 +7740,33 @@
   }
 
   function openBreakthroughModal(targetTier) {
+    const inCombat = (scene === 'combat' && !!state);
+    const p = inCombat ? state.player : saveData.char;
+    if (!p || (p.realmTier || 0) >= targetTier) return false;
+    const req = getBreakthroughReqStatus(targetTier, p);
+    if (!req.ok) {
+      sfx.hurt();
+      const missNames = req.missingTokens.map(id => TRIAL_TOKEN_MAP[id] ? `${TRIAL_TOKEN_MAP[id].icon}${TRIAL_TOKEN_MAP[id].name}` : id).join('、');
+      const reason = !req.lvOk
+        ? `修為須達 Lv.${req.needLv}（目前 Lv.${req.curLv}）${req.missingTokens.length ? `，且尚缺信物：${missNames}` : ''}`
+        : `尚缺破境信物（${req.ownedTokens.length}/${req.reqTokens.length}）：${missNames}，請至「秘境 → 🏯 破境副本」通關取得！`;
+      showZoneToast(`🔒 【${REALMS[targetTier].name}】破境條件未齊！`, reason);
+      return false;
+    }
+    closeAllModals();
+    document.getElementById('endOverlay').classList.add('hidden');
     activeModal = 'breakthrough'; sfx.breakthrough();
-    const p = state.player, cont = document.getElementById('btContent'); cont.innerHTML = '';
+    const cont = document.getElementById('btContent'); cont.innerHTML = '';
+    const mob = isMobUI();
+    const renderReqTokenSealBar = (tierNum) => {
+      const ids = REALM_REQUIRED_TOKENS[tierNum] || [];
+      if (!ids.length) return '';
+      const chips = ids.map(id => {
+        const tk = TRIAL_TOKEN_MAP[id];
+        return `<span class="token-chip token-chip-owned">${tk.icon} ${mob ? tk.short : tk.name} ✓</span>`;
+      }).join('');
+      return `<div class="rounded-lg border border-[#eab308]/80 bg-[#1f180b] px-2 py-1.5 flex items-center justify-center gap-1 flex-wrap"><span class="text-[10px] font-black text-[#fde047]">🏅 破境信物齊聚：</span>${chips}</div>`;
+    };
 
     if (targetTier === 1) {
       // Lv.10 煉氣期突破
@@ -7498,7 +7778,7 @@
           <div class="text-3xl sm:text-4xl">💧</div>
           <div class="font-black text-lg sm:text-xl text-[#5eead4]">凡塵蛻變・煉氣初期</div>
           <div class="bg-[#0e2124] border border-[#2dd4bf] rounded-lg p-2.5 text-left text-xs"><b class="text-[#5eead4]">💧 位階專屬特效【${REALMS[1].perkName}】：</b><span class="text-[#e2e8f0]">${REALMS[1].perkDesc}</span></div>
-          <p class="text-xs text-[#cbd5e1] leading-relaxed">立即習得 <b>✨ 青元飛針</b>，解鎖全部 <b>21 招煉氣期功法</b>與 +5 靈根點！修至 <b>Lv.30 築基</b> 即可擇一踏入七大流派（六宗＋散修）！</p>
+          <p class="text-xs text-[#cbd5e1] leading-relaxed">立即習得 <b>✨ 青元飛針</b>，主動上限增至 <b>5 招</b>，解鎖全部 <b>21 招煉氣期功法</b>與 +5 靈根點！</p>
           <button id="btnConfirmBt" class="xian-btn xian-btn-jade w-full py-2.5 text-sm">凝氣突破・踏入煉氣期！</button>
         </div>`;
       cont.querySelector('#btnConfirmBt').onclick = () => completeBreakthrough(1, null, null);
@@ -7510,84 +7790,114 @@
       sectPickMobIdx = 0;
       renderSectSelectionUI(cont, (sid) => completeBreakthrough(2, sid, null), { isRespec: false });
     } else if (targetTier === 3) {
-      // Lv.60 結丹期
+      // Lv.60 結丹期（須集齊 3 個築基副本信物！）
       const s = SECTS[p.sectId || 'sword'], sk2 = SKILLS[s.skills.jiedan];
       document.getElementById('btTitle').textContent = `🌟 Lv.60 凝結金丹！【${s.name}・結丹期】`;
-      document.getElementById('btSubtitle').textContent = '靈力液化凝成無瑕金丹！腳下綻放金色丹紋靈陣，解鎖本門結丹核心大神通！';
+      document.getElementById('btSubtitle').textContent = '三大築基破境信物齊聚！靈力液化凝成無瑕金丹，解鎖結丹核心神通與第 7 招主動格！';
       document.getElementById('btTag').textContent = 'LV.60 結丹期';
       cont.innerHTML = `
-        <div class="bg-[#1f1a10] border-2 border-[#eab308] rounded-xl p-5 text-center space-y-3 max-w-lg mx-auto">
-          <div class="text-4xl">${sk2.icon}</div>
-          <div class="font-black text-xl text-[#fde047]">金丹大道・${s.name}結丹修士</div>
-          <div class="bg-[#121822] border border-[#b5924c] rounded-lg p-3 text-left text-xs space-y-1">
+        <div class="bg-[#1f1a10] border-2 border-[#eab308] rounded-xl p-3.5 sm:p-5 text-center space-y-2.5 max-w-lg mx-auto">
+          <div class="text-3xl sm:text-4xl">${sk2.icon}</div>
+          <div class="font-black text-lg sm:text-xl text-[#fde047]">金丹大道・${s.name}結丹修士</div>
+          ${renderReqTokenSealBar(3)}
+          <div class="bg-[#121822] border border-[#b5924c] rounded-lg p-2.5 sm:p-3 text-left text-xs space-y-1">
             <div class="font-black text-[#fde047] flex items-center gap-1.5 flex-wrap"><span>解鎖結丹神通：${sk2.icon} ${sk2.name}</span>${renderSkillDmgBadge(sk2, false)}</div>
             <div class="text-[#cbd5e1]">${sk2.desc}</div>
             <div class="pt-1.5 mt-1.5 border-t border-[#475569] text-[#fef08a]"><b>🌟 位階專屬特效【${REALMS[3].perkName}】：</b>${REALMS[3].perkDesc}</div>
           </div>
-          <button id="btnConfirmBt" class="xian-btn xian-btn-gold w-full py-3 text-sm">碎虛成丹・晉升結丹期！</button>
+          <button id="btnConfirmBt" class="xian-btn xian-btn-gold w-full py-2.5 sm:py-3 text-sm">碎虛成丹・晉升結丹期！</button>
         </div>`;
       cont.querySelector('#btnConfirmBt').onclick = () => completeBreakthrough(3, s.id, null);
     } else {
-      // Lv.100 元嬰期 + 雙道果專精二選一!
+      // Lv.100 元嬰期（須集齊 2 個結丹副本信物！）+ 雙道果專精二選一!
       const s = SECTS[p.sectId || 'sword'], sk3 = SKILLS[s.skills.yuanying];
       document.getElementById('btTitle').textContent = `👑 Lv.100 碎丹成嬰！【${s.name}・元嬰老祖】`;
-      document.getElementById('btSubtitle').textContent = '大道終成！解鎖元嬰終極神通、太極八卦仙陣與元嬰金身虛影，請擇一道果專精！';
+      document.getElementById('btSubtitle').textContent = '兩大結丹信物圓滿共鳴！解鎖元嬰終極神通、第 8 招主動格與道果專精！';
       document.getElementById('btTag').textContent = 'LV.100 元嬰期';
       cont.innerHTML = `
-        <div class="space-y-4">
-          <div class="bg-[#1e1529] border-2 border-[#a855f7] rounded-xl p-4 text-center space-y-1.5">
-            <div class="font-black text-xl text-[#fde047] flex items-center justify-center gap-2 flex-wrap"><span>${sk3.icon} 終極元嬰神通：${sk3.name}</span>${renderSkillDmgBadge(sk3, false)}</div>
-            <p class="text-xs text-[#e2e8f0]">${sk3.desc}</p>
-            <div class="text-xs text-[#fde047] bg-black/30 border border-[#eab308]/50 rounded-lg px-2.5 py-1.5"><b>👑 位階專屬特效【${REALMS[4].perkName}】：</b>${REALMS[4].perkDesc}</div>
+        <div class="space-y-2 sm:space-y-3">
+          ${renderReqTokenSealBar(4)}
+          <div class="bg-[#1e1529] border-2 border-[#a855f7] rounded-xl p-2.5 sm:p-3.5 text-center space-y-1">
+            <div class="font-black text-base sm:text-xl text-[#fde047] flex items-center justify-center gap-1.5 flex-wrap"><span>${sk3.icon} 元嬰神通：${sk3.name}</span>${renderSkillDmgBadge(sk3, false)}</div>
+            <p class="text-[11px] sm:text-xs text-[#e2e8f0]">${sk3.desc}</p>
+            <div class="text-[10.5px] sm:text-xs text-[#fde047] bg-black/30 border border-[#eab308]/50 rounded-lg px-2 py-1"><b>👑 位階特效【${REALMS[4].perkName}】：</b>${REALMS[4].perkDesc}</div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="specRow"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3" id="specRow"></div>
         </div>`;
       const row = cont.querySelector('#specRow');
       s.specs.forEach(sp => {
-        const b = document.createElement('button'); b.className = 'xian-card p-4 text-left flex flex-col justify-between gap-2 border-[#eab308]';
-        b.innerHTML = `<div><div class="flex items-center gap-2"><span class="text-2xl">${sp.icon}</span><div class="font-black text-base text-[#fde047]">${sp.name}</div></div><p class="text-xs text-[#cbd5e1] mt-2">${sp.desc}</p></div><div class="xian-btn xian-btn-gold text-center py-2 text-xs">證道【${sp.name}】👑</div>`;
+        const b = document.createElement('button'); b.className = `xian-card ${mob ? 'p-2.5' : 'p-4'} text-left flex flex-col justify-between gap-1.5 sm:gap-2 border-[#eab308]`;
+        b.innerHTML = `<div><div class="flex items-center gap-1.5"><span class="${mob ? 'text-lg' : 'text-2xl'}">${sp.icon}</span><div class="font-black text-sm sm:text-base text-[#fde047]">${sp.name}</div></div><p class="text-[11px] sm:text-xs text-[#cbd5e1] mt-1">${sp.desc}</p></div><div class="xian-btn xian-btn-gold text-center py-1.5 sm:py-2 text-xs">證道【${sp.name}】👑</div>`;
         b.onclick = () => completeBreakthrough(4, s.id, sp.id);
         row.appendChild(b);
       });
     }
     document.getElementById('breakthroughOverlay').classList.remove('hidden');
+    return true;
   }
 
   function completeBreakthrough(tier, sectId, specId) {
-    const p = state.player;
-    p.realmTier = Math.max(p.realmTier, tier);
+    const inCombat = (scene === 'combat' && !!state);
+    const p = inCombat ? state.player : saveData.char;
+    if (!p) return false;
+    const req = getBreakthroughReqStatus(tier, p);
+    if (!req.ok) {
+      sfx.hurt();
+      showZoneToast(`🔒 無法突破【${REALMS[tier].name}】！`, '境界等級或破境副本信物尚未集齊！');
+      return false;
+    }
+    p.realmTier = Math.max(p.realmTier || 0, tier);
+    if (inCombat) p.queuedTier = Math.max(p.queuedTier || 0, tier);
     if (sectId) p.sectId = sectId;
     if (specId) p.specId = specId;
 
-    if (tier === 1) {
-      grantBreakthroughActiveSkill(p, 'qi_needles');
-      p.qiVeilReady = true; p.qiVeilCd = 0;
-    }
     if (tier === 2 && sectId) {
-      const s = SECTS[sectId];
-      grantBreakthroughActiveSkill(p, s.skills.zhuji);
-      if (sectId === 'artifact') { p.aegisReady = true; p.aegisCd = 0; }
       // Welcome gift: 1 Unidentified Rare sect weapon into bag!
       if (saveData.bag.length < 60) {
         saveData.bag.push(generateItem(30, 'rare', sectId, 'weapon'));
       }
     }
-    if (tier === 3) {
-      if (p.sectId) { const s = SECTS[p.sectId]; grantBreakthroughActiveSkill(p, s.skills.jiedan); }
-      p.jindanPulseCd = 3.0;
-    }
-    if (tier === 4) {
-      if (p.sectId) { const s = SECTS[p.sectId]; grantBreakthroughActiveSkill(p, s.skills.yuanying); }
-      p.nascentCheatReady = true; p.nascentFireCd = 1.5;
+
+    if (inCombat) {
+      if (tier === 1) {
+        grantBreakthroughActiveSkill(p, 'qi_needles');
+        p.qiVeilReady = true; p.qiVeilCd = 0;
+      }
+      if (tier === 2 && sectId) {
+        const s = SECTS[sectId];
+        grantBreakthroughActiveSkill(p, s.skills.zhuji);
+        if (sectId === 'artifact') { p.aegisReady = true; p.aegisCd = 0; }
+      }
+      if (tier === 3) {
+        if (p.sectId) { const s = SECTS[p.sectId]; grantBreakthroughActiveSkill(p, s.skills.jiedan); }
+        p.jindanPulseCd = 3.0;
+      }
+      if (tier === 4) {
+        if (p.sectId) { const s = SECTS[p.sectId]; grantBreakthroughActiveSkill(p, s.skills.yuanying); }
+        p.nascentCheatReady = true; p.nascentFireCd = 1.5;
+      }
+      recalcStats(); p.hp = p.maxHp; p.invuln = 2.2; p.beamTimer = 2.2; state.shake = 12;
+      syncPlayerToSave(true);
+      state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 260, color: '#fde047', life: 0.65, maxLife: 0.65 });
+      for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= 260) dealDamage(e, 140 * tier, Object.keys(p.skills)[0], { knockback: 420, stun: 1.0 });
+    } else {
+      saveData.char.realmTier = p.realmTier;
+      if (sectId) saveData.char.sectId = sectId;
+      if (specId) saveData.char.specId = specId;
+      writeSave(true);
     }
 
-    recalcStats(); p.hp = p.maxHp; p.invuln = 2.2; p.beamTimer = 2.2; state.shake = 12;
-    syncPlayerToSave();
-    state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 260, color: '#fde047', life: 0.65, maxLife: 0.65 });
-    for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= 260) dealDamage(e, 140 * tier, Object.keys(p.skills)[0], { knockback: 420, stun: 1.0 });
-    showZoneToast(`⚡ 境界突破！【${REALMS[tier].name}】`, tier === 2 ? `已拜入【${SECTS[sectId].name}】，儲物袋獲贈未鑑定本命法寶兵器！` : '氣血全滿，神通大成！');
+    const subMsg = tier === 2 && sectId
+      ? `已拜入【${SECTS[sectId].name}】，儲物袋獲贈未鑑定本命法寶兵器！`
+      : `主動神通上限增至 ${getMaxActiveSkills(p)} 招，氣血與神通大幅強化！`;
+    showZoneToast(`⚡ 境界突破！【${REALMS[tier].name}】`, subMsg);
     document.getElementById('breakthroughOverlay').classList.add('hidden');
-    activeModal = null; renderHudAvatar(); updateHotbarUI(); processPendingModals();
+    activeModal = null; renderHudAvatar();
+    if (inCombat) updateHotbarUI();
+    updateHud(1);
+    if (inCombat && state.stageCleared) openEndModal(true);
+    else if (inCombat) processPendingModals();
+    return true;
   }
 
   // =========================================================================
@@ -7805,32 +8115,38 @@
     }
     updateOrbitingSkills(dt);
 
-    // 20-Wave Stage Progression & 10-Second Post-Boss Loot Collection Countdown!
+    // Stage / 10-Wave Trial Progression & 10-Second Post-Boss Loot Collection Countdown!
+    const maxW = state.maxWaves || WAVES_PER_STAGE;
+    const miniWaves = (state.isTrial && state.trial && state.trial.miniWaves) ? state.trial.miniWaves : [5, 10, 15];
     if (state.stageCleared) {
       if (state.postBossTimer > 0) {
         state.postBossTimer = Math.max(0, state.postBossTimer - dt);
         if (state.postBossTimer <= 0 && !activeModal) { openEndModal(true); return; }
       }
-    } else if (state.wave < WAVES_PER_STAGE) {
+    } else if (state.wave < maxW) {
       state.waveTimer -= dt;
       if (state.waveTimer <= 0) {
         state.wave++;
         state.waveTimer = state.waveDuration;
         // Modest wave-clear permanent EXP bonus (only if actively slaying demons!)
         if (state.kills > 0) gainPermExp(Math.max(2, Math.round(state.stage.mobExp * 0.45)));
-        if (state.wave === 5 || state.wave === 10 || state.wave === 15) {
+        if (miniWaves.includes(state.wave)) {
           const mb = spawnEnemy('mini'); sfx.boom(); state.shake = 6;
-          showZoneToast(`⚜️ 第 ${state.wave} / ${WAVES_PER_STAGE} 波・秘境小王【${mb.name}】！`, '擊殺有機會爆出高階裝備與【🟢 仙門綠裝套裝】！');
-        } else if (state.wave === WAVES_PER_STAGE && !state.bossSpawned) {
+          showZoneToast(`⚜️ 第 ${state.wave} / ${maxW} 波・${state.isTrial ? '副本護法' : '秘境小王'}【${mb.name}】！`, '擊殺有機會爆出高階裝備與【🟢 仙門綠裝套裝】！');
+        } else if (state.wave === maxW && !state.bossSpawned) {
           state.bossSpawned = true;
           const b = spawnEnemy('boss'); sfx.boom(); state.shake = 10;
-          showZoneToast(`${b.isHuman ? '⚔️' : '👹'} 第 ${WAVES_PER_STAGE} / ${WAVES_PER_STAGE} 波・最終首領【${b.name}】降臨！`, '擊殺後給予 10 秒撿取掉寶時間並前往下一秘境！');
+          const trialBossSub = (state.isTrial && state.trial && TRIAL_TOKEN_MAP[state.trial.tokenId])
+            ? `擊殺必得永久破境信物【${TRIAL_TOKEN_MAP[state.trial.tokenId].icon} ${TRIAL_TOKEN_MAP[state.trial.tokenId].name}】！`
+            : '擊殺後給予 10 秒撿取掉寶時間並前往下一秘境！';
+          showZoneToast(`${b.isHuman ? '⚔️' : '👹'} 第 ${maxW} / ${maxW} 波・${state.isTrial ? '副本鎮守首領' : '最終首領'}【${b.name}】降臨！`, trialBossSub);
         } else {
-          const nextSpecial = state.wave < 5 ? '第 5 波小王' : state.wave < 10 ? '第 10 波小王' : state.wave < 15 ? '第 15 波小王' : '第 20 波最終首領';
-          showZoneToast(`🌊 第 ${state.wave} / ${WAVES_PER_STAGE} 波`, `波次推進獲得修為加成 · 下一強敵：${nextSpecial}`);
+          const nextMini = miniWaves.find(mw => mw > state.wave);
+          const nextSpecial = nextMini ? `第 ${nextMini} 波${state.isTrial ? '護法' : '小王'}` : `第 ${maxW} 波最終首領`;
+          showZoneToast(`🌊 第 ${state.wave} / ${maxW} 波`, `波次推進獲得修為加成 · 下一強敵：${nextSpecial}`);
         }
         // 30% per stage: Evil Cult Elder / Assassin Ambush (1 of 200 unique nemeses, 3x Mini-Boss strength, 1.5x drops!)
-        if (state.nemesisEnabled && !state.nemesisSpawned && state.wave === state.nemesisWave && state.wave < WAVES_PER_STAGE) {
+        if (state.nemesisEnabled && !state.nemesisSpawned && state.wave === state.nemesisWave && state.wave < maxW) {
           state.nemesisSpawned = true;
           const nem = spawnEnemy('nemesis'); sfx.boom(); state.shake = 10;
           showZoneToast(`🩸 魔道伏殺！【${nem.name}】現身截殺！`, '強度為本關小王 3 倍・擊殺可獲 1.5 倍裝備／魔核／靈石掉落！');
@@ -7841,19 +8157,19 @@
     if (!state.stageCleared && state.enemies.length < 170) {
       state.spawnTimer -= dt;
       if (state.spawnTimer <= 0) {
-        const prog = Math.min(1, (state.wave - 1) / (WAVES_PER_STAGE - 1));
-        const bossActive = state.wave === WAVES_PER_STAGE;
-        const earlySpace = state.stage.id === 1 ? 1.45 : state.stage.id === 2 ? 1.22 : 1.0;
+        const prog = Math.min(1, (state.wave - 1) / Math.max(1, maxW - 1));
+        const bossActive = state.wave === maxW;
+        const earlySpace = (!state.isTrial && state.stage.id === 1) ? 1.45 : (!state.isTrial && state.stage.id === 2) ? 1.22 : 1.0;
         state.spawnTimer = bossActive ? 0.62 : Math.max(0.21, ((0.90 - prog * 0.50) * earlySpace) / 1.3);
-        const batch = bossActive ? 2 : (state.stage.id === 1 ? (state.wave <= 10 ? 2 : 3) : (state.wave <= 4 ? 2 : state.wave <= 12 ? 3 : 4));
+        const batch = bossActive ? 2 : (state.isTrial ? (state.wave <= 3 ? 3 : 4) : (state.stage.id === 1 ? (state.wave <= 10 ? 2 : 3) : (state.wave <= 4 ? 2 : state.wave <= 12 ? 3 : 4)));
         for (let i = 0; i < batch; i++) spawnEnemy(false);
       }
-      if (state.wave >= 2 && state.wave < WAVES_PER_STAGE) {
+      if (state.wave >= 2 && state.wave < maxW) {
         state.hordeCd = (state.hordeCd == null ? 20 : state.hordeCd) - dt;
         if (state.hordeCd <= 0) {
           if (Math.random() < 0.45 && state.enemies.length < 155) {
             state.hordeCd = 28 + Math.random() * 18;
-            const surgeCnt = Math.min(175 - state.enemies.length, 14 + Math.min(8, Math.floor(state.wave * 0.45)));
+            const surgeCnt = Math.min(175 - state.enemies.length, 14 + Math.min(8, Math.floor(state.wave * (state.isTrial ? 0.8 : 0.45))));
             const baseA = Math.random() * Math.PI * 2;
             const edgeR = Math.max(viewW, viewH) * 0.54 + 65;
             for (let k = 0; k < surgeCnt; k++) {
@@ -8067,6 +8383,15 @@
         addFloatText(p.x, p.y - 36, pulled > 0 ? `🧲 聚靈吸寶！全圖收取 ${pulled} 件` : '🧲 聚靈吸寶！', '#38bdf8', 16, true);
       } else if (pk.kind === 'potion') {
         healPlayer(pk.val, true); sfx.gem();
+      } else if (pk.kind === 'trial_token') {
+        const tok = TRIAL_TOKEN_MAP[pk.tokenId];
+        if (tok) {
+          if (!saveData.tokens) saveData.tokens = {};
+          saveData.tokens[tok.id] = true;
+          writeSave(); sfx.breakthrough();
+          addFloatText(fx, fy - 40, `🏅 永久信物【${tok.icon} ${tok.name}】！`, '#fde047', 16, true);
+          updateHud(1);
+        }
       } else if (pk.kind === 'pet_ticket') {
         saveData.petTickets = (saveData.petTickets || 0) + 1;
         state.ticketsThisRun = (state.ticketsThisRun || 0) + 1;
@@ -8120,7 +8445,7 @@
       const pu = state.petUnit, ptDef = PET_TIERS[activePet.tier] || PET_TIERS[1];
       const petSpd = p.speed; // 固定與主角相同移速
       const maxSearch = ptDef.lootRad * (state.stageCleared ? 1.8 : 1);
-      const prio = { treasure: 7, pet_ticket: 6, core: 5, loot: 4, magnet: 3, potion: 2, exp: 1 };
+      const prio = { trial_token: 8, treasure: 7, pet_ticket: 6, core: 5, loot: 4, magnet: 3, potion: 2, exp: 1 };
       let bestIdx = -1, bestPri = -1, bestD = Infinity;
       for (let i = 0; i < state.pickups.length; i++) {
         const pk = state.pickups[i];
@@ -8691,6 +9016,20 @@
         ctx.strokeStyle = isB ? '#fde047' : '#38bdf8'; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.roundRect(pk.x - lw / 2, pk.y - 31 + bob, lw, 17, 4); ctx.fill(); ctx.stroke();
         ctx.fillStyle = isB ? '#fde047' : '#7dd3fc'; ctx.fillText(lbl, pk.x, pk.y - 19 + bob);
+      } else if (pk.kind === 'trial_token') {
+        const tok = TRIAL_TOKEN_MAP[pk.tokenId];
+        const h = 290;
+        const gr = ctx.createLinearGradient(pk.x, pk.y, pk.x, pk.y - h);
+        gr.addColorStop(0, 'rgba(253,224,71,0.96)'); gr.addColorStop(0.45, 'rgba(245,158,11,0.55)'); gr.addColorStop(1, 'rgba(253,224,71,0)');
+        ctx.fillStyle = gr; ctx.fillRect(pk.x - 16, pk.y - h, 32, h);
+        ctx.fillStyle = 'rgba(255,251,235,0.85)'; ctx.fillRect(pk.x - 4, pk.y - h * 0.88, 8, h * 0.88);
+        ctx.font = '22px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(tok ? tok.icon : '🏅', pk.x, pk.y + 7 + bob);
+        const lbl = `🏅 ${tok ? tok.name : '破境信物'}`;
+        ctx.font = `900 11px ${CALLIG_FONT}`;
+        const lw = ctx.measureText(lbl).width + 14;
+        ctx.fillStyle = 'rgba(42,26,6,0.95)'; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.roundRect(pk.x - lw / 2, pk.y - 34 + bob, lw, 18, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fef08a'; ctx.fillText(lbl, pk.x, pk.y - 21 + bob);
       } else if (pk.kind === 'pet_ticket') {
         const h = 175;
         const gr = ctx.createLinearGradient(pk.x, pk.y, pk.x, pk.y - h);
@@ -9118,7 +9457,8 @@
           const isB = !!(cd && cd.isBoss);
           color = isB ? '#fde047' : '#38bdf8'; icon = isB ? '👑' : '💠';
           prio = isB ? 9 : 6; pulse = isB;
-        } else if (pk.kind === 'pet_ticket') { color = '#f472b6'; icon = '🎟️'; prio = 7; pulse = true; }
+        } else if (pk.kind === 'trial_token') { color = '#fde047'; icon = '🏅'; prio = 11; pulse = true; }
+        else if (pk.kind === 'pet_ticket') { color = '#f472b6'; icon = '🎟️'; prio = 7; pulse = true; }
         else if (pk.kind === 'magnet') { color = '#38bdf8'; icon = '🧲'; prio = 4; }
         const dx = sx - cx, dy = sy - cy, dist = Math.hypot(pk.x - p.x, pk.y - p.y);
         arrows.push({ sx, sy, dx, dy, dist, color, icon, prio, pulse });
@@ -9251,6 +9591,7 @@
   // ===== Mobile Zero-Scrollbar Pagination & Tab State =====
   const isMobUI = () => window.innerWidth < 640;
   const isShortMob = () => window.innerWidth < 640 && window.innerHeight < 700;
+  let stageModalTab = 'stages', trialRealmFilter = 2, trialMobPage = 0;
   let stageMobPage = 0, bagMobTab = 'equipped', bagMobPage = 0;
   let treasureMobTab = 'attuned', treasureMobPage = 0;
   let alchemyMobPage = 0, pauseMobPage = 0, saveMobTab = 'quick';
@@ -9532,9 +9873,143 @@
     renderMobPager(document.getElementById('treasureMobPager'), treasureMobPage, totalPages, (np) => { treasureMobPage = np; renderTreasureModal(); });
   }
 
+  function renderTrialDungeonsTab(ch, mob) {
+    const banner = document.getElementById('trialTokenBanner');
+    const rTabs = document.getElementById('trialMobRealmTabs');
+    const cont = document.getElementById('trialListContainer');
+    const pager = document.getElementById('trialMobPager');
+    const curTier = (ch && ch.realmTier) || 0;
+    const req3 = getBreakthroughReqStatus(3, ch);
+    const req4 = getBreakthroughReqStatus(4, ch);
+    const hasYy = hasTrialToken('token_yy_1');
+    const nxtBt = getNextBreakthroughStatus(ch);
+
+    if (banner) {
+      const zjChips = REALM_REQUIRED_TOKENS[3].map(id => {
+        const tk = TRIAL_TOKEN_MAP[id], ok = hasTrialToken(id);
+        return `<span class="token-chip ${ok ? 'token-chip-owned' : 'token-chip-miss'}">${tk.icon}${mob ? tk.short : tk.name}${ok ? '✓' : ''}</span>`;
+      }).join('');
+      const jdChips = REALM_REQUIRED_TOKENS[4].map(id => {
+        const tk = TRIAL_TOKEN_MAP[id], ok = hasTrialToken(id);
+        return `<span class="token-chip ${ok ? 'token-chip-owned' : 'token-chip-miss'}">${tk.icon}${mob ? tk.short : tk.name}${ok ? '✓' : ''}</span>`;
+      }).join('');
+      const yyTk = TRIAL_TOKEN_MAP.token_yy_1;
+      const yyChip = `<span class="token-chip ${hasYy ? 'token-chip-owned' : 'token-chip-miss'}">${yyTk.icon}${mob ? yyTk.short : yyTk.name}${hasYy ? '✓' : ''}</span>`;
+      const btReadyBtn = (nxtBt && nxtBt.ok)
+        ? `<button id="btnTrialBannerBt" class="xian-btn xian-btn-gold px-2.5 py-1 text-[11px] shrink-0">⚡ 立即突破【${REALMS[nxtBt.targetTier].short}】</button>`
+        : '';
+      if (mob) {
+        const showChips = trialRealmFilter === 2 ? zjChips : trialRealmFilter === 3 ? jdChips : yyChip;
+        const lbl = trialRealmFilter === 2 ? `築基升結丹(${req3.ownedTokens.length}/3)` : trialRealmFilter === 3 ? `結丹升元嬰(${req4.ownedTokens.length}/2)` : `元嬰道印(${hasYy ? 1 : 0}/1)`;
+        banner.innerHTML = `
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="font-black text-[10.5px] text-[#fde047] truncate">🏅 ${lbl} · 不可賣棄</span>
+            ${btReadyBtn}
+          </div>
+          <div class="flex items-center gap-1 flex-wrap">${showChips}</div>`;
+      } else {
+        banner.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="text-xs font-black text-[#fde047]">🏅 破境信物仙籍 <span class="font-normal text-[#cbd5e1]">（通關對應副本永久獲得・不可出售・不可丟棄）</span></div>
+            ${btReadyBtn}
+          </div>
+          <div class="flex items-center gap-2 flex-wrap text-[11px]">
+            <span class="text-[#94a3b8] font-bold">築基→結丹(${req3.ownedTokens.length}/3):</span>${zjChips}
+            <span class="text-[#94a3b8] font-bold ml-1">結丹→元嬰(${req4.ownedTokens.length}/2):</span>${jdChips}
+            <span class="text-[#94a3b8] font-bold ml-1">元嬰終極:</span>${yyChip}
+          </div>`;
+      }
+      const bBtn = banner.querySelector('#btnTrialBannerBt');
+      if (bBtn && nxtBt) bBtn.onclick = () => openBreakthroughModal(nxtBt.targetTier);
+    }
+
+    if (rTabs) {
+      rTabs.innerHTML = '';
+      if (mob) {
+        const groups = [
+          [2, `築基(${req3.ownedTokens.length}/3)`],
+          [3, `結丹(${req4.ownedTokens.length}/2)`],
+          [4, `元嬰(${hasYy ? 1 : 0}/1)`],
+        ];
+        groups.forEach(([rt, lbl]) => {
+          const b = document.createElement('button');
+          b.className = `mob-tab-btn flex-1 px-1 py-1 text-[10.5px] ${trialRealmFilter === rt ? 'active' : ''}`;
+          b.textContent = lbl;
+          b.onclick = () => { trialRealmFilter = rt; trialMobPage = 0; renderStageModal(); };
+          rTabs.appendChild(b);
+        });
+      }
+    }
+
+    const filtered = mob ? TRIAL_DUNGEONS.filter(tr => tr.reqRealmTier === trialRealmFilter) : TRIAL_DUNGEONS;
+    const perPage = 2;
+    const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+    if (trialMobPage >= totalPages) trialMobPage = totalPages - 1;
+    if (trialMobPage < 0) trialMobPage = 0;
+    const slice = mob ? filtered.slice(trialMobPage * perPage, (trialMobPage + 1) * perPage) : filtered;
+
+    cont.innerHTML = '';
+    slice.forEach(tr => {
+      const tok = TRIAL_TOKEN_MAP[tr.tokenId];
+      const owned = tok ? hasTrialToken(tok.id) : false;
+      const realmOk = curTier >= tr.reqRealmTier;
+      const underCap = realmOk && (ch.level || 1) < tr.recLv - 2;
+      const card = document.createElement('div');
+      card.className = `trial-card ${!realmOk ? 'trial-card-locked' : owned ? 'trial-card-cleared' : ''}`;
+      const realmTagCol = tr.reqRealmTier === 2 ? '#3b82f6' : tr.reqRealmTier === 3 ? '#eab308' : '#a855f7';
+      const tokenPill = owned
+        ? `<span class="token-chip token-chip-owned">${tok.icon} ${tok.name} · 已永久持有 ✓</span>`
+        : `<span class="token-chip token-chip-miss">${tok.icon} 必得：${tok.name}${tr.reqRealmTier === 4 ? ' (+15%傷血)' : ''}</span>`;
+      const warnPill = underCap
+        ? `<span class="text-[9.5px] font-black px-1.5 py-0.5 rounded bg-[#431407] text-[#fdba74] border border-[#f97316]">⚠️極高難度</span>`
+        : '';
+      card.innerHTML = `
+        <div class="space-y-1 min-w-0">
+          <div class="flex items-center justify-between gap-1.5 flex-wrap">
+            <div class="flex items-center gap-1 flex-wrap min-w-0">
+              <span class="text-[9.5px] font-black px-1.5 py-0.5 rounded text-white shrink-0" style="background:${realmTagCol}">${tr.orderLabel}</span>
+              <span class="font-black text-xs sm:text-sm text-[#fef3c7] truncate">${tr.name}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <span class="text-[9.5px] font-mono font-black px-1.5 py-0.5 rounded bg-[#14332a] text-[#5eead4] border border-[#0f766e]">推薦Lv.${tr.recLv}·${tr.maxWaves}波</span>
+              ${warnPill}
+            </div>
+          </div>
+          <p class="trial-lore-text text-[11px] text-[#cbd5e1] leading-snug">${tr.lore}</p>
+          <div class="text-[10px] sm:text-[11px] text-[#94a3b8] truncate">⚜️<b class="text-[#e879f9]">${tr.miniName}</b> · 👹<b class="text-[#fb923c]">${tr.bossName}</b></div>
+        </div>
+        <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-white/10">
+          <div class="min-w-0 flex items-center gap-1 flex-wrap">${tokenPill}</div>
+          <button class="xian-btn ${realmOk ? (owned ? 'xian-btn-gold' : 'xian-btn-jade') : ''} px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs shrink-0" ${realmOk ? '' : 'disabled'}>${realmOk ? (owned ? '🔄 再戰副本' : '⚔️ 挑戰副本') : `🔒 須${REALMS[tr.reqRealmTier].short}`}</button>
+        </div>`;
+      if (realmOk) card.querySelector('button').onclick = () => enterTrial(tr.trialId);
+      cont.appendChild(card);
+    });
+    renderMobPager(pager, trialMobPage, totalPages, (np) => { trialMobPage = np; renderStageModal(); });
+  }
+
   function renderStageModal() {
-    const cont = document.getElementById('stageListContainer'); cont.innerHTML = '';
     const ch = saveData.char, mob = isMobUI();
+    const btnMain = document.getElementById('btnStageTabMain');
+    const btnTrial = document.getElementById('btnStageTabTrial');
+    const mainSec = document.getElementById('stageMainSection');
+    const trialSec = document.getElementById('stageTrialSection');
+    const ownedTokCnt = TRIAL_TOKENS.filter(t => hasTrialToken(t.id)).length;
+    const nxtBt = getNextBreakthroughStatus(ch);
+    const needTokAlert = !!(nxtBt && nxtBt.lvOk && !nxtBt.tokensOk);
+    if (btnMain && btnTrial) {
+      btnMain.className = `xian-btn ${stageModalTab === 'stages' ? 'xian-btn-jade' : ''} px-2 sm:px-3 py-1 text-[11px] sm:text-xs whitespace-nowrap`;
+      btnTrial.className = `xian-btn ${stageModalTab === 'trials' ? 'xian-btn-gold' : ''} px-2 sm:px-3 py-1 text-[11px] sm:text-xs whitespace-nowrap`;
+      btnTrial.textContent = `🏯 破境副本(${ownedTokCnt}/6)${needTokAlert ? '❗' : ''}`;
+    }
+    if (mainSec) mainSec.classList.toggle('hidden', stageModalTab !== 'stages');
+    if (trialSec) trialSec.classList.toggle('hidden', stageModalTab !== 'trials');
+    if (stageModalTab === 'trials') {
+      renderTrialDungeonsTab(ch, mob);
+      return;
+    }
+
+    const cont = document.getElementById('stageListContainer'); cont.innerHTML = '';
     const perPage = isShortMob() ? 2 : 3;
     const totalPages = Math.max(1, Math.ceil(STAGES.length / perPage));
     if (stageMobPage >= totalPages) stageMobPage = totalPages - 1;
@@ -9607,8 +10082,12 @@
     renderMobPager(document.getElementById('stageMobPager'), stageMobPage, totalPages, (np) => { stageMobPage = np; renderStageModal(); });
   }
 
-  function openStageModal() {
+  function openStageModal(initialTab = 'stages') {
     activeModal = 'stages';
+    stageModalTab = (initialTab === 'trials') ? 'trials' : 'stages';
+    const curTier = (saveData.char && saveData.char.realmTier) || 0;
+    trialRealmFilter = curTier >= 4 ? 4 : curTier === 3 ? 3 : 2;
+    trialMobPage = 0;
     // Auto-jump mobile page to the player's current frontier unlocked stage!
     const perPage = isShortMob() ? 2 : 3;
     const frontIdx = Math.max(0, Math.min(STAGES.length - 1, (saveData.unlockedStage || 1) - 1));
@@ -10758,6 +11237,19 @@
       setBox.innerHTML = '<span class="text-[#94a3b8]">🟢 Lv.30 選流派後啟用套裝共鳴</span>';
     }
 
+    // Permanent Non-Sellable / Non-Discardable Breakthrough Tokens Showcase (Desktop Strip)
+    const tokStrip = document.getElementById('bagTokensStrip');
+    if (tokStrip) {
+      const ownedToks = TRIAL_TOKENS.filter(t => hasTrialToken(t.id));
+      if (ownedToks.length > 0) {
+        tokStrip.classList.remove('hidden');
+        tokStrip.innerHTML = `<div class="flex items-center gap-1 flex-wrap"><span class="font-black text-[#fde047] shrink-0">🔒 破境信物（不可賣棄）：</span>${ownedToks.map(t => `<span title="${t.desc}" class="token-chip token-chip-owned">${t.icon} ${t.short}</span>`).join('')}</div>`;
+      } else {
+        tokStrip.classList.add('hidden');
+        tokStrip.innerHTML = '';
+      }
+    }
+
     // 2. Inspector Panel
     const insp = document.getElementById('itemInspectorBox');
     let curItem = null, fromEquipped = false;
@@ -10940,6 +11432,42 @@
       return `<div title="${r.name}｜${r.perkName}：${r.perkDesc}" class="rounded-lg p-1.5 border ${reached ? 'bg-[#1f2f40] border-[#eab308] text-[#fde047]' : 'bg-[#111722] border-[#334155] text-[#64748b]'}"><div>${r.short}</div><div class="realm-lv-sub text-[9px] font-mono">Lv.${r.minLv}</div></div>`;
     }).join('');
 
+    const tokBar = document.getElementById('realmTokensBar');
+    if (tokBar) {
+      const curTier = p.realmTier || 0;
+      const mobS = isMobUI();
+      const anyTok = TRIAL_TOKENS.some(t => hasTrialToken(t.id));
+      if (curTier >= 2 || anyTok) {
+        tokBar.classList.remove('hidden');
+        if (curTier === 2 || curTier === 3) {
+          const nxtT = curTier + 1;
+          const req = getBreakthroughReqStatus(nxtT, p);
+          const chips = req.reqTokens.map(id => {
+            const tk = TRIAL_TOKEN_MAP[id], ok = hasTrialToken(id);
+            return `<span title="${tk.desc}" class="token-chip ${ok ? 'token-chip-owned' : 'token-chip-miss'}">${tk.icon}${mobS ? tk.short : tk.name}${ok ? '✓' : ''}</span>`;
+          }).join('');
+          const actBtn = req.ok
+            ? `<button id="btnStatsBreakthrough" class="xian-btn xian-btn-gold px-2 py-0.5 text-[10px] sm:text-xs shrink-0">⚡ 突破${REALMS[nxtT].short}</button>`
+            : (scene === 'town' ? `<button id="btnStatsOpenTrials" class="xian-btn xian-btn-jade px-2 py-0.5 text-[10px] sm:text-xs shrink-0">🏯 副本</button>` : '');
+          tokBar.innerHTML = `<div class="flex items-center justify-between gap-1.5"><div class="flex items-center gap-1 flex-wrap min-w-0"><span class="font-black text-[#fde047] shrink-0">🏅 ${REALMS[nxtT].short}信物(${req.ownedTokens.length}/${req.reqTokens.length})</span>${chips}</div>${actBtn}</div>`;
+          const b1 = tokBar.querySelector('#btnStatsBreakthrough');
+          if (b1) b1.onclick = () => openBreakthroughModal(nxtT);
+          const b2 = tokBar.querySelector('#btnStatsOpenTrials');
+          if (b2) b2.onclick = () => { closeAllModals(); openStageModal('trials'); };
+        } else if (curTier >= 4) {
+          const yyTk = TRIAL_TOKEN_MAP.token_yy_1, hasYy = hasTrialToken('token_yy_1');
+          const goBtn = (!hasYy && scene === 'town') ? `<button id="btnStatsOpenTrials" class="xian-btn xian-btn-gold px-2 py-0.5 text-[10px] sm:text-xs shrink-0">🏯 昆吾塔</button>` : '';
+          tokBar.innerHTML = `<div class="flex items-center justify-between gap-1.5"><span class="font-black ${hasYy ? 'text-[#fde047]' : 'text-[#cbd5e1]'} truncate">${yyTk.icon} ${yyTk.name}：${hasYy ? '永久激活 (+15%全傷/氣血) ✓' : '通關元嬰終極副本可得 (+15%全傷/氣血)'}</span>${goBtn}</div>`;
+          const b2 = tokBar.querySelector('#btnStatsOpenTrials');
+          if (b2) b2.onclick = () => { closeAllModals(); openStageModal('trials'); };
+        } else {
+          tokBar.classList.add('hidden');
+        }
+      } else {
+        tokBar.classList.add('hidden');
+      }
+    }
+
     const total = getTotalStatPoints(p.level, p.paragon || 0), unspent = getUnspentStatPoints(p), nextTen = (Math.floor(p.level / 10) + 1) * 10;
     document.getElementById('statsCharTitle').textContent = `${sect ? sect.name + '・' : ''}${realm.name} Lv.${p.level}`;
     document.getElementById('statsUnspentVal').textContent = unspent;
@@ -11061,6 +11589,26 @@
     return true;
   }
 
+  function enterTrial(trialId) {
+    const tr = TRIAL_MAP[trialId];
+    if (!tr) return false;
+    const ch = saveData.char;
+    if ((ch.realmTier || 0) < tr.reqRealmTier) {
+      sfx.hurt();
+      showZoneToast('🔒 副本境界禁制未解！', `須達【${REALMS[tr.reqRealmTier].name}】方可進入【${tr.name}】！`);
+      return false;
+    }
+    closeAllModals(); sfx.init(); scene = 'combat'; activeModal = null;
+    state = createCombatState(tr.id, tr); recalcStats(); state.player.hp = state.player.maxHp;
+    ['townTopBanner','townBottomBar','townNearbyHint'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    ['btnToggleMute','btnHudSave'].forEach(id => document.getElementById(id).classList.add('hud-combat-hide-mob'));
+    ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+    renderHudAvatar(); updateHotbarUI(); updateHud(1);
+    const tok = TRIAL_TOKEN_MAP[tr.tokenId];
+    showZoneToast(`🏯 ${tr.name}`, `${tr.maxWaves} 波破境巔峰試煉 · 通關必得【${tok ? tok.icon + ' ' + tok.name : '破境信物'}】！`);
+    return true;
+  }
+
   function returnToTown() {
     if (!state) return; syncPlayerToSave(true);
     const unidCnt = state.lootedThisRun.filter(x => !x.identified).length;
@@ -11108,25 +11656,40 @@
 
   function openEndModal(win) {
     activeModal = 'end'; syncPlayerToSave(true);
-    const p = state.player, stg = state.stage, nxt = STAGES[stg.id], mob = isMobUI();
-    const nxtLock = (win && nxt) ? getStageLockState(nxt, saveData.char) : null;
-    document.getElementById('endHeadline').textContent = win ? `👑 ${stg.name} 20波通關！` : '💀 身受重傷・傳送符自動護主回城';
-    document.getElementById('endSubline').textContent = win
-      ? (nxt
-        ? `已解鎖下一秘境【${nxt.name}】，可立即挑戰！若戰力不足隨時回前境刷裝備與魔核！`
-        : '恭喜制霸天南二十大修仙秘境！')
-      : '本場靈石、裝備、魔核與永久修為皆 100% 保留！可回前面秘境刷裝備與魔核強化戰力！';
+    const p = state.player, stg = state.stage, isTrial = !!(state.isTrial && state.trial), tr = isTrial ? state.trial : null;
+    const nxt = isTrial ? null : STAGES[stg.id], mob = isMobUI();
+    const maxW = state.maxWaves || WAVES_PER_STAGE;
+    const nxtBt = getNextBreakthroughStatus(saveData.char);
+    if (isTrial) {
+      const tokAward = state.tokenAwardedThisRun && state.tokenAwardedThisRun.token;
+      document.getElementById('endHeadline').textContent = win ? `🏆 ${tr.name} 通關！` : '💀 破境試煉失敗・傳送符護主回城';
+      document.getElementById('endSubline').textContent = win
+        ? (tokAward
+          ? `永久獲得破境信物【${tokAward.icon} ${tokAward.name}】（不可賣棄）！${(nxtBt && nxtBt.ok) ? ` ⚡ 【${REALMS[nxtBt.targetTier].name}】破境條件已集齊！` : ''}`
+          : '破境巔峰試煉大獲全勝！')
+        : `此副本需接近當前境界上限戰力（推薦 Lv.${tr.recLv}）方可克敵！本場修為、靈石與掉寶 100% 保留！`;
+    } else {
+      document.getElementById('endHeadline').textContent = win ? `👑 ${stg.name} ${maxW}波通關！` : '💀 身受重傷・傳送符自動護主回城';
+      document.getElementById('endSubline').textContent = win
+        ? (nxt
+          ? `已解鎖下一秘境【${nxt.name}】，可立即挑戰！若戰力不足隨時回前境刷裝備與魔核！`
+          : '恭喜制霸天南二十大修仙秘境！')
+        : '本場靈石、裝備、魔核與永久修為皆 100% 保留！可回前面秘境刷裝備與魔核強化戰力！';
+    }
     document.getElementById('endSummaryGrid').innerHTML = `
       <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">永久境界</div><div class="font-black text-xs sm:text-sm text-[#fde047]">${REALMS[p.realmTier].short} Lv.${p.level}</div></div>
-      <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">波數 / 局內</div><div class="font-mono font-black text-xs sm:text-sm text-[#facc15]">第${state.wave}波·Lv.${p.runLevel}</div></div>
+      <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">波數 / 局內</div><div class="font-mono font-black text-xs sm:text-sm text-[#facc15]">第${state.wave}/${maxW}波·Lv.${p.runLevel}</div></div>
       <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">斬殺妖獸</div><div class="font-mono font-black text-xs sm:text-sm text-[#f87171]">${state.kills}</div></div>
       <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">獲得靈石</div><div class="font-mono font-black text-xs sm:text-sm text-[#5eead4]">+${state.stonesEarned.toLocaleString()}</div></div>`;
     const dl = document.getElementById('endDropsList');
-    const trBadges = (state.treasuresThisRun || []).map(tid => { const tr = TREASURE_MAP[tid]; return tr ? `<span class="px-1.5 py-0.5 rounded border-2 border-[#fde047] bg-[#2e1065] text-[#fde047] font-black">🏺 ${tr.name}</span>` : ''; });
+    const tokBadges = (state.tokenAwardedThisRun && state.tokenAwardedThisRun.token)
+      ? [`<span class="px-1.5 py-0.5 rounded border-2 border-[#fde047] bg-[#2c210a] text-[#fde047] font-black">🏅 ${state.tokenAwardedThisRun.token.icon} ${state.tokenAwardedThisRun.token.name}（永久信物）</span>`]
+      : [];
+    const trBadges = (state.treasuresThisRun || []).map(tid => { const trObj = TREASURE_MAP[tid]; return trObj ? `<span class="px-1.5 py-0.5 rounded border-2 border-[#fde047] bg-[#2e1065] text-[#fde047] font-black">🏺 ${trObj.name}</span>` : ''; });
     const tixBadges = (state.ticketsThisRun || 0) > 0 ? [`<span class="px-1.5 py-0.5 rounded border border-[#f472b6] bg-[#2b1024] text-[#fbcfe8] font-black">🎟️ 召靈券 ×${state.ticketsThisRun}</span>`] : [];
     const coreBadges = (state.coresThisRun || []).map(cid => { const c = CORE_MAP[cid]; return c ? `<span class="px-1.5 py-0.5 rounded border font-black" style="border-color:${c.isBoss ? '#f59e0b' : '#38bdf8'};color:${c.isBoss ? '#fde047' : '#7dd3fc'}">${c.isBoss ? '👑' : '💠'}${c.name}</span>` : ''; });
     const eqBadges = state.lootedThisRun.map(it => `<span class="px-1.5 py-0.5 rounded border font-bold" style="border-color:${RARITIES[it.rarity].color};color:${RARITIES[it.rarity].color}">${it.icon}${it.identified ? it.name : `未鑑定${RARITIES[it.rarity].name}`}</span>`);
-    const allBadges = [...trBadges, ...tixBadges, ...coreBadges, ...eqBadges];
+    const allBadges = [...tokBadges, ...trBadges, ...tixBadges, ...coreBadges, ...eqBadges];
     const maxB = isShortMob() ? 2 : (mob ? 4 : 20);
     dl.innerHTML = allBadges.length
       ? allBadges.slice(0, maxB).join('') + (allBadges.length > maxB ? `<span class="px-1.5 py-0.5 rounded bg-[#1e293b] text-[#fde047] font-bold">…共 ${allBadges.length} 件</span>` : '')
@@ -11140,14 +11703,38 @@
     document.getElementById('endDamageBars').innerHTML = sorted.map(([sid, dmg]) => { const sk = SKILLS[sid] || specialLabels[sid] || { icon:'⚡', name:'法寶特效', color:'#f59e0b' }; const tagHtml = SKILLS[sid] ? ` ${renderSkillDmgBadge(SKILLS[sid], true)}` : ''; return `<div class="text-[11px] sm:text-xs"><div class="flex justify-between items-center font-bold mb-0.5"><span class="inline-flex items-center gap-1">${sk.icon} ${sk.name}${tagHtml}</span><span class="font-mono">${dmg.toLocaleString()}</span></div><div class="bar-track h-1.5 sm:h-2 w-full"><div style="width:${Math.max(4, Math.round((dmg/maxD)*100))}%;background:${sk.color}" class="h-full"></div></div></div>`; }).join('');
     const row = document.getElementById('endActionRow'); row.innerHTML = '';
     row.className = mob ? 'grid grid-cols-2 gap-1.5 pt-0.5' : 'flex flex-col sm:flex-row gap-2.5 pt-1';
-    if (win && nxt) {
-      const b = document.createElement('button');
-      b.className = `xian-btn xian-btn-jade ${mob ? 'col-span-full py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`;
-      b.textContent = `➡️ 挑戰下一秘境：${nxt.name}`;
-      b.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterStage(nxt.id); };
-      row.appendChild(b);
+    if (isTrial) {
+      if (win && nxtBt && nxtBt.ok) {
+        const b = document.createElement('button');
+        b.className = `xian-btn xian-btn-gold ${mob ? 'col-span-full py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`;
+        b.textContent = `⚡ 立即突破【${REALMS[nxtBt.targetTier].name}】！`;
+        b.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); openBreakthroughModal(nxtBt.targetTier); };
+        row.appendChild(b);
+      } else if (win) {
+        const nextTrial = TRIAL_DUNGEONS.find(x => x.reqRealmTier === tr.reqRealmTier && x.trialId !== tr.trialId && !hasTrialToken(x.tokenId));
+        if (nextTrial) {
+          const b = document.createElement('button');
+          b.className = `xian-btn xian-btn-jade ${mob ? 'col-span-full py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`;
+          b.textContent = `➡️ 挑戰下一副本：${nextTrial.orderLabel}`;
+          b.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterTrial(nextTrial.trialId); };
+          row.appendChild(b);
+        }
+      }
+      const br = document.createElement('button');
+      br.className = `xian-btn xian-btn-gold ${mob ? 'py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`;
+      br.textContent = win ? '🔄 再戰副本' : '🔄 再次挑戰';
+      br.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterTrial(tr.trialId); };
+      row.appendChild(br);
+    } else {
+      if (win && nxt) {
+        const b = document.createElement('button');
+        b.className = `xian-btn xian-btn-jade ${mob ? 'col-span-full py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`;
+        b.textContent = `➡️ 挑戰下一秘境：${nxt.name}`;
+        b.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterStage(nxt.id); };
+        row.appendChild(b);
+      }
+      const br = document.createElement('button'); br.className = `xian-btn xian-btn-gold ${mob ? 'py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`; br.textContent = win ? `🔄 回刷裝／魔核` : `🔄 再次挑戰`; br.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterStage(stg.id); }; row.appendChild(br);
     }
-    { const b = document.createElement('button'); b.className = `xian-btn xian-btn-gold ${mob ? 'py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`; b.textContent = win ? `🔄 回刷裝／魔核` : `🔄 再次挑戰`; b.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterStage(stg.id); }; row.appendChild(b); }
     const bt = document.createElement('button'); bt.className = `xian-btn ${mob ? 'py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`; bt.textContent = '🏯 回坊市鑑定'; bt.onclick = () => enterTown(); row.appendChild(bt);
     document.getElementById('endOverlay').classList.remove('hidden');
   }
@@ -11218,11 +11805,22 @@
     document.getElementById('hudExpText').textContent = isMax ? `悟道+${pObj.paragon || 0} (${Math.floor(ep)}%)` : `修為 ${Math.floor(ep)}%`;
 
     const g = document.getElementById('hudRealmGoal');
+    const nxtBtHud = getNextBreakthroughStatus(pObj);
+    g.classList.remove('bt-ready-pill');
+    g.style.cursor = (pObj.realmTier >= 2 || (nxtBtHud && nxtBtHud.ok)) ? 'pointer' : 'default';
     if (pObj.realmTier === 0) g.textContent = `→ 煉氣 Lv.10`;
     else if (pObj.realmTier === 1) g.textContent = `→ 築基 Lv.30`;
-    else if (pObj.realmTier === 2) g.textContent = `→ 結丹 Lv.60`;
-    else if (pObj.realmTier === 3) g.textContent = `→ 元嬰 Lv.100`;
-    else g.textContent = '👑 元嬰圓滿';
+    else if (pObj.realmTier === 2) {
+      const r3 = getBreakthroughReqStatus(3, pObj);
+      if (r3.ok) { g.textContent = '⚡ 點擊突破結丹！'; g.classList.add('bt-ready-pill'); }
+      else g.textContent = `→ 結丹 Lv.60·信物${r3.ownedTokens.length}/3`;
+    } else if (pObj.realmTier === 3) {
+      const r4 = getBreakthroughReqStatus(4, pObj);
+      if (r4.ok) { g.textContent = '⚡ 點擊突破元嬰！'; g.classList.add('bt-ready-pill'); }
+      else g.textContent = `→ 元嬰 Lv.100·信物${r4.ownedTokens.length}/2`;
+    } else {
+      g.textContent = hasTrialToken('token_yy_1') ? '👑 昆吾化神印(+15%)' : '👑 元嬰·昆吾塔';
+    }
 
     const unsp = getUnspentStatPoints(pObj), unid = saveData.bag.filter(x => !x.identified).length;
     const trCnt = Object.keys(saveData.treasures || {}).filter(id => saveData.treasures[id] > 0 && TREASURE_MAP[id]).length;
@@ -11252,23 +11850,25 @@
     document.getElementById('hudRunExpBar').style.width = `${rp}%`;
     document.getElementById('hudRunExpText').textContent = `局內 Lv.${pObj.runLevel || 1}`;
     document.getElementById('hudRunLvMini').textContent = `Lv.${pObj.runLevel || 1}`;
-    document.getElementById('hudWaveBadge').textContent = state.wave <= WAVES_PER_STAGE ? `${state.wave}/${WAVES_PER_STAGE}波` : `無盡${state.wave}波`;
+    const maxW = state.maxWaves || WAVES_PER_STAGE;
+    const miniWaves = (state.isTrial && state.trial && state.trial.miniWaves) ? state.trial.miniWaves : [5, 10, 15];
+    document.getElementById('hudWaveBadge').textContent = state.wave <= maxW ? `${state.wave}/${maxW}波` : `無盡${state.wave}波`;
     document.getElementById('hudTimer').textContent = formatTime(state.time);
     const goalEl = document.getElementById('hudStageGoal');
     if (state.stageCleared && state.postBossTimer > 0) {
       goalEl.textContent = `🎁 撿寶 ${Math.ceil(state.postBossTimer)}s`;
       goalEl.style.background = '#ca8a04';
-    } else if (state.wave >= WAVES_PER_STAGE) {
+    } else if (state.wave >= maxW) {
       goalEl.textContent = '⚔️ 首領';
       goalEl.style.background = '#b91c1c';
-    } else if (state.wave === 5 || state.wave === 10 || state.wave === 15) {
-      goalEl.textContent = `⚜️ 小王 ${formatTime(Math.max(0, state.waveTimer))}`;
+    } else if (miniWaves.includes(state.wave)) {
+      goalEl.textContent = `⚜️ ${state.isTrial ? '護法' : '小王'} ${formatTime(Math.max(0, state.waveTimer))}`;
       goalEl.style.background = '#9333ea';
     } else {
       goalEl.textContent = `下波 ${formatTime(Math.max(0, state.waveTimer))}`;
       goalEl.style.background = '#0f766e';
     }
-    document.getElementById('hudZone').textContent = state.stage.name;
+    document.getElementById('hudZone').textContent = state.isTrial ? `🏯 ${state.trial.name}` : state.stage.name;
     document.getElementById('hudKills').textContent = state.kills;
     const dropsEl = document.getElementById('hudDrops'); if (dropsEl) dropsEl.textContent = state.lootedThisRun.length;
     document.getElementById('hudStones').textContent = (saveData.stones + (state.stonesEarned - state.stonesCommitted)).toLocaleString();
@@ -11344,6 +11944,15 @@
   document.getElementById('btnHudPets').onclick = () => { sfx.init(); if (activeModal === 'pets') closeAllModals(); else if (!activeModal || activeModal === 'pause') openPetModal(); };
   document.getElementById('btnHudTreasure').onclick = () => { sfx.init(); if (activeModal === 'treasure') closeAllModals(); else if (!activeModal || activeModal === 'pause') openTreasureModal(); };
   document.getElementById('btnBagOpenCores').onclick = () => { sfx.init(); openCoreModal(); };
+  document.getElementById('btnStageTabMain').onclick = () => { sfx.init(); stageModalTab = 'stages'; renderStageModal(); };
+  document.getElementById('btnStageTabTrial').onclick = () => { sfx.init(); stageModalTab = 'trials'; renderStageModal(); };
+  document.getElementById('hudRealmGoal').onclick = () => {
+    if (activeModal) return;
+    const ch = (scene === 'combat' && state) ? state.player : saveData.char;
+    const nxtBt = getNextBreakthroughStatus(ch);
+    if (nxtBt && nxtBt.ok) { sfx.init(); openBreakthroughModal(nxtBt.targetTier); return; }
+    if (scene === 'town' && (ch.realmTier || 0) >= 2) { sfx.init(); openStageModal('trials'); }
+  };
   ['btnCloseStages','btnCloseBag','btnCloseTreasure','btnCloseStats','btnCloseAlchemy','btnCloseSave','btnCloseCore','btnClosePet','btnResume'].forEach(id => document.getElementById(id).onclick = closeAllModals);
   document.getElementById('btnCloseSocketPicker').onclick = closeSocketPicker;
   document.getElementById('btnCloseCompare').onclick = closeCompareModal;
