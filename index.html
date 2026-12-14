@@ -2216,7 +2216,7 @@
     // ==================== 靈獸山 (spirit — 20 招: 10 主動 + 10 心法) ====================
     gold_beetles:       { id:'gold_beetles',       name:'噬金蟲群',     icon:'🪲', color:'#facc15', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:8, cd:1.25, dmg:26,  scale:0.21, desc:'釋放自主尋敵撕咬的金色噬金蟲，咬殺後自動轉擊下個目標' },
     ice_phoenix_wing:   { id:'ice_phoenix_wing',   name:'銀翅靈禽羽',   icon:'🦅', color:'#6ee7b7', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:8, cd:1.65, dmg:52,  scale:0.21, learnable:true, desc:'召喚靈禽扇出翠銀寒羽扇形齊射，穿透並減速敵群' },
-    blood_jade_spider_summon:{ id:'blood_jade_spider_summon',name:'血玉靈蛛群',icon:'🕷️', color:'#fb7185', type:'active', cat:'ranged', req:'spirit', minTier:2, maxLv:8, cd:1.60, dmg:44, scale:0.21, learnable:true, desc:'放出成群高速赤紅血玉靈蛛撲咬並緩速敵人', castCfg:{ arch:'summon', sKind:'beetle', cnt:2, cntPer:3, bounces:4, spd:460, life:2.8, col:'#fb7185' } },
+    blood_jade_spider_summon:{ id:'blood_jade_spider_summon',name:'血玉靈蛛群',icon:'🕷️', color:'#fb7185', type:'active', cat:'ranged', req:'spirit', minTier:2, maxLv:8, cd:1.60, dmg:28, scale:0.21, learnable:true, desc:'放出成群高速赤紅血玉靈蛛撲咬並緩速敵人', castCfg:{ arch:'summon', sKind:'beetle', cnt:2, cntPer:3, bounces:4, spd:460, life:2.8, col:'#fb7185' } },
     flame_crow_flock:   { id:'flame_crow_flock',   name:'三足火鴉群',   icon:'🐦', color:'#fb923c', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:8, cd:1.75, dmg:56,  scale:0.21, learnable:true, desc:'召喚追蹤敵群的三足金烏火鴉，命中後爆裂熾焰火浪', castCfg:{ arch:'proj', pKind:'fire_orb', cnt:2, cntPer:3, spread:0.22, spd:440, pr:8.5, pierce:1, life:1.3, homing:true, explodeR:56 } },
     puppet_guardian:    { id:'puppet_guardian',    name:'曲魂傀儡',     icon:'🤖', color:'#34d399', type:'active',  cat:'ranged', req:'spirit',   minTier:3, maxLv:8, cd:2.45, dmg:84,  scale:0.22, desc:'召喚上古機關傀儡自主衝鋒並發射翡翠靈能爆破衝擊波' },
     tihun_howl:         { id:'tihun_howl',         name:'啼魂獸玄嚎',   icon:'🐺', color:'#a7f3d0', type:'active',  cat:'ranged', req:'spirit',   minTier:3, maxLv:8, cd:2.55, dmg:112, scale:0.23, learnable:true, desc:'喚出啼魂獸虛影發出震魂音波，暈眩周遭敵群並對首領 +30%' },
@@ -2269,13 +2269,16 @@
     if (!sk) return { evoName: '道果質變', shortTag: '質變', summary: '' };
     if (sk.type === 'active') {
       const isOrbit = sid === 'dageng_array' || sid === 'iron_shields';
+      const isZone = ['xutian_cauldron','venom_miasma','blood_domain','spirit_array','space_rift','spirit_pagoda'].includes(sid) || (sk.castCfg && sk.castCfg.arch === 'zone');
       const prefix = sk.cat === 'melee' ? '破界・' : sk.cat === 'ranged' ? '絕影・' : '太虛・';
       return {
         evoName: `${prefix}${sk.name}`,
         shortTag: '主動質變',
         summary: isOrbit
           ? '傷害 +65%、繞身數量 +3、範圍 +25%、轉速 +30%'
-          : '傷害 +65%、冷卻 -22%、範圍 +25%、額外齊發追蹤【質變道芒】並有機緣靈韻重擊！',
+          : isZone
+            ? '傷害 +65%、跳傷頻率 +39%、範圍 +25%、場上上限放寬，並觸發追蹤道芒與質變靈爆！'
+            : '傷害 +65%、冷卻 -22%、範圍 +25%、額外齊發追蹤【質變道芒】並有機緣靈韻重擊！',
       };
     }
     return {
@@ -2335,7 +2338,6 @@
     if (sk.castCfg) {
       const c = sk.castCfg;
       if (c.arch === 'proj' && !c.explodeR && (c.pierce || 1) <= 4) return 'single';
-      if (c.arch === 'summon' && !c.explodeR) return 'single';
       if (c.arch === 'chain') return 'single';
     }
     return 'aoe';
@@ -7984,8 +7986,13 @@
       case 'xutian_cauldron': {
         sfx.magic(); const r = (130 + lv * 7) * aoe;
         const cMult = (p.specId === 'ar_cauldron' ? 1.45 : 1) * (1 + ((p.tMods && p.tMods.cauldronDmg) || 0));
+        if (isEcho && isTr) {
+          state.effects.push({ kind: 'ring', x: p.x, y: p.y, r, color: '#38bdf8', life: 0.36, maxLife: 0.36 });
+          for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) dealDamage(e, baseDmg * cMult * 1.40, sid, { isProc: true, freeze: 1.0, color: '#7dd3fc' });
+          break;
+        }
         state.zones = state.zones.filter(z => z.kind !== 'ice_flame'); // Prevent infinite stacking
-        state.zones.push({ kind: 'ice_flame', x: p.x, y: p.y, r, dmg: baseDmg * cMult, sid, tick: 0, tickRate: 0.40, life: 3.2, maxLife: 3.2, followPlayer: true });
+        state.zones.push({ kind: 'ice_flame', x: p.x, y: p.y, r, dmg: baseDmg * cMult, sid, tick: 0, tickRate: isTr ? 0.28 : 0.40, life: 3.2, maxLife: 3.2, followPlayer: true });
         break;
       }
       case 'fire_talisman': {
@@ -8046,12 +8053,13 @@
         const ts = findNearest(p.x, p.y, 440, 1 + Math.floor((lv + 1) / 4)); if (!ts.length) return; sfx.magic();
         const tMult = (p.specId === 'gh_toxic' ? 1.45 : 1) * (1 + ((p.tMods && p.tMods.toxicDmg) || 0));
         ts.forEach(t => {
-          state.zones.push({ kind: 'poison', x: t.x, y: t.y, r: (66 + lv * 4) * aoe, dmg: baseDmg * tMult, sid, tick: 0, tickRate: 0.50, life: 3.0, maxLife: 3.0 });
+          state.zones.push({ kind: 'poison', x: t.x, y: t.y, r: (66 + lv * 4) * aoe, dmg: baseDmg * tMult, sid, tick: 0, tickRate: isTr ? 0.36 : 0.50, life: 3.0, maxLife: 3.0 });
         });
-        // Cap active poison zones to 4 (oldest replaced) so poison pools never stack infinitely!
+        // Cap active poison zones (4 normal / 6 when Lv.7 Transmuted) so pools never stack infinitely!
+        const maxPoison = isTr ? 6 : 4;
         let pCnt = 0;
         for (let zi = state.zones.length - 1; zi >= 0; zi--) {
-          if (state.zones[zi].kind === 'poison' && ++pCnt > 4) state.zones.splice(zi, 1);
+          if (state.zones[zi].kind === 'poison' && ++pCnt > maxPoison) state.zones.splice(zi, 1);
         }
         break;
       }
@@ -8068,8 +8076,13 @@
       case 'blood_domain': {
         sfx.magic(); const r = (134 + lv * 7) * aoe;
         const tMult = (p.specId === 'gh_toxic' ? 1.45 : 1) * (1 + ((p.tMods && p.tMods.toxicDmg) || 0));
+        if (isEcho && isTr) {
+          state.effects.push({ kind: 'ring', x: p.x, y: p.y, r, color: '#e11d48', life: 0.36, maxLife: 0.36 });
+          for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) dealDamage(e, baseDmg * tMult * 1.40, sid, { isProc: true, slow: 1.8, color: '#fb7185' });
+          break;
+        }
         state.zones = state.zones.filter(z => z.kind !== 'blood_domain'); // Prevent infinite stacking
-        state.zones.push({ kind: 'blood_domain', x: p.x, y: p.y, r, dmg: baseDmg * tMult, sid, tick: 0, tickRate: 0.40, life: 3.4, maxLife: 3.4, followPlayer: true });
+        state.zones.push({ kind: 'blood_domain', x: p.x, y: p.y, r, dmg: baseDmg * tMult, sid, tick: 0, tickRate: isTr ? 0.28 : 0.40, life: 3.4, maxLife: 3.4, followPlayer: true });
         break;
       }
       // -------- 26 NEW REALM & SECT ACTIVE SKILLS --------
@@ -8124,7 +8137,7 @@
       case 'spirit_array': {
         const t = findDensestEnemy(p.x, p.y, 400) || { x: p.x + Math.cos(aim) * 110, y: p.y + Math.sin(aim) * 110 };
         sfx.magic();
-        state.zones.push({ kind: 'array', x: t.x, y: t.y, r: (76 + lv * 5) * aoe, dmg: baseDmg, sid, tick: 0, tickRate: 0.42, life: 3.0, maxLife: 3.0 });
+        state.zones.push({ kind: 'array', x: t.x, y: t.y, r: (76 + lv * 5) * aoe, dmg: baseDmg, sid, tick: 0, tickRate: isTr ? 0.30 : 0.42, life: 3.0, maxLife: 3.0 });
         break;
       }
       case 'core_nova': {
@@ -8162,7 +8175,7 @@
       case 'space_rift': {
         const t = findDensestEnemy(p.x, p.y, 440) || { x: p.x + Math.cos(aim) * 140, y: p.y + Math.sin(aim) * 140 };
         sfx.magic();
-        state.zones.push({ kind: 'void_rift', x: t.x, y: t.y, r: (88 + lv * 6) * aoe, dmg: baseDmg, sid, tick: 0, tickRate: 0.40, life: 3.2, maxLife: 3.2, pull: true });
+        state.zones.push({ kind: 'void_rift', x: t.x, y: t.y, r: (88 + lv * 6) * aoe, dmg: baseDmg, sid, tick: 0, tickRate: isTr ? 0.29 : 0.40, life: 3.2, maxLife: 3.2, pull: true });
         break;
       }
       case 'immortal_thunder': {
@@ -8216,7 +8229,7 @@
       case 'spirit_pagoda': {
         const t = findDensestEnemy(p.x, p.y, 420) || { x: p.x + Math.cos(aim) * 120, y: p.y + Math.sin(aim) * 120 };
         sfx.boom();
-        state.zones.push({ kind: 'pagoda', x: t.x, y: t.y, r: (80 + lv * 5) * aoe, dmg: baseDmg, sid, tick: 0, tickRate: 0.40, life: 2.8, maxLife: 2.8 });
+        state.zones.push({ kind: 'pagoda', x: t.x, y: t.y, r: (80 + lv * 5) * aoe, dmg: baseDmg, sid, tick: 0, tickRate: isTr ? 0.29 : 0.40, life: 2.8, maxLife: 2.8 });
         break;
       }
       case 'eight_ruler_wave': {
@@ -8344,12 +8357,17 @@
           const cnt = (c.cnt || 1) + (c.cntPer ? Math.floor((lv - 1) / c.cntPer) : 0);
           const r = ((c.r || 78) + lv * (c.rPer || 5)) * aoe, dur = c.dur || 3.0;
           if (c.follow) {
-            state.zones = state.zones.filter(z => z.sid !== sid);
-            state.zones.push({ kind: c.zKind || 'array', x: p.x, y: p.y, r, dmg: baseDmg, sid, tick: 0, tickRate: 0.40, life: dur, maxLife: dur, followPlayer: true, pull: !!c.pull });
+            if (isEcho && isTr) {
+              state.effects.push({ kind: 'ring', x: p.x, y: p.y, r, color: col, life: 0.36, maxLife: 0.36 });
+              for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) dealDamage(e, baseDmg * 1.40, sid, { isProc: true, color: col });
+            } else {
+              state.zones = state.zones.filter(z => z.sid !== sid);
+              state.zones.push({ kind: c.zKind || 'array', x: p.x, y: p.y, r, dmg: baseDmg, sid, tick: 0, tickRate: isTr ? 0.28 : 0.40, life: dur, maxLife: dur, followPlayer: true, pull: !!c.pull });
+            }
           } else {
             const ts = findNearest(p.x, p.y, 430, cnt);
             const spots = ts.length ? ts : [{ x: p.x + Math.cos(aim) * 120, y: p.y + Math.sin(aim) * 120 }];
-            for (const t of spots) state.zones.push({ kind: c.zKind || 'array', x: t.x, y: t.y, r, dmg: baseDmg, sid, tick: 0, tickRate: 0.42, life: dur, maxLife: dur, pull: !!c.pull });
+            for (const t of spots) state.zones.push({ kind: c.zKind || 'array', x: t.x, y: t.y, r, dmg: baseDmg, sid, tick: 0, tickRate: isTr ? 0.30 : 0.42, life: dur, maxLife: dur, pull: !!c.pull });
           }
         } else if (c.arch === 'chain') {
           if (!near) return; sfx.magic();
@@ -10340,10 +10358,12 @@
             for (const o of state.enemies) if (o !== e && !o.dead && Math.hypot(o.x - pr.x, o.y - pr.y) <= pr.explodeR + o.r) dealDamage(o, pr.dmg * 0.65, pr.sid, { isProc: true, freeze: pr.freezeOnHit || 0, color: pr.freezeOnHit ? '#bae6fd' : '#fdba74' });
           }
           if (pr.spawnFire) {
-            state.zones.push({ kind: 'fire', x: pr.x, y: pr.y, r: pr.fireRad, dmg: pr.dmg * (p.specId === 'ta_array' ? 0.48 : 0.34), sid: pr.sid, tick: 0, tickRate: 0.45, life: 2.2, maxLife: 2.2 });
+            const fireTr = isSkillTransmuted(pr.sid);
+            state.zones.push({ kind: 'fire', x: pr.x, y: pr.y, r: pr.fireRad, dmg: pr.dmg * (p.specId === 'ta_array' ? 0.48 : 0.34), sid: pr.sid, tick: 0, tickRate: fireTr ? 0.32 : 0.45, life: 2.2, maxLife: 2.2 });
+            const maxFire = fireTr ? 7 : 5;
             let fCnt = 0;
             for (let zi = state.zones.length - 1; zi >= 0; zi--) {
-              if (state.zones[zi].kind === 'fire' && ++fCnt > 5) state.zones.splice(zi, 1);
+              if (state.zones[zi].kind === 'fire' && ++fCnt > maxFire) state.zones.splice(zi, 1);
             }
           }
           if (--pr.pierce <= 0) { state.projectiles.splice(i, 1); break; }
