@@ -1809,7 +1809,7 @@
   const WAVE_DURATION = 20; // Seconds per wave (2x doubled: Waves 1..19 = 380s, Wave 20 = Stage Boss!)
   const REALMS = [
     { tier: 0, name: '凡人境', short: '凡人', minLv: 1,   color: '#64748b', hpBonus: 0,    atkBonus: 0,    perkName: '凡胎肉身', perkDesc: '關卡固定 3 主動＋2 被動上限（最高 Lv.7，滿等有機緣質變）；尚待引氣入體，於凡俗磨礪根基', desc: '凡俗武者，擁 29 招凡人基礎武學與心法，蓄勢待發' },
-    { tier: 1, name: '煉氣期', short: '煉氣', minLv: 10,  color: '#0d9488', hpBonus: 70,   atkBonus: 0.22, perkName: '靈識初開・護體靈光', perkDesc: '法寶溫養上限增至 3 件；拾取範圍 +25%、移速 +5%；每 18 秒自動凝聚【護體靈光】抵擋 1 次小怪受擊（首領／小王減傷 25%）', desc: '引氣入體！解鎖 28 招煉氣期修仙法術與長春心法，法寶溫養增至 3 件' },
+    { tier: 1, name: '煉氣期', short: '煉氣', minLv: 10,  color: '#0d9488', hpBonus: 70,   atkBonus: 0.22, perkName: '靈識初開・護體靈光', perkDesc: '法寶溫養上限增至 3 件；神通冷卻 -5%、移速 +5%；每 18 秒自動凝聚【護體靈光】抵擋 1 次小怪受擊（首領／小王減傷 25%）', desc: '引氣入體！解鎖 28 招煉氣期修仙法術與長春心法，法寶溫養增至 3 件' },
     { tier: 2, name: '築基期', short: '築基', minLv: 30,  color: '#2563eb', hpBonus: 180,  atkBonus: 0.52, perkName: '御風縮地・築基靈感', perkDesc: '法寶溫養上限增至 4 件；瞬移冷卻 -15% 且原地殘留靈爆緩速敵人；每次局內選功法重骰次數增至 2 次', desc: '大道築基！擇一踏入七大流派、解鎖築基神通與破境副本，法寶溫養增至 4 件！' },
     { tier: 3, name: '結丹期', short: '結丹', minLv: 60,  color: '#d97706', hpBonus: 390,  atkBonus: 0.96, perkName: '金丹靈壓・丹紋破甲', perkDesc: '法寶溫養上限增至 5 件並解鎖無盡鎮魔塔；每 9.5 秒自動綻放金丹靈壓震退周圍小怪，並施加 3 秒【丹紋破甲】（受傷害 +10%）', desc: '凝結金丹！解鎖結丹神通、無盡鎮魔塔與宗門結丹絕學，法寶溫養增至 5 件！' },
     { tier: 4, name: '元嬰期', short: '元嬰', minLv: 100, color: '#9333ea', hpBonus: 720,  atkBonus: 1.66, perkName: '元嬰法相協戰・出竅保命', perkDesc: '法寶溫養上限增至 6 件；元嬰法相每 3.2 秒降下金色天雷協戰；每場限 1 次瀕死【元嬰出竅】回 40% 血並瞬移脫險', desc: '碎丹成嬰！解鎖元嬰大道與宗門終極神通，法寶溫養增至 6 件！' },
@@ -2054,7 +2054,7 @@
     herb_miasma:        { id:'herb_miasma',        name:'百草毒霧',     icon:'🧪', color:'#4ade80', type:'active',  cat:'magic',  req:'realm',    minTier:0, maxLv:6, cd:2.55, dmg:11,  scale:0.16, learnable:true, desc:'神手谷藥理煉製的碧綠藥霧，在敵群腳下持續腐蝕並緩速', castCfg:{ arch:'zone', zKind:'poison', cnt:1, cntPer:4, r:54, rPer:4, dur:2.4 } },
     spark_chain:        { id:'spark_chain',        name:'靜電靈弧',     icon:'⚡', color:'#38bdf8', type:'active',  cat:'magic',  req:'realm',    minTier:0, maxLv:6, cd:1.85, dmg:17,  scale:0.16, learnable:true, desc:'喚出青藍微雷在 2～4 名敵人間連續彈跳電擊', castCfg:{ arch:'chain', jumps:2, jumpsPer:2, range:185, col:'#7dd3fc' } },
     mortal_breath:      { id:'mortal_breath',      name:'吐納養氣',     icon:'🌿', color:'#4ade80', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ hpFlat:16, regen:1 },                     desc:'每級：最大氣血 +16、每秒回復氣血 +1' },
-    cloud_step:         { id:'cloud_step',         name:'羅煙步法',     icon:'👟', color:'#94a3b8', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ speedPct:0.03, pickup:0.16 },             desc:'每級：移動速度 +3%、拾取範圍 +16%' },
+    cloud_step:         { id:'cloud_step',         name:'羅煙步法',     icon:'👟', color:'#94a3b8', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ speedPct:0.03, cdr:0.015 },               desc:'每級：移動速度 +3%、神通冷卻 -1.5%' },
     elephant_skin:      { id:'elephant_skin',      name:'象甲功',       icon:'🧱', color:'#78716c', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ armor:2, dmgReduce:0.01 },                desc:'每級：護體防禦 +2、最終減傷 +1%' },
     martial_focus:      { id:'martial_focus',      name:'江湖搏殺術',   icon:'💢', color:'#f87171', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ meleePct:0.03, critRate:0.01 },           desc:'每級：近戰傷害 +3%、暴擊率 +1%' },
     spirit_root_sense:  { id:'spirit_root_sense',  name:'靈根初覺',     icon:'🔮', color:'#a78bfa', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ magicPct:0.03, critRate:0.01 },           desc:'每級：法術傷害 +3%、暴擊率 +1%' },
@@ -2094,7 +2094,7 @@
     pure_meridian:      { id:'pure_meridian',      name:'洗脈純陽功',   icon:'☀️', color:'#fb923c', type:'passive', req:'realm',    minTier:1, maxLv:8, bonuses:{ cdr:0.01, regen:2 },                      desc:'每級：冷卻縮減 -1%、每秒回血 +2' },
     five_qi_cycle:      { id:'five_qi_cycle',      name:'五行朝元訣',   icon:'☯️', color:'#a78bfa', type:'passive', req:'realm',    minTier:1, maxLv:8, bonuses:{ atkPct:0.02, critMult:0.04 },             desc:'每級：全傷害 +2%、暴擊傷害 +4%' },
     meditation_calm:    { id:'meditation_calm',    name:'打坐入定',     icon:'🧘', color:'#5eead4', type:'passive', req:'realm',    minTier:1, maxLv:8, bonuses:{ expPct:0.04, cdr:0.01 },                  desc:'每級：修為經驗 +4%、冷卻縮減 -1%' },
-    spirit_step:        { id:'spirit_step',        name:'御氣疾行',     icon:'🌬️', color:'#60a5fa', type:'passive', req:'realm',    minTier:1, maxLv:8, bonuses:{ speedPct:0.02, dodge:0.01, pickup:0.12 }, desc:'每級：移速 +2%、閃避 +1%、拾取範圍 +12%' },
+    spirit_step:        { id:'spirit_step',        name:'御氣疾行',     icon:'🌬️', color:'#60a5fa', type:'passive', req:'realm',    minTier:1, maxLv:8, bonuses:{ speedPct:0.02, dodge:0.01, cdr:0.015 },   desc:'每級：移速 +2%、閃避 +1%、神通冷卻 -1.5%' },
     herb_sense:         { id:'herb_sense',         name:'百草靈覺',     icon:'🍀', color:'#4ade80', type:'passive', req:'realm',    minTier:1, maxLv:8, bonuses:{ dropPct:0.04, stonePct:0.04 },            desc:'每級：掉寶氣運 +4%、靈石 +4%' },
     talisman_basics:    { id:'talisman_basics',    name:'初級靈符學',   icon:'📜', color:'#fbbf24', type:'passive', req:'realm',    minTier:1, maxLv:8, bonuses:{ magicPct:0.02, critRate:0.01, bossPct:0.02 }, desc:'每級：法術 +2%、暴擊 +1%、對首領 +2%' },
 
@@ -3243,7 +3243,7 @@
     { id:'tiansha_armor',       sect:null,       icon:'🛡️', name:'天煞鎮獄甲',         desc:'古魔玄金護甲：護體防禦 +32、最終減傷 +15%、最大氣血 +20%',                      stats:{ armor:32, dmgReduce:0.15, hpPct:0.20 },       mods:{} },
     { id:'dingling_pearl',      sect:null,       icon:'🔮', name:'定靈神珠',           desc:'鎮壓天地靈氣：全神通冷卻縮減 -16%、神通範圍 +20%、護體防禦 +18',                stats:{ cdr:0.16, aoePct:0.20, armor:18 },            mods:{} },
     { id:'wannian_lingru',      sect:null,       icon:'💧', name:'萬年靈乳玉瓶',       desc:'地肺靈脈精華：每秒回復 +10/s、最大氣血 +22%、修為經驗 +20%',                    stats:{ regen:10, hpPct:0.22, expPct:0.20 },          mods:{} },
-    { id:'tiannan_bowl',        sect:null,       icon:'🪙', name:'天南聚寶盆',         desc:'奇珍納財靈器：靈石獲取 +35%、掉寶氣運 +25%、拾取範圍 +35%',                    stats:{ stonePct:0.35, dropPct:0.25, pickupPct:0.35 },mods:{} },
+    { id:'tiannan_bowl',        sect:null,       icon:'🪙', name:'天南聚寶盆',         desc:'奇珍納財靈器：靈石獲取 +35%、掉寶氣運 +25%、修為經驗 +20%',                    stats:{ stonePct:0.35, dropPct:0.25, expPct:0.20 },  mods:{} },
     { id:'suokong_talisman',    sect:null,       icon:'🌀', name:'破界縮地符印',       desc:'空間遁法古印：禦風移速 +16%、閃避率 +10%、縮地瞬移冷卻 -28%',                  stats:{ speedPct:0.16, dodge:0.10 },                  mods:{ dashCdr:0.28 } },
     { id:'yinyang_gourd',       sect:null,       icon:'🍶', name:'乾坤陰陽葫',         desc:'陰陽二氣化兵：全神通傷害 +16%、暴擊傷害 +32%、對首領／小王增傷 +22%',           stats:{ atkPct:0.16, critMult:0.32, bossPct:0.22 },   mods:{} },
     { id:'qixuan_jade_pendant', sect:null,       icon:'📿', name:'七玄養魂玉佩',       desc:'養神溫魂古玉：每秒回復 +14/s、最大氣血 +20%、最終減傷 +10%',                    stats:{ regen:14, hpPct:0.20, dmgReduce:0.10 },       mods:{} },
@@ -3253,7 +3253,7 @@
     { id:'xinghai_compass',     sect:null,       icon:'🧭', name:'亂星海定星盤',       desc:'星宮尋寶羅盤：掉寶氣運 +28%、靈石獲取 +28%、修為經驗 +20%',                    stats:{ dropPct:0.28, stonePct:0.28, expPct:0.20 },   mods:{} },
     { id:'jiuyou_soul_lantern', sect:null,       icon:'🏮', name:'九幽照魂古燈',       desc:'冥火鎮魂靈燈：全神通傷害 +20%、對首領／小王增傷 +20%、閃避率 +10%',             stats:{ atkPct:0.20, bossPct:0.20, dodge:0.10 },      mods:{} },
     { id:'xutian_ice_flame_orb',sect:null,       icon:'❄️', name:'乾藍冰焰靈珠',       desc:'虛天至寒靈火：神通範圍 +24%、暴擊傷害 +38%、全神通冷卻縮減 -10%',               stats:{ aoePct:0.24, critMult:0.38, cdr:0.10 },       mods:{} },
-    { id:'kongming_space_bead', sect:null,       icon:'🌌', name:'空冥破界靈珠',       desc:'空間靈礦奇寶：禦風移速 +18%、縮地瞬移冷卻 -26%、拾取範圍 +40%',                stats:{ speedPct:0.18, pickupPct:0.40 },              mods:{ dashCdr:0.26 } },
+    { id:'kongming_space_bead', sect:null,       icon:'🌌', name:'空冥破界靈珠',       desc:'空間靈礦奇寶：禦風移速 +18%、縮地瞬移冷卻 -26%、神通範圍 +18%',                stats:{ speedPct:0.18, aoePct:0.18 },                mods:{ dashCdr:0.26 } },
     { id:'zhenmo_golden_bell',  sect:null,       icon:'🛎️', name:'鎮魔梵聖金鐘',       desc:'古佛金身靈鐘：護體防禦 +36、最終減傷 +14%、受擊自動反震衝擊波',                 stats:{ armor:36, dmgReduce:0.14 },                   mods:{ thornsNova:true } },
     { id:'wanfa_origin_stele',  sect:null,       icon:'🗿', name:'萬法歸元古碑',       desc:'上古悟道殘碑：近戰／法術／飛劍全系增傷 +18%、全神通傷害 +14%、暴擊率 +10%',     stats:{ meleePct:0.18, magicPct:0.18, rangedPct:0.18, atkPct:0.14, critRate:0.10 }, mods:{} },
     // 4 青元劍宗 (sword)
@@ -7222,7 +7222,7 @@
     p.critRate = Math.min(0.88, 0.06 + gSum.critRate + pSum.critRate + tm.critRate + (p.bonusCrit || 0) + (p.runBonusCrit || 0) + (eb && eb.bountyCritTimer > 0 ? 0.10 : 0) + tS * 0.03 + tL * 0.03 + (p.specId === 'sw_thunder' ? 0.18 : 0));
     p.critMult = 1.65 + gSum.critMult + pSum.critMult + set2CritM + tm.critMult + aL * 0.01 + tL * 0.04 + (p.specId === 'bl_crit' ? 0.60 : 0);
 
-    let cdr = uHaste + gSum.cdr + pSum.cdr + set2Cdr + tm.cdr + Math.floor(aA / 2) * 0.01 + tQ * 0.02 + tS * 0.02 + (p.sectId === 'talisman' ? 0.12 : 0) + (p.specId === 'ro_free' ? 0.12 : 0);
+    let cdr = uHaste + gSum.cdr + pSum.cdr + set2Cdr + tm.cdr + Math.floor(aA / 2) * 0.01 + tQ * 0.02 + tS * 0.02 + ((p.realmTier || 0) >= 1 ? 0.05 : 0) + (p.sectId === 'talisman' ? 0.12 : 0) + (p.specId === 'ro_free' ? 0.12 : 0);
     if (p.specId === 'sw_rain') cdr += 0.15;
     if (p.specId === 'ta_chain') cdr += 0.20;
     const evCdr = (eb && eb.springCdrTimer > 0 ? 0.25 : 0) + (eb && eb.tideTimer > 0 ? 0.25 : 0);
@@ -7233,7 +7233,7 @@
     p.regen = Math.max(1, Math.round(1 + p.level * 0.08 + pSum.regen * 0.60 + gSum.regen * 0.70 + tm.regen * 0.70 + p.maxHp * tm.regenPct * 0.55 + tBo));
     p.aoeMult = Math.min(2.35, 1 + gSum.aoePct + pSum.aoePct + set2Aoe + tm.aoePct + tQ * 0.04 + (p.sectId === 'blade' ? 0.22 : p.sectId === 'artifact' ? 0.20 : 0) + (p.specId === 'bl_crit' || p.specId === 'ta_array' || p.specId === 'gh_toxic' ? 0.35 : 0));
     p.dmgReduce = Math.min(0.42, pSum.dmgReduce * 0.75 + gSum.dmgReduce + tm.dmgReduce * 0.8 + tBo * 0.01 + (p.specId === 'bl_vamp' ? 0.10 : 0));
-    p.pickupRadius = Math.round(96 * (1 + pSum.pickup + (tm.pickupPct || 0)) * ((p.realmTier || 0) >= 1 ? 1.25 : 1));
+    p.pickupRadius = Math.round(96 * (1 + pSum.pickup + (tm.pickupPct || 0)));
     p.expMult = uExp * (1 + gSum.expPct + pSum.expPct + tm.expPct) * (eb && eb.mistTimer > 0 ? 1.50 : 1.0);
     p.runExpMult = 1 + pSum.expPct * 0.6;
     p.stoneMult = uStone * (1 + gSum.stonePct + pSum.stonePct + tm.stonePct + aL * 0.01) * (1 + (eb ? (eb.altarStonePct || 0) : 0)) * (eb && eb.mistTimer > 0 ? 1.50 : 1.0);
@@ -10385,7 +10385,7 @@
 
       // Ranged monsters pause/strafe slower when within shooting range so they fight like true ranged attackers!
       const rangedHold = (e.ranged && !e.isMiniBoss && d > 155 && d < ((e.projCfg && e.projCfg.range) || 390) * 0.85) ? 0.42 : 1.0;
-      const rageSpd = ((e.isBoss && e.enraged) ? 1.14 : 1.0) * (e.bountyEnraged ? 1.25 : 1.0) * (state.eventBuffs && state.eventBuffs.mistTimer > 0 ? 1.15 : 1.0);
+      const rageSpd = ((e.isBoss && e.enraged) ? 1.5 : 1.0) * (e.bountyEnraged ? 1.25 : 1.0) * (state.eventBuffs && state.eventBuffs.mistTimer > 0 ? 1.15 : 1.0);
       e.vx = Math.cos(a) * e.spd * sm * rangedHold * rageSpd; e.vy = Math.sin(a) * e.spd * sm * rangedHold * rageSpd;
       e.x += (e.vx + e.kbVx) * dt; e.y += (e.vy + e.kbVy) * dt; e.kbVx *= Math.pow(0.02, dt); e.kbVy *= Math.pow(0.02, dt);
 
@@ -10462,9 +10462,11 @@
       }
 
       if (e.isBoss) {
-        if (!e.enraged && e.hp < e.maxHp * 0.50) {
-          e.enraged = true; sfx.boom(); state.shake = Math.max(state.shake, 9);
-          showZoneToast(`🔥 首領狂暴！【${e.name}】氣勢暴漲！`, '移速提升、四段首領神通循環加速，注意走位閃避！');
+        if (!e.enraged && e.hp <= e.maxHp * 0.25) {
+          e.enraged = true;
+          e.dmg = Math.round(e.dmg * 2);
+          sfx.boom(); state.shake = Math.max(state.shake, 11);
+          showZoneToast(`🔥 首領暴走！【${e.name}】傷害×2・跑速×1.5！`, '血量低於 25% 進入狂暴，傷害加倍、跑速提升至 1.5 倍，請全力走位閃避！');
         }
         e.bossSkillTimer -= dt;
         if (e.bossSkillTimer <= 0) {
@@ -15179,7 +15181,7 @@
     if (tracked) {
       bh.classList.remove('hidden');
       document.getElementById('bossName').textContent = boss
-        ? `${boss.enraged ? '🔥' : ''}${boss.isHuman ? '⚔️' : '👹'} ${boss.name}`
+        ? `${boss.enraged ? '🔥暴走・' : ''}${boss.isHuman ? '⚔️' : '👹'} ${boss.name}`
         : `🩸 伏殺強敵・${nem.name}`;
       document.getElementById('bossHpText').textContent = `${fmtHp(tracked.hp)} / ${fmtHp(tracked.maxHp)}`;
       document.getElementById('bossHpBar').style.width = `${Math.max(0,(tracked.hp/tracked.maxHp)*100)}%`;
