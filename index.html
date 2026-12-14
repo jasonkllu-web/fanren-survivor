@@ -891,6 +891,25 @@
   .lb-row.lb-top2 { border-color: #cbd5e1; }
   .lb-row.lb-top3 { border-color: #fb923c; }
   .checkin-grid-7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .mount-hero-card {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(12,26,36,0.96), rgba(20,28,40,0.94));
+    border: 1px solid rgba(234,179,8,0.55);
+  }
+  .mount-preview-cv {
+    width: 196px; height: 108px; flex-shrink: 0;
+    border-radius: 8px; border: 1px solid #334155; background: #0d1522;
+  }
+  .mount-grid-9 {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  }
+  .mount-card-item {
+    border-radius: 9px; padding: 6px 8px; border: 1px solid #334155; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 3px;
+    transition: transform 0.08s ease;
+  }
+  .mount-card-item:hover { filter: brightness(1.08); }
   @media (max-width: 639px) {
     .checkin-grid-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
     .checkin-grid-7 > :last-child { grid-column: span 2; }
@@ -898,6 +917,10 @@
     .lb-tab-btn { padding: 5px 2px; font-size: 10px; }
     .lb-row { padding: 5px 7px; gap: 6px; }
     .codex-res-bar { padding: 3px 7px; font-size: 9.5px; }
+    .mount-hero-card { gap: 8px; padding: 6px 7px; }
+    .mount-preview-cv { width: 104px; height: 78px; }
+    .mount-grid-9 { gap: 4px; }
+    .mount-card-item { padding: 5px 5px; gap: 2px; }
   }
   .hotbar-slot.transmuted {
     border-color: #fde047 !important;
@@ -1698,24 +1721,14 @@
         </div>
       </div>
 
-      <!-- Section B: RO 2.5D Riding Mounts (🐎 九大修仙騎寵) -->
-      <div id="mountSection" class="hidden space-y-2">
+      <!-- Section B: RO 2.5D Riding Mounts (🐎 九大修仙騎寵 — 精簡單頁版!) -->
+      <div id="mountSection" class="hidden space-y-1.5 sm:space-y-2">
         <div id="mountCodexResBar" class="codex-res-bar"></div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2">
-          <!-- Live Animated 2.5D RO Mount Preview Stage -->
-          <div class="lg:col-span-5 bg-[#0c1a24] border border-[#eab308]/60 rounded-xl p-2 sm:p-2.5 flex flex-col items-center justify-between gap-1.5">
-            <div class="w-full flex items-center justify-between text-[10px] sm:text-xs">
-              <span id="mountPreviewStatus" class="font-black px-1.5 py-0.5 rounded bg-black/45 text-[#fde047]">🐎 2.5D 預覽</span>
-              <span id="mountPreviewKind" class="text-[#94a3b8] font-bold">可與靈寵同時出戰</span>
-            </div>
-            <canvas id="mountPreviewCanvas" width="240" height="114" class="w-full max-w-[240px] h-[102px] sm:h-[114px] rounded-lg border border-[#334155] bg-[#0d1522]"></canvas>
-            <div id="mountPreviewActionRow" class="w-full flex items-center gap-1.5"></div>
-          </div>
-          <!-- Selected Mount Detail & Unlock Progress -->
-          <div id="mountDetailBox" class="lg:col-span-7 bg-[#141c28] border border-[#475569] rounded-xl p-2.5 sm:p-3 flex flex-col justify-between gap-2"></div>
+        <div class="mount-hero-card">
+          <canvas id="mountPreviewCanvas" width="208" height="122" class="mount-preview-cv"></canvas>
+          <div id="mountDetailBox" class="flex-1 min-w-0 flex flex-col justify-between gap-1"></div>
         </div>
-        <div id="mountTrackBar" class="flex flex-wrap items-center gap-1 text-[10px] sm:text-xs"></div>
-        <div id="mountGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
+        <div id="mountGrid" class="mount-grid-9"></div>
       </div>
     </div>
   </div>
@@ -14426,125 +14439,119 @@
     const w = cv.width, h = cv.height;
     const m = MOUNT_MAP[selectedMountId] || MOUNTS[0];
     c2.clearRect(0, 0, w, h);
-    // Atmospheric Xianxia Terrace Preview Backdrop
     const bg = c2.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, '#0f1b2d'); bg.addColorStop(0.62, '#16283a'); bg.addColorStop(1, '#1e352f');
+    bg.addColorStop(0, '#0f1b2d'); bg.addColorStop(0.65, '#16283a'); bg.addColorStop(1, '#1e352f');
     c2.fillStyle = bg; c2.fillRect(0, 0, w, h);
-    // Soft glowing horizon aura in mount accent color
-    const ag = c2.createRadialGradient(w * 0.5, h * 0.62, 6, w * 0.5, h * 0.62, 76);
+    const ag = c2.createRadialGradient(w * 0.5, h * 0.62, 6, w * 0.5, h * 0.62, 68);
     ag.addColorStop(0, (m.rarityColor || '#facc15') + '38'); ag.addColorStop(1, 'rgba(0,0,0,0)');
     c2.fillStyle = ag; c2.fillRect(0, 0, w, h);
-    // Subtle stone platform ellipse
     c2.fillStyle = 'rgba(15,23,42,0.55)'; c2.strokeStyle = 'rgba(253,224,71,0.28)'; c2.lineWidth = 1.2;
-    c2.beginPath(); c2.ellipse(w * 0.5, h * 0.80, 74, 15, 0, 0, Math.PI * 2); c2.fill(); c2.stroke();
-    // Draw player's cultivator riding the selected mount live in RO 2.5D!
+    c2.beginPath(); c2.ellipse(w * 0.5, h * 0.80, 68, 14, 0, 0, Math.PI * 2); c2.fill(); c2.stroke();
     const ch = (scene === 'combat' && state && state.player) ? state.player : ((saveData && saveData.char) || { realmTier: 2, sectId: 'sword' });
-    drawCultivator(c2, w * 0.5, h * 0.64, ch, 1, t * 5.6, t, { scale: 1.42, mountId: m.id });
+    drawCultivator(c2, w * 0.5, h * 0.64, ch, 1, t * 5.6, t, { scale: 1.48, mountId: m.id });
+  }
+
+  function getMountShortCue(m, sv) {
+    const s = sv || saveData || {};
+    const toks = s.tokens || {};
+    const bestE = s.bestEndlessWave || 0;
+    if (m.id === 'wind_boat') return '築基期';
+    if (m.id === 'spirit_fox') return `築基信物 ${['token_zj_1','token_zj_2','token_zj_3'].filter(t => toks[t]).length}/3`;
+    if (m.id === 'flame_lion') return `結丹信物 ${['token_jd_1','token_jd_2'].filter(t => toks[t]).length}/2`;
+    if (m.id === 'ancient_dragon') return '試煉六通關';
+    if (m.track === 'endless') return `塔 ${bestE}/${m.minEndless}層`;
+    return `${m.minStage}關+首領`;
   }
 
   function renderMountSection() {
+    const mob = isMobUI();
     const cdx = getCodexBonuses(saveData);
     const ownedCount = cdx.mountCnt;
     const eqId = saveData && saveData.equippedMount;
     const cdxBar = document.getElementById('mountCodexResBar');
     if (cdxBar) {
-      cdxBar.innerHTML = `<span>📖 騎寵圖鑑共鳴：已解鎖 <b class="font-mono text-[#fde047]">${ownedCount}/${MOUNTS.length}</b> 隻</span><span class="text-[#5eead4]">永久 ⚔️ 全傷 <b class="font-mono">+${Math.round(cdx.mountAtkPct * 100)}%</b> · ❤️ 氣血 <b class="font-mono">+${Math.round(cdx.mountHpPct * 100)}%</b>（每解鎖 1 隻各 +1%）</span>`;
+      cdxBar.innerHTML = mob
+        ? `<span>📖 圖鑑 <b class="font-mono text-[#fde047]">${ownedCount}/${MOUNTS.length}</b></span><span class="text-[#5eead4] font-mono">永久 ⚔️+${Math.round(cdx.mountAtkPct * 100)}% · ❤️+${Math.round(cdx.mountHpPct * 100)}%</span>`
+        : `<span>📖 騎寵圖鑑：<b class="font-mono text-[#fde047]">${ownedCount}/${MOUNTS.length}</b> 隻</span><span class="text-[#5eead4]">永久 ⚔️ 全傷 <b class="font-mono">+${Math.round(cdx.mountAtkPct * 100)}%</b> · ❤️ 氣血 <b class="font-mono">+${Math.round(cdx.mountHpPct * 100)}%</b>（每隻各 +1%）</span>`;
     }
     const sel = MOUNT_MAP[selectedMountId] || MOUNTS[0];
     const selOwned = !!(saveData && saveData.mounts && saveData.mounts[sel.id]);
     const selEq = eqId === sel.id && selOwned;
     const prog = getMountProgress(sel, saveData);
-    const trMeta = MOUNT_TRACK_META[sel.track] || MOUNT_TRACK_META.realm;
-
-    const stBadge = document.getElementById('mountPreviewStatus');
-    if (stBadge) {
-      stBadge.textContent = selEq ? '✨ 乘騎中' : (selOwned ? '✅ 已解鎖' : '🔒 未解鎖（試乘預覽）');
-      stBadge.style.color = selEq ? '#fde047' : (selOwned ? '#6ee7b7' : '#cbd5e1');
-    }
-    const kindBadge = document.getElementById('mountPreviewKind');
-    if (kindBadge) kindBadge.textContent = sel.kind === 'fly' ? '☁️ 御空飛行座駕' : '🐾 疾馳靈獸座駕';
-
-    const actRow = document.getElementById('mountPreviewActionRow');
-    if (actRow) {
-      if (selEq) {
-        actRow.innerHTML = `<button id="btnMountToggleEq" class="xian-btn xian-btn-crimson py-1.5 text-xs w-full">🐎 下馬休息</button>`;
-        actRow.querySelector('#btnMountToggleEq').onclick = unequipMount;
-      } else if (selOwned) {
-        actRow.innerHTML = `<button id="btnMountToggleEq" class="xian-btn xian-btn-gold py-1.5 text-xs w-full">🐎 立即乘騎【${sel.name}】</button>`;
-        actRow.querySelector('#btnMountToggleEq').onclick = () => equipMount(sel.id);
-      } else {
-        actRow.innerHTML = `<button disabled class="xian-btn py-1.5 text-xs w-full opacity-60 cursor-not-allowed">🔒 達成條件後即可乘騎</button>`;
-      }
-    }
 
     const det = document.getElementById('mountDetailBox');
     if (det) {
       const pctW = Math.max(0, Math.min(100, Math.round(prog.ratio * 100)));
+      const actionBtnHtml = selEq
+        ? `<button id="btnMountToggleEq" class="xian-btn xian-btn-crimson px-2 sm:px-3 py-0.5 sm:py-1 text-[10.5px] sm:text-xs shrink-0">下馬</button>`
+        : (selOwned
+          ? `<button id="btnMountToggleEq" class="xian-btn xian-btn-gold px-2 sm:px-3 py-0.5 sm:py-1 text-[10.5px] sm:text-xs shrink-0">乘騎</button>`
+          : `<span class="px-1.5 py-0.5 rounded bg-[#1e293b] border border-[#475569] text-[9.5px] sm:text-[10.5px] font-black text-[#94a3b8] shrink-0">🔒 未解鎖</span>`);
+      const unlockRowHtml = selOwned
+        ? ''
+        : `<div class="space-y-0.5 pt-0.5 border-t border-[#334155]/80">
+            <div class="flex items-center justify-between gap-1 text-[9.5px] sm:text-[11px]">
+              <span class="text-[#94a3b8] truncate">🔓 ${sel.unlockDesc}</span>
+              <span class="font-mono font-black text-[#fde047] shrink-0">${mob ? getMountShortCue(sel, saveData) : prog.text}</span>
+            </div>
+            ${sel.track !== 'drop' ? `<div class="bar-track h-1 w-full"><div class="h-full" style="width:${pctW}%;background:${sel.rarityColor}"></div></div>` : ''}
+          </div>`;
       det.innerHTML = `
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between gap-1.5 flex-wrap">
-            <div class="font-brush font-black text-sm sm:text-base" style="color:${sel.rarityColor || '#fde047'}">${sel.icon} ${sel.name}</div>
-            <span class="px-2 py-0.5 rounded text-[10px] font-black border" style="color:${trMeta.color};background:${trMeta.bg};border-color:${trMeta.color}66">${trMeta.label}</span>
-          </div>
-          <div class="text-[10.5px] sm:text-xs text-[#cbd5e1] leading-snug">${sel.lore}</div>
-          <div class="bg-black/35 border border-[#334155] rounded-lg px-2.5 py-1.5 space-y-1">
-            <div class="text-[10.5px] sm:text-xs font-black text-[#5eead4]">📊 乘騎加成：${formatMountStats(sel)}</div>
-            <div class="text-[10.5px] sm:text-xs font-bold text-[#fde047]">⚡ 縮地神通【${sel.dashName}】：<span class="text-[#fef3c7] font-normal">${sel.dashDesc}</span></div>
-          </div>
+        <div class="flex items-center justify-between gap-1.5">
+          <div class="font-brush font-black text-xs sm:text-base truncate" style="color:${sel.rarityColor || '#fde047'}">${sel.icon} ${sel.name}</div>
+          ${actionBtnHtml}
         </div>
-        <div class="space-y-1 pt-1 border-t border-[#334155]">
-          <div class="flex items-center justify-between text-[10px] sm:text-xs">
-            <span class="text-[#94a3b8] font-bold">🔓 取得條件：${sel.unlockDesc}</span>
-            <span class="font-mono font-black ${selOwned ? 'text-[#6ee7b7]' : 'text-[#fde047]'}">${prog.text}</span>
-          </div>
-          ${sel.track !== 'drop' ? `<div class="bar-track h-1.5 w-full"><div class="h-full" style="width:${pctW}%;background:${selOwned ? '#10b981' : sel.rarityColor}"></div></div>` : ''}
-        </div>`;
-    }
-
-    const tBar = document.getElementById('mountTrackBar');
-    if (tBar) {
-      tBar.innerHTML = '';
-      [
-        ['all', `🐎 全部 (${MOUNTS.length})`],
-        ['realm', '🏆 境界／試煉 (4)'],
-        ['endless', '🗼 無盡塔 (3)'],
-        ['drop', '👑 首領掉落 (2)'],
-      ].forEach(([tk, lbl]) => {
-        const b = document.createElement('button');
-        b.className = `px-2 py-0.5 rounded border cursor-pointer font-bold ${mountTrackFilter === tk ? 'bg-[#854d0e] text-[#fef08a] border-[#facc15]' : 'bg-[#1e293b] text-[#cbd5e1] border-[#475569]'}`;
-        b.textContent = lbl;
-        b.onclick = () => { mountTrackFilter = tk; renderMountSection(); };
-        tBar.appendChild(b);
-      });
+        <div class="text-[10px] sm:text-xs font-bold text-[#5eead4] leading-tight">${formatMountStats(sel, mob)}</div>
+        <div class="text-[9.5px] sm:text-[11.5px] text-[#fef3c7] leading-tight"><b class="text-[#fde047]">⚡ ${sel.dashName}：</b>${sel.dashDesc}</div>
+        ${unlockRowHtml}`;
+      const eqBtn = det.querySelector('#btnMountToggleEq');
+      if (eqBtn) eqBtn.onclick = selEq ? unequipMount : () => equipMount(sel.id);
     }
 
     const grid = document.getElementById('mountGrid');
     if (grid) {
-      const list = mountTrackFilter === 'all' ? MOUNTS : MOUNTS.filter(m => m.track === mountTrackFilter);
       grid.innerHTML = '';
-      for (const m of list) {
+      for (const m of MOUNTS) {
         const isOwned = !!(saveData && saveData.mounts && saveData.mounts[m.id]);
         const isEq = eqId === m.id && isOwned;
         const isSel = selectedMountId === m.id;
         const tm = MOUNT_TRACK_META[m.track] || MOUNT_TRACK_META.realm;
-        const pr = getMountProgress(m, saveData);
         const card = document.createElement('div');
-        card.className = `rounded-xl px-2 py-1.5 border cursor-pointer transition flex flex-col justify-between gap-0.5 ${isSel ? 'ring-2 ring-[#fde047]' : ''}`;
+        card.className = `mount-card-item ${isSel ? 'ring-2 ring-[#fde047]' : ''}`;
         card.style.borderColor = isEq ? '#fde047' : (isOwned ? (m.rarityColor || '#10b981') : '#334155');
         card.style.background = isEq
           ? 'linear-gradient(135deg, rgba(71,52,12,0.85), rgba(20,28,42,0.94))'
-          : (isOwned ? 'rgba(15,28,36,0.92)' : 'rgba(15,20,30,0.72)');
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-1">
-            <div class="font-black text-xs sm:text-[13px] truncate" style="color:${isOwned ? (m.rarityColor || '#fef08a') : '#94a3b8'}">${m.icon} ${m.name}</div>
-            <span class="px-1.5 py-0.5 rounded text-[9.5px] font-black shrink-0" style="color:${isEq ? '#1c1304' : (isOwned ? '#6ee7b7' : '#94a3b8')};background:${isEq ? '#fde047' : (isOwned ? '#064e3b' : '#1e293b')}">${isEq ? '乘騎中' : (isOwned ? '已擁有' : '未解鎖')}</span>
-          </div>
-          <div class="text-[10px] font-bold ${isOwned ? 'text-[#5eead4]' : 'text-[#64748b]'} truncate">${formatMountStats(m, true)}</div>
-          <div class="flex items-center justify-between gap-1 text-[9.5px]">
-            <span class="truncate" style="color:${tm.color}">${isOwned ? `⚡ ${m.dashName}` : pr.text}</span>
-            ${isOwned ? `<button data-meq="${m.id}" class="xian-btn ${isEq ? 'xian-btn-crimson' : 'xian-btn-jade'} px-1.5 py-0.5 text-[9.5px] shrink-0">${isEq ? '下馬' : '乘騎'}</button>` : ''}
-          </div>`;
+          : (isOwned ? 'rgba(15,28,36,0.92)' : 'rgba(15,20,30,0.70)');
+        if (mob) {
+          const stTag = isEq
+            ? `<span style="font-size:9px;line-height:1.2;padding:1px 5px;border-radius:4px;background:#fde047;color:#1c1304;font-weight:900;">騎中</span>`
+            : (isOwned
+              ? `<span style="font-size:9px;line-height:1.2;padding:1px 5px;border-radius:4px;background:#064e3b;color:#6ee7b7;font-weight:900;">已解</span>`
+              : `<span style="font-size:9px;line-height:1;color:#64748b;">🔒</span>`);
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-0.5">
+              <span style="font-size:13px;line-height:1;">${m.icon}</span>
+              ${stTag}
+            </div>
+            <div class="font-black truncate" style="font-size:10.5px;line-height:1.25;color:${isOwned ? (m.rarityColor || '#fef08a') : '#94a3b8'}">${m.name}</div>
+            <div class="font-bold truncate" style="font-size:9px;line-height:1.2;color:${isOwned ? '#5eead4' : tm.color}">${isOwned ? `主城+${Math.round(m.townSpdPct * 100)}%` : getMountShortCue(m, saveData)}</div>`;
+        } else {
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-1">
+              <div class="font-black text-xs sm:text-[13px] truncate" style="color:${isOwned ? (m.rarityColor || '#fef08a') : '#94a3b8'}">${m.icon} ${m.name}</div>
+              <span class="px-1.5 py-0.5 rounded text-[9.5px] font-black shrink-0" style="color:${isEq ? '#1c1304' : (isOwned ? '#6ee7b7' : '#94a3b8')};background:${isEq ? '#fde047' : (isOwned ? '#064e3b' : '#1e293b')}">${isEq ? '乘騎中' : (isOwned ? '已擁有' : '未解鎖')}</span>
+            </div>
+            <div class="text-[10px] font-bold ${isOwned ? 'text-[#5eead4]' : 'text-[#64748b]'} truncate">${formatMountStats(m, true)}</div>
+            <div class="flex items-center justify-between gap-1 text-[9.5px]">
+              <span class="truncate" style="color:${tm.color}">${isOwned ? `⚡ ${m.dashName}` : getMountShortCue(m, saveData)}</span>
+              ${isOwned ? `<button data-meq="${m.id}" class="xian-btn ${isEq ? 'xian-btn-crimson' : 'xian-btn-jade'} px-1.5 py-0.5 text-[9.5px] shrink-0">${isEq ? '下馬' : '乘騎'}</button>` : ''}
+            </div>`;
+        }
         card.onclick = () => {
+          if (mob && isSel && isOwned) {
+            if (isEq) unequipMount(); else equipMount(m.id);
+            return;
+          }
           selectedMountId = m.id;
           renderMountSection();
         };
