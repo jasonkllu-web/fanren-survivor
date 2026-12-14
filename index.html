@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>凡人修仙傳：倖存者 正式版 1.0</title>
-<meta name="description" content="凡人修仙傳主題倖存者網頁遊戲：煉氣・築基七流派・結丹・元嬰。" />
+<meta name="description" content="凡人修仙傳主題倖存者網頁遊戲：煉氣・築基七流派・結丹・元嬰・化神。" />
 <style>
   /* ===== Standalone Preflight (Calligraphy Typography + Offline Fallback) ===== */
   *,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#475569;}h1,h2,h3,p{margin:0;}button,input,textarea{font-family:inherit;font-size:100%;line-height:inherit;color:inherit;margin:0;padding:0;background:transparent;}canvas{display:block;}
@@ -227,6 +227,7 @@
   .grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
   .grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}
   .h-12{height:3rem}
   .h-2{height:0.5rem}
   .h-28{height:7rem}
@@ -1115,7 +1116,7 @@
           <div class="font-brush text-xl sm:text-2xl font-black text-[#fef3c7] tracking-widest">凡人修仙傳：倖存者</div>
           <span class="ver-pill-10">✨ 正式版 1.0</span>
         </div>
-        <div class="text-[11px] sm:text-xs font-bold text-[#5eead4]">凡人 → 煉氣 → 築基七流派 → 結丹 → 元嬰</div>
+        <div class="text-[11px] sm:text-xs font-bold text-[#5eead4]">凡人 → 煉氣 → 築基七流派 → 結丹 → 元嬰 → 化神</div>
         <p class="text-[11px] text-[#cbd5e1] leading-relaxed pt-0.5">
           請先登入 <b class="text-[#fde047]">Google 帳號</b>，修為、裝備、魔核、靈寵與通天法寶將自動雲端存檔，手機與電腦即時互通不掉檔！
         </p>
@@ -1157,7 +1158,7 @@
               <span class="ver-pill-10">✨ 正式版 1.0</span>
             </div>
             <p class="text-xs sm:text-sm font-bold text-[#5eead4] mt-1">
-              凡人 → 煉氣 → 築基七流派 → 結丹 → 元嬰 · 無盡衝層＆天南仙榜
+              凡人 → 煉氣 → 築基七流派 → 結丹 → 元嬰 → 化神 · 魔劫修羅＆天南仙榜
             </p>
           </div>
         </div>
@@ -1210,6 +1211,8 @@
     </div>
     <div class="p-2.5 sm:p-4 xian-scroll space-y-2.5">
       <div id="stageMainSection" class="space-y-2">
+        <div id="stageDiffBar" class="grid grid-cols-3 gap-1.5"></div>
+        <div id="stageDiffBanner" class="hidden rounded-xl border px-2.5 py-1.5 text-[10.5px] sm:text-xs font-bold"></div>
         <div id="stageMobRealmTabs" class="mob-only-bar items-center justify-between gap-1"></div>
         <div id="stageListContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         <div id="stageMobPager" class="mob-only-bar items-center justify-between gap-2 pt-0.5"></div>
@@ -1235,7 +1238,7 @@
       <div class="flex items-center gap-1 sm:gap-2 shrink-0">
         <button id="btnAutoEquip" class="xian-btn xian-btn-jade px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] whitespace-nowrap" title="一鍵穿上最高品階（同階比最高素質）裝備">⚡<span class="hud-desktop-only"> 一鍵</span>穿裝</button>
         <button id="btnBagOpenCores" class="xian-btn px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] border-[#38bdf8] text-[#bae6fd] whitespace-nowrap" title="魔核煉化">💠<span class="hud-desktop-only"> 魔核煉化</span></button>
-        <span class="font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#fb923c] text-[#fdba74] px-1.5 sm:px-2 py-0.5 rounded whitespace-nowrap" title="天外隕鐵（強化裝備，最高 +5）">☄️<span id="bagIronVal">0</span></span>
+        <span class="font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#fb923c] text-[#fdba74] px-1.5 sm:px-2 py-0.5 rounded whitespace-nowrap" title="天外隕鐵（強化裝備，最高 +8）">☄️<span id="bagIronVal">0</span></span>
         <span class="font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#5eead4]/50 text-[#5eead4] px-1.5 sm:px-2 py-0.5 rounded whitespace-nowrap">💎<span id="bagStonesVal">0</span></span>
         <button id="btnCloseBag" class="xian-btn px-2 sm:px-2.5 py-1 text-xs">✕</button>
       </div>
@@ -1320,7 +1323,7 @@
     </div>
     <div class="stats-body p-2.5 sm:p-4 xian-scroll space-y-2.5">
       <!-- Realm Progression Strip -->
-      <div id="realmProgressBar" class="grid grid-cols-5 gap-1 text-center text-[10px] sm:text-[11px] font-black"></div>
+      <div id="realmProgressBar" class="grid grid-cols-6 gap-1 text-center text-[10px] sm:text-[11px] font-black"></div>
       <!-- Breakthrough Tokens & Ready Action Strip -->
       <div id="realmTokensBar" class="hidden rounded-lg border border-[#eab308]/75 bg-[#1e180c] px-2.5 py-1.5 text-[10.5px] sm:text-xs"></div>
 
@@ -1846,14 +1849,18 @@
   });
 
   // =========================================================================
-  // 1. CULTIVATION REALMS (凡人 -> Lv.10 煉氣 -> Lv.30 築基選六宗 -> Lv.60 結丹 -> Lv.100 元嬰)
+  // 1. CULTIVATION REALMS (凡人 -> Lv.10 煉氣 -> Lv.30 築基選七流派 -> Lv.60 結丹 -> Lv.100 元嬰 -> Lv.100+信物 化神至 Lv.150)
   // =========================================================================
-  const MAX_LEVEL = 100;
-  const MAX_SKILL_LEVEL = 7;          // 所有關卡主動／被動技能上限統一為 Lv.7（滿 7 等有機緣質變，每場限 1 招）
+  const BASE_MAX_LEVEL = 100;
+  const MAX_LEVEL = 150;
+  function getMaxLevelForChar(ch) {
+    return (ch && (ch.realmTier || 0) >= 5) ? MAX_LEVEL : BASE_MAX_LEVEL;
+  }
+  const MAX_SKILL_LEVEL = 7;          // 所有關卡主動／被動技能上限統一為 Lv.7（滿 7 等有機緣質變；元嬰前限 1 招，化神期上限 2 招）
   const MAX_ACTIVE_SKILLS = 3;        // 全境界關卡主動神通上限固定 3 招
   const BASE_MAX_ACTIVE_SKILLS = 3;
   const MAX_PASSIVE_SKILLS = 2;       // 全境界關卡被動心法上限固定 2 招
-  const SKILL_TRANSMUTE_CHANCE = 0.35; // 技能升至 Lv.7 當下觸發質變的機率（每場最多僅 1 招能成功質變）
+  const SKILL_TRANSMUTE_CHANCE = 0.35; // 技能升至 Lv.7 當下觸發質變的機率
   const POST_BOSS_LOOT_SECONDS = 5.0;
   const WAVES_PER_STAGE = 20;
   const WAVE_DURATION = 20; // Seconds per wave (2x doubled: Waves 1..19 = 380s, Wave 20 = Stage Boss!)
@@ -1863,16 +1870,19 @@
     { tier: 2, name: '築基期', short: '築基', minLv: 30,  color: '#2563eb', hpBonus: 180,  atkBonus: 0.52, perkName: '御風縮地・築基靈感', perkDesc: '法寶溫養上限增至 4 件；瞬移冷卻 -15% 且原地殘留靈爆緩速敵人；每次局內選功法重骰次數增至 2 次', desc: '大道築基！擇一踏入七大流派、解鎖築基神通與破境副本，法寶溫養增至 4 件！' },
     { tier: 3, name: '結丹期', short: '結丹', minLv: 60,  color: '#d97706', hpBonus: 390,  atkBonus: 0.96, perkName: '金丹靈壓・丹紋破甲', perkDesc: '法寶溫養上限增至 5 件並解鎖無盡鎮魔塔；每 9.5 秒自動綻放金丹靈壓震退周圍小怪，並施加 3 秒【丹紋破甲】（受傷害 +10%）', desc: '凝結金丹！解鎖結丹神通、無盡鎮魔塔與宗門結丹絕學，法寶溫養增至 5 件！' },
     { tier: 4, name: '元嬰期', short: '元嬰', minLv: 100, color: '#9333ea', hpBonus: 720,  atkBonus: 1.66, perkName: '元嬰法相協戰・出竅保命', perkDesc: '法寶溫養上限增至 6 件；元嬰法相每 3.2 秒降下金色天雷協戰；每場限 1 次瀕死【元嬰出竅】回 40% 血並瞬移脫險', desc: '碎丹成嬰！解鎖元嬰大道與宗門終極神通，法寶溫養增至 6 件！' },
+    { tier: 5, name: '化神期', short: '化神', minLv: 100, color: '#e879f9', hpBonus: 1650, atkBonus: 2.90, perkName: '天地元氣領域・雙神通質變', perkDesc: '等級上限突破至 Lv.150、靈根單項上限 100、法寶溫養增至 7 件、每場可雙神通質變（上限 2 招）；每 10 秒展開 3.5 秒【天地元氣領域】（敵傷 -20%、受我方傷害 +25%、自身每秒回血 4%）', desc: '溝通天地元氣！飛升靈界門檻，解鎖雙神通質變與七大宗門化神鎮界絕學！' },
   ];
-  const REALM_THRESHOLDS = { 1: 10, 2: 30, 3: 60, 4: 100 };
+  const REALM_THRESHOLDS = { 1: 10, 2: 30, 3: 60, 4: 100, 5: 100 };
 
-  // Permanent Cultivation Level EXP curve (calibrated for ~1 month Lv.1->100 progression: ~335 runs ≈ 25h ≈ 30 days @ 50m/day!)
-  function getExpToNext(lv) {
+  // Permanent Cultivation Level EXP curve (Lv.1..100 + Lv.100..150 化神期)
+  function getExpToNext(lv, realmTier = 0) {
     if (lv < 10) return Math.round(720 * Math.pow(1.26, lv - 1));
     if (lv < 30) return Math.round(6800 * Math.pow(1.132, lv - 10));
     if (lv < 60) return Math.round(82000 * Math.pow(1.073, lv - 30));
     if (lv < 100) return Math.round(680000 * Math.pow(1.062, lv - 60));
-    return 1500000; // Lv.100 元嬰永久悟道修為需求（每滿一條永久獲得 +1 靈根點！）
+    if (realmTier < 5) return 1500000; // Lv.100 元嬰期悟道修為需求（每滿一條永久 +1 靈根點）
+    if (lv < MAX_LEVEL) return Math.round(4600000 * Math.pow(1.040, lv - 100)); // Lv.100→150 化神期修為曲線
+    return 5500000; // Lv.150 化神圓滿悟道修為需求
   }
 
   // In-Stage Run Level EXP curve (resets to Lv.1 every stage; progressively steeper at higher levels!)
@@ -1899,16 +1909,15 @@
     if (activeIds.length >= maxAct) {
       const sect = p.sectId ? SECTS[p.sectId] : null;
       const sigSet = new Set(sect ? Object.values(sect.skills) : []);
-      const trId = state && state.transmutedSkillId;
       const ranked = activeIds.slice().sort((a, b) => {
-        const pri = (id) => id === trId ? 99 : id === 'mortal_slash' ? 0 : id === 'qi_needles' ? 1 : (!sigSet.has(id) ? 2 : 3);
+        const pri = (id) => isSkillTransmuted(id) ? 99 : id === 'mortal_slash' ? 0 : id === 'qi_needles' ? 1 : (!sigSet.has(id) ? 2 : 3);
         if (pri(a) !== pri(b)) return pri(a) - pri(b);
         const ta = (SKILLS[a] && SKILLS[a].minTier) || 0, tb = (SKILLS[b] && SKILLS[b].minTier) || 0;
         if (ta !== tb) return ta - tb;
         return (p.skills[a] || 0) - (p.skills[b] || 0);
       });
       replaced = ranked[0];
-      if (replaced && replaced !== trId) delete p.skills[replaced];
+      if (replaced && !isSkillTransmuted(replaced)) delete p.skills[replaced];
       else return null;
     }
     p.skills[sid] = 1;
@@ -1930,13 +1939,13 @@
     const sect = ch.sectId ? SECTS[ch.sectId] : null;
     const sk = {};
     if (tier >= 2 && sect) {
-      const targetTier = Math.min(4, tier);
+      const targetTier = Math.min(5, tier);
       if (ch.sectId === 'rogue') {
-        const fb = targetTier >= 4 ? sect.skills.yuanying : targetTier === 3 ? sect.skills.jiedan : sect.skills.zhuji;
+        const fb = targetTier >= 5 ? sect.skills.huashen : targetTier >= 4 ? sect.skills.yuanying : targetTier === 3 ? sect.skills.jiedan : sect.skills.zhuji;
         sk[pickRandomRogueActiveSkill(targetTier, sk, fb)] = 1;
         return sk;
       }
-      const sigId = targetTier >= 4 ? sect.skills.yuanying : targetTier === 3 ? sect.skills.jiedan : sect.skills.zhuji;
+      const sigId = targetTier >= 5 ? sect.skills.huashen : targetTier >= 4 ? sect.skills.yuanying : targetTier === 3 ? sect.skills.jiedan : sect.skills.zhuji;
       sk[sigId] = 1;
       return sk;
     }
@@ -1960,7 +1969,7 @@
       traitDesc: '飛劍類投射物天生額外穿透 +2、移速 +10%；每次暴擊自動喚出 1 道追蹤【辟邪金雷劍】斬殺強敵！',
       desc: '韓立主修《青元劍訣》一脈！以高頻連發穿透飛劍遠距絞殺，結丹喚出大庚劍陣，元嬰天降辟邪神雷萬劍！',
       recAttr: '推薦靈根：主點 <b>神識</b>（飛劍增傷＆暴擊）＋ <b>身法</b>（飛劍連發冷卻）＋ <b>氣運</b>（高爆擊增傷）',
-      skills: { zhuji: 'bamboo_swords', jiedan: 'dageng_array', yuanying: 'thunder_swords' },
+      skills: { zhuji: 'bamboo_swords', jiedan: 'dageng_array', yuanying: 'thunder_swords', huashen: 'huashen_sword_domain' },
       passives: ['sword_heart', 'sword_intent'],
       setName: '青元劍訣套裝',
       set2Desc: '飛劍類傷害 +24%，飛劍額外穿透 +2 名敵人',
@@ -1978,7 +1987,7 @@
       traitDesc: '天生最大氣血 +22%、攻擊範圍 +22%、近戰刀技命中自帶 2% 吸血；每損失 10% 氣血額外獲得 +7% 全傷害與 +3% 減傷！',
       desc: '剛猛霸道的近戰煉體刀修！巨幅扇形血焰重劈附帶擊退與命中吸血，結丹化身血刃旋風，元嬰一刀裂地！',
       recAttr: '推薦靈根：主點 <b>體魄</b>（近戰刀傷＋氣血）＋ <b>根骨</b>（高防減傷站樁）＋ <b>神識</b>（爆裂重擊）',
-      skills: { zhuji: 'blood_cleave', jiedan: 'whirlwind_blade', yuanying: 'earth_splitter' },
+      skills: { zhuji: 'blood_cleave', jiedan: 'whirlwind_blade', yuanying: 'earth_splitter', huashen: 'huashen_shura_cleave' },
       passives: ['blade_might', 'blood_body'],
       setName: '修羅血煞套裝',
       set2Desc: '近戰刀傷 +26%，所有刀技命中回復 3% 最大氣血',
@@ -1996,7 +2005,7 @@
       traitDesc: '天生範圍 +20%、護體防禦 +25%；每 6.5 秒自動凝聚【玄光護寶盾】，完全抵擋 1 次受擊、回復 5% 氣血並引爆擊退暈眩金色震波！',
       desc: '精研上古法寶煉器之道！玄鐵飛盾成排繞身碾碎靠近妖獸，結丹天降翻天古印暈眩鎮壓，元嬰祭出虛天鼎冰焰！',
       recAttr: '推薦靈根：主點 <b>靈力</b>（古寶法傷＆範圍）＋ <b>根骨</b>（銅牆鐵壁防禦）＋ <b>身法</b>（冷卻縮減）',
-      skills: { zhuji: 'iron_shields', jiedan: 'sky_seal', yuanying: 'xutian_cauldron' },
+      skills: { zhuji: 'iron_shields', jiedan: 'sky_seal', yuanying: 'xutian_cauldron', huashen: 'huashen_xuantian_blade' },
       passives: ['artifact_sync', 'golden_shell'],
       setName: '太古靈寶套裝',
       set2Desc: '法寶傷害 +20%、範圍 +24%、防禦力 +22、最大氣血 +16%',
@@ -2014,7 +2023,7 @@
       traitDesc: '天生全神通冷卻 -12%；施放任何法術／符籙神通時有 24% 機率觸發【雙符連發】，瞬間免費追加一次齊射！',
       desc: '手執符筆撒豆成兵的法術炮台！爆裂火符鋪滿烈焰火海，結丹九霄紫雷在妖群間瘋狂彈跳，元嬰展開太古五雷陣！',
       recAttr: '推薦靈根：主點 <b>靈力</b>（符法威力＆大範圍）＋ <b>身法</b>（極速甩符冷卻）＋ <b>神識</b>（暴擊雷劫）',
-      skills: { zhuji: 'fire_talisman', jiedan: 'chain_thunder', yuanying: 'five_thunder_array' },
+      skills: { zhuji: 'fire_talisman', jiedan: 'chain_thunder', yuanying: 'five_thunder_array', huashen: 'huashen_nine_tribulation' },
       passives: ['talisman_mastery', 'element_surge'],
       setName: '九霄玄符套裝',
       set2Desc: '法術與符籙傷害 +25%、全神通冷卻縮減 +12%',
@@ -2032,7 +2041,7 @@
       traitDesc: '所有召喚靈蟲／靈獸／傀儡天生數量 +1 且追擊速度 +25%；召喚物斬殺敵人額外獲得 +2 靈石並觸發短暫御獸加速！',
       desc: '御蟲煉傀的召喚大師！放出成群自主追擊撕咬的噬金蟲，結丹召喚曲魂傀儡衝鋒轟擊，元嬰漫天蟲王遮天蔽日！',
       recAttr: '推薦靈根：主點 <b>神識</b>（神念控蟲增傷＆暴擊）＋ <b>身法</b>（高速召蟲＆閃避）＋ <b>氣運</b>（打寶）',
-      skills: { zhuji: 'gold_beetles', jiedan: 'puppet_guardian', yuanying: 'beetle_swarm' },
+      skills: { zhuji: 'gold_beetles', jiedan: 'puppet_guardian', yuanying: 'beetle_swarm', huashen: 'huashen_golden_emperor' },
       passives: ['beast_bond', 'spirit_hive'],
       setName: '百蟲御靈套裝',
       set2Desc: '靈蟲與傀儡傷害 +24%、移動速度 +12%',
@@ -2050,7 +2059,7 @@
       traitDesc: '天生閃避 +10%、毒陣與冥域額外 +10% 蝕魂暴擊率，但魔軀易碎（最大氣血 -12%）；閃避時觸發【幽冥反蝕】重創並緩速周圍妖獸（冷卻 3 秒）！',
       desc: '詭譎莫測的高風險魔道詭修！以減速毒潭控場、閃避反擊與高階怨靈索命見長，但身板脆弱，仰賴走位與閃避周旋！',
       recAttr: '推薦靈根：主點 <b>靈力</b>（毒陣與怨靈傷害）＋ <b>身法</b>（高閃避鬼步）＋ <b>根骨</b>（彌補脆皮血量）',
-      skills: { zhuji: 'venom_miasma', jiedan: 'soul_banner', yuanying: 'blood_domain' },
+      skills: { zhuji: 'venom_miasma', jiedan: 'soul_banner', yuanying: 'blood_domain', huashen: 'huashen_six_extremes' },
       passives: ['ghost_step', 'soul_harvest'],
       setName: '幽冥血魂套裝',
       set2Desc: '魔道法術傷害 +20%、閃避率 +6%、暴傷 +15%',
@@ -2068,7 +2077,7 @@
       traitDesc: '升級抽功法可隨機抽到【全流派所有神通與心法】（依當前境界解鎖），且所有主動神通傷害與被動心法加成額外 +18%！可御使任意宗門兵器與通天法寶！',
       desc: '不受宗門拘束的天南自由散修！融匯百家絕學、自由混搭六大宗門神通與心法，憑 +18% 全技能增幅與高重骰彈性獨步修仙界！',
       recAttr: '推薦靈根：百搭全屬性，可依抽到的神通流派靈活主點 <b>靈力／神識／身法／體魄</b>',
-      skills: { zhuji: 'spirit_shock', jiedan: 'core_nova', yuanying: 'nascent_beam' },
+      skills: { zhuji: 'spirit_shock', jiedan: 'core_nova', yuanying: 'nascent_beam', huashen: 'huashen_time_domain' },
       passives: ['divine_sense', 'core_resonance'],
       setName: '逍遙散仙套裝',
       set2Desc: '全神通傷害 +18%、禦風移速 +10%、神通冷卻縮減 -8%',
@@ -2306,6 +2315,15 @@
     nether_siphon:      { id:'nether_siphon',      name:'九幽吸靈',     icon:'🔮', color:'#a855f7', type:'passive', req:'ghost',    minTier:3, maxLv:8, bonuses:{ magicPct:0.04, regen:2, dropPct:0.03 },   desc:'每級：魔道 +4%、回血 +2/s、掉寶 +3%' },
     nether_lord:        { id:'nether_lord',        name:'幽冥鬼帝',     icon:'👑', color:'#c084fc', type:'passive', req:'ghost',    minTier:4, maxLv:8, bonuses:{ magicPct:0.05, critRate:0.02, dodge:0.02 }, desc:'每級：魔道 +5%、暴擊 +2%、閃避 +2%' },
     underworld_sovereign:{ id:'underworld_sovereign',name:'幽冥大帝',   icon:'🌌', color:'#f43f5e', type:'passive', req:'ghost',    minTier:4, maxLv:7, bonuses:{ atkPct:0.04, aoePct:0.04, bossPct:0.04 }, desc:'每級：全傷 +4%、範圍 +4%、對首領 +4%' },
+
+    // ==================== 化神期・七大流派鎮界絕學 (Tier 5, 化神突破解鎖 — 7 招終極神通!) ====================
+    huashen_sword_domain:     { id:'huashen_sword_domain',     name:'青元劍域・萬劍朝宗', icon:'⚔️', color:'#38bdf8', type:'active', cat:'ranged', req:'sword',    minTier:5, maxLv:7, cd:2.05, dmg:172, scale:0.26, learnable:true, desc:'化神鎮界劍域！周身爆發青金劍浪並齊射 6～8 道追蹤破甲飛劍貫穿敵陣（對首領 +38%）' },
+    huashen_shura_cleave:     { id:'huashen_shura_cleave',     name:'修羅血界・一刀開天', icon:'🩸', color:'#f43f5e', type:'active', cat:'melee',  req:'blade',    minTier:5, maxLv:7, cd:1.90, dmg:345, scale:0.26, learnable:true, desc:'化神修羅血刀！200° 巨幅開天血斬＋貫穿血芒巨浪，重擊擊退、吸血 3% 並對首領 +45% 破甲' },
+    huashen_xuantian_blade:   { id:'huashen_xuantian_blade',   name:'玄天斬靈劍',         icon:'🗡️', color:'#34d399', type:'active', cat:'magic',  req:'artifact', minTier:5, maxLv:7, cd:2.05, dmg:322, scale:0.26, learnable:true, desc:'祭出靈界玄天殘寶！斬出橫貫戰場的青翠混沌光束並於最高血量敵軍處降下斬靈寶印重暈（對首領 +45%）' },
+    huashen_nine_tribulation: { id:'huashen_nine_tribulation', name:'九霄滅世神雷劫',     icon:'⛈️', color:'#e879f9', type:'active', cat:'magic',  req:'talisman', minTier:5, maxLv:7, cd:2.20, dmg:236, scale:0.26, learnable:true, desc:'引動化神九霄紫金雷劫，精準轟落 5～7 道滅世神雷並於敵群間高壓連鎖彈射（對首領 +35%）' },
+    huashen_golden_emperor:   { id:'huashen_golden_emperor',   name:'真靈噬金蟲皇',       icon:'👑', color:'#fde047', type:'active', cat:'ranged', req:'spirit',   minTier:5, maxLv:7, cd:2.05, dmg:74,  scale:0.26, learnable:true, desc:'喚出成熟化神噬金蟲皇成隊出擊！超高速 6 連撕咬並引爆金光蝕靈衝擊波，專剋首領與密集妖潮' },
+    huashen_six_extremes:     { id:'huashen_six_extremes',     name:'六極冥神真身',       icon:'👁️', color:'#c084fc', type:'active', cat:'magic',  req:'ghost',    minTier:5, maxLv:7, cd:2.85, dmg:215, scale:0.26, learnable:true, desc:'喚出六極冥神真影展開跟隨自身的 3.4 秒牽引冥域（對首領 +35%），並齊發 4 道追蹤冥神怨靈索命' },
+    huashen_time_domain:      { id:'huashen_time_domain',      name:'掌天時間領域',       icon:'⏳', color:'#5eead4', type:'active', cat:'magic',  req:'realm',    minTier:5, maxLv:7, cd:2.65, dmg:200, scale:0.26, learnable:true, desc:'引動掌天瓶時間法則！展開 3.4 秒青金時間凝滯領域，凍結緩速敵軍並高頻斬落時間道刃（全門派可修・散修本命）' },
   };
   // Enforce unified Lv.7 max level across ALL active & passive skills, and allow drafting ALL unlocked actives!
   for (const sk of Object.values(SKILLS)) {
@@ -2313,13 +2331,25 @@
     if (sk.type === 'active') sk.learnable = true;
   }
 
-  // ===== Lv.7 Skill Transmutation (神通／心法質變 — 滿 7 等當下機率觸發，每場限 1 招！) =====
+  // ===== Lv.7 Skill Transmutation (神通／心法質變 — 滿 7 等當下機率觸發；元嬰前限 1 招，化神期可雙神通質變！) =====
+  function getMaxTransmutations(p = null) {
+    const t = p || (state && state.player) || (saveData && saveData.char);
+    return (t && (t.realmTier || 0) >= 5) ? 2 : 1;
+  }
+  function getTransmutedSkillIds() {
+    if (!state) return [];
+    if (Array.isArray(state.transmutedSkillIds)) return state.transmutedSkillIds;
+    return state.transmutedSkillId ? [state.transmutedSkillId] : [];
+  }
+  function canTransmuteMore(p = null) {
+    return getTransmutedSkillIds().length < getMaxTransmutations(p);
+  }
   function getSkillTransmuteMeta(sid) {
     const sk = SKILLS[sid];
     if (!sk) return { evoName: '道果質變', shortTag: '質變', summary: '' };
     if (sk.type === 'active') {
       const isOrbit = sid === 'dageng_array' || sid === 'iron_shields';
-      const isZone = ['xutian_cauldron','venom_miasma','blood_domain','spirit_array','space_rift','spirit_pagoda'].includes(sid) || (sk.castCfg && sk.castCfg.arch === 'zone');
+      const isZone = ['xutian_cauldron','venom_miasma','blood_domain','spirit_array','space_rift','spirit_pagoda','huashen_six_extremes','huashen_time_domain'].includes(sid) || (sk.castCfg && sk.castCfg.arch === 'zone');
       const prefix = sk.cat === 'melee' ? '破界・' : sk.cat === 'ranged' ? '絕影・' : '太虛・';
       return {
         evoName: `${prefix}${sk.name}`,
@@ -2338,15 +2368,20 @@
     };
   }
   function isSkillTransmuted(sid) {
-    return !!(state && state.transmutedSkillId === sid);
+    return getTransmutedSkillIds().includes(sid);
   }
   function triggerSkillTransmutation(sid, p) {
-    if (!state || !p || state.transmutedSkillId) return false;
+    if (!state || !p) return false;
+    if (!Array.isArray(state.transmutedSkillIds)) state.transmutedSkillIds = state.transmutedSkillId ? [state.transmutedSkillId] : [];
+    if (!state.transmutedInfos) state.transmutedInfos = {};
+    if (state.transmutedSkillIds.includes(sid) || state.transmutedSkillIds.length >= getMaxTransmutations(p)) return false;
     const sk = SKILLS[sid];
     if (!sk) return false;
-    state.transmutedSkillId = sid;
+    state.transmutedSkillIds.push(sid);
     const meta = getSkillTransmuteMeta(sid);
-    state.transmutedInfo = meta;
+    state.transmutedInfos[sid] = meta;
+    state.transmutedSkillId = state.transmutedSkillIds[0] || sid;
+    state.transmutedInfo = state.transmutedInfos[state.transmutedSkillId] || meta;
     if (sk.type === 'passive') p.transmuteAuraCd = 1.0;
     recalcStats();
     updateHotbarUI();
@@ -2356,8 +2391,9 @@
     state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 175, color: '#fde047', life: 0.55, maxLife: 0.55 });
     state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 120, color: '#c084fc', life: 0.48, maxLife: 0.48 });
     spawnParticles(p.x, p.y, 16, '#fde047', { spd: 165, size: 4.0, life: 0.52 });
-    addFloatText(p.x, p.y - 54, `🌈【質變覺醒】${meta.evoName}！`, '#fde047', 16, true);
-    showZoneToast(`🌈 神通質變！【${sk.icon} ${sk.name}】蛻變為【${meta.evoName}】！`, meta.summary);
+    const dualTag = state.transmutedSkillIds.length >= 2 ? '（化神雙質變！）' : '';
+    addFloatText(p.x, p.y - 54, `🌈【質變覺醒${dualTag}】${meta.evoName}！`, '#fde047', 16, true);
+    showZoneToast(`🌈 神通質變${dualTag}！【${sk.icon} ${sk.name}】蛻變為【${meta.evoName}】！`, meta.summary);
     return true;
   }
 
@@ -2429,7 +2465,34 @@
   // 4. DIABLO-STYLE RANDOM LOOT, IDENTIFICATION & SECT SET SYSTEM!
   // =========================================================================
   const MAX_BAG_SLOTS = 500;
-  const MAX_ENHANCE_LV = 5;
+  const MAX_ITEM_LEVEL = 130;
+  const MAX_ENHANCE_LV = 8;
+  function getEnhanceIronCost(curEnh = 0) {
+    return (curEnh || 0) >= 5 ? 2 : 1; // +1~+5 每次 1 隕鐵；+6~+8 每次 2 隕鐵
+  }
+  function applyOneEnhanceBoost(item) {
+    if (!item) return null;
+    const entries = [];
+    for (const [k, v] of Object.entries(item.baseStats || {})) {
+      if (typeof v === 'number' && v > 0) entries.push({ src: 'base', key: k, val: v });
+    }
+    (item.affixes || []).forEach((a, idx) => {
+      if (a && typeof a.val === 'number' && a.val > 0) entries.push({ src: 'affix', idx, key: a.key, val: a.val });
+    });
+    if (!entries.length) return null;
+    const pick = entries[Math.floor(Math.random() * entries.length)];
+    const isFlat = ['hpFlat', 'armor', 'regen'].includes(pick.key);
+    const oldVal = pick.val;
+    const newVal = isFlat
+      ? Math.max(oldVal + 1, Math.round(oldVal * 1.30))
+      : pick.key === 'regenPct'
+        ? Math.max(Math.round(oldVal * 1000) + 1, Math.round(oldVal * 1.30 * 1000)) / 1000
+        : Math.max(Math.round(oldVal * 100) + 1, Math.round(oldVal * 1.30 * 100)) / 100;
+    if (pick.src === 'base') item.baseStats[pick.key] = newVal;
+    else item.affixes[pick.idx].val = newVal;
+    item.enhance = Math.min(MAX_ENHANCE_LV, (item.enhance || 0) + 1);
+    return { key: pick.key, oldVal, newVal };
+  }
   function getItemDisplayName(item) {
     if (!item) return '';
     if (!item.identified) return `未鑑定${(RARITIES[item.rarity] || RARITIES.common).name}`;
@@ -2519,17 +2582,55 @@
   };
   const ENDLESS_REQ_REALM_TIER = 3; // 結丹期解鎖無盡鎮魔塔
   const ENDLESS_DIFF_MULT = 1.2;    // 無盡鎮魔塔全體妖獸與首領難度較普通關卡提升 1.2 倍
+  const STAGE_DIFFICULTIES = {
+    normal: { id:'normal', name:'普通', badge:'🌿 普通', short:'', color:'#5eead4', border:'#0f766e', bg:'#0c2420', mainMult:1.0, rareMult:1.0, qualBonus:0,    expMult:1.0, stoneMult:1.0, nemChance:0.30, affixCnt:0, enragePct:0.25 },
+    mojie:  { id:'mojie',  name:'魔劫', badge:'🔥 魔劫', short:'🔥魔劫', color:'#fb923c', border:'#ea580c', bg:'#2d1208', mainMult:1.6, rareMult:1.5, qualBonus:0.45, expMult:1.8, stoneMult:1.8, nemChance:0.55, affixCnt:1, enragePct:0.25 },
+    shura:  { id:'shura',  name:'修羅', badge:'☠️ 修羅', short:'☠️修羅', color:'#f43f5e', border:'#e11d48', bg:'#2b0a18', mainMult:2.3, rareMult:2.0, qualBonus:0.90, expMult:2.6, stoneMult:2.6, nemChance:0.80, affixCnt:2, enragePct:0.50 },
+  };
+  const MOJIE_AFFIXES = [
+    { id:'thunder',   icon:'⚡', name:'雷霆', color:'#fde047', desc:'定期降下 2 道預警天雷' },
+    { id:'bulwark',   icon:'🛡️', name:'堅壁', color:'#93c5fd', desc:'護體減傷強化' },
+    { id:'bloodlust', icon:'🩸', name:'嗜血', color:'#fb7185', desc:'半血後攻速與移速飆升' },
+    { id:'hellfire',  icon:'🔥', name:'業火', color:'#fb923c', desc:'移動殘留短暫暗紅業火' },
+    { id:'vortex',    icon:'🌀', name:'吸靈', color:'#c084fc', desc:'定期牽引附近修士' },
+  ];
+  const MOJIE_AFFIX_MAP = Object.fromEntries(MOJIE_AFFIXES.map(a => [a.id, a]));
+  function rollMojieAffixes(cnt = 0) {
+    if (!cnt || cnt <= 0) return [];
+    const pool = MOJIE_AFFIXES.map(a => a.id).sort(() => Math.random() - 0.5);
+    return pool.slice(0, Math.min(cnt, pool.length));
+  }
+  function isDifficultyUnlocked(diff = 'normal') {
+    if (diff === 'normal') return true;
+    if (!saveData) return false;
+    if (diff === 'mojie') return Array.isArray(saveData.clearedStages) && saveData.clearedStages.includes(20);
+    if (diff === 'shura') return Array.isArray(saveData.clearedStagesMojie) && saveData.clearedStagesMojie.includes(20);
+    return false;
+  }
+  function getUnlockedStageForDiff(diff = 'normal') {
+    if (!saveData) return 1;
+    if (diff === 'mojie') return saveData.unlockedStageMojie || 1;
+    if (diff === 'shura') return saveData.unlockedStageShura || 1;
+    return saveData.unlockedStage || 1;
+  }
+  function getClearedStagesForDiff(diff = 'normal') {
+    if (!saveData) return [];
+    if (diff === 'mojie') return Array.isArray(saveData.clearedStagesMojie) ? saveData.clearedStagesMojie : [];
+    if (diff === 'shura') return Array.isArray(saveData.clearedStagesShura) ? saveData.clearedStagesShura : [];
+    return Array.isArray(saveData.clearedStages) ? saveData.clearedStages : [];
+  }
   function getEndlessStageForWave(wave = 1) {
     // 結丹後開放：1～24 層每 3 層映照第 13～20 關（結丹初期 → 元嬰終極戰），25 層起固定映照第 20 關並指數強化
     const w = Math.max(1, Math.round(wave || 1));
     const idx = Math.min(STAGES.length - 1, 12 + Math.floor((w - 1) / 3));
     return STAGES[idx] || STAGES[12] || STAGES[0];
   }
-  function getStageWaveDropMultipliers(stageId = 1, wave = 1, isTrial = false, trialId = null, isEndless = false) {
+  function getStageWaveDropMultipliers(stageId = 1, wave = 1, isTrial = false, trialId = null, isEndless = false, diff = 'normal') {
     const s = Math.max(1, Math.min(20, Math.round(stageId || 1)));
     const stageMainBase = 1.00 + (s - 1) * 0.10 + (s >= 7 ? 0.15 : 0) + (s >= 13 ? 0.20 : 0) + (s >= 19 ? 0.25 : 0);
     const stageRareBase = 1.00 + (s - 1) * 0.05 + (s >= 7 ? 0.10 : 0) + (s >= 13 ? 0.12 : 0) + (s >= 19 ? 0.13 : 0);
     const tb = (isTrial && trialId && TRIAL_DROP_BONUSES[trialId]) ? TRIAL_DROP_BONUSES[trialId] : { main: 1, rare: 1 };
+    const dCfg = (!isTrial && !isEndless && STAGE_DIFFICULTIES[diff]) ? STAGE_DIFFICULTIES[diff] : STAGE_DIFFICULTIES.normal;
     let waveMult, waveQualBoost;
     if (isEndless) {
       const ew = Math.max(1, Math.round(wave || 1));
@@ -2539,16 +2640,16 @@
       const maxW = isTrial ? 10 : WAVES_PER_STAGE;
       const w = Math.max(1, Math.min(maxW, Math.round(wave || 1)));
       waveMult = isTrial ? (1 + (w - 1) * 0.06) : (1 + (w - 1) * 0.03);
-      waveQualBoost = maxW > 1 ? ((w - 1) / (maxW - 1)) * 0.25 : 0; // +0% (Wave 1) -> +25% (Final Wave)
+      waveQualBoost = (maxW > 1 ? ((w - 1) / (maxW - 1)) * 0.25 : 0) + (dCfg.qualBonus || 0);
     }
-    const stageMain = stageMainBase * tb.main;
-    const stageRare = stageRareBase * tb.rare;
+    const stageMain = stageMainBase * tb.main * dCfg.mainMult;
+    const stageRare = stageRareBase * tb.rare * dCfg.rareMult;
     return { stageMain, stageRare, waveMult, mainMult: stageMain * waveMult, rareMult: stageRare * waveMult, waveQualBoost };
   }
   function getStageRarityTable(source = 'mob', stageId = 1, waveQualBoost = 0) {
     if (source === 'gamble') return LOOT_RARITY_TABLES.gamble;
     const t = Math.max(0, Math.min(1, ((stageId || 1) - 1) / 19));
-    const qb = Math.max(0, Math.min(0.40, Number(waveQualBoost) || 0));
+    const qb = Math.max(0, Math.min(1.25, Number(waveQualBoost) || 0));
     let tbl;
     if (source === 'boss') {
       tbl = [['magic', 0.50], ['rare', 0.24 - 0.08 * t], ['legendary', 0.15 + 0.04 * t], ['set', 0.11 + 0.04 * t]];
@@ -2587,11 +2688,26 @@
     if (pLv < 20 && rolled === 'set') return 'rare';
     return rolled;
   }
-  // Drop item level scales strictly to Player's Current Level ±10 (clamped 1..100)!
-  function rollDropItemLevel(playerLv, source = 'mob') {
-    const lv = Math.max(1, Math.min(MAX_LEVEL, Math.round(playerLv || 1)));
+  // Drop item level: Normal 1..100 (Player ±10); 魔劫 Lv.90..100; 修羅 Lv.105..130 (scales across Shura stages 1..20)!
+  function rollDropItemLevel(playerLv, source = 'mob', diff = 'normal', stageId = 1) {
+    if (diff === 'mojie') {
+      const lo = source === 'boss' ? 96 : source === 'mini' ? 93 : 90;
+      const hi = 100;
+      return lo + Math.floor(Math.random() * (hi - lo + 1));
+    }
+    if (diff === 'shura') {
+      const s = Math.max(1, Math.min(20, Math.round(stageId || 1)));
+      const t = (s - 1) / 19; // 0.0 (修羅1) -> 1.0 (修羅20)
+      const baseLo = Math.round(105 + t * 14); // 105 -> 119
+      const baseHi = Math.min(MAX_ITEM_LEVEL, Math.round(115 + t * 15)); // 115 -> 130
+      const lo = Math.min(baseHi, baseLo + (source === 'boss' ? 5 : source === 'mini' ? 3 : 0));
+      return lo + Math.floor(Math.random() * (baseHi - lo + 1));
+    }
+    const maxNormalCap = (typeof saveData !== 'undefined' && saveData && Array.isArray(saveData.clearedStagesMojie) && saveData.clearedStagesMojie.includes(20) && source === 'gamble')
+      ? MAX_ITEM_LEVEL : BASE_MAX_LEVEL;
+    const lv = Math.max(1, Math.min(maxNormalCap, Math.round(playerLv || 1)));
     const minLv = Math.max(1, lv - (source === 'boss' ? 2 : source === 'mini' ? 6 : 10));
-    const maxLv = Math.min(MAX_LEVEL, lv + 10);
+    const maxLv = Math.min(maxNormalCap, lv + 10);
     return minLv + Math.floor(Math.random() * (maxLv - minLv + 1));
   }
   // Equipment Sockets (0..2 max; revealed upon identification!)
@@ -2602,22 +2718,32 @@
     set:       [0.20, 0.50, 0.30],
     legendary: [0.15, 0.50, 0.35],
   };
-  function rollSockets(rarity = 'common', stageId = 1) {
+  function rollSockets(rarity = 'common', stageId = 1, diff = 'normal') {
     const base = SOCKET_RATES[rarity] || SOCKET_RATES.common;
     const t = Math.max(0, Math.min(1, ((stageId || 1) - 1) / 19));
-    // Higher stages grant up to +15% 2-socket chance (drawn from 0-socket first, then 1-socket)
-    const add2 = t * 0.15;
+    const diffBoost = diff === 'shura' ? 0.22 : diff === 'mojie' ? 0.14 : 0;
+    const add2 = t * 0.15 + diffBoost;
     let p0 = base[0], p1 = base[1], p2 = base[2];
-    const from0 = Math.min(p0 * 0.75, add2);
-    p0 -= from0;
-    const rem = add2 - from0;
-    const from1 = Math.min(p1 * 0.60, rem);
-    p1 -= from1;
-    p2 += from0 + from1;
+    if (diff === 'shura') {
+      // 修羅難度掉落裝備必帶至少 1 孔洞，並大幅提高雙孔率！
+      p1 += p0 * 0.65;
+      p2 += p0 * 0.35;
+      p0 = 0;
+      const shift = Math.min(p1 * 0.55, add2);
+      p1 -= shift;
+      p2 += shift;
+    } else {
+      const from0 = Math.min(p0 * 0.78, add2);
+      p0 -= from0;
+      const rem = add2 - from0;
+      const from1 = Math.min(p1 * 0.60, rem);
+      p1 -= from1;
+      p2 += from0 + from1;
+    }
     const probs = [p0, p1, p2];
     let r = Math.random();
     for (let s = 0; s < probs.length; s++) { r -= probs[s]; if (r <= 0) return s; }
-    return 0;
+    return diff === 'shura' ? 1 : 0;
   }
 
   const WEAPON_BASES = {
@@ -2892,9 +3018,9 @@
   function getIdentifyCost(item) {
     const r = RARITIES[item.rarity];
     if (!r || !r.needId || item.identified) return 0;
-    const ilvl = Math.max(1, Math.min(100, Number(item.ilvl) || 1));
-    // Scales strictly with both rarity tier & item level, anchored proportionally to GAMBLE_COST (1,000)!
-    const lvScale = 0.45 + (ilvl / 100) * 1.55; // Lv.1: 0.47x .. Lv.30: 0.92x .. Lv.60: 1.38x .. Lv.100: 2.00x
+    const ilvl = Math.max(1, Math.min(MAX_ITEM_LEVEL, Number(item.ilvl) || 1));
+    // Scales strictly with both rarity tier & item level (up to Lv.130 Shura gear), anchored to GAMBLE_COST (1,000)!
+    const lvScale = 0.45 + (ilvl / 100) * 1.55; // Lv.1: 0.47x .. Lv.100: 2.00x .. Lv.130: 2.47x
     const rarMult = item.pre30
       ? 1.10
       : (item.rarity === 'set' ? 2.00 : item.rarity === 'legendary' ? 1.60 : item.rarity === 'rare' ? 0.60 : 0.25);
@@ -2922,7 +3048,7 @@
 
   let nextItemUid = 1;
   function generateItem(ilvl, forcedRarity = null, forcedSect = null, forcedSlot = null, opts = null) {
-    const lv = Math.max(1, Math.min(100, Math.round(ilvl)));
+    const lv = Math.max(1, Math.min(MAX_ITEM_LEVEL, Math.round(ilvl)));
     const pLv = (opts && opts.playerLv != null) ? opts.playerLv : ((saveData && saveData.char && saveData.char.level) || 1);
     let rarity = forcedRarity || rollLootRarity('mob', 1, pLv);
     // Lv.20 Gate: Green Set gear never drops before character Lv.20 unless forcedSect explicitly requested
@@ -3028,29 +3154,29 @@
     const baseMaxMult = 1.12 + (lv - 1) * 0.0016; // 1.12 at Lv.1 -> 1.28 at Lv.100
     const roll = () => baseMinMult + Math.random() * (baseMaxMult - baseMinMult);
     const pctInt = (v, cap = 120) => Math.min(cap, Math.max(1, Math.round(v * 100))) / 100;
-    // Random Diamond Affixes (隨機菱形詞條 ◆): 0~2 randomly rolled from slot's 2 primary candidates!
+    // Random Diamond Affixes (隨機菱形詞條 ◆): 0~2 randomly rolled from slot's 2 primary candidates! (Caps expanded cleanly for Lv.105~130 修羅裝備!)
     const diamondPool = [];
     if (slot === 'weapon') {
-      diamondPool.push(['atkPct', pctInt((0.06 + lv * 0.0045) * effMult * roll(), 220)]);
-      if (buildSect === 'sword' || buildSect === 'spirit') diamondPool.push(['rangedPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 95)]);
-      else if (buildSect === 'blade') diamondPool.push(['meleePct', pctInt((0.06 + lv * 0.0028) * effMult * roll(), 95)]);
-      else if (buildSect === 'artifact' || buildSect === 'talisman' || buildSect === 'ghost') diamondPool.push(['magicPct', pctInt((0.05 + lv * 0.0026) * effMult * roll(), 95)]);
-      else diamondPool.push(['bossPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 95)]);
+      diamondPool.push(['atkPct', pctInt((0.06 + lv * 0.0045) * effMult * roll(), 295)]);
+      if (buildSect === 'sword' || buildSect === 'spirit') diamondPool.push(['rangedPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 135)]);
+      else if (buildSect === 'blade') diamondPool.push(['meleePct', pctInt((0.06 + lv * 0.0028) * effMult * roll(), 135)]);
+      else if (buildSect === 'artifact' || buildSect === 'talisman' || buildSect === 'ghost') diamondPool.push(['magicPct', pctInt((0.05 + lv * 0.0026) * effMult * roll(), 135)]);
+      else diamondPool.push(['bossPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 135)]);
     } else if (slot === 'armor') {
       diamondPool.push(['hpFlat', Math.max(8, Math.round((28 + lv * 5.8) * effMult * roll()))]);
       diamondPool.push(['armor', Math.max(2, Math.round((4 + lv * 0.68) * effMult * roll()))]);
     } else if (slot === 'helm') {
       diamondPool.push(['hpFlat', Math.max(6, Math.round((16 + lv * 3.2) * effMult * roll()))]);
-      diamondPool.push(['critRate', pctInt((0.012 + lv * 0.00038) * effMult * roll(), 14)]);
+      diamondPool.push(['critRate', pctInt((0.012 + lv * 0.00038) * effMult * roll(), 18)]);
     } else if (slot === 'boots') {
-      diamondPool.push(['speedPct', pctInt((0.03 + lv * 0.00082) * effMult * roll(), 26)]);
-      diamondPool.push(['dodge', pctInt((0.009 + lv * 0.00031) * effMult * roll(), 13)]);
+      diamondPool.push(['speedPct', pctInt((0.03 + lv * 0.00082) * effMult * roll(), 32)]);
+      diamondPool.push(['dodge', pctInt((0.009 + lv * 0.00031) * effMult * roll(), 16)]);
     } else if (slot === 'ring') {
-      diamondPool.push(['critMult', pctInt((0.03 + lv * 0.0015) * effMult * roll(), 60)]);
-      diamondPool.push(['critRate', pctInt((0.010 + lv * 0.00034) * effMult * roll(), 13)]);
+      diamondPool.push(['critMult', pctInt((0.03 + lv * 0.0015) * effMult * roll(), 78)]);
+      diamondPool.push(['critRate', pctInt((0.010 + lv * 0.00034) * effMult * roll(), 17)]);
     } else {
-      diamondPool.push(['cdr', pctInt((0.015 + lv * 0.00035) * effMult * roll(), 10)]);
-      diamondPool.push(['bossPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 95)]);
+      diamondPool.push(['cdr', pctInt((0.015 + lv * 0.00035) * effMult * roll(), 13)]);
+      diamondPool.push(['bossPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 135)]);
     }
     // Fold Named Legendary signature bonus cleanly inside the 2-entry diamondPool (never exceeds 2 ◆ lines or breaks power budget!)
     if (pre30Tpl && pre30Tpl.bk) {
@@ -3074,7 +3200,7 @@
         if (k === 'regenPct') sigV = Math.min(18, Math.max(5, Math.round((0.004 + lv * 0.00010) * effMult * roll() * 1000))) / 1000;
         else if (afDef) {
           const rawS = (afDef.base + lv * afDef.perLv) * effMult * roll() * 0.88;
-          const capS = k === 'critMult' ? 50 : k === 'critRate' ? 14 : k === 'cdr' ? 10 : k === 'dmgReduce' ? 16 : k === 'dodge' ? 13 : k === 'dropPct' ? 35 : 95;
+          const capS = k === 'critMult' ? 68 : k === 'critRate' ? 18 : k === 'cdr' ? 13 : k === 'dmgReduce' ? 20 : k === 'dodge' ? 16 : k === 'dropPct' ? 45 : 135;
           sigV = ['hpFlat','armor','regen'].includes(k) ? Math.max(2, Math.round(rawS)) : pctInt(rawS, capS);
         } else {
           sigV = pctInt(nTpl.bv * (0.95 + lv * 0.012), 45);
@@ -3118,11 +3244,11 @@
       const afRoll = afMinMult + Math.random() * (afMaxMult - afMinMult);
       const raw = (af.base + lv * af.perLv) * afRoll * (0.85 + effMult * 0.22);
       const scaledRaw = af.key === 'hpFlat' ? raw * 0.65 : raw;
-      const afCap = af.key === 'critMult' ? 34 : af.key === 'critRate' ? 18 : af.key === 'cdr' ? 14 : af.key === 'dmgReduce' ? 22 : af.key === 'dropPct' ? 45 : af.key === 'stonePct' ? 48 : 95;
+      const afCap = af.key === 'critMult' ? 44 : af.key === 'critRate' ? 22 : af.key === 'cdr' ? 17 : af.key === 'dmgReduce' ? 26 : af.key === 'dropPct' ? 55 : af.key === 'stonePct' ? 60 : 125;
       const val = ['hpFlat','armor','regen'].includes(af.key)
         ? Math.max(1, Math.round(scaledRaw))
         : af.key === 'regenPct'
-          ? Math.min(18, Math.max(2, Math.round(scaledRaw * 1000))) / 1000
+          ? Math.min(24, Math.max(2, Math.round(scaledRaw * 1000))) / 1000
           : pctInt(scaledRaw, afCap);
       affixes.push({ key: af.key, val });
     }
@@ -3130,9 +3256,9 @@
     const legPower = (rarity === 'legendary' && !pre30Tpl)
       ? ((univEndTpl && univEndTpl.power) || (sectLegTpl && sectLegTpl.power) || LEGENDARY_POWERS[Math.floor(Math.random() * LEGENDARY_POWERS.length)].id)
       : null;
-    const sockets = rollSockets(rarity, (opts && opts.stageId) ? opts.stageId : 1);
+    const sockets = rollSockets(rarity, (opts && opts.stageId) ? opts.stageId : 1, (opts && opts.diff) ? opts.diff : 'normal');
 
-    return {
+    const builtItem = {
       uid: `itm_${Date.now().toString(36)}_${nextItemUid++}_${Math.floor(Math.random()*999)}`,
       slot, rarity, ilvl: lv, name, icon,
       sectReq, // null (universal / pre-30 / endgame universal legendary) or sectId (set pieces, sect weapons & sect legendaries)
@@ -3147,7 +3273,11 @@
       legPower,
       sockets,
       socketed: Array(sockets).fill(null),
+      enhance: 0,
     };
+    const preEnh = (opts && opts.preEnhance) ? Math.max(0, Math.min(MAX_ENHANCE_LV, Math.round(opts.preEnhance))) : 0;
+    for (let pe = 0; pe < preEnh; pe++) applyOneEnhanceBoost(builtItem);
+    return builtItem;
   }
 
   function canEquipItem(item, ch) {
@@ -3178,6 +3308,11 @@
     { id:'luck',  code:'氣運', icon:'🍀', color:'#db2777', sects:'全門派暴擊打寶', perPt:'暴傷 +0.5%、掉寶 +1%、靈石 +1%', tenBonus:'每 10 點：暴擊 +3%、暴傷 +2%、掉寶 +3%' },
   ];
   const MAX_ATTR_PTS = 70;
+  const HUASHEN_MAX_ATTR_PTS = 100;
+  function getMaxAttrPts(ch = null) {
+    const t = ch || (typeof state !== 'undefined' && state && state.player) || (typeof saveData !== 'undefined' && saveData ? saveData.char : null);
+    return (t && (t.realmTier || 0) >= 5) ? HUASHEN_MAX_ATTR_PTS : MAX_ATTR_PTS;
+  }
   function createDefaultAttrs() { return { body:0, agi:0, bone:0, qi:0, sense:0, luck:0 }; }
   function getLevelStatGain(lv) { return lv <= 1 ? 0 : (lv % 10 === 0 ? 5 : 1); }
   function getTotalStatPoints(lv, paragon = 0) { return (lv <= 1 ? 0 : ((lv - 1) + Math.floor(lv / 10) * 4)) + (paragon || 0); }
@@ -3320,17 +3455,27 @@
     if (recLv >= 10) return 1;
     return 0;
   }
-  function getStageLockState(stg, ch = saveData.char) {
+  function getStageLockState(stg, ch = saveData.char, diff = 'normal') {
     const lv = (ch && ch.level) || 1;
-    const prevOk = stg.id <= saveData.unlockedStage;
+    const diffUnlocked = isDifficultyUnlocked(diff);
+    const unl = getUnlockedStageForDiff(diff);
+    const prevOk = diffUnlocked && stg.id <= unl;
     const ok = prevOk;
-    const lvOk = lv >= stg.recLv;
-    const reqTier = getStageReqRealmTier(stg.recLv);
-    const lvNeed = Math.max(0, stg.recLv - lv);
+    const recLv = diff === 'shura'
+      ? Math.round(105 + ((stg.id - 1) / 19) * 45)
+      : diff === 'mojie'
+        ? 100
+        : stg.recLv;
+    const lvOk = lv >= recLv;
+    const reqTier = diff === 'shura' ? 5 : diff === 'mojie' ? 4 : getStageReqRealmTier(stg.recLv);
+    const lvNeed = Math.max(0, recLv - lv);
     const reqRealmName = REALMS[reqTier] ? REALMS[reqTier].name : '凡人境';
-    const reason = prevOk ? '' : `請先通關第 ${stg.id - 1} 秘境【${STAGES[stg.id - 2].name}】！`;
-    const shortBtn = prevOk ? '' : '🔒 需破前境';
-    return { ok, prevOk, lvOk, realmOk: true, reqTier, reqRealmName, lvNeed, reason, shortBtn };
+    const diffPrefix = diff === 'shura' ? '☠️ 修羅・' : diff === 'mojie' ? '🔥 魔劫・' : '';
+    const reason = !diffUnlocked
+      ? (diff === 'mojie' ? '請先通關【普通・第 20 秘境】解鎖🔥 魔劫難度！' : '請先通關【🔥 魔劫・第 20 秘境】解鎖☠️ 修羅難度！')
+      : prevOk ? '' : `請先通關${diffPrefix}第 ${stg.id - 1} 秘境【${STAGES[stg.id - 2].name}】！`;
+    const shortBtn = !diffUnlocked ? (diff === 'mojie' ? '🔒 需破普通20' : '🔒 需破魔劫20') : (prevOk ? '' : '🔒 需破前境');
+    return { ok, prevOk, diffUnlocked, lvOk, realmOk: true, reqTier, reqRealmName, recLv, lvNeed, reason, shortBtn };
   }
 
   // =========================================================================
@@ -3343,6 +3488,9 @@
     { id:'token_jd_1', realmReq:3, forTier:4, icon:'🔥', name:'血焰古魔元核', short:'古魔元核', trialId:'trial_jd_1', desc:'封存太古真魔本源煞氣，結丹升元嬰破境信物（不可出售・不可丟棄）' },
     { id:'token_jd_2', realmReq:3, forTier:4, icon:'⚡', name:'九曲凝嬰雷劫符', short:'凝嬰劫符', trialId:'trial_jd_2', desc:'引導碎丹化嬰紫霄雷劫，結丹升元嬰破境信物（不可出售・不可丟棄）' },
     { id:'token_yy_1', realmReq:4, forTier:null, icon:'👑', name:'昆吾化神飛升印', short:'化神道印', trialId:'trial_yy_1', desc:'斬殺元剎聖祖分身所獲人界至尊道印（不可出售・不可丟棄 · 永久全傷+15%・氣血+15%）' },
+    { id:'token_hs_1', realmReq:4, forTier:5,    icon:'🌌', name:'空間節點玉簡',   short:'空間玉簡', trialId:null, sourceLabel:'🔥魔劫第10關首通', desc:'通關【🔥 魔劫・第 10 關】首通所獲人界空間節點玉簡，元嬰升化神破境信物（不可出售・不可丟棄）' },
+    { id:'token_hs_2', realmReq:4, forTier:5,    icon:'🔥', name:'靈界本源化神丹', short:'化神本源丹', trialId:null, sourceLabel:'🔥魔劫第20關首通', desc:'通關【🔥 魔劫・第 20 關】首通所獲靈界先天元氣丹，元嬰升化神破境信物（不可出售・不可丟棄）' },
+    { id:'token_shura_20', realmReq:5, forTier:null, icon:'☠️', name:'修羅滅世道印', short:'修羅道印', trialId:null, sourceLabel:'☠️修羅第20關首通', desc:'制霸【☠️ 修羅・第 20 關】所獲無上至尊道印（不可出售・不可丟棄 · 永久全傷+20%・對首領+20%）' },
   ];
   const TRIAL_TOKEN_MAP = Object.fromEntries(TRIAL_TOKENS.map(t => [t.id, t]));
   const REALM_REQUIRED_TOKENS = {
@@ -3350,6 +3498,7 @@
     2: [],
     3: ['token_zj_1', 'token_zj_2', 'token_zj_3'], // 築基 → 結丹：須集齊 3 個築基副本信物！
     4: ['token_jd_1', 'token_jd_2'],               // 結丹 → 元嬰：須集齊 2 個結丹副本信物！
+    5: ['token_hs_1', 'token_hs_2'],               // 元嬰 → 化神：須集齊 2 個魔劫破境信物（魔劫第10關＋第20關首通）！
   };
 
   const TRIAL_DUNGEONS = [
@@ -3458,7 +3607,7 @@
   }
   function getNextBreakthroughStatus(ch = saveData.char) {
     const curTier = (ch && ch.realmTier) || 0;
-    if (curTier >= 4) return null;
+    if (curTier >= 5) return null;
     return getBreakthroughReqStatus(curTier + 1, ch);
   }
 
@@ -3466,11 +3615,11 @@
   // 6B. 49 CELESTIAL TREASURES (通天法寶 — BASE 0.005% UNIQUE DROP!)
   // =========================================================================
   const TREASURE_DROP_RATE = 0.00005; // 0.005% base rate before Stage × Wave rareMult (1.5x on Nemesis; never duplicates!)
-  const BASE_EQUIPPED_TREASURES = 2;  // 凡人 2 件，每升一階多穿 1 件（凡人2 / 煉氣3 / 築基4 / 結丹5 / 元嬰6）
+  const BASE_EQUIPPED_TREASURES = 2;  // 凡人 2 件，每升一階多穿 1 件（凡人2 / 煉氣3 / 築基4 / 結丹5 / 元嬰6 / 化神7）
   const MAX_TREASURE_REFINE = 1; // Unique treasures only — duplicate stacking & refinement removed!
   function getMaxEquippedTreasures(ch = null) {
     const target = ch || ((typeof state !== 'undefined' && state && state.player) ? state.player : (typeof saveData !== 'undefined' && saveData ? saveData.char : null));
-    const tier = Math.max(0, Math.min(4, Math.floor((target && target.realmTier) || 0)));
+    const tier = Math.max(0, Math.min(5, Math.floor((target && target.realmTier) || 0)));
     return BASE_EQUIPPED_TREASURES + tier;
   }
 
@@ -4410,8 +4559,13 @@
       resetEpoch: SAVE_EPOCH,
       stones: 120,
       unlockedStage: 1,
+      unlockedStageMojie: 1,
+      unlockedStageShura: 1,
+      selectedDifficulty: 'normal',
       bestEndlessWave: 0,     // 🗼 無盡鎮魔塔最高通關層數
       clearedStages: [],
+      clearedStagesMojie: [],
+      clearedStagesShura: [],
       clearedTrials: [],      // 已通關的 6 大破境試煉副本 ID
       tokens: {},             // 永久破境信物（不可出售、不可丟棄！）{ [tokenId]: true }
       alchemy: {},
@@ -4438,15 +4592,16 @@
     };
     if (!p || typeof p !== 'object') return def;
     const ch = (p.char && typeof p.char === 'object') ? { ...createDefaultChar(), ...p.char } : createDefaultChar();
-    ch.level = Math.max(1, Math.min(MAX_LEVEL, Math.round(Number(ch.level) || 1)));
+    ch.realmTier = Math.max(0, Math.min(5, Math.round(Number(ch.realmTier) || 0)));
+    ch.level = Math.max(1, Math.min(getMaxLevelForChar(ch), Math.round(Number(ch.level) || 1)));
     ch.paragon = Math.max(0, Math.round(Number(ch.paragon) || 0));
-    ch.realmTier = Math.max(0, Math.min(4, Math.round(Number(ch.realmTier) || 0)));
     ch.sectId = (ch.sectId && SECTS[ch.sectId]) ? ch.sectId : null;
     ch.attrs = { ...createDefaultAttrs(), ...(ch.attrs || {}) };
+    const attrCap = getMaxAttrPts(ch);
     for (const aDef of ATTR_DEFS) {
-      ch.attrs[aDef.id] = Math.max(0, Math.min(MAX_ATTR_PTS, Math.round(Number(ch.attrs[aDef.id]) || 0)));
+      ch.attrs[aDef.id] = Math.max(0, Math.min(attrCap, Math.round(Number(ch.attrs[aDef.id]) || 0)));
     }
-    ch.expToNext = getExpToNext(ch.level);
+    ch.expToNext = getExpToNext(ch.level, ch.realmTier);
     delete ch.skills; // Run-drafted skills are strictly ephemeral per stage run!
     const normEq = { ...def.equipped, ...(p.equipped || {}) };
     for (const sl of EQUIP_SLOTS) if (normEq[sl.id]) normEq[sl.id] = normalizeItemSockets(normEq[sl.id]);
@@ -4539,8 +4694,13 @@
       resetEpoch: SAVE_EPOCH,
       stones: Math.max(0, Math.round(Number(p.stones) || 0)),
       unlockedStage: Math.max(1, Math.min(STAGES.length, Math.round(Number(p.unlockedStage) || 1))),
+      unlockedStageMojie: Math.max(1, Math.min(STAGES.length, Math.round(Number(p.unlockedStageMojie) || 1))),
+      unlockedStageShura: Math.max(1, Math.min(STAGES.length, Math.round(Number(p.unlockedStageShura) || 1))),
+      selectedDifficulty: ['normal','mojie','shura'].includes(p.selectedDifficulty) ? p.selectedDifficulty : 'normal',
       bestEndlessWave: Math.max(0, Math.round(Number(p.bestEndlessWave) || 0)),
       clearedStages: Array.isArray(p.clearedStages) ? p.clearedStages.filter(n => Number.isFinite(n) && n >= 1 && n <= STAGES.length) : [],
+      clearedStagesMojie: Array.isArray(p.clearedStagesMojie) ? p.clearedStagesMojie.filter(n => Number.isFinite(n) && n >= 1 && n <= STAGES.length) : [],
+      clearedStagesShura: Array.isArray(p.clearedStagesShura) ? p.clearedStagesShura.filter(n => Number.isFinite(n) && n >= 1 && n <= STAGES.length) : [],
       clearedTrials: normClearedTrials,
       tokens: normTokens,
       alchemy: normAlchemy,
@@ -4906,6 +5066,8 @@
         realmTier: saveData.char.realmTier || 0,
         sectId: saveData.char.sectId || null,
         unlockedStage: saveData.unlockedStage || 1,
+        mojieCleared: Array.isArray(saveData.clearedStagesMojie) ? saveData.clearedStagesMojie.length : 0,
+        shuraCleared: Array.isArray(saveData.clearedStagesShura) ? saveData.clearedStagesShura.length : 0,
         bestEndlessWave: saveData.bestEndlessWave || 0,
         combatPower: cp,
         codexTotal: cdx.totalUnlocked,
@@ -4929,6 +5091,8 @@
           realmTier: saveData.char.realmTier || 0,
           sectId: saveData.char.sectId || null,
           unlockedStage: saveData.unlockedStage || 1,
+          mojieCleared: Array.isArray(saveData.clearedStagesMojie) ? saveData.clearedStagesMojie.length : 0,
+          shuraCleared: Array.isArray(saveData.clearedStagesShura) ? saveData.clearedStagesShura.length : 0,
           bestEndlessWave: saveData.bestEndlessWave || 0,
           combatPower: cp,
           codexTreasures: cdx.trCnt,
@@ -6396,6 +6560,31 @@
       ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.ellipse(nx, ny - 6.0, 1.2, 1.0, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.strokeStyle = '#78350f'; ctx.lineWidth = 0.55;
       ctx.beginPath(); ctx.moveTo(nx - 1.2, ny - 2.9); ctx.lineTo(nx - 0.4, ny - 2.9); ctx.moveTo(nx + 0.4, ny - 2.9); ctx.lineTo(nx + 1.2, ny - 2.9); ctx.stroke();
+      // ---- Tier 5 【🌌 化神期】：九彩化神仙輪＋背後旋轉八卦元氣環 ----
+      if (tier >= 5) {
+        ctx.save(); ctx.translate(0, -10 + levY);
+        ctx.rotate(time * 0.9);
+        const cg5 = ctx.createRadialGradient(0, 0, 16, 0, 0, 29);
+        cg5.addColorStop(0, 'rgba(232,121,249,0)'); cg5.addColorStop(0.75, 'rgba(94,234,212,0.22)'); cg5.addColorStop(1, 'rgba(250,204,21,0)');
+        ctx.fillStyle = cg5; ctx.beginPath(); ctx.arc(0, 0, 29, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(253,224,71,0.72)'; ctx.lineWidth = 1.25;
+        ctx.beginPath(); ctx.arc(0, 0, 24.5, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(94,234,212,0.68)'; ctx.lineWidth = 0.95; ctx.setLineDash([4.5, 4.5]);
+        ctx.beginPath(); ctx.arc(0, 0, 21.2, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        for (let k = 0; k < 8; k++) {
+          const ba = (k / 8) * Math.PI * 2;
+          ctx.fillStyle = k % 2 === 0 ? '#fde047' : '#e879f9';
+          ctx.beginPath(); ctx.arc(Math.cos(ba) * 24.5, Math.sin(ba) * 24.5, 1.45, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+        // Prismatic Crown Ring above Meditating Avatar
+        ctx.save(); ctx.translate(nx, ny - 8.5); ctx.rotate(-time * 2.2);
+        ctx.strokeStyle = '#e879f9'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.ellipse(0, 0, 5.2, 1.8, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#5eead4'; ctx.beginPath(); ctx.arc(5.2, 0, 1.1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(-5.2, 0, 1.1, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
     }
     ctx.restore();
   }
@@ -7661,6 +7850,13 @@
 
     if (m.isBoss) {
       const badge = isHuman ? '⚔️' : '👹';
+      if (m.affixes && m.affixes.length) {
+        const afTxt = m.affixes.map(id => MOJIE_AFFIX_MAP[id] ? `${MOJIE_AFFIX_MAP[id].icon}${MOJIE_AFFIX_MAP[id].name}` : id).join(' · ');
+        ctx.font = `900 10.5px ${CALLIG_FONT}`; ctx.textAlign = 'center';
+        ctx.strokeStyle = RO_INK; ctx.lineWidth = 3.0; ctx.lineJoin = 'round';
+        ctx.strokeText(`[${afTxt}]`, 0, -r * 2.02 - 17);
+        ctx.fillStyle = '#fda4af'; ctx.fillText(`[${afTxt}]`, 0, -r * 2.02 - 17);
+      }
       ctx.font = `900 13.5px ${BRUSH_FONT}`; ctx.textAlign = 'center';
       ctx.strokeStyle = RO_INK; ctx.lineWidth = 3.6; ctx.lineJoin = 'round';
       ctx.strokeText(`${badge} ${m.name}`, 0, -r * 2.02);
@@ -7668,6 +7864,13 @@
     } else if (m.isNemesis) {
       ctx.save(); ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.0; ctx.globalAlpha = 0.52 + Math.sin(time * 9) * 0.28;
       ctx.beginPath(); ctx.ellipse(0, r * 0.65, r * 1.15, r * 0.45, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      if (m.affixes && m.affixes.length) {
+        const afTxt = m.affixes.map(id => MOJIE_AFFIX_MAP[id] ? `${MOJIE_AFFIX_MAP[id].icon}${MOJIE_AFFIX_MAP[id].name}` : id).join(' · ');
+        ctx.font = `900 10px ${CALLIG_FONT}`; ctx.textAlign = 'center';
+        ctx.strokeStyle = RO_INK; ctx.lineWidth = 2.8; ctx.lineJoin = 'round';
+        ctx.strokeText(`[${afTxt}]`, 0, -r * 1.94 - 15);
+        ctx.fillStyle = '#fda4af'; ctx.fillText(`[${afTxt}]`, 0, -r * 1.94 - 15);
+      }
       ctx.font = `900 12px ${BRUSH_FONT}`; ctx.textAlign = 'center';
       ctx.strokeStyle = RO_INK; ctx.lineWidth = 3.2; ctx.lineJoin = 'round';
       ctx.strokeText(`🩸 ${m.name}`, 0, -r * 1.94);
@@ -7678,6 +7881,13 @@
       ctx.fillStyle = '#ef4444'; ctx.fillRect(-bw / 2, r * 0.95, bw * pct, bh);
       ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.fillRect(-bw / 2, r * 0.95, bw * pct, 2);
     } else if (m.isMiniBoss) {
+      if (m.affixes && m.affixes.length) {
+        const afTxt = m.affixes.map(id => MOJIE_AFFIX_MAP[id] ? `${MOJIE_AFFIX_MAP[id].icon}${MOJIE_AFFIX_MAP[id].name}` : id).join(' · ');
+        ctx.font = `900 9.5px ${CALLIG_FONT}`; ctx.textAlign = 'center';
+        ctx.strokeStyle = RO_INK; ctx.lineWidth = 2.6; ctx.lineJoin = 'round';
+        ctx.strokeText(`[${afTxt}]`, 0, -r * 1.86 - 14);
+        ctx.fillStyle = '#fde047'; ctx.fillText(`[${afTxt}]`, 0, -r * 1.86 - 14);
+      }
       ctx.font = `900 11.5px ${CALLIG_FONT}`; ctx.textAlign = 'center';
       ctx.strokeStyle = RO_INK; ctx.lineWidth = 3.0; ctx.lineJoin = 'round';
       ctx.strokeText(`⚜️ ${m.name}`, 0, -r * 1.86);
@@ -8928,6 +9138,11 @@
       gSum.atkPct += 0.15;
       gSum.hpPct += 0.15;
     }
+    // 修羅20關首通信物【☠️ 修羅滅世道印】永久加成 (+20% 全傷, +20% 對首領)!
+    if (hasTrialToken('token_shura_20')) {
+      gSum.atkPct += 0.20;
+      gSum.bossPct += 0.20;
+    }
     // 📖 圖鑑收集共鳴永久加成（每件法寶 +1%全傷 / 每隻靈寵 +1%氣血 / 每種魔核 +1%掉寶與靈石）!
     const codexB = getCodexBonuses(saveData);
     gSum.atkPct += codexB.atkPct;
@@ -8962,21 +9177,21 @@
     // Data-Driven Passive Aggregator across ALL Realm & Sect Passives! (散修技能加成 +18% / 萬法歸宗 +28% / Lv.7 心法質變 2×＋專屬道韻!)
     const roguePassMult = p.sectId === 'rogue' ? (p.specId === 'ro_omni' ? 1.28 : 1.18) : 1.0;
     const pSum = { hpFlat:0, regen:0, speedPct:0, pickup:0, atkPct:0, expPct:0, critRate:0, critMult:0, dropPct:0, rangedPct:0, meleePct:0, magicPct:0, cdr:0, bossPct:0, armor:0, dmgReduce:0, aoePct:0, dodge:0, stonePct:0 };
-    let hasTransmutedPassive = false;
-    const activeTrId = (state && state.player === p) ? state.transmutedSkillId : null;
+    let trPassiveCnt = 0;
+    const trIdsActive = (state && state.player === p) ? getTransmutedSkillIds() : [];
     for (const [sid, slv] of Object.entries(p.skills || {})) {
       const sk = SKILLS[sid];
       if (!sk || sk.type !== 'passive' || !sk.bonuses || slv <= 0) continue;
-      const isTrPas = activeTrId === sid;
-      if (isTrPas) hasTransmutedPassive = true;
+      const isTrPas = trIdsActive.includes(sid);
+      if (isTrPas) trPassiveCnt++;
       const trMult = isTrPas ? 2.0 : 1.0;
       for (const [k, v] of Object.entries(sk.bonuses)) if (k in pSum) pSum[k] += v * slv * roguePassMult * trMult;
     }
-    if (hasTransmutedPassive) {
-      pSum.atkPct += 0.12;
-      pSum.cdr += 0.08;
+    if (trPassiveCnt > 0) {
+      pSum.atkPct += 0.12 * trPassiveCnt;
+      pSum.cdr += 0.08 * trPassiveCnt;
     }
-    const trPassiveHpPct = hasTransmutedPassive ? 0.12 : 0;
+    const trPassiveHpPct = trPassiveCnt * 0.12;
 
     const tm = getActiveTreasureMods(p);
     p.tMods = tm;
@@ -9023,14 +9238,16 @@
     p.dashMaxCd = Number(((legPowers.has('leg_dash') ? 1.65 : 2.5) * ((p.realmTier || 0) >= 2 ? 0.85 : 1) * Math.max(0.45, 1 - totalDashCdr)).toFixed(2));
   }
 
-  function createCombatState(stageId, trialObj = null, isEndless = false) {
+  function createCombatState(stageId, trialObj = null, isEndless = false, difficulty = 'normal') {
     const stage = isEndless ? getEndlessStageForWave(1) : (trialObj ? trialObj : (STAGES[stageId - 1] || STAGES[0])), ch = saveData.char;
+    const diff = (!trialObj && !isEndless && STAGE_DIFFICULTIES[difficulty]) ? difficulty : 'normal';
+    const dCfg = STAGE_DIFFICULTIES[diff] || STAGE_DIFFICULTIES.normal;
     const maxW = isEndless ? 999999 : (trialObj ? (trialObj.maxWaves || 10) : WAVES_PER_STAGE);
     const waveDur = isEndless ? 16 : (trialObj ? (trialObj.waveDuration || 18) : WAVE_DURATION);
     const p = {
       x: 0, y: 0, vx: 0, vy: 0, dir: 1, walkPhase: 0,
       // Permanent Cultivation Level (Realms & Spirit Root Stat Points — saved permanently)
-      level: ch.level, exp: ch.exp, expToNext: getExpToNext(ch.level), paragon: ch.paragon || 0,
+      level: ch.level, exp: ch.exp, expToNext: getExpToNext(ch.level, ch.realmTier || 0), paragon: ch.paragon || 0,
       realmTier: ch.realmTier || 0, queuedTier: ch.realmTier || 0,
       sectId: ch.sectId, specId: ch.specId,
       attrs: { ...createDefaultAttrs(), ...(ch.attrs || {}) },
@@ -9045,23 +9262,29 @@
       // Expanded 真＊暗金 Power Runtime States (ICD / Stacks / Shield / Low-HP Aegis)
       legCdCritIcd: 0, legFrenzyStacks: 0, legFrenzyTimer: 0, legShieldHp: 0, legShieldCd: 0,
       legCounterCd: 0, legBurnBoomCd: 0, legAegisLowTimer: 0, legAegisLowCd: 0, legAegisHealTick: 0,
-      // 4 Realm-Tier Signature Mechanics (Difficulty-Neutral Lore Perks!)
+      // 5 Realm-Tier Signature Mechanics (煉氣靈光 / 築基御風 / 結丹靈壓 / 元嬰法相 / 化神天地元氣領域!)
       qiVeilReady: (ch.realmTier || 0) >= 1, qiVeilCd: 0,
       jindanPulseCd: 5.0, nascentFireCd: 2.2, nascentCheatReady: (ch.realmTier || 0) >= 4,
+      huashenDomainCd: 3.5, huashenDomainTimer: 0, huashenHealTick: 0.5,
       transmuteAuraCd: 1.5,
     };
+    const nemWave1 = 6 + Math.floor(Math.random() * 8);
+    const nemWave2 = Math.min(18, nemWave1 + 4 + Math.floor(Math.random() * 4));
     return {
-      stage, isTrial: !!trialObj, trial: trialObj || null, isEndless: !!isEndless, endlessClearedWave: 0,
+      stage, difficulty: diff, isTrial: !!trialObj, trial: trialObj || null, isEndless: !!isEndless, endlessClearedWave: 0,
       dailyKillsCommitted: 0, dailyClearCounted: false, tokenAwardedThisRun: null,
-      transmutedSkillId: null, transmutedInfo: null,
+      transmutedSkillId: null, transmutedInfo: null, transmutedSkillIds: [], transmutedInfos: {},
       time: 0, kills: 0, stonesEarned: 0, stonesCommitted: 0,
       wave: 1, maxWaves: maxW, waveTimer: waveDur, waveDuration: waveDur,
       bossSpawned: false, stageCleared: false, postBossTimer: 0, endOpened: false,
       lootedThisRun: [], treasuresThisRun: [], coresThisRun: [], mountsThisRun: [], ticketsThisRun: 0, dispellPillsThisRun: 0, marrowPillsThisRun: 0, ironThisRun: 0, autoPickNextType: 'active', player: p,
       petUnit: { x: 26, y: 12, dir: 1 },
-      nemesisEnabled: !trialObj && !isEndless && Math.random() < NEMESIS_STAGE_CHANCE,
-      nemesisWave: 6 + Math.floor(Math.random() * 13),
+      nemesisEnabled: !trialObj && !isEndless && Math.random() < dCfg.nemChance,
+      nemesisWave: nemWave1,
       nemesisSpawned: false,
+      nemesis2Enabled: !trialObj && !isEndless && diff === 'shura' && Math.random() < 0.30,
+      nemesisWave2: nemWave2,
+      nemesis2Spawned: false,
       enemies: [], projectiles: [], enemyProjs: [], zones: [], effects: [], particles: [], pickups: [], floatTexts: [], summons: [],
       orbitAngle: 0, spawnTimer: 0, hordeCd: 18 + Math.random() * 14, pendingRealms: [], pendingLevelUps: 0, lastPts: 0, shake: 0,
       eventBuffs: { altarAtkPct:0, altarLootPct:0, altarStonePct:0, altarRiskTimer:0, springCdrTimer:0, bountyCritTimer:0, merchantShield:0, mistTimer:0, tideTimer:0 },
@@ -9179,6 +9402,11 @@
     if (isCrit) effDef *= 0.85;
     dmg *= (1 - effDef);
     if (enemy.guardTimer > 0) dmg *= 0.75; // Armored mob temporary guard shield (-25% dmg taken)
+    if (enemy.affixes && enemy.affixes.includes('bulwark')) dmg *= 0.82; // 魔劫／修羅詞綴【🛡️ 堅壁】: 額外 -18% 受傷害!
+    // 化神期【天地元氣領域】: enemies inside radius 195 take +25% damage!
+    if ((p.huashenDomainTimer || 0) > 0 && Math.hypot(enemy.x - p.x, enemy.y - p.y) <= 195 + (enemy.r || 15)) {
+      dmg *= 1.25;
+    }
     if ((enemy.isBoss || enemy.isMiniBoss) && p.legPowers.has('leg_execute') && enemy.hp < enemy.maxHp * 0.30) dmg *= 1.35;
     if (p.legPowers.has('leg_firststrike') && enemy.hp >= enemy.maxHp * 0.75) dmg *= 1.28;
     if (p.legPowers.has('leg_frost') && ((enemy.slowTimer || 0) > 0 || (enemy.freezeTimer || 0) > 0)) dmg *= 1.16;
@@ -9285,8 +9513,10 @@
     state.stonesEarned += Math.round(e.stones * p.stoneMult * greedBonus);
 
     const stgId = state.stage ? state.stage.id : 1;
-    const dropM = getStageWaveDropMultipliers(stgId, state.wave, state.isTrial, state.trial ? state.trial.trialId : null, !!state.isEndless);
+    const diff = state.difficulty || 'normal';
+    const dropM = getStageWaveDropMultipliers(stgId, state.wave, state.isTrial, state.trial ? state.trial.trialId : null, !!state.isEndless, diff);
     const nemMult = e.isNemesis ? 1.5 : 1.0;
+    const rollPreEnh = () => (diff === 'shura' && Math.random() < 0.20) ? (Math.random() < 0.35 ? 2 : 1) : 0;
 
     // Celestial Treasures (unique, never drops owned) — scaled by Stage × Wave rareMult (1.5x on Nemesis)
     if (Math.random() < TREASURE_DROP_RATE * dropM.rareMult * nemMult) {
@@ -9335,7 +9565,7 @@
       eqDropChance = state.isTrial ? 1.0 : Math.min(1.0, Math.min(0.95, 0.72 * p.lootMult) * dropM.mainMult);
       coreDropChance = state.isTrial ? Math.min(0.35, 0.025 * dropM.mainMult) : Math.min(0.35, Math.min(0.02375, 0.018 * p.lootMult) * dropM.mainMult);
       if (Math.random() < eqDropChance) {
-        const item = generateItem(rollDropItemLevel(p.level, 'boss'), rollLootRarity('boss', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId });
+        const item = generateItem(rollDropItemLevel(p.level, 'boss', diff, stgId), rollLootRarity('boss', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId, diff, preEnhance: rollPreEnh() });
         state.pickups.push({ kind: 'loot', item, x: e.x + 18, y: e.y - 14 });
         sfx.loot(true);
         if (!state.isTrial) showZoneToast(`🎁 首領爆寶！【${e.name}】掉落 Lv.${item.ilvl} 未鑑定裝備！`, '把握 5 秒撿寶時間拾取，或直接點回城／立即結算！');
@@ -9347,12 +9577,12 @@
       coreDropChance = Math.min(0.50, Math.min(0.017, 0.009 * p.lootMult) * 1.5 * dropM.mainMult);
       let droppedCnt = 0;
       if (Math.random() < miniEq) {
-        const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId });
+        const item = generateItem(rollDropItemLevel(p.level, 'mini', diff, stgId), rollLootRarity('mini', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId, diff, preEnhance: rollPreEnh() });
         state.pickups.push({ kind: 'loot', item, x: e.x + 16, y: e.y - 10 });
         droppedCnt++;
       }
       if (Math.random() < Math.min(1.0, miniEq * 0.5)) {
-        const item2 = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId });
+        const item2 = generateItem(rollDropItemLevel(p.level, 'mini', diff, stgId), rollLootRarity('mini', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId, diff, preEnhance: rollPreEnh() });
         state.pickups.push({ kind: 'loot', item: item2, x: e.x - 14, y: e.y - 14 });
         droppedCnt++;
       }
@@ -9362,16 +9592,16 @@
       eqDropChance = Math.min(1.0, Math.min(0.68, 0.36 * p.lootMult) * dropM.mainMult);
       coreDropChance = Math.min(0.35, Math.min(0.017, 0.009 * p.lootMult) * dropM.mainMult);
       if (Math.random() < eqDropChance) {
-        const item = generateItem(rollDropItemLevel(p.level, 'mini'), rollLootRarity('mini', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId });
+        const item = generateItem(rollDropItemLevel(p.level, 'mini', diff, stgId), rollLootRarity('mini', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId, diff, preEnhance: rollPreEnh() });
         state.pickups.push({ kind: 'loot', item, x: e.x + 14, y: e.y - 8 });
         sfx.loot(true);
-        showZoneToast(`⚜️ 小王伏誅！【${e.name}】爆出 Lv.${item.ilvl} 未鑑定裝備！`, p.level >= 20 ? 'Lv.20+ 擊殺秘境小王與首領有機會掉落【🟢 仙門綠裝套裝】與【流派暗金】！' : '擊殺秘境小王有機會獲得【✨ 30等前通用暗金橘裝】！');
+        showZoneToast(`⚜️ 小王伏誅！【${e.name}】爆出 Lv.${item.ilvl} 未鑑定裝備！`, p.level >= 20 ? 'Lv.20+ 擊殺秘境小王與首領有機會掉落【🟢 仙門綠裝套裝】與【真＊暗金】！' : '擊殺秘境小王有機會獲得【✨ 30等前通用暗金橘裝】！');
       }
     } else {
       eqDropChance = Math.min(0.15, Math.min(0.018, 0.005 * p.lootMult) * dropM.mainMult);
       coreDropChance = Math.min(0.02, Math.min(0.00045, 0.000125 * p.lootMult) * dropM.mainMult);
       if (Math.random() < eqDropChance) {
-        const item = generateItem(rollDropItemLevel(p.level, 'mob'), rollLootRarity('mob', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId });
+        const item = generateItem(rollDropItemLevel(p.level, 'mob', diff, stgId), rollLootRarity('mob', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId, diff, preEnhance: rollPreEnh() });
         state.pickups.push({ kind: 'loot', item, x: e.x, y: e.y });
         if (item.rarity === 'legendary') {
           sfx.loot(true);
@@ -9379,24 +9609,26 @@
         }
       }
     }
-    // Monster Core Drop: strictly half of equipment drop rate (1.5x Mini-Boss rate on Nemesis!)
+    // Monster Core Drop: direct T2/T3 core upgrades in 魔劫 / 修羅!
     const coreId = e.coreId && CORE_MAP[e.coreId] ? e.coreId : null;
     if (coreId && Math.random() < coreDropChance) {
       const cDef = CORE_MAP[coreId];
-      state.pickups.push({ kind: 'core', coreId, x: e.x - 16, y: e.y - 8 });
+      const coreTier = diff === 'shura' ? (Math.random() < 0.08 ? 3 : Math.random() < 0.45 ? 2 : 1)
+        : diff === 'mojie' ? (Math.random() < 0.25 ? 2 : 1) : 1;
+      state.pickups.push({ kind: 'core', coreId, coreTier, x: e.x - 16, y: e.y - 8 });
       if (cDef.isBoss) {
         sfx.breakthrough();
-        showZoneToast(`👑 首領王核掉落！【${cDef.name}】！`, '可於「💠 魔核」鑲嵌至對應部位，或收集進階至 3 階！');
+        showZoneToast(`👑 首領王核掉落！【${cDef.name}】(${coreTier}階)！`, '可於「💠 魔核」鑲嵌至對應部位，或收集進階至 3 階！');
       } else {
-        sfx.loot(false);
-        showZoneToast(`💠 魔核掉落！【${cDef.name}】`, `鑲嵌部位：${SLOT_SHORT_MAP[cDef.slot]}（${formatCoreTierDesc(cDef, 1, true)}）`);
+        sfx.loot(coreTier >= 2);
+        showZoneToast(`💠 魔核掉落！【${cDef.name}】(${coreTier}階)`, `鑲嵌部位：${SLOT_SHORT_MAP[cDef.slot]}（${formatCoreTierDesc(cDef, coreTier, true)}）`);
       }
     }
     // Meteoric Iron (隕鐵) Drop: EXACT same drop rate as Monster Core (coreDropChance)!
     if (coreDropChance > 0 && Math.random() < coreDropChance) {
       state.pickups.push({ kind: 'meteor_iron', x: e.x + 14, y: e.y + 10 });
       sfx.loot(true);
-      showZoneToast('☄️ 奇材掉落！【天外隕鐵】現世！', '拾取後可於「儲物袋」強化裝備（隨機現有屬性 +30%，最高 +5）！');
+      showZoneToast('☄️ 奇材掉落！【天外隕鐵】現世！', `拾取後可於「儲物袋」強化裝備（隨機現有屬性 +30%，最高 +${MAX_ENHANCE_LV}）！`);
     }
 
     if (e.isBoss) {
@@ -9467,14 +9699,47 @@
             btReadyHint
           );
         } else {
-          if (!saveData.clearedStages.includes(state.stage.id)) saveData.clearedStages.push(state.stage.id);
-          saveData.unlockedStage = Math.max(saveData.unlockedStage, Math.min(STAGES.length, state.stage.id + 1));
+          const curDiff = state.difficulty || 'normal';
+          let firstClearTok = null;
+          let diffUnlockNote = '';
+          if (curDiff === 'mojie') {
+            if (!Array.isArray(saveData.clearedStagesMojie)) saveData.clearedStagesMojie = [];
+            if (!saveData.clearedStagesMojie.includes(state.stage.id)) saveData.clearedStagesMojie.push(state.stage.id);
+            saveData.unlockedStageMojie = Math.max(saveData.unlockedStageMojie || 1, Math.min(STAGES.length, state.stage.id + 1));
+            if (state.stage.id === 10 && !hasTrialToken('token_hs_1')) firstClearTok = TRIAL_TOKEN_MAP.token_hs_1;
+            else if (state.stage.id === 20) {
+              if (!hasTrialToken('token_hs_2')) firstClearTok = TRIAL_TOKEN_MAP.token_hs_2;
+              diffUnlockNote = '已解鎖最高難度【☠️ 修羅】！';
+            }
+          } else if (curDiff === 'shura') {
+            if (!Array.isArray(saveData.clearedStagesShura)) saveData.clearedStagesShura = [];
+            if (!saveData.clearedStagesShura.includes(state.stage.id)) saveData.clearedStagesShura.push(state.stage.id);
+            saveData.unlockedStageShura = Math.max(saveData.unlockedStageShura || 1, Math.min(STAGES.length, state.stage.id + 1));
+            if (state.stage.id === 20 && !hasTrialToken('token_shura_20')) firstClearTok = TRIAL_TOKEN_MAP.token_shura_20;
+          } else {
+            const was20 = saveData.clearedStages.includes(20);
+            if (!saveData.clearedStages.includes(state.stage.id)) saveData.clearedStages.push(state.stage.id);
+            saveData.unlockedStage = Math.max(saveData.unlockedStage, Math.min(STAGES.length, state.stage.id + 1));
+            if (state.stage.id === 20 && !was20) diffUnlockNote = '已解鎖進階難度【🔥 魔劫】！';
+          }
+          if (firstClearTok) {
+            if (!saveData.tokens) saveData.tokens = {};
+            saveData.tokens[firstClearTok.id] = true;
+            state.tokenAwardedThisRun = { token: firstClearTok, isFirst: true };
+            state.pickups.push({ kind: 'trial_token', tokenId: firstClearTok.id, x: e.x, y: e.y - 16 });
+            recalcStats();
+          }
           // Clear hostile bullets, red zones & disperse remaining mobs so player gets a crisp 5s loot collection window!
           state.enemyProjs = [];
-          state.zones = state.zones.filter(z => z.kind !== 'boss_telegraph' && z.kind !== 'event_lightning');
+          state.zones = state.zones.filter(z => z.kind !== 'boss_telegraph' && z.kind !== 'event_lightning' && z.kind !== 'enemy_hazard');
           for (const rem of state.enemies) { if (!rem.dead && !rem.isBoss) { rem.dead = true; state.effects.push({ kind: 'pop', x: rem.x, y: rem.y, r: rem.r * 1.2, color: '#fde047', life: 0.25, maxLife: 0.25 }); } }
           syncPlayerToSave(true); sfx.breakthrough();
-          showZoneToast(`👑 首領【${e.name}】伏誅！5 秒撿寶倒數！`, '撿取掉寶或直接點擊上方「立即結算／直接回城」！');
+          const nxtBt2 = getNextBreakthroughStatus(p);
+          const btReady2 = (firstClearTok && nxtBt2 && nxtBt2.ok) ? ` ⚡ 【${REALMS[nxtBt2.targetTier].name}】破境條件已集齊！` : '';
+          showZoneToast(
+            firstClearTok ? `🏅 首通神物！【${firstClearTok.icon} ${firstClearTok.name}】入手！` : `👑 首領【${e.name}】伏誅！5 秒撿寶倒數！`,
+            `${diffUnlockNote}${btReady2 || '撿取掉寶或直接點擊上方「立即結算／直接回城」！'}`
+          );
         }
       }
     } else if (e.isMiniBoss) {
@@ -9564,6 +9829,7 @@
       }
     }
     const eb = state && state.eventBuffs;
+    if ((p.huashenDomainTimer || 0) > 0) effRaw *= 0.80; // 化神期【天地元氣領域】: 領域內敵方造成傷害 -20%!
     if (eb && eb.altarRiskTimer > 0) effRaw *= 1.20;
     if (eb && eb.mistTimer > 0) effRaw *= 1.15;
     if (state && state.activeEvent && state.activeEvent.kind === 'pillars') {
@@ -9571,7 +9837,8 @@
       if (remPil > 0) effRaw *= (1 + remPil * 0.15);
     }
     const effArmor = (p.sunderedTimer || 0) > 0 ? (p.armor * 0.75) : p.armor;
-    const defMit = effArmor / (effArmor + 135 + state.stage.id * 30);
+    const effStageForArmor = (state.difficulty === 'shura') ? (32 + state.stage.id * 0.9) : (state.difficulty === 'mojie') ? (20 + state.stage.id * 0.5) : state.stage.id;
+    const defMit = effArmor / (effArmor + 135 + effStageForArmor * 30);
     const bladeDr = p.sectId === 'blade' ? Math.min(0.24, Math.floor(Math.max(0, 1 - p.hp / Math.max(1, p.maxHp)) * 10) * 0.03) : 0;
     const aegisLowDr = (p.legAegisLowTimer || 0) > 0 ? 0.45 : 0;
     const totalDr = Math.min(aegisLowDr > 0 ? 0.78 : 0.55, p.dmgReduce + bladeDr + aegisLowDr);
@@ -10271,6 +10538,168 @@
         for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) dealDamage(e, baseDmg, sid, { freeze: 1.3, slow: 2.2, color: '#d8b4fe' });
         break;
       }
+      // ==================== 化神期・七大門派鎮界絕學 (Tier 5) ====================
+      case 'huashen_sword_domain': {
+        // 青元劍宗・青元劍域・萬劍朝宗: radial cyan-gold sword ring + 6..8 homing piercing sovereign swords!
+        sfx.slash();
+        const r = (128 + lv * 7) * aoe;
+        state.effects.push({ kind: 'spin', x: p.x, y: p.y, r, color: '#38bdf8', life: 0.36, maxLife: 0.36 });
+        for (const e of state.enemies) {
+          if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) {
+            dealDamage(e, (e.isBoss || e.isMiniBoss) ? baseDmg * 1.15 : baseDmg * 0.85, sid, { knockback: 145, color: '#7dd3fc' });
+          }
+        }
+        const cnt = Math.round((6 + Math.floor(lv / 3)) * (p.specId === 'sw_rain' ? 1.25 : 1));
+        const ts = findNearest(p.x, p.y, 560, cnt);
+        if (ts.length) {
+          const castHitMap = new Map();
+          const pierce = 5 + swPierce + (p.activeSetCnt >= 2 && p.sectId === 'sword' ? 2 : 0);
+          for (let i = 0; i < cnt; i++) {
+            const t = ts[i % ts.length];
+            const a = Math.atan2(t.y - p.y, t.x - p.x) + (ts.length < cnt ? (i - (cnt - 1) / 2) * 0.11 : 0);
+            state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 680, vy: Math.sin(a) * 680, r: 10.5, dmg: baseDmg * 0.88, sid, pierce, hitSet: new Set(), castHitMap, multiHitMult: 0.45, color: '#38bdf8', life: 1.15, homing: true, bossBonus: 1.38 });
+          }
+        }
+        break;
+      }
+      case 'huashen_shura_cleave': {
+        // 血焰刀門・修羅血界・一刀開天: 200° colossal sky-cleave + 3 piercing crimson shockwaves!
+        sfx.boom(); state.shake = Math.max(state.shake, 7);
+        const r = (132 + lv * 7) * aoe, sp = 3.45;
+        state.effects.push({ kind: 'arc', x: p.x, y: p.y, ang: aim, spread: sp, r, color: '#f43f5e', life: 0.28, maxLife: 0.28 });
+        let hits = 0;
+        for (const e of state.enemies) {
+          if (!e.dead) {
+            const d = Math.hypot(e.x - p.x, e.y - p.y);
+            if (d <= r + e.r) {
+              const ea = Math.atan2(e.y - p.y, e.x - p.x);
+              if (d < 34 || Math.abs(Math.atan2(Math.sin(ea - aim), Math.cos(ea - aim))) <= sp * 0.5 + 0.15) {
+                hits++;
+                dealDamage(e, (e.isBoss || e.isMiniBoss) ? baseDmg * 1.45 : baseDmg, sid, { knockback: 280, stun: 0.5, color: '#fb7185' });
+              }
+            }
+          }
+        }
+        const waveHitMap = new Map();
+        for (let k = -1; k <= 1; k++) {
+          const wa = aim + k * 0.22;
+          state.projectiles.push({ kind: 'wave', x: p.x, y: p.y, vx: Math.cos(wa) * 560, vy: Math.sin(wa) * 560, r: 38 * aoe, dmg: baseDmg * 0.72, sid, pierce: 14, hitSet: new Set(), castHitMap: waveHitMap, multiHitMult: 0.45, color: '#f43f5e', life: 0.92, knockback: 220, bossBonus: 1.35 });
+        }
+        const lp = (p.specId === 'bl_vamp' ? 0.05 : 0.03) + (p.bladeLeech || 0);
+        if (hits > 0) healPlayer(Math.max(5, Math.round(p.maxHp * lp)), false);
+        break;
+      }
+      case 'huashen_xuantian_blade': {
+        // 黃楓法寶閣・玄天斬靈劍: sweeping emerald-gold chaos beam + spirit-severing seal on highest-HP foe!
+        sfx.boom(); state.shake = Math.max(state.shake, 7);
+        const ts = state.enemies.filter(e => !e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= 560).sort((a, b) => b.hp - a.hp);
+        const primary = ts[0] || near;
+        const beamA = primary ? Math.atan2(primary.y - p.y, primary.x - p.x) : aim;
+        const beamCnt = lv >= 5 ? 2 : 1;
+        const beamHitMap = new Map();
+        for (let i = 0; i < beamCnt; i++) {
+          const a = beamA + (beamCnt > 1 ? (i === 0 ? -0.10 : 0.10) : 0);
+          state.projectiles.push({ kind: 'beam_wave', x: p.x, y: p.y, vx: Math.cos(a) * 680, vy: Math.sin(a) * 680, r: 34 * aoe, dmg: baseDmg * 0.96, sid, pierce: 18, hitSet: new Set(), castHitMap: beamHitMap, multiHitMult: 0.52, color: '#34d399', life: 1.0, bossBonus: 1.45 });
+        }
+        if (primary) {
+          const sr = (98 + lv * 6) * aoe;
+          state.effects.push({ kind: 'seal', x: primary.x, y: primary.y, r: sr, color: '#34d399', life: 0.44, maxLife: 0.44 });
+          for (const e of state.enemies) {
+            if (!e.dead && Math.hypot(e.x - primary.x, e.y - primary.y) <= sr + e.r) {
+              dealDamage(e, (e.isBoss || e.isMiniBoss) ? baseDmg * 1.15 : baseDmg * 0.85, sid, { stun: 0.9, knockback: 190, color: '#6ee7b7' });
+            }
+          }
+        }
+        break;
+      }
+      case 'huashen_nine_tribulation': {
+        // 天符門・九霄滅世神雷劫: 5..7 targeted violet-gold tribulation pillars + lightning arc chain!
+        const cnt = 5 + Math.floor(lv / 3);
+        const ts = state.enemies.filter(e => !e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= 560).sort((a, b) => b.hp - a.hp).slice(0, cnt);
+        if (!ts.length) return;
+        sfx.boom(); state.shake = Math.max(state.shake, 7);
+        const r = (78 + lv * 4) * aoe;
+        const hitSeen = new Set();
+        const pts = [{ x: p.x, y: p.y - 24 }];
+        for (let i = 0; i < cnt; i++) {
+          const t = ts[i % ts.length], rep = i >= ts.length;
+          const tx = t.x + (rep ? Math.cos(i * 2.2) * 26 : 0), ty = t.y + (rep ? Math.sin(i * 2.2) * 26 : 0);
+          if (i < 5) pts.push({ x: tx, y: ty });
+          state.effects.push({ kind: 'pillar', x: tx, y: ty, r, color: '#e879f9', life: 0.40, maxLife: 0.40 });
+          for (const e of state.enemies) {
+            if (!e.dead && Math.hypot(e.x - tx, e.y - ty) <= r + e.r) {
+              const mult = hitSeen.has(e) ? 0.42 : 1.0;
+              hitSeen.add(e);
+              dealDamage(e, ((e.isBoss || e.isMiniBoss) ? baseDmg * 1.35 : baseDmg) * mult, sid, { stun: 0.75, color: '#f5d0fe' });
+            }
+          }
+        }
+        if (pts.length > 1) state.effects.push({ kind: 'lightning', pts, color: '#e879f9', life: 0.30, maxLife: 0.30 });
+        break;
+      }
+      case 'huashen_golden_emperor': {
+        // 靈獸山・真靈噬金蟲皇: 3..5 mature Golden Emperor Beetles with 6 bounces & explosive shockwaves!
+        const cnt = Math.round((3 + Math.floor(lv / 3) + spExtra) * (p.sectId === 'spirit' && p.activeSetCnt >= 4 ? 1.35 : 1));
+        const ts = findNearest(p.x, p.y, 560, cnt + 1);
+        if (!ts.length) return;
+        sfx.slash();
+        const bounces = 6 + (p.specId === 'sp_swarm' ? 2 : 0);
+        for (let i = 0; i < cnt; i++) {
+          state.summons.push({
+            kind: 'beetle', x: p.x + (i - (cnt - 1) / 2) * 18, y: p.y, target: ts[i % ts.length],
+            dmg: baseDmg, sid, bounces, hitSet: new Set(), rehitCd: 0, life: 4.2,
+            spd: 540 * spSpdMult * (p.specId === 'sp_swarm' ? 1.18 : 1),
+            explodeR: 78 * aoe, color: '#fde047',
+          });
+        }
+        break;
+      }
+      case 'huashen_six_extremes': {
+        // 鬼靈門・六極冥神真身: following 3.4s Six-Extremes Nether Domain (pull + slow + Boss +35%) + 4 homing soul reapers!
+        sfx.magic();
+        const maxSame = isTr ? 2 : 1;
+        const exist = state.zones.filter(z => z.sid === sid);
+        if (exist.length >= maxSame) state.zones.splice(state.zones.indexOf(exist[0]), 1);
+        const trTickMult = isTr ? 0.72 : 1.0;
+        const domR = (142 + lv * 8) * aoe;
+        const ghToxicMult = (p.sectId === 'ghost' && p.specId === 'gh_toxic') ? 1.24 : 1.0;
+        state.zones.push({
+          kind: 'six_extremes', x: p.x, y: p.y, r: domR, dmg: baseDmg * 0.76 * ghToxicMult, sid,
+          life: 3.4, maxLife: 3.4, tick: 0.08, tickRate: Math.max(0.24, 0.44 * zoneCdr * trTickMult),
+          follow: true, pull: true, bossBonus: 1.35,
+        });
+        const sCnt = 4 + (p.specId === 'gh_soul' ? 2 : 0);
+        const ts = findNearest(p.x, p.y, 540, sCnt);
+        if (ts.length) {
+          const castHitMap = new Map();
+          for (let i = 0; i < sCnt; i++) {
+            const t = ts[i % ts.length], a = Math.atan2(t.y - p.y, t.x - p.x) + (ts.length < sCnt ? (i - (sCnt - 1) / 2) * 0.14 : 0);
+            state.projectiles.push({ kind: 'soul', x: p.x, y: p.y, vx: Math.cos(a) * 520, vy: Math.sin(a) * 520, r: 10.5, dmg: baseDmg * 0.78, sid, pierce: 3 + (p.specId === 'gh_soul' ? 1 : 0), hitSet: new Set(), castHitMap, multiHitMult: 0.45, color: '#e879f9', life: 1.25, homing: true, slowOnHit: 1.8, bossBonus: 1.28 });
+          }
+        }
+        break;
+      }
+      case 'huashen_time_domain': {
+        // 全流派／散修本命・掌天時間領域: 3.4s emerald-gold Time-Stasis Domain freezing/slowing foes + rapid golden time-blade ticks!
+        sfx.magic();
+        const maxSame = isTr ? 2 : 1;
+        const exist = state.zones.filter(z => z.sid === sid);
+        if (exist.length >= maxSame) state.zones.splice(state.zones.indexOf(exist[0]), 1);
+        const trTickMult = isTr ? 0.72 : 1.0;
+        const r = (148 + lv * 8) * aoe;
+        state.zones.push({
+          kind: 'time_domain', x: p.x, y: p.y, r, dmg: baseDmg * 0.88, sid,
+          life: 3.4, maxLife: 3.4, tick: 0.08, tickRate: Math.max(0.24, 0.42 * zoneCdr * trTickMult),
+          follow: true, pull: false, bossBonus: 1.35,
+        });
+        state.effects.push({ kind: 'ring', x: p.x, y: p.y, r, color: '#5eead4', life: 0.40, maxLife: 0.40 });
+        for (const e of state.enemies) {
+          if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) {
+            dealDamage(e, (e.isBoss || e.isMiniBoss) ? baseDmg * 1.15 : baseDmg * 0.85, sid, { freeze: 1.1, slow: 2.2, color: '#5eead4' });
+          }
+        }
+        break;
+      }
       default: {
         // Data-driven skill engine for all 42 expanded Realm & Sect active skills!
         const c = sk.castCfg; if (!c) break;
@@ -10480,6 +10909,8 @@
     const p = state.player;
     const w = state ? (state.wave || 1) : 1;
     const isEnd = !!(state && state.isEndless);
+    const diff = (!isEnd && state && !state.isTrial && STAGE_DIFFICULTIES[state.difficulty]) ? state.difficulty : 'normal';
+    const dCfg = STAGE_DIFFICULTIES[diff] || STAGE_DIFFICULTIES.normal;
     const stg = isEnd ? getEndlessStageForWave(w) : state.stage;
     const ang = (spawnOpts && typeof spawnOpts.ang === 'number') ? spawnOpts.ang : (Math.random() * Math.PI * 2);
     const dist = (spawnOpts && typeof spawnOpts.dist === 'number') ? spawnOpts.dist : (Math.max(viewW, viewH) * 0.56 + 75 + Math.random() * 70);
@@ -10522,7 +10953,45 @@
     const traitDef = Math.min(0.55, baseDef + realmDefBonus);
 
     let hp, dmg;
-    if (stg.id <= 6 && !isTr) {
+    if (diff === 'mojie' || diff === 'shura') {
+      // Calibrated Endgame Curves for 🔥 魔劫 (Lv.100 元嬰) & ☠️ 修羅 (Lv.100~150 化神 + Lv.130 +8 Gear)!
+      const u = sIdx / 19; // 0.0 (Stage 1) -> 1.0 (Stage 20)
+      if (diff === 'mojie') {
+        const miniHp = Math.round(28000000 * Math.pow(4.5, u) * waveMult);
+        const miniDmg = Math.round(8400 * Math.pow(2.05, u) * dmgWaveMult);
+        hp = isBoss
+          ? Math.round(155000000 * Math.pow(4.6, u) * endlessBossMult * traitHpMult)
+          : isNemesis
+            ? Math.round(miniHp * 2.6 * traitHpMult)
+            : isMini
+              ? Math.round(miniHp * traitHpMult)
+              : Math.round(3400000 * Math.pow(4.4, u) * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
+        dmg = isBoss
+          ? Math.round(14500 * Math.pow(2.05, u))
+          : isNemesis
+            ? Math.round(miniDmg * 1.60)
+            : isMini
+              ? miniDmg
+              : Math.round(5200 * Math.pow(2.00, u) * dmgWaveMult);
+      } else {
+        const miniHp = Math.round(215000000 * Math.pow(3.5, u) * waveMult);
+        const miniDmg = Math.round(18500 * Math.pow(1.62, u) * dmgWaveMult);
+        hp = isBoss
+          ? Math.round(1450000000 * Math.pow(3.35, u) * endlessBossMult * traitHpMult)
+          : isNemesis
+            ? Math.round(miniHp * 2.6 * traitHpMult)
+            : isMini
+              ? Math.round(miniHp * traitHpMult)
+              : Math.round(23000000 * Math.pow(3.5, u) * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
+        dmg = isBoss
+          ? Math.round(32000 * Math.pow(1.62, u))
+          : isNemesis
+            ? Math.round(miniDmg * 1.60)
+            : isMini
+              ? miniDmg
+              : Math.round(11500 * Math.pow(1.60, u) * dmgWaveMult);
+      }
+    } else if (stg.id <= 6 && !isTr) {
       const arc = Math.sin((sIdx / 19) * Math.PI);
       const bossMidBell = 1 + Math.pow(arc, 0.72) * 5.0;
       const mobMidBell = 1 + Math.pow(arc, 0.85) * 1.65;
@@ -10576,25 +11045,29 @@
       hp = Math.round(hp * ENDLESS_DIFF_MULT * Math.pow(1.16, overW));
       dmg = Math.round(dmg * ENDLESS_DIFF_MULT * Math.pow(1.09, overW));
     }
-    // Permanent EXP scaled for kill density; Endless & Trials boost Run EXP so full skill builds come online quickly!
-    const permScale = stg.id <= 2 ? 0.30 : stg.id <= 5 ? 0.20 : 0.14;
-    const basePermExp = Math.max(2, Math.round(stg.mobExp * permScale));
+    // Permanent EXP scaled for kill density; 魔劫 & 修羅 anchor to endgame EXP/Stones regardless of stage 1..20!
+    const permScale = (diff === 'mojie' || diff === 'shura') ? 0.14 : (stg.id <= 2 ? 0.30 : stg.id <= 5 ? 0.20 : 0.14);
+    const effMobExp = diff === 'shura' ? Math.round((7800 + sIdx * 360) * dCfg.expMult)
+      : diff === 'mojie' ? Math.round((4800 + sIdx * 210) * dCfg.expMult)
+      : stg.mobExp;
+    const basePermExp = Math.max(2, Math.round(effMobExp * permScale));
     const miniExp = Math.round(basePermExp * 14);
     const exp = isBoss ? Math.round(basePermExp * 36) : isNemesis ? Math.round(miniExp * 2.2) : isMini ? miniExp : basePermExp;
-    const runExpScale = isEnd ? 2.20 : (isTr ? 1.95 : 1.0);
+    const runExpScale = isEnd ? 2.20 : (isTr ? 1.95 : diff === 'shura' ? 1.55 : diff === 'mojie' ? 1.35 : 1.0);
     const runExp = Math.round((isBoss ? 220 : isNemesis ? (145 + w * 5) : isMini ? (95 + w * 4) : (12 + Math.min(w, 25) * 1.1)) * runExpScale);
-    const miniStones = Math.max(1, Math.round(21 * Math.pow(1.18, sIdx)));
+    const effStoneIdx = (diff === 'mojie' || diff === 'shura') ? (16 + Math.round((sIdx / 19) * 3)) : sIdx;
+    const miniStones = Math.max(1, Math.round(21 * Math.pow(1.18, effStoneIdx) * dCfg.stoneMult));
     const stones = isBoss
-      ? Math.max(1, Math.round(48 * Math.pow(1.20, sIdx)))
+      ? Math.max(1, Math.round(48 * Math.pow(1.20, effStoneIdx) * dCfg.stoneMult))
       : isNemesis
         ? Math.round(miniStones * 1.5)
         : isMini
           ? miniStones
-          : Math.max(1, Math.round((4 + stg.id * 2.5) * 0.5));
+          : Math.max(1, Math.round((4 + ((diff === 'mojie' || diff === 'shura') ? 18 : stg.id) * 2.5) * 0.5 * dCfg.stoneMult));
 
     // Mini-bosses only use ranged attacks if their underlying species is ranged (keeps max 2-3 ranged species per map!)
-    const realmSpdMult = isTr ? 1.16 : (stg.id >= 19 ? 1.16 : stg.id >= 13 ? 1.11 : stg.id >= 7 ? 1.06 : 1.0);
-    const rangedCdMult = isTr ? 0.80 : (stg.id >= 13 ? 0.85 : stg.id >= 7 ? 0.90 : 0.95);
+    const realmSpdMult = diff === 'shura' ? 1.24 : diff === 'mojie' ? 1.20 : isTr ? 1.16 : (stg.id >= 19 ? 1.16 : stg.id >= 13 ? 1.11 : stg.id >= 7 ? 1.06 : 1.0);
+    const rangedCdMult = diff === 'shura' ? 0.78 : diff === 'mojie' ? 0.82 : isTr ? 0.80 : (stg.id >= 13 ? 0.85 : stg.id >= 7 ? 0.90 : 0.95);
     const isRangedEnemy = isBoss ? false : isNemesis ? true : !!mDef.ranged;
     const rawProjCfg = isNemesis
       ? { ...nem.proj }
@@ -10637,6 +11110,8 @@
             ? Math.round(mDef.spd * 1.08 * realmSpdMult)
             : Math.round(mDef.spd * (0.94 + Math.random() * 0.12) * realmSpdMult),
       isBoss, isMiniBoss: isMini, isNemesis, enraged: false, bossPattern: 0, miniVolley: 0, castGlow: 0,
+      affixes: ((isBoss || isMini) && dCfg.affixCnt > 0) ? rollMojieAffixes(dCfg.affixCnt) : [],
+      affixThunderCd: 3.0, affixFireCd: 1.4, affixVortexCd: 4.5, affixVortexPull: 0,
       seed: Math.random() * 99, hitFlash: 0, stunTimer: 0, freezeTimer: 0, slowTimer: 0, sunderTimer: 0,
       shootTimer: isNemesis ? 1.10 : isMini ? 1.35 : (projCfg ? (0.7 + Math.random() * projCfg.cd) : 2.4),
       bossSkillTimer: isTr ? 1.7 : (stg.id >= 7 ? 1.9 : 2.15), dead: false,
@@ -10645,7 +11120,7 @@
     return enemy;
   }
 
-  // Permanent Cultivation EXP: governs Permanent Level (1..100), Spirit Root Stat Points & Realm Breakthroughs ONLY!
+  // Permanent Cultivation EXP: governs Permanent Level (1..100, up to 150 in 化神期), Spirit Root Stat Points & Realm Breakthroughs!
   function gainPermExp(val) {
     if (!state || val <= 0) return;
     const p = state.player;
@@ -10653,8 +11128,9 @@
     let leveled = false, pts = 0, hitTen = 0, paragonUp = false;
     while (p.exp >= p.expToNext) {
       p.exp -= p.expToNext;
-      if (p.level < MAX_LEVEL) {
-        p.level++; p.expToNext = getExpToNext(p.level);
+      const curMaxLv = getMaxLevelForChar(p);
+      if (p.level < curMaxLv) {
+        p.level++; p.expToNext = getExpToNext(p.level, p.realmTier || 0);
         p.beamTimer = 1.1; leveled = true; pts += getLevelStatGain(p.level);
         if (p.level % 10 === 0) hitTen = p.level;
         recalcStats(); healPlayer(Math.round(p.maxHp * 0.16), false); sfx.loot(false);
@@ -10677,11 +11153,16 @@
           }
         }
       } else {
-        // Lv.100 元嬰期永久悟道：每滿一條永久 +1 靈根點！
+        // 境界滿等永久悟道：每滿一條永久 +1 靈根點！
         p.paragon = (p.paragon || 0) + 1;
-        p.expToNext = getExpToNext(MAX_LEVEL);
+        p.expToNext = getExpToNext(curMaxLv, p.realmTier || 0);
         p.beamTimer = 1.1; leveled = true; paragonUp = true; pts += 1;
         recalcStats(); healPlayer(Math.round(p.maxHp * 0.20), false); sfx.loot(true);
+        const effT = Math.max(p.realmTier, p.queuedTier);
+        if (effT === 4) {
+          const req5 = getBreakthroughReqStatus(5, p);
+          if (req5.ok) { p.queuedTier = 5; state.pendingRealms.push(5); }
+        }
       }
     }
     if (leveled) {
@@ -10895,7 +11376,7 @@
       if (curLv === 0 && actCnt < maxAct) {
         score += actCnt < Math.min(3, maxAct) ? 28 : 18;
       } else if (curLv > 0) {
-        score += 18 + curLv * 3.5 + (curLv === MAX_SKILL_LEVEL - 1 && state && !state.transmutedSkillId ? 15 : 0);
+        score += 18 + curLv * 3.5 + (curLv === MAX_SKILL_LEVEL - 1 && state && canTransmuteMore(p) ? 15 : 0);
       }
       // Subtle base power tie-breaker
       if (sk.dmg) score += Math.min(18, sk.dmg / 12);
@@ -10930,7 +11411,7 @@
       if (curLv === 0 && pasCnt < MAX_PASSIVE_SKILLS) {
         score += actCnt >= Math.min(3, maxAct) ? 22 : 10;
       } else if (curLv > 0) {
-        score += 14 + curLv * 3 + (curLv === MAX_SKILL_LEVEL - 1 && state && !state.transmutedSkillId ? 15 : 0);
+        score += 14 + curLv * 3 + (curLv === MAX_SKILL_LEVEL - 1 && state && canTransmuteMore(p) ? 15 : 0);
       }
     }
     return score;
@@ -10957,7 +11438,7 @@
       if (sk.type === 'passive' && curLv === 0 && getPassiveSkillIds(p).length >= MAX_PASSIVE_SKILLS) return false;
       p.skills[c.id] = nxt;
       let didTransmute = false;
-      if (nxt === MAX_SKILL_LEVEL && state && !state.transmutedSkillId) {
+      if (nxt === MAX_SKILL_LEVEL && state && canTransmuteMore(p) && !isSkillTransmuted(c.id)) {
         if (Math.random() < SKILL_TRANSMUTE_CHANCE) {
           didTransmute = triggerSkillTransmutation(c.id, p);
         }
@@ -11026,12 +11507,18 @@
     document.getElementById('lvlUpTitle').innerHTML = `<span class="whitespace-nowrap">${mobLvl ? `功法 Lv.${p.runLevel}` : `選擇功法 · 局內 Lv.${p.runLevel}`}</span>${actBadge}${pasBadge}`;
     const unspent = getUnspentStatPoints(p);
     const note = document.getElementById('lvlUpStatNote');
-    const trId = state && state.transmutedSkillId;
+    const trIdsNote = getTransmutedSkillIds();
+    const maxTrNote = getMaxTransmutations(p);
     const noteParts = [];
     if (unspent > 0) noteParts.push(`<span>✨ 尚有 <b>${unspent}</b> 靈根點未配</span>`);
-    if (trId && SKILLS[trId]) {
-      const m = state.transmutedInfo || getSkillTransmuteMeta(trId);
-      noteParts.push(`<span class="transmute-pill">🌈 本場已質變：${SKILLS[trId].icon}${m.evoName}</span>`);
+    if (trIdsNote.length) {
+      const lbls = trIdsNote.map(id => {
+        const tsk = SKILLS[id];
+        if (!tsk) return '';
+        const m = (state && state.transmutedInfos && state.transmutedInfos[id]) || getSkillTransmuteMeta(id);
+        return `${tsk.icon}${m.evoName}`;
+      }).filter(Boolean).join(' ＋ ');
+      noteParts.push(`<span class="transmute-pill">🌈 本場已質變 (${trIdsNote.length}/${maxTrNote})：${lbls}</span>`);
     }
     if (noteParts.length) {
       note.classList.remove('hidden');
@@ -11055,10 +11542,10 @@
         const reqLabel = sk.req === 'realm' ? `${REALMS[sk.minTier || 0].short}` : `${SECTS[sk.req].name}`;
         const deltaTxt = getSkillDeltaText(c.id, curLv, nxt);
         const showDelta = deltaTxt && !deltaTxt.includes(sk.desc);
-        const canRollTransmute = (nxt === MAX_SKILL_LEVEL && state && !state.transmutedSkillId);
+        const canRollTransmute = (nxt === MAX_SKILL_LEVEL && state && canTransmuteMore(p) && !isSkillTransmuted(c.id));
         const lvPillTxt = curLv === 0 ? '新習' : (nxt === MAX_SKILL_LEVEL ? `Lv.${curLv}→7 滿` : `Lv.${curLv}→${nxt}`);
         const transmuteHintHtml = canRollTransmute
-          ? `<div class="mt-1 rounded px-2 py-1 text-[10px] sm:text-[10.5px] font-black text-[#fef08a] border border-[#fde047]/80" style="background:linear-gradient(90deg,rgba(88,28,135,0.78),rgba(146,64,14,0.75))">🌈 升至 Lv.7 有機緣觸發【${sk.type === 'active' ? '神通質變' : '心法質變'}】（每場限 1 招）</div>`
+          ? `<div class="mt-1 rounded px-2 py-1 text-[10px] sm:text-[10.5px] font-black text-[#fef08a] border border-[#fde047]/80" style="background:linear-gradient(90deg,rgba(88,28,135,0.78),rgba(146,64,14,0.75))">🌈 升至 Lv.7 有機緣觸發【${sk.type === 'active' ? '神通質變' : '心法質變'}】（上限 ${getMaxTransmutations(p)} 招）</div>`
           : '';
         btn.innerHTML = `
           <div class="w-full">
@@ -11214,7 +11701,7 @@
       const missNames = req.missingTokens.map(id => TRIAL_TOKEN_MAP[id] ? `${TRIAL_TOKEN_MAP[id].icon}${TRIAL_TOKEN_MAP[id].name}` : id).join('、');
       const reason = !req.lvOk
         ? `修為須達 Lv.${req.needLv}（目前 Lv.${req.curLv}）${req.missingTokens.length ? `，且尚缺信物：${missNames}` : ''}`
-        : `尚缺破境信物（${req.ownedTokens.length}/${req.reqTokens.length}）：${missNames}，請至「秘境 → 🏯 破境副本」通關取得！`;
+        : `尚缺破境信物（${req.ownedTokens.length}/${req.reqTokens.length}）：${missNames}，請至「${targetTier === 5 ? '秘境 → 🔥 魔劫第 10／20 關' : '秘境 → 🏯 破境副本'}」通關取得！`;
       showZoneToast(`🔒 【${REALMS[targetTier].name}】破境條件未齊！`, reason);
       return false;
     }
@@ -11275,11 +11762,11 @@
           <button id="btnConfirmBt" class="xian-btn xian-btn-gold w-full py-2.5 sm:py-3 text-sm">碎虛成丹・晉升結丹期！</button>
         </div>`;
       cont.querySelector('#btnConfirmBt').onclick = () => completeBreakthrough(3, s.id, null);
-    } else {
+    } else if (targetTier === 4) {
       // Lv.100 元嬰期（須集齊 2 個結丹副本信物！）+ 雙道果專精二選一!
       const s = SECTS[p.sectId || 'sword'], sk3 = SKILLS[s.skills.yuanying];
       document.getElementById('btTitle').textContent = `👑 Lv.100 碎丹成嬰！【${s.name}・元嬰老祖】`;
-      document.getElementById('btSubtitle').textContent = '兩大結丹信物圓滿共鳴！解鎖元嬰終極神通、第 8 招主動格、第 6 格法寶溫養與道果專精！';
+      document.getElementById('btSubtitle').textContent = '兩大結丹信物圓滿共鳴！解鎖元嬰終極神通、第 6 格法寶溫養與道果專精！';
       document.getElementById('btTag').textContent = 'LV.100 元嬰期';
       cont.innerHTML = `
         <div class="space-y-2 sm:space-y-3">
@@ -11298,6 +11785,24 @@
         b.onclick = () => completeBreakthrough(4, s.id, sp.id);
         row.appendChild(b);
       });
+    } else {
+      // Lv.100 化神期（須集齊 2 個魔劫破境信物：魔劫第10關＋第20關首通！）
+      const s = SECTS[p.sectId || 'sword'], sk5 = SKILLS[s.skills.huashen];
+      document.getElementById('btTitle').textContent = `🌌 溝通天地元氣！【${s.name}・化神大能】`;
+      document.getElementById('btSubtitle').textContent = '兩大魔劫信物圓滿共鳴！突破人界極限至 Lv.150、靈根 100、法寶 7 件、雙神通質變與化神鎮界絕學！';
+      document.getElementById('btTag').textContent = '化神期・靈界門檻';
+      cont.innerHTML = `
+        <div class="rounded-xl border-2 border-[#e879f9] p-3.5 sm:p-5 text-center space-y-2.5 max-w-lg mx-auto" style="background:linear-gradient(155deg,#241136 0%,#121a2a 100%)">
+          <div class="text-3xl sm:text-4xl">${sk5 ? sk5.icon : '🌌'}</div>
+          <div class="font-black text-lg sm:text-xl text-[#f5d0fe]">九彩化神法相・${s.name}化神老祖</div>
+          ${renderReqTokenSealBar(5)}
+          <div class="bg-[#121822]/90 border border-[#c084fc] rounded-lg p-2.5 sm:p-3 text-left text-xs space-y-1.5">
+            ${sk5 ? `<div class="font-black text-[#fde047] flex items-center gap-1.5 flex-wrap"><span>解鎖化神鎮界絕學：${sk5.icon} ${sk5.name}</span>${renderSkillDmgBadge(sk5, false)}</div><div class="text-[#cbd5e1]">${sk5.desc}</div>` : ''}
+            <div class="pt-1.5 mt-1 border-t border-[#475569] text-[#5eead4]"><b>🌌 位階特效【${REALMS[5].perkName}】：</b>${REALMS[5].perkDesc}</div>
+          </div>
+          <button id="btnConfirmBt" class="xian-btn xian-btn-gold w-full py-2.5 sm:py-3 text-sm">破界化神・踏入化神期！🌌</button>
+        </div>`;
+      cont.querySelector('#btnConfirmBt').onclick = () => completeBreakthrough(5, s.id, p.specId || null);
     }
     document.getElementById('breakthroughOverlay').classList.remove('hidden');
     return true;
@@ -11352,6 +11857,15 @@
         }
         p.nascentCheatReady = true; p.nascentFireCd = 1.5;
       }
+      if (tier === 5) {
+        if (p.sectId) {
+          const s = SECTS[p.sectId];
+          const sid5 = p.sectId === 'rogue' ? pickRandomRogueActiveSkill(5, p.skills, s.skills.huashen) : s.skills.huashen;
+          grantBreakthroughActiveSkill(p, sid5);
+        }
+        p.expToNext = getExpToNext(p.level, 5);
+        p.huashenDomainCd = 1.5; p.huashenDomainTimer = 3.5; p.huashenHealTick = 0.5;
+      }
       recalcStats(); p.hp = p.maxHp; p.invuln = 2.2; p.beamTimer = 2.2; state.shake = 12;
       syncMilestoneMounts(false);
       syncPlayerToSave(true);
@@ -11360,6 +11874,7 @@
       for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= 260) dealDamage(e, 140 * tier, blastSid, { knockback: 420, stun: 1.0 });
     } else {
       saveData.char.realmTier = p.realmTier;
+      saveData.char.expToNext = getExpToNext(saveData.char.level, p.realmTier);
       if (sectId) saveData.char.sectId = sectId;
       if (specId) saveData.char.specId = specId;
       syncMilestoneMounts(false);
@@ -12284,6 +12799,32 @@
         }
       }
     }
+    // Tier 5 化神期【天地元氣領域】: every 10s opens a 3.5s golden-cyan domain (r=195: foes deal -20% & take +25%, player heals 4% MaxHP/s!)
+    if ((p.realmTier || 0) >= 5 && !state.stageCleared) {
+      if ((p.huashenDomainTimer || 0) > 0) {
+        p.huashenDomainTimer = Math.max(0, p.huashenDomainTimer - dt);
+        p.huashenHealTick = (p.huashenHealTick || 0.5) - dt;
+        if (p.huashenHealTick <= 0) {
+          p.huashenHealTick += 0.5;
+          healPlayer(Math.max(6, Math.round(p.maxHp * 0.02)), false);
+        }
+      } else {
+        p.huashenDomainCd = (p.huashenDomainCd || 0) - dt;
+        if (p.huashenDomainCd <= 0) {
+          const hasNear = state.enemies.some(e => !e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= 380);
+          if (hasNear) {
+            p.huashenDomainTimer = 3.5;
+            p.huashenDomainCd = 10.0;
+            p.huashenHealTick = 0.5;
+            state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 195, color: '#5eead4', life: 0.48, maxLife: 0.48 });
+            state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 145, color: '#fde047', life: 0.42, maxLife: 0.42 });
+            addFloatText(p.x, p.y - 44, '🌌 天地元氣領域展開！', '#5eead4', 14, true);
+          } else {
+            p.huashenDomainCd = 0.5;
+          }
+        }
+      }
+    }
     if (p.hp < p.maxHp) p.hp = Math.min(p.maxHp, p.hp + p.regen * dt);
 
     let mx = 0, my = 0;
@@ -12299,20 +12840,22 @@
     p.x += p.vx * dt; p.y += p.vy * dt;
 
     // Lv.7 Passive Transmutation Exclusive Dao Aura (每 4.5s 綻放質變道韻環：震傷緩速＋回血 3%!)
-    if (state.transmutedSkillId && SKILLS[state.transmutedSkillId] && SKILLS[state.transmutedSkillId].type === 'passive' && !state.stageCleared) {
+    const trPasList = getTransmutedSkillIds().filter(id => SKILLS[id] && SKILLS[id].type === 'passive');
+    if (trPasList.length > 0 && !state.stageCleared) {
       p.transmuteAuraCd = (p.transmuteAuraCd || 0) - dt;
       if (p.transmuteAuraCd <= 0) {
         const ar = Math.round(138 * (p.aoeMult || 1));
+        const auraMult = trPasList.length >= 2 ? 1.55 : 1.0;
         let hitCnt = 0;
         for (const e of state.enemies) {
           if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= ar + e.r) {
             hitCnt++;
-            dealDamage(e, Math.round(30 + p.level * 1.15), 'transmute_aura', { isProc: true, slow: 1.2, knockback: 95, color: '#fde047' });
+            dealDamage(e, Math.round((30 + p.level * 1.15) * auraMult), 'transmute_aura', { isProc: true, slow: 1.2, knockback: 95, color: '#fde047' });
           }
         }
         if (hitCnt > 0) {
           p.transmuteAuraCd = 4.5;
-          healPlayer(Math.max(4, Math.round(p.maxHp * 0.03)), false);
+          healPlayer(Math.max(4, Math.round(p.maxHp * (trPasList.length >= 2 ? 0.045 : 0.03))), false);
           state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: ar, color: '#fde047', life: 0.42, maxLife: 0.42 });
           spawnParticles(p.x, p.y, 8, '#e879f9', { spd: 130, size: 3.0, life: 0.34 });
         } else {
@@ -12398,11 +12941,16 @@
           const nextSpecial = nextMini ? `第 ${nextMini} 波${state.isTrial ? '護法' : '小王'}` : `第 ${maxW} 波最終首領`;
           showZoneToast(`🌊 第 ${state.wave} / ${maxW} 波`, `波次推進獲得修為加成 · 下一強敵：${nextSpecial}`);
         }
-        // 30% per stage: Evil Cult Elder / Assassin Ambush (1 of 200 unique nemeses, 3x Mini-Boss strength, 1.5x drops!)
+        // Evil Cult Elder / Assassin Ambush (Normal 30% / 魔劫 55% / 修羅 80% + 30% Dual Nemesis!)
         if (state.nemesisEnabled && !state.nemesisSpawned && state.wave === state.nemesisWave && state.wave < maxW) {
           state.nemesisSpawned = true;
           const nem = spawnEnemy('nemesis'); sfx.boom(); state.shake = 10;
-          showZoneToast(`🩸 魔道伏殺！【${nem.name}】現身截殺！`, '強度為本關小王 3 倍・擊殺可獲額外裝備、魔核與豐厚靈石！');
+          showZoneToast(`🩸 魔道伏殺！【${nem.name}】現身截殺！`, '擊殺可獲額外高階裝備、魔核與豐厚靈石！');
+        }
+        if (state.nemesis2Enabled && !state.nemesis2Spawned && state.wave === state.nemesisWave2 && state.wave < maxW) {
+          state.nemesis2Spawned = true;
+          const nem2 = spawnEnemy('nemesis'); sfx.boom(); state.shake = 10;
+          showZoneToast(`☠️ 修羅雙殺！【${nem2.name}】再度伏殺降臨！`, '修羅雙重魔道強敵現身，斬殺爆出額外珍寶！');
         }
       }
     } else if (state.wave >= maxW) {
@@ -12416,8 +12964,19 @@
         state.postBossTimer = POST_BOSS_LOOT_SECONDS;
         state.activeEvent = null;
         if (!state.isTrial) {
-          if (!saveData.clearedStages.includes(state.stage.id)) saveData.clearedStages.push(state.stage.id);
-          saveData.unlockedStage = Math.max(saveData.unlockedStage, Math.min(STAGES.length, state.stage.id + 1));
+          const curDiffW = state.difficulty || 'normal';
+          if (curDiffW === 'mojie') {
+            if (!Array.isArray(saveData.clearedStagesMojie)) saveData.clearedStagesMojie = [];
+            if (!saveData.clearedStagesMojie.includes(state.stage.id)) saveData.clearedStagesMojie.push(state.stage.id);
+            saveData.unlockedStageMojie = Math.max(saveData.unlockedStageMojie || 1, Math.min(STAGES.length, state.stage.id + 1));
+          } else if (curDiffW === 'shura') {
+            if (!Array.isArray(saveData.clearedStagesShura)) saveData.clearedStagesShura = [];
+            if (!saveData.clearedStagesShura.includes(state.stage.id)) saveData.clearedStagesShura.push(state.stage.id);
+            saveData.unlockedStageShura = Math.max(saveData.unlockedStageShura || 1, Math.min(STAGES.length, state.stage.id + 1));
+          } else {
+            if (!saveData.clearedStages.includes(state.stage.id)) saveData.clearedStages.push(state.stage.id);
+            saveData.unlockedStage = Math.max(saveData.unlockedStage, Math.min(STAGES.length, state.stage.id + 1));
+          }
         }
         syncPlayerToSave(true);
       }
@@ -12575,14 +13134,19 @@
       z.tick -= dt;
       if (z.tick <= 0) {
         z.tick = z.tickRate;
-        const ghostBonusCrit = (p.sectId === 'ghost' && (z.kind === 'poison' || z.kind === 'blood_domain')) ? (p.activeSetCnt >= 4 ? 0.15 : 0.10) : 0;
+        const ghostBonusCrit = (p.sectId === 'ghost' && (z.kind === 'poison' || z.kind === 'blood_domain' || z.kind === 'six_extremes')) ? (p.activeSetCnt >= 4 ? 0.15 : 0.10) : 0;
         let zoneHits = 0;
         for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - z.x, e.y - z.y) <= z.r + e.r) {
           zoneHits++;
           const zDmg = ((e.isBoss || e.isMiniBoss) && z.bossBonus) ? (z.dmg * z.bossBonus) : z.dmg;
-          dealDamage(e, zDmg, z.sid, { bonusCrit: ghostBonusCrit, freeze: z.kind === 'ice_flame' ? 1.0 : 0, slow: (z.kind === 'poison' || z.kind === 'blood_domain' || z.kind === 'array' || z.kind === 'pagoda' || z.kind === 'void_rift') ? 1.4 : 0, color: z.kind === 'ice_flame' ? '#7dd3fc' : z.kind === 'poison' ? '#4ade80' : z.kind === 'void_rift' ? '#d8b4fe' : z.kind === 'pagoda' ? '#fde047' : z.kind === 'array' ? '#5eead4' : '#f87171' });
+          dealDamage(e, zDmg, z.sid, {
+            bonusCrit: ghostBonusCrit,
+            freeze: (z.kind === 'ice_flame' || z.kind === 'time_domain') ? 0.85 : 0,
+            slow: (z.kind === 'poison' || z.kind === 'blood_domain' || z.kind === 'six_extremes' || z.kind === 'time_domain' || z.kind === 'array' || z.kind === 'pagoda' || z.kind === 'void_rift') ? 1.5 : 0,
+            color: z.kind === 'ice_flame' ? '#7dd3fc' : z.kind === 'time_domain' ? '#5eead4' : z.kind === 'six_extremes' ? '#e879f9' : z.kind === 'poison' ? '#4ade80' : z.kind === 'void_rift' ? '#d8b4fe' : z.kind === 'pagoda' ? '#fde047' : z.kind === 'array' ? '#5eead4' : '#f87171',
+          });
         }
-        if (zoneHits > 0 && z.kind === 'blood_domain') healPlayer(Math.max(2, Math.round(p.maxHp * 0.003 * ((p.tMods && p.tMods.bloodDomainLeech) || 1))), false);
+        if (zoneHits > 0 && (z.kind === 'blood_domain' || z.kind === 'six_extremes')) healPlayer(Math.max(2, Math.round(p.maxHp * 0.003 * ((p.tMods && p.tMods.bloodDomainLeech) || 1))), false);
         if (zoneHits > 0 && z.kind === 'ice_flame') healPlayer(Math.max(3, Math.round(p.maxHp * 0.006)), false);
       }
       if (z.life <= 0) state.zones.splice(i, 1);
@@ -12662,9 +13226,52 @@
 
       // Ranged monsters pause/strafe slower when within shooting range so they fight like true ranged attackers!
       const rangedHold = (e.ranged && !e.isMiniBoss && d > 155 && d < ((e.projCfg && e.projCfg.range) || 390) * 0.85) ? 0.42 : 1.0;
-      const rageSpd = ((e.isBoss && e.enraged) ? 1.5 : 1.0) * (e.bountyEnraged ? 1.25 : 1.0) * (state.eventBuffs && state.eventBuffs.mistTimer > 0 ? 1.15 : 1.0);
+      const bloodlustOn = !!(e.affixes && e.affixes.includes('bloodlust') && e.hp < e.maxHp * 0.50);
+      const rageSpd = ((e.isBoss && e.enraged) ? 1.5 : 1.0) * (bloodlustOn ? 1.25 : 1.0) * (e.bountyEnraged ? 1.25 : 1.0) * (state.eventBuffs && state.eventBuffs.mistTimer > 0 ? 1.15 : 1.0);
       e.vx = Math.cos(a) * e.spd * sm * rangedHold * rageSpd; e.vy = Math.sin(a) * e.spd * sm * rangedHold * rageSpd;
       e.x += (e.vx + e.kbVx) * dt; e.y += (e.vy + e.kbVy) * dt; e.kbVx *= Math.pow(0.02, dt); e.kbVy *= Math.pow(0.02, dt);
+
+      // 魔劫／修羅 Boss & Mini-Boss 詞綴機關 (⚡雷霆 / 🔥業火 / 🌀吸靈; 🛡️堅壁與🩸嗜血於減傷/速生效)
+      if (e.affixes && e.affixes.length && sm > 0 && !state.stageCleared) {
+        const afTick = dt * (bloodlustOn ? 1.25 : 1.0);
+        if (e.affixes.includes('thunder')) {
+          e.affixThunderCd = (e.affixThunderCd || 4.0) - afTick;
+          if (e.affixThunderCd <= 0 && d < 520) {
+            e.affixThunderCd = 4.2;
+            for (let k = 0; k < 2; k++) {
+              const ox = k === 0 ? (Math.random() - 0.5) * 40 : (Math.random() - 0.5) * 180;
+              const oy = k === 0 ? (Math.random() - 0.5) * 40 : (Math.random() - 0.5) * 180;
+              state.zones.push({ kind: 'boss_telegraph', x: p.x + ox, y: p.y + oy, r: 60, dmg: Math.round(e.dmg * 1.15), life: 1.05, maxLife: 1.05 });
+            }
+          }
+        }
+        if (e.affixes.includes('hellfire')) {
+          e.affixFireCd = (e.affixFireCd || 1.5) - afTick;
+          if (e.affixFireCd <= 0 && activeHazards < 4 && d < 480) {
+            e.affixFireCd = 1.65;
+            activeHazards++;
+            state.zones.push({ kind: 'enemy_hazard', elem: 'flame', x: e.x, y: e.y, r: 42, dmg: Math.max(10, Math.round(e.dmg * 0.46)), tick: 0.30, tickRate: 0.65, life: 2.8, maxLife: 2.8 });
+          }
+        }
+        if (e.affixes.includes('vortex')) {
+          if ((e.affixVortexPull || 0) > 0) {
+            e.affixVortexPull = Math.max(0, e.affixVortexPull - dt);
+            if (d > e.r + 22 && d < 310 && p.dashTimer <= 0) {
+              const pa = Math.atan2(e.y - p.y, e.x - p.x);
+              p.x += Math.cos(pa) * 112 * dt;
+              p.y += Math.sin(pa) * 112 * dt;
+            }
+          } else {
+            e.affixVortexCd = (e.affixVortexCd || 6.0) - afTick;
+            if (e.affixVortexCd <= 0 && d < 290) {
+              e.affixVortexCd = 6.0;
+              e.affixVortexPull = 0.72;
+              state.effects.push({ kind: 'ring', x: e.x, y: e.y, r: 190, color: '#c084fc', life: 0.45, maxLife: 0.45 });
+              addFloatText(e.x, e.y - e.r - 18, '🌀 吸靈牽引！', '#e879f9', 12, true);
+            }
+          }
+        }
+      }
 
       // Normal Mob Archetype Skills (Strictly capped to keep combat crisp & uncluttered!)
       if (!e.isBoss && !e.isMiniBoss && e.mobSkill && sm > 0) {
@@ -12739,13 +13346,15 @@
       }
 
       if (e.isBoss) {
-        if (!e.enraged && e.hp <= e.maxHp * 0.25) {
+        const enrageThr = (state.difficulty === 'shura') ? 0.50 : 0.25;
+        if (!e.enraged && e.hp <= e.maxHp * enrageThr) {
           e.enraged = true;
           e.dmg = Math.round(e.dmg * 2);
           sfx.boom(); state.shake = Math.max(state.shake, 11);
-          showZoneToast(`🔥 首領暴走！【${e.name}】傷害×2・跑速×1.5！`, '血量低於 25% 進入狂暴，傷害加倍、跑速提升至 1.5 倍，請全力走位閃避！');
+          const pctTxt = Math.round(enrageThr * 100);
+          showZoneToast(`🔥 首領暴走！【${e.name}】傷害×2・跑速×1.5！`, `血量低於 ${pctTxt}% 進入狂暴，傷害加倍、跑速提升至 1.5 倍，請全力走位閃避！`);
         }
-        e.bossSkillTimer -= dt;
+        e.bossSkillTimer -= dt * (bloodlustOn ? 1.25 : 1.0);
         if (e.bossSkillTimer <= 0) {
           const baseCd = Math.max(1.95, 2.90 - state.stage.id * 0.06);
           e.bossSkillTimer = e.enraged ? baseCd * 0.80 : baseCd;
@@ -12888,12 +13497,13 @@
         }
       } else if (pk.kind === 'core') {
         const cid = pk.coreId, cDef = CORE_MAP[cid];
+        const cTier = Math.max(1, Math.min(MAX_CORE_TIER, pk.coreTier || 1));
         if (cDef) {
-          addCoreToVault(cid, 1, 1);
+          addCoreToVault(cid, cTier, 1);
           if (!state.coresThisRun) state.coresThisRun = [];
           state.coresThisRun.push(cid);
-          writeSave(); sfx.loot(cDef.isBoss);
-          addFloatText(fx, fy - 36, `${byPet ? '🐾' : ''}${cDef.isBoss ? '👑' : '💠'} ${cDef.name} (1階)`, cDef.isBoss ? '#fde047' : '#38bdf8', 15, true);
+          writeSave(); sfx.loot(cDef.isBoss || cTier >= 2);
+          addFloatText(fx, fy - 36, `${byPet ? '🐾' : ''}${cDef.isBoss ? '👑' : '💠'} ${cDef.name} (${cTier}階)`, cDef.isBoss ? '#fde047' : cTier >= 2 ? '#e879f9' : '#38bdf8', 15, true);
           updateHud(1);
         }
       } else if (pk.kind === 'loot') {
@@ -13372,6 +13982,31 @@
           ctx.beginPath(); ctx.arc(0, 0, z.r * (0.42 + k * 0.18), sa, sa + 1.5); ctx.stroke();
         }
         ctx.restore();
+      } else if (z.kind === 'time_domain') {
+        const tg = ctx.createRadialGradient(0, 0, 10, 0, 0, z.r);
+        tg.addColorStop(0, 'rgba(94,234,212,0.16)'); tg.addColorStop(0.7, 'rgba(250,204,21,0.12)'); tg.addColorStop(1, 'rgba(94,234,212,0)');
+        ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
+        ctx.save(); ctx.rotate(state.time * 0.65);
+        ctx.strokeStyle = 'rgba(94,234,212,0.75)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.94, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(253,224,71,0.55)'; ctx.lineWidth = 1.1; ctx.setLineDash([7, 7]);
+        ctx.beginPath(); ctx.arc(0, 0, z.r * 0.66, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        for (let k = 0; k < 12; k++) {
+          const ca = (k / 12) * Math.PI * 2;
+          ctx.beginPath(); ctx.moveTo(Math.cos(ca) * z.r * 0.84, Math.sin(ca) * z.r * 0.84); ctx.lineTo(Math.cos(ca) * z.r * 0.94, Math.sin(ca) * z.r * 0.94); ctx.stroke();
+        }
+        ctx.restore();
+      } else if (z.kind === 'six_extremes') {
+        const sg = ctx.createRadialGradient(0, 0, 10, 0, 0, z.r);
+        sg.addColorStop(0, 'rgba(88,28,135,0.28)'); sg.addColorStop(0.7, 'rgba(225,29,72,0.14)'); sg.addColorStop(1, 'rgba(168,85,247,0)');
+        ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
+        ctx.save(); ctx.rotate(-state.time * 1.0);
+        ctx.strokeStyle = 'rgba(232,121,249,0.74)'; ctx.lineWidth = 1.7; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.94, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(244,63,94,0.48)'; ctx.lineWidth = 1.1;
+        for (let k = 0; k < 6; k++) {
+          const a1 = (k / 6) * Math.PI * 2, a2 = ((k + 2) / 6) * Math.PI * 2;
+          ctx.beginPath(); ctx.moveTo(Math.cos(a1) * z.r * 0.88, Math.sin(a1) * z.r * 0.88); ctx.lineTo(Math.cos(a2) * z.r * 0.88, Math.sin(a2) * z.r * 0.88); ctx.stroke();
+        }
+        ctx.restore();
       } else if (z.kind === 'blood_domain') {
         const bg = ctx.createRadialGradient(0, 0, 8, 0, 0, z.r);
         bg.addColorStop(0, 'rgba(136,19,55,0.22)'); bg.addColorStop(0.75, 'rgba(225,29,72,0.12)'); bg.addColorStop(1, 'rgba(225,29,72,0)');
@@ -13606,6 +14241,24 @@
     }
 
     // Ground Rings & Dash Previews beneath 2.5D Y-Sorted Entities
+    if ((p.huashenDomainTimer || 0) > 0) {
+      // 化神期【天地元氣領域】: Crisp Golden-Cyan Rotating Bagua Realm Ring (r = 195)
+      const hFade = Math.min(1, p.huashenDomainTimer / 0.45);
+      ctx.save(); ctx.translate(p.x, p.y); ctx.globalAlpha = hFade * 0.44;
+      const hg = ctx.createRadialGradient(0, 0, 26, 0, 0, 195);
+      hg.addColorStop(0, 'rgba(94,234,212,0.12)'); hg.addColorStop(0.75, 'rgba(250,204,21,0.10)'); hg.addColorStop(1, 'rgba(232,121,249,0)');
+      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, 195, 0, Math.PI * 2); ctx.fill();
+      ctx.rotate(state.time * 0.55);
+      ctx.strokeStyle = '#5eead4'; ctx.lineWidth = 2.0; ctx.beginPath(); ctx.arc(0, 0, 195, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.3; ctx.setLineDash([12, 8]);
+      ctx.beginPath(); ctx.arc(0, 0, 174, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      for (let k = 0; k < 8; k++) {
+        const ba = (k / 8) * Math.PI * 2;
+        ctx.strokeStyle = 'rgba(232,121,249,0.75)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(Math.cos(ba) * 176, Math.sin(ba) * 176); ctx.lineTo(Math.cos(ba) * 195, Math.sin(ba) * 195); ctx.stroke();
+      }
+      ctx.restore();
+    }
     if (autoHunt) {
       ctx.save(); ctx.translate(p.x, p.y + 13); ctx.scale(1, 0.5); ctx.rotate(state.time * 2.4);
       ctx.strokeStyle = 'rgba(52,211,153,0.78)'; ctx.lineWidth = 2.4; ctx.setLineDash([7, 5]);
@@ -14199,7 +14852,7 @@
   // ===== Mobile Zero-Scrollbar Pagination & Tab State =====
   const isMobUI = () => window.innerWidth < 640;
   const isShortMob = () => window.innerWidth < 640 && window.innerHeight < 700;
-  let stageModalTab = 'stages', trialRealmFilter = 2, trialMobPage = 0;
+  let stageModalTab = 'stages', stageSelectedDiff = 'normal', trialRealmFilter = 2, trialMobPage = 0;
   let stageMobPage = 0, bagMobTab = 'equipped', bagMobPage = 0;
   let treasureMobTab = 'owned', treasureMode = 'owned', treasureMobPage = 0;
   let alchemyMobPage = 0, pauseMobPage = 0, saveMobTab = 'quick';
@@ -14736,9 +15389,9 @@
     const mainSec = document.getElementById('stageMainSection');
     const trialSec = document.getElementById('stageTrialSection');
     const endlessSec = document.getElementById('stageEndlessSection');
-    const ownedTokCnt = TRIAL_TOKENS.filter(t => hasTrialToken(t.id)).length;
+    const ownedTokCnt = TRIAL_DUNGEONS.filter(tr => hasTrialToken(tr.tokenId)).length;
     const nxtBt = getNextBreakthroughStatus(ch);
-    const needTokAlert = !!(nxtBt && nxtBt.lvOk && !nxtBt.tokensOk);
+    const needTokAlert = !!(nxtBt && nxtBt.targetTier <= 4 && nxtBt.lvOk && !nxtBt.tokensOk);
     if (btnMain && btnTrial) {
       btnMain.className = `xian-btn ${stageModalTab === 'stages' ? 'xian-btn-jade' : ''} px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap`;
       btnTrial.className = `xian-btn ${stageModalTab === 'trials' ? 'xian-btn-gold' : ''} px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap`;
@@ -14762,6 +15415,67 @@
       return;
     }
 
+    const curDiff = STAGE_DIFFICULTIES[stageSelectedDiff] ? stageSelectedDiff : 'normal';
+    const dCfg = STAGE_DIFFICULTIES[curDiff];
+    const diffBar = document.getElementById('stageDiffBar');
+    if (diffBar) {
+      diffBar.innerHTML = '';
+      ['normal', 'mojie', 'shura'].forEach(dk => {
+        const dc = STAGE_DIFFICULTIES[dk];
+        const unl = isDifficultyUnlocked(dk);
+        const clrCnt = getClearedStagesForDiff(dk).length;
+        const active = curDiff === dk;
+        const b = document.createElement('button');
+        b.className = `rounded-xl border-2 px-2 py-1.5 text-center transition cursor-pointer flex items-center justify-center gap-1 sm:gap-1.5 font-black text-[11px] sm:text-xs ${active ? 'shadow-lg' : 'opacity-75 hover:opacity-100'}`;
+        b.style.borderColor = active ? dc.color : (unl ? '#475569' : '#334155');
+        b.style.background = active ? dc.bg : 'rgba(15,23,42,0.75)';
+        b.style.color = active ? dc.color : (unl ? '#e2e8f0' : '#64748b');
+        const sub = !unl ? (dk === 'mojie' ? '🔒破普通20' : '🔒破魔劫20') : `${clrCnt}/20`;
+        b.innerHTML = `<span>${dc.badge}</span><span class="font-mono text-[9.5px] sm:text-[10.5px] px-1 rounded bg-black/35">${sub}</span>`;
+        b.onclick = () => {
+          stageSelectedDiff = dk;
+          if (unl) { saveData.selectedDifficulty = dk; writeSave(false); }
+          const perP = isShortMob() ? 2 : 3;
+          const fIdx = Math.max(0, Math.min(STAGES.length - 1, getUnlockedStageForDiff(dk) - 1));
+          stageMobPage = Math.floor(fIdx / perP);
+          sfx.gem();
+          renderStageModal();
+        };
+        diffBar.appendChild(b);
+      });
+    }
+    const diffBanner = document.getElementById('stageDiffBanner');
+    if (diffBanner) {
+      if (curDiff === 'normal') {
+        const mojieUnl = isDifficultyUnlocked('mojie');
+        diffBanner.classList.remove('hidden');
+        diffBanner.style.borderColor = '#0f766e';
+        diffBanner.style.background = 'rgba(12,36,32,0.85)';
+        diffBanner.style.color = '#99f6e4';
+        diffBanner.innerHTML = mojieUnl
+          ? '🌿 <b>普通秘境</b>：凡人至元嬰 20 大主線秘境 · 已通關第 20 關，可切換至上方【🔥 魔劫】挑戰高階神裝與化神信物！'
+          : '🌿 <b>普通秘境</b>：依序挑戰 20 大主線秘境；通關第 20 關後將解鎖進階難度【🔥 魔劫】！';
+      } else if (curDiff === 'mojie') {
+        const unl = isDifficultyUnlocked('mojie');
+        diffBanner.classList.remove('hidden');
+        diffBanner.style.borderColor = '#ea580c';
+        diffBanner.style.background = 'rgba(45,18,8,0.90)';
+        diffBanner.style.color = '#fed7aa';
+        diffBanner.innerHTML = unl
+          ? '🔥 <b>魔劫難度（推薦元嬰期 Lv.100）</b>：首領／小王附帶 <b>1 項魔劫詞綴</b> · 掉落高階 <b>Lv.90-100 裝備</b>與二階魔核 · 第 10／20 關首通獲【🌌 化神破境信物】，通關第 20 關解鎖【☠️ 修羅】！'
+          : '🔒 <b>魔劫難度尚未解鎖</b>：須先通關【普通・第 20 秘境】方可開啟🔥 魔劫！';
+      } else {
+        const unl = isDifficultyUnlocked('shura');
+        diffBanner.classList.remove('hidden');
+        diffBanner.style.borderColor = '#e11d48';
+        diffBanner.style.background = 'rgba(43,10,24,0.92)';
+        diffBanner.style.color = '#fecdd3';
+        diffBanner.innerHTML = unl
+          ? '☠️ <b>修羅難度（推薦化神期 Lv.105-150）</b>：首領<b>雙詞綴＋半血提前暴走</b> · 必帶孔洞 <b>Lv.105-130 神裝</b>（有機緣直接帶 +1~+2 強化）與高階魔核 · 第 20 關首通獲永久至尊【☠️ 修羅滅世道印】！'
+          : '🔒 <b>修羅難度尚未解鎖</b>：須先通關【🔥 魔劫・第 20 秘境】方可開啟☠️ 修羅！';
+      }
+    }
+
     const cont = document.getElementById('stageListContainer'); cont.innerHTML = '';
     const perPage = isShortMob() ? 2 : 3;
     const totalPages = Math.max(1, Math.ceil(STAGES.length / perPage));
@@ -14773,7 +15487,9 @@
     if (rTabs) {
       rTabs.innerHTML = '';
       if (mob) {
-        const jumps = [['凡人(1-2)', 0], ['煉氣(3-6)', 2], ['築基(7-12)', 6], ['結丹(13-19)', 12], ['元嬰(20)', 19]];
+        const jumps = curDiff === 'normal'
+          ? [['凡人(1-2)', 0], ['煉氣(3-6)', 2], ['築基(7-12)', 6], ['結丹(13-19)', 12], ['元嬰(20)', 19]]
+          : [['1-4', 0], ['5-8', 4], ['9-12', 8], ['13-16', 12], ['17-20', 16]];
         const curStart = stageMobPage * perPage;
         jumps.forEach(([lbl, sIdx], ji) => {
           const nxtStart = ji < jumps.length - 1 ? jumps[ji + 1][1] : 20;
@@ -14787,17 +15503,19 @@
       }
     }
 
+    const clearedList = getClearedStagesForDiff(curDiff);
     const slice = mob ? STAGES.slice(stageMobPage * perPage, (stageMobPage + 1) * perPage) : STAGES;
     slice.forEach(stg => {
-      const lock = getStageLockState(stg, ch), clr = saveData.clearedStages.includes(stg.id);
+      const lock = getStageLockState(stg, ch, curDiff), clr = clearedList.includes(stg.id);
       const bossCore = CORE_MAP[`boss_${stg.id}`];
       const stageCores = [...stg.mobs.map(mk => CORE_MAP[mk]), bossCore].filter(Boolean);
       const hasMySectCore = !!(ch && ch.sectId && stageCores.some(mc => mc.sects && mc.sects.includes(ch.sectId)));
       const card = document.createElement('div');
-      const acc = (stg.theme && stg.theme.acc) || '#eab308';
-      const bgA = (stg.theme && stg.theme.a) || '#1c2636';
-      const bgB = (stg.theme && stg.theme.b) || '#121822';
-      card.className = `rounded-xl border-2 ${mob ? 'p-3 gap-2' : 'p-4 gap-2.5'} flex flex-col justify-between transition ${lock.ok ? 'border-[#8a703e]' : 'border-[#334155] opacity-60'}`;
+      const acc = curDiff === 'shura' ? '#f43f5e' : curDiff === 'mojie' ? '#fb923c' : ((stg.theme && stg.theme.acc) || '#eab308');
+      const bgA = curDiff === 'shura' ? '#2c0f1d' : curDiff === 'mojie' ? '#2c170d' : ((stg.theme && stg.theme.a) || '#1c2636');
+      const bgB = curDiff === 'shura' ? '#160914' : curDiff === 'mojie' ? '#170d0a' : ((stg.theme && stg.theme.b) || '#121822');
+      card.className = `rounded-xl border-2 ${mob ? 'p-3 gap-2' : 'p-4 gap-2.5'} flex flex-col justify-between transition ${lock.ok ? '' : 'border-[#334155] opacity-60'}`;
+      if (lock.ok) card.style.borderColor = curDiff === 'shura' ? '#be123c' : curDiff === 'mojie' ? '#c2410c' : '#8a703e';
       card.style.background = lock.ok
         ? `linear-gradient(145deg, ${bgA} 0%, ${bgB} 68%, #101620 100%)`
         : 'linear-gradient(145deg, #161c26 0%, #0f141c 100%)';
@@ -14806,10 +15524,21 @@
       const bossSlotTag = bossCore ? ` · ${SLOT_BADGE_MAP[bossCore.slot]}核` : '';
       const reqPill = lock.ok
         ? (lock.lvOk
-          ? `<span class="text-[10.5px] font-black px-2 py-0.5 rounded bg-black/40 text-[#5eead4] border border-[#0f766e]">推薦 Lv.${stg.recLv}</span>`
-          : `<span class="text-[10.5px] font-black px-2 py-0.5 rounded text-[#fdba74] border border-[#f97316]" style="background:rgba(67,20,7,0.9)">⚡ 越級 · 推薦 Lv.${stg.recLv}</span>`)
-        : `<span class="text-[10.5px] font-black px-2 py-0.5 rounded bg-black/40 text-[#94a3b8] border border-[#475569]">推薦 Lv.${stg.recLv}</span>`;
+          ? `<span class="text-[10.5px] font-black px-2 py-0.5 rounded bg-black/40 text-[#5eead4] border border-[#0f766e]">推薦 Lv.${lock.recLv}</span>`
+          : `<span class="text-[10.5px] font-black px-2 py-0.5 rounded text-[#fdba74] border border-[#f97316]" style="background:rgba(67,20,7,0.9)">⚡ 越級 · 推薦 Lv.${lock.recLv}</span>`)
+        : `<span class="text-[10.5px] font-black px-2 py-0.5 rounded bg-black/40 text-[#94a3b8] border border-[#475569]">推薦 Lv.${lock.recLv}</span>`;
+      const specialTokBadge = (curDiff === 'mojie' && stg.id === 10)
+        ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded border border-[#e879f9] text-[#f5d0fe]" style="background:rgba(88,28,135,0.85)">🌌 首通・空間玉簡${hasTrialToken('token_hs_1') ? '✓' : ''}</span>`
+        : (curDiff === 'mojie' && stg.id === 20)
+          ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded border border-[#fb923c] text-[#fde047]" style="background:rgba(124,45,18,0.9)">🔥 首通・化神本源丹${hasTrialToken('token_hs_2') ? '✓' : ''}</span>`
+          : (curDiff === 'shura' && stg.id === 20)
+            ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded border border-[#f43f5e] text-[#fecdd3]" style="background:rgba(136,19,55,0.9)">☠️ 首通・修羅道印${hasTrialToken('token_shura_20') ? '✓' : ''}</span>`
+            : '';
       const numStr = String(stg.id).padStart(2, '0');
+      const dispExp = curDiff === 'shura' ? Math.round((7800 + (stg.id - 1) * 360) * dCfg.expMult)
+        : curDiff === 'mojie' ? Math.round((4800 + (stg.id - 1) * 210) * dCfg.expMult)
+        : stg.mobExp;
+      const diffChip = curDiff !== 'normal' ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded border" style="border-color:${dCfg.color};color:${dCfg.color};background:${dCfg.bg}">${dCfg.short}</span>` : '';
       card.innerHTML = `
         <div class="space-y-2 min-w-0">
           <div class="flex items-start justify-between gap-2">
@@ -14818,8 +15547,10 @@
               <div class="min-w-0">
                 <div class="font-brush font-black text-sm sm:text-base text-[#fef3c7] truncate leading-tight">${stg.name}</div>
                 <div class="flex items-center gap-1.5 flex-wrap mt-1">
+                  ${diffChip}
                   <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40 border border-white/10 text-[#e2e8f0]">${stg.code}</span>
                   ${reqPill}
+                  ${specialTokBadge}
                   ${hasMySectCore ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded text-[#7dd3fc] border border-[#38bdf8]" style="background:rgba(12,45,72,0.9)">💠 本宗魔核</span>' : ''}
                 </div>
               </div>
@@ -14827,16 +15558,16 @@
             ${clr ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#16a34a] text-white shrink-0">✓ 已通關</span>' : ''}
           </div>
           <div class="rounded-lg bg-black/35 border border-white/10 px-2.5 py-2 space-y-1 text-[11px] sm:text-xs">
-            <div class="flex items-center justify-between gap-2"><span class="text-[#94a3b8] shrink-0">⚜️ 護法小王</span><span class="font-black text-[#e879f9] truncate">${stg.miniName}</span></div>
+            <div class="flex items-center justify-between gap-2"><span class="text-[#94a3b8] shrink-0">⚜️ 護法小王</span><span class="font-black text-[#e879f9] truncate">${stg.miniName}${curDiff !== 'normal' ? ` (${dCfg.affixCnt}詞綴)` : ''}</span></div>
             <div class="flex items-center justify-between gap-2"><span class="text-[#94a3b8] shrink-0">${bossTag}</span><span class="font-black text-[#fb923c] truncate">${stg.bossName}<span class="text-[#fde047] font-bold">${bossSlotTag}</span></span></div>
           </div>
         </div>
         <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-          <span class="text-[10.5px] sm:text-xs font-bold text-[#cbd5e1]">🌀 20 波試煉 · <b class="font-mono text-[#5eead4]">${stg.mobExp}</b> 修為</span>
-          <button class="xian-btn ${lock.ok ? (clr ? 'xian-btn-gold' : 'xian-btn-jade') : ''} px-3.5 sm:px-4 py-1.5 text-xs shrink-0" ${lock.ok ? '' : 'disabled'}>${lock.ok ? (clr ? '🔄 重遊秘境' : '⚔️ 踏入秘境') : lock.shortBtn}</button>
+          <span class="text-[10.5px] sm:text-xs font-bold text-[#cbd5e1]">🌀 20 波試煉 · <b class="font-mono text-[#5eead4]">${dispExp.toLocaleString()}</b> 修為</span>
+          <button class="xian-btn ${lock.ok ? (clr ? 'xian-btn-gold' : 'xian-btn-jade') : ''} px-3.5 sm:px-4 py-1.5 text-xs shrink-0" ${lock.ok ? '' : 'disabled'}>${lock.ok ? (clr ? '🔄 重遊秘境' : `⚔️ 踏入${curDiff !== 'normal' ? dCfg.name : '秘境'}`) : lock.shortBtn}</button>
         </div>
       `;
-      if (lock.ok) card.querySelector('button').onclick = () => enterStage(stg.id);
+      if (lock.ok) card.querySelector('button').onclick = () => enterStage(stg.id, curDiff);
       cont.appendChild(card);
     });
     renderMobPager(document.getElementById('stageMobPager'), stageMobPage, totalPages, (np) => { stageMobPage = np; renderStageModal(); });
@@ -14846,12 +15577,13 @@
     closeAllModals(false);
     activeModal = 'stages';
     stageModalTab = (initialTab === 'trials' || initialTab === 'endless') ? initialTab : 'stages';
+    if (!STAGE_DIFFICULTIES[stageSelectedDiff]) stageSelectedDiff = (saveData.selectedDifficulty && isDifficultyUnlocked(saveData.selectedDifficulty)) ? saveData.selectedDifficulty : 'normal';
     const curTier = (saveData.char && saveData.char.realmTier) || 0;
     trialRealmFilter = curTier >= 4 ? 4 : curTier === 3 ? 3 : 2;
     trialMobPage = 0;
-    // Auto-jump mobile page to the player's current frontier unlocked stage!
+    // Auto-jump mobile page to the player's current frontier unlocked stage in the selected difficulty!
     const perPage = isShortMob() ? 2 : 3;
-    const frontIdx = Math.max(0, Math.min(STAGES.length - 1, (saveData.unlockedStage || 1) - 1));
+    const frontIdx = Math.max(0, Math.min(STAGES.length - 1, getUnlockedStageForDiff(stageSelectedDiff) - 1));
     stageMobPage = Math.floor(frontIdx / perPage);
     renderStageModal();
     document.getElementById('stageOverlay').classList.remove('hidden');
@@ -14893,44 +15625,28 @@
       showZoneToast(`☄️ 已達強化上限 (+${MAX_ENHANCE_LV})`, `【${getItemDisplayName(item)}】已淬煉至極致！`);
       return false;
     }
+    const costIron = getEnhanceIronCost(curEnh);
     const haveIron = saveData.meteorIron || 0;
-    if (haveIron < 1) {
+    if (haveIron < costIron) {
       sfx.hurt();
-      showZoneToast('☄️ 天外隕鐵不足！', '強化裝備需消耗 1 塊【天外隕鐵】（擊殺秘境妖獸與首領有機緣掉落）！');
+      showZoneToast('☄️ 天外隕鐵不足！', `強化至 +${curEnh + 1} 需消耗 ${costIron} 塊【天外隕鐵】（擊殺秘境妖獸與首領有機緣掉落）！`);
       return false;
     }
-    const entries = [];
-    for (const [k, v] of Object.entries(item.baseStats || {})) {
-      if (typeof v === 'number' && v > 0) entries.push({ src: 'base', key: k, val: v });
-    }
-    (item.affixes || []).forEach((a, idx) => {
-      if (a && typeof a.val === 'number' && a.val > 0) entries.push({ src: 'affix', idx, key: a.key, val: a.val });
-    });
-    if (!entries.length) {
+    const boosted = applyOneEnhanceBoost(item);
+    if (!boosted) {
       sfx.hurt();
       showZoneToast('⚠️ 無法強化此裝備', '此裝備目前沒有可強化的數值詞綴！');
       return false;
     }
-    const pick = entries[Math.floor(Math.random() * entries.length)];
-    const isFlat = ['hpFlat', 'armor', 'regen'].includes(pick.key);
-    const oldVal = pick.val;
-    const newVal = isFlat
-      ? Math.max(oldVal + 1, Math.round(oldVal * 1.30))
-      : pick.key === 'regenPct'
-        ? Math.max(Math.round(oldVal * 1000) + 1, Math.round(oldVal * 1.30 * 1000)) / 1000
-        : Math.max(Math.round(oldVal * 100) + 1, Math.round(oldVal * 1.30 * 100)) / 100;
-    if (pick.src === 'base') item.baseStats[pick.key] = newVal;
-    else item.affixes[pick.idx].val = newVal;
-    saveData.meteorIron = haveIron - 1;
-    item.enhance = curEnh + 1;
+    saveData.meteorIron = haveIron - costIron;
     recordDailyProgress('crafts', 1, false);
     if (state) recalcStats();
     writeSave(true); sfx.breakthrough();
-    const def = AFFIX_POOL.find(a => a.key === pick.key);
-    const lbl = def ? def.label : (STAT_SHORT_LABELS[pick.key] || pick.key);
-    const oldTxt = def ? def.fmt(oldVal) : `+${oldVal}`;
-    const newTxt = def ? def.fmt(newVal) : `+${newVal}`;
-    showZoneToast(`☄️ 強化成功！【${getItemDisplayName(item)}】`, `${lbl} 隨機淬煉 +30%（${oldTxt} → ${newTxt}）`);
+    const def = AFFIX_POOL.find(a => a.key === boosted.key);
+    const lbl = def ? def.label : (STAT_SHORT_LABELS[boosted.key] || boosted.key);
+    const oldTxt = def ? def.fmt(boosted.oldVal) : `+${boosted.oldVal}`;
+    const newTxt = def ? def.fmt(boosted.newVal) : `+${boosted.newVal}`;
+    showZoneToast(`☄️ 強化成功！【${getItemDisplayName(item)}】`, `${lbl} 隨機淬煉 +30%（${oldTxt} → ${newTxt}，消耗 ${costIron} 隕鐵）`);
     renderBagModal(); updateHud(1);
     return true;
   }
@@ -15252,7 +15968,7 @@
     let bestItem = null;
     for (let i = 0; i < actual; i++) {
       const rar = rollLootRarity('gamble', 1, pLv);
-      const ilvl = rollDropItemLevel(pLv, 'mob');
+      const ilvl = rollDropItemLevel(pLv, 'gamble');
       const it = generateItem(ilvl, rar, null, null, { playerLv: pLv });
       rolled.push(it);
       counts[rar] = (counts[rar] || 0) + 1;
@@ -16563,11 +17279,12 @@
         const curEnh = curItem.enhance || 0;
         const enhBadge = curEnh > 0 ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#2c1408;border:1px solid #fb923c;color:#fed7aa">☄️ +${curEnh}/${MAX_ENHANCE_LV}</span>` : '';
         const haveIron = saveData.meteorIron || 0;
-        const canEnhNow = curEnh < MAX_ENHANCE_LV && haveIron >= 1;
+        const costIron = getEnhanceIronCost(curEnh);
+        const canEnhNow = curEnh < MAX_ENHANCE_LV && haveIron >= costIron;
         const enhanceBarHtml = `
           <div class="flex items-center justify-between gap-1.5 bg-black/30 rounded px-2 py-1 border" style="border-color:rgba(251,146,60,0.52)">
             <span class="text-[10px] font-bold text-[#fed7aa] truncate">☄️ 隕鐵強化 <b>+${curEnh}/${MAX_ENHANCE_LV}</b>${curEnh < MAX_ENHANCE_LV ? ' · 隨機1項+30%' : ' · 已圓滿'}</span>
-            <button id="btnInspEnhance" class="xian-btn ${canEnhNow ? 'xian-btn-gold' : ''} px-2 py-0.5 text-[10px] sm:text-[10.5px] shrink-0${curEnh < MAX_ENHANCE_LV && !canEnhNow ? ' opacity-60' : ''}" ${curEnh >= MAX_ENHANCE_LV ? 'disabled' : ''}>${curEnh >= MAX_ENHANCE_LV ? '已滿 +5' : `🔨 強化+${curEnh + 1} (1☄️)`}</button>
+            <button id="btnInspEnhance" class="xian-btn ${canEnhNow ? 'xian-btn-gold' : ''} px-2 py-0.5 text-[10px] sm:text-[10.5px] shrink-0${curEnh < MAX_ENHANCE_LV && !canEnhNow ? ' opacity-60' : ''}" ${curEnh >= MAX_ENHANCE_LV ? 'disabled' : ''}>${curEnh >= MAX_ENHANCE_LV ? `已滿 +${MAX_ENHANCE_LV}` : `🔨 強化+${curEnh + 1} (${costIron}☄️)`}</button>
           </div>`;
         const statBoxCls = mob ? 'bg-black/30 rounded p-1.5 grid grid-cols-2 gap-1 text-[10px]' : 'bg-black/30 rounded p-2 space-y-0.5 text-[11px]';
         const eqCur = !fromEquipped ? (saveData.equipped[targetEqSlot] || null) : null;
@@ -16778,12 +17495,28 @@
           if (b1) b1.onclick = () => openBreakthroughModal(nxtT);
           const b2 = tokBar.querySelector('#btnStatsOpenTrials');
           if (b2) b2.onclick = () => { closeAllModals(); openStageModal('trials'); };
-        } else if (curTier >= 4) {
+        } else if (curTier === 4) {
+          const req5 = getBreakthroughReqStatus(5, p);
+          const hsChips = req5.reqTokens.map(id => {
+            const tk = TRIAL_TOKEN_MAP[id], ok = hasTrialToken(id);
+            return `<span title="${tk.desc}" class="token-chip ${ok ? 'token-chip-owned' : 'token-chip-miss'}">${tk.icon}${mobS ? tk.short : tk.name}${ok ? '✓' : ''}</span>`;
+          }).join('');
           const yyTk = TRIAL_TOKEN_MAP.token_yy_1, hasYy = hasTrialToken('token_yy_1');
-          const goBtn = (!hasYy && scene === 'town') ? `<button id="btnStatsOpenTrials" class="xian-btn xian-btn-gold px-2 py-0.5 text-[10px] sm:text-xs shrink-0">🏯 昆吾塔</button>` : '';
-          tokBar.innerHTML = `<div class="flex items-center justify-between gap-1.5"><span class="font-black ${hasYy ? 'text-[#fde047]' : 'text-[#cbd5e1]'} truncate">${yyTk.icon} ${yyTk.name}：${hasYy ? '永久激活 (+15%全傷/氣血) ✓' : '通關元嬰終極副本可得 (+15%全傷/氣血)'}</span>${goBtn}</div>`;
-          const b2 = tokBar.querySelector('#btnStatsOpenTrials');
-          if (b2) b2.onclick = () => { closeAllModals(); openStageModal('trials'); };
+          const yyChip = `<span title="${yyTk.desc}" class="token-chip ${hasYy ? 'token-chip-owned' : 'token-chip-miss'}">${yyTk.icon}${mobS ? yyTk.short : '昆吾道印'}${hasYy ? '✓' : ''}</span>`;
+          const actBtn = req5.ok
+            ? `<button id="btnStatsBreakthrough" class="xian-btn xian-btn-gold px-2 py-0.5 text-[10px] sm:text-xs shrink-0">⚡ 突破化神</button>`
+            : (scene === 'town' ? `<button id="btnStatsOpenMojie" class="xian-btn xian-btn-jade px-2 py-0.5 text-[10px] sm:text-xs shrink-0">🔥 魔劫</button>` : '');
+          tokBar.innerHTML = `<div class="flex items-center justify-between gap-1.5"><div class="flex items-center gap-1 flex-wrap min-w-0"><span class="font-black text-[#f5d0fe] shrink-0">🌌 化神信物(${req5.ownedTokens.length}/${req5.reqTokens.length})</span>${hsChips}${yyChip}</div>${actBtn}</div>`;
+          const b1 = tokBar.querySelector('#btnStatsBreakthrough');
+          if (b1) b1.onclick = () => openBreakthroughModal(5);
+          const bM = tokBar.querySelector('#btnStatsOpenMojie');
+          if (bM) bM.onclick = () => { closeAllModals(); stageSelectedDiff = isDifficultyUnlocked('mojie') ? 'mojie' : 'normal'; openStageModal('stages'); };
+        } else if (curTier >= 5) {
+          const yyTk = TRIAL_TOKEN_MAP.token_yy_1, hasYy = hasTrialToken('token_yy_1');
+          const shTk = TRIAL_TOKEN_MAP.token_shura_20, hasSh = hasTrialToken('token_shura_20');
+          const c1 = `<span title="${yyTk.desc}" class="token-chip ${hasYy ? 'token-chip-owned' : 'token-chip-miss'}">${yyTk.icon}昆吾印${hasYy ? '+15%✓' : ''}</span>`;
+          const c2 = `<span title="${shTk.desc}" class="token-chip ${hasSh ? 'token-chip-owned' : 'token-chip-miss'}">${shTk.icon}修羅印${hasSh ? '+20%✓' : '(修羅20)'}</span>`;
+          tokBar.innerHTML = `<div class="flex items-center justify-between gap-1.5"><div class="flex items-center gap-1 flex-wrap min-w-0"><span class="font-black text-[#f5d0fe] shrink-0">🌌 化神至尊道印</span>${c1}${c2}</div></div>`;
         } else {
           tokBar.classList.add('hidden');
         }
@@ -16793,11 +17526,13 @@
     }
 
     const total = getTotalStatPoints(p.level, p.paragon || 0), unspent = getUnspentStatPoints(p), nextTen = (Math.floor(p.level / 10) + 1) * 10;
+    const curMaxLv = getMaxLevelForChar(p);
+    const attrCap = getMaxAttrPts(p);
     document.getElementById('statsCharTitle').textContent = `${sect ? sect.name + '・' : ''}${realm.name} Lv.${p.level}`;
     document.getElementById('statsUnspentVal').textContent = unspent;
     const mobUnsp = document.getElementById('statsUnspentMob'); if (mobUnsp) mobUnsp.textContent = unspent;
     document.getElementById('statsTotalVal').textContent = total;
-    document.getElementById('statsNextBonusHint').textContent = p.level >= MAX_LEVEL ? `👑 元嬰圓滿 (+${p.paragon || 0})` : `下個 +5：Lv.${nextTen}`;
+    document.getElementById('statsNextBonusHint').textContent = p.level >= curMaxLv ? `👑 ${realm.short}圓滿 (+${p.paragon || 0})` : `下個 +5：Lv.${nextTen}`;
     const hasSpent = getSpentStatPoints(p.attrs) > 0;
     const marrowPills = saveData.marrowPills || 0;
     const mvDesk = document.getElementById('statsMarrowVal'); if (mvDesk) mvDesk.textContent = marrowPills;
@@ -16817,18 +17552,18 @@
       : `<div class="mt-1 text-[#94a3b8]">💧 突破 <b>Lv.10 煉氣</b> 解鎖【${REALMS[1].perkName}】位階專屬特效！</div>`;
     document.getElementById('statsSectHint').innerHTML = (sect
       ? `<div>${sect.recAttr}</div><div class="mt-1 text-[#fde047]"><b>${sect.traitIcon} ${sect.traitName}：</b>${sect.traitDesc}</div>`
-      : `<div>💡 各項靈根上限 <b>${MAX_ATTR_PTS}</b> 點；洗髓重置需消耗 1 顆【💊 洗髓丹】（擊殺妖獸有機緣獲得）！</div>`) + activePerksHtml;
+      : `<div>💡 各項靈根上限 <b>${attrCap}</b> 點（化神期解鎖至 100）；洗髓重置需消耗 1 顆【💊 洗髓丹】！</div>`) + activePerksHtml;
 
     const arch = p.sectId ? SECT_ARCHETYPES[p.sectId] : null;
     const rows = document.getElementById('statsRowsList'); rows.innerHTML = '';
     ATTR_DEFS.forEach(a => {
-      const val = (p.attrs && p.attrs[a.id]) || 0, tens = Math.floor(val / 10), isCap = val >= MAX_ATTR_PTS;
+      const val = (p.attrs && p.attrs[a.id]) || 0, tens = Math.floor(val / 10), isCap = val >= attrCap;
       const isCore = !!(arch && arch.coreAttrs.includes(a.id));
       const row = document.createElement('div');
       row.className = `stat-row bg-[#141c28] border ${isCore ? 'border-[#eab308]' : 'border-[#475569]'} rounded-xl p-2.5 flex items-center justify-between gap-2`;
       row.innerHTML = `
         <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-black px-1.5 py-0.5 rounded text-white" style="background:${a.color}">${a.icon} ${a.code}</span><span class="font-mono font-black text-sm sm:text-base ${isCap ? 'text-[#fde047]' : 'text-[#5eead4]'}">${val}<span class="text-[10.5px] text-[#64748b] font-bold">/${MAX_ATTR_PTS}</span></span>${isCap ? '<span class="text-[9.5px] font-black px-1 py-0.5 rounded bg-[#854d0e] text-[#fef08a]">圓滿</span>' : ''}${isCore ? '<span class="text-[10px] font-black px-1 py-0.5 rounded bg-[#9a6816] text-[#fffbeb]">⭐<span class="hud-desktop-only">核心</span></span>' : ''}${tens > 0 ? `<span class="text-[10px] font-black px-1 py-0.5 rounded bg-[#422006] text-[#fde047] border border-[#ca8a04]">×${tens}</span>` : `<span class="text-[10px] text-[#64748b]">${val % 10}/10</span>`}<span class="hud-desktop-only text-[10px] text-[#94a3b8]">${a.sects}</span></div>
+          <div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-black px-1.5 py-0.5 rounded text-white" style="background:${a.color}">${a.icon} ${a.code}</span><span class="font-mono font-black text-sm sm:text-base ${isCap ? 'text-[#fde047]' : 'text-[#5eead4]'}">${val}<span class="text-[10.5px] text-[#64748b] font-bold">/${attrCap}</span></span>${isCap ? '<span class="text-[9.5px] font-black px-1 py-0.5 rounded bg-[#854d0e] text-[#fef08a]">圓滿</span>' : ''}${isCore ? '<span class="text-[10px] font-black px-1 py-0.5 rounded bg-[#9a6816] text-[#fffbeb]">⭐<span class="hud-desktop-only">核心</span></span>' : ''}${tens > 0 ? `<span class="text-[10px] font-black px-1 py-0.5 rounded bg-[#422006] text-[#fde047] border border-[#ca8a04]">×${tens}</span>` : `<span class="text-[10px] text-[#64748b]">${val % 10}/10</span>`}<span class="hud-desktop-only text-[10px] text-[#94a3b8]">${a.sects}</span></div>
           <div class="stat-row-per text-[11px] text-[#cbd5e1] mt-0.5">${a.perPt}</div>
           <div class="stat-row-ten text-[10px] text-[#f5d376]">⭐ ${a.tenBonus}</div>
         </div>
@@ -16864,7 +17599,7 @@
   function allocateAttr(id, amt) {
     const t = (scene === 'combat' && state) ? state.player : saveData.char;
     const cur = (t.attrs && t.attrs[id]) || 0;
-    const room = Math.max(0, MAX_ATTR_PTS - cur);
+    const room = Math.max(0, getMaxAttrPts(t) - cur);
     const add = Math.min(getUnspentStatPoints(t), amt, room); if (add <= 0) return;
     t.attrs[id] = cur + add;
     if (state) { recalcStats(); syncPlayerToSave(); } else { saveData.char.attrs = { ...t.attrs }; writeSave(); }
@@ -17071,6 +17806,8 @@
       realmTier: ch.realmTier || 0,
       sectId: ch.sectId || null,
       unlockedStage: saveData.unlockedStage || 1,
+      mojieCleared: Array.isArray(saveData.clearedStagesMojie) ? saveData.clearedStagesMojie.length : 0,
+      shuraCleared: Array.isArray(saveData.clearedStagesShura) ? saveData.clearedStagesShura.length : 0,
       bestEndlessWave: saveData.bestEndlessWave || 0,
       combatPower: computeCombatPower(ch),
       codexTreasures: cdx.trCnt,
@@ -17121,6 +17858,8 @@
           realmTier: Number(d.realmTier) || 0,
           sectId: d.sectId || null,
           unlockedStage: Number(d.unlockedStage) || 1,
+          mojieCleared: Number(d.mojieCleared) || 0,
+          shuraCleared: Number(d.shuraCleared) || 0,
           bestEndlessWave: Number(d.bestEndlessWave) || 0,
           combatPower: Number(d.combatPower) || 0,
           codexTotal: Number(d.codexTotal) || 0,
@@ -17212,12 +17951,22 @@
         const sec = row.sectId && SECTS[row.sectId] ? `${SECTS[row.sectId].icon}${SECTS[row.sectId].name.replace('黃楓・','')}` : '凡途修士';
         const el = document.createElement('div');
         el.className = `lb-row${row.uid === selfRow.uid ? ' lb-me' : ''}${rank === 1 ? ' lb-top1' : rank === 2 ? ' lb-top2' : rank === 3 ? ' lb-top3' : ''}`;
+        const diffTag = (row.shuraCleared || 0) >= 20
+          ? '<span class="text-[9px] font-black px-1 py-0.5 rounded bg-[#881337] text-[#fecdd3] border border-[#f43f5e] shrink-0">☠️修羅制霸</span>'
+          : (row.shuraCleared || 0) > 0
+            ? `<span class="text-[9px] font-black px-1 py-0.5 rounded bg-[#4c0519] text-[#fda4af] border border-[#e11d48] shrink-0">☠️修羅${row.shuraCleared}</span>`
+            : (row.mojieCleared || 0) >= 20
+              ? '<span class="text-[9px] font-black px-1 py-0.5 rounded bg-[#7c2d12] text-[#fde047] border border-[#fb923c] shrink-0">🔥魔劫制霸</span>'
+              : (row.mojieCleared || 0) > 0
+                ? `<span class="text-[9px] font-black px-1 py-0.5 rounded bg-[#431407] text-[#fed7aa] border border-[#ea580c] shrink-0">🔥魔劫${row.mojieCleared}</span>`
+                : '';
         el.innerHTML = `
           <div class="text-center font-mono font-black ${rank <= 3 ? 'text-base' : 'text-xs text-[#94a3b8]'}">${medal}</div>
           <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 flex-wrap">
               <span class="font-black text-xs sm:text-sm text-[#fef3c7] truncate">${escHtml(row.displayName)}</span>
               ${row.uid === selfRow.uid ? '<span class="text-[9px] font-black px-1 py-0.5 rounded bg-[#ca8a04] text-[#fffbeb] shrink-0">我</span>' : ''}
+              ${diffTag}
             </div>
             <div class="text-[10px] text-[#94a3b8] truncate">${sec} · ${r.short} Lv.${row.level || 1} · 戰力 ${(row.combatPower || 0).toLocaleString()}</div>
           </div>
@@ -17252,21 +18001,26 @@
     }
   }
 
-  function enterStage(stageId) {
+  function enterStage(stageId, diff = null) {
+    const curDiff = STAGE_DIFFICULTIES[diff] ? diff : (STAGE_DIFFICULTIES[stageSelectedDiff] ? stageSelectedDiff : 'normal');
     const targetStg = STAGES[stageId - 1] || STAGES[0];
-    const lock = getStageLockState(targetStg, saveData.char);
+    const lock = getStageLockState(targetStg, saveData.char, curDiff);
     if (!lock.ok) {
       sfx.hurt();
       showZoneToast('🔒 秘境禁制未解！', lock.reason);
       return false;
     }
+    stageSelectedDiff = curDiff;
+    saveData.selectedDifficulty = curDiff;
     closeAllModals(); sfx.init(); scene = 'combat'; activeModal = null;
-    state = createCombatState(stageId); recalcStats(); state.player.hp = state.player.maxHp;
+    state = createCombatState(stageId, null, false, curDiff); recalcStats(); state.player.hp = state.player.maxHp;
     ['townTopBanner','townSocialBar','townBottomBar','townNearbyHint'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     ['btnToggleMute','btnHudSave'].forEach(id => document.getElementById(id).classList.add('hud-combat-hide-mob'));
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
-    showZoneToast(`⚔️ ${state.stage.name}`, `推薦 Lv.${state.stage.recLv} · 20 波試煉開啟`);
+    const dCfg = STAGE_DIFFICULTIES[curDiff];
+    const titlePrefix = curDiff === 'normal' ? '⚔️ ' : `${dCfg.badge}・`;
+    showZoneToast(`${titlePrefix}${state.stage.name}`, `推薦 Lv.${lock.recLv} · 20 波試煉開啟${curDiff !== 'normal' ? ` · 首領附帶 ${dCfg.affixCnt} 項詞綴` : ''}`);
     return true;
   }
 
@@ -17327,7 +18081,7 @@
     const slice = mob ? entries.slice(pauseMobPage * perPage, (pauseMobPage + 1) * perPage) : entries;
     document.getElementById('pauseSkillsList').innerHTML = slice.map(([sid, lv]) => {
       const sk = SKILLS[sid], d = p.damageLog[sid] || 0, isTr = isSkillTransmuted(sid);
-      const trMeta = isTr ? (state.transmutedInfo || getSkillTransmuteMeta(sid)) : null;
+      const trMeta = isTr ? ((state.transmutedInfos && state.transmutedInfos[sid]) || getSkillTransmuteMeta(sid)) : null;
       const trBadge = isTr ? '<span class="transmute-pill">🌈質變</span>' : '';
       const rightTxt = sk.type === 'passive' ? (isTr ? '心法2×＋道韻' : '心法被動') : (d > 0 ? `傷害 ${d.toLocaleString()}` : (isTr ? '神通質變' : '傷害 0'));
       return `<div class="flex justify-between items-center gap-1 ${isTr ? 'bg-[#261438] border-[#fde047]' : 'bg-[#141c28] border-[#334155]'} border rounded px-2 py-1 sm:px-2.5 sm:py-1.5"><span class="inline-flex items-center gap-1 min-w-0 truncate"><b>${sk.icon} ${isTr ? trMeta.evoName : sk.name}</b> ${trBadge}${renderSkillDmgBadge(sk, true)} <span class="text-[#5eead4] font-mono">${isTr ? '✦Lv.7' : `Lv.${lv}`}</span></span><span class="font-mono text-[#94a3b8] shrink-0">${rightTxt}</span></div>`;
@@ -17377,11 +18131,21 @@
           : '破境巔峰試煉大獲全勝！')
         : `此副本需接近當前境界上限戰力（推薦 Lv.${tr.recLv}）方可克敵！本場修為、靈石與掉寶 100% 保留！`;
     } else {
-      document.getElementById('endHeadline').textContent = win ? `👑 ${stg.name} ${maxW}波通關！` : '💀 身受重傷・傳送符自動護主回城';
+      const curDiff = state.difficulty || 'normal';
+      const dCfg = STAGE_DIFFICULTIES[curDiff] || STAGE_DIFFICULTIES.normal;
+      const dPrefix = curDiff !== 'normal' ? `${dCfg.short} ` : '';
+      const tokAward = state.tokenAwardedThisRun && state.tokenAwardedThisRun.token;
+      document.getElementById('endHeadline').textContent = win ? `👑 ${dPrefix}${stg.name} ${maxW}波通關！` : `💀 ${dPrefix}身受重傷・傳送符護主回城`;
       document.getElementById('endSubline').textContent = win
-        ? (nxt
-          ? `已解鎖下一秘境【${nxt.name}】，可立即挑戰！若戰力不足隨時回前境刷裝備與魔核！`
-          : '恭喜制霸天南二十大修仙秘境！')
+        ? (tokAward
+          ? `首通永久獲得【${tokAward.icon} ${tokAward.name}】！${(nxtBt && nxtBt.ok) ? ` ⚡ 【${REALMS[nxtBt.targetTier].name}】破境條件已集齊！` : (curDiff === 'mojie' && stg.id === 20 ? ' 已解鎖最高難度【☠️ 修羅】！' : '')}`
+          : nxt
+            ? `已解鎖下一${dPrefix}秘境【${nxt.name}】，可立即挑戰！`
+            : curDiff === 'normal'
+              ? '恭喜制霸普通二十大秘境！已解鎖進階難度【🔥 魔劫】！'
+              : curDiff === 'mojie'
+                ? '恭喜制霸🔥 魔劫二十大秘境！已解鎖最高難度【☠️ 修羅】！'
+                : '恭喜制霸☠️ 修羅二十大秘境・登峰造極！')
         : '本場靈石、裝備、魔核與永久修為皆 100% 保留！可回前面秘境刷裝備與魔核強化戰力！';
     }
     const waveSummaryTxt = isEnd ? `第${state.endlessClearedWave || 0}層·最高${saveData.bestEndlessWave || 0}層` : `第${state.wave}/${maxW}波·Lv.${p.runLevel}`;
@@ -17417,7 +18181,7 @@
     };
     const barCap = isShortMob() ? 3 : (mob ? 4 : 6);
     const sorted = Object.entries(p.damageLog).sort((a, b) => b[1] - a[1]).slice(0, barCap), maxD = sorted.length ? sorted[0][1] : 1;
-    document.getElementById('endDamageBars').innerHTML = sorted.map(([sid, dmg]) => { const sk = SKILLS[sid] || specialLabels[sid] || { icon:'⚡', name:'法寶特效', color:'#f59e0b' }; const isTr = isSkillTransmuted(sid); const trTag = isTr ? ' <span class="transmute-pill">🌈質變</span>' : ''; const tagHtml = SKILLS[sid] ? ` ${renderSkillDmgBadge(SKILLS[sid], true)}` : ''; return `<div class="text-[11px] sm:text-xs"><div class="flex justify-between items-center font-bold mb-0.5"><span class="inline-flex items-center gap-1">${sk.icon} ${isTr ? (state.transmutedInfo ? state.transmutedInfo.evoName : sk.name) : sk.name}${trTag}${tagHtml}</span><span class="font-mono">${dmg.toLocaleString()}</span></div><div class="bar-track h-1.5 sm:h-2 w-full"><div style="width:${Math.max(4, Math.round((dmg/maxD)*100))}%;background:${sk.color}" class="h-full"></div></div></div>`; }).join('');
+    document.getElementById('endDamageBars').innerHTML = sorted.map(([sid, dmg]) => { const sk = SKILLS[sid] || specialLabels[sid] || { icon:'⚡', name:'法寶特效', color:'#f59e0b' }; const isTr = isSkillTransmuted(sid); const trMeta = isTr ? ((state.transmutedInfos && state.transmutedInfos[sid]) || getSkillTransmuteMeta(sid)) : null; const trTag = isTr ? ' <span class="transmute-pill">🌈質變</span>' : ''; const tagHtml = SKILLS[sid] ? ` ${renderSkillDmgBadge(SKILLS[sid], true)}` : ''; return `<div class="text-[11px] sm:text-xs"><div class="flex justify-between items-center font-bold mb-0.5"><span class="inline-flex items-center gap-1">${sk.icon} ${isTr ? trMeta.evoName : sk.name}${trTag}${tagHtml}</span><span class="font-mono">${dmg.toLocaleString()}</span></div><div class="bar-track h-1.5 sm:h-2 w-full"><div style="width:${Math.max(4, Math.round((dmg/maxD)*100))}%;background:${sk.color}" class="h-full"></div></div></div>`; }).join('');
     const row = document.getElementById('endActionRow'); row.innerHTML = '';
     row.className = mob ? 'grid grid-cols-2 gap-1.5 pt-0.5' : 'flex flex-col sm:flex-row gap-2.5 pt-1';
     if (isEnd) {
@@ -17454,14 +18218,21 @@
       br.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterTrial(tr.trialId); };
       row.appendChild(br);
     } else {
-      if (win && nxt) {
+      const curDiff = state.difficulty || 'normal';
+      if (win && nxtBt && nxtBt.ok && nxtBt.targetTier === 5) {
+        const bBt = document.createElement('button');
+        bBt.className = `xian-btn xian-btn-gold ${mob ? 'col-span-full py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`;
+        bBt.textContent = '🌌 立即突破【化神期】！';
+        bBt.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); openBreakthroughModal(5); };
+        row.appendChild(bBt);
+      } else if (win && nxt) {
         const b = document.createElement('button');
         b.className = `xian-btn xian-btn-jade ${mob ? 'col-span-full py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`;
         b.textContent = `➡️ 挑戰下一秘境：${nxt.name}`;
-        b.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterStage(nxt.id); };
+        b.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterStage(nxt.id, curDiff); };
         row.appendChild(b);
       }
-      const br = document.createElement('button'); br.className = `xian-btn xian-btn-gold ${mob ? 'py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`; br.textContent = win ? `🔄 回刷裝／魔核` : `🔄 再次挑戰`; br.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterStage(stg.id); }; row.appendChild(br);
+      const br = document.createElement('button'); br.className = `xian-btn xian-btn-gold ${mob ? 'py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`; br.textContent = win ? `🔄 回刷裝／魔核` : `🔄 再次挑戰`; br.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterStage(stg.id, curDiff); }; row.appendChild(br);
     }
     const bt = document.createElement('button'); bt.className = `xian-btn ${mob ? 'py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`; bt.textContent = '🏯 回坊市鑑定'; bt.onclick = () => enterTown(); row.appendChild(bt);
     document.getElementById('endOverlay').classList.remove('hidden');
@@ -17482,7 +18253,7 @@
       const sk = SKILLS[sid];
       const dInfo = getSkillDmgInfo(sk);
       const isTr = isSkillTransmuted(sid);
-      const trMeta = isTr ? (state.transmutedInfo || getSkillTransmuteMeta(sid)) : null;
+      const trMeta = isTr ? ((state.transmutedInfos && state.transmutedInfos[sid]) || getSkillTransmuteMeta(sid)) : null;
       const s = document.createElement('div'); s.className = `hotbar-slot${isTr ? ' transmuted' : ''}`;
       s.title = isTr
         ? `🌈【質變覺醒】${trMeta.evoName} Lv.${lv} — ${trMeta.summary}`
@@ -17500,10 +18271,12 @@
     }
     const strip = document.getElementById('hudSetStrip');
     const chips = [];
-    if (state.transmutedSkillId && SKILLS[state.transmutedSkillId]) {
-      const tsk = SKILLS[state.transmutedSkillId];
-      const tmInfo = state.transmutedInfo || getSkillTransmuteMeta(state.transmutedSkillId);
-      chips.push(`<span class="text-[11px] font-black px-2 py-0.5 rounded border border-[#fde047] text-[#fef08a]" style="background:linear-gradient(90deg,rgba(88,28,135,0.92),rgba(146,64,14,0.9))">🌈 質變：${tsk.icon}${tmInfo.evoName}</span>`);
+    for (const trSid of getTransmutedSkillIds()) {
+      if (SKILLS[trSid]) {
+        const tsk = SKILLS[trSid];
+        const tmInfo = (state.transmutedInfos && state.transmutedInfos[trSid]) || getSkillTransmuteMeta(trSid);
+        chips.push(`<span class="text-[11px] font-black px-2 py-0.5 rounded border border-[#fde047] text-[#fef08a]" style="background:linear-gradient(90deg,rgba(88,28,135,0.92),rgba(146,64,14,0.9))">🌈 質變：${tsk.icon}${tmInfo.evoName}</span>`);
+      }
     }
     if (passives.length > 0) {
       const sumLv = passives.reduce((a, [, lv]) => a + lv, 0);
@@ -17536,7 +18309,7 @@
 
     document.getElementById('hudHpBar').style.width = `${Math.max(0, Math.min(100, (pObj.hp / pObj.maxHp) * 100))}%`;
     document.getElementById('hudHpText').textContent = `${Math.ceil(pObj.hp).toLocaleString()} / ${pObj.maxHp.toLocaleString()}`;
-    const isMax = pObj.level >= MAX_LEVEL;
+    const isMax = pObj.level >= getMaxLevelForChar(pObj);
     const ep = Math.min(100, (pObj.exp / Math.max(1, pObj.expToNext)) * 100);
     document.getElementById('hudExpBar').style.width = `${ep}%`;
     document.getElementById('hudExpText').textContent = isMax ? `悟道+${pObj.paragon || 0} (${Math.floor(ep)}%)` : `修為 ${Math.floor(ep)}%`;
@@ -17555,8 +18328,12 @@
       const r4 = getBreakthroughReqStatus(4, pObj);
       if (r4.ok) { g.textContent = '⚡ 點擊突破元嬰！'; g.classList.add('bt-ready-pill'); }
       else g.textContent = `→ 元嬰 Lv.100·信物${r4.ownedTokens.length}/2`;
+    } else if (pObj.realmTier === 4) {
+      const r5 = getBreakthroughReqStatus(5, pObj);
+      if (r5.ok) { g.textContent = '⚡ 點擊突破化神！'; g.classList.add('bt-ready-pill'); }
+      else g.textContent = `→ 化神・魔劫信物${r5.ownedTokens.length}/2`;
     } else {
-      g.textContent = hasTrialToken('token_yy_1') ? '👑 昆吾化神印(+15%)' : '👑 元嬰·昆吾塔';
+      g.textContent = hasTrialToken('token_shura_20') ? '☠️ 修羅滅世道印(+20%)' : '🌌 化神・Lv.150 修羅';
     }
 
     const unsp = getUnspentStatPoints(pObj), unid = saveData.bag.filter(x => !x.identified).length;
@@ -17638,9 +18415,11 @@
         goalEl.style.background = '#0f766e';
       }
     }
+    const curDiffHud = state.difficulty || 'normal';
+    const dPreHud = curDiffHud === 'shura' ? '☠️修羅 · ' : curDiffHud === 'mojie' ? '🔥魔劫 · ' : '';
     document.getElementById('hudZone').textContent = state.isEndless
       ? `🗼 無盡塔 · ${state.stage.name}`
-      : (state.isTrial ? `🏯 ${state.trial.name}` : state.stage.name);
+      : (state.isTrial ? `🏯 ${state.trial.name}` : `${dPreHud}${state.stage.name}`);
     // Active Event & Event Buffs Compact HUD Strip
     const evStrip = document.getElementById('hudEventStrip');
     if (evStrip) {
@@ -17686,9 +18465,12 @@
     const tracked = boss || nem;
     if (tracked) {
       bh.classList.remove('hidden');
+      const afTag = (tracked.affixes && tracked.affixes.length)
+        ? ` [${tracked.affixes.map(id => MOJIE_AFFIX_MAP[id] ? `${MOJIE_AFFIX_MAP[id].icon}${MOJIE_AFFIX_MAP[id].name}` : id).join('·')}]`
+        : '';
       document.getElementById('bossName').textContent = boss
-        ? `${boss.enraged ? '🔥暴走・' : ''}${boss.isHuman ? '⚔️' : '👹'} ${boss.name}`
-        : `🩸 伏殺強敵・${nem.name}`;
+        ? `${boss.enraged ? '🔥暴走・' : ''}${boss.isHuman ? '⚔️' : '👹'} ${boss.name}${afTag}`
+        : `🩸 伏殺強敵・${nem.name}${afTag}`;
       document.getElementById('bossHpText').textContent = `${fmtHp(tracked.hp)} / ${fmtHp(tracked.maxHp)}`;
       document.getElementById('bossHpBar').style.width = `${Math.max(0,(tracked.hp/tracked.maxHp)*100)}%`;
     } else bh.classList.add('hidden');
@@ -17774,6 +18556,12 @@
     const ch = (scene === 'combat' && state) ? state.player : saveData.char;
     const nxtBt = getNextBreakthroughStatus(ch);
     if (nxtBt && nxtBt.ok) { sfx.init(); openBreakthroughModal(nxtBt.targetTier); return; }
+    if (scene === 'town' && (ch.realmTier || 0) === 4) {
+      sfx.init();
+      stageSelectedDiff = isDifficultyUnlocked('mojie') ? 'mojie' : 'normal';
+      openStageModal('stages');
+      return;
+    }
     if (scene === 'town' && (ch.realmTier || 0) >= 2) { sfx.init(); openStageModal('trials'); }
   };
   ['btnCloseStages','btnCloseBag','btnCloseTreasure','btnCloseStats','btnCloseAlchemy','btnCloseSave','btnCloseCore','btnClosePet','btnCloseDaily','btnCloseLb','btnResume'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = closeAllModals; });
