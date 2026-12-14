@@ -2494,6 +2494,12 @@
     legendary: { id:'legendary', name:'上古暗金', color:'#fb923c', css:'rar-legendary', affixMin:4, affixMax:4, mult:1.95, needId:true,  idBase:210, sellBase:280, beam:'#f97316' },
     set:       { id:'set',       name:'仙門套裝', color:'#4ade80', css:'rar-set',       affixMin:4, affixMax:4, mult:1.85, needId:true,  idBase:240, sellBase:320, beam:'#22c55e' },
   };
+  function getItemRarityLabel(it) {
+    if (!it) return '';
+    if (it.rarity === 'legendary' && !it.pre30 && it.legPower) return '真＊暗金';
+    const rd = RARITIES[it.rarity];
+    return rd ? rd.name : '';
+  }
 
   // Option 2: Stage-Scaled Rarity Weights (Gamble high-rarity odds cut another -50%!)
   const LOOT_RARITY_TABLES = {
@@ -2665,11 +2671,23 @@
   };
 
   const LEGENDARY_POWERS = [
-    { id:'leg_thunder', name:'天雷引', desc:'暴擊時 22% 機率降落額外天雷轟擊周圍敵群' },
-    { id:'leg_leech',   name:'嗜血靈紋', desc:'斬殺妖獸時 25% 機率回復 3% 最大氣血' },
-    { id:'leg_execute', name:'破嬰殺機', desc:'對氣血低於 30% 的妖王造成額外 +35% 斬殺傷害' },
-    { id:'leg_nova',    name:'玄光反震', desc:'受到傷害時釋放金色靈波擊退並重創周圍妖獸' },
-    { id:'leg_dash',    name:'縮地秘紋', desc:'縮地衝刺冷卻縮短 35%，閃避更加從容' },
+    // 5 Classic Powers (preserved for full save compatibility)
+    { id:'leg_thunder',     name:'天雷引',   desc:'暴擊時 22% 機率降落額外天雷轟擊周圍敵群' },
+    { id:'leg_leech',       name:'嗜血靈紋', desc:'斬殺妖獸時 25% 機率回復 3% 最大氣血' },
+    { id:'leg_execute',     name:'破嬰殺機', desc:'對氣血低於 30% 的妖王造成額外 +35% 斬殺傷害' },
+    { id:'leg_nova',        name:'玄光反震', desc:'受到傷害時釋放金色靈波擊退並重創周圍妖獸' },
+    { id:'leg_dash',        name:'縮地秘紋', desc:'縮地衝刺冷卻縮短 35%，閃避更加從容' },
+    // +10 Expanded 真＊暗金 Powers
+    { id:'leg_sunder',      name:'破甲碎靈', desc:'命中首領或小王時施加 4 秒碎甲，降低目標防禦 25%' },
+    { id:'leg_cd_crit',     name:'流光減息', desc:'神通暴擊時使全部主動神通剩餘冷卻縮短 0.35 秒（冷卻 1.5 秒）' },
+    { id:'leg_frenzy',      name:'連斬戰意', desc:'斬殺妖獸疊加 +2% 全神通傷與 +1% 移速，持續 6 秒（最高 15 層）' },
+    { id:'leg_shield',      name:'玄天靈盾', desc:'每 14 秒自動凝聚等同 18% 最大氣血的護體靈盾，優先吸收傷害' },
+    { id:'leg_counter',     name:'幻影反斬', desc:'成功閃避時朝最近敵人斬出 3 道靈芒劍氣並回血 2%（冷卻 1.2 秒）' },
+    { id:'leg_frost',       name:'玄冰蝕骨', desc:'命中 18% 機率寒霜緩速 35%（2.5 秒），對緩速／冰凍目標增傷 +16%' },
+    { id:'leg_burn',        name:'焚天業火', desc:'命中附加 3 秒業火灼燒，目標死亡時引爆擴散至周遭敵群' },
+    { id:'leg_firststrike', name:'先發制人', desc:'對氣血高於 75% 的敵人造成額外 +28% 爆發傷害' },
+    { id:'leg_aegis_low',   name:'涅槃護心', desc:'受擊跌破 35% 氣血時觸發 3 秒金身：減傷 +45% 且每秒回血 6%（冷卻 22 秒）' },
+    { id:'leg_greed',       name:'聚寶靈眸', desc:'斬殺小王／強敵／大王額外 +35% 靈石；場上有掉寶時移速 +12%' },
   ];
 
   // 90 Pre-30 Universal Legendaries (15 per slot x 6 slots — Physical, Magic & Hybrid; usable before Lv.30 with NO sect!)
@@ -2797,69 +2815,69 @@
     ],
   };
 
-  // +20 New Universal Legendaries (無門派通用暗金 20 件 — 全期可穿：30等前 1.72x、30等後 1.95x 並附帶暗金特效!)
+  // +20 New Universal Legendaries (無門派通用「真＊暗金」20 件 — 全期可穿：30等前 1.72x、30等後 1.95x 並附帶 15 大擴充特效!)
   const UNIVERSAL_LEGENDARIES_20 = [
     // Weapon (4)
-    { slot:'weapon', name:'混元破天玄鐵棍', icon:'🪄', kind:'phys',   bk:'meleePct',  bv:0.07, power:'leg_execute', tag:'破嶽沉鋒' },
-    { slot:'weapon', name:'星辰追魂落日弓', icon:'🏹', kind:'phys',   bk:'rangedPct', bv:0.07, power:'leg_thunder', tag:'貫日連珠' },
-    { slot:'weapon', name:'太虛陰陽兩儀鏡', icon:'🪞', kind:'magic',  bk:'magicPct',  bv:0.07, power:'leg_nova',    tag:'陰陽映法' },
-    { slot:'weapon', name:'鴻蒙無相混沌劍', icon:'⚔️', kind:'hybrid', bk:'atkPct',    bv:0.07, power:'leg_thunder', tag:'萬法同源' },
+    { slot:'weapon', name:'混元破天玄鐵棍', icon:'🪄', kind:'phys',   bk:'meleePct',  bv:0.07, power:'leg_sunder',      tag:'破嶽沉鋒' },
+    { slot:'weapon', name:'星辰追魂落日弓', icon:'🏹', kind:'phys',   bk:'rangedPct', bv:0.07, power:'leg_firststrike', tag:'貫日連珠' },
+    { slot:'weapon', name:'太虛陰陽兩儀鏡', icon:'🪞', kind:'magic',  bk:'magicPct',  bv:0.07, power:'leg_frost',       tag:'陰陽映法' },
+    { slot:'weapon', name:'鴻蒙無相混沌劍', icon:'⚔️', kind:'hybrid', bk:'atkPct',    bv:0.07, power:'leg_thunder',     tag:'萬法同源' },
     // Armor (4)
-    { slot:'armor',  name:'玄黃厚土金剛鎧', icon:'🛡️', kind:'phys',   bk:'dmgReduce', bv:0.04, power:'leg_nova',    tag:'不動如山' },
-    { slot:'armor',  name:'太古真龍逆鱗甲', icon:'🛡️', kind:'phys',   bk:'hpPct',     bv:0.07, power:'leg_leech',   tag:'龍血護體' },
-    { slot:'armor',  name:'九天星河織錦袍', icon:'👘', kind:'magic',  bk:'cdr',       bv:0.04, power:'leg_nova',    tag:'星輝引氣' },
-    { slot:'armor',  name:'青帝長生萬木衣', icon:'👘', kind:'hybrid', bk:'regenPct',  bv:0.008,power:'leg_leech',   tag:'生生不息' },
+    { slot:'armor',  name:'玄黃厚土金剛鎧', icon:'🛡️', kind:'phys',   bk:'dmgReduce', bv:0.04, power:'leg_shield',      tag:'不動如山' },
+    { slot:'armor',  name:'太古真龍逆鱗甲', icon:'🛡️', kind:'phys',   bk:'hpPct',     bv:0.07, power:'leg_nova',        tag:'龍血護體' },
+    { slot:'armor',  name:'九天星河織錦袍', icon:'👘', kind:'magic',  bk:'cdr',       bv:0.04, power:'leg_cd_crit',     tag:'星輝引氣' },
+    { slot:'armor',  name:'青帝長生萬木衣', icon:'👘', kind:'hybrid', bk:'regenPct',  bv:0.008,power:'leg_aegis_low',   tag:'生生不息' },
     // Helm (3)
-    { slot:'helm',   name:'破虛天眼玄金冠', icon:'👑', kind:'phys',   bk:'critRate',  bv:0.04, power:'leg_execute', tag:'洞微必殺' },
-    { slot:'helm',   name:'紫府元神通明冠', icon:'👑', kind:'magic',  bk:'aoePct',    bv:0.07, power:'leg_thunder', tag:'神識覆域' },
-    { slot:'helm',   name:'混元無極太清冠', icon:'👑', kind:'hybrid', bk:'cdr',       bv:0.04, power:'leg_dash',    tag:'靈台澄明' },
+    { slot:'helm',   name:'破虛天眼玄金冠', icon:'👑', kind:'phys',   bk:'critRate',  bv:0.04, power:'leg_execute',     tag:'洞微必殺' },
+    { slot:'helm',   name:'紫府元神通明冠', icon:'👑', kind:'magic',  bk:'aoePct',    bv:0.07, power:'leg_burn',        tag:'神識覆域' },
+    { slot:'helm',   name:'混元無極太清冠', icon:'👑', kind:'hybrid', bk:'cdr',       bv:0.04, power:'leg_cd_crit',     tag:'靈台澄明' },
     // Boots (3)
-    { slot:'boots',  name:'縮地成寸風雷靴', icon:'🥾', kind:'phys',   bk:'speedPct',  bv:0.05, power:'leg_dash',    tag:'一步百丈' },
-    { slot:'boots',  name:'太陰踏月流雲履', icon:'🥾', kind:'magic',  bk:'dodge',     bv:0.04, power:'leg_dash',    tag:'踏月無痕' },
-    { slot:'boots',  name:'鯤鵬御風凌虛靴', icon:'🥾', kind:'hybrid', bk:'speedPct',  bv:0.05, power:'leg_nova',    tag:'御風扶搖' },
+    { slot:'boots',  name:'縮地成寸風雷靴', icon:'🥾', kind:'phys',   bk:'speedPct',  bv:0.05, power:'leg_dash',        tag:'一步百丈' },
+    { slot:'boots',  name:'太陰踏月流雲履', icon:'🥾', kind:'magic',  bk:'dodge',     bv:0.04, power:'leg_counter',     tag:'踏月無痕' },
+    { slot:'boots',  name:'鯤鵬御風凌虛靴', icon:'🥾', kind:'hybrid', bk:'speedPct',  bv:0.05, power:'leg_frenzy',      tag:'御風扶搖' },
     // Ring (3)
-    { slot:'ring',   name:'碎星裂空玄金戒', icon:'💍', kind:'phys',   bk:'critMult',  bv:0.12, power:'leg_execute', tag:'裂空碎星' },
-    { slot:'ring',   name:'天樞聚靈星辰戒', icon:'💍', kind:'magic',  bk:'magicPct',  bv:0.07, power:'leg_thunder', tag:'星樞增法' },
-    { slot:'ring',   name:'乾坤納海造化戒', icon:'💍', kind:'hybrid', bk:'dropPct',   bv:0.09, power:'leg_leech',   tag:'造化納寶' },
+    { slot:'ring',   name:'碎星裂空玄金戒', icon:'💍', kind:'phys',   bk:'critMult',  bv:0.12, power:'leg_firststrike', tag:'裂空碎星' },
+    { slot:'ring',   name:'天樞聚靈星辰戒', icon:'💍', kind:'magic',  bk:'magicPct',  bv:0.07, power:'leg_frost',       tag:'星樞增法' },
+    { slot:'ring',   name:'乾坤納海造化戒', icon:'💍', kind:'hybrid', bk:'dropPct',   bv:0.09, power:'leg_greed',       tag:'造化納寶' },
     // Amulet (3)
-    { slot:'amulet', name:'鎮嶽斬妖破軍珮', icon:'🧿', kind:'phys',   bk:'bossPct',   bv:0.08, power:'leg_execute', tag:'斬妖破陣' },
-    { slot:'amulet', name:'太初清虛道心玉', icon:'🧿', kind:'magic',  bk:'cdr',       bv:0.04, power:'leg_nova',    tag:'道心通透' },
-    { slot:'amulet', name:'先天鴻蒙氣運珮', icon:'🧿', kind:'hybrid', bk:'atkPct',    bv:0.06, power:'leg_thunder', tag:'鴻蒙庇佑' },
+    { slot:'amulet', name:'鎮嶽斬妖破軍珮', icon:'🧿', kind:'phys',   bk:'bossPct',   bv:0.08, power:'leg_sunder',      tag:'斬妖破陣' },
+    { slot:'amulet', name:'太初清虛道心玉', icon:'🧿', kind:'magic',  bk:'cdr',       bv:0.04, power:'leg_shield',      tag:'道心通透' },
+    { slot:'amulet', name:'先天鴻蒙氣運珮', icon:'🧿', kind:'hybrid', bk:'atkPct',    bv:0.06, power:'leg_greed',       tag:'鴻蒙庇佑' },
   ];
   // Fold the 20 new universal items into PRE30_LEGENDARIES as well (90 -> 110 pre-30 varieties!)
   for (const _ul of UNIVERSAL_LEGENDARIES_20) {
     if (PRE30_LEGENDARIES[_ul.slot]) PRE30_LEGENDARIES[_ul.slot].push(_ul);
   }
 
-  // +20 New Named Sect-Specific Endgame Legendaries (有門派專屬具名暗金 20 件 — 涵蓋七大門派，依既有 1.95x 強度設定!)
+  // +20 New Named Sect-Specific Endgame Legendaries (有門派專屬「真＊暗金」20 件 — 涵蓋七大門派與 15 大特效!)
   const SECT_LEGENDARIES = [
     // 青元劍宗 (3)
-    { sect:'sword',    slot:'weapon', name:'青竹蜂雲神鋒',     icon:'🗡️', bk:'rangedPct', bv:0.07, power:'leg_thunder', tag:'辟邪劍鳴' },
-    { sect:'sword',    slot:'ring',   name:'金雷竹劍心戒',     icon:'💍', bk:'critRate',  bv:0.04, power:'leg_execute', tag:'一劍封喉' },
-    { sect:'sword',    slot:'boots',  name:'大庚劍影雲履',     icon:'🥾', bk:'speedPct',  bv:0.05, power:'leg_dash',    tag:'御劍追星' },
+    { sect:'sword',    slot:'weapon', name:'青竹蜂雲神鋒',     icon:'🗡️', bk:'rangedPct', bv:0.07, power:'leg_thunder',     tag:'辟邪劍鳴' },
+    { sect:'sword',    slot:'ring',   name:'金雷竹劍心戒',     icon:'💍', bk:'critRate',  bv:0.04, power:'leg_cd_crit',     tag:'一劍封喉' },
+    { sect:'sword',    slot:'boots',  name:'大庚劍影雲履',     icon:'🥾', bk:'speedPct',  bv:0.05, power:'leg_firststrike', tag:'御劍追星' },
     // 血焰刀門 (3)
-    { sect:'blade',    slot:'weapon', name:'修羅血海斬神刀',   icon:'🔪', bk:'meleePct',  bv:0.08, power:'leg_leech',   tag:'飲血狂斬' },
-    { sect:'blade',    slot:'armor',  name:'赤焰焚天戰神甲',   icon:'🛡️', bk:'hpPct',     bv:0.07, power:'leg_nova',    tag:'血鎧震嶽' },
-    { sect:'blade',    slot:'amulet', name:'天煞斷嶽血魂珮',   icon:'🧿', bk:'critMult',  bv:0.12, power:'leg_execute', tag:'絕命斬王' },
+    { sect:'blade',    slot:'weapon', name:'修羅血海斬神刀',   icon:'🔪', bk:'meleePct',  bv:0.08, power:'leg_frenzy',      tag:'飲血狂斬' },
+    { sect:'blade',    slot:'armor',  name:'赤焰焚天戰神甲',   icon:'🛡️', bk:'hpPct',     bv:0.07, power:'leg_aegis_low',   tag:'血鎧震嶽' },
+    { sect:'blade',    slot:'amulet', name:'天煞斷嶽血魂珮',   icon:'🧿', bk:'critMult',  bv:0.12, power:'leg_execute',     tag:'絕命斬王' },
     // 黃楓・法寶閣 (3)
-    { sect:'artifact', slot:'weapon', name:'玄天殘寶・鎮嶽尺', icon:'📏', bk:'magicPct',  bv:0.07, power:'leg_nova',    tag:'重寶壓頂' },
-    { sect:'artifact', slot:'armor',  name:'乾藍玄武通天鎧',   icon:'🛡️', bk:'dmgReduce', bv:0.04, power:'leg_nova',    tag:'玄盾不滅' },
-    { sect:'artifact', slot:'helm',   name:'八靈萬寶紫金冠',   icon:'👑', bk:'aoePct',    bv:0.07, power:'leg_thunder', tag:'寶光鎮域' },
+    { sect:'artifact', slot:'weapon', name:'玄天殘寶・鎮嶽尺', icon:'📏', bk:'magicPct',  bv:0.07, power:'leg_sunder',      tag:'重寶壓頂' },
+    { sect:'artifact', slot:'armor',  name:'乾藍玄武通天鎧',   icon:'🛡️', bk:'dmgReduce', bv:0.04, power:'leg_shield',      tag:'玄盾不滅' },
+    { sect:'artifact', slot:'helm',   name:'八靈萬寶紫金冠',   icon:'👑', bk:'aoePct',    bv:0.07, power:'leg_frost',       tag:'寶光鎮域' },
     // 天符門 (3)
-    { sect:'talisman', slot:'weapon', name:'太乙九霄天符筆',   icon:'🖌️', bk:'magicPct',  bv:0.07, power:'leg_thunder', tag:'落墨引雷' },
-    { sect:'talisman', slot:'helm',   name:'天雷玉簡星斗冠',   icon:'👑', bk:'cdr',       bv:0.04, power:'leg_thunder', tag:'連珠催符' },
-    { sect:'talisman', slot:'amulet', name:'朱雀焚霄古符印',   icon:'🧿', bk:'aoePct',    bv:0.07, power:'leg_execute', tag:'焚天滅嬰' },
+    { sect:'talisman', slot:'weapon', name:'太乙九霄天符筆',   icon:'🖌️', bk:'magicPct',  bv:0.07, power:'leg_cd_crit',     tag:'落墨引雷' },
+    { sect:'talisman', slot:'helm',   name:'天雷玉簡星斗冠',   icon:'👑', bk:'cdr',       bv:0.04, power:'leg_thunder',     tag:'連珠催符' },
+    { sect:'talisman', slot:'amulet', name:'朱雀焚霄古符印',   icon:'🧿', bk:'aoePct',    bv:0.07, power:'leg_burn',        tag:'焚天滅嬰' },
     // 靈獸山 (3)
-    { sect:'spirit',   slot:'weapon', name:'噬金蟲母馭靈笛',   icon:'🪈', bk:'rangedPct', bv:0.07, power:'leg_leech',   tag:'萬蟲共鳴' },
-    { sect:'spirit',   slot:'armor',  name:'大衍千傀玄鋼衣',   icon:'🥋', bk:'hpPct',     bv:0.07, power:'leg_nova',    tag:'傀甲護主' },
-    { sect:'spirit',   slot:'boots',  name:'啼魂踏風御獸靴',   icon:'🥾', bk:'speedPct',  bv:0.05, power:'leg_dash',    tag:'靈獸奔襲' },
+    { sect:'spirit',   slot:'weapon', name:'噬金蟲母馭靈笛',   icon:'🪈', bk:'rangedPct', bv:0.07, power:'leg_leech',       tag:'萬蟲共鳴' },
+    { sect:'spirit',   slot:'armor',  name:'大衍千傀玄鋼衣',   icon:'🥋', bk:'hpPct',     bv:0.07, power:'leg_nova',        tag:'傀甲護主' },
+    { sect:'spirit',   slot:'boots',  name:'啼魂踏風御獸靴',   icon:'🥾', bk:'speedPct',  bv:0.05, power:'leg_frenzy',      tag:'靈獸奔襲' },
     // 鬼靈門 (3)
-    { sect:'ghost',    slot:'weapon', name:'萬魂噬仙古魔幡',   icon:'🏴', bk:'magicPct',  bv:0.07, power:'leg_leech',   tag:'萬鬼奪魄' },
-    { sect:'ghost',    slot:'ring',   name:'玄陰幽冥血煞戒',   icon:'💍', bk:'critMult',  bv:0.12, power:'leg_execute', tag:'冥煞鎖命' },
-    { sect:'ghost',    slot:'boots',  name:'血影無蹤鬼步履',   icon:'🥾', bk:'dodge',     bv:0.04, power:'leg_dash',    tag:'化影避劫' },
+    { sect:'ghost',    slot:'weapon', name:'萬魂噬仙古魔幡',   icon:'🏴', bk:'magicPct',  bv:0.07, power:'leg_burn',        tag:'萬鬼奪魄' },
+    { sect:'ghost',    slot:'ring',   name:'玄陰幽冥血煞戒',   icon:'💍', bk:'critMult',  bv:0.12, power:'leg_leech',       tag:'冥煞鎖命' },
+    { sect:'ghost',    slot:'boots',  name:'血影無蹤鬼步履',   icon:'🥾', bk:'dodge',     bv:0.04, power:'leg_counter',     tag:'化影避劫' },
     // 散修 (2 — 散修同時可穿全部 20 件門派暗金!)
-    { sect:'rogue',    slot:'weapon', name:'百家萬法歸元扇',   icon:'🪭', bk:'atkPct',    bv:0.07, power:'leg_thunder', tag:'萬法通靈' },
-    { sect:'rogue',    slot:'amulet', name:'逍遙紅塵太虛玉',   icon:'🧿', bk:'bossPct',   bv:0.08, power:'leg_dash',    tag:'問道無拘' },
+    { sect:'rogue',    slot:'weapon', name:'百家萬法歸元扇',   icon:'🪭', bk:'atkPct',    bv:0.07, power:'leg_greed',       tag:'萬法通靈' },
+    { sect:'rogue',    slot:'amulet', name:'逍遙紅塵太虛玉',   icon:'🧿', bk:'bossPct',   bv:0.08, power:'leg_dash',        tag:'問道無拘' },
   ];
 
   const PRE30_AFFIX_BIASES = {
@@ -9024,6 +9042,9 @@
       maxHp: 95, hp: 95, invuln: 0, hitFlash: 0, dashCd: 0, dashTimer: 0, dashDx: 1, dashDy: 0,
       skillTimers: {}, damageLog: {}, swordCastCounter: 0, emote: null, emoteTimer: 0, beamTimer: 0,
       castFlash: 0, castFlashCol: '#5eead4', swordTraitCd: 0, ghostCounterCd: 0, bladeSet4Cd: 0, talismanSet4Cd: 0, sunderedTimer: 0, aegisCd: 0, aegisReady: ch.sectId === 'artifact', spiritHaste: 0,
+      // Expanded 真＊暗金 Power Runtime States (ICD / Stacks / Shield / Low-HP Aegis)
+      legCdCritIcd: 0, legFrenzyStacks: 0, legFrenzyTimer: 0, legShieldHp: 0, legShieldCd: 0,
+      legCounterCd: 0, legBurnBoomCd: 0, legAegisLowTimer: 0, legAegisLowCd: 0, legAegisHealTick: 0,
       // 4 Realm-Tier Signature Mechanics (Difficulty-Neutral Lore Perks!)
       qiVeilReady: (ch.realmTier || 0) >= 1, qiVeilCd: 0,
       jindanPulseCd: 5.0, nascentFireCd: 2.2, nascentCheatReady: (ch.realmTier || 0) >= 4,
@@ -9143,16 +9164,24 @@
     const isPhys = !!(sk && sk.type === 'active' && (sk.cat === 'melee' || sk.cat === 'ranged'));
     const isSingleSk = !!(sk && sk.type === 'active' && getSkillTargetScope(sk) === 'single');
     const singleBossMult = (isSingleSk && (enemy.isBoss || enemy.isMiniBoss)) ? 1.18 : 1.0;
-    let dmg = rawDmg * p.atkMult * catMult * bladeBerserk * rogueSkillMult * singleBossMult * ((enemy.isBoss || enemy.isMiniBoss) ? p.bossMult : 1) * sup.outMult * (0.92 + Math.random() * 0.16);
+    const legFrenzyMult = (p.legFrenzyStacks > 0 && p.legFrenzyTimer > 0) ? (1 + p.legFrenzyStacks * 0.02) : 1.0;
+    let dmg = rawDmg * p.atkMult * catMult * bladeBerserk * rogueSkillMult * singleBossMult * legFrenzyMult * ((enemy.isBoss || enemy.isMiniBoss) ? p.bossMult : 1) * sup.outMult * (0.92 + Math.random() * 0.16);
     // Single-target skills apply 3s Sunder (-35% enemy def, +6% dmg taken); Physical skills ignore 25% enemy def & gain +15% crit mult!
     if (isSingleSk) enemy.sunderTimer = Math.max(enemy.sunderTimer || 0, 3.0);
+    // 真＊暗金【破甲碎靈】: hitting Boss/Mini applies 4s -25% armor shred
+    if (!opts.isProc && (enemy.isBoss || enemy.isMiniBoss) && p.legPowers.has('leg_sunder')) {
+      enemy.legSunderTimer = Math.max(enemy.legSunderTimer || 0, 4.0);
+    }
     let effDef = Math.max(0, Math.min(0.55, enemy.def || 0));
     if (isPhys) effDef *= 0.75;
     if (enemy.sunderTimer > 0) { effDef *= 0.65; dmg *= 1.06; }
+    if (enemy.legSunderTimer > 0) effDef *= 0.75;
     if (isCrit) effDef *= 0.85;
     dmg *= (1 - effDef);
     if (enemy.guardTimer > 0) dmg *= 0.75; // Armored mob temporary guard shield (-25% dmg taken)
     if ((enemy.isBoss || enemy.isMiniBoss) && p.legPowers.has('leg_execute') && enemy.hp < enemy.maxHp * 0.30) dmg *= 1.35;
+    if (p.legPowers.has('leg_firststrike') && enemy.hp >= enemy.maxHp * 0.75) dmg *= 1.28;
+    if (p.legPowers.has('leg_frost') && ((enemy.slowTimer || 0) > 0 || (enemy.freezeTimer || 0) > 0)) dmg *= 1.16;
     if (isCrit) dmg *= (p.critMult + (isPhys ? 0.15 : 0));
     dmg = (enemy.eventRole === 'goblin' || enemy.eventRole === 'pillar') ? 1 : Math.max(1, Math.round(dmg));
 
@@ -9161,6 +9190,24 @@
     if (opts.stun && !enemy.isBoss) enemy.stunTimer = Math.max(enemy.stunTimer, opts.stun);
     if (opts.freeze) enemy.freezeTimer = Math.max(enemy.freezeTimer, enemy.isBoss ? 0.4 : opts.freeze);
     if (opts.slow) enemy.slowTimer = Math.max(enemy.slowTimer, opts.slow);
+    // 真＊暗金【玄冰蝕骨】: 18% chance to chill (slow 2.5s) on non-proc hits
+    if (!opts.isProc && p.legPowers.has('leg_frost') && Math.random() < 0.18) {
+      enemy.slowTimer = Math.max(enemy.slowTimer || 0, 2.5);
+    }
+    // 真＊暗金【焚天業火】: apply 3s burn DoT (spreads on death)
+    if (!opts.isProc && p.legPowers.has('leg_burn') && !enemy.isEventObj) {
+      enemy.legBurnTimer = 3.0;
+      enemy.legBurnDps = Math.max(enemy.legBurnDps || 0, Math.max(16, rawDmg * 0.44));
+      enemy.legBurnSid = skillId;
+      if (enemy.legBurnTick == null) enemy.legBurnTick = 0.5;
+    }
+    // 真＊暗金【流光減息】: crit reduces all active skill remaining CDs by 0.35s (1.5s ICD)
+    if (!opts.isProc && isCrit && p.legPowers.has('leg_cd_crit') && (p.legCdCritIcd || 0) <= 0) {
+      p.legCdCritIcd = 1.5;
+      for (const sidKey of Object.keys(p.skillTimers || {})) {
+        if ((p.skillTimers[sidKey] || 0) > 0.15) p.skillTimers[sidKey] = Math.max(0.05, p.skillTimers[sidKey] - 0.35);
+      }
+    }
     if (opts.knockback && !enemy.isBoss) {
       const highRealm = state.isTrial || (state.stage && state.stage.id >= 7);
       const kbScale = (enemy.isMiniBoss || enemy.isNemesis) ? (highRealm ? 0.20 : 0.25) : (highRealm ? 0.68 : 1.0);
@@ -9209,13 +9256,33 @@
     const p = state.player;
     if (e.eventRole === 'bounty') onEventEnemyKilled(e);
     if (p.legPowers.has('leg_leech') && Math.random() < 0.25) healPlayer(Math.max(4, Math.round(p.maxHp * 0.03)), false);
+    // 真＊暗金【連斬戰意】: +2% dmg / +1% speed per kill for 6s (max 15 stacks)
+    if (p.legPowers.has('leg_frenzy')) {
+      p.legFrenzyStacks = Math.min(15, (p.legFrenzyStacks || 0) + 1);
+      p.legFrenzyTimer = 6.0;
+    }
+    // 真＊暗金【焚天業火】: burning foe explodes on death & spreads burn (0.35s ICD)
+    if (e.legBurnTimer > 0 && p.legPowers.has('leg_burn') && (p.legBurnBoomCd || 0) <= 0) {
+      p.legBurnBoomCd = 0.35;
+      const br = 82 * p.aoeMult;
+      state.effects.push({ kind: 'ring', x: e.x, y: e.y, r: br, color: '#f97316', life: 0.26, maxLife: 0.26 });
+      for (const o of state.enemies) {
+        if (o !== e && !o.dead && !o.isEventObj && Math.hypot(o.x - e.x, o.y - e.y) <= br + o.r) {
+          dealDamage(o, (e.legBurnDps || 24) * 0.75, e.legBurnSid || 'fireball', { isProc: true, color: '#fb923c' });
+          o.legBurnTimer = Math.max(o.legBurnTimer || 0, 2.0);
+          o.legBurnDps = Math.max(o.legBurnDps || 0, e.legBurnDps || 24);
+          if (o.legBurnTick == null) o.legBurnTick = 0.5;
+        }
+      }
+    }
     if ((p.coreKillLeech || 0) > 0 && Math.random() < 0.15) healPlayer(Math.max(3, Math.round(p.maxHp * p.coreKillLeech)), false);
     if (p.sectId === 'spirit' && p.activeSetCnt >= 4 && Math.random() < 0.35) healPlayer(Math.max(3, Math.round(p.maxHp * 0.02)), false);
     if (p.sectId === 'spirit' && fromSummon) { state.stonesEarned += 1; p.spiritHaste = 1.5; }
 
     state.effects.push({ kind: 'pop', x: e.x, y: e.y, r: e.r * 1.4, color: e.color, life: 0.25, maxLife: 0.25 });
     spawnParticles(e.x, e.y, e.isBoss ? 18 : e.isMiniBoss ? 10 : 4, e.isBoss ? '#fde047' : e.color, { spd: e.isBoss ? 190 : 115, size: e.isBoss ? 4.5 : 3.0, life: 0.45 });
-    state.stonesEarned += Math.round(e.stones * p.stoneMult);
+    const greedBonus = ((e.isBoss || e.isMiniBoss || e.isNemesis) && p.legPowers.has('leg_greed')) ? 1.35 : 1.0;
+    state.stonesEarned += Math.round(e.stones * p.stoneMult * greedBonus);
 
     const stgId = state.stage ? state.stage.id : 1;
     const dropM = getStageWaveDropMultipliers(stgId, state.wave, state.isTrial, state.trial ? state.trial.trialId : null, !!state.isEndless);
@@ -9308,7 +9375,7 @@
         state.pickups.push({ kind: 'loot', item, x: e.x, y: e.y });
         if (item.rarity === 'legendary') {
           sfx.loot(true);
-          showZoneToast('✨ 絕世掉寶！上古暗金光柱降臨！', `未鑑定 Lv.${item.ilvl}【${getItemSlotDisplayName(item.slot)}】，快去拾取！`);
+          showZoneToast(`✨ 絕世掉寶！${getItemRarityLabel(item)}光柱降臨！`, `未鑑定 Lv.${item.ilvl}【${getItemSlotDisplayName(item.slot)}】，快去拾取！`);
         }
       }
     }
@@ -9451,17 +9518,29 @@
     const sup = getLevelSuppression(p.level, state.stage.recLv);
     if (Math.random() < Math.max(0, p.dodge - sup.dodgePen)) {
       p.invuln = 0.25;
+      let dodgeShown = false;
       // Ghost Sect Innate Trait 【幽冥反蝕】: dodging unleashes a counter soul-slow nova (3.0s ICD; no free heal!)
       if (p.sectId === 'ghost' && (p.ghostCounterCd || 0) <= 0) {
-        p.ghostCounterCd = 3.0;
+        p.ghostCounterCd = 3.0; dodgeShown = true;
         const gr = 112 * p.aoeMult;
         state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: gr, color: '#c084fc', life: 0.34, maxLife: 0.34 });
         spawnParticles(p.x, p.y, 7, '#e879f9', { spd: 140, size: 3.2, life: 0.34 });
         for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= gr + e.r) dealDamage(e, 32 + p.level * 1.5, 'venom_miasma', { isProc: true, slow: 1.6, color: '#e879f9' });
         addFloatText(p.x, p.y - 26, '☠️ 鬼步反蝕！', '#e879f9', 14, true);
-      } else {
-        addFloatText(p.x, p.y - 24, '閃避', '#5eead4', 13);
       }
+      if (p.legPowers.has('leg_counter') && (p.legCounterCd || 0) <= 0) {
+        // 真＊暗金【幻影反斬】: dodging fires 3 fanned spirit sword-waves + heals 2% HP (1.2s ICD)
+        p.legCounterCd = 1.2; dodgeShown = true;
+        const t = findNearest(p.x, p.y, 440, 1)[0];
+        const baseA = t ? Math.atan2(t.y - p.y, t.x - p.x) : (p.dir < 0 ? Math.PI : 0);
+        for (const off of [-0.22, 0, 0.22]) {
+          const a = baseA + off;
+          state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 560, vy: Math.sin(a) * 560, r: 8.5, dmg: 38 + p.level * 2.2, sid: 'bamboo_swords', pierce: 3, hitSet: new Set(), color: '#67e8f9', life: 0.85, isProc: true });
+        }
+        healPlayer(Math.max(3, Math.round(p.maxHp * 0.02)), false);
+        addFloatText(p.x, p.y - 36, '⚔️ 幻影反斬！', '#67e8f9', 14, true);
+      }
+      if (!dodgeShown) addFloatText(p.x, p.y - 24, '閃避', '#5eead4', 13);
       return;
     }
     // Tier 1+ 煉氣期【護體靈光】: every 18s absorbs 1 normal mob hit + gentle knockback, OR cuts 1 Boss/Mini hit by 25%!
@@ -9494,10 +9573,28 @@
     const effArmor = (p.sunderedTimer || 0) > 0 ? (p.armor * 0.75) : p.armor;
     const defMit = effArmor / (effArmor + 135 + state.stage.id * 30);
     const bladeDr = p.sectId === 'blade' ? Math.min(0.24, Math.floor(Math.max(0, 1 - p.hp / Math.max(1, p.maxHp)) * 10) * 0.03) : 0;
-    const totalDr = Math.min(0.55, p.dmgReduce + bladeDr);
-    const dmg = Math.max(4, Math.round(effRaw * sup.inMult * (1 - defMit) * (1 - totalDr)));
+    const aegisLowDr = (p.legAegisLowTimer || 0) > 0 ? 0.45 : 0;
+    const totalDr = Math.min(aegisLowDr > 0 ? 0.78 : 0.55, p.dmgReduce + bladeDr + aegisLowDr);
+    let dmg = Math.max(4, Math.round(effRaw * sup.inMult * (1 - defMit) * (1 - totalDr)));
+    // 真＊暗金【玄天靈盾】: absorbs damage first before HP is reduced
+    if ((p.legShieldHp || 0) > 0) {
+      const abs = Math.min(p.legShieldHp, dmg);
+      p.legShieldHp -= abs;
+      dmg -= abs;
+      if (dmg <= 0) {
+        p.invuln = 0.28; sfx.gem();
+        addFloatText(p.x, p.y - 26, `🛡️ 靈盾吸收 -${abs}`, '#fde047', 13, true);
+        return;
+      }
+    }
     p.hp -= dmg; p.invuln = 0.30; p.hitFlash = 0.22; state.shake = Math.max(state.shake, 8); sfx.hurt();
     addFloatText(p.x, p.y - 24, `-${dmg}`, '#f87171', 15, false, true);
+    // 真＊暗金【涅槃護心】: dropping below 35% HP grants 3s golden body (+45% DR & 6%/s regen; 22s ICD)
+    if (p.hp > 0 && p.hp < p.maxHp * 0.35 && p.legPowers.has('leg_aegis_low') && (p.legAegisLowCd || 0) <= 0) {
+      p.legAegisLowTimer = 3.0; p.legAegisLowCd = 22.0; p.legAegisHealTick = 0.5;
+      state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 95, color: '#fde047', life: 0.38, maxLife: 0.38 });
+      addFloatText(p.x, p.y - 40, '🔥 涅槃護心金身！', '#fde047', 15, true);
+    }
     // 結丹以上首領／紅圈重擊附帶 3 秒破甲（防禦暫降 25%），防止高防坦職純站樁硬吃紅圈！
     if (isMajor && ((state.stage && state.stage.id >= 13) || (state.isTrial && state.trial && state.trial.reqRealmTier >= 3))) {
       const wasSundered = (p.sunderedTimer || 0) > 0;
@@ -11855,7 +11952,8 @@
   });
 
   function computeAutoVector(p) {
-    const pSpd = Math.max(90, p.speed * (p.spiritHaste > 0 ? 1.18 : 1));
+    const legMoveBonus = ((p.legFrenzyStacks > 0 && p.legFrenzyTimer > 0) ? (1 + p.legFrenzyStacks * 0.01) : 1) * ((p.legPowers && p.legPowers.has('leg_greed') && state.pickups.some(pk => pk.kind !== 'exp' && pk.kind !== 'stone')) ? 1.12 : 1);
+    const pSpd = Math.max(90, p.speed * (p.spiritHaste > 0 ? 1.18 : 1) * legMoveBonus);
 
     // 1. Determine optimal engagement style from player's ACTUAL active skills
     let closeSkillCnt = 0, longSkillCnt = 0;
@@ -12101,6 +12199,32 @@
     if (p.talismanSet4Cd > 0) p.talismanSet4Cd = Math.max(0, p.talismanSet4Cd - dt);
     if (p.sunderedTimer > 0) p.sunderedTimer = Math.max(0, p.sunderedTimer - dt);
     if (p.spiritHaste > 0) p.spiritHaste = Math.max(0, p.spiritHaste - dt);
+    // Expanded 真＊暗金 Power Timers (ICD / Frenzy / Shield / Low-HP Golden Body)
+    if (p.legCdCritIcd > 0) p.legCdCritIcd = Math.max(0, p.legCdCritIcd - dt);
+    if (p.legCounterCd > 0) p.legCounterCd = Math.max(0, p.legCounterCd - dt);
+    if (p.legBurnBoomCd > 0) p.legBurnBoomCd = Math.max(0, p.legBurnBoomCd - dt);
+    if (p.legAegisLowCd > 0) p.legAegisLowCd = Math.max(0, p.legAegisLowCd - dt);
+    if (p.legFrenzyTimer > 0) {
+      p.legFrenzyTimer = Math.max(0, p.legFrenzyTimer - dt);
+      if (p.legFrenzyTimer <= 0) p.legFrenzyStacks = 0;
+    }
+    if (p.legAegisLowTimer > 0) {
+      p.legAegisLowTimer = Math.max(0, p.legAegisLowTimer - dt);
+      p.legAegisHealTick = (p.legAegisHealTick || 0.5) - dt;
+      if (p.legAegisHealTick <= 0) { p.legAegisHealTick += 0.5; healPlayer(Math.max(4, Math.round(p.maxHp * 0.03)), false); }
+    }
+    if (p.legPowers && p.legPowers.has('leg_shield') && !state.stageCleared) {
+      if ((p.legShieldHp || 0) <= 0) {
+        p.legShieldCd = (p.legShieldCd || 0) - dt;
+        if (p.legShieldCd <= 0) {
+          p.legShieldHp = Math.max(20, Math.round(p.maxHp * 0.18));
+          p.legShieldCd = 14.0;
+          addFloatText(p.x, p.y - 34, '🛡️ 玄天靈盾凝聚', '#fde047', 12);
+        }
+      }
+    } else {
+      p.legShieldHp = 0;
+    }
     if (p.sectId === 'artifact' && !p.aegisReady) {
       p.aegisCd = (p.aegisCd || 0) - dt;
       if (p.aegisCd <= 0) { p.aegisReady = true; p.aegisCd = 0; addFloatText(p.x, p.y - 34, '🛡️ 玄光護盾凝聚', '#fde047', 12); }
@@ -12168,7 +12292,8 @@
     if (mx === 0 && my === 0 && touchOrigin && touchCur) { const dx = touchCur.x - touchOrigin.x, dy = touchCur.y - touchOrigin.y; if (Math.hypot(dx, dy) > 8) { mx = dx; my = dy; } }
     else if (mx === 0 && my === 0 && pointerDown) { const dx = pointerPos.x - viewW / 2, dy = pointerPos.y - viewH / 2; if (Math.hypot(dx, dy) > 16) { mx = dx; my = dy; } }
     if (mx === 0 && my === 0 && autoHunt && p.dashTimer <= 0) { const av = computeAutoVector(p); if (Math.hypot(av.x, av.y) > 0.15) { mx = av.x; my = av.y; } }
-    const effSpd = p.speed * (p.spiritHaste > 0 ? 1.18 : 1);
+    const legMoveSpdMult = ((p.legFrenzyStacks > 0 && p.legFrenzyTimer > 0) ? (1 + p.legFrenzyStacks * 0.01) : 1) * ((p.legPowers && p.legPowers.has('leg_greed') && state.pickups.some(pk => pk.kind !== 'exp' && pk.kind !== 'stone')) ? 1.12 : 1);
+    const effSpd = p.speed * (p.spiritHaste > 0 ? 1.18 : 1) * legMoveSpdMult;
     if (p.dashTimer > 0) { p.dashTimer -= dt; p.vx = p.dashDx * effSpd * 2.9; p.vy = p.dashDy * effSpd * 2.9; }
     else { const ml = Math.hypot(mx, my); if (ml > 0) { p.vx = (mx / ml) * effSpd; p.vy = (my / ml) * effSpd; if (Math.abs(mx) > 0.1) p.dir = mx < 0 ? -1 : 1; p.walkPhase += dt * 11; } else { p.vx = 0; p.vy = 0; } }
     p.x += p.vx * dt; p.y += p.vy * dt;
@@ -12484,6 +12609,16 @@
         }
       }
       if (e.hitFlash > 0) e.hitFlash -= dt; if (e.stunTimer > 0) e.stunTimer -= dt; if (e.freezeTimer > 0) e.freezeTimer -= dt; if (e.slowTimer > 0) e.slowTimer -= dt; if (e.sunderTimer > 0) e.sunderTimer -= dt;
+      if (e.legSunderTimer > 0) e.legSunderTimer = Math.max(0, e.legSunderTimer - dt);
+      if (e.legBurnTimer > 0) {
+        e.legBurnTimer = Math.max(0, e.legBurnTimer - dt);
+        e.legBurnTick = (e.legBurnTick || 0.5) - dt;
+        if (e.legBurnTick <= 0 && !e.dead) {
+          e.legBurnTick += 0.5;
+          dealDamage(e, (e.legBurnDps || 16) * 0.5, e.legBurnSid || 'fireball', { isProc: true, color: '#fb923c' });
+          if (e.dead) continue;
+        }
+      }
       if (e.guardTimer > 0) e.guardTimer = Math.max(0, e.guardTimer - dt);
       if (e.castGlow > 0) e.castGlow = Math.max(0, e.castGlow - dt);
       if (e.orbImm) for (const k in e.orbImm) e.orbImm[k] -= dt;
@@ -12765,7 +12900,7 @@
         const it = pk.item, rd = RARITIES[it.rarity];
         if (saveData.bag.length < MAX_BAG_SLOTS) {
           saveData.bag.push(it); state.lootedThisRun.push(it); writeSave(); sfx.loot(it.rarity === 'set' || it.rarity === 'legendary');
-          addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}${it.icon} ${it.identified ? it.name : `未鑑定${rd.name}`}`, rd.color, 15, true);
+          addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}${it.icon} ${it.identified ? it.name : `未鑑定${getItemRarityLabel(it)}`}`, rd.color, 15, true);
         } else {
           const sv = getSellValue(it); state.stonesEarned += sv;
           addFloatText(fx, fy - 34, `儲物袋滿！自動轉化 +${sv} 靈石`, '#5eead4', 13);
@@ -13412,7 +13547,7 @@
           ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.fillRect(pk.x - 3, pk.y - h * 0.85, 6, h * 0.85);
         }
         ctx.font = '20px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(it.icon, pk.x, pk.y + 6 + bob);
-        const lbl = it.identified ? it.name : `❓${rd.name}`;
+        const lbl = it.identified ? it.name : `❓${getItemRarityLabel(it)}`;
         ctx.font = `900 11px ${CALLIG_FONT}`;
         const lw = ctx.measureText(lbl).width + 12;
         ctx.fillStyle = 'rgba(12,17,26,0.88)'; ctx.strokeStyle = rd.color; ctx.lineWidth = 1.3;
@@ -14140,7 +14275,7 @@
           </div>
           <div class="font-black text-[11px] sm:text-xs truncate" style="color:${rd.color}">${it.icon} ${getItemDisplayName(it)}</div>
           <div class="flex items-center justify-between gap-1 text-[9.5px] text-[#94a3b8]">
-            <span style="color:${rd.color}" class="font-bold">${rd.name}</span>
+            <span style="color:${rd.color}" class="font-bold">${getItemRarityLabel(it)}</span>
             <span class="text-[#7dd3fc] font-black">${skTxt}</span>
           </div>
           <div class="bg-black/35 rounded p-1.5 space-y-0.5 text-[9.5px] sm:text-[10.5px]">
@@ -16402,8 +16537,8 @@
         const idCost = getIdentifyCost(curItem), sellVal = getSellValue(curItem);
         insp.innerHTML = `
           <div class="space-y-1">
-            <div class="flex items-center justify-between gap-1"><div class="flex items-center gap-1.5 min-w-0"><span class="eq-slot-ico">${getItemSvgIcon(curItem)}</span><span class="font-black text-xs sm:text-sm truncate" style="color:${rd.color}">❓ 未鑑定・${rd.name}${slName}</span></div><div class="flex items-center gap-1.5 shrink-0"><span class="font-mono text-xs text-[#cbd5e1]">Lv.${curItem.ilvl}</span>${mobBackHtml}</div></div>
-            <div class="text-[11px] sm:text-xs text-[#fde047] font-bold">${rd.affixMin === rd.affixMax ? `${rd.affixMin} 條固定詞條` : `${rd.affixMin}-${rd.affixMax} 條固定詞條`} · 0-2 隨機菱形詞條 · 0-2 洞${curItem.pre30 ? ' · 通用暗金' : curItem.rarity === 'legendary' ? ' · 暗金特效' : curItem.rarity === 'set' ? ' · 套裝' : ''}</div>
+            <div class="flex items-center justify-between gap-1"><div class="flex items-center gap-1.5 min-w-0"><span class="eq-slot-ico">${getItemSvgIcon(curItem)}</span><span class="font-black text-xs sm:text-sm truncate" style="color:${rd.color}">❓ 未鑑定・${getItemRarityLabel(curItem)}${slName}</span></div><div class="flex items-center gap-1.5 shrink-0"><span class="font-mono text-xs text-[#cbd5e1]">Lv.${curItem.ilvl}</span>${mobBackHtml}</div></div>
+            <div class="text-[11px] sm:text-xs text-[#fde047] font-bold">${rd.affixMin === rd.affixMax ? `${rd.affixMin} 條固定詞條` : `${rd.affixMin}-${rd.affixMax} 條固定詞條`} · 0-2 隨機菱形詞條 · 0-2 洞${curItem.pre30 ? ' · 通用暗金' : curItem.rarity === 'legendary' ? ' · 真＊暗金特效' : curItem.rarity === 'set' ? ' · 套裝' : ''}</div>
           </div>
           <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/10">
             <button id="btnInspId" class="xian-btn xian-btn-gold flex-1 py-1.5 sm:py-2 text-xs">🔍 鑑定 (💎 ${idCost.toLocaleString()})</button>
@@ -16421,7 +16556,7 @@
           : curItem.pre30
             ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#2c1506;border:1px solid #fb923c;color:#fdba74">✨ 通用暗金·${curItem.pre30Kind === 'magic' ? '法術' : curItem.pre30Kind === 'phys' ? '物理' : '雙修'}</span>`
             : curItem.rarity === 'legendary'
-              ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#2c1506;border:1px solid #fb923c;color:#fde68a">✨ 通天通用暗金${curItem.legTag ? '·' + curItem.legTag : ''}</span>`
+              ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#2c1506;border:1px solid #fb923c;color:#fde68a">✨ 真＊暗金·通用${curItem.legTag ? '·' + curItem.legTag : ''}</span>`
               : '<span class="text-[10px] text-[#94a3b8]">通用</span>';
         const skCount = curItem.sockets || 0;
         const skBadge = skCount > 0 ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#0c2338] border border-[#38bdf8] text-[#7dd3fc]">${formatSocketPips(curItem)} ${skCount}洞</span>` : '';
@@ -16494,14 +16629,18 @@
           : (bothRingsFull
             ? `<button id="btnInspEqL" class="xian-btn xian-btn-jade flex-1 py-1.5 sm:py-2 text-[11px] sm:text-xs" ${chk.ok ? '' : 'disabled'}>💍 換左戒</button><button id="btnInspEqR" class="xian-btn xian-btn-gold flex-1 py-1.5 sm:py-2 text-[11px] sm:text-xs" ${chk.ok ? '' : 'disabled'}>💍 換右戒</button><button id="btnInspSell" class="xian-btn xian-btn-crimson px-2.5 py-1.5 sm:py-2 text-xs shrink-0">💰 +${sellVal}💎</button>`
             : `<button id="btnInspEq" class="xian-btn ${isDown ? 'xian-btn-gold' : 'xian-btn-jade'} flex-1 py-1.5 sm:py-2 text-xs" ${chk.ok ? '' : 'disabled'}>${isDown ? '⚠️ 換裝（較低階）' : (curItem.slot === 'ring' ? `💍 穿戴(${targetEqSlot === 'ring2' ? '右戒' : '左戒'})` : '⚔️ 穿戴')}</button><span class="h-5 w-px bg-[#475569]"></span><button id="btnInspSell" class="xian-btn xian-btn-crimson px-3 py-1.5 sm:py-2 text-xs shrink-0">💰 售 +${sellVal}💎</button>`);
+        const hasDupLegPower = !!(legObj && EQUIP_SLOTS.some(es => {
+          const eqIt = saveData.equipped[es.id];
+          return eqIt && eqIt.uid !== curItem.uid && eqIt.identified && eqIt.legPower === curItem.legPower && (!fromEquipped ? es.id !== targetEqSlot : true);
+        }));
         insp.innerHTML = `
           <div class="space-y-1 min-w-0">
             <div class="flex items-center justify-between gap-1"><div class="flex items-center gap-1.5 min-w-0"><span class="eq-slot-ico">${getItemSvgIcon(curItem)}</span><span class="font-black text-xs sm:text-sm truncate" style="color:${rd.color}">${getItemDisplayName(curItem)}</span></div><div class="flex items-center gap-1.5 shrink-0"><span class="font-mono text-[11px] text-[#cbd5e1]">Lv.${curItem.ilvl}</span>${mobBackHtml}</div></div>
-            <div class="flex items-center gap-1 flex-wrap"><span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40" style="color:${rd.color}">${rd.name}・${slName}</span>${sectReqTxt}${enhBadge}${skBadge}</div>
+            <div class="flex items-center gap-1 flex-wrap"><span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40" style="color:${rd.color}">${getItemRarityLabel(curItem)}・${slName}</span>${sectReqTxt}${enhBadge}${skBadge}</div>
             <div class="${statBoxCls}">
               ${Object.entries(curItem.baseStats).map(([k, v]) => `<div class="text-[#5eead4] truncate">◆ ${formatStatLine(k, v)}</div>`).join('')}
               ${curItem.affixes.map(a => `<div class="text-[#93c5fd] truncate">• ${formatStatLine(a.key, a.val)}</div>`).join('')}
-              ${legObj ? `<div class="col-span-full text-[#fb923c] font-bold pt-0.5 leading-snug ${mob ? 'truncate' : ''}">🔥【${legObj.name}】${legObj.desc}</div>` : (curItem.pre30 && curItem.pre30Tag ? `<div class="col-span-full text-[#fdba74] font-bold pt-0.5 truncate">✨【${curItem.pre30Tag}】凡煉通用暗金（30等前無門派可穿）</div>` : '')}
+              ${legObj ? `<div class="col-span-full text-[#fb923c] font-bold pt-0.5 leading-snug ${mob ? 'truncate' : ''}">🔥【${legObj.name}】${legObj.desc}${hasDupLegPower ? ' <span class="text-[#fca5a5]">⚠️ 同特效已生效（不疊加）</span>' : ''}</div>` : (curItem.pre30 && curItem.pre30Tag ? `<div class="col-span-full text-[#fdba74] font-bold pt-0.5 truncate">✨【${curItem.pre30Tag}】凡煉通用暗金（30等前無門派可穿）</div>` : '')}
               ${curItem.setId ? `<div class="col-span-full text-[#4ade80] font-bold pt-0.5 truncate">🟢 ${SECTS[curItem.setId].setName}</div>` : ''}
             </div>
             ${enhanceBarHtml}
@@ -16582,7 +16721,7 @@
         const tile = document.createElement('div');
         const enhTag = (it.identified && (it.enhance || 0) > 0) ? `<span class="bag-tile-enh">+${it.enhance}</span>` : '';
         tile.className = `bag-tile ${rd.css}${!it.identified ? ' is-unid' : ''}${selectedBagUid === it.uid ? ' selected' : ''}`;
-        tile.title = `${it.identified ? getItemDisplayName(it) : `未鑑定・${rd.name}${slName}`} (Lv.${it.ilvl})`;
+        tile.title = `${it.identified ? getItemDisplayName(it) : `未鑑定・${getItemRarityLabel(it)}${slName}`} (Lv.${it.ilvl})`;
         tile.innerHTML = `${getItemSvgIcon(it)}${enhTag}${!it.identified ? '<span class="bag-tile-unid">?</span>' : ''}${sockHtml}`;
         tile.onclick = () => { selectedBagUid = it.uid; selectedEquipSlot = null; if (mob) bagMobTab = 'inspect'; renderBagModal(); };
         grid.appendChild(tile);
