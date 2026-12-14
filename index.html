@@ -1756,6 +1756,19 @@
   </div>
 </div>
 
+<!-- ==================== FORCE RELOAD / VERSION LOCK OVERLAY ==================== -->
+<div id="forceReloadOverlay" style="z-index:90" class="fixed inset-0 hidden flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+  <div class="xian-window w-full max-w-md overflow-hidden border-[#f59e0b]">
+    <div class="xian-header-gold px-4 py-2.5 flex items-center justify-between">
+      <div id="forceReloadTitle" class="font-brush font-black text-base">🔄 仙界版本已更新</div>
+    </div>
+    <div class="p-4 space-y-3 text-center">
+      <div id="forceReloadMsg" class="text-xs sm:text-sm text-[#e2e8f0] leading-relaxed">偵測到伺服器已發布新版本，為保護存檔一致性已暫停本頁寫入，請重新整理網頁！</div>
+      <button id="btnForceReloadNow" class="xian-btn xian-btn-gold w-full py-2.5 text-sm font-black">🔄 立即重新整理網頁</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (() => {
   'use strict';
@@ -3838,10 +3851,67 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
+  const CLIENT_BUILD = '1.0.5';
   const GAME_VERSION_LABEL = '正式版 1.0';
   let saveEpochWipedNotice = false;
+  let saveLockedByRemoteEpoch = false;
+  let fbPlayerUnsub = null;
+  let fbCloudDocConfirmed = false;
+  let versionNoticeShown = false;
   function isSaveEpochCurrent(obj) {
     return !!(obj && typeof obj === 'object' && (Number(obj.resetEpoch) || 1) >= SAVE_EPOCH);
+  }
+  function purgeAllLocalSaveCaches() {
+    const keys = [STORAGE_KEY, getActiveStorageKey()];
+    keys.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
+    try { window.name = ''; } catch (_) {}
+    openSaveIdb().then(db => {
+      if (!db) return;
+      try {
+        const tx = db.transaction('saves', 'readwrite');
+        const st = tx.objectStore('saves');
+        keys.forEach(k => st.delete(k));
+        tx.oncomplete = () => db.close();
+      } catch (_) {}
+    });
+  }
+  function triggerForceReloadLock(title, msg, purgeLocal = false) {
+    saveLockedByRemoteEpoch = true;
+    fbDirty = false;
+    clearTimeout(fbPushTimer);
+    if (purgeLocal) purgeAllLocalSaveCaches();
+    activeModal = 'forceReload';
+    const ov = document.getElementById('forceReloadOverlay');
+    const ti = document.getElementById('forceReloadTitle');
+    const ms = document.getElementById('forceReloadMsg');
+    if (ti && title) ti.textContent = title;
+    if (ms && msg) ms.textContent = msg;
+    if (ov) ov.classList.remove('hidden');
+  }
+  async function checkLiveServerVersion() {
+    if (!isWebOrigin() || saveLockedByRemoteEpoch) return;
+    try {
+      const url = `${location.pathname}?_vchk=${Date.now()}`;
+      const resp = await fetch(url, { cache: 'no-store' });
+      if (!resp.ok) return;
+      const html = await resp.text();
+      const epMatch = html.match(/const\s+SAVE_EPOCH\s*=\s*(\d+)\s*;/);
+      const remoteEpoch = epMatch ? Number(epMatch[1]) : SAVE_EPOCH;
+      if (remoteEpoch > SAVE_EPOCH) {
+        triggerForceReloadLock(
+          '⚠️ 仙界重大改版重置',
+          '伺服器已發布新版重置紀錄，舊分頁存檔已鎖定作廢！請立即重新整理網頁載入最新版本。',
+          true
+        );
+        return;
+      }
+      const bdMatch = html.match(/const\s+CLIENT_BUILD\s*=\s*'([^']+)'\s*;/);
+      const remoteBuild = bdMatch ? bdMatch[1] : CLIENT_BUILD;
+      if (remoteBuild !== CLIENT_BUILD && !versionNoticeShown) {
+        versionNoticeShown = true;
+        showZoneToast('🔄 偵測到新版更新！', '重新整理網頁即可套用最新平衡與功能（進度不會遺失）');
+      }
+    } catch (_) {}
   }
   function getTodayDateKey() {
     const d = new Date();
@@ -4428,6 +4498,7 @@
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       fbSyncState = 'offline'; fbDirty = true; updateAccountSyncUI(); return false;
     }
+    if (saveLockedByRemoteEpoch) return false;
     if (fbWriteInFlight) { fbWriteQueued = true; return true; }
     fbWriteInFlight = true; fbWriteQueued = false; fbDirty = false;
     fbSyncState = 'syncing'; fbSyncError = ''; updateAccountSyncUI();
@@ -4456,7 +4527,9 @@
         saveJson: JSON.stringify(saveData),
         updatedAt: srvTs,
       };
-      await fbDb.collection('players').doc(fbUser.uid).set(payload, { merge: true });
+      // Full overwrite (no merge) so stale pre-1.0 fields can never co-exist with 1.0+ saves!
+      await fbDb.collection('players').doc(fbUser.uid).set(payload);
+      fbCloudDocConfirmed = true;
       // Public Leaderboard summary doc (non-sensitive display fields only; isolated try/catch so saves never fail!)
       try {
         await fbDb.collection('leaderboard').doc(fbUser.uid).set({
@@ -4503,12 +4576,19 @@
     if (!snap || !snap.exists) return null;
     const data = snap.data();
     if (!data) return null;
+    if (data.forceWipe === true) {
+      saveEpochWipedNotice = true;
+      return null;
+    }
     let rawObj = null;
     if (typeof data.saveJson === 'string' && data.saveJson) rawObj = JSON.parse(data.saveJson);
     else if (data.char) rawObj = data;
     if (!rawObj) return null;
-    // One-time 正式版 1.0 wipe check: ignore pre-1.0 saves (resetEpoch < SAVE_EPOCH)!
-    const effEpoch = Math.max(Number(rawObj.resetEpoch) || 1, Number(data.resetEpoch) || 1);
+    // Strict 正式版 1.0 wipe check: BOTH outer Firestore doc AND inner saveJson must have resetEpoch >= SAVE_EPOCH!
+    // Prevents unclosed pre-1.0 tabs from smuggling old saveJson via merge onto a resetEpoch:2 header.
+    const innerEpoch = Number(rawObj.resetEpoch) || 1;
+    const outerEpoch = Number(data.resetEpoch) || 1;
+    const effEpoch = Math.min(innerEpoch, outerEpoch);
     if (effEpoch < SAVE_EPOCH) {
       saveEpochWipedNotice = true;
       return null;
@@ -4553,7 +4633,27 @@
       if (!cloudObj || migratedLegacy || saveEpochWipedNotice || fbLastPullHadDupTreasures || (Number(saveData.lastSavedAt) || 0) > (Number(cloudObj.lastSavedAt) || 0)) {
         await fbPushCloudSave();
       } else {
+        fbCloudDocConfirmed = true;
         fbLastCloudAt = Date.now(); fbSyncState = 'synced';
+      }
+      // Attach real-time Firestore listener so admin remote wipe (deleting doc or setting forceWipe:true) takes effect even on unclosed tabs!
+      if (fbPlayerUnsub) { try { fbPlayerUnsub(); } catch (_) {} fbPlayerUnsub = null; }
+      if (fbDb && user && user.uid) {
+        try {
+          fbPlayerUnsub = fbDb.collection('players').doc(user.uid).onSnapshot((snap) => {
+            if (saveLockedByRemoteEpoch) return;
+            if (!snap || !snap.exists) {
+              if (fbCloudDocConfirmed) {
+                triggerForceReloadLock('⚠️ 雲端存檔已由管理員重置', '您的舊版雲端紀錄已作廢清除，請重新整理網頁從正式版 1.0 重新開始！', true);
+              }
+              return;
+            }
+            const d = snap.data() || {};
+            if (d.forceWipe === true || (Number(d.resetEpoch) || 1) > SAVE_EPOCH) {
+              triggerForceReloadLock('⚠️ 存檔版本已重置', '偵測到伺服器端重置指令，已清除舊快取，請重新整理網頁繼續遊玩！', true);
+            }
+          }, () => {});
+        } catch (_) {}
       }
       refreshTitleSummary();
       updateAccountSyncUI();
@@ -4611,10 +4711,14 @@
     }
   }
   async function fbSignOut() {
-    if (scene === 'combat' && state) syncPlayerToSave();
-    if (fbUser && fbDb) {
-      clearTimeout(fbPushTimer);
-      try { await Promise.race([fbPushCloudSave(), new Promise(r => setTimeout(r, 2500))]); } catch (_) {}
+    if (fbPlayerUnsub) { try { fbPlayerUnsub(); } catch (_) {} fbPlayerUnsub = null; }
+    fbCloudDocConfirmed = false;
+    if (!saveLockedByRemoteEpoch) {
+      if (scene === 'combat' && state) syncPlayerToSave();
+      if (fbUser && fbDb) {
+        clearTimeout(fbPushTimer);
+        try { await Promise.race([fbPushCloudSave(), new Promise(r => setTimeout(r, 2500))]); } catch (_) {}
+      }
     }
     try { if (fbAuth) await fbAuth.signOut(); } catch (_) {}
     fbUser = null; fbSyncState = 'local'; fbLastCloudAt = 0; fbDirty = false;
@@ -4654,6 +4758,7 @@
     if (_rawBoot && hasDuplicateTreasuresInRaw(JSON.parse(_rawBoot))) writeLocalCacheOnly();
   } catch (_) {}
   function writeSave(immediateCloud = false) {
+    if (saveLockedByRemoteEpoch) return { ok: false, lsOk: false, winOk: false, idbOk: false };
     saveData.lastSavedAt = Date.now();
     const res = writeLocalCacheOnly();
     if (fbUser && fbDb) {
@@ -7275,7 +7380,7 @@
     const tideSpd = (eb && eb.tideTimer > 0) ? 0.18 : 0;
     p.speed    = Math.min(390, Math.round(166 * (1 + gSum.speedPct + pSum.speedPct + set2Spd + tm.speedPct + tideSpd + (p.sectId === 'sword' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.15 : 0) + ((p.realmTier || 0) >= 1 ? 0.05 : 0)) + aA + tA * 5));
     p.critRate = Math.min(0.88, 0.06 + gSum.critRate + pSum.critRate + tm.critRate + (p.bonusCrit || 0) + (p.runBonusCrit || 0) + (eb && eb.bountyCritTimer > 0 ? 0.10 : 0) + tS * 0.03 + tL * 0.03 + (p.specId === 'sw_thunder' ? 0.18 : 0));
-    p.critMult = Math.min(3.50, 1.50 + gSum.critMult + pSum.critMult + set2CritM + tm.critMult + aL * 0.005 + tL * 0.02 + (p.specId === 'bl_crit' ? 0.60 : 0));
+    p.critMult = Math.min(3.50, 1.30 + gSum.critMult + pSum.critMult + set2CritM + tm.critMult + aL * 0.005 + tL * 0.02 + (p.specId === 'bl_crit' ? 0.60 : 0));
 
     let cdr = uHaste + gSum.cdr + pSum.cdr + set2Cdr + tm.cdr + Math.floor(aA / 2) * 0.01 + tQ * 0.02 + tS * 0.02 + ((p.realmTier || 0) >= 1 ? 0.05 : 0) + (p.sectId === 'talisman' ? 0.12 : 0) + (p.specId === 'ro_free' ? 0.12 : 0);
     if (p.specId === 'sw_rain') cdr += 0.15;
@@ -7314,7 +7419,7 @@
       skills: getStarterSkillsForChar(ch),
       maxHp: 95, hp: 95, invuln: 0, hitFlash: 0, dashCd: 0, dashTimer: 0, dashDx: 1, dashDy: 0,
       skillTimers: {}, damageLog: {}, swordCastCounter: 0, emote: null, emoteTimer: 0, beamTimer: 0,
-      castFlash: 0, castFlashCol: '#5eead4', swordTraitCd: 0, ghostCounterCd: 0, bladeSet4Cd: 0, talismanSet4Cd: 0, aegisCd: 0, aegisReady: ch.sectId === 'artifact', spiritHaste: 0,
+      castFlash: 0, castFlashCol: '#5eead4', swordTraitCd: 0, ghostCounterCd: 0, bladeSet4Cd: 0, talismanSet4Cd: 0, sunderedTimer: 0, aegisCd: 0, aegisReady: ch.sectId === 'artifact', spiritHaste: 0,
       // 4 Realm-Tier Signature Mechanics (Difficulty-Neutral Lore Perks!)
       qiVeilReady: (ch.realmTier || 0) >= 1, qiVeilCd: 0,
       jindanPulseCd: 5.0, nascentFireCd: 2.2, nascentCheatReady: (ch.realmTier || 0) >= 4,
@@ -7761,12 +7866,19 @@
       const remPil = state.enemies.filter(en => !en.dead && en.eventRole === 'pillar').length;
       if (remPil > 0) effRaw *= (1 + remPil * 0.15);
     }
-    const defMit = p.armor / (p.armor + 135 + state.stage.id * 30);
+    const effArmor = (p.sunderedTimer || 0) > 0 ? (p.armor * 0.75) : p.armor;
+    const defMit = effArmor / (effArmor + 135 + state.stage.id * 30);
     const bladeDr = p.sectId === 'blade' ? Math.min(0.24, Math.floor(Math.max(0, 1 - p.hp / Math.max(1, p.maxHp)) * 10) * 0.03) : 0;
     const totalDr = Math.min(0.55, p.dmgReduce + bladeDr);
     const dmg = Math.max(4, Math.round(effRaw * sup.inMult * (1 - defMit) * (1 - totalDr)));
     p.hp -= dmg; p.invuln = 0.30; p.hitFlash = 0.22; state.shake = Math.max(state.shake, 8); sfx.hurt();
     addFloatText(p.x, p.y - 24, `-${dmg}`, '#f87171', 15, false, true);
+    // 結丹以上首領／紅圈重擊附帶 3 秒破甲（防禦暫降 25%），防止高防坦職純站樁硬吃紅圈！
+    if (isMajor && ((state.stage && state.stage.id >= 13) || (state.isTrial && state.trial && state.trial.reqRealmTier >= 3))) {
+      const wasSundered = (p.sunderedTimer || 0) > 0;
+      p.sunderedTimer = 3.0;
+      if (!wasSundered) addFloatText(p.x, p.y - 42, '🛡️ 破甲 -25%', '#fb923c', 12.5, true);
+    }
 
     if (p.legPowers.has('leg_nova') || (p.sectId === 'artifact' && p.activeSetCnt >= 4) || (p.tMods && p.tMods.thornsNova)) {
       const r = 115 * p.aoeMult;
@@ -8526,39 +8638,41 @@
       const mobMidBell = 1 + Math.pow(arc, 0.85) * 1.65;
       const lateScale = 1 + (sIdx / 19) * 2.05;
       const introEase = stg.id === 1 ? 0.80 : stg.id === 2 ? 0.90 : 1.0;
-      const miniHp = Math.round(799.2 * Math.pow(1.42, sIdx) * (1 + (bossMidBell - 1) * 0.62) * introEase * waveMult);
-      const miniDmg = Math.round(45.36 * Math.pow(1.285, sIdx) * dmgWaveMult);
+      const qiRamp = 1 + Math.max(0, stg.id - 2) * 0.18;
+      const introDmgEase = stg.id === 1 ? 0.55 : stg.id === 2 ? 0.75 : 1.0;
+      const miniHp = Math.round(799.2 * Math.pow(1.42, sIdx) * (1 + (bossMidBell - 1) * 0.62) * introEase * qiRamp * waveMult);
+      const miniDmg = Math.round(45.36 * Math.pow(1.285, sIdx) * dmgWaveMult * introDmgEase);
       hp = isBoss
-        ? Math.round(1890 * Math.pow(1.41, sIdx) * bossMidBell * lateScale * endlessBossMult * traitHpMult)
+        ? Math.round(1890 * Math.pow(1.41, sIdx) * bossMidBell * lateScale * qiRamp * endlessBossMult * traitHpMult)
         : isNemesis
           ? Math.round(miniHp * 3.0 * traitHpMult)
           : isMini
             ? Math.round(miniHp * traitHpMult)
-            : Math.round(102.6 * Math.pow(1.42, sIdx) * mobMidBell * introEase * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
+            : Math.round(102.6 * Math.pow(1.42, sIdx) * mobMidBell * introEase * qiRamp * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
       dmg = isBoss
-        ? Math.round(69.12 * Math.pow(1.290, sIdx))
+        ? Math.round(69.12 * Math.pow(1.290, sIdx) * introDmgEase)
         : isNemesis
           ? Math.round(miniDmg * 1.75)
           : isMini
             ? miniDmg
-            : Math.round(25.92 * Math.pow(1.285, sIdx) * dmgWaveMult);
+            : Math.round(25.92 * Math.pow(1.285, sIdx) * dmgWaveMult * introDmgEase);
     } else {
       const z = Math.max(0, stg.id - 7); // 0..13 (Stages 7..20)
-      const rHp = (stg.id >= 13 ? 2.15 : 1.0) * (stg.id >= 19 ? 1.08 : 1.0) * (stg.id >= 20 ? 1.15 : 1.0);
+      const rHp = (stg.id >= 13 ? 1.52 : 1.0) * (stg.id >= 19 ? 1.22 : 1.0) * (stg.id >= 20 ? 1.26 : 1.0);
       const rDmg = (stg.id >= 13 ? 1.15 : 1.0) * (stg.id >= 19 ? 1.10 : 1.0) * (stg.id >= 20 ? 1.12 : 1.0);
       const trMobHp = trDef ? (trDef.mobHpMult || 1.0) : 1.0;
       const trMiniHp = trDef ? (trDef.miniHpMult || 1.0) : 1.0;
       const trBossHp = trDef ? (trDef.bossHpMultScale || 1.0) : 1.0;
       const trDmg = trDef ? (trDef.dmgMult || 1.0) : 1.0;
-      const miniHp = Math.round(199800 * Math.pow(1.41, z) * rHp * trMiniHp * waveMult);
+      const miniHp = Math.round(84000 * Math.pow(1.48, z) * rHp * trMiniHp * waveMult);
       const miniDmg = Math.round(280.8 * Math.pow(1.178, z) * rDmg * trDmg * dmgWaveMult);
       hp = isBoss
-        ? Math.round(1242000 * Math.pow(1.41, z) * rHp * trBossHp * endlessBossMult * traitHpMult)
+        ? Math.round(520000 * Math.pow(1.48, z) * rHp * trBossHp * endlessBossMult * traitHpMult)
         : isNemesis
           ? Math.round(miniHp * 3.0 * traitHpMult)
           : isMini
             ? Math.round(miniHp * traitHpMult)
-            : Math.round(19980 * Math.pow(1.42, z) * rHp * trMobHp * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
+            : Math.round(8400 * Math.pow(1.485, z) * rHp * trMobHp * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
       dmg = isBoss
         ? Math.round(464.4 * Math.pow(1.180, z) * rDmg * trDmg)
         : isNemesis
@@ -10077,6 +10191,7 @@
     if (p.ghostCounterCd > 0) p.ghostCounterCd = Math.max(0, p.ghostCounterCd - dt);
     if (p.bladeSet4Cd > 0) p.bladeSet4Cd = Math.max(0, p.bladeSet4Cd - dt);
     if (p.talismanSet4Cd > 0) p.talismanSet4Cd = Math.max(0, p.talismanSet4Cd - dt);
+    if (p.sunderedTimer > 0) p.sunderedTimer = Math.max(0, p.sunderedTimer - dt);
     if (p.spiritHaste > 0) p.spiritHaste = Math.max(0, p.spiritHaste - dt);
     if (p.sectId === 'artifact' && !p.aegisReady) {
       p.aegisCd = (p.aegisCd || 0) - dt;
@@ -15564,17 +15679,31 @@
     if (scene === 'combat' || scene === 'town') enterTown('🗑️ 已清空存檔重新開始！', '一切從凡人 Lv.1 重新踏上修仙大道！');
     else renderSaveModal(fbUser ? '🗑️ 已清空並同步重置 Google 雲端存檔為凡人 Lv.1！' : '🗑️ 已清空存檔，恢復為凡人 Lv.1 初始進度！');
   };
-  window.addEventListener('online', () => { if (fbUser && fbDb && fbDirty) fbPushCloudSave(); });
+  const _btnForceReload = document.getElementById('btnForceReloadNow');
+  if (_btnForceReload) _btnForceReload.onclick = () => {
+    purgeAllLocalSaveCaches();
+    location.reload();
+  };
+  window.addEventListener('online', () => { if (!saveLockedByRemoteEpoch && fbUser && fbDb && fbDirty) fbPushCloudSave(); });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
-      if (state) syncPlayerToSave();
-      if (fbUser && fbDb && fbDirty) fbPushCloudSave();
+      if (!saveLockedByRemoteEpoch) {
+        if (state) syncPlayerToSave();
+        if (fbUser && fbDb && fbDirty) fbPushCloudSave();
+      }
+    } else if (document.visibilityState === 'visible') {
+      checkLiveServerVersion();
     }
   });
   window.addEventListener('beforeunload', () => {
+    if (saveLockedByRemoteEpoch) return;
     if (state) syncPlayerToSave();
     else if (saveData && saveData.lastSavedAt) writeSave(true);
   });
+  if (isWebOrigin()) {
+    setTimeout(() => checkLiveServerVersion(), 4000);
+    setInterval(() => checkLiveServerVersion(), 120000);
+  }
   document.getElementById('btnPauseBag').onclick = () => openBagModal();
   document.getElementById('btnPauseCores').onclick = () => openCoreModal();
   document.getElementById('btnPausePets').onclick = () => openPetModal();
