@@ -2321,6 +2321,42 @@
     if (hasPhys && !hasMag) return { label: '物傷', short: '物', kind: 'phys', bg: '#3b1212', bd: '#f87171', fg: '#fecaca', ico: '⚔️' };
     return { label: '物法通用', short: '通', kind: 'util', bg: '#132a2e', bd: '#2dd4bf', fg: '#99f6e4', ico: '☯️' };
   }
+  const SINGLE_TARGET_CUSTOM_SKILLS = new Set([
+    'mortal_slash','throwing_dart','qi_needles','tiangang_strike','soul_clone_orb',
+    'gold_beetles','beetle_swarm','puppet_guardian','soul_banner','dageng_array','iron_shields',
+  ]);
+  const SKILL_SCOPE_TUNING = {
+    single: { dmgMult: 1.55, scaleAdd: 0.14, label: '單體', ico: '🎯', bg: 'rgba(154,52,18,0.68)', bd: '#fb923c', fg: '#ffedd5' },
+    aoe:    { dmgMult: 1.20, scaleAdd: 0.07, label: '群體', ico: '🌊', bg: 'rgba(13,92,99,0.68)',  bd: '#2dd4bf', fg: '#ccfbf1' },
+  };
+  function getSkillTargetScope(sk) {
+    if (!sk || sk.type !== 'active') return null;
+    if (SINGLE_TARGET_CUSTOM_SKILLS.has(sk.id)) return 'single';
+    if (sk.castCfg) {
+      const c = sk.castCfg;
+      if (c.arch === 'proj' && !c.explodeR && (c.pierce || 1) <= 4) return 'single';
+      if (c.arch === 'summon' && !c.explodeR) return 'single';
+      if (c.arch === 'chain') return 'single';
+    }
+    return 'aoe';
+  }
+  function getSkillScopeMeta(sk) {
+    const sc = getSkillTargetScope(sk);
+    return sc ? { scope: sc, ...SKILL_SCOPE_TUNING[sc] } : null;
+  }
+  function getSkillEffectiveBaseDmg(sk, rawLv, realmTier = 0, isTr = false) {
+    if (!sk || sk.type !== 'active') return 0;
+    const meta = getSkillScopeMeta(sk) || SKILL_SCOPE_TUNING.aoe;
+    const effScale = (sk.scale != null ? sk.scale : 0.22) + meta.scaleAdd;
+    return sk.dmg * meta.dmgMult * (1 + Math.max(0, rawLv - 1) * effScale)
+      * (rawLv >= sk.maxLv && realmTier >= 4 && sk.req !== 'any' ? 1.2 : 1)
+      * (isTr ? 1.65 : 1.0);
+  }
+  function renderSkillScopeBadge(sk, compact = false) {
+    const meta = getSkillScopeMeta(sk);
+    if (!meta) return '';
+    return `<span class="font-black rounded shrink-0" style="background:${meta.bg};border:1px solid ${meta.bd};color:${meta.fg};padding:${compact ? '0 4px' : '1px 5px'};font-size:${compact ? '9.5px' : '10px'};line-height:1.25;display:inline-flex;align-items:center;gap:2px">${meta.ico}${meta.label}</span>`;
+  }
   function renderSkillDmgBadge(sk, compact = false) {
     const info = getSkillDmgInfo(sk);
     return `<span class="font-black rounded shrink-0" style="background:${info.bg};border:1px solid ${info.bd};color:${info.fg};padding:${compact ? '0 4px' : '1px 5px'};font-size:${compact ? '9.5px' : '10px'};line-height:1.25;display:inline-flex;align-items:center;gap:2px">${compact ? info.label : `${info.ico}${info.label}`}</span>`;
@@ -2555,7 +2591,7 @@
     { key:'cdr',       label:'神通冷卻縮減', fmt:v=>`-${Math.max(1, Math.round(v*100))}%`, base:0.02, perLv:0.0009 },
     { key:'speedPct',  label:'禦風移速',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.03, perLv:0.0012 },
     { key:'critRate',  label:'神識暴擊率',   fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.02, perLv:0.0009 },
-    { key:'critMult',  label:'暴擊傷害',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.08, perLv:0.004 },
+    { key:'critMult',  label:'暴擊傷害',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.04, perLv:0.002 },
     { key:'dodge',     label:'身法閃避',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.018,perLv:0.0007 },
     { key:'regen',     label:'每秒氣血回復', fmt:v=>`+${Math.max(1, Math.round(v))}/s`,    base:2,    perLv:0.35 },
     { key:'aoePct',    label:'神通範圍',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.04, perLv:0.0018 },
@@ -2837,7 +2873,7 @@
       diamondPool.push(['speedPct', pctInt((0.04 + lv * 0.0012) * effMult * roll(), 36)]);
       diamondPool.push(['dodge', pctInt((0.012 + lv * 0.00045) * effMult * roll(), 18)]);
     } else if (slot === 'ring') {
-      diamondPool.push(['critMult', pctInt((0.08 + lv * 0.0045) * effMult * roll(), 180)]);
+      diamondPool.push(['critMult', pctInt((0.04 + lv * 0.0022) * effMult * roll(), 90)]);
       diamondPool.push(['critRate', pctInt((0.018 + lv * 0.0006) * effMult * roll(), 22)]);
     } else {
       diamondPool.push(['regen', Math.max(1, Math.round((1 + lv * 0.22) * effMult * roll()))]);
@@ -2885,7 +2921,7 @@
       const afRoll = afMinMult + Math.random() * (afMaxMult - afMinMult);
       const raw = (af.base + lv * af.perLv) * afRoll * (0.85 + effMult * 0.22);
       const scaledRaw = af.key === 'hpFlat' ? raw * 0.65 : af.key === 'armor' ? raw * 0.65 : raw;
-      const val = ['hpFlat','armor','regen'].includes(af.key) ? Math.max(1, Math.round(scaledRaw)) : pctInt(scaledRaw, 95);
+      const val = ['hpFlat','armor','regen'].includes(af.key) ? Math.max(1, Math.round(scaledRaw)) : pctInt(scaledRaw, af.key === 'critMult' ? 48 : 95);
       affixes.push({ key: af.key, val });
     }
 
@@ -2934,7 +2970,7 @@
     { id:'bone',  code:'根骨', icon:'🛡️', color:'#16a34a', sects:'血焰刀門／法寶閣', perPt:'最大氣血 +10、護體防禦 +1', tenBonus:'每 10 點：氣血 +2%、減傷 +1%、回血 +1/s' },
     { id:'qi',    code:'靈力', icon:'🔮', color:'#7c3aed', sects:'天符門／法寶閣／鬼靈門', perPt:'法術／符毒 +1%', tenBonus:'每 10 點：法術 +3%、範圍 +4%、冷卻 -2%' },
     { id:'sense', code:'神識', icon:'👁️', color:'#d97706', sects:'青元劍宗／靈獸山', perPt:'飛劍／靈蟲 +1%', tenBonus:'每 10 點：飛劍／靈蟲 +3%、暴擊 +3%、對妖王 +3%、冷卻 -2%' },
-    { id:'luck',  code:'氣運', icon:'🍀', color:'#db2777', sects:'全門派暴擊打寶', perPt:'暴傷 +1%、掉寶 +1%、靈石 +1%', tenBonus:'每 10 點：暴擊 +3%、暴傷 +4%、掉寶 +3%' },
+    { id:'luck',  code:'氣運', icon:'🍀', color:'#db2777', sects:'全門派暴擊打寶', perPt:'暴傷 +0.5%、掉寶 +1%、靈石 +1%', tenBonus:'每 10 點：暴擊 +3%、暴傷 +2%、掉寶 +3%' },
   ];
   const MAX_ATTR_PTS = 70;
   function createDefaultAttrs() { return { body:0, agi:0, bone:0, qi:0, sense:0, luck:0 }; }
@@ -7220,7 +7256,7 @@
     const tideSpd = (eb && eb.tideTimer > 0) ? 0.18 : 0;
     p.speed    = Math.min(390, Math.round(166 * (1 + gSum.speedPct + pSum.speedPct + set2Spd + tm.speedPct + tideSpd + (p.sectId === 'sword' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.15 : 0) + ((p.realmTier || 0) >= 1 ? 0.05 : 0)) + aA + tA * 5));
     p.critRate = Math.min(0.88, 0.06 + gSum.critRate + pSum.critRate + tm.critRate + (p.bonusCrit || 0) + (p.runBonusCrit || 0) + (eb && eb.bountyCritTimer > 0 ? 0.10 : 0) + tS * 0.03 + tL * 0.03 + (p.specId === 'sw_thunder' ? 0.18 : 0));
-    p.critMult = 1.65 + gSum.critMult + pSum.critMult + set2CritM + tm.critMult + aL * 0.01 + tL * 0.04 + (p.specId === 'bl_crit' ? 0.60 : 0);
+    p.critMult = Math.min(3.50, 1.50 + gSum.critMult + pSum.critMult + set2CritM + tm.critMult + aL * 0.005 + tL * 0.02 + (p.specId === 'bl_crit' ? 0.60 : 0));
 
     let cdr = uHaste + gSum.cdr + pSum.cdr + set2Cdr + tm.cdr + Math.floor(aA / 2) * 0.01 + tQ * 0.02 + tS * 0.02 + ((p.realmTier || 0) >= 1 ? 0.05 : 0) + (p.sectId === 'talisman' ? 0.12 : 0) + (p.specId === 'ro_free' ? 0.12 : 0);
     if (p.specId === 'sw_rain') cdr += 0.15;
@@ -7379,7 +7415,7 @@
     // Archetype Defense mitigation: tanky/armored monsters reduce incoming hits; Sunder & Crits pierce defense!
     let effDef = Math.max(0, Math.min(0.55, enemy.def || 0));
     if (enemy.sunderTimer > 0) { effDef *= 0.45; dmg *= 1.10; }
-    if (isCrit) effDef *= 0.70;
+    if (isCrit) effDef *= 0.85;
     dmg *= (1 - effDef);
     if (enemy.guardTimer > 0) dmg *= 0.75; // Armored mob temporary guard shield (-25% dmg taken)
     if ((enemy.isBoss || enemy.isMiniBoss) && p.legPowers.has('leg_execute') && enemy.hp < enemy.maxHp * 0.30) dmg *= 1.35;
@@ -7809,8 +7845,7 @@
     const p = state.player, sk = SKILLS[sid]; if (!sk || sk.type !== 'active') return;
     const isTr = isSkillTransmuted(sid);
     const lv = isTr ? (rawLv + 2) : rawLv;
-    const scaleRate = sk.scale != null ? sk.scale : 0.22;
-    const baseDmg = sk.dmg * (1 + (rawLv - 1) * scaleRate) * (rawLv >= sk.maxLv && p.realmTier >= 4 && sk.req !== 'any' ? 1.2 : 1) * (isTr ? 1.65 : 1.0);
+    const baseDmg = getSkillEffectiveBaseDmg(sk, rawLv, p.realmTier || 0, isTr);
     const aoe = p.aoeMult * (isTr ? 1.25 : 1.0), near = findNearest(p.x, p.y, 480, 1)[0];
     const aim = near ? Math.atan2(near.y - p.y, near.x - p.x) : (p.dir < 0 ? Math.PI : 0);
     const swPierce = (p.sectId === 'sword' ? 2 : 0) + (isTr ? 2 : 0);
@@ -8346,7 +8381,7 @@
       const lv = p.skills[sid]; if (!lv) continue;
       const isSword = sid === 'dageng_array', isTr = isSkillTransmuted(sid);
       const sk = SKILLS[sid], cfg = getOrbitConfig(sid, lv, p);
-      const dmg = sk.dmg * (1 + (lv - 1) * (sk.scale || 0.22)) * (isTr ? 1.65 : 1.0);
+      const dmg = getSkillEffectiveBaseDmg(sk, lv, p.realmTier || 0, isTr);
       for (let i = 0; i < cfg.cnt; i++) {
         const a = state.orbitAngle + (i * Math.PI * 2) / cfg.cnt, ox = p.x + Math.cos(a) * cfg.rad, oy = p.y + Math.sin(a) * cfg.rad;
         for (const e of state.enemies) {
@@ -8631,9 +8666,9 @@
   function getSkillDeltaText(sid, curLv, nextLv) {
     const sk = SKILLS[sid]; if (!sk) return '';
     if (sk.type !== 'active') return `每級強化：${sk.desc}`;
-    const sc = sk.scale != null ? sk.scale : 0.22;
-    const d0 = curLv > 0 ? Math.round(sk.dmg * (1 + (curLv - 1) * sc)) : 0;
-    const d1 = Math.round(sk.dmg * (1 + (nextLv - 1) * sc));
+    const pTier = (state && state.player) ? (state.player.realmTier || 0) : ((saveData && saveData.char && saveData.char.realmTier) || 0);
+    const d0 = curLv > 0 ? Math.round(getSkillEffectiveBaseDmg(sk, curLv, pTier, false)) : 0;
+    const d1 = Math.round(getSkillEffectiveBaseDmg(sk, nextLv, pTier, false));
     const lines = [curLv > 0 ? `基礎威力：${d0} → <b>${d1}</b> (+${Math.round(((d1 - d0) / Math.max(1, d0)) * 100)}%)` : `基礎威力：<b>${d1}</b> · 冷卻 ${sk.cd}s`];
     if (sid === 'mortal_slash') lines.push(`前劈半徑：${58 + curLv * 4 + (curLv >= 4 ? 10 : 0)} → <b>${58 + nextLv * 4 + (nextLv >= 4 ? 10 : 0)}</b>${nextLv === 4 ? ' · <span class="text-[#5eead4] font-black">劍氣微芒 (+10 劍距)！</span>' : '（單向前劈，上限 Lv.7）'}`);
     else if (sid === 'qi_needles') lines.push(`飛針數：${2 + Math.floor(curLv / 3)} → <b>${2 + Math.floor(nextLv / 3)}</b>${nextLv === 5 ? ' · <span class="text-[#fde047] font-black">穿透 +1！</span>' : ''}`);
@@ -8972,7 +9007,7 @@
                 <span class="lvl-card-ico text-xl shrink-0">${sk.icon}</span>
                 <div class="min-w-0">
                   <div class="lvl-card-title font-brush font-black text-sm sm:text-base text-[#fef3c7] truncate">${sk.name}</div>
-                  <div class="flex items-center gap-1 flex-wrap mt-0.5"><span class="text-[10px] font-bold text-[#5eead4] leading-none">${reqLabel}${sk.type === 'active' ? '神通' : '心法'}</span>${renderSkillDmgBadge(sk, false)}</div>
+                  <div class="flex items-center gap-1 flex-wrap mt-0.5"><span class="text-[10px] font-bold text-[#5eead4] leading-none">${reqLabel}${sk.type === 'active' ? '神通' : '心法'}</span>${renderSkillScopeBadge(sk, false)}${renderSkillDmgBadge(sk, false)}</div>
                 </div>
               </div>
               <div class="flex flex-col items-end gap-0.5 shrink-0">
