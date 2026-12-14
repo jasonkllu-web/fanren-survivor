@@ -989,7 +989,7 @@
             <span>💠 魔核</span><span id="hudCoreBadge" class="font-mono text-[9px] text-[#7dd3fc]">0</span>
           </button>
           <button id="btnHudPets" class="xian-btn px-1.5 py-0.5 text-[10px] flex items-center gap-1 border-[#10b981] text-[#a7f3d0]" title="靈寵 [P] ／ 騎寵 [M]">
-            <span>🐾 寵騎</span><span id="hudPetTicketBadge" class="hidden badge-pulse px-1 rounded-full bg-[#ec4899] text-white font-mono text-[9px]">0</span>
+            <span>🐾 靈寵</span><span id="hudPetTicketBadge" class="hidden badge-pulse px-1 rounded-full bg-[#ec4899] text-white font-mono text-[9px]">0</span>
           </button>
           <button id="btnHudTreasure" class="xian-btn px-1.5 py-0.5 text-[10px] flex items-center gap-1 border-[#c084fc] text-[#e9d5ff]">
             <span>🏺 法寶</span><span id="hudTreasureBadge" class="font-mono text-[9px] text-[#fde047]">0/49</span>
@@ -2797,6 +2797,71 @@
     ],
   };
 
+  // +20 New Universal Legendaries (無門派通用暗金 20 件 — 全期可穿：30等前 1.72x、30等後 1.95x 並附帶暗金特效!)
+  const UNIVERSAL_LEGENDARIES_20 = [
+    // Weapon (4)
+    { slot:'weapon', name:'混元破天玄鐵棍', icon:'🪄', kind:'phys',   bk:'meleePct',  bv:0.07, power:'leg_execute', tag:'破嶽沉鋒' },
+    { slot:'weapon', name:'星辰追魂落日弓', icon:'🏹', kind:'phys',   bk:'rangedPct', bv:0.07, power:'leg_thunder', tag:'貫日連珠' },
+    { slot:'weapon', name:'太虛陰陽兩儀鏡', icon:'🪞', kind:'magic',  bk:'magicPct',  bv:0.07, power:'leg_nova',    tag:'陰陽映法' },
+    { slot:'weapon', name:'鴻蒙無相混沌劍', icon:'⚔️', kind:'hybrid', bk:'atkPct',    bv:0.07, power:'leg_thunder', tag:'萬法同源' },
+    // Armor (4)
+    { slot:'armor',  name:'玄黃厚土金剛鎧', icon:'🛡️', kind:'phys',   bk:'dmgReduce', bv:0.04, power:'leg_nova',    tag:'不動如山' },
+    { slot:'armor',  name:'太古真龍逆鱗甲', icon:'🛡️', kind:'phys',   bk:'hpPct',     bv:0.07, power:'leg_leech',   tag:'龍血護體' },
+    { slot:'armor',  name:'九天星河織錦袍', icon:'👘', kind:'magic',  bk:'cdr',       bv:0.04, power:'leg_nova',    tag:'星輝引氣' },
+    { slot:'armor',  name:'青帝長生萬木衣', icon:'👘', kind:'hybrid', bk:'regenPct',  bv:0.008,power:'leg_leech',   tag:'生生不息' },
+    // Helm (3)
+    { slot:'helm',   name:'破虛天眼玄金冠', icon:'👑', kind:'phys',   bk:'critRate',  bv:0.04, power:'leg_execute', tag:'洞微必殺' },
+    { slot:'helm',   name:'紫府元神通明冠', icon:'👑', kind:'magic',  bk:'aoePct',    bv:0.07, power:'leg_thunder', tag:'神識覆域' },
+    { slot:'helm',   name:'混元無極太清冠', icon:'👑', kind:'hybrid', bk:'cdr',       bv:0.04, power:'leg_dash',    tag:'靈台澄明' },
+    // Boots (3)
+    { slot:'boots',  name:'縮地成寸風雷靴', icon:'🥾', kind:'phys',   bk:'speedPct',  bv:0.05, power:'leg_dash',    tag:'一步百丈' },
+    { slot:'boots',  name:'太陰踏月流雲履', icon:'🥾', kind:'magic',  bk:'dodge',     bv:0.04, power:'leg_dash',    tag:'踏月無痕' },
+    { slot:'boots',  name:'鯤鵬御風凌虛靴', icon:'🥾', kind:'hybrid', bk:'speedPct',  bv:0.05, power:'leg_nova',    tag:'御風扶搖' },
+    // Ring (3)
+    { slot:'ring',   name:'碎星裂空玄金戒', icon:'💍', kind:'phys',   bk:'critMult',  bv:0.12, power:'leg_execute', tag:'裂空碎星' },
+    { slot:'ring',   name:'天樞聚靈星辰戒', icon:'💍', kind:'magic',  bk:'magicPct',  bv:0.07, power:'leg_thunder', tag:'星樞增法' },
+    { slot:'ring',   name:'乾坤納海造化戒', icon:'💍', kind:'hybrid', bk:'dropPct',   bv:0.09, power:'leg_leech',   tag:'造化納寶' },
+    // Amulet (3)
+    { slot:'amulet', name:'鎮嶽斬妖破軍珮', icon:'🧿', kind:'phys',   bk:'bossPct',   bv:0.08, power:'leg_execute', tag:'斬妖破陣' },
+    { slot:'amulet', name:'太初清虛道心玉', icon:'🧿', kind:'magic',  bk:'cdr',       bv:0.04, power:'leg_nova',    tag:'道心通透' },
+    { slot:'amulet', name:'先天鴻蒙氣運珮', icon:'🧿', kind:'hybrid', bk:'atkPct',    bv:0.06, power:'leg_thunder', tag:'鴻蒙庇佑' },
+  ];
+  // Fold the 20 new universal items into PRE30_LEGENDARIES as well (90 -> 110 pre-30 varieties!)
+  for (const _ul of UNIVERSAL_LEGENDARIES_20) {
+    if (PRE30_LEGENDARIES[_ul.slot]) PRE30_LEGENDARIES[_ul.slot].push(_ul);
+  }
+
+  // +20 New Named Sect-Specific Endgame Legendaries (有門派專屬具名暗金 20 件 — 涵蓋七大門派，依既有 1.95x 強度設定!)
+  const SECT_LEGENDARIES = [
+    // 青元劍宗 (3)
+    { sect:'sword',    slot:'weapon', name:'青竹蜂雲神鋒',     icon:'🗡️', bk:'rangedPct', bv:0.07, power:'leg_thunder', tag:'辟邪劍鳴' },
+    { sect:'sword',    slot:'ring',   name:'金雷竹劍心戒',     icon:'💍', bk:'critRate',  bv:0.04, power:'leg_execute', tag:'一劍封喉' },
+    { sect:'sword',    slot:'boots',  name:'大庚劍影雲履',     icon:'🥾', bk:'speedPct',  bv:0.05, power:'leg_dash',    tag:'御劍追星' },
+    // 血焰刀門 (3)
+    { sect:'blade',    slot:'weapon', name:'修羅血海斬神刀',   icon:'🔪', bk:'meleePct',  bv:0.08, power:'leg_leech',   tag:'飲血狂斬' },
+    { sect:'blade',    slot:'armor',  name:'赤焰焚天戰神甲',   icon:'🛡️', bk:'hpPct',     bv:0.07, power:'leg_nova',    tag:'血鎧震嶽' },
+    { sect:'blade',    slot:'amulet', name:'天煞斷嶽血魂珮',   icon:'🧿', bk:'critMult',  bv:0.12, power:'leg_execute', tag:'絕命斬王' },
+    // 黃楓・法寶閣 (3)
+    { sect:'artifact', slot:'weapon', name:'玄天殘寶・鎮嶽尺', icon:'📏', bk:'magicPct',  bv:0.07, power:'leg_nova',    tag:'重寶壓頂' },
+    { sect:'artifact', slot:'armor',  name:'乾藍玄武通天鎧',   icon:'🛡️', bk:'dmgReduce', bv:0.04, power:'leg_nova',    tag:'玄盾不滅' },
+    { sect:'artifact', slot:'helm',   name:'八靈萬寶紫金冠',   icon:'👑', bk:'aoePct',    bv:0.07, power:'leg_thunder', tag:'寶光鎮域' },
+    // 天符門 (3)
+    { sect:'talisman', slot:'weapon', name:'太乙九霄天符筆',   icon:'🖌️', bk:'magicPct',  bv:0.07, power:'leg_thunder', tag:'落墨引雷' },
+    { sect:'talisman', slot:'helm',   name:'天雷玉簡星斗冠',   icon:'👑', bk:'cdr',       bv:0.04, power:'leg_thunder', tag:'連珠催符' },
+    { sect:'talisman', slot:'amulet', name:'朱雀焚霄古符印',   icon:'🧿', bk:'aoePct',    bv:0.07, power:'leg_execute', tag:'焚天滅嬰' },
+    // 靈獸山 (3)
+    { sect:'spirit',   slot:'weapon', name:'噬金蟲母馭靈笛',   icon:'🪈', bk:'rangedPct', bv:0.07, power:'leg_leech',   tag:'萬蟲共鳴' },
+    { sect:'spirit',   slot:'armor',  name:'大衍千傀玄鋼衣',   icon:'🥋', bk:'hpPct',     bv:0.07, power:'leg_nova',    tag:'傀甲護主' },
+    { sect:'spirit',   slot:'boots',  name:'啼魂踏風御獸靴',   icon:'🥾', bk:'speedPct',  bv:0.05, power:'leg_dash',    tag:'靈獸奔襲' },
+    // 鬼靈門 (3)
+    { sect:'ghost',    slot:'weapon', name:'萬魂噬仙古魔幡',   icon:'🏴', bk:'magicPct',  bv:0.07, power:'leg_leech',   tag:'萬鬼奪魄' },
+    { sect:'ghost',    slot:'ring',   name:'玄陰幽冥血煞戒',   icon:'💍', bk:'critMult',  bv:0.12, power:'leg_execute', tag:'冥煞鎖命' },
+    { sect:'ghost',    slot:'boots',  name:'血影無蹤鬼步履',   icon:'🥾', bk:'dodge',     bv:0.04, power:'leg_dash',    tag:'化影避劫' },
+    // 散修 (2 — 散修同時可穿全部 20 件門派暗金!)
+    { sect:'rogue',    slot:'weapon', name:'百家萬法歸元扇',   icon:'🪭', bk:'atkPct',    bv:0.07, power:'leg_thunder', tag:'萬法通靈' },
+    { sect:'rogue',    slot:'amulet', name:'逍遙紅塵太虛玉',   icon:'🧿', bk:'bossPct',   bv:0.08, power:'leg_dash',    tag:'問道無拘' },
+  ];
+
   const PRE30_AFFIX_BIASES = {
     phys:   { fav:['meleePct','rangedPct','atkPct','critRate','critMult','hpFlat','armor','speedPct','dodge'], ban:['magicPct'] },
     magic:  { fav:['magicPct','atkPct','cdr','aoePct','critRate','critMult','regenPct','hpFlat'],              ban:['meleePct','rangedPct'] },
@@ -2852,18 +2917,31 @@
       ? SET_SLOTS[Math.floor(Math.random() * SET_SLOTS.length)]
       : ITEM_SLOTS[Math.floor(Math.random() * ITEM_SLOTS.length)].id);
 
-    // Pre-30 Universal Legendary vs Lv.20+ Sect-Specific Legendary!
-    // < Lv.20: 100% Universal Pre-30 Legendary (0% Sect Legendaries, 0% Green Sets)
-    // Lv.20-29: 55% Universal Pre-30 Legendary / 45% Lv.20+ Sect-Specific Legendary
-    // >= Lv.30: 100% Endgame Sect-Specific Legendary
-    let pre30Tpl = null;
+    // Pre-30 Universal Legendary vs Lv.20+ Universal Endgame (20 new!) vs Sect-Specific Legendary (20 new named!)
+    // < Lv.20: 100% Universal Pre-30 Legendary (110 varieties, 1.72x)
+    // Lv.20-29: 55% Universal Pre-30 Legendary / 45% Endgame Legendary (28% Universal 20 / 72% Sect)
+    // >= Lv.30: 28% Universal Endgame Legendary (20 varieties, 1.95x) / 72% Sect-Specific Endgame Legendary (incl. 20 named!)
+    let pre30Tpl = null, univEndTpl = null, sectLegTpl = null;
     if (rarity === 'legendary' && !forcedSect) {
       const usePre30 = (opts && opts.forcePre30) ? true
-        : (opts && opts.forceSectLeg) ? false
+        : (opts && (opts.forceSectLeg || opts.forceUnivEndLeg)) ? false
         : (pLv < 20 ? true : pLv < 30 ? (Math.random() < 0.55) : false);
       if (usePre30) {
         const pool = PRE30_LEGENDARIES[slot] || PRE30_LEGENDARIES.weapon;
         pre30Tpl = pool[Math.floor(Math.random() * pool.length)];
+      } else {
+        const useUnivEnd = (opts && opts.forceUnivEndLeg) ? true
+          : (opts && opts.forceSectLeg) ? false
+          : (Math.random() < 0.28);
+        if (useUnivEnd) {
+          const pool = forcedSlot
+            ? UNIVERSAL_LEGENDARIES_20.filter(u => u.slot === slot)
+            : UNIVERSAL_LEGENDARIES_20;
+          if (pool.length) {
+            univEndTpl = pool[Math.floor(Math.random() * pool.length)];
+            if (!forcedSlot) slot = univEndTpl.slot;
+          }
+        }
       }
     }
 
@@ -2872,19 +2950,26 @@
       if (forcedSect) sectReq = forcedSect;
       else if (playerSect && Math.random() < 0.82) sectReq = playerSect;
       else sectReq = SECT_LIST[Math.floor(Math.random() * SECT_LIST.length)].id;
-    } else if (rarity === 'legendary' && !pre30Tpl) {
+    } else if (rarity === 'legendary' && !pre30Tpl && !univEndTpl) {
       // Lv.20+ Sect-Specific Orange Legendary!
       if (forcedSect) sectReq = forcedSect;
       else if (playerSect && Math.random() < 0.82) sectReq = playerSect;
       else sectReq = SECT_LIST[Math.floor(Math.random() * SECT_LIST.length)].id;
-    } else if (slot === 'weapon' && !pre30Tpl) {
+      const sPool = forcedSlot
+        ? SECT_LEGENDARIES.filter(x => x.sect === sectReq && x.slot === slot)
+        : SECT_LEGENDARIES.filter(x => x.sect === sectReq);
+      if (sPool.length && ((opts && opts.forceNamedSectLeg) || Math.random() < (forcedSlot ? 0.82 : 0.72))) {
+        sectLegTpl = sPool[Math.floor(Math.random() * sPool.length)];
+        if (!forcedSlot) slot = sectLegTpl.slot;
+      }
+    } else if (slot === 'weapon' && !pre30Tpl && !univEndTpl) {
       if (forcedSect) sectReq = forcedSect;
       else if (playerSect && Math.random() < 0.82) sectReq = playerSect;
       else if (pLv >= 20 && (lv >= 20 || Math.random() < 0.55)) sectReq = SECT_LIST[Math.floor(Math.random() * SECT_LIST.length)].id;
     }
     const buildSect = sectReq || playerSect;
-    const arch = pre30Tpl ? null : (buildSect ? SECT_ARCHETYPES[buildSect] : null);
-    const effMult = pre30Tpl ? 1.72 : rDef.mult; // Pre-30 Universal Legendary: 1.72x (stronger than Yellow 1.55x, gentler than Endgame 1.95x!)
+    const arch = (pre30Tpl || univEndTpl) ? null : (buildSect ? SECT_ARCHETYPES[buildSect] : null);
+    const effMult = pre30Tpl ? 1.72 : rDef.mult; // Pre-30 Universal: 1.72x; Endgame Universal & Sect Legendaries: 1.95x!
 
     // Determine item name & icon
     const tierIdx = Math.min(3, Math.floor(lv / 26));
@@ -2892,6 +2977,12 @@
     if (pre30Tpl) {
       name = pre30Tpl.name;
       icon = pre30Tpl.icon;
+    } else if (univEndTpl) {
+      name = univEndTpl.name;
+      icon = univEndTpl.icon;
+    } else if (sectLegTpl) {
+      name = sectLegTpl.name;
+      icon = sectLegTpl.icon;
     } else if (rarity === 'set') {
       const sObj = SECTS[sectReq];
       const slotSuffix = { weapon: sObj.weaponLabel, armor: '法袍', helm: '道冠', amulet: '玉佩' }[slot];
@@ -2943,15 +3034,36 @@
       diamondPool.push(['cdr', pctInt((0.015 + lv * 0.00035) * effMult * roll(), 10)]);
       diamondPool.push(['bossPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 95)]);
     }
-    // Fold Pre-30 Universal Legendary signature bonus cleanly inside the 2-entry diamondPool (never exceeds 2 ◆ lines!)
+    // Fold Named Legendary signature bonus cleanly inside the 2-entry diamondPool (never exceeds 2 ◆ lines or breaks power budget!)
     if (pre30Tpl && pre30Tpl.bk) {
       const k = pre30Tpl.bk;
       const isFlat = ['hpFlat','armor','regen'].includes(k);
-      const addV = isFlat ? Math.max(1, Math.round(pre30Tpl.bv * (0.85 + lv * 0.02))) : pctInt(pre30Tpl.bv * (0.9 + lv * 0.008), 35);
+      const addV = isFlat ? Math.max(1, Math.round(pre30Tpl.bv * (0.85 + lv * 0.02)))
+        : k === 'regenPct' ? Math.min(18, Math.max(3, Math.round(pre30Tpl.bv * (0.9 + lv * 0.008) * 1000))) / 1000
+        : pctInt(pre30Tpl.bv * (0.9 + lv * 0.008), 35);
       const match = diamondPool.find(e => e[0] === k);
       if (match) match[1] += addV;
       else if (diamondPool.length >= 2) diamondPool[1] = [k, addV];
       else diamondPool.push([k, addV]);
+    } else if ((univEndTpl || sectLegTpl) && (univEndTpl || sectLegTpl).bk) {
+      // Endgame named legendaries align diamondPool[1] to their thematic signature stat at exact existing 1.95x power budget!
+      const nTpl = univEndTpl || sectLegTpl;
+      const k = nTpl.bk;
+      const hasK = diamondPool.find(e => e[0] === k);
+      if (!hasK) {
+        const afDef = AFFIX_POOL.find(a => a.key === k);
+        let sigV;
+        if (k === 'regenPct') sigV = Math.min(18, Math.max(5, Math.round((0.004 + lv * 0.00010) * effMult * roll() * 1000))) / 1000;
+        else if (afDef) {
+          const rawS = (afDef.base + lv * afDef.perLv) * effMult * roll() * 0.88;
+          const capS = k === 'critMult' ? 50 : k === 'critRate' ? 14 : k === 'cdr' ? 10 : k === 'dmgReduce' ? 16 : k === 'dodge' ? 13 : k === 'dropPct' ? 35 : 95;
+          sigV = ['hpFlat','armor','regen'].includes(k) ? Math.max(2, Math.round(rawS)) : pctInt(rawS, capS);
+        } else {
+          sigV = pctInt(nTpl.bv * (0.95 + lv * 0.012), 45);
+        }
+        if (diamondPool.length >= 2) diamondPool[1] = [k, sigV];
+        else diamondPool.push([k, sigV]);
+      }
     }
     const baseStats = {};
     const numDiamond = Math.floor(Math.random() * 3); // 0, 1, or 2 random diamond affixes (◆)
@@ -2965,7 +3077,8 @@
     const afMinMult = 0.78 + (lv - 1) * 0.0010; // 0.78 -> 0.88
     const afMaxMult = 1.18 + (lv - 1) * 0.0022; // 1.18 -> 1.40
     const numAffixes = rDef.affixMin + Math.floor(Math.random() * (rDef.affixMax - rDef.affixMin + 1));
-    const bias = pre30Tpl ? (PRE30_AFFIX_BIASES[pre30Tpl.kind] || PRE30_AFFIX_BIASES.hybrid) : null;
+    const bias = pre30Tpl ? (PRE30_AFFIX_BIASES[pre30Tpl.kind] || PRE30_AFFIX_BIASES.hybrid)
+      : univEndTpl ? (PRE30_AFFIX_BIASES[univEndTpl.kind] || PRE30_AFFIX_BIASES.hybrid) : null;
     const slotAllowedKeys = SLOT_AFFIX_POOLS[slot] || null;
     const slotPool = slotAllowedKeys ? AFFIX_POOL.filter(a => slotAllowedKeys.includes(a.key)) : [...AFFIX_POOL];
     const allowedPool = bias
@@ -2996,17 +3109,20 @@
       affixes.push({ key: af.key, val });
     }
 
-    const legPower = (rarity === 'legendary' && !pre30Tpl) ? LEGENDARY_POWERS[Math.floor(Math.random() * LEGENDARY_POWERS.length)].id : null;
+    const legPower = (rarity === 'legendary' && !pre30Tpl)
+      ? ((univEndTpl && univEndTpl.power) || (sectLegTpl && sectLegTpl.power) || LEGENDARY_POWERS[Math.floor(Math.random() * LEGENDARY_POWERS.length)].id)
+      : null;
     const sockets = rollSockets(rarity, (opts && opts.stageId) ? opts.stageId : 1);
 
     return {
       uid: `itm_${Date.now().toString(36)}_${nextItemUid++}_${Math.floor(Math.random()*999)}`,
       slot, rarity, ilvl: lv, name, icon,
-      sectReq, // null (universal / pre-30 legendary) or sectId (set pieces, sect weapons & Lv.20+ sect legendaries)
+      sectReq, // null (universal / pre-30 / endgame universal legendary) or sectId (set pieces, sect weapons & sect legendaries)
       setId: rarity === 'set' ? sectReq : null,
       pre30: !!pre30Tpl,
-      pre30Kind: pre30Tpl ? pre30Tpl.kind : null,
+      pre30Kind: pre30Tpl ? pre30Tpl.kind : (univEndTpl ? univEndTpl.kind : null),
       pre30Tag: pre30Tpl ? pre30Tpl.tag : null,
+      legTag: univEndTpl ? univEndTpl.tag : (sectLegTpl ? sectLegTpl.tag : null),
       identified: !rDef.needId, // White items auto-identified; Blue/Yellow/Orange/Green NEED SPIRIT STONES!
       baseStats,
       affixes,
@@ -3329,9 +3445,9 @@
   }
 
   // =========================================================================
-  // 6B. 25 SECT-ALIGNED CELESTIAL TREASURES (通天法寶 — FIXED 0.001% UNIQUE DROP!)
+  // 6B. 49 CELESTIAL TREASURES (通天法寶 — BASE 0.005% UNIQUE DROP!)
   // =========================================================================
-  const TREASURE_DROP_RATE = 0.00001; // Base rate before Stage × Wave rareMult (1.5x on Nemesis; never duplicates!)
+  const TREASURE_DROP_RATE = 0.00005; // 0.005% base rate before Stage × Wave rareMult (1.5x on Nemesis; never duplicates!)
   const BASE_EQUIPPED_TREASURES = 2;  // 凡人 2 件，每升一階多穿 1 件（凡人2 / 煉氣3 / 築基4 / 結丹5 / 元嬰6）
   const MAX_TREASURE_REFINE = 1; // Unique treasures only — duplicate stacking & refinement removed!
   function getMaxEquippedTreasures(ch = null) {
@@ -3515,106 +3631,113 @@
   };
 
   const MONSTER_CORES = [
+    // ==================== 凡人／煉氣期 (Stage 1–6) ====================
     // Stage 1: 七玄門神手谷
-    _mc('wolf_gang_thug', 1, false, 'weapon', ['blade'], { meleePct:0.03 }, { meleePct:0.05 }, { meleePct:0.07 }),
-    _mc('mountain_wolf',  1, false, 'boots',  ['rogue','sword','spirit'], { speedPct:0.02 }, { speedPct:0.03 }, { speedPct:0.05 }),
-    _mc('wild_boar',      1, false, 'armor',  ['blade','artifact'], { hpFlat:30 }, { hpFlat:55 }, { hpFlat:90 }),
-    _mc('boss_1',         1, true,  'weapon', ['blade'], { meleePct:0.04, critMult:0.06 }, { meleePct:0.06, critMult:0.10 }, { meleePct:0.09, critMult:0.15 }),
+    _mc('wolf_gang_thug', 1, false, 'weapon', ['blade'],                  { meleePct:0.05 }, { meleePct:0.08 }, { meleePct:0.12 }),
+    _mc('mountain_wolf',  1, false, 'boots',  ['rogue','sword','spirit'], { speedPct:0.04 }, { speedPct:0.07 }, { speedPct:0.10 }),
+    _mc('wild_boar',      1, false, 'armor',  ['blade','artifact'],       { hpFlat:90, hpPct:0.03 }, { hpFlat:160, hpPct:0.05 }, { hpFlat:250, hpPct:0.08 }),
+    _mc('boss_1',         1, true,  'weapon', ['blade'],                  { meleePct:0.08, critMult:0.10 }, { meleePct:0.13, critMult:0.16 }, { meleePct:0.18, critMult:0.24 }),
     // Stage 2: 嘉元城墨府夜戰
-    _mc('jingjiao_assassin', 2, false, 'helm',   ['sword','ghost'], { critRate:0.01 }, { critRate:0.02 }, { critRate:0.03 }),
-    _mc('mo_iron_puppet',    2, false, 'armor',  ['artifact','blade'], { armor:3 }, { armor:5 }, { armor:8 }),
-    _mc('night_viper',       2, false, 'weapon', ['ghost','talisman'], { magicPct:0.03 }, { magicPct:0.05 }, { magicPct:0.07 }),
-    _mc('boss_2',            2, true,  'amulet', ['spirit','rogue'], { atkPct:0.03, stonePct:0.06 }, { atkPct:0.05, stonePct:0.10 }, { atkPct:0.07, stonePct:0.15 }),
+    _mc('jingjiao_assassin', 2, false, 'helm',   ['sword','ghost'],    { critRate:0.02 }, { critRate:0.04 }, { critRate:0.06 }),
+    _mc('mo_iron_puppet',    2, false, 'armor',  ['artifact','blade'], { armor:10, dmgReduce:0.01 }, { armor:18, dmgReduce:0.02 }, { armor:28, dmgReduce:0.03 }),
+    _mc('night_viper',       2, false, 'weapon', ['ghost','talisman'], { magicPct:0.05 }, { magicPct:0.08 }, { magicPct:0.12 }),
+    _mc('boss_2',            2, true,  'amulet', ['spirit','rogue'],   { atkPct:0.06, stonePct:0.12 }, { atkPct:0.10, stonePct:0.20 }, { atkPct:0.14, stonePct:0.30 }),
     // Stage 3: 太南山小會外
-    _mc('rogue_cultivator', 3, false, 'amulet', ['rogue'], { stonePct:0.05 }, { stonePct:0.08 }, { stonePct:0.12 }),
-    _mc('spirit_fox',       3, false, 'boots',  ['ghost','spirit'], { dodge:0.01 }, { dodge:0.02 }, { dodge:0.03 }),
-    _mc('jade_toad',        3, false, 'amulet', ['rogue','blade','ghost'], { regen:2 }, { regen:4 }, { regen:6 }),
-    _mc('boss_3',           3, true,  'armor',  ['ghost','artifact'], { hpPct:0.05, regen:3 }, { hpPct:0.08, regen:5 }, { hpPct:0.11, regen:8 }),
+    _mc('rogue_cultivator', 3, false, 'amulet', ['rogue'],                 { stonePct:0.09, expPct:0.04 }, { stonePct:0.15, expPct:0.07 }, { stonePct:0.22, expPct:0.11 }),
+    _mc('spirit_fox',       3, false, 'boots',  ['ghost','spirit'],        { dodge:0.02, speedPct:0.02 }, { dodge:0.04, speedPct:0.04 }, { dodge:0.06, speedPct:0.06 }),
+    _mc('jade_toad',        3, false, 'amulet', ['rogue','blade','ghost'], { regenPct:0.006, hpPct:0.03 }, { regenPct:0.010, hpPct:0.05 }, { regenPct:0.015, hpPct:0.08 }),
+    _mc('boss_3',           3, true,  'armor',  ['ghost','artifact'],      { hpPct:0.08, regenPct:0.010 }, { hpPct:0.13, regenPct:0.016 }, { hpPct:0.18, regenPct:0.024 }),
     // Stage 4: 黃楓谷外百草園
-    _mc('iron_boar',  4, false, 'armor',  ['artifact','blade'], { dmgReduce:0.01 }, { dmgReduce:0.02 }, { dmgReduce:0.03 }),
-    _mc('spirit_ape', 4, false, 'helm',   ['blade','spirit'], { hpPct:0.03 }, { hpPct:0.05 }, { hpPct:0.07 }),
-    _mc('poison_bee', 4, false, 'weapon', ['sword','spirit'], { rangedPct:0.03 }, { rangedPct:0.05 }, { rangedPct:0.07 }),
-    _mc('boss_4',     4, true,  'boots',  ['sword','blade'], { speedPct:0.03, critRate:0.02 }, { speedPct:0.05, critRate:0.03 }, { speedPct:0.07, critRate:0.04 }),
+    _mc('iron_boar',  4, false, 'armor',  ['artifact','blade'], { dmgReduce:0.02, armor:6 }, { dmgReduce:0.04, armor:12 }, { dmgReduce:0.06, armor:18 }),
+    _mc('spirit_ape', 4, false, 'helm',   ['blade','spirit'],   { hpPct:0.06, atkPct:0.02 }, { hpPct:0.10, atkPct:0.04 }, { hpPct:0.15, atkPct:0.06 }),
+    _mc('poison_bee', 4, false, 'weapon', ['sword','spirit'],   { rangedPct:0.05, critRate:0.01 }, { rangedPct:0.08, critRate:0.02 }, { rangedPct:0.12, critRate:0.04 }),
+    _mc('boss_4',     4, true,  'boots',  ['sword','blade'],    { speedPct:0.05, critRate:0.03, critMult:0.06 }, { speedPct:0.08, critRate:0.05, critMult:0.10 }, { speedPct:0.12, critRate:0.07, critMult:0.16 }),
     // Stage 5: 血色禁地外圍
-    _mc('giant_moon_disciple', 5, false, 'ring',  ['sword'], { critMult:0.05 }, { critMult:0.08 }, { critMult:0.12 }),
-    _mc('blood_spider',        5, false, 'helm',  ['ghost'], { aoePct:0.03 }, { aoePct:0.05 }, { aoePct:0.07 }),
-    _mc('vine_monster',        5, false, 'armor', ['blade','ghost'], { regen:2, hpFlat:15 }, { regen:4, hpFlat:30 }, { regen:6, hpFlat:50 }),
-    _mc('boss_5',              5, true,  'ring',  ['ghost'], { magicPct:0.04, aoePct:0.04 }, { magicPct:0.06, aoePct:0.06 }, { magicPct:0.09, aoePct:0.09 }),
+    _mc('giant_moon_disciple', 5, false, 'ring',  ['sword'],         { critMult:0.08, critRate:0.01 }, { critMult:0.14, critRate:0.02 }, { critMult:0.22, critRate:0.03 }),
+    _mc('blood_spider',        5, false, 'helm',  ['ghost'],         { aoePct:0.06, magicPct:0.02 }, { aoePct:0.10, magicPct:0.04 }, { aoePct:0.15, magicPct:0.06 }),
+    _mc('vine_monster',        5, false, 'armor', ['blade','ghost'], { regenPct:0.006, hpFlat:80 }, { regenPct:0.010, hpFlat:145 }, { regenPct:0.015, hpFlat:230 }),
+    _mc('boss_5',              5, true,  'ring',  ['ghost'],         { magicPct:0.08, aoePct:0.08 }, { magicPct:0.13, aoePct:0.13 }, { magicPct:0.18, aoePct:0.19 }),
     // Stage 6: 血色禁地中心
-    _mc('tianque_disciple', 6, false, 'ring',  ['blade'], { meleePct:0.02, critMult:0.03 }, { meleePct:0.04, critMult:0.05 }, { meleePct:0.06, critMult:0.08 }),
-    _mc('copper_golem',     6, false, 'armor', ['artifact'], { armor:3, hpPct:0.02 }, { armor:5, hpPct:0.03 }, { armor:8, hpPct:0.05 }),
-    _mc('flame_tiger',      6, false, 'helm',  ['talisman','blade'], { atkPct:0.02 }, { atkPct:0.03 }, { atkPct:0.05 }),
-    _mc('boss_6',           6, true,  'armor', ['artifact','blade'], { armor:5, dmgReduce:0.02 }, { armor:8, dmgReduce:0.03 }, { armor:12, dmgReduce:0.04 }),
-    // Stage 7: 越京黑煞教總壇 (築基初期)
-    _mc('heisha_acolyte', 7, false, 'ring',   ['talisman','ghost'], { magicPct:0.02, critRate:0.01 }, { magicPct:0.04, critRate:0.01 }, { magicPct:0.06, critRate:0.02 }),
-    _mc('blood_zombie',   7, false, 'amulet', ['blade'], { hpPct:0.03, regen:2 }, { hpPct:0.05, regen:3 }, { hpPct:0.07, regen:5 }),
-    _mc('blood_bat',      7, false, 'boots',  ['sword','ghost'], { speedPct:0.02, dodge:0.01 }, { speedPct:0.03, dodge:0.01 }, { speedPct:0.04, dodge:0.02 }),
-    _mc('boss_7',         7, true,  'amulet', ['blade'], { meleePct:0.04, killLeech:0.01 }, { meleePct:0.07, killLeech:0.02 }, { meleePct:0.10, killLeech:0.03 }),
+    _mc('tianque_disciple', 6, false, 'ring',  ['blade'],            { meleePct:0.04, critMult:0.06 }, { meleePct:0.07, critMult:0.11 }, { meleePct:0.11, critMult:0.17 }),
+    _mc('copper_golem',     6, false, 'armor', ['artifact'],         { armor:12, hpPct:0.05 }, { armor:22, hpPct:0.08 }, { armor:34, hpPct:0.12 }),
+    _mc('flame_tiger',      6, false, 'helm',  ['talisman','blade'], { atkPct:0.04, critMult:0.05 }, { atkPct:0.07, critMult:0.09 }, { atkPct:0.10, critMult:0.14 }),
+    _mc('boss_6',           6, true,  'armor', ['artifact','blade'], { armor:18, dmgReduce:0.03, hpPct:0.06 }, { armor:32, dmgReduce:0.05, hpPct:0.10 }, { armor:48, dmgReduce:0.07, hpPct:0.15 }),
+
+    // ==================== 築基期 (Stage 7–12) ====================
+    // Stage 7: 越京黑煞教總壇
+    _mc('heisha_acolyte', 7, false, 'ring',   ['talisman','ghost'], { magicPct:0.05, critRate:0.02 }, { magicPct:0.08, critRate:0.03 }, { magicPct:0.12, critRate:0.05 }),
+    _mc('blood_zombie',   7, false, 'amulet', ['blade'],            { hpPct:0.06, regenPct:0.008 }, { hpPct:0.10, regenPct:0.013 }, { hpPct:0.14, regenPct:0.019 }),
+    _mc('blood_bat',      7, false, 'boots',  ['sword','ghost'],    { speedPct:0.04, dodge:0.02, dashCdr:0.04 }, { speedPct:0.06, dodge:0.03, dashCdr:0.07 }, { speedPct:0.09, dodge:0.05, dashCdr:0.10 }),
+    _mc('boss_7',         7, true,  'amulet', ['blade'],            { meleePct:0.09, killLeech:0.03, hpPct:0.06 }, { meleePct:0.14, killLeech:0.05, hpPct:0.10 }, { meleePct:0.20, killLeech:0.07, hpPct:0.15 }),
     // Stage 8: 黃楓谷護山血戰
-    _mc('ghost_sect_disciple', 8, false, 'amulet', ['ghost'], { magicPct:0.03, dodge:0.01 }, { magicPct:0.05, dodge:0.01 }, { magicPct:0.07, dodge:0.02 }),
-    _mc('he_huan_assassin',    8, false, 'boots',  ['ghost','sword'], { dodge:0.01, critRate:0.01 }, { dodge:0.02, critRate:0.01 }, { dodge:0.03, critRate:0.02 }),
-    _mc('bone_hound',          8, false, 'weapon', ['spirit'], { rangedPct:0.02, meleePct:0.02 }, { rangedPct:0.04, meleePct:0.03 }, { rangedPct:0.06, meleePct:0.05 }),
-    _mc('boss_8',              8, true,  'weapon', ['ghost'], { magicPct:0.04, dodge:0.02 }, { magicPct:0.07, dodge:0.03 }, { magicPct:0.10, dodge:0.04 }),
+    _mc('ghost_sect_disciple', 8, false, 'amulet', ['ghost'],         { magicPct:0.05, dodge:0.02 }, { magicPct:0.09, dodge:0.03 }, { magicPct:0.13, dodge:0.05 }),
+    _mc('he_huan_assassin',    8, false, 'boots',  ['ghost','sword'], { dodge:0.02, critRate:0.02 }, { dodge:0.04, critRate:0.03 }, { dodge:0.05, critRate:0.05 }),
+    _mc('bone_hound',          8, false, 'weapon', ['spirit'],        { rangedPct:0.05, meleePct:0.05 }, { rangedPct:0.08, meleePct:0.08 }, { rangedPct:0.12, meleePct:0.12 }),
+    _mc('boss_8',              8, true,  'weapon', ['ghost'],         { magicPct:0.09, dodge:0.03, critRate:0.02 }, { magicPct:0.14, dodge:0.05, critRate:0.04 }, { magicPct:0.20, dodge:0.07, critRate:0.06 }),
     // Stage 9: 亂星海魁星島
-    _mc('star_palace_guard', 9, false, 'helm',   ['talisman'], { cdr:0.01 }, { cdr:0.02 }, { cdr:0.03 }),
-    _mc('sea_crab',          9, false, 'armor',  ['artifact'], { armor:4, dmgReduce:0.01 }, { armor:6, dmgReduce:0.01 }, { armor:9, dmgReduce:0.02 }),
-    _mc('lightning_serpent', 9, false, 'weapon', ['talisman','sword'], { aoePct:0.02, magicPct:0.02 }, { aoePct:0.04, magicPct:0.03 }, { aoePct:0.06, magicPct:0.05 }),
-    _mc('boss_9',            9, true,  'helm',   ['talisman'], { cdr:0.02, critMult:0.06 }, { cdr:0.03, critMult:0.10 }, { cdr:0.04, critMult:0.15 }),
+    _mc('star_palace_guard', 9, false, 'helm',   ['talisman'],         { cdr:0.02, magicPct:0.03 }, { cdr:0.04, magicPct:0.06 }, { cdr:0.06, magicPct:0.09 }),
+    _mc('sea_crab',          9, false, 'armor',  ['artifact'],         { armor:14, dmgReduce:0.02 }, { armor:24, dmgReduce:0.04 }, { armor:36, dmgReduce:0.06 }),
+    _mc('lightning_serpent', 9, false, 'weapon', ['talisman','sword'], { aoePct:0.05, magicPct:0.05 }, { aoePct:0.09, magicPct:0.08 }, { aoePct:0.13, magicPct:0.12 }),
+    _mc('boss_9',            9, true,  'helm',   ['talisman'],         { cdr:0.03, critMult:0.12 }, { cdr:0.05, critMult:0.20 }, { cdr:0.08, critMult:0.30 }),
     // Stage 10: 亂星海外海妖島
-    _mc('gold_mantis',  10, false, 'ring',   ['sword','spirit'], { rangedPct:0.03, critRate:0.01 }, { rangedPct:0.05, critRate:0.01 }, { rangedPct:0.07, critRate:0.02 }),
-    _mc('coral_turtle', 10, false, 'amulet', ['artifact'], { hpPct:0.04, armor:2 }, { hpPct:0.06, armor:4 }, { hpPct:0.08, armor:6 }),
-    _mc('wind_roc',     10, false, 'boots',  ['spirit','sword'], { speedPct:0.02, cdr:0.01 }, { speedPct:0.04, cdr:0.01 }, { speedPct:0.05, cdr:0.02 }),
-    _mc('boss_10',      10, true,  'weapon', ['spirit'], { rangedPct:0.05, bossPct:0.04 }, { rangedPct:0.08, bossPct:0.07 }, { rangedPct:0.11, bossPct:0.10 }),
+    _mc('gold_mantis',  10, false, 'ring',   ['sword','spirit'], { rangedPct:0.05, critRate:0.02 }, { rangedPct:0.09, critRate:0.03 }, { rangedPct:0.13, critRate:0.05 }),
+    _mc('coral_turtle', 10, false, 'amulet', ['artifact'],       { hpPct:0.07, armor:12 }, { hpPct:0.11, armor:20 }, { hpPct:0.16, armor:32 }),
+    _mc('wind_roc',     10, false, 'boots',  ['spirit','sword'], { speedPct:0.04, cdr:0.02 }, { speedPct:0.07, cdr:0.03 }, { speedPct:0.10, cdr:0.05 }),
+    _mc('boss_10',      10, true,  'weapon', ['spirit'],         { rangedPct:0.09, bossPct:0.08 }, { rangedPct:0.14, bossPct:0.13 }, { rangedPct:0.20, bossPct:0.19 }),
     // Stage 11: 極陰島玄骨洞
-    _mc('jiyin_disciple',  11, false, 'ring',  ['ghost'], { critMult:0.05, magicPct:0.02 }, { critMult:0.08, magicPct:0.03 }, { critMult:0.12, magicPct:0.04 }),
-    _mc('silver_jiangshi', 11, false, 'armor', ['spirit','blade'], { hpPct:0.03, armor:3 }, { hpPct:0.05, armor:5 }, { hpPct:0.07, armor:7 }),
-    _mc('soul_wraith',     11, false, 'helm',  ['ghost','talisman'], { cdr:0.01, dodge:0.01 }, { cdr:0.02, dodge:0.01 }, { cdr:0.03, dodge:0.02 }),
-    _mc('boss_11',         11, true,  'helm',  ['ghost'], { critMult:0.08, dodge:0.02 }, { critMult:0.12, dodge:0.03 }, { critMult:0.18, dodge:0.04 }),
+    _mc('jiyin_disciple',  11, false, 'ring',  ['ghost'],            { critMult:0.08, magicPct:0.04 }, { critMult:0.14, magicPct:0.07 }, { critMult:0.21, magicPct:0.10 }),
+    _mc('silver_jiangshi', 11, false, 'armor', ['spirit','blade'],   { hpPct:0.07, armor:14 }, { hpPct:0.11, armor:24 }, { hpPct:0.16, armor:36 }),
+    _mc('soul_wraith',     11, false, 'helm',  ['ghost','talisman'], { cdr:0.02, dodge:0.02 }, { cdr:0.04, dodge:0.03 }, { cdr:0.05, dodge:0.05 }),
+    _mc('boss_11',         11, true,  'helm',  ['ghost'],            { critMult:0.14, dodge:0.03, magicPct:0.05 }, { critMult:0.22, dodge:0.05, magicPct:0.08 }, { critMult:0.32, dodge:0.07, magicPct:0.12 }),
     // Stage 12: 虛天殿冰火道
-    _mc('ice_puppet',   12, false, 'helm',   ['artifact'], { aoePct:0.03, dmgReduce:0.01 }, { aoePct:0.05, dmgReduce:0.01 }, { aoePct:0.07, dmgReduce:0.02 }),
-    _mc('frost_spider', 12, false, 'boots',  ['rogue','talisman'], { speedPct:0.02, dropPct:0.03 }, { speedPct:0.03, dropPct:0.05 }, { speedPct:0.04, dropPct:0.08 }),
-    _mc('flame_toad',   12, false, 'weapon', ['talisman'], { magicPct:0.03, aoePct:0.02 }, { magicPct:0.05, aoePct:0.03 }, { magicPct:0.07, aoePct:0.05 }),
-    _mc('boss_12',      12, true,  'amulet', ['spirit','ghost'], { dropPct:0.06, atkPct:0.03 }, { dropPct:0.10, atkPct:0.05 }, { dropPct:0.15, atkPct:0.07 }),
-    // Stage 13: 虛天殿內殿 (結丹初期)
-    _mc('xutian_guard', 13, false, 'weapon', ['artifact'], { atkPct:0.02, armor:3 }, { atkPct:0.04, armor:5 }, { atkPct:0.06, armor:8 }),
-    _mc('ghost_skull',  13, false, 'ring',   ['ghost','talisman'], { critRate:0.01, aoePct:0.02 }, { critRate:0.02, aoePct:0.03 }, { critRate:0.03, aoePct:0.05 }),
-    _mc('dark_ape',     13, false, 'weapon', ['blade'], { meleePct:0.03, bossPct:0.03 }, { meleePct:0.05, bossPct:0.04 }, { meleePct:0.07, bossPct:0.06 }),
-    _mc('boss_13',      13, true,  'helm',   ['artifact'], { aoePct:0.05, armor:5, hpPct:0.03 }, { aoePct:0.08, armor:8, hpPct:0.05 }, { aoePct:0.12, armor:12, hpPct:0.07 }),
+    _mc('ice_puppet',   12, false, 'helm',   ['artifact'],         { aoePct:0.06, dmgReduce:0.02 }, { aoePct:0.10, dmgReduce:0.03 }, { aoePct:0.14, dmgReduce:0.05 }),
+    _mc('frost_spider', 12, false, 'boots',  ['rogue','talisman'], { speedPct:0.04, dropPct:0.06 }, { speedPct:0.06, dropPct:0.10 }, { speedPct:0.09, dropPct:0.15 }),
+    _mc('flame_toad',   12, false, 'weapon', ['talisman'],         { magicPct:0.06, aoePct:0.05 }, { magicPct:0.10, aoePct:0.08 }, { magicPct:0.14, aoePct:0.12 }),
+    _mc('boss_12',      12, true,  'amulet', ['spirit','ghost'],   { dropPct:0.10, atkPct:0.06, stonePct:0.10 }, { dropPct:0.16, atkPct:0.10, stonePct:0.16 }, { dropPct:0.24, atkPct:0.15, stonePct:0.24 }),
+
+    // ==================== 結丹期 (Stage 13–18) ====================
+    // Stage 13: 虛天殿內殿
+    _mc('xutian_guard', 13, false, 'weapon', ['artifact'],         { atkPct:0.05, armor:14 }, { atkPct:0.08, armor:24 }, { atkPct:0.12, armor:36 }),
+    _mc('ghost_skull',  13, false, 'ring',   ['ghost','talisman'], { critRate:0.02, aoePct:0.05 }, { critRate:0.04, aoePct:0.09 }, { critRate:0.06, aoePct:0.13 }),
+    _mc('dark_ape',     13, false, 'weapon', ['blade'],            { meleePct:0.06, bossPct:0.06 }, { meleePct:0.10, bossPct:0.10 }, { meleePct:0.15, bossPct:0.15 }),
+    _mc('boss_13',      13, true,  'helm',   ['artifact'],         { aoePct:0.09, armor:20, hpPct:0.09 }, { aoePct:0.15, armor:34, hpPct:0.14 }, { aoePct:0.22, armor:52, hpPct:0.20 }),
     // Stage 14: 落雲宗古陣外
-    _mc('mulan_shaman',  14, false, 'amulet', ['talisman'], { magicPct:0.03, cdr:0.01 }, { magicPct:0.04, cdr:0.02 }, { magicPct:0.06, cdr:0.02 }),
-    _mc('steppe_eagle',  14, false, 'boots',  ['sword'], { speedPct:0.02, rangedPct:0.02 }, { speedPct:0.04, rangedPct:0.03 }, { speedPct:0.05, rangedPct:0.05 }),
-    _mc('thunder_tiger', 14, false, 'ring',   ['sword','blade'], { critRate:0.01, critMult:0.04 }, { critRate:0.02, critMult:0.06 }, { critRate:0.03, critMult:0.09 }),
-    _mc('boss_14',       14, true,  'weapon', ['talisman'], { magicPct:0.05, cdr:0.02 }, { magicPct:0.08, cdr:0.03 }, { magicPct:0.11, cdr:0.04 }),
+    _mc('mulan_shaman',  14, false, 'amulet', ['talisman'],      { magicPct:0.06, cdr:0.02 }, { magicPct:0.10, cdr:0.04 }, { magicPct:0.14, cdr:0.05 }),
+    _mc('steppe_eagle',  14, false, 'boots',  ['sword'],         { speedPct:0.04, rangedPct:0.05 }, { speedPct:0.07, rangedPct:0.09 }, { speedPct:0.10, rangedPct:0.13 }),
+    _mc('thunder_tiger', 14, false, 'ring',   ['sword','blade'], { critRate:0.02, critMult:0.08 }, { critRate:0.04, critMult:0.13 }, { critRate:0.06, critMult:0.20 }),
+    _mc('boss_14',       14, true,  'weapon', ['talisman'],      { magicPct:0.10, cdr:0.03, aoePct:0.06 }, { magicPct:0.16, cdr:0.05, aoePct:0.10 }, { magicPct:0.22, cdr:0.08, aoePct:0.15 }),
     // Stage 15: 墜魔谷外谷
-    _mc('corrupted_cultivator', 15, false, 'ring',   ['rogue'], { atkPct:0.02, critMult:0.03 }, { atkPct:0.04, critMult:0.05 }, { atkPct:0.06, critMult:0.08 }),
-    _mc('magic_eye',            15, false, 'amulet', ['sword','talisman'], { bossPct:0.04, critRate:0.01 }, { bossPct:0.06, critRate:0.01 }, { bossPct:0.09, critRate:0.02 }),
-    _mc('demon_beetle',         15, false, 'armor',  ['spirit'], { hpPct:0.03, rangedPct:0.02 }, { hpPct:0.05, rangedPct:0.03 }, { hpPct:0.07, rangedPct:0.05 }),
-    _mc('boss_15',              15, true,  'ring',   ['artifact','talisman'], { aoePct:0.04, bossPct:0.05 }, { aoePct:0.07, bossPct:0.08 }, { aoePct:0.10, bossPct:0.12 }),
+    _mc('corrupted_cultivator', 15, false, 'ring',   ['rogue'],            { atkPct:0.05, critMult:0.07 }, { atkPct:0.08, critMult:0.12 }, { atkPct:0.12, critMult:0.18 }),
+    _mc('magic_eye',            15, false, 'amulet', ['sword','talisman'], { bossPct:0.07, critRate:0.02 }, { bossPct:0.12, critRate:0.04 }, { bossPct:0.17, critRate:0.05 }),
+    _mc('demon_beetle',         15, false, 'armor',  ['spirit'],           { hpPct:0.07, rangedPct:0.05 }, { hpPct:0.11, rangedPct:0.09 }, { hpPct:0.16, rangedPct:0.13 }),
+    _mc('boss_15',              15, true,  'ring',   ['artifact','talisman'], { aoePct:0.08, bossPct:0.09, magicPct:0.06 }, { aoePct:0.14, bossPct:0.15, magicPct:0.10 }, { aoePct:0.20, bossPct:0.22, magicPct:0.15 }),
     // Stage 16: 墜魔谷魔隙
-    _mc('outer_demon_grunt', 16, false, 'helm',   ['blade'], { meleePct:0.03, hpPct:0.03 }, { meleePct:0.04, hpPct:0.04 }, { meleePct:0.06, hpPct:0.06 }),
-    _mc('magma_golem',       16, false, 'armor',  ['artifact'], { dmgReduce:0.01, armor:3 }, { dmgReduce:0.02, armor:5 }, { dmgReduce:0.03, armor:8 }),
-    _mc('hell_bat',          16, false, 'amulet', ['spirit','ghost'], { stonePct:0.05, dropPct:0.03 }, { stonePct:0.08, dropPct:0.05 }, { stonePct:0.12, dropPct:0.08 }),
-    _mc('boss_16',           16, true,  'armor',  ['blade'], { hpPct:0.06, dmgReduce:0.02, meleePct:0.03 }, { hpPct:0.09, dmgReduce:0.03, meleePct:0.05 }, { hpPct:0.13, dmgReduce:0.04, meleePct:0.07 }),
+    _mc('outer_demon_grunt', 16, false, 'helm',   ['blade'],          { meleePct:0.06, hpPct:0.06 }, { meleePct:0.10, hpPct:0.10 }, { meleePct:0.14, hpPct:0.15 }),
+    _mc('magma_golem',       16, false, 'armor',  ['artifact'],       { dmgReduce:0.03, armor:16 }, { dmgReduce:0.05, armor:28 }, { dmgReduce:0.07, armor:42 }),
+    _mc('hell_bat',          16, false, 'amulet', ['spirit','ghost'], { stonePct:0.10, dropPct:0.06 }, { stonePct:0.16, dropPct:0.10 }, { stonePct:0.24, dropPct:0.15 }),
+    _mc('boss_16',           16, true,  'armor',  ['blade'],          { hpPct:0.10, dmgReduce:0.03, meleePct:0.06 }, { hpPct:0.16, dmgReduce:0.05, meleePct:0.10 }, { hpPct:0.24, dmgReduce:0.07, meleePct:0.15 }),
     // Stage 17: 昆吾山封魔殿
-    _mc('kunwu_knight',  17, false, 'weapon', ['sword'], { rangedPct:0.03, bossPct:0.03 }, { rangedPct:0.05, bossPct:0.05 }, { rangedPct:0.07, bossPct:0.07 }),
-    _mc('yin_fox',       17, false, 'boots',  ['ghost','rogue'], { dodge:0.01, cdr:0.01 }, { dodge:0.02, cdr:0.01 }, { dodge:0.03, cdr:0.02 }),
-    _mc('ghost_lantern', 17, false, 'helm',   ['talisman','ghost'], { expPct:0.02, magicPct:0.02 }, { expPct:0.04, magicPct:0.03 }, { expPct:0.06, magicPct:0.04 }),
-    _mc('boss_17',       17, true,  'weapon', ['sword'], { rangedPct:0.05, critRate:0.02, critMult:0.05 }, { rangedPct:0.08, critRate:0.03, critMult:0.08 }, { rangedPct:0.11, critRate:0.04, critMult:0.12 }),
+    _mc('kunwu_knight',  17, false, 'weapon', ['sword'],            { rangedPct:0.06, bossPct:0.06 }, { rangedPct:0.10, bossPct:0.10 }, { rangedPct:0.15, bossPct:0.15 }),
+    _mc('yin_fox',       17, false, 'boots',  ['ghost','rogue'],    { dodge:0.02, cdr:0.02, dashCdr:0.04 }, { dodge:0.04, cdr:0.03, dashCdr:0.07 }, { dodge:0.06, cdr:0.05, dashCdr:0.11 }),
+    _mc('ghost_lantern', 17, false, 'helm',   ['talisman','ghost'], { expPct:0.05, magicPct:0.05 }, { expPct:0.09, magicPct:0.09 }, { expPct:0.14, magicPct:0.13 }),
+    _mc('boss_17',       17, true,  'weapon', ['sword'],            { rangedPct:0.10, critRate:0.03, critMult:0.10 }, { rangedPct:0.16, critRate:0.05, critMult:0.16 }, { rangedPct:0.22, critRate:0.07, critMult:0.24 }),
     // Stage 18: 魔金山脈深處
-    _mc('reverse_star_elder', 18, false, 'helm',  ['rogue'], { cdr:0.01, atkPct:0.02 }, { cdr:0.02, atkPct:0.03 }, { cdr:0.03, atkPct:0.04 }),
-    _mc('six_path_demon',     18, false, 'ring',  ['rogue','sword'], { bossPct:0.04, critMult:0.03 }, { bossPct:0.06, critMult:0.05 }, { bossPct:0.09, critMult:0.08 }),
-    _mc('venom_crab',         18, false, 'armor', ['artifact','ghost'], { dmgReduce:0.01, regen:2 }, { dmgReduce:0.02, regen:4 }, { dmgReduce:0.03, regen:6 }),
-    _mc('boss_18',            18, true,  'ring',  ['rogue'], { atkPct:0.04, critMult:0.08 }, { atkPct:0.06, critMult:0.12 }, { atkPct:0.09, critMult:0.18 }),
+    _mc('reverse_star_elder', 18, false, 'helm',  ['rogue'],            { cdr:0.02, atkPct:0.05 }, { cdr:0.04, atkPct:0.08 }, { cdr:0.06, atkPct:0.12 }),
+    _mc('six_path_demon',     18, false, 'ring',  ['rogue','sword'],    { bossPct:0.07, critMult:0.08 }, { bossPct:0.12, critMult:0.13 }, { bossPct:0.18, critMult:0.20 }),
+    _mc('venom_crab',         18, false, 'armor', ['artifact','ghost'], { dmgReduce:0.03, regenPct:0.009 }, { dmgReduce:0.05, regenPct:0.014 }, { dmgReduce:0.07, regenPct:0.021 }),
+    _mc('boss_18',            18, true,  'ring',  ['rogue'],            { atkPct:0.07, critMult:0.14, critRate:0.02 }, { atkPct:0.12, critMult:0.22, critRate:0.04 }, { atkPct:0.17, critMult:0.32, critRate:0.06 }),
+
+    // ==================== 元嬰終局 (Stage 19–20) ====================
     // Stage 19: 墜魔谷古魔界
-    _mc('blood_yaksha', 19, false, 'boots',  ['blade','spirit'], { speedPct:0.02, meleePct:0.02 }, { speedPct:0.04, meleePct:0.04 }, { speedPct:0.05, meleePct:0.06 }),
-    _mc('abyss_skull',  19, false, 'amulet', ['talisman','ghost'], { bossPct:0.04, magicPct:0.02 }, { bossPct:0.06, magicPct:0.03 }, { bossPct:0.09, magicPct:0.05 }),
-    _mc('void_eye',     19, false, 'helm',   ['sword','rogue'], { critRate:0.01, aoePct:0.02 }, { critRate:0.02, aoePct:0.04 }, { critRate:0.03, aoePct:0.06 }),
-    _mc('boss_19',      19, true,  'boots',  ['spirit','rogue'], { speedPct:0.04, dodge:0.02, cdr:0.01 }, { speedPct:0.06, dodge:0.03, cdr:0.02 }, { speedPct:0.08, dodge:0.04, cdr:0.03 }),
-    // Stage 20: 血天大陸仙域 (元嬰終局)
-    _mc('true_demon_guard',  20, false, 'armor',  ['rogue'], { hpPct:0.04, dmgReduce:0.01 }, { hpPct:0.06, dmgReduce:0.02 }, { hpPct:0.08, dmgReduce:0.03 }),
-    _mc('celestial_roc',     20, false, 'ring',   ['spirit','sword'], { rangedPct:0.03, cdr:0.01 }, { rangedPct:0.05, cdr:0.02 }, { rangedPct:0.07, cdr:0.02 }),
-    _mc('primordial_wraith', 20, false, 'amulet', ['rogue'], { expPct:0.02, dropPct:0.04 }, { expPct:0.04, dropPct:0.06 }, { expPct:0.06, dropPct:0.09 }),
-    _mc('boss_20',           20, true,  'amulet', ['rogue'], { atkPct:0.04, bossPct:0.05, cdr:0.01 }, { atkPct:0.07, bossPct:0.08, cdr:0.02 }, { atkPct:0.10, bossPct:0.12, cdr:0.03 }),
+    _mc('blood_yaksha', 19, false, 'boots',  ['blade','spirit'],   { speedPct:0.04, meleePct:0.06 }, { speedPct:0.07, meleePct:0.10 }, { speedPct:0.10, meleePct:0.15 }),
+    _mc('abyss_skull',  19, false, 'amulet', ['talisman','ghost'], { bossPct:0.08, magicPct:0.06 }, { bossPct:0.13, magicPct:0.10 }, { bossPct:0.19, magicPct:0.15 }),
+    _mc('void_eye',     19, false, 'helm',   ['sword','rogue'],    { critRate:0.03, aoePct:0.06 }, { critRate:0.05, aoePct:0.10 }, { critRate:0.07, aoePct:0.15 }),
+    _mc('boss_19',      19, true,  'boots',  ['spirit','rogue'],   { speedPct:0.06, dodge:0.03, dashCdr:0.06 }, { speedPct:0.10, dodge:0.05, dashCdr:0.10 }, { speedPct:0.14, dodge:0.07, dashCdr:0.15 }),
+    // Stage 20: 血天大陸仙域
+    _mc('true_demon_guard',  20, false, 'armor',  ['rogue'],          { hpPct:0.08, dmgReduce:0.03 }, { hpPct:0.13, dmgReduce:0.05 }, { hpPct:0.19, dmgReduce:0.07 }),
+    _mc('celestial_roc',     20, false, 'ring',   ['spirit','sword'], { rangedPct:0.07, cdr:0.02 }, { rangedPct:0.11, cdr:0.04 }, { rangedPct:0.16, cdr:0.06 }),
+    _mc('primordial_wraith', 20, false, 'amulet', ['rogue'],          { expPct:0.06, dropPct:0.08 }, { expPct:0.10, dropPct:0.13 }, { expPct:0.15, dropPct:0.19 }),
+    _mc('boss_20',           20, true,  'amulet', ['rogue'],          { atkPct:0.08, bossPct:0.10, cdr:0.03 }, { atkPct:0.13, bossPct:0.16, cdr:0.05 }, { atkPct:0.18, bossPct:0.24, cdr:0.08 }),
   ];
   const CORE_MAP = Object.fromEntries(MONSTER_CORES.map(c => [c.id, c]));
 
@@ -8734,7 +8857,7 @@
     const realm = REALMS[p.realmTier || 0] || REALMS[0];
 
     // Aggregate Equipped Diablo Gear + Socketed Monster Cores + Legendary Powers + 2pc/4pc Sect Sets!
-    const gSum = { atkPct:0, meleePct:0, magicPct:0, rangedPct:0, hpFlat:0, hpPct:0, armor:0, dmgReduce:0, cdr:0, speedPct:0, critRate:0, critMult:0, dodge:0, regen:0, regenPct:0, aoePct:0, bossPct:0, stonePct:0, dropPct:0, expPct:0 };
+    const gSum = { atkPct:0, meleePct:0, magicPct:0, rangedPct:0, hpFlat:0, hpPct:0, armor:0, dmgReduce:0, cdr:0, speedPct:0, critRate:0, critMult:0, dodge:0, regen:0, regenPct:0, dashCdr:0, aoePct:0, bossPct:0, stonePct:0, dropPct:0, expPct:0 };
     const legPowers = new Set();
     let weaponAffinityBonus = 0;
     const bossCoreBestTier = {}; // 首領王核唯一共鳴：同種王核只取最高階 1 顆生效
@@ -8878,7 +9001,7 @@
     p.runExpMult = 1 + pSum.expPct * 0.6;
     p.stoneMult = uStone * (1 + gSum.stonePct + pSum.stonePct + tm.stonePct + aL * 0.01) * (1 + (eb ? (eb.altarStonePct || 0) : 0)) * (eb && eb.mistTimer > 0 ? 1.50 : 1.0);
     p.lootMult = uLoot * (1 + gSum.dropPct + pSum.dropPct + (tm.dropPct || 0) + aL * 0.01 + tL * 0.03) * (1 + (eb ? (eb.altarLootPct || 0) : 0));
-    const totalDashCdr = (tm.dashCdr || 0) + (eqMount ? (eqMount.dashCdr || 0) : 0);
+    const totalDashCdr = (gSum.dashCdr || 0) + (tm.dashCdr || 0) + (eqMount ? (eqMount.dashCdr || 0) : 0);
     p.dashMaxCd = Number(((legPowers.has('leg_dash') ? 1.65 : 2.5) * ((p.realmTier || 0) >= 2 ? 0.85 : 1) * Math.max(0.45, 1 - totalDashCdr)).toFixed(2));
   }
 
@@ -16294,10 +16417,12 @@
         normalizeItemSockets(curItem);
         const legObj = curItem.legPower ? LEGENDARY_POWERS.find(l => l.id === curItem.legPower) : null;
         const sectReqTxt = curItem.sectReq
-          ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40 border border-[#6b5835] text-[#fde047]">${SECTS[curItem.sectReq].icon}${SECTS[curItem.sectReq].name}</span>`
+          ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40 border border-[#6b5835] text-[#fde047]">${SECTS[curItem.sectReq].icon}${SECTS[curItem.sectReq].name}${curItem.legTag ? '·' + curItem.legTag : ''}</span>`
           : curItem.pre30
             ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#2c1506;border:1px solid #fb923c;color:#fdba74">✨ 通用暗金·${curItem.pre30Kind === 'magic' ? '法術' : curItem.pre30Kind === 'phys' ? '物理' : '雙修'}</span>`
-            : '<span class="text-[10px] text-[#94a3b8]">通用</span>';
+            : curItem.rarity === 'legendary'
+              ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#2c1506;border:1px solid #fb923c;color:#fde68a">✨ 通天通用暗金${curItem.legTag ? '·' + curItem.legTag : ''}</span>`
+              : '<span class="text-[10px] text-[#94a3b8]">通用</span>';
         const skCount = curItem.sockets || 0;
         const skBadge = skCount > 0 ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#0c2338] border border-[#38bdf8] text-[#7dd3fc]">${formatSocketPips(curItem)} ${skCount}洞</span>` : '';
         const curEnh = curItem.enhance || 0;
