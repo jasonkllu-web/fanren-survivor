@@ -1943,7 +1943,7 @@
       color: '#eab308', accent: '#fef08a', robe: '#92400e', trim: '#fde047',
       styleTag: '實體古寶繞身碾壓 × 巨印鎮壓',
       traitIcon: '🛡️', traitName: '玄光護寶盾・震天反擊',
-      traitDesc: '天生範圍 +20%、護體防禦 +25%；每 8 秒自動凝聚【玄光護寶盾】，完全抵擋 1 次受擊並引爆擊退暈眩金色震波！',
+      traitDesc: '天生範圍 +20%、護體防禦 +25%；每 6.5 秒自動凝聚【玄光護寶盾】，完全抵擋 1 次受擊、回復 5% 氣血並引爆擊退暈眩金色震波！',
       desc: '精研上古法寶煉器之道！玄鐵飛盾成排繞身碾碎靠近妖獸，結丹天降翻天古印暈眩鎮壓，元嬰祭出虛天鼎冰焰！',
       recAttr: '推薦靈根：主點 <b>根骨</b>（銅牆鐵壁）＋ <b>體魄</b>（古寶撞擊威力）＋ <b>靈力</b>（古寶範圍擴大）',
       skills: { zhuji: 'iron_shields', jiedan: 'sky_seal', yuanying: 'xutian_cauldron' },
@@ -1997,14 +1997,14 @@
       color: '#a855f7', accent: '#f472b6', robe: '#3b0764', trim: '#e879f9',
       styleTag: '腐骨毒潭 × 怨靈索命 × 血海冥域',
       traitIcon: '👻', traitName: '幽冥反蝕・鬼步噬魂',
-      traitDesc: '天生閃避 +12%、所有毒陣／冥域自帶 30% 蝕魂暴擊；每次成功閃避時引爆【幽冥反蝕】重創緩速周圍並回復 5% 氣血！',
+      traitDesc: '天生閃避 +12%、毒陣與冥域額外 +15% 蝕魂暴擊率；閃避觸發【幽冥反蝕】重創緩速周圍並回復 2.5% 氣血（冷卻 2.5 秒）！',
       desc: '詭譎莫測的魔道六宗霸主！大片碧綠毒霧持續腐蝕並減速，結丹祭出萬魂幡放出吸血怨靈，元嬰展開血靈冥域！',
       recAttr: '推薦靈根：主點 <b>靈力</b>（毒陣與怨靈傷害）＋ <b>身法</b>（高閃避鬼步）＋ <b>氣運</b>（暴傷打寶）',
       skills: { zhuji: 'venom_miasma', jiedan: 'soul_banner', yuanying: 'blood_domain' },
       passives: ['ghost_step', 'soul_harvest'],
       setName: '幽冥血魂套裝',
       set2Desc: '毒陣與魔道傷害 +26%、閃避率 +10%、暴傷 +25%',
-      set4Desc: '毒霧與血海每秒有 35% 機率觸發「蝕魂暴擊」並大幅減緩妖獸移速！',
+      set4Desc: '毒霧與血海每跳額外 +25% 蝕魂暴擊率，並大幅減緩妖獸移速！',
       specs: [
         { id: 'gh_soul', name: '百鬼夜行道', icon: '👻', desc: '萬魂幡怨靈數量 +4、穿透與吸血效果大幅提升' },
         { id: 'gh_toxic', name: '萬毒冥域道', icon: '🧪', desc: '毒潭與血靈冥域半徑 +35%，持續傷害 +45%' },
@@ -2099,7 +2099,7 @@
     talisman_basics:    { id:'talisman_basics',    name:'初級靈符學',   icon:'📜', color:'#fbbf24', type:'passive', req:'realm',    minTier:1, maxLv:8, bonuses:{ magicPct:0.02, critRate:0.01, bossPct:0.02 }, desc:'每級：法術 +2%、暴擊 +1%、對首領 +2%' },
 
     // ==================== 築基期通用 (Tier 2, Lv.30+ — 7 招: 3 主動 + 4 心法) ====================
-    spirit_shock:       { id:'spirit_shock',       name:'神識刺擊',     icon:'🧠', color:'#fde047', type:'active',  cat:'magic',  req:'realm',    minTier:2, maxLv:8, cd:2.05, dmg:50,  scale:0.20, learnable:true, desc:'凝聚大衍神識朝前方轟出無形錐波，貫穿並短暫震暈敵人' },
+    spirit_shock:       { id:'spirit_shock',       name:'神識刺擊',     icon:'🧠', color:'#fde047', type:'active',  cat:'magic',  req:'realm',    minTier:2, maxLv:8, cd:1.75, dmg:108, scale:0.20, learnable:true, desc:'凝聚大衍神識朝前方轟出無形錐波，貫穿並短暫震暈敵人' },
     qingyuan_shield:    { id:'qingyuan_shield',    name:'青元護盾',     icon:'🛡️', color:'#2dd4bf', type:'active',  cat:'magic',  req:'realm',    minTier:2, maxLv:8, cd:3.40, dmg:44,  scale:0.20, learnable:true, desc:'釋放護體青罡脈衝，冰緩周圍妖獸並回復 2% 最大氣血' },
     spirit_array:       { id:'spirit_array',       name:'聚靈殺陣',     icon:'⭕', color:'#06b6d4', type:'active',  cat:'magic',  req:'realm',    minTier:2, maxLv:8, cd:3.70, dmg:24,  scale:0.20, learnable:true, desc:'布下持續 3 秒的碧藍陣盤，緩速並持續絞殺陣內敵群' },
     zhuji_foundation:   { id:'zhuji_foundation',   name:'大道築基',     icon:'🏛️', color:'#60a5fa', type:'passive', req:'realm',    minTier:2, maxLv:8, bonuses:{ hpFlat:34, atkPct:0.03, armor:3 },        desc:'每級：最大氣血 +34、全傷害 +3%、防禦 +3' },
@@ -2108,7 +2108,7 @@
     treasure_sense:     { id:'treasure_sense',     name:'尋靈秘術',     icon:'💰', color:'#facc15', type:'passive', req:'realm',    minTier:2, maxLv:8, bonuses:{ stonePct:0.05, dropPct:0.04, expPct:0.03 }, desc:'每級：靈石 +5%、掉寶 +4%、修為經驗 +3%' },
 
     // ==================== 結丹期通用 (Tier 3, Lv.60+ — 7 招: 3 主動 + 4 心法) ====================
-    core_nova:          { id:'core_nova',          name:'金丹靈爆',     icon:'☀️', color:'#f59e0b', type:'active',  cat:'magic',  req:'realm',    minTier:3, maxLv:8, cd:2.75, dmg:105, scale:0.22, learnable:true, desc:'引動金丹真元向外爆發熾金衝擊環，重創並震暈周圍敵潮' },
+    core_nova:          { id:'core_nova',          name:'金丹靈爆',     icon:'☀️', color:'#f59e0b', type:'active',  cat:'magic',  req:'realm',    minTier:3, maxLv:8, cd:2.75, dmg:138, scale:0.22, learnable:true, desc:'引動金丹真元向外爆發熾金衝擊環，重創並震暈周圍敵潮' },
     core_flame:         { id:'core_flame',         name:'嬰火丹焰',     icon:'🔥', color:'#f97316', type:'active',  cat:'magic',  req:'realm',    minTier:3, maxLv:8, cd:2.10, dmg:62,  scale:0.22, learnable:true, desc:'噴吐多道螺旋金丹靈火，高速穿透並焚燒路徑上所有敵人' },
     tiangang_strike:    { id:'tiangang_strike',    name:'天罡降雷',     icon:'⚡', color:'#fde047', type:'active',  cat:'magic',  req:'realm',    minTier:3, maxLv:8, cd:2.55, dmg:132, scale:0.23, learnable:true, desc:'精準鎖定場上血量最高的首領／小王劈落天罡神雷並濺射周圍' },
     golden_core_body:   { id:'golden_core_body',   name:'無瑕金丹',     icon:'🌟', color:'#eab308', type:'passive', req:'realm',    minTier:3, maxLv:8, bonuses:{ hpFlat:52, atkPct:0.03, dmgReduce:0.01 }, desc:'每級：最大氣血 +52、全傷害 +3%、最終減傷 +1%' },
@@ -2117,7 +2117,7 @@
     core_pressure:      { id:'core_pressure',      name:'金丹威壓',     icon:'👑', color:'#fb923c', type:'passive', req:'realm',    minTier:3, maxLv:8, bonuses:{ critRate:0.02, critMult:0.06, bossPct:0.03 }, desc:'每級：暴擊 +2%、暴傷 +6%、對首領 +3%' },
 
     // ==================== 元嬰期通用 (Tier 4, Lv.100 悟道 — 7 招: 4 主動 + 3 心法) ====================
-    nascent_beam:       { id:'nascent_beam',       name:'元嬰法相天威', icon:'🌌', color:'#c084fc', type:'active',  cat:'magic',  req:'realm',    minTier:4, maxLv:8, cd:2.45, dmg:175, scale:0.24, learnable:true, desc:'元嬰法相睜目！發射貫穿全場的紫金太虛神光重創路徑敵軍' },
+    nascent_beam:       { id:'nascent_beam',       name:'元嬰法相天威', icon:'🌌', color:'#c084fc', type:'active',  cat:'magic',  req:'realm',    minTier:4, maxLv:8, cd:2.45, dmg:220, scale:0.24, learnable:true, desc:'元嬰法相睜目！發射貫穿全場的紫金太虛神光重創路徑敵軍' },
     space_rift:         { id:'space_rift',         name:'虛空裂縫',     icon:'🌀', color:'#a855f7', type:'active',  cat:'magic',  req:'realm',    minTier:4, maxLv:8, cd:4.20, dmg:64,  scale:0.24, learnable:true, desc:'撕裂空間形成持續 3 秒的暗紫黑洞，緩速並碾碎範圍內所有妖魔' },
     immortal_thunder:   { id:'immortal_thunder',   name:'天劫神雷',     icon:'🌩️', color:'#e879f9', type:'active',  cat:'magic',  req:'realm',    minTier:4, maxLv:8, cd:2.85, dmg:160, scale:0.24, learnable:true, desc:'引動元嬰雷劫環繞自身劈落 6 道滅世紫雷，清場並暈眩' },
     soul_clone_orb:     { id:'soul_clone_orb',     name:'元嬰出竅靈彈', icon:'👶', color:'#fef08a', type:'active',  cat:'ranged', req:'realm',    minTier:4, maxLv:8, cd:1.90, dmg:120, scale:0.24, learnable:true, desc:'浮空元嬰本體齊射 4 枚高能追蹤金彈，自動獵殺首領與強敵' },
@@ -2126,15 +2126,15 @@
     void_breaker:       { id:'void_breaker',       name:'碎虛破界',     icon:'💥', color:'#fde047', type:'passive', req:'realm',    minTier:4, maxLv:8, bonuses:{ critRate:0.02, critMult:0.08, bossPct:0.05 }, desc:'每級：暴擊 +2%、暴傷 +8%、對首領 +5%' },
 
     // ==================== 青元劍宗 (sword — 20 招: 10 主動 + 10 心法) ====================
-    bamboo_swords:      { id:'bamboo_swords',      name:'青竹蜂雲劍',   icon:'⚔️', color:'#fde047', type:'active',  cat:'ranged', req:'sword',    minTier:2, maxLv:8, cd:0.90, dmg:42,  scale:0.21, desc:'齊射高速穿透青竹飛劍，成排貫穿敵陣' },
+    bamboo_swords:      { id:'bamboo_swords',      name:'青竹蜂雲劍',   icon:'⚔️', color:'#fde047', type:'active',  cat:'ranged', req:'sword',    minTier:2, maxLv:8, cd:0.90, dmg:58,  scale:0.21, desc:'齊射高速穿透青竹飛劍，成排貫穿敵陣' },
     qingyuan_wave:      { id:'qingyuan_wave',      name:'青元劍芒',     icon:'🌊', color:'#5eead4', type:'active',  cat:'ranged', req:'sword',    minTier:2, maxLv:8, cd:1.65, dmg:56,  scale:0.21, learnable:true, desc:'揮出寬幅青金色月牙劍波，橫掃並擊退整排敵軍' },
     sword_wheel:        { id:'sword_wheel',        name:'青竹輪劍斬',   icon:'🌀', color:'#2dd4bf', type:'active',  cat:'ranged', req:'sword',    minTier:2, maxLv:8, cd:1.85, dmg:52,  scale:0.21, learnable:true, desc:'以自身為心急旋青竹劍氣輪，360° 割裂並擊退近身妖獸', castCfg:{ arch:'radial', fxKind:'spin', r:92, rPer:6, kb:150 } },
     green_sword_rain:   { id:'green_sword_rain',   name:'青元劍雨',     icon:'🌧️', color:'#5eead4', type:'active',  cat:'ranged', req:'sword',    minTier:2, maxLv:8, cd:2.05, dmg:58,  scale:0.21, learnable:true, desc:'於敵群上空召喚青碧劍雨連環降落轟擊範圍敵軍', castCfg:{ arch:'pillar', cnt:3, cntPer:3, r:56, rPer:3 } },
-    dageng_array:       { id:'dageng_array',       name:'大庚劍陣',     icon:'✴️', color:'#38bdf8', type:'active',  cat:'magic',  req:'sword',    minTier:3, maxLv:8, cd:0.38, dmg:38,  scale:0.22, desc:'喚出金色劍氣光陣繞身飛旋，持續切割一切近身之敵' },
+    dageng_array:       { id:'dageng_array',       name:'大庚劍陣',     icon:'✴️', color:'#38bdf8', type:'active',  cat:'ranged', req:'sword',    minTier:3, maxLv:8, cd:0.38, dmg:46,  scale:0.22, desc:'喚出金色劍氣光陣繞身飛旋，持續切割一切近身之敵' },
     golden_lotus_sword: { id:'golden_lotus_sword', name:'金蓮劍氣爆',   icon:'🪷', color:'#fef08a', type:'active',  cat:'ranged', req:'sword',    minTier:3, maxLv:8, cd:2.20, dmg:96,  scale:0.22, learnable:true, desc:'擲出劍氣金蓮，命中後爆裂成 8 道四散穿透小飛劍！' },
     pierce_star_sword:  { id:'pierce_star_sword',  name:'破星寒劍光',   icon:'🌠', color:'#38bdf8', type:'active',  cat:'ranged', req:'sword',    minTier:3, maxLv:8, cd:1.95, dmg:106, scale:0.22, learnable:true, desc:'凝數十柄飛劍合一射出極速穿星劍束，對首領額外 +25% 傷害！', castCfg:{ arch:'proj', pKind:'beam_wave', cnt:1, cntPer:5, spread:0.14, spd:650, pr:20, pierce:12, life:0.95, bossBonus:1.25 } },
     sword_chain_arc:    { id:'sword_chain_arc',    name:'辟邪劍雷閃',   icon:'⚡', color:'#fde047', type:'active',  cat:'ranged', req:'sword',    minTier:3, maxLv:8, cd:1.75, dmg:82,  scale:0.22, learnable:true, desc:'金雷劍絲在敵陣中高速折射彈跳，麻痺並串燒敵潮', castCfg:{ arch:'chain', jumps:5, jumpsPer:2, range:225, stun:0.35, col:'#fde047' } },
-    thunder_swords:     { id:'thunder_swords',     name:'萬劍天劫',     icon:'⚡', color:'#facc15', type:'active',  cat:'magic',  req:'sword',    minTier:4, maxLv:8, cd:2.25, dmg:148, scale:0.24, desc:'辟邪神雷加持！召喚漫天金雷巨劍轟落並附帶雷網麻痺' },
+    thunder_swords:     { id:'thunder_swords',     name:'萬劍天劫',     icon:'⚡', color:'#facc15', type:'active',  cat:'ranged', req:'sword',    minTier:4, maxLv:8, cd:2.25, dmg:148, scale:0.24, desc:'辟邪神雷加持！召喚漫天金雷巨劍轟落並附帶雷網麻痺' },
     immortal_sword_domain:{ id:'immortal_sword_domain',name:'萬劍歸宗域',icon:'⚜️', color:'#fde047', type:'active',  cat:'ranged', req:'sword',    minTier:4, maxLv:8, cd:3.90, dmg:56,  scale:0.24, learnable:true, desc:'展開跟隨修士的青金八卦劍域，持續 3 秒絞殺並牽引範圍妖魔', castCfg:{ arch:'zone', zKind:'array', cnt:1, r:126, rPer:7, dur:3.0, follow:true, pull:true } },
     sword_heart:        { id:'sword_heart',        name:'劍心通明',     icon:'💠', color:'#38bdf8', type:'passive', req:'sword',    minTier:2, maxLv:8, bonuses:{ rangedPct:0.04, cdr:0.02 },               desc:'每級：飛劍傷害 +4%、冷卻縮減 -2%' },
     sword_intent:       { id:'sword_intent',       name:'庚金劍意',     icon:'⚡', color:'#fde047', type:'passive', req:'sword',    minTier:2, maxLv:8, bonuses:{ critRate:0.02, bossPct:0.03 },            desc:'每級：暴擊率 +2%、對首領妖王增傷 +3%' },
@@ -2148,11 +2148,11 @@
     sword_dao_apex:     { id:'sword_dao_apex',     name:'太虛劍道',     icon:'🌌', color:'#38bdf8', type:'passive', req:'sword',    minTier:4, maxLv:8, bonuses:{ atkPct:0.04, critMult:0.08, cdr:0.02 },   desc:'每級：全傷害 +4%、暴傷 +8%、冷卻 -2%' },
 
     // ==================== 血焰刀門 (blade — 20 招: 10 主動 + 10 心法) ====================
-    blood_cleave:       { id:'blood_cleave',       name:'血煞狂刀',     icon:'🔪', color:'#ef4444', type:'active',  cat:'melee',  req:'blade',    minTier:2, maxLv:8, cd:1.15, dmg:62,  scale:0.21, desc:'朝前方劈出霸道扇形血焰刀光，重擊擊退並每次揮砍吸血' },
+    blood_cleave:       { id:'blood_cleave',       name:'血煞狂刀',     icon:'🔪', color:'#ef4444', type:'active',  cat:'melee',  req:'blade',    minTier:2, maxLv:8, cd:1.15, dmg:82,  scale:0.21, desc:'朝前方劈出霸道扇形血焰刀光，重擊擊退並每次揮砍吸血' },
     crimson_rush:       { id:'crimson_rush',       name:'血影斬空刃',   icon:'☄️', color:'#f87171', type:'active',  cat:'melee',  req:'blade',    minTier:2, maxLv:8, cd:1.70, dmg:64,  scale:0.21, learnable:true, desc:'拋出 2～3 道高速旋轉血紅刀輪，貫穿前方成排敵人' },
     blood_chain_chop:   { id:'blood_chain_chop',   name:'血煞連環斬',   icon:'🪓', color:'#dc2626', type:'active',  cat:'melee',  req:'blade',    minTier:2, maxLv:8, cd:1.35, dmg:58,  scale:0.21, learnable:true, desc:'超廣角 150° 狂暴連劈血弧，重擊擊退並吸血續航', castCfg:{ arch:'arc', r:94, rPer:5, spread:2.55, kb:210, leech:0.02 } },
     flame_saber_wave:   { id:'flame_saber_wave',   name:'赤焰刀氣浪',   icon:'🔥', color:'#fb923c', type:'active',  cat:'melee',  req:'blade',    minTier:2, maxLv:8, cd:1.85, dmg:66,  scale:0.21, learnable:true, desc:'橫斬推出寬幅熾紅烈焰刀波，穿透並擊退整列敵陣', castCfg:{ arch:'proj', pKind:'wave', cnt:1, cntPer:4, spread:0.24, spd:510, pr:30, pierce:8, life:0.88, kb:190 } },
-    whirlwind_blade:    { id:'whirlwind_blade',    name:'裂空旋風斬',   icon:'🌪️', color:'#fb923c', type:'active',  cat:'melee',  req:'blade',    minTier:3, maxLv:8, cd:1.45, dmg:84,  scale:0.22, desc:'360° 狂暴血焰旋風重斬，強力清場並震開周遭敵潮' },
+    whirlwind_blade:    { id:'whirlwind_blade',    name:'裂空旋風斬',   icon:'🌪️', color:'#fb923c', type:'active',  cat:'melee',  req:'blade',    minTier:3, maxLv:8, cd:1.45, dmg:98,  scale:0.22, desc:'360° 狂暴血焰旋風重斬，強力清場並震開周遭敵潮' },
     blood_eruption:     { id:'blood_eruption',     name:'血魔震獄斬',   icon:'🩸', color:'#dc2626', type:'active',  cat:'melee',  req:'blade',    minTier:3, maxLv:8, cd:2.45, dmg:120, scale:0.23, learnable:true, desc:'重刀砸地引爆血焰熔岩環，震暈敵群並吸取氣血' },
     shura_stomp:        { id:'shura_stomp',        name:'修羅霸體震',   icon:'💥', color:'#f43f5e', type:'active',  cat:'melee',  req:'blade',    minTier:3, maxLv:8, cd:2.30, dmg:112, scale:0.22, learnable:true, desc:'踏碎大地震出雙重猩紅霸氣環，重暈周圍並清退敵潮', castCfg:{ arch:'radial', fxKind:'ring', r:112, rPer:7, kb:250, stun:0.85, leech:0.02 } },
     crimson_meteor:     { id:'crimson_meteor',     name:'血獄斷嶽印',   icon:'☄️', color:'#b91c1c', type:'active',  cat:'melee',  req:'blade',    minTier:3, maxLv:8, cd:2.40, dmg:126, scale:0.22, learnable:true, desc:'鎖定敵群密集處轟落巨型血刃印記，對首領額外 +25% 破甲', castCfg:{ arch:'seal', r:92, rPer:6, stun:0.9, kb:210, bossBonus:1.25 } },
@@ -2170,15 +2170,15 @@
     asura_overlord:     { id:'asura_overlord',     name:'不敗修羅王',   icon:'👑', color:'#f43f5e', type:'passive', req:'blade',    minTier:4, maxLv:8, bonuses:{ atkPct:0.04, dmgReduce:0.02, bossPct:0.04 }, desc:'每級：全傷 +4%、減傷 +2%、對首領 +4%' },
 
     // ==================== 黃楓・法寶閣 (artifact — 20 招: 10 主動 + 10 心法) ====================
-    iron_shields:       { id:'iron_shields',       name:'玄鐵飛盾',     icon:'🛡️', color:'#eab308', type:'active',  cat:'melee',  req:'artifact', minTier:2, maxLv:8, cd:0.42, dmg:34,  scale:0.21, desc:'數面實體上古玄鐵盾繞身飛旋，重度擊退並碾壓近身敵人' },
+    iron_shields:       { id:'iron_shields',       name:'玄鐵飛盾',     icon:'🛡️', color:'#eab308', type:'active',  cat:'magic',  req:'artifact', minTier:2, maxLv:8, cd:0.42, dmg:52,  scale:0.21, desc:'數面實體上古玄鐵盾繞身飛旋，重度擊退並碾壓近身敵人' },
     spirit_pagoda:      { id:'spirit_pagoda',      name:'金光鎮妖塔',   icon:'🗼', color:'#fbbf24', type:'active',  cat:'magic',  req:'artifact', minTier:2, maxLv:8, cd:2.80, dmg:28,  scale:0.21, learnable:true, desc:'祭出黃金玲瓏小塔鎮落敵群，持續 3 秒減速並金光轟壓' },
     golden_bell_shock:  { id:'golden_bell_shock',  name:'金剛魔鐘震',   icon:'🔔', color:'#fde047', type:'active',  cat:'magic',  req:'artifact', minTier:2, maxLv:8, cd:2.60, dmg:60,  scale:0.21, learnable:true, desc:'敲響玄金法鐘蕩出巨環，擊碎敵方彈幕並重震擊退四周妖獸', castCfg:{ arch:'radial', fxKind:'ring', r:108, rPer:7, kb:240, stun:0.6, clearBullets:true } },
     flying_ring_throw:  { id:'flying_ring_throw',  name:'朱雀神環擊',   icon:'⭕', color:'#f59e0b', type:'active',  cat:'magic',  req:'artifact', minTier:2, maxLv:8, cd:1.65, dmg:56,  scale:0.21, learnable:true, desc:'祭出旋轉熾金寶環高速穿陣，重度擊退並灼燒路徑妖獸', castCfg:{ arch:'proj', pKind:'blade_disc', cnt:2, cntPer:3, spread:0.22, spd:490, pr:12, pierce:6, life:1.1, kb:150 } },
-    sky_seal:           { id:'sky_seal',           name:'翻天寶印',     icon:'🏛️', color:'#f59e0b', type:'active',  cat:'magic',  req:'artifact', minTier:3, maxLv:8, cd:2.15, dmg:122, scale:0.22, desc:'自動鎖定敵人最密集處天降金光古印，造成大範圍重度暈眩' },
+    sky_seal:           { id:'sky_seal',           name:'翻天寶印',     icon:'🏛️', color:'#f59e0b', type:'active',  cat:'magic',  req:'artifact', minTier:3, maxLv:8, cd:1.85, dmg:175, scale:0.22, desc:'自動鎖定敵人最密集處天降金光古印，造成大範圍重度暈眩' },
     eight_ruler_wave:   { id:'eight_ruler_wave',   name:'八靈尺金光',   icon:'📏', color:'#fef08a', type:'active',  cat:'magic',  req:'artifact', minTier:3, maxLv:8, cd:2.05, dmg:102, scale:0.22, learnable:true, desc:'揮動古寶八靈尺射出 3～5 道粗幅穿甲金光洪流！' },
     purple_gourd_beam:  { id:'purple_gourd_beam',  name:'紫金葫蘆光',   icon:'🏺', color:'#fbbf24', type:'active',  cat:'magic',  req:'artifact', minTier:3, maxLv:8, cd:2.15, dmg:110, scale:0.22, learnable:true, desc:'祭起紫金寶葫噴吐熾烈穿甲靈光洪流，對首領額外 +25%', castCfg:{ arch:'proj', pKind:'beam_wave', cnt:2, cntPer:4, spread:0.20, spd:590, pr:24, pierce:10, life:0.95, bossBonus:1.25 } },
     mountain_mirror_ray:{ id:'mountain_mirror_ray',name:'照妖古鏡光',   icon:'🪞', color:'#fef08a', type:'active',  cat:'magic',  req:'artifact', minTier:3, maxLv:8, cd:1.80, dmg:86,  scale:0.22, learnable:true, desc:'古寶照妖鏡折射純陽金光於敵群間連續彈射並定身暈眩', castCfg:{ arch:'chain', jumps:5, jumpsPer:2, range:235, stun:0.45, col:'#fde047' } },
-    xutian_cauldron:    { id:'xutian_cauldron',    name:'虛天鼎冰焰',   icon:'🏮', color:'#38bdf8', type:'active',  cat:'magic',  req:'artifact', minTier:4, maxLv:8, cd:4.20, dmg:54,  scale:0.24, desc:'祭出通天靈寶虛天鼎，持續 3 秒噴發乾藍冰焰冰封灼燒' },
+    xutian_cauldron:    { id:'xutian_cauldron',    name:'虛天鼎冰焰',   icon:'🏮', color:'#38bdf8', type:'active',  cat:'magic',  req:'artifact', minTier:4, maxLv:8, cd:4.20, dmg:88,  scale:0.24, desc:'祭出通天靈寶虛天鼎，持續 3 秒噴發乾藍冰焰冰封灼燒並微幅護體回氣' },
     ancient_seal_rain:  { id:'ancient_seal_rain',  name:'太古鎮山印雨', icon:'🏔️', color:'#f59e0b', type:'active',  cat:'magic',  req:'artifact', minTier:4, maxLv:8, cd:2.55, dmg:152, scale:0.24, learnable:true, desc:'天空連降數道上古鎮山金柱轟壓敵潮並重度暈眩', castCfg:{ arch:'pillar', cnt:4, cntPer:3, r:72, rPer:3, stun:0.75, bossBonus:1.2 } },
     artifact_sync:      { id:'artifact_sync',      name:'人寶合一',     icon:'🏮', color:'#eab308', type:'passive', req:'artifact', minTier:2, maxLv:8, bonuses:{ atkPct:0.03, aoePct:0.03 },               desc:'每級：全神通傷害 +3%、神通範圍 +3%' },
     golden_shell:       { id:'golden_shell',       name:'金光護體',     icon:'🛡️', color:'#f59e0b', type:'passive', req:'artifact', minTier:2, maxLv:8, bonuses:{ armor:4, dmgReduce:0.02, hpFlat:22 },     desc:'每級：防禦 +4、減傷 +2%、最大氣血 +22' },
@@ -2192,7 +2192,7 @@
     supreme_treasure_dao:{ id:'supreme_treasure_dao',name:'萬寶歸一體', icon:'💎', color:'#38bdf8', type:'passive', req:'artifact', minTier:4, maxLv:8, bonuses:{ magicPct:0.05, dmgReduce:0.02, cdr:0.02 }, desc:'每級：法寶傷 +5%、減傷 +2%、冷卻 -2%' },
 
     // ==================== 天符門 (talisman — 20 招: 10 主動 + 10 心法) ====================
-    fire_talisman:      { id:'fire_talisman',      name:'烈火爆裂符',   icon:'📜', color:'#f97316', type:'active',  cat:'magic',  req:'talisman', minTier:2, maxLv:8, cd:1.32, dmg:46,  scale:0.21, desc:'拋出多張朱砂烈火靈符，爆裂並留下持續灼燒火海' },
+    fire_talisman:      { id:'fire_talisman',      name:'烈火爆裂符',   icon:'📜', color:'#f97316', type:'active',  cat:'magic',  req:'talisman', minTier:2, maxLv:8, cd:1.32, dmg:62,  scale:0.21, desc:'拋出多張朱砂烈火靈符，爆裂並留下持續灼燒火海' },
     frost_talisman:     { id:'frost_talisman',     name:'玄冰鎮魂符',   icon:'❄️', color:'#7dd3fc', type:'active',  cat:'magic',  req:'talisman', minTier:2, maxLv:8, cd:1.65, dmg:50,  scale:0.21, learnable:true, desc:'拋出追蹤寒冰符籙，命中炸裂冰霜新星並冰凍周圍敵群' },
     wind_talisman:      { id:'wind_talisman',      name:'疾風青靈符',   icon:'🌪️', color:'#34d399', type:'active',  cat:'magic',  req:'talisman', minTier:2, maxLv:8, cd:1.45, dmg:52,  scale:0.21, learnable:true, desc:'甩出青風靈符化成 3～5 道穿透疾風月刃掃射敵群', castCfg:{ arch:'proj', pKind:'wind', cnt:3, cntPer:3, spread:0.16, spd:560, pr:13, pierce:4, life:1.05 } },
     earth_seal_talisman:{ id:'earth_seal_talisman',name:'巨岩鎮壓符',   icon:'🪨', color:'#eab308', type:'active',  cat:'magic',  req:'talisman', minTier:2, maxLv:8, cd:2.35, dmg:74,  scale:0.21, learnable:true, desc:'擲出厚土鎮壓靈符，於最密集妖群降下巨岩符印重暈碾壓', castCfg:{ arch:'seal', r:86, rPer:5, stun:0.95, kb:180 } },
@@ -2214,19 +2214,19 @@
     talisman_sage:      { id:'talisman_sage',      name:'符道通玄',     icon:'🌌', color:'#a78bfa', type:'passive', req:'talisman', minTier:4, maxLv:8, bonuses:{ atkPct:0.04, cdr:0.02, critMult:0.07 },   desc:'每級：全傷害 +4%、冷卻 -2%、暴傷 +7%' },
 
     // ==================== 靈獸山 (spirit — 20 招: 10 主動 + 10 心法) ====================
-    gold_beetles:       { id:'gold_beetles',       name:'噬金蟲群',     icon:'🪲', color:'#facc15', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:8, cd:1.25, dmg:38,  scale:0.21, desc:'釋放自主尋敵撕咬的金色噬金蟲，咬殺後自動轉擊下個目標' },
+    gold_beetles:       { id:'gold_beetles',       name:'噬金蟲群',     icon:'🪲', color:'#facc15', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:8, cd:1.25, dmg:26,  scale:0.21, desc:'釋放自主尋敵撕咬的金色噬金蟲，咬殺後自動轉擊下個目標' },
     ice_phoenix_wing:   { id:'ice_phoenix_wing',   name:'銀翅靈禽羽',   icon:'🦅', color:'#6ee7b7', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:8, cd:1.65, dmg:52,  scale:0.21, learnable:true, desc:'召喚靈禽扇出翠銀寒羽扇形齊射，穿透並減速敵群' },
     blood_jade_spider_summon:{ id:'blood_jade_spider_summon',name:'血玉靈蛛群',icon:'🕷️', color:'#fb7185', type:'active', cat:'ranged', req:'spirit', minTier:2, maxLv:8, cd:1.60, dmg:44, scale:0.21, learnable:true, desc:'放出成群高速赤紅血玉靈蛛撲咬並緩速敵人', castCfg:{ arch:'summon', sKind:'beetle', cnt:2, cntPer:3, bounces:4, spd:460, life:2.8, col:'#fb7185' } },
     flame_crow_flock:   { id:'flame_crow_flock',   name:'三足火鴉群',   icon:'🐦', color:'#fb923c', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:8, cd:1.75, dmg:56,  scale:0.21, learnable:true, desc:'召喚追蹤敵群的三足金烏火鴉，命中後爆裂熾焰火浪', castCfg:{ arch:'proj', pKind:'fire_orb', cnt:2, cntPer:3, spread:0.22, spd:440, pr:8.5, pierce:1, life:1.3, homing:true, explodeR:56 } },
-    puppet_guardian:    { id:'puppet_guardian',    name:'曲魂傀儡',     icon:'🤖', color:'#34d399', type:'active',  cat:'melee',  req:'spirit',   minTier:3, maxLv:8, cd:2.45, dmg:96,  scale:0.22, desc:'召喚上古機關傀儡自主衝鋒並發射翡翠靈能爆破衝擊波' },
-    tihun_howl:         { id:'tihun_howl',         name:'啼魂獸玄嚎',   icon:'🐺', color:'#a7f3d0', type:'active',  cat:'magic',  req:'spirit',   minTier:3, maxLv:8, cd:2.55, dmg:112, scale:0.23, learnable:true, desc:'喚出啼魂獸虛影發出震魂音波，暈眩周遭敵群並對首領 +30%' },
-    steel_ape_smash:    { id:'steel_ape_smash',    name:'撼山巨猿踏',   icon:'🦍', color:'#4ade80', type:'active',  cat:'melee',  req:'spirit',   minTier:3, maxLv:8, cd:2.35, dmg:118, scale:0.22, learnable:true, desc:'喚出山嶽巨猿虛影重踏密集敵潮，造成大範圍震暈崩裂', castCfg:{ arch:'seal', r:96, rPer:6, stun:1.0, kb:240 } },
-    silver_wolf_pack:   { id:'silver_wolf_pack',   name:'銀月妖狼群',   icon:'🐺', color:'#38bdf8', type:'active',  cat:'melee',  req:'spirit',   minTier:3, maxLv:8, cd:2.30, dmg:88,  scale:0.22, learnable:true, desc:'召喚數頭銀月嘯天狼高速衝撞並炸開銀霜震波', castCfg:{ arch:'summon', sKind:'puppet', cnt:2, cntPer:4, bounces:4, spd:430, life:3.2, explodeR:62, col:'#7dd3fc' } },
-    beetle_swarm:       { id:'beetle_swarm',       name:'成熟蟲海',     icon:'🐝', color:'#fbbf24', type:'active',  cat:'ranged', req:'spirit',   minTier:4, maxLv:8, cd:2.15, dmg:82,  scale:0.24, desc:'漫天成熟體金紅噬金蟲王狂潮，高速連咬撕碎首領血條' },
+    puppet_guardian:    { id:'puppet_guardian',    name:'曲魂傀儡',     icon:'🤖', color:'#34d399', type:'active',  cat:'ranged', req:'spirit',   minTier:3, maxLv:8, cd:2.45, dmg:84,  scale:0.22, desc:'召喚上古機關傀儡自主衝鋒並發射翡翠靈能爆破衝擊波' },
+    tihun_howl:         { id:'tihun_howl',         name:'啼魂獸玄嚎',   icon:'🐺', color:'#a7f3d0', type:'active',  cat:'ranged', req:'spirit',   minTier:3, maxLv:8, cd:2.55, dmg:112, scale:0.23, learnable:true, desc:'喚出啼魂獸虛影發出震魂音波，暈眩周遭敵群並對首領 +30%' },
+    steel_ape_smash:    { id:'steel_ape_smash',    name:'撼山巨猿踏',   icon:'🦍', color:'#4ade80', type:'active',  cat:'ranged', req:'spirit',   minTier:3, maxLv:8, cd:2.35, dmg:118, scale:0.22, learnable:true, desc:'喚出山嶽巨猿虛影重踏密集敵潮，造成大範圍震暈崩裂', castCfg:{ arch:'seal', r:96, rPer:6, stun:1.0, kb:240 } },
+    silver_wolf_pack:   { id:'silver_wolf_pack',   name:'銀月妖狼群',   icon:'🐺', color:'#38bdf8', type:'active',  cat:'ranged', req:'spirit',   minTier:3, maxLv:8, cd:2.30, dmg:88,  scale:0.22, learnable:true, desc:'召喚數頭銀月嘯天狼高速衝撞並炸開銀霜震波', castCfg:{ arch:'summon', sKind:'puppet', cnt:2, cntPer:4, bounces:4, spd:430, life:3.2, explodeR:62, col:'#7dd3fc' } },
+    beetle_swarm:       { id:'beetle_swarm',       name:'成熟蟲海',     icon:'🐝', color:'#fbbf24', type:'active',  cat:'ranged', req:'spirit',   minTier:4, maxLv:8, cd:2.15, dmg:34,  scale:0.24, desc:'漫天成熟體金紅噬金蟲王狂潮，高速連咬撕碎首領血條' },
     golden_roc_tempest: { id:'golden_roc_tempest', name:'金鵬扶搖斬',   icon:'🦅', color:'#fde047', type:'active',  cat:'ranged', req:'spirit',   minTier:4, maxLv:8, cd:2.10, dmg:148, scale:0.24, learnable:true, desc:'真靈金鵬振翅揮出數道巨幅金風羽刃，橫掃貫穿全場妖魔', castCfg:{ arch:'proj', pKind:'wave', cnt:3, cntPer:4, spread:0.24, spd:590, pr:34, pierce:12, life:0.95, kb:200, bossBonus:1.25 } },
-    beast_bond:         { id:'beast_bond',         name:'神念御靈',     icon:'🪲', color:'#10b981', type:'passive', req:'spirit',   minTier:2, maxLv:8, bonuses:{ rangedPct:0.04, speedPct:0.02 },          desc:'每級：靈蟲遠程傷害 +4%、移速 +2%' },
+    beast_bond:         { id:'beast_bond',         name:'神念御靈',     icon:'🪲', color:'#10b981', type:'passive', req:'spirit',   minTier:2, maxLv:8, bonuses:{ rangedPct:0.04, speedPct:0.02 },          desc:'每級：靈蟲傀儡傷害 +4%、移速 +2%' },
     spirit_hive:        { id:'spirit_hive',        name:'靈蟲育養',     icon:'🍯', color:'#34d399', type:'passive', req:'spirit',   minTier:2, maxLv:8, bonuses:{ cdr:0.02, dropPct:0.04, stonePct:0.04 },  desc:'每級：冷卻 -2%、掉寶 +4%、靈石 +4%' },
-    puppet_craft:       { id:'puppet_craft',       name:'機關傀儡術',   icon:'⚙️', color:'#6ee7b7', type:'passive', req:'spirit',   minTier:2, maxLv:8, bonuses:{ meleePct:0.04, hpFlat:22, armor:2 },      desc:'每級：傀儡近戰傷 +4%、氣血 +22、防禦 +2' },
+    puppet_craft:       { id:'puppet_craft',       name:'機關傀儡術',   icon:'⚙️', color:'#6ee7b7', type:'passive', req:'spirit',   minTier:2, maxLv:8, bonuses:{ rangedPct:0.04, hpFlat:22, armor:2 },     desc:'每級：靈蟲傀儡傷 +4%、氣血 +22、防禦 +2' },
     spirit_feed:        { id:'spirit_feed',        name:'靈丹飼獸',     icon:'💊', color:'#4ade80', type:'passive', req:'spirit',   minTier:2, maxLv:8, bonuses:{ atkPct:0.03, regen:2 },                   desc:'每級：全傷害 +3%、每秒回血 +2' },
     beast_swift:        { id:'beast_swift',        name:'御獸奔襲',     icon:'💨', color:'#a7f3d0', type:'passive', req:'spirit',   minTier:2, maxLv:8, bonuses:{ speedPct:0.03, dodge:0.02 },              desc:'每級：移動速度 +3%、閃避率 +2%' },
     swarm_frenzy:       { id:'swarm_frenzy',       name:'蟲群嗜血',     icon:'🔥', color:'#fbbf24', type:'passive', req:'spirit',   minTier:3, maxLv:8, bonuses:{ critRate:0.02, critMult:0.06 },           desc:'每級：暴擊率 +2%、暴擊傷害 +6%' },
@@ -2323,7 +2323,7 @@
   }
   const SINGLE_TARGET_CUSTOM_SKILLS = new Set([
     'mortal_slash','throwing_dart','qi_needles','tiangang_strike','soul_clone_orb',
-    'gold_beetles','beetle_swarm','puppet_guardian','soul_banner','dageng_array','iron_shields',
+    'dageng_array','iron_shields',
   ]);
   const SKILL_SCOPE_TUNING = {
     single: { dmgMult: 1.55, scaleAdd: 0.14, label: '單體', ico: '🎯', bg: 'rgba(154,52,18,0.68)', bd: '#fb923c', fg: '#ffedd5' },
@@ -2580,25 +2580,35 @@
   };
 
   const AFFIX_POOL = [
-    { key:'atkPct',    label:'全神通傷害',   fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.04, perLv:0.0022 },
-    { key:'meleePct',  label:'近戰／刀劍傷', fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.06, perLv:0.0032 },
-    { key:'magicPct',  label:'法術／符毒傷', fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.06, perLv:0.0032 },
-    { key:'rangedPct', label:'飛劍／靈蟲傷', fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.06, perLv:0.0032 },
-    { key:'hpFlat',    label:'最大氣血',     fmt:v=>`+${Math.max(1, Math.round(v))}`,      base:28,   perLv:5.5 },
-    { key:'hpPct',     label:'氣血加成',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.04, perLv:0.0018 },
-    { key:'armor',     label:'護體防禦',     fmt:v=>`+${Math.max(1, Math.round(v))}`,      base:3,    perLv:0.45 },
-    { key:'dmgReduce', label:'最終減傷',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.015,perLv:0.0007 },
-    { key:'cdr',       label:'神通冷卻縮減', fmt:v=>`-${Math.max(1, Math.round(v*100))}%`, base:0.02, perLv:0.0009 },
-    { key:'speedPct',  label:'禦風移速',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.03, perLv:0.0012 },
-    { key:'critRate',  label:'神識暴擊率',   fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.02, perLv:0.0009 },
-    { key:'critMult',  label:'暴擊傷害',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.04, perLv:0.002 },
-    { key:'dodge',     label:'身法閃避',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.018,perLv:0.0007 },
-    { key:'regen',     label:'每秒氣血回復', fmt:v=>`+${Math.max(1, Math.round(v))}/s`,    base:2,    perLv:0.35 },
-    { key:'aoePct',    label:'神通範圍',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.04, perLv:0.0018 },
-    { key:'bossPct',   label:'對妖王增傷',   fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.06, perLv:0.003 },
-    { key:'stonePct',  label:'靈石獲取量',   fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.08, perLv:0.003 },
-    { key:'dropPct',   label:'掉寶氣運',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.07, perLv:0.0028 },
+    { key:'atkPct',    label:'全神通傷害',   fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.04,  perLv:0.0022 },
+    { key:'meleePct',  label:'近戰／刀劍傷', fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.06,  perLv:0.0032 },
+    { key:'magicPct',  label:'法術／符毒傷', fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.06,  perLv:0.0032 },
+    { key:'rangedPct', label:'飛劍／靈蟲傷', fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.06,  perLv:0.0032 },
+    { key:'hpFlat',    label:'最大氣血',     fmt:v=>`+${Math.max(1, Math.round(v))}`,      base:28,    perLv:5.5 },
+    { key:'hpPct',     label:'氣血加成',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.04,  perLv:0.0018 },
+    { key:'armor',     label:'護體防禦',     fmt:v=>`+${Math.max(1, Math.round(v))}`,      base:4,     perLv:0.60 },
+    { key:'dmgReduce', label:'最終減傷',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.01,  perLv:0.00048 },
+    { key:'cdr',       label:'神通冷卻縮減', fmt:v=>`-${Math.max(1, Math.round(v*100))}%`, base:0.01,  perLv:0.00035 },
+    { key:'speedPct',  label:'禦風移速',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.02,  perLv:0.00084 },
+    { key:'critRate',  label:'神識暴擊率',   fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.012, perLv:0.00048 },
+    { key:'critMult',  label:'暴擊傷害',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.03,  perLv:0.00135 },
+    { key:'dodge',     label:'身法閃避',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.012, perLv:0.00048 },
+    { key:'regen',     label:'每秒氣血回復', fmt:v=>`+${Math.max(1, Math.round(v))}/s`,    base:2,     perLv:0.35 },
+    { key:'regenPct',  label:'每秒氣血回復', fmt:v=>`+${(v*100).toFixed(1)}%/s`,           base:0.002, perLv:0.00006 },
+    { key:'aoePct',    label:'神通範圍',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.03,  perLv:0.00125 },
+    { key:'bossPct',   label:'對妖王增傷',   fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.06,  perLv:0.003 },
+    { key:'stonePct',  label:'靈石獲取量',   fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.04,  perLv:0.0015 },
+    { key:'dropPct',   label:'掉寶氣運',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.035, perLv:0.0014 },
   ];
+
+  const SLOT_AFFIX_POOLS = {
+    weapon: ['atkPct','meleePct','magicPct','rangedPct','bossPct','critRate','critMult','aoePct'],
+    armor:  ['hpFlat','hpPct','armor','dmgReduce','regenPct','dodge'],
+    helm:   ['critRate','cdr','aoePct','hpPct','atkPct','armor','dropPct'],
+    boots:  ['speedPct','dodge','dmgReduce','hpFlat','stonePct'],
+    ring:   ['critRate','critMult','atkPct','meleePct','magicPct','rangedPct','cdr','dropPct','stonePct'],
+    amulet: ['bossPct','atkPct','dmgReduce','cdr','critRate','critMult','hpPct','dropPct'],
+  };
 
   const LEGENDARY_POWERS = [
     { id:'leg_thunder', name:'天雷引', desc:'暴擊時 22% 機率降落額外天雷轟擊周圍敵群' },
@@ -2735,7 +2745,7 @@
 
   const PRE30_AFFIX_BIASES = {
     phys:   { fav:['meleePct','rangedPct','atkPct','critRate','critMult','hpFlat','armor','speedPct','dodge'], ban:['magicPct'] },
-    magic:  { fav:['magicPct','atkPct','cdr','aoePct','critRate','critMult','regen','hpFlat'],                 ban:['meleePct','rangedPct'] },
+    magic:  { fav:['magicPct','atkPct','cdr','aoePct','critRate','critMult','regenPct','hpFlat'],              ban:['meleePct','rangedPct'] },
     hybrid: { fav:['atkPct','hpPct','bossPct','critRate','cdr','speedPct','dropPct','stonePct'],               ban:[] },
   };
 
@@ -2765,11 +2775,11 @@
   // Sect Build Archetypes: aligns gear drops, rolled affixes, core Spirit Root stats, & Treasure affinity to the player's sect!
   const SECT_ARCHETYPES = {
     sword:    { label:'飛劍貫穿暴擊流', coreAttrs:['sense','agi','qi'],    favAffixes:['rangedPct','atkPct','critRate','critMult','cdr','bossPct','speedPct'],     banAffixes:['meleePct'] },
-    blade:    { label:'血煞近戰狂戰流', coreAttrs:['body','bone','luck'],  favAffixes:['meleePct','atkPct','hpFlat','hpPct','armor','dmgReduce','critMult','regen'], banAffixes:['magicPct','rangedPct'] },
+    blade:    { label:'血煞近戰狂戰流', coreAttrs:['body','bone','luck'],  favAffixes:['meleePct','atkPct','hpFlat','hpPct','armor','dmgReduce','critMult','regenPct'], banAffixes:['magicPct','rangedPct'] },
     artifact: { label:'古寶鎮壓領域流', coreAttrs:['qi','bone','sense'],   favAffixes:['magicPct','aoePct','atkPct','hpFlat','armor','dmgReduce','cdr','bossPct'],  banAffixes:['rangedPct'] },
     talisman: { label:'符籙連發法爆流', coreAttrs:['qi','agi','luck'],     favAffixes:['magicPct','cdr','aoePct','critRate','critMult','atkPct','speedPct'],       banAffixes:['meleePct','rangedPct'] },
     spirit:   { label:'靈蟲傀儡御獸流', coreAttrs:['sense','agi','luck'],  favAffixes:['rangedPct','meleePct','cdr','speedPct','dodge','bossPct','dropPct','stonePct'], banAffixes:['magicPct'] },
-    ghost:    { label:'幽冥閃避蝕魂流', coreAttrs:['qi','agi','luck'],     favAffixes:['magicPct','aoePct','dodge','critRate','critMult','regen','bossPct','hpPct'], banAffixes:['meleePct','rangedPct'] },
+    ghost:    { label:'幽冥閃避蝕魂流', coreAttrs:['qi','agi','luck'],     favAffixes:['magicPct','aoePct','dodge','critRate','critMult','regenPct','bossPct','hpPct'], banAffixes:['meleePct','rangedPct'] },
     rogue:    { label:'百家全能散修流', coreAttrs:['qi','sense','agi'],    favAffixes:['atkPct','cdr','critRate','critMult','aoePct','bossPct','speedPct','dropPct'], banAffixes:[] },
   };
 
@@ -2865,18 +2875,18 @@
       else diamondPool.push(['bossPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 95)]);
     } else if (slot === 'armor') {
       diamondPool.push(['hpFlat', Math.max(8, Math.round((28 + lv * 5.8) * effMult * roll()))]);
-      diamondPool.push(['armor', Math.max(1, Math.round((2 + lv * 0.34) * effMult * roll()))]);
+      diamondPool.push(['armor', Math.max(2, Math.round((4 + lv * 0.68) * effMult * roll()))]);
     } else if (slot === 'helm') {
       diamondPool.push(['hpFlat', Math.max(6, Math.round((16 + lv * 3.2) * effMult * roll()))]);
-      diamondPool.push(['critRate', pctInt((0.02 + lv * 0.0007) * effMult * roll(), 24)]);
+      diamondPool.push(['critRate', pctInt((0.012 + lv * 0.00038) * effMult * roll(), 14)]);
     } else if (slot === 'boots') {
-      diamondPool.push(['speedPct', pctInt((0.04 + lv * 0.0012) * effMult * roll(), 36)]);
-      diamondPool.push(['dodge', pctInt((0.012 + lv * 0.00045) * effMult * roll(), 18)]);
+      diamondPool.push(['speedPct', pctInt((0.03 + lv * 0.00082) * effMult * roll(), 26)]);
+      diamondPool.push(['dodge', pctInt((0.009 + lv * 0.00031) * effMult * roll(), 13)]);
     } else if (slot === 'ring') {
-      diamondPool.push(['critMult', pctInt((0.04 + lv * 0.0022) * effMult * roll(), 90)]);
-      diamondPool.push(['critRate', pctInt((0.018 + lv * 0.0006) * effMult * roll(), 22)]);
+      diamondPool.push(['critMult', pctInt((0.03 + lv * 0.0015) * effMult * roll(), 60)]);
+      diamondPool.push(['critRate', pctInt((0.010 + lv * 0.00034) * effMult * roll(), 13)]);
     } else {
-      diamondPool.push(['regen', Math.max(1, Math.round((1 + lv * 0.22) * effMult * roll()))]);
+      diamondPool.push(['cdr', pctInt((0.015 + lv * 0.00035) * effMult * roll(), 10)]);
       diamondPool.push(['bossPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 95)]);
     }
     // Fold Pre-30 Universal Legendary signature bonus cleanly inside the 2-entry diamondPool (never exceeds 2 ◆ lines!)
@@ -2902,9 +2912,11 @@
     const afMaxMult = 1.18 + (lv - 1) * 0.0022; // 1.18 -> 1.40
     const numAffixes = rDef.affixMin + Math.floor(Math.random() * (rDef.affixMax - rDef.affixMin + 1));
     const bias = pre30Tpl ? (PRE30_AFFIX_BIASES[pre30Tpl.kind] || PRE30_AFFIX_BIASES.hybrid) : null;
+    const slotAllowedKeys = SLOT_AFFIX_POOLS[slot] || null;
+    const slotPool = slotAllowedKeys ? AFFIX_POOL.filter(a => slotAllowedKeys.includes(a.key)) : [...AFFIX_POOL];
     const allowedPool = bias
-      ? AFFIX_POOL.filter(a => !bias.ban.includes(a.key))
-      : arch ? AFFIX_POOL.filter(a => !arch.banAffixes.includes(a.key)) : [...AFFIX_POOL];
+      ? slotPool.filter(a => !bias.ban.includes(a.key))
+      : arch ? slotPool.filter(a => !arch.banAffixes.includes(a.key)) : slotPool;
     const favPool = bias
       ? allowedPool.filter(a => bias.fav.includes(a.key)).sort(() => Math.random() - 0.5)
       : arch ? allowedPool.filter(a => arch.favAffixes.includes(a.key)).sort(() => Math.random() - 0.5) : [];
@@ -2920,8 +2932,13 @@
       chosenKeys.add(af.key);
       const afRoll = afMinMult + Math.random() * (afMaxMult - afMinMult);
       const raw = (af.base + lv * af.perLv) * afRoll * (0.85 + effMult * 0.22);
-      const scaledRaw = af.key === 'hpFlat' ? raw * 0.65 : af.key === 'armor' ? raw * 0.65 : raw;
-      const val = ['hpFlat','armor','regen'].includes(af.key) ? Math.max(1, Math.round(scaledRaw)) : pctInt(scaledRaw, af.key === 'critMult' ? 48 : 95);
+      const scaledRaw = af.key === 'hpFlat' ? raw * 0.65 : raw;
+      const afCap = af.key === 'critMult' ? 34 : af.key === 'critRate' ? 18 : af.key === 'cdr' ? 14 : af.key === 'dmgReduce' ? 22 : af.key === 'dropPct' ? 45 : af.key === 'stonePct' ? 48 : 95;
+      const val = ['hpFlat','armor','regen'].includes(af.key)
+        ? Math.max(1, Math.round(scaledRaw))
+        : af.key === 'regenPct'
+          ? Math.min(18, Math.max(2, Math.round(scaledRaw * 1000))) / 1000
+          : pctInt(scaledRaw, afCap);
       affixes.push({ key: af.key, val });
     }
 
@@ -2982,7 +2999,7 @@
   const ALCHEMY_UPGRADES = [
     { id:'hp',    name:'洗髓伐毛丹', icon:'❤️', max:20, baseCost:400, step:6,  unit:'%', sign:'+', desc:'每階永久 +6% 最大氣血' },
     { id:'atk',   name:'聚靈增元丹', icon:'⚔️', max:20, baseCost:500, step:7,  unit:'%', sign:'+', desc:'每階永久 +7% 全神通傷害' },
-    { id:'haste', name:'清心凝神丹', icon:'⚡', max:20, baseCost:550, step:3,  unit:'%', sign:'-', desc:'每階永久 -3% 神通冷卻' },
+    { id:'haste', name:'清心凝神丹', icon:'⚡', max:20, baseCost:550, step:1.5, unit:'%', sign:'-', desc:'每階永久 -1.5% 神通冷卻' },
     { id:'exp',   name:'合氣修煉丹', icon:'📘', max:20, baseCost:650, step:10, unit:'%', sign:'+', desc:'每階永久 +10% 獲得修為經驗' },
     { id:'stone', name:'聚寶納靈訣', icon:'💎', max:20, baseCost:450, step:15, unit:'%', sign:'+', desc:'每階永久 +15% 靈石掉落量' },
     { id:'loot',  name:'尋寶靈瞳丹', icon:'🎁', max:10, baseCost:600, step:7,  unit:'%', sign:'+', desc:'每階永久 +7% 高階裝備與套裝掉率' },
@@ -7128,7 +7145,7 @@
 
     const uHp    = 1 + getAlchLv('hp') * 0.06;
     const uAtk   = 1 + getAlchLv('atk') * 0.07;
-    const uHaste = getAlchLv('haste') * 0.03;
+    const uHaste = getAlchLv('haste') * 0.015;
     const uExp   = 1 + getAlchLv('exp') * 0.10;
     const uStone = 1 + getAlchLv('stone') * 0.15;
     const uLoot  = 1 + getAlchLv('loot') * 0.07;
@@ -7136,7 +7153,7 @@
     const realm = REALMS[p.realmTier || 0] || REALMS[0];
 
     // Aggregate Equipped Diablo Gear + Socketed Monster Cores + Legendary Powers + 2pc/4pc Sect Sets!
-    const gSum = { atkPct:0, meleePct:0, magicPct:0, rangedPct:0, hpFlat:0, hpPct:0, armor:0, dmgReduce:0, cdr:0, speedPct:0, critRate:0, critMult:0, dodge:0, regen:0, aoePct:0, bossPct:0, stonePct:0, dropPct:0, expPct:0 };
+    const gSum = { atkPct:0, meleePct:0, magicPct:0, rangedPct:0, hpFlat:0, hpPct:0, armor:0, dmgReduce:0, cdr:0, speedPct:0, critRate:0, critMult:0, dodge:0, regen:0, regenPct:0, aoePct:0, bossPct:0, stonePct:0, dropPct:0, expPct:0 };
     const legPowers = new Set();
     let weaponAffinityBonus = 0;
     const bossCoreBestTier = {}; // 首領王核唯一共鳴：同種王核只取最高階 1 顆生效
@@ -7265,8 +7282,8 @@
     p.cdr = Math.min(evCdr > 0 ? 0.72 : 0.58, cdr + evCdr);
 
     p.dodge = Math.min(0.38, 0.02 + gSum.dodge + pSum.dodge * 0.8 + set2Dodge + tm.dodge + tA * 0.03 + (p.sectId === 'ghost' ? 0.12 : 0) + (p.specId === 'ro_free' ? 0.12 : 0));
-    p.armor = Math.round((1 + p.level * 0.25 + pSum.armor * 0.75 + gSum.armor + set2Armor * 0.75 + tm.armor * 0.75 + aBo) * (p.sectId === 'artifact' ? 1.25 : 1));
-    p.regen = Math.max(1, Math.round(1 + p.level * 0.08 + pSum.regen * 0.60 + gSum.regen * 0.70 + tm.regen * 0.70 + p.maxHp * tm.regenPct * 0.55 + tBo));
+    p.armor = Math.round((1 + p.level * 0.25 + pSum.armor * 0.75 + gSum.armor + set2Armor + tm.armor + aBo) * (p.sectId === 'artifact' ? 1.25 : 1));
+    p.regen = Math.max(1, Math.round(1 + p.level * 0.08 + pSum.regen * 0.60 + gSum.regen + tm.regen + p.maxHp * (gSum.regenPct + tm.regenPct * 0.55) + tBo));
     p.aoeMult = Math.min(2.35, 1 + gSum.aoePct + pSum.aoePct + set2Aoe + tm.aoePct + tQ * 0.04 + (p.sectId === 'blade' ? 0.22 : p.sectId === 'artifact' ? 0.20 : 0) + (p.specId === 'bl_crit' || p.specId === 'ta_array' || p.specId === 'gh_toxic' ? 0.35 : 0));
     p.dmgReduce = Math.min(0.42, pSum.dmgReduce * 0.75 + gSum.dmgReduce + tm.dmgReduce * 0.8 + tBo * 0.01 + (p.specId === 'bl_vamp' ? 0.10 : 0));
     p.pickupRadius = Math.round(96 * (1 + pSum.pickup + (tm.pickupPct || 0)));
@@ -7295,7 +7312,7 @@
       skills: getStarterSkillsForChar(ch),
       maxHp: 95, hp: 95, invuln: 0, hitFlash: 0, dashCd: 0, dashTimer: 0, dashDx: 1, dashDy: 0,
       skillTimers: {}, damageLog: {}, swordCastCounter: 0, emote: null, emoteTimer: 0, beamTimer: 0,
-      castFlash: 0, castFlashCol: '#5eead4', swordTraitCd: 0, aegisCd: 0, aegisReady: ch.sectId === 'artifact', spiritHaste: 0,
+      castFlash: 0, castFlashCol: '#5eead4', swordTraitCd: 0, ghostCounterCd: 0, bladeSet4Cd: 0, talismanSet4Cd: 0, aegisCd: 0, aegisReady: ch.sectId === 'artifact', spiritHaste: 0,
       // 4 Realm-Tier Signature Mechanics (Difficulty-Neutral Lore Perks!)
       qiVeilReady: (ch.realmTier || 0) >= 1, qiVeilCd: 0,
       jindanPulseCd: 5.0, nascentFireCd: 2.2, nascentCheatReady: (ch.realmTier || 0) >= 4,
@@ -7439,21 +7456,25 @@
     addFloatText(enemy.x, enemy.y - enemy.r * 0.6, isCrit ? `${dmg}!` : `${dmg}`, isCrit ? '#fef08a' : (opts.color || '#ffffff'), isCrit ? 16 : 12.5, isCrit, true);
     if (isCrit || Math.random() < 0.15) spawnParticles(enemy.x, enemy.y, isCrit ? 2 : 1, isCrit ? '#fde047' : (opts.color || (sk && sk.color) || '#5eead4'), { spd: isCrit ? 115 : 70, size: isCrit ? 2.8 : 2.1, life: 0.26 });
 
-    // Sword Sect Innate Trait 【劍心貫日・暴擊御雷】: crit fires a free homing golden Pixie Thunder Sword!
+    // Sword Sect Innate Trait 【劍心貫日・暴擊御雷】: crit fires a free homing golden Pixie Thunder Sword (+20% vs Boss)!
     if (!opts.isProc && isCrit && p.sectId === 'sword' && (p.swordTraitCd || 0) <= 0) {
-      p.swordTraitCd = 0.55;
+      p.swordTraitCd = 0.35;
       const t = findNearest(p.x, p.y, 480, 1)[0] || enemy;
       const a = Math.atan2(t.y - p.y, t.x - p.x);
-      state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 640, vy: Math.sin(a) * 640, r: 9.5, dmg: Math.max(26, rawDmg * 0.72), sid: 'bamboo_swords', pierce: 4, hitSet: new Set(), color: '#fde047', life: 1.05, homing: true });
+      state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 640, vy: Math.sin(a) * 640, r: 9.5, dmg: Math.max(28, rawDmg * 0.72), sid: 'bamboo_swords', pierce: 4, hitSet: new Set(), color: '#fde047', life: 1.05, homing: true, bossBonus: 1.20 });
       spawnParticles(p.x, p.y, 5, '#fde047', { spd: 130, size: 3.5, life: 0.3 });
     }
-    // Legendary Thunder Proc or Talisman 4pc Set Proc
-    if (!opts.isProc && ((isCrit && p.legPowers.has('leg_thunder') && Math.random() < 0.22) || (p.sectId === 'talisman' && p.activeSetCnt >= 4 && sk && sk.req === 'talisman' && Math.random() < 0.28))) {
+    // Legendary Thunder Proc or Talisman 4pc Set Proc (0.20s ICD on Talisman 4pc prevents multi-mob chain explosion)
+    const legThunderProc = !opts.isProc && isCrit && p.legPowers.has('leg_thunder') && Math.random() < 0.22;
+    const talSet4Proc = !opts.isProc && p.sectId === 'talisman' && p.activeSetCnt >= 4 && sk && sk.req === 'talisman' && (p.talismanSet4Cd || 0) <= 0 && Math.random() < 0.28;
+    if (legThunderProc || talSet4Proc) {
+      if (talSet4Proc) p.talismanSet4Cd = 0.20;
       state.effects.push({ kind: 'pillar', x: enemy.x, y: enemy.y, r: 54 * p.aoeMult, color: '#a5b4fc', life: 0.3, maxLife: 0.3 });
       for (const o of state.enemies) if (!o.dead && Math.hypot(o.x - enemy.x, o.y - enemy.y) <= 64 * p.aoeMult + o.r) dealDamage(o, rawDmg * 0.55, skillId, { isProc: true, color: '#c7d2fe' });
     }
-    // Blade 4pc Set Blood Explosion on Crit
-    if (!opts.isProc && isCrit && p.sectId === 'blade' && p.activeSetCnt >= 4 && sk && sk.req === 'blade') {
+    // Blade 4pc Set Blood Explosion on Crit (0.35s ICD prevents 16-mob splash chain-multiplication)
+    if (!opts.isProc && isCrit && p.sectId === 'blade' && p.activeSetCnt >= 4 && sk && sk.req === 'blade' && (p.bladeSet4Cd || 0) <= 0) {
+      p.bladeSet4Cd = 0.35;
       const br = 110 * p.aoeMult;
       state.effects.push({ kind: 'ring', x: enemy.x, y: enemy.y, r: br, color: '#ef4444', life: 0.28, maxLife: 0.28 });
       for (const o of state.enemies) if (o !== enemy && !o.dead && Math.hypot(o.x - enemy.x, o.y - enemy.y) <= br + o.r) dealDamage(o, rawDmg * 0.45, skillId, { isProc: true, color: '#fca5a5' });
@@ -7683,12 +7704,13 @@
   function hurtPlayer(rawDmg, isMajor = false) {
     const p = state.player;
     if (p.invuln > 0 || p.dashTimer > 0 || (state && state.stageCleared)) return;
-    // Artifact Sect Innate Trait 【玄光護寶盾】: completely blocks 1 hit every 8s and blasts enemies back!
+    // Artifact Sect Innate Trait 【玄光護寶盾】: completely blocks 1 hit every 6.5s, heals 5% Max HP, and blasts enemies back!
     if (p.sectId === 'artifact' && p.aegisReady) {
-      p.aegisReady = false; p.aegisCd = 8.0; p.invuln = 0.55; sfx.boom(); state.shake = Math.max(state.shake, 7);
+      p.aegisReady = false; p.aegisCd = 6.5; p.invuln = 0.55; sfx.boom(); state.shake = Math.max(state.shake, 7);
       const ar = 145 * p.aoeMult;
       state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: ar, color: '#fde047', life: 0.4, maxLife: 0.4 });
       spawnParticles(p.x, p.y, 12, '#fde047', { spd: 180, size: 4.2, life: 0.4 });
+      healPlayer(Math.max(4, Math.round(p.maxHp * 0.05)), false);
       addFloatText(p.x, p.y - 30, '🛡️ 玄光護盾抵擋！', '#fde047', 15, true);
       for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= ar + e.r) dealDamage(e, 52 + p.level * 2.5, 'iron_shields', { isProc: true, stun: 0.9, knockback: 320, color: '#fde047' });
       return;
@@ -7696,13 +7718,14 @@
     const sup = getLevelSuppression(p.level, state.stage.recLv);
     if (Math.random() < Math.max(0, p.dodge - sup.dodgePen)) {
       p.invuln = 0.25;
-      // Ghost Sect Innate Trait 【幽冥反蝕】: dodging unleashes a toxic soul nova & heals 5% Max HP!
-      if (p.sectId === 'ghost') {
+      // Ghost Sect Innate Trait 【幽冥反蝕】: dodging unleashes a toxic soul nova & heals 2.5% Max HP (2.5s ICD)!
+      if (p.sectId === 'ghost' && (p.ghostCounterCd || 0) <= 0) {
+        p.ghostCounterCd = 2.5;
         const gr = 120 * p.aoeMult;
         state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: gr, color: '#c084fc', life: 0.34, maxLife: 0.34 });
         spawnParticles(p.x, p.y, 8, '#e879f9', { spd: 145, size: 3.5, life: 0.36 });
         for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= gr + e.r) dealDamage(e, 38 + p.level * 2, 'venom_miasma', { isProc: true, slow: 2.0, color: '#e879f9' });
-        healPlayer(Math.max(4, Math.round(p.maxHp * 0.05)), false);
+        healPlayer(Math.max(4, Math.round(p.maxHp * 0.025)), false);
         addFloatText(p.x, p.y - 26, '☠️ 鬼步反蝕！', '#e879f9', 14, true);
       } else {
         addFloatText(p.x, p.y - 24, '閃避', '#5eead4', 13);
@@ -7825,8 +7848,11 @@
       ? (tm.dagengExtra || 0)
       : ((p.sectId === 'artifact' && p.activeSetCnt >= 4 ? 2 : 0) + (p.specId === 'ar_orbit' ? 3 : 0) + (tm.shieldExtra || 0)));
     const cnt = (isSw ? (3 + Math.floor(lv / 2)) : (3 + Math.floor(lv / 3))) + extra;
-    const rad = ((isSw ? 72 : 64) + lv * 4) * p.aoeMult * (!isSw && p.specId === 'ar_orbit' ? 1.3 : 1) * (isTr ? 1.25 : 1.0);
-    return { cnt, rad, icd: (isSw ? 0.38 : 0.42) * (isTr ? 0.80 : 1.0) };
+    const rawRad = ((isSw ? 68 : 62) + lv * 3.5) * Math.min(1.55, 0.85 + Math.max(0, p.aoeMult - 1) * 0.55) * (!isSw && p.specId === 'ar_orbit' ? 1.18 : 1) * (isTr ? 1.12 : 1.0);
+    const rad = Math.min(138, Math.round(rawRad));
+    const innerRad = cnt >= 6 ? Math.max(54, Math.round(rad * 0.58)) : rad;
+    const hitR = (isTr ? 23 : 19) + Math.min(10, Math.round(Math.max(0, p.aoeMult - 1) * 8));
+    return { cnt, rad, innerRad, hitR, icd: (isSw ? 0.36 : 0.40) * (isTr ? 0.80 : 1.0) };
   }
 
   function findDensestEnemy(x, y, maxD) {
@@ -7921,7 +7947,7 @@
         }
         if (hitCount > 0) {
           const tMult = (p.tMods && p.tMods.bladeLeechMult) || 1;
-          const leechPct = Math.min(0.11, (0.018 + p.bladeLeech) * (p.specId === 'bl_vamp' ? 2 : 1) * tMult);
+          const leechPct = Math.min(0.06, (0.018 + p.bladeLeech) * (p.specId === 'bl_vamp' ? 2 : 1) * tMult);
           healPlayer(Math.max(3, Math.round(p.maxHp * leechPct)), false);
         }
         break;
@@ -7934,7 +7960,7 @@
           hitCount++;
           dealDamage(e, baseDmg, sid, { knockback: 150, color: '#fdba74' });
         }
-        if (hitCount > 0 && p.bladeLeech > 0) healPlayer(Math.max(3, Math.round(p.maxHp * Math.min(0.05, p.bladeLeech * (p.specId === 'bl_vamp' ? 2 : 1)))), false);
+        if (hitCount > 0 && p.bladeLeech > 0) healPlayer(Math.max(3, Math.round(p.maxHp * Math.min(0.035, p.bladeLeech * (p.specId === 'bl_vamp' ? 2 : 1)))), false);
         break;
       }
       case 'earth_splitter': {
@@ -7986,9 +8012,15 @@
         sfx.boom(); state.shake = Math.max(state.shake, 9);
         const ts = findNearest(p.x, p.y, 480, 5 + Math.floor(lv / 3));
         const fMult = 1 + ((p.tMods && p.tMods.fiveThunderDmg) || 0);
+        const hitSeen = new Set();
         for (const t of ts) {
           const r = (74 + lv * 2) * aoe; state.effects.push({ kind: 'pillar', x: t.x, y: t.y, r, color: '#818cf8', life: 0.45, maxLife: 0.45 });
-          for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - t.x, e.y - t.y) <= r + e.r) dealDamage(e, baseDmg * fMult, sid, { stun: 0.65, color: '#c7d2fe' });
+          for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - t.x, e.y - t.y) <= r + e.r) {
+            const overlapMult = hitSeen.has(e) ? 0.55 : 1.0;
+            hitSeen.add(e);
+            const bossM = (e.isBoss || e.isMiniBoss) ? 1.25 : 1.0;
+            dealDamage(e, baseDmg * fMult * overlapMult * bossM, sid, { stun: 0.65, color: '#c7d2fe' });
+          }
         }
         break;
       }
@@ -8014,8 +8046,13 @@
         const ts = findNearest(p.x, p.y, 440, 1 + Math.floor((lv + 1) / 4)); if (!ts.length) return; sfx.magic();
         const tMult = (p.specId === 'gh_toxic' ? 1.45 : 1) * (1 + ((p.tMods && p.tMods.toxicDmg) || 0));
         ts.forEach(t => {
-          state.zones.push({ kind: 'poison', x: t.x, y: t.y, r: (66 + lv * 4) * aoe, dmg: baseDmg * tMult, sid, tick: 0, tickRate: 0.42, life: 3.0, maxLife: 3.0 });
+          state.zones.push({ kind: 'poison', x: t.x, y: t.y, r: (66 + lv * 4) * aoe, dmg: baseDmg * tMult, sid, tick: 0, tickRate: 0.50, life: 3.0, maxLife: 3.0 });
         });
+        // Cap active poison zones to 4 (oldest replaced) so poison pools never stack infinitely!
+        let pCnt = 0;
+        for (let zi = state.zones.length - 1; zi >= 0; zi--) {
+          if (state.zones[zi].kind === 'poison' && ++pCnt > 4) state.zones.splice(zi, 1);
+        }
         break;
       }
       case 'soul_banner': {
@@ -8024,7 +8061,7 @@
         const ts = findNearest(p.x, p.y, 480, cnt); if (!ts.length) return; sfx.magic();
         ts.forEach((t, i) => {
           const a = Math.atan2(t.y - p.y, t.x - p.x);
-          state.projectiles.push({ kind: 'soul', x: p.x, y: p.y, vx: Math.cos(a) * 390, vy: Math.sin(a) * 390, r: 9.5, dmg: baseDmg, sid, pierce: 3 + (p.specId === 'gh_soul' ? 2 : 0) + (tm.soulPierce || 0), hitSet: new Set(), color: '#c084fc', life: 1.55, homing: true, leechOnce: i === 0 ? (p.specId === 'gh_soul' ? 0.024 : 0.012) : 0 });
+          state.projectiles.push({ kind: 'soul', x: p.x, y: p.y, vx: Math.cos(a) * 390, vy: Math.sin(a) * 390, r: 9.5, dmg: baseDmg, sid, pierce: 3 + (p.specId === 'gh_soul' ? 2 : 0) + (tm.soulPierce || 0), hitSet: new Set(), color: '#c084fc', life: 1.55, homing: true, leechOnce: i === 0 ? (p.specId === 'gh_soul' ? 0.015 : 0.008) : 0 });
         });
         break;
       }
@@ -8065,7 +8102,7 @@
         break;
       }
       case 'spirit_shock': {
-        sfx.magic(); const r = (125 + lv * 8) * aoe, sp = 1.05;
+        sfx.magic(); const r = (128 + lv * 8) * aoe, sp = 1.40;
         state.effects.push({ kind: 'arc', x: p.x, y: p.y, ang: aim, spread: sp, r, color: '#fde047', life: 0.24, maxLife: 0.24 });
         for (const e of state.enemies) if (!e.dead) {
           const d = Math.hypot(e.x - p.x, e.y - p.y);
@@ -8383,10 +8420,11 @@
       const sk = SKILLS[sid], cfg = getOrbitConfig(sid, lv, p);
       const dmg = getSkillEffectiveBaseDmg(sk, lv, p.realmTier || 0, isTr);
       for (let i = 0; i < cfg.cnt; i++) {
-        const a = state.orbitAngle + (i * Math.PI * 2) / cfg.cnt, ox = p.x + Math.cos(a) * cfg.rad, oy = p.y + Math.sin(a) * cfg.rad;
+        const ringR = (cfg.cnt >= 6 && i % 2 === 1) ? cfg.innerRad : cfg.rad;
+        const a = state.orbitAngle + (i * Math.PI * 2) / cfg.cnt, ox = p.x + Math.cos(a) * ringR, oy = p.y + Math.sin(a) * ringR;
         for (const e of state.enemies) {
           if (e.dead || (e.orbImm && e.orbImm[sid] > 0)) continue;
-          if (Math.hypot(e.x - ox, e.y - oy) <= e.r + (isTr ? 21 : 17)) {
+          if (Math.hypot(e.x - ox, e.y - oy) <= e.r + cfg.hitR) {
             e.orbImm = e.orbImm || {}; e.orbImm[sid] = cfg.icd;
             dealDamage(e, dmg, sid, { knockback: isSword ? 75 : 220, color: isTr ? '#fde047' : (isSword ? '#38bdf8' : '#fde047') });
           }
@@ -10018,6 +10056,9 @@
     if (p.beamTimer > 0) p.beamTimer -= dt;
     if (p.castFlash > 0) p.castFlash = Math.max(0, p.castFlash - dt);
     if (p.swordTraitCd > 0) p.swordTraitCd = Math.max(0, p.swordTraitCd - dt);
+    if (p.ghostCounterCd > 0) p.ghostCounterCd = Math.max(0, p.ghostCounterCd - dt);
+    if (p.bladeSet4Cd > 0) p.bladeSet4Cd = Math.max(0, p.bladeSet4Cd - dt);
+    if (p.talismanSet4Cd > 0) p.talismanSet4Cd = Math.max(0, p.talismanSet4Cd - dt);
     if (p.spiritHaste > 0) p.spiritHaste = Math.max(0, p.spiritHaste - dt);
     if (p.sectId === 'artifact' && !p.aegisReady) {
       p.aegisCd = (p.aegisCd || 0) - dt;
@@ -10260,12 +10301,15 @@
         const a = Math.atan2(s.target.y - s.y, s.target.x - s.x);
         s.x += Math.cos(a) * s.spd * dt; s.y += Math.sin(a) * s.spd * dt;
         if (Math.hypot(s.target.x - s.x, s.target.y - s.y) <= s.target.r + 16) {
-          dealDamage(s.target, s.dmg, s.sid, { fromSummon: true, knockback: s.kind === 'puppet' ? 180 : 60, stun: s.kind === 'puppet' && p.specId === 'sp_puppet' ? 0.5 : 0, color: s.color });
+          s.everHit = s.everHit || new Set();
+          const rehitMult = s.everHit.has(s.target) ? 0.35 : 1.0;
+          s.everHit.add(s.target);
+          dealDamage(s.target, s.dmg * rehitMult, s.sid, { fromSummon: true, knockback: s.kind === 'puppet' ? 180 : 60, stun: s.kind === 'puppet' && p.specId === 'sp_puppet' ? 0.5 : 0, color: s.color });
           if (s.explodeR) {
             state.effects.push({ kind: 'ring', x: s.target.x, y: s.target.y, r: s.explodeR, color: '#34d399', life: 0.25, maxLife: 0.25 });
-            for (const o of state.enemies) if (o !== s.target && !o.dead && Math.hypot(o.x - s.target.x, o.y - s.target.y) <= s.explodeR + o.r) dealDamage(o, s.dmg * 0.55, s.sid, { isProc: true, fromSummon: true, color: '#6ee7b7' });
+            for (const o of state.enemies) if (o !== s.target && !o.dead && Math.hypot(o.x - s.target.x, o.y - s.target.y) <= s.explodeR + o.r) dealDamage(o, s.dmg * rehitMult * 0.55, s.sid, { isProc: true, fromSummon: true, color: '#6ee7b7' });
           }
-          s.hitSet.add(s.target); s.rehitCd = 0.34; s.target = null; if (--s.bounces <= 0) state.summons.splice(i, 1);
+          s.hitSet.add(s.target); s.rehitCd = 0.65; s.target = null; if (--s.bounces <= 0) state.summons.splice(i, 1);
         }
       }
     }
@@ -10295,7 +10339,13 @@
             state.effects.push({ kind: 'ring', x: pr.x, y: pr.y, r: pr.explodeR, color: pr.freezeOnHit ? '#7dd3fc' : '#fb923c', life: 0.25, maxLife: 0.25 });
             for (const o of state.enemies) if (o !== e && !o.dead && Math.hypot(o.x - pr.x, o.y - pr.y) <= pr.explodeR + o.r) dealDamage(o, pr.dmg * 0.65, pr.sid, { isProc: true, freeze: pr.freezeOnHit || 0, color: pr.freezeOnHit ? '#bae6fd' : '#fdba74' });
           }
-          if (pr.spawnFire) state.zones.push({ kind: 'fire', x: pr.x, y: pr.y, r: pr.fireRad, dmg: pr.dmg * (p.specId === 'ta_array' ? 0.48 : 0.34), sid: pr.sid, tick: 0, tickRate: 0.45, life: 2.2, maxLife: 2.2 });
+          if (pr.spawnFire) {
+            state.zones.push({ kind: 'fire', x: pr.x, y: pr.y, r: pr.fireRad, dmg: pr.dmg * (p.specId === 'ta_array' ? 0.48 : 0.34), sid: pr.sid, tick: 0, tickRate: 0.45, life: 2.2, maxLife: 2.2 });
+            let fCnt = 0;
+            for (let zi = state.zones.length - 1; zi >= 0; zi--) {
+              if (state.zones[zi].kind === 'fire' && ++fCnt > 5) state.zones.splice(zi, 1);
+            }
+          }
           if (--pr.pierce <= 0) { state.projectiles.splice(i, 1); break; }
         }
       }
@@ -10345,13 +10395,14 @@
       z.tick -= dt;
       if (z.tick <= 0) {
         z.tick = z.tickRate;
-        const ghostCrit = p.sectId === 'ghost' && Math.random() < (p.activeSetCnt >= 4 ? 0.55 : 0.30);
+        const ghostBonusCrit = (p.sectId === 'ghost' && (z.kind === 'poison' || z.kind === 'blood_domain')) ? (p.activeSetCnt >= 4 ? 0.25 : 0.15) : 0;
         let zoneHits = 0;
         for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - z.x, e.y - z.y) <= z.r + e.r) {
           zoneHits++;
-          dealDamage(e, z.dmg, z.sid, { forceCrit: ghostCrit, freeze: z.kind === 'ice_flame' ? 1.0 : 0, slow: (z.kind === 'poison' || z.kind === 'blood_domain' || z.kind === 'array' || z.kind === 'pagoda' || z.kind === 'void_rift') ? 1.4 : 0, color: z.kind === 'ice_flame' ? '#7dd3fc' : z.kind === 'poison' ? '#4ade80' : z.kind === 'void_rift' ? '#d8b4fe' : z.kind === 'pagoda' ? '#fde047' : z.kind === 'array' ? '#5eead4' : '#f87171' });
+          dealDamage(e, z.dmg, z.sid, { bonusCrit: ghostBonusCrit, freeze: z.kind === 'ice_flame' ? 1.0 : 0, slow: (z.kind === 'poison' || z.kind === 'blood_domain' || z.kind === 'array' || z.kind === 'pagoda' || z.kind === 'void_rift') ? 1.4 : 0, color: z.kind === 'ice_flame' ? '#7dd3fc' : z.kind === 'poison' ? '#4ade80' : z.kind === 'void_rift' ? '#d8b4fe' : z.kind === 'pagoda' ? '#fde047' : z.kind === 'array' ? '#5eead4' : '#f87171' });
         }
-        if (zoneHits > 0 && z.kind === 'blood_domain') healPlayer(Math.max(3, Math.round(p.maxHp * 0.012 * ((p.tMods && p.tMods.bloodDomainLeech) || 1))), false);
+        if (zoneHits > 0 && z.kind === 'blood_domain') healPlayer(Math.max(3, Math.round(p.maxHp * 0.008 * ((p.tMods && p.tMods.bloodDomainLeech) || 1))), false);
+        if (zoneHits > 0 && z.kind === 'ice_flame') healPlayer(Math.max(3, Math.round(p.maxHp * 0.006)), false);
       }
       if (z.life <= 0) state.zones.splice(i, 1);
     }
@@ -11342,6 +11393,9 @@
       ctx.strokeStyle = isTr ? 'rgba(250,204,21,0.34)' : (isSw ? 'rgba(253,224,71,0.18)' : 'rgba(234,179,8,0.16)');
       ctx.lineWidth = isTr ? 1.8 : 1.2;
       ctx.beginPath(); ctx.arc(0, 0, cfg.rad, 0, Math.PI * 2); ctx.stroke();
+      if (cfg.innerRad < cfg.rad) {
+        ctx.beginPath(); ctx.arc(0, 0, cfg.innerRad, 0, Math.PI * 2); ctx.stroke();
+      }
       ctx.restore();
     }
 
@@ -11424,14 +11478,15 @@
       const lv = p.skills[sid]; if (!lv) continue;
       const isSw = sid === 'dageng_array', isTr = isSkillTransmuted(sid), cfg = getOrbitConfig(sid, lv, p);
       for (let i = 0; i < cfg.cnt; i++) {
-        const a = state.orbitAngle + (i * Math.PI * 2) / cfg.cnt, ox = p.x + Math.cos(a) * cfg.rad, oy = p.y + Math.sin(a) * cfg.rad;
+        const ringR = (cfg.cnt >= 6 && i % 2 === 1) ? cfg.innerRad : cfg.rad;
+        const a = state.orbitAngle + (i * Math.PI * 2) / cfg.cnt, ox = p.x + Math.cos(a) * ringR, oy = p.y + Math.sin(a) * ringR;
         yEntities.push({
           y: oy + 12,
           fn: () => {
             ctx.save(); ctx.translate(p.x, p.y);
             ctx.strokeStyle = isTr ? 'rgba(232,121,249,0.44)' : (isSw ? 'rgba(94,234,212,0.34)' : 'rgba(250,204,21,0.28)');
             ctx.lineWidth = isTr ? 4.4 : (isSw ? 3.6 : 4.2); ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.arc(0, 0, cfg.rad, a - 0.30, a); ctx.stroke();
+            ctx.beginPath(); ctx.arc(0, 0, ringR, a - 0.30, a); ctx.stroke();
             ctx.restore();
 
             ctx.save(); ctx.translate(ox, oy); ctx.rotate(a + Math.PI / 2); ctx.scale(isTr ? 1.08 : 0.96, isTr ? 1.08 : 0.96);
@@ -12634,7 +12689,9 @@
     const oldVal = pick.val;
     const newVal = isFlat
       ? Math.max(oldVal + 1, Math.round(oldVal * 1.30))
-      : Math.max(Math.round(oldVal * 100) + 1, Math.round(oldVal * 1.30 * 100)) / 100;
+      : pick.key === 'regenPct'
+        ? Math.max(Math.round(oldVal * 1000) + 1, Math.round(oldVal * 1.30 * 1000)) / 1000
+        : Math.max(Math.round(oldVal * 100) + 1, Math.round(oldVal * 1.30 * 100)) / 100;
     if (pick.src === 'base') item.baseStats[pick.key] = newVal;
     else item.affixes[pick.idx].val = newVal;
     saveData.meteorIron = haveIron - 1;
@@ -12655,7 +12712,7 @@
   const STAT_SHORT_LABELS = {
     atkPct:'全傷', meleePct:'近戰', magicPct:'法術', rangedPct:'飛劍', hpFlat:'氣血', hpPct:'血量%',
     armor:'防禦', dmgReduce:'減傷', cdr:'冷卻', speedPct:'移速', critRate:'暴率', critMult:'暴傷',
-    dodge:'閃避', regen:'回血', aoePct:'範圍', bossPct:'王傷', stonePct:'靈石', dropPct:'掉寶', expPct:'修為',
+    dodge:'閃避', regen:'回血', regenPct:'回血%', aoePct:'範圍', bossPct:'王傷', stonePct:'靈石', dropPct:'掉寶', expPct:'修為',
   };
   let pendingDowngradeUid = null, pendingDowngradeSlot = null;
 
@@ -12683,7 +12740,7 @@
     const m = getItemStatMap(item);
     let sc = item.ilvl * (1 + rank * 0.35) + (item.legPower ? 35 : item.pre30 ? 18 : 0) + (item.setId ? 25 : 0) + (item.sockets || 0) * 14 + (item.enhance || 0) * 8;
     for (const [k, v] of Object.entries(m)) {
-      sc += ['hpFlat','armor','regen'].includes(k) ? v * 0.25 : v * 120;
+      sc += ['hpFlat','armor','regen'].includes(k) ? v * 0.25 : k === 'regenPct' ? v * 2500 : v * 120;
     }
     return sc;
   }
@@ -12696,7 +12753,7 @@
     const wMap = {
       atkPct: 165, critRate: 150, cdr: 140, dmgReduce: 140, bossPct: 120, hpPct: 120,
       critMult: 110, dodge: 110, aoePct: 100, speedPct: 90,
-      dropPct: 55, stonePct: 50, expPct: 50,
+      dropPct: 55, stonePct: 50, expPct: 50, regenPct: 2200,
     };
     let sc = 0;
     for (const [k, v] of Object.entries(m)) {
@@ -12821,11 +12878,12 @@
     for (const k of keys) {
       const diff = (cm[k] || 0) - (em[k] || 0);
       const isFlat = ['hpFlat', 'armor', 'regen'].includes(k);
-      const rounded = isFlat ? Math.round(diff) : Math.round(diff * 100);
+      const isTenthPct = k === 'regenPct';
+      const rounded = isFlat ? Math.round(diff) : isTenthPct ? Math.round(diff * 1000) / 10 : Math.round(diff * 100);
       if (rounded === 0) continue;
       const lbl = STAT_SHORT_LABELS[k] || k;
       const sign = rounded > 0 ? '+' : '';
-      const unit = isFlat ? (k === 'regen' ? '/s' : '') : '%';
+      const unit = isFlat ? (k === 'regen' ? '/s' : '') : (isTenthPct ? '%/s' : '%');
       diffs.push({ key: k, label: lbl, diff: rounded, txt: `${lbl} ${sign}${rounded}${unit}`, better: rounded > 0 });
     }
     // Sort most impactful deltas first (gains and losses interleaved by magnitude)
@@ -14423,7 +14481,7 @@
     const slice = mob ? ALCHEMY_UPGRADES.slice(alchemyMobPage * perPage, (alchemyMobPage + 1) * perPage) : ALCHEMY_UPGRADES;
     slice.forEach(u => {
       const lv = getAlchLv(u.id), isMax = lv >= u.max, cost = getAlchCost(u, lv), can = !isMax && saveData.stones >= cost;
-      const curBonus = `${u.sign}${lv * u.step}${u.unit}`;
+      const curBonus = `${u.sign}${Number((lv * u.step).toFixed(1))}${u.unit}`;
       const d = document.createElement('div'); d.className = `bg-[#141c28] border border-[#6b5835] rounded-lg ${mob ? 'p-2 gap-1.5' : 'p-3 gap-2'} flex flex-col justify-between`;
       d.innerHTML = `<div><div class="flex justify-between items-center gap-1"><span class="font-black text-xs sm:text-sm text-[#fef3c7] truncate">${u.icon} ${u.name}</span><span class="font-mono text-[11px] text-[#5eead4] shrink-0">${lv}/${u.max}</span></div><p class="text-[10.5px] sm:text-xs text-[#94a3b8] mt-0.5 leading-snug">${u.desc}</p><div class="text-[10.5px] sm:text-[11px] font-mono font-bold text-[#fde047] mt-0.5">累計：${curBonus}</div></div><button class="xian-btn ${can ? 'xian-btn-gold' : ''} py-1.5 text-[11px] sm:text-xs w-full" ${can ? '' : 'disabled'}>${isMax ? '已達圓滿' : `煉化 (${cost.toLocaleString()}💎)`}</button>`;
       d.querySelector('button').onclick = () => { if (!can) return; saveData.stones -= cost; saveData.alchemy[u.id] = lv + 1; recordDailyProgress('crafts', 1, false); writeSave(); sfx.loot(false); renderAlchemyModal(); updateHud(1); };
