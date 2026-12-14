@@ -1644,7 +1644,7 @@
     <div class="xian-header px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-1.5" style="background:linear-gradient(90deg,#064e3b 0%,#047857 50%,#064e3b 100%);border-color:#10b981;">
       <div class="font-brush font-black text-sm sm:text-base text-[#fef3c7] whitespace-nowrap">🐾 靈寵</div>
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <button id="btnPetQuickRankUp" class="xian-btn px-1.5 sm:px-2.5 py-0.5 text-[10px] sm:text-xs border-[#f97316] text-[#fed7aa] whitespace-nowrap" title="將所有滿 4 隻相同的靈寵自動連環往上升階">⬆️ 一鍵升階</button>
+        <button id="btnPetQuickRankUp" class="xian-btn px-1.5 sm:px-2.5 py-0.5 text-[10px] sm:text-xs border-[#f97316] text-[#fed7aa] whitespace-nowrap" title="將所有同階滿 4 隻的靈寵自動連環往上升階">⬆️ 一鍵升階</button>
         <span class="font-mono font-black text-[10.5px] sm:text-xs bg-[#2b1024] border border-[#f472b6] text-[#fbcfe8] px-1.5 py-0.5 rounded">🎟️ <span id="petTicketsVal">0</span></span>
         <span class="font-mono font-black text-[10.5px] sm:text-xs bg-[#241b0a] border border-[#eab308] text-[#fde047] px-1.5 py-0.5 rounded">🧩 <span id="petShardsVal">0</span></span>
         <span id="petOwnedTag" class="hud-desktop-only font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#10b981] text-[#6ee7b7] px-1.5 py-0.5 rounded">0/90</span>
@@ -1679,7 +1679,7 @@
             <button id="btnDismantleAllPets" class="xian-btn xian-btn-crimson py-1 text-[10px] sm:text-xs">♻️ 無重複</button>
           </div>
           <div id="petPullResultBox" class="bg-black/35 border border-[#334155] rounded-lg p-1.5 text-[10px] sm:text-[11px] text-[#94a3b8]">
-            相同稀有度 4 隻相同靈寵可往上合成 1 階（5～9 階僅限合成）；1～4 階重複可分解換碎片
+            同階任意 4 隻靈寵即可往上合成 1 階（不限同種 · 5～9 階僅限合成）；1～4 階重複可分解換碎片
           </div>
         </div>
       </div>
@@ -2981,87 +2981,87 @@
     { id:20, biome:'celestial_blood_domain',name:'二十・血天大陸仙域', code:'元嬰終極戰',recLv:100, ilvl:100, miniName:'涅槃天魔禁衛皇', miniKind:'true_demon_guard',     bossName:'真魔始祖・涅槃',     bossKind:'boss_demon', bossStyle:'primordial',   bossCol:'#f59e0b', bossSpd:94,  bossHpMult:1.20, bossDef:0.28, mobExp:6000, mobs:['true_demon_guard','celestial_roc','primordial_wraith'],   theme:{ a:'#1c1610', b:'#120e0a', road:'#3b301f', acc:'#f59e0b', vig:'rgba(22,12,4,0.62)',  atm:'#fde68a' } },
   ];
 
-  // 60 Completely Unique 《凡人修仙傳》 Lore Monsters (Archetype-varied speeds, HP/DEF traits & max 1-2 ranged mobs per map so screen stays crisp!)
+  // 60 Completely Unique 《凡人修仙傳》 Lore Monsters (Max 1 ranged mob per stage + 2 melee mobs so screen stays clean!)
   const MOB_TYPES = {
-    // Stage 1: 七玄門神手谷 (0 ranged mobs + Boss = 1)
+    // Stage 1: 七玄門神手谷 (0 ranged mobs)
     wolf_gang_thug:       { name:'野狼幫刀客',   human:true,  style:'bandit',           color:'#b45309', r:16, spd:70,  hpMult:1.02, def:0.10 },
     mountain_wolf:        { name:'神手谷灰狼',   human:false, shape:'wolf',             color:'#94a3b8', r:15, spd:96,  hpMult:0.80, def:0.04 },
     wild_boar:            { name:'山林黑鬃豬',   human:false, shape:'boar',             color:'#78716c', r:16, spd:64,  hpMult:1.24, def:0.18 },
-    // Stage 2: 嘉元城墨府夜戰 (2 ranged mobs + Boss = 3)
-    jingjiao_assassin:    { name:'驚蛟會殺手',   human:true,  style:'assassin',         color:'#334155', r:15, spd:104, hpMult:0.70, def:0.04, ranged:true, proj:{ style:'dart',  color:'#e2e8f0', spd:285, cd:2.35, cnt:1, spread:0,    r:6,   range:380 } },
+    // Stage 2: 嘉元城墨府夜戰 (1 ranged mob: night_viper; jingjiao_assassin = melee)
+    jingjiao_assassin:    { name:'驚蛟會殺手',   human:true,  style:'assassin',         color:'#334155', r:15, spd:104, hpMult:0.78, def:0.05 },
     mo_iron_puppet:       { name:'墨府鐵甲屍奴', human:true,  style:'corpse_puppet',    color:'#64748b', r:17, spd:54,  hpMult:1.38, def:0.28 },
     night_viper:          { name:'五毒青竹蛇',   human:false, shape:'snake',            color:'#15803d', r:15, spd:82,  hpMult:0.78, def:0.05, ranged:true, proj:{ style:'venom', color:'#4ade80', spd:230, cd:2.35, cnt:1, spread:0,    r:6.5, range:390 } },
-    // Stage 3: 太南山小會外 (2 ranged mobs + Boss = 3; spirit_fox = swift melee)
+    // Stage 3: 太南山小會外 (1 ranged mob: rogue_cultivator; jade_toad = melee)
     rogue_cultivator:     { name:'太南劫道散修', human:true,  style:'rogue',            color:'#0f766e', r:16, spd:72,  hpMult:0.96, def:0.10, ranged:true, proj:{ style:'sword', color:'#5eead4', spd:265, cd:2.35, cnt:1, spread:0,    r:6,   range:400 } },
     spirit_fox:           { name:'青丘靈尾狐',   human:false, shape:'fox',              color:'#fb923c', r:15, spd:98,  hpMult:0.82, def:0.05 },
-    jade_toad:            { name:'沼澤青玉蟾',   human:false, shape:'toad',             color:'#16a34a', r:16, spd:56,  hpMult:1.18, def:0.16, ranged:true, proj:{ style:'venom', color:'#86efac', spd:220, cd:2.45, cnt:2, spread:0.22, r:6.5, range:380 } },
-    // Stage 4: 黃楓谷外百草園 (1 ranged mob + Boss = 2)
+    jade_toad:            { name:'沼澤青玉蟾',   human:false, shape:'toad',             color:'#16a34a', r:16, spd:64,  hpMult:1.22, def:0.16 },
+    // Stage 4: 黃楓谷外百草園 (1 ranged mob: poison_bee)
     iron_boar:            { name:'鐵甲靈鬃豬',   human:false, shape:'boar',             color:'#57534e', r:17, spd:66,  hpMult:1.30, def:0.24 },
     spirit_ape:           { name:'靈山白毛猿',   human:false, shape:'ape',              color:'#cbd5e1', r:17, spd:76,  hpMult:1.16, def:0.14 },
     poison_bee:           { name:'噬靈金尾蜂',   human:false, shape:'bee',              color:'#eab308', r:14, spd:110, hpMult:0.64, def:0.02, ranged:true, proj:{ style:'dart',  color:'#fde047', spd:290, cd:2.20, cnt:1, spread:0,    r:5.5, range:390 } },
-    // Stage 5: 血色禁地外圍 (2 ranged mobs + Boss = 3; vine_monster = tanky melee)
-    giant_moon_disciple:  { name:'巨劍門弟子',   human:true,  style:'rival_disciple',   color:'#be123c', r:16, spd:70,  hpMult:1.04, def:0.14, ranged:true, proj:{ style:'sword', color:'#fb7185', spd:270, cd:2.25, cnt:1, spread:0,    r:6.5, range:410 } },
+    // Stage 5: 血色禁地外圍 (1 ranged mob: blood_spider; giant_moon_disciple = melee)
+    giant_moon_disciple:  { name:'巨劍門弟子',   human:true,  style:'rival_disciple',   color:'#be123c', r:16, spd:76,  hpMult:1.08, def:0.15 },
     blood_spider:         { name:'血玉妖蛛',     human:false, shape:'spider',           color:'#dc2626', r:16, spd:78,  hpMult:0.86, def:0.08, ranged:true, proj:{ style:'web',   color:'#f87171', spd:215, cd:2.50, cnt:1, spread:0,    r:7,   range:375 } },
     vine_monster:         { name:'噬血古藤妖',   human:false, shape:'vine',             color:'#15803d', r:17, spd:48,  hpMult:1.36, def:0.20 },
-    // Stage 6: 血色禁地中心 (1 ranged mob + Boss = 2)
+    // Stage 6: 血色禁地中心 (1 ranged mob: copper_golem)
     tianque_disciple:     { name:'天闕堡刀修',   human:true,  style:'tianque',          color:'#991b1b', r:16, spd:74,  hpMult:1.06, def:0.15 },
     copper_golem:         { name:'禁地青銅傀儡', human:false, shape:'golem',            color:'#b45309', r:18, spd:52,  hpMult:1.42, def:0.32, ranged:true, proj:{ style:'beam',  color:'#facc15', spd:260, cd:2.65, cnt:2, spread:0.24, r:7,   range:420 } },
     flame_tiger:          { name:'赤炎烈虎獸',   human:false, shape:'tiger',            color:'#ea580c', r:17, spd:94,  hpMult:1.08, def:0.10 },
-    // Stage 7: 越京黑煞教總壇 (2 ranged mobs + Boss = 3)
+    // Stage 7: 越京黑煞教總壇 (1 ranged mob: heisha_acolyte; blood_bat = melee)
     heisha_acolyte:       { name:'黑煞教血侍',   human:true,  style:'evil_cultivator',  color:'#991b1b', r:16, spd:70,  hpMult:1.00, def:0.10, ranged:true, proj:{ style:'orb',   color:'#ef4444', spd:240, cd:2.40, cnt:2, spread:0.22, r:6.5, range:420 } },
     blood_zombie:         { name:'血凝煉屍',     human:true,  style:'blood_jiangshi',   color:'#7f1d1d', r:17, spd:56,  hpMult:1.34, def:0.24 },
-    blood_bat:            { name:'血煞妖蝠',     human:false, shape:'bat',              color:'#be123c', r:15, spd:106, hpMult:0.66, def:0.02, ranged:true, proj:{ style:'orb',   color:'#fda4af', spd:255, cd:2.35, cnt:1, spread:0,    r:6,   range:400 } },
-    // Stage 8: 黃楓谷護山血戰 (2 ranged mobs + Boss = 3)
+    blood_bat:            { name:'血煞妖蝠',     human:false, shape:'bat',              color:'#be123c', r:15, spd:106, hpMult:0.72, def:0.03 },
+    // Stage 8: 黃楓谷護山血戰 (1 ranged mob: ghost_sect_disciple; he_huan_assassin = melee)
     ghost_sect_disciple:  { name:'鬼靈門外門徒', human:true,  style:'ghost_cultivator', color:'#6b21a8', r:16, spd:68,  hpMult:0.90, def:0.08, ranged:true, proj:{ style:'skull', color:'#c084fc', spd:200, cd:2.50, cnt:1, spread:0,    r:7,   range:420, homing:1.2 } },
-    he_huan_assassin:     { name:'合歡宗魅修',   human:true,  style:'hehuan',           color:'#db2777', r:15, spd:96,  hpMult:0.74, def:0.05, ranged:true, proj:{ style:'orb',   color:'#f472b6', spd:265, cd:2.20, cnt:2, spread:0.20, r:6.5, range:415 } },
+    he_huan_assassin:     { name:'合歡宗魅修',   human:true,  style:'hehuan',           color:'#db2777', r:15, spd:98,  hpMult:0.80, def:0.06 },
     bone_hound:           { name:'魔道白骨妖犬', human:false, shape:'wolf',             color:'#e2e8f0', r:16, spd:100, hpMult:0.92, def:0.12 },
-    // Stage 9: 亂星海魁星島 (2 ranged mobs + Boss = 3)
+    // Stage 9: 亂星海魁星島 (1 ranged mob: star_palace_guard; lightning_serpent = melee)
     star_palace_guard:    { name:'星宮巡海使',   human:true,  style:'star_guard',       color:'#1d4ed8', r:16, spd:72,  hpMult:1.04, def:0.16, ranged:true, proj:{ style:'bolt',  color:'#38bdf8', spd:285, cd:2.15, cnt:1, spread:0,    r:6.5, range:440 } },
     sea_crab:             { name:'玄甲巨妖蟹',   human:false, shape:'crab',             color:'#dc2626', r:17, spd:58,  hpMult:1.36, def:0.32 },
-    lightning_serpent:    { name:'紫電海蛟蟒',   human:false, shape:'snake',            color:'#0284c7', r:16, spd:86,  hpMult:0.88, def:0.08, ranged:true, proj:{ style:'bolt',  color:'#7dd3fc', spd:270, cd:2.25, cnt:2, spread:0.18, r:6.5, range:425 } },
-    // Stage 10: 亂星海外海妖島 (1 ranged mob + Boss = 2; coral_turtle = fortress melee)
+    lightning_serpent:    { name:'紫電海蛟蟒',   human:false, shape:'snake',            color:'#0284c7', r:16, spd:92,  hpMult:0.94, def:0.09 },
+    // Stage 10: 亂星海外海妖島 (1 ranged mob: wind_roc)
     gold_mantis:          { name:'金背妖螂',     human:false, shape:'beetle',           color:'#eab308', r:16, spd:98,  hpMult:0.86, def:0.14 },
     coral_turtle:         { name:'妖海玄鐵龜',   human:false, shape:'turtle',           color:'#0d9488', r:18, spd:50,  hpMult:1.48, def:0.34 },
     wind_roc:             { name:'外海裂風妖鵬', human:false, shape:'roc',              color:'#38bdf8', r:17, spd:106, hpMult:0.78, def:0.05, ranged:true, proj:{ style:'dart',  color:'#bae6fd', spd:300, cd:2.25, cnt:2, spread:0.18, r:6.5, range:435 } },
-    // Stage 11: 極陰島玄骨洞 (2 ranged mobs + Boss = 3)
+    // Stage 11: 極陰島玄骨洞 (1 ranged mob: jiyin_disciple; soul_wraith = melee)
     jiyin_disciple:       { name:'極陰島鬼修',   human:true,  style:'ghost_cultivator', color:'#581c87', r:16, spd:68,  hpMult:0.92, def:0.08, ranged:true, proj:{ style:'skull', color:'#c084fc', spd:205, cd:2.45, cnt:1, spread:0,    r:7,   range:430, homing:1.3 } },
     silver_jiangshi:      { name:'銀甲煉屍將',   human:true,  style:'corpse_puppet',    color:'#94a3b8', r:18, spd:58,  hpMult:1.42, def:0.30 },
-    soul_wraith:          { name:'玄骨怨靈體',   human:false, shape:'wraith',           color:'#a855f7', r:16, spd:88,  hpMult:0.68, def:0.02, ranged:true, proj:{ style:'skull', color:'#e879f9', spd:220, cd:2.35, cnt:2, spread:0.22, r:6.5, range:420 } },
-    // Stage 12: 虛天殿冰火道 (2 ranged mobs + Boss = 3; ice_puppet = heavy armored melee)
+    soul_wraith:          { name:'玄骨怨靈體',   human:false, shape:'wraith',           color:'#a855f7', r:16, spd:92,  hpMult:0.76, def:0.04 },
+    // Stage 12: 虛天殿冰火道 (1 ranged mob: flame_toad; frost_spider = melee)
     ice_puppet:           { name:'虛天寒玉傀儡', human:false, shape:'golem',            color:'#38bdf8', r:18, spd:54,  hpMult:1.44, def:0.32 },
-    frost_spider:         { name:'玄冰玉晶蛛',   human:false, shape:'spider',           color:'#0284c7', r:16, spd:80,  hpMult:0.86, def:0.09, ranged:true, proj:{ style:'web',   color:'#7dd3fc', spd:230, cd:2.40, cnt:2, spread:0.20, r:7,   range:400 } },
+    frost_spider:         { name:'玄冰玉晶蛛',   human:false, shape:'spider',           color:'#0284c7', r:16, spd:84,  hpMult:0.94, def:0.10 },
     flame_toad:           { name:'熔岩赤火蟾',   human:false, shape:'toad',             color:'#f97316', r:17, spd:58,  hpMult:1.18, def:0.16, ranged:true, proj:{ style:'flame', color:'#fb923c', spd:240, cd:2.35, cnt:2, spread:0.25, r:7,   range:415 } },
-    // Stage 13: 虛天殿內殿 (1 ranged mob + Boss = 2)
+    // Stage 13: 虛天殿內殿 (1 ranged mob: ghost_skull)
     xutian_guard:         { name:'虛天金甲古傀', human:false, shape:'knight',           color:'#eab308', r:18, spd:64,  hpMult:1.42, def:0.32 },
     ghost_skull:          { name:'幽冥鬼火骷髏', human:false, shape:'skull',            color:'#6366f1', r:16, spd:84,  hpMult:0.70, def:0.04, ranged:true, proj:{ style:'skull', color:'#a5b4fc', spd:225, cd:2.35, cnt:2, spread:0.22, r:7,   range:430, homing:1.0 } },
     dark_ape:             { name:'鎮殿黑煞魔猿', human:false, shape:'ape',              color:'#475569', r:18, spd:76,  hpMult:1.24, def:0.18 },
-    // Stage 14: 落雲宗古陣外 (2 ranged mobs + Boss = 3)
+    // Stage 14: 落雲宗古陣外 (1 ranged mob: mulan_shaman; steppe_eagle = melee)
     mulan_shaman:         { name:'慕蘭草原法士', human:true,  style:'mulan',            color:'#0d9488', r:16, spd:72,  hpMult:0.96, def:0.10, ranged:true, proj:{ style:'bolt',  color:'#2dd4bf', spd:280, cd:2.20, cnt:2, spread:0.18, r:6.5, range:440 } },
-    steppe_eagle:         { name:'草原金羽妖雕', human:false, shape:'roc',              color:'#d97706', r:17, spd:108, hpMult:0.76, def:0.04, ranged:true, proj:{ style:'dart',  color:'#fde047', spd:305, cd:2.20, cnt:2, spread:0.18, r:6.5, range:440 } },
+    steppe_eagle:         { name:'草原金羽妖雕', human:false, shape:'roc',              color:'#d97706', r:17, spd:108, hpMult:0.84, def:0.06 },
     thunder_tiger:        { name:'雷紋白額妖虎', human:false, shape:'tiger',            color:'#38bdf8', r:18, spd:98,  hpMult:1.14, def:0.14 },
-    // Stage 15: 墜魔谷外谷 (2 ranged mobs + Boss = 3)
-    corrupted_cultivator: { name:'魔化墮落修士', human:true,  style:'evil_cultivator',  color:'#b91c1c', r:16, spd:74,  hpMult:1.02, def:0.12, ranged:true, proj:{ style:'flame', color:'#fb923c', spd:255, cd:2.25, cnt:2, spread:0.22, r:7,   range:435 } },
+    // Stage 15: 墜魔谷外谷 (1 ranged mob: magic_eye; corrupted_cultivator = melee)
+    corrupted_cultivator: { name:'魔化墮落修士', human:true,  style:'evil_cultivator',  color:'#b91c1c', r:16, spd:80,  hpMult:1.08, def:0.14 },
     magic_eye:            { name:'墜魔毒眼怪',   human:false, shape:'eye',              color:'#84cc16', r:16, spd:80,  hpMult:0.74, def:0.04, ranged:true, proj:{ style:'beam',  color:'#bef264', spd:275, cd:2.30, cnt:2, spread:0.20, r:7,   range:445 } },
     demon_beetle:         { name:'魔甲噬血蟲',   human:false, shape:'beetle',           color:'#dc2626', r:16, spd:102, hpMult:1.12, def:0.24 },
-    // Stage 16: 墜魔谷魔隙 (2 ranged mobs + Boss = 3; magma_golem = juggernaut melee)
+    // Stage 16: 墜魔谷魔隙 (1 ranged mob: outer_demon_grunt; hell_bat = melee)
     outer_demon_grunt:    { name:'域外天魔卒',   human:false, shape:'demon',            color:'#e11d48', r:17, spd:86,  hpMult:1.04, def:0.14, ranged:true, proj:{ style:'flame', color:'#f97316', spd:250, cd:2.35, cnt:3, spread:0.22, r:7,   range:440 } },
     magma_golem:          { name:'魔火石巨人',   human:false, shape:'golem',            color:'#ea580c', r:19, spd:56,  hpMult:1.46, def:0.34 },
-    hell_bat:             { name:'赤翼古魔蝠',   human:false, shape:'bat',              color:'#f97316', r:16, spd:108, hpMult:0.68, def:0.03, ranged:true, proj:{ style:'orb',   color:'#fdba74', spd:270, cd:2.25, cnt:2, spread:0.20, r:6.5, range:425 } },
-    // Stage 17: 昆吾山封魔殿 (2 ranged mobs + Boss = 3; kunwu_knight = armored melee)
+    hell_bat:             { name:'赤翼古魔蝠',   human:false, shape:'bat',              color:'#f97316', r:16, spd:108, hpMult:0.76, def:0.04 },
+    // Stage 17: 昆吾山封魔殿 (1 ranged mob: ghost_lantern; yin_fox = melee)
     kunwu_knight:         { name:'鎮魔金甲神將', human:false, shape:'knight',           color:'#c084fc', r:18, spd:68,  hpMult:1.40, def:0.32 },
-    yin_fox:              { name:'昆吾九尾妖狐', human:false, shape:'fox',              color:'#a855f7', r:16, spd:104, hpMult:0.80, def:0.06, ranged:true, proj:{ style:'skull', color:'#d8b4fe', spd:245, cd:2.30, cnt:2, spread:0.22, r:7,   range:435, homing:1.0 } },
+    yin_fox:              { name:'昆吾九尾妖狐', human:false, shape:'fox',              color:'#a855f7', r:16, spd:106, hpMult:0.88, def:0.08 },
     ghost_lantern:        { name:'封魔碧磷幽魂', human:false, shape:'wraith',           color:'#10b981', r:16, spd:90,  hpMult:0.70, def:0.03, ranged:true, proj:{ style:'venom', color:'#6ee7b7', spd:240, cd:2.35, cnt:2, spread:0.22, r:7,   range:430 } },
-    // Stage 18: 魔金山脈深處 (2 ranged mobs + Boss = 3)
+    // Stage 18: 魔金山脈深處 (1 ranged mob: reverse_star_elder; six_path_demon = melee)
     reverse_star_elder:   { name:'逆星盟客卿',   human:true,  style:'star_elder',       color:'#e11d48', r:17, spd:76,  hpMult:1.02, def:0.14, ranged:true, proj:{ style:'bolt',  color:'#fb7185', spd:295, cd:2.15, cnt:2, spread:0.18, r:7,   range:450 } },
-    six_path_demon:       { name:'六極魔影兵',   human:false, shape:'demon',            color:'#9f1239', r:18, spd:88,  hpMult:0.86, def:0.08, ranged:true, proj:{ style:'orb',   color:'#f43f5e', spd:260, cd:2.25, cnt:3, spread:0.22, r:7,   range:445 } },
+    six_path_demon:       { name:'六極魔影兵',   human:false, shape:'demon',            color:'#9f1239', r:18, spd:92,  hpMult:0.96, def:0.10 },
     venom_crab:           { name:'魔沼劇毒巨蟹', human:false, shape:'crab',             color:'#7c3aed', r:18, spd:60,  hpMult:1.38, def:0.32 },
-    // Stage 19: 墜魔谷古魔界 (2 ranged mobs + Boss = 3; blood_yaksha = ferocious melee)
+    // Stage 19: 墜魔谷古魔界 (1 ranged mob: void_eye; abyss_skull = melee)
     blood_yaksha:         { name:'血翅魔夜叉',   human:false, shape:'yaksha',           color:'#dc2626', r:18, spd:102, hpMult:1.12, def:0.16 },
-    abyss_skull:          { name:'魔界冥炎骨首', human:false, shape:'skull',            color:'#e11d48', r:17, spd:84,  hpMult:0.74, def:0.05, ranged:true, proj:{ style:'skull', color:'#fda4af', spd:240, cd:2.25, cnt:2, spread:0.22, r:7.5, range:445, homing:1.2 } },
+    abyss_skull:          { name:'魔界冥炎骨首', human:false, shape:'skull',            color:'#e11d48', r:17, spd:88,  hpMult:0.84, def:0.06 },
     void_eye:             { name:'太虛裂空魔眼', human:false, shape:'eye',              color:'#c084fc', r:17, spd:82,  hpMult:0.76, def:0.05, ranged:true, proj:{ style:'beam',  color:'#e879f9', spd:295, cd:2.25, cnt:2, spread:0.20, r:7.5, range:460 } },
-    // Stage 20: 血天大陸仙域 (2 ranged mobs + Boss = 3; true_demon_guard = fortress melee)
+    // Stage 20: 血天大陸仙域 (1 ranged mob: primordial_wraith; celestial_roc = melee)
     true_demon_guard:     { name:'真魔禁衛軍',   human:false, shape:'knight',           color:'#f59e0b', r:19, spd:72,  hpMult:1.44, def:0.34 },
-    celestial_roc:        { name:'血天噬仙魔鵬', human:false, shape:'roc',              color:'#f97316', r:18, spd:110, hpMult:0.80, def:0.06, ranged:true, proj:{ style:'flame', color:'#fde047', spd:310, cd:2.15, cnt:3, spread:0.20, r:7.5, range:460 } },
+    celestial_roc:        { name:'血天噬仙魔鵬', human:false, shape:'roc',              color:'#f97316', r:18, spd:112, hpMult:0.88, def:0.08 },
     primordial_wraith:    { name:'涅槃古魔靈',   human:false, shape:'wraith',           color:'#eab308', r:18, spd:90,  hpMult:0.74, def:0.04, ranged:true, proj:{ style:'skull', color:'#fef08a', spd:250, cd:2.20, cnt:3, spread:0.22, r:7.5, range:455, homing:1.25 } },
   };
 
@@ -3137,7 +3137,7 @@
       biome:'star_sea_coast', miniName:'逆星盟・黑衣護法長老', miniKind:'star_palace_guard',
       bossName:'六級妖尊・裂風青鵬皇', bossKind:'boss_demon', bossStyle:'yaksha', bossCol:'#6366f1',
       bossSpd:112, bossHpMult:1.05, bossDef:0.38, mobExp:840,
-      mobs:['star_palace_guard','sea_crab','wind_roc'],
+      mobs:['star_palace_guard','sea_crab','gold_mantis'],
       tokenId:'token_zj_2',
       theme:{ a:'#18203a', b:'#101629', road:'#3c4566', acc:'#818cf8', vig:'rgba(8,10,28,0.58)', atm:'#a5b4fc' },
     },
@@ -3180,7 +3180,7 @@
       biome:'kunwu_seal_hall', miniName:'慕蘭草原・四大神師先鋒', miniKind:'mulan_shaman',
       bossName:'慕蘭大上師・聖禽法相', bossKind:'human_boss', bossStyle:'wentianren', bossCol:'#a855f7',
       bossSpd:108, bossHpMult:1.08, bossDef:0.45, mobExp:4800,
-      mobs:['mulan_shaman','kunwu_knight','reverse_star_elder'],
+      mobs:['mulan_shaman','kunwu_knight','thunder_tiger'],
       tokenId:'token_jd_2',
       theme:{ a:'#1b1a36', b:'#111024', road:'#3c3861', acc:'#c084fc', vig:'rgba(14,8,30,0.60)', atm:'#e9d5ff' },
     },
@@ -3591,7 +3591,7 @@
   const PET_TICKET_DROP_RATE = 0.0001; // 0.01% per monster kill (Nemesis 1.5x = 0.015%)
   const PET_SHARD_TICKET_COST = 20;    // 20 靈寵碎片 -> 1 張召靈券
   const PET_GACHA_MAX_TIER = 4;        // Tiers 1..4 obtainable via gacha & shard craft; Tiers 5..9 SYNTHESIS ONLY!
-  const PET_SYNTH_COST = 4;            // 相同稀有度 4 隻相同靈寵 -> 合成高 1 階同系靈寵
+  const PET_SYNTH_COST = 4;            // 同階任意 4 隻靈寵 -> 合成高 1 階靈寵（不限同種）
   const PET_TIERS = [
     null,
     { tier:1, name:'凡獸級', short:'凡獸', badge:'🔵', color:'#60a5fa', border:'#3b82f6', bg:'linear-gradient(160deg,#182842 0%,#101929 100%)', weight:0.956, dupShards:5,     craftCost:25,   synthOnly:false, lootRad:330, scale:0.95 },
@@ -8363,6 +8363,24 @@
   // =========================================================================
   // 13. SPAWNING, LEVELING, BREAKTHROUGHS (10 / 30 / 60 / 100) & SKILL CARDS
   // =========================================================================
+  const RANGED_MOB_SPAWN_WEIGHT = 0.40; // 遠程怪生成權重減半（1遠+2近 -> 約16.7%遠程 / 83.3%近戰，畫面清爽不彈幕海）
+  function pickStageMobKey(stg) {
+    const list = (stg && stg.mobs && stg.mobs.length) ? stg.mobs : ['wolf_gang_thug'];
+    let totalW = 0;
+    const weights = list.map(k => {
+      const m = MOB_TYPES[k];
+      const w = (m && m.ranged) ? RANGED_MOB_SPAWN_WEIGHT : 1.0;
+      totalW += w;
+      return w;
+    });
+    let r = Math.random() * totalW;
+    for (let i = 0; i < list.length; i++) {
+      r -= weights[i];
+      if (r <= 0) return list[i];
+    }
+    return list[0];
+  }
+
   function spawnEnemy(rank = 'mob', spawnOpts = null) {
     const rk = rank === true ? 'boss' : rank === false ? 'mob' : rank;
     const isBoss = rk === 'boss', isNemesis = rk === 'nemesis', isMini = rk === 'mini' || isNemesis;
@@ -8372,7 +8390,7 @@
     const stg = isEnd ? getEndlessStageForWave(w) : state.stage;
     const ang = (spawnOpts && typeof spawnOpts.ang === 'number') ? spawnOpts.ang : (Math.random() * Math.PI * 2);
     const dist = (spawnOpts && typeof spawnOpts.dist === 'number') ? spawnOpts.dist : (Math.max(viewW, viewH) * 0.56 + 75 + Math.random() * 70);
-    const mobKey = isMini ? (stg.miniKind || stg.mobs[0]) : stg.mobs[Math.floor(Math.random() * stg.mobs.length)];
+    const mobKey = isMini ? (stg.miniKind || stg.mobs[0]) : pickStageMobKey(stg);
     const mDef = MOB_TYPES[mobKey] || Object.values(MOB_TYPES)[0];
     const nem = isNemesis ? NEMESIS_POOL[Math.floor(Math.random() * NEMESIS_POOL.length)] : null;
     const sIdx = stg.id - 1;
@@ -13354,29 +13372,75 @@
     return { dupPets, totalShards };
   }
 
-  function getPetSynthSummary() {
-    const fusable = [];
-    let totalOps = 0;
-    const sim = {};
-    for (const [k, v] of Object.entries(saveData.pets || {})) sim[k] = v || 0;
-    for (let tier = 1; tier < MAX_PET_TIER; tier++) {
+  function getTierPetTotal(tier) {
+    let tot = 0;
+    for (const fam of PET_FAMILIES) tot += (saveData.pets && saveData.pets[`${fam.id}_t${tier}`]) || 0;
+    return tot;
+  }
+
+  function consumeTierPets(tier, needed, primaryPid = null) {
+    if (!saveData.pets) saveData.pets = {};
+    const consumedFamilies = [];
+    let eqConsumed = false;
+    let remNeed = needed;
+    const takeOne = (pid) => {
+      const cur = saveData.pets[pid] || 0;
+      if (cur <= 0) return false;
+      const nxt = cur - 1;
+      if (nxt > 0) saveData.pets[pid] = nxt; else delete saveData.pets[pid];
+      const pet = PET_MAP[pid];
+      if (pet) consumedFamilies.push(pet.familyId);
+      if (saveData.equippedPet === pid && nxt <= 0) eqConsumed = true;
+      remNeed--;
+      return true;
+    };
+    // If targeted synthesis specifies a main pet and the player owns at least 1, consume 1 of it first
+    if (primaryPid && remNeed > 0 && (saveData.pets[primaryPid] || 0) > 0) {
+      takeOne(primaryPid);
+    }
+    // Consume remaining materials from ANY same-tier pets (non-equipped duplicates -> non-equipped singletons -> equipped duplicates -> equipped last copy)
+    while (remNeed > 0) {
+      const cands = [];
       for (const fam of PET_FAMILIES) {
         const pid = `${fam.id}_t${tier}`;
-        const curCnt = (saveData.pets && saveData.pets[pid]) || 0;
-        const simCnt = sim[pid] || 0;
-        if (simCnt >= PET_SYNTH_COST) {
-          const ops = Math.floor(simCnt / PET_SYNTH_COST);
-          const nextPid = `${fam.id}_t${tier + 1}`;
-          sim[pid] = simCnt - ops * PET_SYNTH_COST;
-          sim[nextPid] = (sim[nextPid] || 0) + ops;
-          totalOps += ops;
-          if (curCnt >= PET_SYNTH_COST) {
-            fusable.push({ pet: PET_MAP[pid], cnt: curCnt, ops: Math.floor(curCnt / PET_SYNTH_COST), nextPet: PET_MAP[nextPid] });
-          }
-        }
+        const cnt = saveData.pets[pid] || 0;
+        if (cnt > 0) cands.push({ pid, cnt, isEq: saveData.equippedPet === pid, isPrim: pid === primaryPid });
+      }
+      if (!cands.length) break;
+      cands.sort((a, b) => {
+        const prio = (x) => {
+          if (!x.isEq && x.cnt > 1) return 0;
+          if (!x.isEq && x.cnt === 1) return x.isPrim ? 2 : 1;
+          if (x.isEq && x.cnt > 1) return 3;
+          return 4;
+        };
+        const pa = prio(a), pb = prio(b);
+        if (pa !== pb) return pa - pb;
+        return b.cnt - a.cnt;
+      });
+      if (!takeOne(cands[0].pid)) break;
+    }
+    return { consumedFamilies, eqConsumed };
+  }
+
+  function getPetSynthSummary() {
+    const tierCounts = {};
+    const sim = {};
+    for (let t = 1; t <= MAX_PET_TIER; t++) {
+      const tot = getTierPetTotal(t);
+      tierCounts[t] = tot;
+      sim[t] = tot;
+    }
+    let totalOps = 0;
+    for (let tier = 1; tier < MAX_PET_TIER; tier++) {
+      if (sim[tier] >= PET_SYNTH_COST) {
+        const ops = Math.floor(sim[tier] / PET_SYNTH_COST);
+        sim[tier] -= ops * PET_SYNTH_COST;
+        sim[tier + 1] = (sim[tier + 1] || 0) + ops;
+        totalOps += ops;
       }
     }
-    return { fusable, totalOps };
+    return { tierCounts, totalOps };
   }
 
   function synthesizePet(pid, allCopies = false) {
@@ -13384,67 +13448,65 @@
     if (!pet || pet.tier >= MAX_PET_TIER) return false;
     const nextPet = PET_MAP[`${pet.familyId}_t${pet.tier + 1}`];
     if (!nextPet) return false;
-    const cnt = (saveData.pets && saveData.pets[pid]) || 0;
-    if (cnt < PET_SYNTH_COST) {
+    const tierTotal = getTierPetTotal(pet.tier);
+    if (tierTotal < PET_SYNTH_COST) {
       sfx.hurt();
-      showZoneToast('🔥 靈寵數量不足', `合成【${nextPet.name}】需 ${PET_SYNTH_COST} 隻【${PET_TIERS[pet.tier].short}・${pet.name}】（目前 ${cnt} 隻）`);
+      showZoneToast('🔥 同階靈寵數量不足', `合成【${nextPet.name}】需同階（${PET_TIERS[pet.tier].short}）任意 ${PET_SYNTH_COST} 隻（目前共 ${tierTotal} 隻）`);
       return false;
     }
-    const times = allCopies ? Math.floor(cnt / PET_SYNTH_COST) : 1;
-    const consumed = times * PET_SYNTH_COST;
-    const rem = cnt - consumed;
-    if (rem > 0) saveData.pets[pid] = rem; else delete saveData.pets[pid];
+    const times = allCopies ? Math.floor(tierTotal / PET_SYNTH_COST) : 1;
+    let eqConsumedAny = false;
+    for (let i = 0; i < times; i++) {
+      const r = consumeTierPets(pet.tier, PET_SYNTH_COST, pid);
+      if (r.eqConsumed) eqConsumedAny = true;
+    }
     saveData.pets[nextPet.id] = (saveData.pets[nextPet.id] || 0) + times;
     markPetCodex(nextPet.id);
-    if ((saveData.equippedPet === pid && rem <= 0) || !saveData.equippedPet) saveData.equippedPet = nextPet.id;
+    if (eqConsumedAny || !saveData.equippedPet) saveData.equippedPet = nextPet.id;
     if (state) { recalcStats(); updateHotbarUI(); }
     writeSave(true); sfx.breakthrough();
     const td = PET_TIERS[pet.tier], ntd = PET_TIERS[nextPet.tier];
     showZoneToast(
       `🔥 靈寵合成！【${ntd.short}・${nextPet.name}】×${times}`,
-      `消耗 ${consumed} 隻【${td.short}・${pet.name}】 · ${formatPetStats(nextPet, true)}`
+      `消耗同階（${td.short}）靈寵 ${times * PET_SYNTH_COST} 隻 · ${formatPetStats(nextPet, true)}`
     );
     renderPetModal(); updateHud(1);
     return true;
   }
 
   function synthesizeAllPets() {
-    if (!saveData.pets) return;
+    if (!saveData.pets) return 0;
     let totalSynth = 0, topPet = null;
-    const eqBefore = saveData.equippedPet ? PET_MAP[saveData.equippedPet] : null;
-    const upgradedFamBest = {};
     for (let tier = 1; tier < MAX_PET_TIER; tier++) {
-      for (const fam of PET_FAMILIES) {
-        const pid = `${fam.id}_t${tier}`;
-        const cnt = saveData.pets[pid] || 0;
-        if (cnt < PET_SYNTH_COST) continue;
-        const times = Math.floor(cnt / PET_SYNTH_COST);
-        const rem = cnt - times * PET_SYNTH_COST;
-        if (rem > 0) saveData.pets[pid] = rem; else delete saveData.pets[pid];
-        const nextPid = `${fam.id}_t${tier + 1}`;
+      while (getTierPetTotal(tier) >= PET_SYNTH_COST) {
+        const eqBefore = saveData.equippedPet ? PET_MAP[saveData.equippedPet] : null;
+        const { consumedFamilies, eqConsumed } = consumeTierPets(tier, PET_SYNTH_COST, null);
+        if (consumedFamilies.length < PET_SYNTH_COST) break;
+        const outFam = (eqConsumed && eqBefore)
+          ? eqBefore.familyId
+          : consumedFamilies[Math.floor(Math.random() * consumedFamilies.length)];
+        const nextPid = `${outFam}_t${tier + 1}`;
         const nextPet = PET_MAP[nextPid];
-        saveData.pets[nextPid] = (saveData.pets[nextPid] || 0) + times;
+        if (!nextPet) break;
+        saveData.pets[nextPid] = (saveData.pets[nextPid] || 0) + 1;
         markPetCodex(nextPid);
-        totalSynth += times;
-        upgradedFamBest[fam.id] = nextPid;
+        if (eqConsumed) saveData.equippedPet = nextPid;
+        totalSynth++;
         if (!topPet || nextPet.tier > topPet.tier) topPet = nextPet;
       }
     }
     if (totalSynth <= 0) {
-      showZoneToast('⬆️ 目前無可升階靈寵', `需持有同系同階 ${PET_SYNTH_COST} 隻才可合成升階`);
+      showZoneToast('⬆️ 目前無可升階靈寵', `需持有同階任意 ${PET_SYNTH_COST} 隻才可合成升階`);
       return 0;
     }
-    if (eqBefore && upgradedFamBest[eqBefore.familyId]) {
-      const upPet = PET_MAP[upgradedFamBest[eqBefore.familyId]];
-      if (upPet && upPet.tier > eqBefore.tier) saveData.equippedPet = upPet.id;
-    } else if (!saveData.equippedPet && topPet) {
+    if (!saveData.equippedPet && topPet) {
       saveData.equippedPet = topPet.id;
     }
     if (state) { recalcStats(); updateHotbarUI(); }
     writeSave(true); sfx.breakthrough();
     const topTd = PET_TIERS[topPet.tier];
     showZoneToast(
-      `⬆️ 一鍵升階完成（連環升階 ${totalSynth} 次）！`,
+      `⬆️ 一鍵升階完成（同階連環升階 ${totalSynth} 次）！`,
       `最高獲得【${topTd.short}・${topPet.name}】 · ${formatPetStats(topPet, true)}`
     );
     renderPetModal(); updateHud(1);
@@ -13488,8 +13550,8 @@
     const td = PET_TIERS[pet.tier];
     if (td.synthOnly || !td.craftCost) {
       sfx.hurt();
-      const prevPet = PET_MAP[`${pet.familyId}_t${pet.tier - 1}`];
-      showZoneToast('🔒 僅限合成取得', `【${td.short}・${pet.name}】僅能由 4 隻【${prevPet ? prevPet.name : '前階靈寵'}】合成獲得！`);
+      const prevTd = PET_TIERS[pet.tier - 1];
+      showZoneToast('🔒 僅限合成取得', `【${td.short}・${pet.name}】僅能由同階（${prevTd ? prevTd.short : '前階'}）任意 ${PET_SYNTH_COST} 隻靈寵合成獲得！`);
       return;
     }
     const have = saveData.petShards || 0;
@@ -13553,7 +13615,7 @@
       const r = pulls[0], tDef = PET_TIERS[r.pet.tier], curCnt = saveData.pets[r.pet.id] || 1;
       showZoneToast(
         `${r.pet.icon} 獲得【${tDef.short}・${r.pet.name}】`,
-        r.isNew ? `✨ 新解鎖 · ${formatPetStats(r.pet, true)}` : `持有 ×${curCnt}（滿 4 隻可合成進階，或分解 +${r.shardVal}🧩）`
+        r.isNew ? `✨ 新解鎖 · ${formatPetStats(r.pet, true)}` : `持有 ×${curCnt}（同階滿 4 隻即可合成進階，或分解 +${r.shardVal}🧩）`
       );
     } else {
       const newCnt = pulls.filter(x => x.isNew).length;
@@ -13652,7 +13714,7 @@
       resBox.innerHTML = `
         <div class="flex items-center justify-between gap-1.5">
           <div class="min-w-0">
-            <div class="font-black text-xs truncate" style="color:${td.color}">${r.pet.icon} ${td.short}・${r.pet.name} ${r.isNew ? '<span class="px-1 rounded bg-[#065f46] text-[#a7f3d0] text-[9.5px]">NEW</span>' : `<span class="text-[9.5px] text-[#fde047]">重複×${saveData.pets[r.pet.id] || 1}·4隻可合</span>`}</div>
+            <div class="font-black text-xs truncate" style="color:${td.color}">${r.pet.icon} ${td.short}・${r.pet.name} ${r.isNew ? '<span class="px-1 rounded bg-[#065f46] text-[#a7f3d0] text-[9.5px]">NEW</span>' : `<span class="text-[9.5px] text-[#fde047]">重複×${saveData.pets[r.pet.id] || 1}·同階4隻可合</span>`}</div>
             <div class="text-[10px] text-[#cbd5e1] truncate">${formatPetStats(r.pet, true)}</div>
           </div>
           <button id="btnPullEquipNow" class="xian-btn xian-btn-jade px-2 py-1 text-[10px] shrink-0">${saveData.equippedPet === r.pet.id ? '出戰中' : '出戰'}</button>
@@ -13713,7 +13775,7 @@
       synBanner.classList.toggle('hidden', !isSynthView);
       if (isSynthView) {
         synBanner.innerHTML = `
-          <span class="font-bold text-[#fed7aa] truncate">${mob ? `🔥 相同 <b>${PET_SYNTH_COST} 隻</b>合高 1 階（5～9階限合）` : `🔥 相同 <b>${PET_SYNTH_COST} 隻</b>同階同系合成高一階（5～9 階僅限合成）`}</span>
+          <span class="font-bold text-[#fed7aa] truncate">${mob ? `🔥 同階任意 <b>${PET_SYNTH_COST} 隻</b>合高 1 階（不限同種）` : `🔥 同階任意 <b>${PET_SYNTH_COST} 隻</b>即可合成高一階（不限同種 · 5～9 階僅限合成）`}</span>
           <button id="btnBannerSynthAll" class="xian-btn ${synSt.totalOps > 0 ? 'xian-btn-gold' : ''} px-2.5 py-0.5 text-[10px] sm:text-xs shrink-0" ${synSt.totalOps > 0 ? '' : 'disabled'}>⬆️ 一鍵升階${synSt.totalOps > 0 ? `(${synSt.totalOps})` : ''}</button>`;
         synBanner.querySelector('#btnBannerSynthAll').onclick = synthesizeAllPets;
       }
@@ -13723,26 +13785,31 @@
     const pg = document.getElementById('petPager');
 
     if (isSynthView) {
-      // Synthesis List: Fusable (cnt >= 4) first, then owned progress (< 4) sorted by count & tier descending
+      // Synthesis List: Any owned pet whose tier has total >= 4 is fusable as main species!
       const synthList = PETS.filter(pt => pt.tier < MAX_PET_TIER && ((saveData.pets && saveData.pets[pt.id]) || 0) > 0)
-        .map(pt => ({ pet: pt, cnt: saveData.pets[pt.id] || 0, nextPet: PET_MAP[`${pt.familyId}_t${pt.tier + 1}`] }))
+        .map(pt => ({
+          pet: pt,
+          cnt: saveData.pets[pt.id] || 0,
+          tierTot: synSt.tierCounts[pt.tier] || 0,
+          nextPet: PET_MAP[`${pt.familyId}_t${pt.tier + 1}`],
+        }))
         .sort((a, b) => {
-          const af = a.cnt >= PET_SYNTH_COST ? 1 : 0, bf = b.cnt >= PET_SYNTH_COST ? 1 : 0;
+          const af = a.tierTot >= PET_SYNTH_COST ? 1 : 0, bf = b.tierTot >= PET_SYNTH_COST ? 1 : 0;
           if (af !== bf) return bf - af;
-          if (b.cnt !== a.cnt) return b.cnt - a.cnt;
-          return b.pet.tier - a.pet.tier;
+          if (b.pet.tier !== a.pet.tier) return b.pet.tier - a.pet.tier;
+          return b.cnt - a.cnt;
         });
       const perPage = isShortMob() ? 4 : (mob ? 4 : 8);
       const totalPages = Math.max(1, Math.ceil(synthList.length / perPage));
       if (petPage >= totalPages) petPage = totalPages - 1;
       const slice = synthList.slice(petPage * perPage, (petPage + 1) * perPage);
       if (!slice.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-[#94a3b8]">尚無可合成靈寵（需持有 1～8 階靈寵，滿 4 隻相同即可往上合成一階）</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-[#94a3b8]">尚無可合成靈寵（持有 1～8 階靈寵，同階任意滿 4 隻即可往上合成一階）</div>`;
       } else {
-        slice.forEach(({ pet: pt, cnt, nextPet }) => {
+        slice.forEach(({ pet: pt, cnt, tierTot, nextPet }) => {
           const td = PET_TIERS[pt.tier], ntd = PET_TIERS[nextPet.tier];
-          const canSynth = cnt >= PET_SYNTH_COST;
-          const ops = Math.floor(cnt / PET_SYNTH_COST);
+          const canSynth = tierTot >= PET_SYNTH_COST;
+          const ops = Math.floor(tierTot / PET_SYNTH_COST);
           const card = document.createElement('div');
           card.className = `rounded-lg border-2 ${mob ? 'p-1.5' : 'p-2'} flex flex-col justify-between gap-1 ${canSynth ? '' : 'opacity-80'}`;
           card.style.borderColor = canSynth ? ntd.border : '#475569';
@@ -13751,11 +13818,11 @@
             ? (ops > 1
               ? `<div class="flex items-center gap-1 pt-0.5"><button data-petact="syn1" class="xian-btn xian-btn-gold flex-1 py-0.5 text-[9.5px]">🔥 4合1</button><button data-petact="synAll" class="xian-btn xian-btn-jade px-1.5 py-0.5 text-[9.5px] shrink-0">全合×${ops}</button></div>`
               : `<button data-petact="syn1" class="xian-btn xian-btn-gold py-0.5 text-[10px] w-full">🔥 4合1 ➔ ${ntd.short}</button>`)
-            : `<button class="xian-btn py-0.5 text-[9.5px] w-full" disabled>尚缺 ${PET_SYNTH_COST - cnt} 隻（${cnt}/${PET_SYNTH_COST}）</button>`;
+            : `<button class="xian-btn py-0.5 text-[9.5px] w-full" disabled>同階尚缺 ${PET_SYNTH_COST - tierTot} 隻（${tierTot}/${PET_SYNTH_COST}）</button>`;
           card.innerHTML = `
             <div class="space-y-0.5 min-w-0">
               <div class="flex items-center justify-between gap-1 text-[9.5px]">
-                <span class="font-black truncate" style="color:${td.color}">${pt.icon}${td.short} <b class="${canSynth ? 'text-[#4ade80]' : 'text-[#fde047]'}">${cnt}/${PET_SYNTH_COST}</b></span>
+                <span class="font-black truncate" style="color:${td.color}">${mob ? `${pt.icon}×${cnt} 同階` : `${pt.icon}${td.short}×${cnt} · 同階`}<b class="${canSynth ? 'text-[#4ade80]' : 'text-[#fde047]'}">${tierTot}/${PET_SYNTH_COST}</b></span>
                 <span class="font-black shrink-0" style="color:${ntd.color}">➔ ${ntd.badge}${ntd.short}</span>
               </div>
               <div class="font-black text-xs text-[#fef3c7] truncate">${nextPet.icon} ${nextPet.name}</div>
@@ -13801,10 +13868,11 @@
         const owned = cnt > 0, extra = Math.max(0, cnt - 1);
         const isEq = saveData.equippedPet === pt.id;
         const td = PET_TIERS[pt.tier];
-        const canSynthThis = owned && pt.tier < MAX_PET_TIER && cnt >= PET_SYNTH_COST;
+        const tierTot = synSt.tierCounts[pt.tier] || 0;
+        const canSynthThis = owned && pt.tier < MAX_PET_TIER && tierTot >= PET_SYNTH_COST;
         const nextTd = pt.tier < MAX_PET_TIER ? PET_TIERS[pt.tier + 1] : null;
         const prevPid = pt.tier > 1 ? `${pt.familyId}_t${pt.tier - 1}` : null;
-        const prevCnt = prevPid ? ((saveData.pets && saveData.pets[prevPid]) || 0) : 0;
+        const prevCnt = pt.tier > 1 ? (synSt.tierCounts[pt.tier - 1] || 0) : 0;
         const canCraft = !owned && !td.synthOnly && td.craftCost && shards >= td.craftCost;
         const card = document.createElement('div');
         card.className = `rounded-lg border-2 ${mob ? 'p-1.5' : 'p-2'} flex flex-col justify-between gap-1 ${owned ? '' : 'opacity-75'} ${isEq ? 'ring-2 ring-white' : ''}`;
