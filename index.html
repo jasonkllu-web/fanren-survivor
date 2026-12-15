@@ -1332,7 +1332,7 @@
           <div id="activeSetBonusBox" class="rounded-lg border border-[#166534] bg-[#0f2419] px-2 py-1 text-[10.5px] sm:text-[11px] text-[#86efac]"></div>
           <div id="bagTokensStrip" class="hidden hud-desktop-only rounded-lg border border-[#eab308]/70 bg-[#21190b] px-2 py-1 text-[10.5px] text-[#fde047]"></div>
           <div class="mob-only-bar items-center justify-between gap-1 bg-[#1f1a10] border border-[#b5924c] rounded-lg px-2 py-1.5">
-            <span class="font-black text-[10.5px] text-[#fde047] whitespace-nowrap shrink-0">🎲 賭寶 <span id="gambleCostTextMob" class="font-mono text-[#fef08a]">1,000</span>💎</span>
+            <span class="font-black text-[10.5px] text-[#fde047] whitespace-nowrap shrink-0">🎲 賭寶 <span id="gambleCostTextMob" class="font-mono text-[#fef08a]">2,000</span>💎</span>
             <div class="flex items-center gap-1 shrink-0">
               <button id="btnGambleItemMob" class="xian-btn xian-btn-gold px-2 py-1 text-[10.5px] whitespace-nowrap">1抽</button>
               <button id="btnGamble10Mob" class="xian-btn xian-btn-gold px-2 py-1 text-[10.5px] whitespace-nowrap">10抽</button>
@@ -1348,7 +1348,7 @@
           </div>
           <!-- Diablo Gheed-style Spirit Stone Gambling (Desktop; Mobile has its own bar in Equipped tab) -->
           <div class="hud-desktop-only bg-[#1f1a10] border border-[#b5924c] rounded-xl p-1.5 sm:p-2 flex items-center justify-between gap-1.5">
-            <div class="font-black text-[11px] sm:text-xs text-[#fde047] whitespace-nowrap">🎲 賭寶 <span class="font-mono text-[#fef08a]"><span id="gambleCostText">1,000</span>💎</span></div>
+            <div class="font-black text-[11px] sm:text-xs text-[#fde047] whitespace-nowrap">🎲 賭寶 <span class="font-mono text-[#fef08a]"><span id="gambleCostText">2,000</span>💎</span></div>
             <div class="flex items-center gap-1 shrink-0">
               <button id="btnGambleItem" class="xian-btn xian-btn-gold px-2 py-1 text-[11px] whitespace-nowrap">1抽</button>
               <button id="btnGamble10" class="xian-btn xian-btn-gold px-2 py-1 text-[11px] whitespace-nowrap">10抽</button>
@@ -2884,6 +2884,25 @@
   function getEnhanceIronCost(curEnh = 0) {
     return (curEnh || 0) >= 5 ? 2 : 1; // +1~+5 每次 1 隕鐵；修羅裝 +6~+8 每次 2 隕鐵
   }
+  const ENHANCE_STONE_BASE = [3000, 8000, 18000, 35000, 65000, 140000, 280000, 520000];
+  function getEnhanceStoneCost(item) {
+    if (!item) return 0;
+    const step = Math.max(0, Math.min(ENHANCE_STONE_BASE.length - 1, Math.round(item.enhance || 0)));
+    const rarMult = item.rarity === 'ancient' ? 1.40
+      : item.rarity === 'set' ? 1.15
+      : item.rarity === 'legendary' ? (item.pre30 ? 0.85 : 1.00)
+      : item.rarity === 'rare' ? 0.90
+      : item.rarity === 'magic' ? 0.70 : 0.50;
+    return Math.round((ENHANCE_STONE_BASE[step] * rarMult) / 50) * 50;
+  }
+  function formatCompactStones(n) {
+    const v = Math.max(0, Math.round(Number(n) || 0));
+    if (v >= 10000) {
+      const w = v / 10000;
+      return `${Number.isInteger(w) ? w : Number(w.toFixed(1))}萬`;
+    }
+    return v.toLocaleString();
+  }
   function applyOneEnhanceBoost(item) {
     if (!item) return null;
     const itemMax = getItemMaxEnhanceLv(item);
@@ -2984,12 +3003,12 @@
     return rd ? rd.name : '';
   }
 
-  // Option 2: Stage-Scaled Rarity Weights (Ancient Legendary has NO level/difficulty gate — drops rarely everywhere!)
+  // Option 2: Stage-Scaled Rarity Weights (Ancient & Set weights cut -30% across all tables!)
   const LOOT_RARITY_TABLES = {
-    mob:    [['common', 0.6795], ['magic', 0.28], ['rare', 0.035], ['legendary', 0.005], ['ancient', 0.0005]],
-    mini:   [['magic', 0.700], ['rare', 0.16], ['legendary', 0.075], ['set', 0.055], ['ancient', 0.010]],
-    boss:   [['magic', 0.475], ['rare', 0.24], ['legendary', 0.15], ['set', 0.11], ['ancient', 0.025]],
-    gamble: [['common', 0.91961], ['magic', 0.050], ['rare', 0.030], ['legendary', 0.00025], ['set', 0.00010], ['ancient', 0.00004]],
+    mob:    [['common', 0.67965], ['magic', 0.28], ['rare', 0.035], ['legendary', 0.005], ['ancient', 0.00035]],
+    mini:   [['magic', 0.7195], ['rare', 0.16], ['legendary', 0.075], ['set', 0.0385], ['ancient', 0.0070]],
+    boss:   [['magic', 0.5155], ['rare', 0.24], ['legendary', 0.15], ['set', 0.0770], ['ancient', 0.0175]],
+    gamble: [['common', 0.919652], ['magic', 0.050], ['rare', 0.030], ['legendary', 0.00025], ['set', 0.00007], ['ancient', 0.000028]],
   };
   // Stage × Wave Drop-Rate & Quality Multipliers (strictly monotonic S1..S20 + 6 Pinnacle Trials!)
   const TRIAL_DROP_BONUSES = {
@@ -3087,11 +3106,14 @@
     const qb = Math.max(0, Math.min(1.25, Number(waveQualBoost) || 0));
     let tbl;
     if (source === 'boss') {
-      tbl = [['magic', 0.475], ['rare', 0.24 - 0.08 * t], ['legendary', 0.15 + 0.035 * t], ['set', 0.11 + 0.045 * t], ['ancient', 0.025 + 0.030 * t]];
+      const rareW = 0.24 - 0.08 * t, legW = 0.15 + 0.035 * t, setW = 0.0770 + 0.0315 * t, ancW = 0.0175 + 0.0210 * t;
+      tbl = [['magic', 1 - rareW - legW - setW - ancW], ['rare', rareW], ['legendary', legW], ['set', setW], ['ancient', ancW]];
     } else if (source === 'mini') {
-      tbl = [['magic', 0.700 - 0.08 * t], ['rare', 0.16 + 0.01 * t], ['legendary', 0.075 + 0.0325 * t], ['set', 0.055 + 0.0375 * t], ['ancient', 0.010 + 0.014 * t]];
+      const rareW = 0.16 + 0.01 * t, legW = 0.075 + 0.0325 * t, setW = 0.0385 + 0.02625 * t, ancW = 0.0070 + 0.0098 * t;
+      tbl = [['magic', 1 - rareW - legW - setW - ancW], ['rare', rareW], ['legendary', legW], ['set', setW], ['ancient', ancW]];
     } else {
-      tbl = [['common', 0.6795 - 0.14 * t], ['magic', 0.28 + 0.08 * t], ['rare', 0.035 + 0.045 * t], ['legendary', 0.005 + 0.014 * t], ['ancient', 0.0005 + 0.0015 * t]];
+      const magicW = 0.28 + 0.08 * t, rareW = 0.035 + 0.045 * t, legW = 0.005 + 0.014 * t, ancW = 0.00035 + 0.00105 * t;
+      tbl = [['common', 1 - magicW - rareW - legW - ancW], ['magic', magicW], ['rare', rareW], ['legendary', legW], ['ancient', ancW]];
     }
     if (qb > 0) {
       let added = 0;
@@ -3650,12 +3672,12 @@
 
   const SET_SLOTS = ['weapon', 'armor', 'helm', 'boots', 'ring', 'amulet']; // 6-slot sect sets (3pc / 5pc)!
 
-  const GAMBLE_COST = 1000;
+  const GAMBLE_COST = 2000;
   function getIdentifyCost(item) {
     const r = RARITIES[item.rarity];
     if (!r || !r.needId || item.identified) return 0;
     const ilvl = Math.max(1, Math.min(MAX_ITEM_LEVEL, Number(item.ilvl) || 1));
-    // Scales strictly with both rarity tier & item level (up to Lv.210), anchored to GAMBLE_COST (1,000)!
+    // Scales strictly with both rarity tier & item level (up to Lv.210), anchored to GAMBLE_COST (2,000)!
     const lvScale = 0.45 + (ilvl / 100) * 1.55;
     const rarMult = item.pre30
       ? 1.10
@@ -10645,11 +10667,12 @@
       showZoneToast('💊 奇珍掉落！【洗髓丹】現世！', '拾取後可於「墨居仁・靈根殿」洗髓重置靈根配點！');
     }
 
-    // Equip, Monster Core & Meteoric Iron Drops — scaled by Stage × Wave mainMult (caps scaled proportionally!)
+    // Equip, Monster Core & Meteoric Iron Drops — scaled by Stage × Wave mainMult (Equip drop rate reduced by 20% = 0.80x!)
+    const EQ_DROP_RATE_MULT = 0.80;
     let eqDropChance = 0;
     let coreDropChance = 0;
     if (e.isBoss) {
-      eqDropChance = state.isTrial ? 1.0 : Math.min(1.0, Math.min(0.95, 0.72 * p.lootMult) * dropM.mainMult);
+      eqDropChance = state.isTrial ? 1.0 : Math.min(1.0 * EQ_DROP_RATE_MULT, Math.min(0.95, 0.72 * p.lootMult) * dropM.mainMult * EQ_DROP_RATE_MULT);
       coreDropChance = state.isTrial ? Math.min(0.35, 0.025 * dropM.mainMult) : Math.min(0.35, Math.min(0.02375, 0.018 * p.lootMult) * dropM.mainMult);
       if (Math.random() < eqDropChance) {
         const item = generateItem(rollDropItemLevel(p.level, 'boss', diff, stgId), rollLootRarity('boss', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId, diff, preEnhance: rollPreEnh() });
@@ -10659,7 +10682,7 @@
       }
     } else if (e.isNemesis) {
       // Nemesis Evil Cult Elder / Assassin: 1.5x Mini-Boss drops (primary + 50% secondary + 1.5x core/iron rate)!
-      const miniEq = Math.min(1.0, Math.min(0.68, 0.36 * p.lootMult) * dropM.mainMult);
+      const miniEq = Math.min(1.0 * EQ_DROP_RATE_MULT, Math.min(0.68, 0.36 * p.lootMult) * dropM.mainMult * EQ_DROP_RATE_MULT);
       eqDropChance = miniEq * 1.5;
       coreDropChance = Math.min(0.50, Math.min(0.017, 0.009 * p.lootMult) * 1.5 * dropM.mainMult);
       let droppedCnt = 0;
@@ -10668,7 +10691,7 @@
         state.pickups.push({ kind: 'loot', item, x: e.x + 16, y: e.y - 10 });
         droppedCnt++;
       }
-      if (Math.random() < Math.min(1.0, miniEq * 0.5)) {
+      if (Math.random() < Math.min(1.0 * EQ_DROP_RATE_MULT, miniEq * 0.5)) {
         const item2 = generateItem(rollDropItemLevel(p.level, 'mini', diff, stgId), rollLootRarity('mini', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId, diff, preEnhance: rollPreEnh() });
         state.pickups.push({ kind: 'loot', item: item2, x: e.x - 14, y: e.y - 14 });
         droppedCnt++;
@@ -10676,7 +10699,7 @@
       sfx.loot(true);
       showZoneToast(`🩸 伏誅強敵！【${e.name}】被斬殺！`, droppedCnt > 0 ? `爆出 ${droppedCnt} 件高階未鑑定裝備與豐厚靈石！` : '斬殺魔道強敵，獲得豐厚靈石與大量修為！');
     } else if (e.isMiniBoss) {
-      eqDropChance = Math.min(1.0, Math.min(0.68, 0.36 * p.lootMult) * dropM.mainMult);
+      eqDropChance = Math.min(1.0 * EQ_DROP_RATE_MULT, Math.min(0.68, 0.36 * p.lootMult) * dropM.mainMult * EQ_DROP_RATE_MULT);
       coreDropChance = Math.min(0.35, Math.min(0.017, 0.009 * p.lootMult) * dropM.mainMult);
       if (Math.random() < eqDropChance) {
         const item = generateItem(rollDropItemLevel(p.level, 'mini', diff, stgId), rollLootRarity('mini', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId, diff, preEnhance: rollPreEnh() });
@@ -10685,7 +10708,7 @@
         showZoneToast(`⚜️ 小王伏誅！【${e.name}】爆出 Lv.${item.ilvl} 未鑑定裝備！`, p.level >= 20 ? 'Lv.20+ 擊殺秘境小王與首領有機會掉落【🟢 仙門綠裝套裝】與【真＊暗金】！' : '擊殺秘境小王有機會獲得【✨ 30等前通用暗金橘裝】！');
       }
     } else {
-      eqDropChance = Math.min(0.15, Math.min(0.018, 0.005 * p.lootMult) * dropM.mainMult);
+      eqDropChance = Math.min(0.15 * EQ_DROP_RATE_MULT, Math.min(0.018, 0.005 * p.lootMult) * dropM.mainMult * EQ_DROP_RATE_MULT);
       coreDropChance = Math.min(0.02, Math.min(0.00045, 0.000125 * p.lootMult) * dropM.mainMult);
       if (Math.random() < eqDropChance) {
         const item = generateItem(rollDropItemLevel(p.level, 'mob', diff, stgId), rollLootRarity('mob', stgId, p.level, dropM.waveQualBoost), null, null, { playerLv: p.level, stageId: stgId, diff, preEnhance: rollPreEnh() });
@@ -17150,10 +17173,17 @@
       return false;
     }
     const costIron = getEnhanceIronCost(curEnh);
+    const costStones = getEnhanceStoneCost(item);
     const haveIron = saveData.meteorIron || 0;
+    const haveStones = saveData.stones || 0;
     if (haveIron < costIron) {
       sfx.hurt();
-      showZoneToast('☄️ 天外隕鐵不足！', `強化至 +${curEnh + 1} 需消耗 ${costIron} 塊【天外隕鐵】（擊殺秘境妖獸與首領有機緣掉落）！`);
+      showZoneToast('☄️ 天外隕鐵不足！', `強化至 +${curEnh + 1} 需消耗 ${costIron} 塊【天外隕鐵】與 ${costStones.toLocaleString()} 💎！`);
+      return false;
+    }
+    if (haveStones < costStones) {
+      sfx.hurt();
+      showZoneToast('💎 靈石不足！', `強化至 +${curEnh + 1} 需消耗 ${costStones.toLocaleString()} 💎（現有 ${haveStones.toLocaleString()} 💎）與 ${costIron} 隕鐵！`);
       return false;
     }
     const boosted = applyOneEnhanceBoost(item);
@@ -17163,6 +17193,7 @@
       return false;
     }
     saveData.meteorIron = haveIron - costIron;
+    saveData.stones = haveStones - costStones;
     recordDailyProgress('crafts', 1, false);
     if (state) recalcStats();
     writeSave(true); sfx.breakthrough();
@@ -17170,7 +17201,7 @@
     const lbl = def ? def.label : (STAT_SHORT_LABELS[boosted.key] || boosted.key);
     const oldTxt = def ? def.fmt(boosted.oldVal) : `+${boosted.oldVal}`;
     const newTxt = def ? def.fmt(boosted.newVal) : `+${boosted.newVal}`;
-    showZoneToast(`☄️ 強化成功！【${getItemDisplayName(item)}】`, `${lbl} 隨機淬煉 +30%（${oldTxt} → ${newTxt}，消耗 ${costIron} 隕鐵）`);
+    showZoneToast(`☄️ 強化成功！【${getItemDisplayName(item)}】`, `${lbl} 隨機淬煉 +30%（${oldTxt} → ${newTxt}，耗 ${costIron}☄️＋${costStones.toLocaleString()}💎）`);
     renderBagModal(); updateHud(1);
     return true;
   }
@@ -19152,15 +19183,17 @@
         const shuraBadge = isShuraForgedItem(curItem) ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#3b0a18;border:1px solid #f43f5e;color:#fda4af">☠️ 修羅裝·上限+${SHURA_MAX_ENHANCE_LV}</span>` : '';
         const enhBadge = curEnh > 0 ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#2c1408;border:1px solid #fb923c;color:#fed7aa">☄️ +${curEnh}/${itemMaxEnh}</span>` : '';
         const haveIron = saveData.meteorIron || 0;
+        const haveStones = saveData.stones || 0;
         const costIron = getEnhanceIronCost(curEnh);
-        const canEnhNow = curEnh < itemMaxEnh && haveIron >= costIron;
+        const costStones = getEnhanceStoneCost(curItem);
+        const canEnhNow = curEnh < itemMaxEnh && haveIron >= costIron && haveStones >= costStones;
         const enhLimitHint = curEnh < itemMaxEnh
           ? ' · 隨機1項+30%'
           : (itemMaxEnh < SHURA_MAX_ENHANCE_LV ? ' · 僅修羅裝可+8' : ' · 已圓滿');
         const enhanceBarHtml = `
           <div class="flex items-center justify-between gap-1.5 bg-black/30 rounded px-2 py-1 border" style="border-color:${isShuraForgedItem(curItem) ? 'rgba(244,63,94,0.68)' : 'rgba(251,146,60,0.52)'}">
             <span class="text-[10px] font-bold text-[#fed7aa] truncate">☄️ 隕鐵強化 <b>+${curEnh}/${itemMaxEnh}</b>${enhLimitHint}</span>
-            <button id="btnInspEnhance" class="xian-btn ${canEnhNow ? 'xian-btn-gold' : ''} px-2 py-0.5 text-[10px] sm:text-[10.5px] shrink-0${curEnh < itemMaxEnh && !canEnhNow ? ' opacity-60' : ''}" ${curEnh >= itemMaxEnh ? 'disabled' : ''}>${curEnh >= itemMaxEnh ? `已滿 +${itemMaxEnh}` : `🔨 強化+${curEnh + 1} (${costIron}☄️)`}</button>
+            <button id="btnInspEnhance" title="${curEnh < itemMaxEnh ? `消耗 ${costIron} 塊天外隕鐵 ＋ ${costStones.toLocaleString()} 靈石` : '已達強化上限'}" class="xian-btn ${canEnhNow ? 'xian-btn-gold' : ''} px-2 py-0.5 text-[10px] sm:text-[10.5px] shrink-0 whitespace-nowrap${curEnh < itemMaxEnh && !canEnhNow ? ' opacity-60' : ''}" ${curEnh >= itemMaxEnh ? 'disabled' : ''}>${curEnh >= itemMaxEnh ? `已滿 +${itemMaxEnh}` : `🔨 +${curEnh + 1} (${costIron}☄️ ${formatCompactStones(costStones)}💎)`}</button>
           </div>`;
         const statBoxCls = mob ? 'bg-black/30 rounded p-1.5 grid grid-cols-2 gap-1 text-[10px]' : 'bg-black/30 rounded p-2 space-y-0.5 text-[11px]';
         const eqCur = !fromEquipped ? (saveData.equipped[targetEqSlot] || null) : null;
