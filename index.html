@@ -469,12 +469,16 @@
     #equipConfirmOverlay .xian-window, #coreOverlay .xian-window, #socketPickerOverlay .xian-window, #petOverlay .xian-window, #compareOverlay .xian-window, #eventChoiceOverlay .xian-window, #dailyOverlay .xian-window, #leaderboardOverlay .xian-window {
       max-height: 95dvh !important;
     }
-    #authGateOverlay .xian-scroll, #titleOverlay .xian-scroll, #stageOverlay .xian-scroll, #bagOverlay .xian-scroll,
+    #authGateOverlay .xian-scroll, #titleOverlay .xian-scroll, #bagOverlay .xian-scroll,
     #treasureOverlay .xian-scroll, #alchemyOverlay .xian-scroll, #breakthroughOverlay .xian-scroll,
     #pauseOverlay .xian-scroll, #saveOverlay .xian-scroll, #endOverlay .xian-scroll,
     #equipConfirmOverlay .xian-scroll, #coreOverlay .xian-scroll, #socketPickerOverlay .xian-scroll, #petOverlay .xian-scroll, #compareOverlay .xian-scroll, #eventChoiceOverlay .xian-scroll, #dailyOverlay .xian-scroll, #leaderboardOverlay .xian-scroll {
       overflow: hidden !important; padding: 7px 9px !important;
     }
+    #stageOverlay .xian-scroll {
+      overflow-y: auto !important; -webkit-overflow-scrolling: touch; padding: 7px 9px !important;
+    }
+    .backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-\[2px\] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
     #authGateOverlay .xian-scroll > * + *, #titleOverlay .xian-scroll > * + *, #saveOverlay .xian-scroll > * + *, #endOverlay .xian-scroll > * + *,
     #bagOverlay .xian-scroll > * + *, #treasureOverlay .xian-scroll > * + *, #alchemyOverlay .xian-scroll > * + *,
     #pauseOverlay .xian-scroll > * + *, #coreOverlay .xian-scroll > * + *, #socketPickerOverlay .xian-scroll > * + *, #petOverlay .xian-scroll > * + *, #compareOverlay .xian-scroll > * + *, #eventChoiceOverlay .xian-scroll > * + *, #dailyOverlay .xian-scroll > * + *, #leaderboardOverlay .xian-scroll > * + * { margin-top: 6px !important; }
@@ -838,10 +842,11 @@
     border: 1px solid rgba(251,146,60,0.8); pointer-events: none;
   }
   .bag-tile-lv {
-    position: absolute; bottom: 2px; left: 2px; font-size: 8.5px; font-weight: 900; line-height: 1;
+    position: absolute; bottom: 2px; left: 2px; font-size: 9px; font-weight: 900; line-height: 1;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    color: #f8fafc; background: rgba(10,16,28,0.90); border-radius: 3px; padding: 1px 2.5px;
-    border: 1px solid rgba(148,163,184,0.5); pointer-events: none;
+    color: #fef08a; background: rgba(8,14,26,0.94); border-radius: 3px; padding: 1px 3px;
+    border: 1px solid rgba(250,204,21,0.58); pointer-events: none;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.9);
   }
   .bag-tile-socks {
     position: absolute; bottom: 2px; right: 2px;
@@ -852,20 +857,41 @@
   .bag-sock-pip.boss { border-color: #fde047; background: #fde047; box-shadow: 0 0 4px #fde047; }
   .eq-slot-ico { width: 22px; height: 22px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
   .eq-slot-ico svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,0.65)); }
+  .eq-ico-box {
+    position: relative; width: 38px; height: 38px; flex-shrink: 0;
+    border-radius: 7px; border: 1.5px solid #64748b; background: rgba(9,14,24,0.86);
+    display: inline-flex; align-items: center; justify-content: center; padding: 3px; overflow: hidden;
+  }
+  .eq-ico-box svg { width: 88%; height: 88%; display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.75)); }
+  .eq-ico-lv {
+    position: absolute; bottom: 1px; left: 1px; font-size: 8px; font-weight: 900; line-height: 1;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #fef08a; background: rgba(8,14,26,0.94); border-radius: 2.5px; padding: 1px 2px;
+    border: 1px solid rgba(250,204,21,0.55); pointer-events: none;
+  }
+  .eq-ico-enh {
+    position: absolute; top: 1px; left: 1px; font-size: 7.5px; font-weight: 900; line-height: 1;
+    color: #fed7aa; background: rgba(67,20,7,0.94); border-radius: 2.5px; padding: 0.5px 2px;
+    border: 1px solid rgba(251,146,60,0.75); pointer-events: none;
+  }
   @media (max-width: 639px) {
     .bag-icon-grid { gap: 3px; }
     .bag-tile { border-radius: 5px; border-width: 1.5px; padding: 1.5px; }
     .bag-tile svg { width: 86%; height: 86%; }
     .bag-tile-unid { font-size: 7.5px; padding: 0.5px 2px; top: 1px; right: 1px; }
     .bag-tile-enh { font-size: 6.5px; padding: 0.5px 1.5px; top: 1px; left: 1px; }
-    .bag-tile-lv { font-size: 6.5px; padding: 0.5px 1.5px; bottom: 1px; left: 1px; }
+    .bag-tile-lv { font-size: 7px; padding: 0.5px 1.5px; bottom: 1px; left: 1px; }
     .bag-tile-socks { bottom: 1.5px; right: 1.5px; gap: 1.5px; }
     .bag-sock-pip { width: 3.5px; height: 3.5px; }
     .eq-slot-ico { width: 18px; height: 18px; }
+    .eq-ico-box { width: 32px; height: 32px; padding: 2px; border-radius: 6px; }
+    .eq-ico-lv { font-size: 6.5px; padding: 0.5px 1.5px; }
+    .eq-ico-enh { font-size: 6px; padding: 0.5px 1.5px; }
   }
   .border-\[\#fb923c\] { border-color: #fb923c; }
   .text-\[\#fed7aa\] { color: #fed7aa; }
   .opacity-60 { opacity: 0.6; }
+  body.low-power .backdrop-blur-sm, body.low-power .backdrop-blur-md, body.low-power .backdrop-blur-\[2px\], body.low-power .xian-hud { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   .ver-pill-10 {
     display: inline-flex; align-items: center; gap: 3px;
     padding: 1px 7px; border-radius: 9999px; font-size: 10.5px; font-weight: 900;
@@ -1096,6 +1122,7 @@
           <span>💎</span><span id="hudStones">0</span>
         </div>
         <button id="btnToggleMute" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="音效">🔊</button>
+        <button id="btnTogglePerf" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="省電降溫模式（手機建議開啟：鎖 30FPS＋貼圖快取＋降解析度大幅降低發燙）">🔋<span class="hud-desktop-only"> 省電</span></button>
         <button id="btnHudSave" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="存檔與 Google 雲端同步">💾<span class="hud-desktop-only"> 存檔</span><span id="hudCloudDot" class="hidden inline-block w-2 h-2 rounded-full ml-0.5 align-middle"></span></button>
         <button id="btnToggleAuto" class="hidden hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="自動巡獵＋自動選取推薦功法 [G]">🤖<span class="hud-desktop-only"> 巡獵</span></button>
         <button id="btnReturnTown" class="hidden hud-ctrl-btn xian-btn xian-btn-jade px-2 py-1 text-xs" title="回坊市">🌀<span class="hud-desktop-only"> 回坊市</span></button>
@@ -1337,6 +1364,7 @@
             <button id="btnIdAll" class="xian-btn xian-btn-gold px-1.5 sm:px-2 py-1 text-[10.5px] sm:text-xs">🔍 全鑑定(<span id="idAllCostText">0</span>💎)</button>
             <span class="h-4 w-px bg-[#475569]"></span>
             <button id="btnSellJunk" class="xian-btn xian-btn-crimson px-1.5 sm:px-2 py-1 text-[10.5px] sm:text-xs">💰 售白/藍</button>
+            <button id="btnSellRare" class="xian-btn xian-btn-crimson px-1.5 sm:px-2 py-1 text-[10.5px] sm:text-xs" style="border-color:#eab308;color:#fef08a;" title="一鍵販賣儲物袋中所有黃裝（自動保護已強化與已鑲魔核裝備）">🟡 售黃裝</button>
             <button id="btnSellUnusable" class="xian-btn xian-btn-crimson px-1.5 sm:px-2 py-1 text-[10.5px] sm:text-xs" title="一鍵販賣儲物袋中已鑑定但目前無法穿戴的裝備（自動保護未鑑定、已強化與已鑲魔核裝備）">🚫 售不能穿</button>
           </div>
         </div>
@@ -1527,9 +1555,11 @@
         <button id="btnResume" class="xian-btn xian-btn-jade flex-1 py-2 text-sm">繼續</button>
         <button id="btnPauseBag" class="xian-btn xian-btn-gold px-2.5 py-2 text-xs">🎒 裝備</button>
         <button id="btnPauseCores" class="xian-btn px-2.5 py-2 text-xs border-[#38bdf8] text-[#bae6fd]">💠 魔核</button>
-        <button id="btnPausePets" class="xian-btn px-2.5 py-2 text-xs border-[#10b981] text-[#a7f3d0]">🐾 靈寵・騎寵</button>
+        <button id="btnPausePets" class="xian-btn px-2.5 py-2 text-xs border-[#10b981] text-[#a7f3d0]">🐾 靈寵</button>
+        <button id="btnPauseMounts" class="xian-btn px-2.5 py-2 text-xs border-[#eab308] text-[#fef08a]">🐎 騎寵</button>
         <button id="btnPauseTreasure" class="xian-btn px-2.5 py-2 text-xs border-[#c084fc] text-[#f3e8ff]">🏺 法寶</button>
         <button id="btnPauseStats" class="xian-btn px-2.5 py-2 text-xs">☯️ 靈根</button>
+        <button id="btnPausePerf" class="xian-btn px-2.5 py-2 text-xs">🔋 省電</button>
         <button id="btnPauseSave" class="xian-btn px-2.5 py-2 text-xs">💾 存檔</button>
         <button id="btnPauseReturn" class="xian-btn px-2.5 py-2 text-xs">🌀 坊市</button>
       </div>
@@ -1926,12 +1956,16 @@
   });
 
   // =========================================================================
-  // 1. CULTIVATION REALMS (凡人 -> Lv.10 煉氣 -> Lv.30 築基選七流派 -> Lv.60 結丹 -> Lv.100 元嬰 -> Lv.100+信物 化神至 Lv.150)
+  // 1. CULTIVATION REALMS (凡人 -> Lv.10 煉氣 -> Lv.30 築基 -> Lv.60 結丹 -> Lv.100 元嬰至 Lv.150 -> Lv.150+雙魔劫信物 化神至 Lv.200)
   // =========================================================================
   const BASE_MAX_LEVEL = 100;
-  const MAX_LEVEL = 150;
+  const YUANYING_MAX_LEVEL = 150;
+  const MAX_LEVEL = 200;
   function getMaxLevelForChar(ch) {
-    return (ch && (ch.realmTier || 0) >= 5) ? MAX_LEVEL : BASE_MAX_LEVEL;
+    const t = (ch && ch.realmTier) || 0;
+    if (t >= 5) return MAX_LEVEL;
+    if (t >= 4) return YUANYING_MAX_LEVEL;
+    return BASE_MAX_LEVEL;
   }
   const MAX_SKILL_LEVEL = 7;          // 所有關卡主動／被動技能上限統一為 Lv.7（滿 7 等有機緣質變；元嬰前限 1 招，化神期上限 2 招）
   const MAX_ACTIVE_SKILLS = 3;        // 全境界關卡主動神通上限固定 3 招
@@ -1946,20 +1980,22 @@
     { tier: 1, name: '煉氣期', short: '煉氣', minLv: 10,  color: '#0d9488', hpBonus: 70,   atkBonus: 0.22, perkName: '靈識初開・護體靈光', perkDesc: '法寶溫養上限增至 3 件；神通冷卻 -5%、移速 +5%；每 18 秒自動凝聚【護體靈光】抵擋 1 次小怪受擊（首領／小王減傷 25%）', desc: '引氣入體！解鎖 28 招煉氣期修仙法術與長春心法，法寶溫養增至 3 件' },
     { tier: 2, name: '築基期', short: '築基', minLv: 30,  color: '#2563eb', hpBonus: 180,  atkBonus: 0.52, perkName: '御風縮地・築基靈感', perkDesc: '法寶溫養上限增至 4 件；瞬移冷卻 -15% 且原地殘留靈爆緩速敵人；每次局內選功法重骰次數增至 2 次', desc: '大道築基！擇一踏入七大流派、解鎖築基神通與破境副本，法寶溫養增至 4 件！' },
     { tier: 3, name: '結丹期', short: '結丹', minLv: 60,  color: '#d97706', hpBonus: 390,  atkBonus: 0.96, perkName: '金丹靈壓・丹紋破甲', perkDesc: '法寶溫養上限增至 5 件並解鎖無盡鎮魔塔；每 9.5 秒自動綻放金丹靈壓震退周圍小怪，並施加 3 秒【丹紋破甲】（受傷害 +10%）', desc: '凝結金丹！解鎖結丹神通、無盡鎮魔塔與宗門結丹絕學，法寶溫養增至 5 件！' },
-    { tier: 4, name: '元嬰期', short: '元嬰', minLv: 100, color: '#9333ea', hpBonus: 720,  atkBonus: 1.66, perkName: '元嬰法相協戰・出竅保命', perkDesc: '法寶溫養上限增至 6 件；元嬰法相每 3.2 秒降下金色天雷協戰；每場限 1 次瀕死【元嬰出竅】回 40% 血並瞬移脫險', desc: '碎丹成嬰！解鎖元嬰大道與宗門終極神通，法寶溫養增至 6 件！' },
-    { tier: 5, name: '化神期', short: '化神', minLv: 100, color: '#e879f9', hpBonus: 1650, atkBonus: 2.90, perkName: '天地元氣領域・雙神通質變', perkDesc: '等級上限突破至 Lv.150、靈根單項上限 100、法寶溫養增至 7 件、每場可雙神通質變（上限 2 招）；每 10 秒展開 3.5 秒【天地元氣領域】（敵傷 -20%、受我方傷害 +25%、自身每秒回血 4%）', desc: '溝通天地元氣！飛升靈界門檻，解鎖雙神通質變與七大宗門化神鎮界絕學！' },
+    { tier: 4, name: '元嬰期', short: '元嬰', minLv: 100, color: '#9333ea', hpBonus: 720,  atkBonus: 1.66, perkName: '元嬰法相協戰・出竅保命', perkDesc: '等級上限突破至 Lv.150、法寶溫養上限增至 6 件；元嬰法相每 3.2 秒降下金色天雷協戰；每場限 1 次瀕死【元嬰出竅】回 40% 血並瞬移脫險', desc: '碎丹成嬰！等級上限提升至 Lv.150，解鎖元嬰大道與宗門終極神通，達 Lv.150 並集齊兩枚魔劫信物即可突破化神！' },
+    { tier: 5, name: '化神期', short: '化神', minLv: 150, color: '#e879f9', hpBonus: 1650, atkBonus: 2.90, perkName: '天地元氣領域・雙神通質變', perkDesc: '等級上限突破至 Lv.200、靈根單項上限 100、法寶溫養增至 7 件、每場可雙神通質變（上限 2 招）；每 10 秒展開 3.5 秒【天地元氣領域】（敵傷 -20%、受我方傷害 +25%、自身每秒回血 4%）', desc: '溝通天地元氣！飛升靈界門檻，等級上限達 Lv.200，解鎖雙神通質變與七大宗門化神鎮界絕學！' },
   ];
-  const REALM_THRESHOLDS = { 1: 10, 2: 30, 3: 60, 4: 100, 5: 100 };
+  const REALM_THRESHOLDS = { 1: 10, 2: 30, 3: 60, 4: 100, 5: 150 };
 
-  // Permanent Cultivation Level EXP curve (Lv.1..100 + Lv.100..150 化神期)
+  // Permanent Cultivation Level EXP curve (Lv.1..100 + Lv.100..150 元嬰指數攀升 + Lv.150..200 化神指數攀升)
   function getExpToNext(lv, realmTier = 0) {
     if (lv < 10) return Math.round(720 * Math.pow(1.26, lv - 1));
     if (lv < 30) return Math.round(6800 * Math.pow(1.132, lv - 10));
     if (lv < 60) return Math.round(82000 * Math.pow(1.073, lv - 30));
     if (lv < 100) return Math.round(680000 * Math.pow(1.062, lv - 60));
-    if (realmTier < 5) return 1500000; // Lv.100 元嬰期悟道修為需求（每滿一條永久 +1 靈根點）
-    if (lv < MAX_LEVEL) return Math.round(4600000 * Math.pow(1.040, lv - 100)); // Lv.100→150 化神期修為曲線
-    return 5500000; // Lv.150 化神圓滿悟道修為需求
+    if (realmTier < 4) return 7600000; // 結丹未破元嬰前滿等悟道修為需求
+    if (lv < YUANYING_MAX_LEVEL) return Math.round(7800000 * Math.pow(1.052, lv - 100)); // Lv.100→150 元嬰期指數級修為曲線 (7.8M → 93.5M)
+    if (realmTier < 5) return 105000000; // Lv.150 元嬰圓滿悟道修為需求
+    if (lv < MAX_LEVEL) return Math.round(105000000 * Math.pow(1.058, lv - 150)); // Lv.150→200 化神期指數級修為曲線 (105M → 1.66B)
+    return 1800000000; // Lv.200 化神圓滿悟道修為需求
   }
 
   // In-Stage Run Level EXP curve (resets to Lv.1 every stage; progressively steeper at higher levels!)
@@ -2542,7 +2578,7 @@
   // 4. DIABLO-STYLE RANDOM LOOT, IDENTIFICATION & SECT SET SYSTEM!
   // =========================================================================
   const MAX_BAG_SLOTS = 500;
-  const MAX_ITEM_LEVEL = 130;
+  const MAX_ITEM_LEVEL = 210;
   const MAX_ENHANCE_LV = 8;
   function getEnhanceIronCost(curEnh = 0) {
     return (curEnh || 0) >= 5 ? 2 : 1; // +1~+5 每次 1 隕鐵；+6~+8 每次 2 隕鐵
@@ -2680,8 +2716,11 @@
   function isDifficultyUnlocked(diff = 'normal') {
     if (diff === 'normal') return true;
     if (!saveData) return false;
-    if (diff === 'mojie') return Array.isArray(saveData.clearedStages) && saveData.clearedStages.includes(20);
-    if (diff === 'shura') return Array.isArray(saveData.clearedStagesMojie) && saveData.clearedStagesMojie.includes(20);
+    const clrN = Array.isArray(saveData.clearedStages) ? saveData.clearedStages.map(Number) : [];
+    const clrM = Array.isArray(saveData.clearedStagesMojie) ? saveData.clearedStagesMojie.map(Number) : [];
+    const clrS = Array.isArray(saveData.clearedStagesShura) ? saveData.clearedStagesShura.map(Number) : [];
+    if (diff === 'mojie') return clrN.includes(20) || clrM.length > 0 || (saveData.unlockedStageMojie || 1) > 1 || hasTrialToken('token_hs_1') || hasTrialToken('token_hs_2');
+    if (diff === 'shura') return clrM.includes(20) || clrS.length > 0 || (saveData.unlockedStageShura || 1) > 1 || hasTrialToken('token_hs_2') || hasTrialToken('token_shura_20');
     return false;
   }
   function getUnlockedStageForDiff(diff = 'normal') {
@@ -2777,26 +2816,12 @@
     if (pLv < 20 && rolled === 'set') return 'rare';
     return rolled;
   }
-  // Drop item level: Normal 1..100 (Player ±10); 魔劫 Lv.90..100; 修羅 Lv.105..130 (scales across Shura stages 1..20)!
+  // Drop item level: 滿等 Lv.200 必掉 Lv.210！未滿 200 等依當前等級 ±10（上限 Lv.210，首領／小王下限更高）
   function rollDropItemLevel(playerLv, source = 'mob', diff = 'normal', stageId = 1) {
-    if (diff === 'mojie') {
-      const lo = source === 'boss' ? 96 : source === 'mini' ? 93 : 90;
-      const hi = 100;
-      return lo + Math.floor(Math.random() * (hi - lo + 1));
-    }
-    if (diff === 'shura') {
-      const s = Math.max(1, Math.min(20, Math.round(stageId || 1)));
-      const t = (s - 1) / 19; // 0.0 (修羅1) -> 1.0 (修羅20)
-      const baseLo = Math.round(105 + t * 14); // 105 -> 119
-      const baseHi = Math.min(MAX_ITEM_LEVEL, Math.round(115 + t * 15)); // 115 -> 130
-      const lo = Math.min(baseHi, baseLo + (source === 'boss' ? 5 : source === 'mini' ? 3 : 0));
-      return lo + Math.floor(Math.random() * (baseHi - lo + 1));
-    }
-    const maxNormalCap = (typeof saveData !== 'undefined' && saveData && Array.isArray(saveData.clearedStagesMojie) && saveData.clearedStagesMojie.includes(20) && source === 'gamble')
-      ? MAX_ITEM_LEVEL : BASE_MAX_LEVEL;
-    const lv = Math.max(1, Math.min(maxNormalCap, Math.round(playerLv || 1)));
+    const lv = Math.max(1, Math.round(playerLv || 1));
+    if (lv >= MAX_LEVEL) return MAX_ITEM_LEVEL;
     const minLv = Math.max(1, lv - (source === 'boss' ? 2 : source === 'mini' ? 6 : 10));
-    const maxLv = Math.min(maxNormalCap, lv + 10);
+    const maxLv = Math.min(MAX_ITEM_LEVEL, lv + 10);
     return minLv + Math.floor(Math.random() * (maxLv - minLv + 1));
   }
   // Equipment Sockets (0..2 max; revealed upon identification!)
@@ -3243,29 +3268,29 @@
     const baseMaxMult = 1.12 + (lv - 1) * 0.0016; // 1.12 at Lv.1 -> 1.28 at Lv.100
     const roll = () => baseMinMult + Math.random() * (baseMaxMult - baseMinMult);
     const pctInt = (v, cap = 120) => Math.min(cap, Math.max(1, Math.round(v * 100))) / 100;
-    // Random Diamond Affixes (隨機菱形詞條 ◆): 0~2 randomly rolled from slot's 2 primary candidates! (Caps expanded cleanly for Lv.105~130 修羅裝備!)
+    // Random Diamond Affixes (隨機菱形詞條 ◆): 0~2 randomly rolled from slot's 2 primary candidates! (Caps expanded cleanly for Lv.1..210 gear!)
     const diamondPool = [];
     if (slot === 'weapon') {
-      diamondPool.push(['atkPct', pctInt((0.06 + lv * 0.0045) * effMult * roll(), 295)]);
-      if (buildSect === 'sword' || buildSect === 'spirit') diamondPool.push(['rangedPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 135)]);
-      else if (buildSect === 'blade') diamondPool.push(['meleePct', pctInt((0.06 + lv * 0.0028) * effMult * roll(), 135)]);
-      else if (buildSect === 'artifact' || buildSect === 'talisman' || buildSect === 'ghost') diamondPool.push(['magicPct', pctInt((0.05 + lv * 0.0026) * effMult * roll(), 135)]);
-      else diamondPool.push(['bossPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 135)]);
+      diamondPool.push(['atkPct', pctInt((0.06 + lv * 0.0045) * effMult * roll(), 420)]);
+      if (buildSect === 'sword' || buildSect === 'spirit') diamondPool.push(['rangedPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 220)]);
+      else if (buildSect === 'blade') diamondPool.push(['meleePct', pctInt((0.06 + lv * 0.0028) * effMult * roll(), 220)]);
+      else if (buildSect === 'artifact' || buildSect === 'talisman' || buildSect === 'ghost') diamondPool.push(['magicPct', pctInt((0.05 + lv * 0.0026) * effMult * roll(), 220)]);
+      else diamondPool.push(['bossPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 220)]);
     } else if (slot === 'armor') {
       diamondPool.push(['hpFlat', Math.max(8, Math.round((28 + lv * 5.8) * effMult * roll()))]);
       diamondPool.push(['armor', Math.max(2, Math.round((4 + lv * 0.68) * effMult * roll()))]);
     } else if (slot === 'helm') {
       diamondPool.push(['hpFlat', Math.max(6, Math.round((16 + lv * 3.2) * effMult * roll()))]);
-      diamondPool.push(['critRate', pctInt((0.012 + lv * 0.00038) * effMult * roll(), 18)]);
+      diamondPool.push(['critRate', pctInt((0.012 + lv * 0.00038) * effMult * roll(), 28)]);
     } else if (slot === 'boots') {
-      diamondPool.push(['speedPct', pctInt((0.03 + lv * 0.00082) * effMult * roll(), 32)]);
-      diamondPool.push(['dodge', pctInt((0.009 + lv * 0.00031) * effMult * roll(), 16)]);
+      diamondPool.push(['speedPct', pctInt((0.03 + lv * 0.00082) * effMult * roll(), 60)]);
+      diamondPool.push(['dodge', pctInt((0.009 + lv * 0.00031) * effMult * roll(), 22)]);
     } else if (slot === 'ring') {
-      diamondPool.push(['critMult', pctInt((0.03 + lv * 0.0015) * effMult * roll(), 78)]);
-      diamondPool.push(['critRate', pctInt((0.010 + lv * 0.00034) * effMult * roll(), 17)]);
+      diamondPool.push(['critMult', pctInt((0.03 + lv * 0.0015) * effMult * roll(), 115)]);
+      diamondPool.push(['critRate', pctInt((0.010 + lv * 0.00034) * effMult * roll(), 26)]);
     } else {
-      diamondPool.push(['cdr', pctInt((0.015 + lv * 0.00035) * effMult * roll(), 13)]);
-      diamondPool.push(['bossPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 135)]);
+      diamondPool.push(['cdr', pctInt((0.015 + lv * 0.00035) * effMult * roll(), 26)]);
+      diamondPool.push(['bossPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 220)]);
     }
     // Fold Named Legendary signature bonus cleanly inside the 2-entry diamondPool (never exceeds 2 ◆ lines or breaks power budget!)
     if (pre30Tpl && pre30Tpl.bk) {
@@ -3286,13 +3311,13 @@
       if (!hasK) {
         const afDef = AFFIX_POOL.find(a => a.key === k);
         let sigV;
-        if (k === 'regenPct') sigV = Math.min(18, Math.max(5, Math.round((0.004 + lv * 0.00010) * effMult * roll() * 1000))) / 1000;
+        if (k === 'regenPct') sigV = Math.min(26, Math.max(5, Math.round((0.004 + lv * 0.00010) * effMult * roll() * 1000))) / 1000;
         else if (afDef) {
           const rawS = (afDef.base + lv * afDef.perLv) * effMult * roll() * 0.88;
-          const capS = k === 'critMult' ? 68 : k === 'critRate' ? 18 : k === 'cdr' ? 13 : k === 'dmgReduce' ? 20 : k === 'dodge' ? 16 : k === 'dropPct' ? 45 : 135;
+          const capS = k === 'critMult' ? 105 : k === 'critRate' ? 26 : k === 'cdr' ? 24 : k === 'dmgReduce' ? 26 : k === 'dodge' ? 22 : k === 'dropPct' ? 70 : 210;
           sigV = ['hpFlat','armor','regen'].includes(k) ? Math.max(2, Math.round(rawS)) : pctInt(rawS, capS);
         } else {
-          sigV = pctInt(nTpl.bv * (0.95 + lv * 0.012), 45);
+          sigV = pctInt(nTpl.bv * (0.95 + lv * 0.012), 75);
         }
         if (diamondPool.length >= 2) diamondPool[1] = [k, sigV];
         else diamondPool.push([k, sigV]);
@@ -3333,11 +3358,11 @@
       const afRoll = afMinMult + Math.random() * (afMaxMult - afMinMult);
       const raw = (af.base + lv * af.perLv) * afRoll * (0.85 + effMult * 0.22);
       const scaledRaw = af.key === 'hpFlat' ? raw * 0.65 : raw;
-      const afCap = af.key === 'critMult' ? 44 : af.key === 'critRate' ? 22 : af.key === 'cdr' ? 17 : af.key === 'dmgReduce' ? 26 : af.key === 'dropPct' ? 55 : af.key === 'stonePct' ? 60 : 125;
+      const afCap = af.key === 'critMult' ? 72 : af.key === 'critRate' ? 28 : af.key === 'cdr' ? 24 : af.key === 'dmgReduce' ? 32 : af.key === 'dropPct' ? 80 : af.key === 'stonePct' ? 95 : 195;
       const val = ['hpFlat','armor','regen'].includes(af.key)
         ? Math.max(1, Math.round(scaledRaw))
         : af.key === 'regenPct'
-          ? Math.min(24, Math.max(2, Math.round(scaledRaw * 1000))) / 1000
+          ? Math.min(30, Math.max(2, Math.round(scaledRaw * 1000))) / 1000
           : pctInt(scaledRaw, afCap);
       affixes.push({ key: af.key, val });
     }
@@ -3551,9 +3576,9 @@
     const prevOk = diffUnlocked && stg.id <= unl;
     const ok = prevOk;
     const recLv = diff === 'shura'
-      ? Math.round(105 + ((stg.id - 1) / 19) * 45)
+      ? Math.round(150 + ((stg.id - 1) / 19) * 50)
       : diff === 'mojie'
-        ? 100
+        ? Math.round(100 + ((stg.id - 1) / 19) * 50)
         : stg.recLv;
     const lvOk = lv >= recLv;
     const reqTier = diff === 'shura' ? 5 : diff === 'mojie' ? 4 : getStageReqRealmTier(stg.recLv);
@@ -4787,9 +4812,9 @@
       unlockedStageShura: Math.max(1, Math.min(STAGES.length, Math.round(Number(p.unlockedStageShura) || 1))),
       selectedDifficulty: ['normal','mojie','shura'].includes(p.selectedDifficulty) ? p.selectedDifficulty : 'normal',
       bestEndlessWave: Math.max(0, Math.round(Number(p.bestEndlessWave) || 0)),
-      clearedStages: Array.isArray(p.clearedStages) ? p.clearedStages.filter(n => Number.isFinite(n) && n >= 1 && n <= STAGES.length) : [],
-      clearedStagesMojie: Array.isArray(p.clearedStagesMojie) ? p.clearedStagesMojie.filter(n => Number.isFinite(n) && n >= 1 && n <= STAGES.length) : [],
-      clearedStagesShura: Array.isArray(p.clearedStagesShura) ? p.clearedStagesShura.filter(n => Number.isFinite(n) && n >= 1 && n <= STAGES.length) : [],
+      clearedStages: Array.isArray(p.clearedStages) ? [...new Set(p.clearedStages.map(Number).filter(n => Number.isFinite(n) && n >= 1 && n <= STAGES.length))] : [],
+      clearedStagesMojie: Array.isArray(p.clearedStagesMojie) ? [...new Set(p.clearedStagesMojie.map(Number).filter(n => Number.isFinite(n) && n >= 1 && n <= STAGES.length))] : [],
+      clearedStagesShura: Array.isArray(p.clearedStagesShura) ? [...new Set(p.clearedStagesShura.map(Number).filter(n => Number.isFinite(n) && n >= 1 && n <= STAGES.length))] : [],
       clearedTrials: normClearedTrials,
       tokens: normTokens,
       alchemy: normAlchemy,
@@ -6905,9 +6930,48 @@
     ctx.restore();
   }
 
+  const _mobSpriteCache = new Map();
   function drawMonster(ctx, m, time) {
     const r = m.r, bounce = Math.abs(Math.sin(time * 6.0 + (m.seed || 0))) * 2.0;
     const hit = m.hitFlash > 0, frozen = m.freezeTimer > 0;
+    // Mobile / High-Density Offscreen Sprite Cache for Normal Mobs (preserves exact RO 2.5D art while cutting GPU/CPU by ~90%!)
+    if (!m._noCache && !m.isBoss && !m.isMiniBoss && !m.isNemesis && !m.isEventObj && (lowPowerMode || (typeof state !== 'undefined' && state && state.enemies && state.enemies.length > 40))) {
+      const fTag = hit ? 'h' : frozen ? 'f' : (Math.floor(time * 5 + (m.seed || 0)) & 1 ? 'a' : 'b');
+      const rKey = Math.round(r);
+      const cacheKey = `${m.kind}|${m.color}|${rKey}|${fTag}`;
+      let spr = _mobSpriteCache.get(cacheKey);
+      if (!spr) {
+        if (_mobSpriteCache.size >= 72) {
+          const firstK = _mobSpriteCache.keys().next().value;
+          if (firstK) _mobSpriteCache.delete(firstK);
+        }
+        const sz = Math.max(48, Math.ceil(rKey * 4.8));
+        const off = document.createElement('canvas');
+        off.width = sz; off.height = sz;
+        const oc = off.getContext('2d');
+        const mockM = { ...m, x: sz / 2, y: sz / 2, vx: 10, hp: m.maxHp, hitFlash: hit ? 1 : 0, freezeTimer: frozen ? 1 : 0, seed: 0, _noCache: true };
+        drawMonster(oc, mockM, fTag === 'a' ? 0.0 : 0.30);
+        spr = { cv: off, half: sz / 2 };
+        _mobSpriteCache.set(cacheKey, spr);
+      }
+      ctx.save(); ctx.translate(m.x, m.y);
+      if (m.vx < -2) {
+        ctx.save(); ctx.scale(-1, 1);
+        ctx.drawImage(spr.cv, -spr.half, -spr.half - bounce * 0.35);
+        ctx.restore();
+      } else {
+        ctx.drawImage(spr.cv, -spr.half, -spr.half - bounce * 0.35);
+      }
+      if (m.hp < m.maxHp) {
+        const bw = Math.max(28, r * 1.65), bh = 4.5, pct = Math.max(0, Math.min(1, m.hp / m.maxHp));
+        const hpCol = pct > 0.5 ? '#4ade80' : (pct > 0.25 ? '#facc15' : '#f87171');
+        ctx.fillStyle = '#120d17'; ctx.fillRect(-bw / 2 - 1, r * 0.94 - 1, bw + 2, bh + 2);
+        ctx.fillStyle = '#261e2e'; ctx.fillRect(-bw / 2, r * 0.94, bw, bh);
+        ctx.fillStyle = hpCol; ctx.fillRect(-bw / 2, r * 0.94, bw * pct, bh);
+      }
+      ctx.restore();
+      return;
+    }
     const fill = hit ? '#ffffff' : frozen ? '#7dd3fc' : m.color;
     const cHi = hit ? '#ffffff' : roShade(fill, 46);
     const cDk = hit ? '#ffffff' : roShade(fill, -46);
@@ -6918,10 +6982,15 @@
     const shape = isHuman ? 'human' : ((mDef && mDef.shape) || m.kind);
 
     ctx.save(); ctx.translate(m.x, m.y); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    // Classic RO soft elliptical contact shadow
-    const sh = ctx.createRadialGradient(0, r * 0.84, 2, 0, r * 0.84, r * 1.05);
-    sh.addColorStop(0, 'rgba(15,10,24,0.46)'); sh.addColorStop(0.7, 'rgba(15,10,24,0.20)'); sh.addColorStop(1, 'rgba(15,10,24,0)');
-    ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(0, r * 0.84, r * 0.98, r * 0.36, 0, 0, Math.PI * 2); ctx.fill();
+    // Classic RO soft elliptical contact shadow (flat dark ellipse in low-power mode to avoid radial gradient churn)
+    if (lowPowerMode && !m.isBoss) {
+      ctx.fillStyle = 'rgba(15,10,24,0.34)';
+      ctx.beginPath(); ctx.ellipse(0, r * 0.84, r * 0.92, r * 0.32, 0, 0, Math.PI * 2); ctx.fill();
+    } else {
+      const sh = ctx.createRadialGradient(0, r * 0.84, 2, 0, r * 0.84, r * 1.05);
+      sh.addColorStop(0, 'rgba(15,10,24,0.46)'); sh.addColorStop(0.7, 'rgba(15,10,24,0.20)'); sh.addColorStop(1, 'rgba(15,10,24,0)');
+      ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(0, r * 0.84, r * 0.98, r * 0.36, 0, 0, Math.PI * 2); ctx.fill();
+    }
 
     // Boss & Mini-Boss Spiritual Formation Halos
     if (m.isBoss || m.isMiniBoss) {
@@ -9174,15 +9243,53 @@
   // =========================================================================
   // 11. ENGINE STATE, STAT AGGREGATOR (REALMS + SECT + 6 STATS + DIABLO GEAR + SETS!)
   // =========================================================================
-  const canvas = document.getElementById('gameCanvas'), ctx = canvas.getContext('2d');
+  const canvas = document.getElementById('gameCanvas'), ctx = canvas.getContext('2d', { alpha: false });
+  const PERF_STORAGE_KEY = 'frxx_low_power_v1';
+  const isTouchOrMobDevice = () => window.innerWidth < 640 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  let lowPowerMode = (() => {
+    try {
+      const saved = localStorage.getItem(PERF_STORAGE_KEY);
+      if (saved === '1') return true;
+      if (saved === '0') return false;
+    } catch (_) {}
+    return isTouchOrMobDevice(); // 手機／平板預設開啟省電降溫模式！
+  })();
   let viewW = window.innerWidth, viewH = window.innerHeight, dpr = 1;
+  function updatePerfModeUI() {
+    document.body.classList.toggle('low-power', lowPowerMode);
+    const b = document.getElementById('btnTogglePerf');
+    if (b) {
+      b.innerHTML = lowPowerMode ? '🔋<span class="hud-desktop-only"> 省電</span>' : '⚡<span class="hud-desktop-only"> 流暢</span>';
+      b.style.borderColor = lowPowerMode ? '#10b981' : '#eab308';
+      b.style.color = lowPowerMode ? '#6ee7b7' : '#fde047';
+    }
+    const bp = document.getElementById('btnPausePerf');
+    if (bp) {
+      bp.textContent = lowPowerMode ? '🔋 省電(30FPS)' : '⚡ 流暢(60FPS)';
+      bp.style.borderColor = lowPowerMode ? '#10b981' : '#eab308';
+      bp.style.color = lowPowerMode ? '#6ee7b7' : '#fde047';
+    }
+  }
+  function setLowPowerMode(on, showToast = false) {
+    lowPowerMode = !!on;
+    try { localStorage.setItem(PERF_STORAGE_KEY, lowPowerMode ? '1' : '0'); } catch (_) {}
+    updatePerfModeUI();
+    resizeCanvas();
+    if (showToast) {
+      showZoneToast(
+        lowPowerMode ? '🔋 已開啟【省電降溫模式】' : '⚡ 已切換【流暢高畫質模式】',
+        lowPowerMode ? '鎖定 30FPS＋1×解析度＋小怪貼圖快取＋關閉濾鏡，大幅降低手機發燙與耗電！' : '解鎖 60FPS＋高解析度完整光影特效（若手機發燙可隨時切回省電模式）'
+      );
+    }
+  }
   function resizeCanvas() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rawDpr = window.devicePixelRatio || 1;
+    dpr = lowPowerMode ? 1 : (isTouchOrMobDevice() ? Math.min(rawDpr, 1.35) : Math.min(rawDpr, 2));
     viewW = window.innerWidth; viewH = window.innerHeight;
     canvas.width = Math.floor(viewW * dpr); canvas.height = Math.floor(viewH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  window.addEventListener('resize', resizeCanvas); resizeCanvas();
+  window.addEventListener('resize', resizeCanvas); updatePerfModeUI(); resizeCanvas();
 
   let scene = 'title', townTime = 0, activeModal = null, state = null;
   let townPlayer = { x: -22, y: 16, dir: 1, walkPhase: 0 };
@@ -9428,10 +9535,11 @@
 
   function spawnParticles(x, y, cnt, color, opts = {}) {
     if (!state || !state.particles) return;
+    const maxP = lowPowerMode ? 28 : 85;
     const spd = opts.spd || 95, sz = (opts.size || 3.2) * 0.76, life = (opts.life || 0.42) * 0.85, kind = opts.kind || 'spark';
-    const capCnt = Math.min(cnt, state.particles.length > 60 ? 2 : cnt);
+    const capCnt = lowPowerMode ? Math.min(cnt, 2) : Math.min(cnt, state.particles.length > 60 ? 2 : cnt);
     for (let i = 0; i < capCnt; i++) {
-      if (state.particles.length >= 85) state.particles.shift();
+      if (state.particles.length >= maxP) state.particles.shift();
       const a = opts.ang != null ? (opts.ang + (Math.random() - 0.5) * (opts.spread || 1.2)) : Math.random() * Math.PI * 2;
       const v = spd * (0.45 + Math.random() * 0.85);
       state.particles.push({
@@ -9449,7 +9557,7 @@
     const p = state.player;
     // Save ONLY permanent cultivation fields (in-stage runLevel & drafted skills stay ephemeral per run!)
     saveData.char = {
-      level: p.level, exp: Math.floor(p.exp), expToNext: getExpToNext(p.level), paragon: p.paragon || 0,
+      level: p.level, exp: Math.floor(p.exp), expToNext: getExpToNext(p.level, p.realmTier || 0), paragon: p.paragon || 0,
       realmTier: p.realmTier, sectId: p.sectId, specId: p.specId,
       attrs: { ...p.attrs },
       bonusHp: p.bonusHp || 0, bonusAtk: p.bonusAtk || 0, bonusCrit: p.bonusCrit || 0,
@@ -9482,7 +9590,9 @@
   }
   function addFloatText(x, y, text, color = '#fff', size = 14, isCrit = false, isDmg = false) {
     if (!state) return;
-    if (state.floatTexts.length >= 52) state.floatTexts.shift();
+    const maxF = lowPowerMode ? 22 : 52;
+    if (lowPowerMode && isDmg && !isCrit && state.floatTexts.length >= 14) return;
+    if (state.floatTexts.length >= maxF) state.floatTexts.shift();
     if (isDmg) {
       const life = isCrit ? 0.82 : 0.64;
       state.floatTexts.push({
@@ -9580,7 +9690,7 @@
 
     sfx.hit(isCrit);
     addFloatText(enemy.x, enemy.y - enemy.r * 0.6, isCrit ? `${dmg}!` : `${dmg}`, isCrit ? '#fef08a' : (opts.color || '#ffffff'), isCrit ? 16 : 12.5, isCrit, true);
-    if (isCrit || Math.random() < 0.15) spawnParticles(enemy.x, enemy.y, isCrit ? 2 : 1, isCrit ? '#fde047' : (opts.color || (sk && sk.color) || '#5eead4'), { spd: isCrit ? 115 : 70, size: isCrit ? 2.8 : 2.1, life: 0.26 });
+    if (!lowPowerMode && (isCrit || Math.random() < 0.15)) spawnParticles(enemy.x, enemy.y, isCrit ? 2 : 1, isCrit ? '#fde047' : (opts.color || (sk && sk.color) || '#5eead4'), { spd: isCrit ? 115 : 70, size: isCrit ? 2.8 : 2.1, life: 0.26 });
 
     // Sword Sect Innate Trait 【劍心貫日・暴擊御雷】: crit fires a free homing golden Pixie Thunder Sword (+20% vs Boss)!
     if (!opts.isProc && isCrit && p.sectId === 'sword' && (p.swordTraitCd || 0) <= 0) {
@@ -9974,7 +10084,7 @@
     }
     const effArmor = (p.sunderedTimer || 0) > 0 ? (p.armor * 0.75) : p.armor;
     const effDiffArmor = state.isEndless ? getEndlessTierInfo(state.wave).diff : (state.difficulty || 'normal');
-    const effStageForArmor = (effDiffArmor === 'shura') ? (32 + state.stage.id * 0.9) : (effDiffArmor === 'mojie') ? (20 + state.stage.id * 0.5) : state.stage.id;
+    const effStageForArmor = (effDiffArmor === 'shura') ? (38 + state.stage.id * 1.1) : (effDiffArmor === 'mojie') ? (24 + state.stage.id * 0.6) : state.stage.id;
     const defMit = effArmor / (effArmor + 135 + effStageForArmor * 30);
     const bladeDr = p.sectId === 'blade' ? Math.min(0.24, Math.floor(Math.max(0, 1 - p.hp / Math.max(1, p.maxHp)) * 10) * 0.03) : 0;
     const aegisLowDr = (p.legAegisLowTimer || 0) > 0 ? 0.45 : 0;
@@ -11092,42 +11202,42 @@
 
     let hp, dmg;
     if (diff === 'mojie' || diff === 'shura') {
-      // Calibrated Endgame Curves for 🔥 魔劫 (Lv.100 元嬰) & ☠️ 修羅 (Lv.100~150 化神 + Lv.130 +8 Gear)!
+      // Calibrated Endgame Curves for 🔥 魔劫 (Lv.100~150 元嬰) & ☠️ 修羅 (Lv.150~200 化神 + Lv.130 +8 Gear)!
       const u = sIdx / 19; // 0.0 (Stage 1) -> 1.0 (Stage 20)
       if (diff === 'mojie') {
-        const miniHp = Math.round(28000000 * Math.pow(4.5, u) * waveMult);
-        const miniDmg = Math.round(8400 * Math.pow(2.05, u) * dmgWaveMult);
+        const miniHp = Math.round(38000000 * Math.pow(6.2, u) * waveMult);
+        const miniDmg = Math.round(10800 * Math.pow(2.35, u) * dmgWaveMult);
         hp = isBoss
-          ? Math.round(155000000 * Math.pow(4.6, u) * endlessBossMult * traitHpMult)
+          ? Math.round(210000000 * Math.pow(6.4, u) * endlessBossMult * traitHpMult)
           : isNemesis
             ? Math.round(miniHp * 2.6 * traitHpMult)
             : isMini
               ? Math.round(miniHp * traitHpMult)
-              : Math.round(3400000 * Math.pow(4.4, u) * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
+              : Math.round(4600000 * Math.pow(6.0, u) * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
         dmg = isBoss
-          ? Math.round(14500 * Math.pow(2.05, u))
+          ? Math.round(18500 * Math.pow(2.35, u))
           : isNemesis
             ? Math.round(miniDmg * 1.60)
             : isMini
               ? miniDmg
-              : Math.round(5200 * Math.pow(2.00, u) * dmgWaveMult);
+              : Math.round(6600 * Math.pow(2.30, u) * dmgWaveMult);
       } else {
-        const miniHp = Math.round(215000000 * Math.pow(3.5, u) * waveMult);
-        const miniDmg = Math.round(18500 * Math.pow(1.62, u) * dmgWaveMult);
+        const miniHp = Math.round(390000000 * Math.pow(4.5, u) * waveMult);
+        const miniDmg = Math.round(27500 * Math.pow(1.85, u) * dmgWaveMult);
         hp = isBoss
-          ? Math.round(1450000000 * Math.pow(3.35, u) * endlessBossMult * traitHpMult)
+          ? Math.round(2600000000 * Math.pow(4.5, u) * endlessBossMult * traitHpMult)
           : isNemesis
             ? Math.round(miniHp * 2.6 * traitHpMult)
             : isMini
               ? Math.round(miniHp * traitHpMult)
-              : Math.round(23000000 * Math.pow(3.5, u) * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
+              : Math.round(42000000 * Math.pow(4.5, u) * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
         dmg = isBoss
-          ? Math.round(32000 * Math.pow(1.62, u))
+          ? Math.round(47500 * Math.pow(1.88, u))
           : isNemesis
             ? Math.round(miniDmg * 1.60)
             : isMini
               ? miniDmg
-              : Math.round(11500 * Math.pow(1.60, u) * dmgWaveMult);
+              : Math.round(17000 * Math.pow(1.85, u) * dmgWaveMult);
       }
     } else if (stg.id <= 6 && !isTr) {
       const arc = Math.sin((sIdx / 19) * Math.PI);
@@ -11293,6 +11403,13 @@
           if (req4.ok) { p.queuedTier = 4; state.pendingRealms.push(4); }
           else if (p.level === REALM_THRESHOLDS[4]) {
             showZoneToast(`⚠️ 修為已達 Lv.100！尚缺元嬰破境信物 (${req4.ownedTokens.length}/${req4.reqTokens.length})`, '請至「秘境 → 🏯 破境副本」通關兩大結丹副本集齊信物！');
+          }
+        }
+        else if (effT === 4 && p.level >= REALM_THRESHOLDS[5]) {
+          const req5 = getBreakthroughReqStatus(5, p);
+          if (req5.ok) { p.queuedTier = 5; state.pendingRealms.push(5); }
+          else if (p.level === REALM_THRESHOLDS[5]) {
+            showZoneToast(`⚠️ 修為已達 Lv.150！尚缺化神破境信物 (${req5.ownedTokens.length}/${req5.reqTokens.length})`, '請至「秘境 → 🔥 魔劫」首通第 10 關與第 20 關集齊兩枚化神信物！');
           }
         }
       } else {
@@ -11929,11 +12046,11 @@
         row.appendChild(b);
       });
     } else {
-      // Lv.100 化神期（須集齊 2 個魔劫破境信物：魔劫第10關＋第20關首通！）
+      // Lv.150 化神期（須達 Lv.150 並集齊 2 個魔劫破境信物：魔劫第10關＋第20關首通！）
       const s = SECTS[p.sectId || 'sword'], sk5 = SKILLS[s.skills.huashen];
-      document.getElementById('btTitle').textContent = `🌌 溝通天地元氣！【${s.name}・化神大能】`;
-      document.getElementById('btSubtitle').textContent = '兩大魔劫信物圓滿共鳴！突破人界極限至 Lv.150、靈根 100、法寶 7 件、雙神通質變與化神鎮界絕學！';
-      document.getElementById('btTag').textContent = '化神期・靈界門檻';
+      document.getElementById('btTitle').textContent = `🌌 Lv.150 溝通天地元氣！【${s.name}・化神大能】`;
+      document.getElementById('btSubtitle').textContent = '兩大魔劫信物圓滿共鳴！突破人界極限至 Lv.200、靈根 100、法寶 7 件、雙神通質變與化神鎮界絕學！';
+      document.getElementById('btTag').textContent = 'LV.150 化神期';
       cont.innerHTML = `
         <div class="rounded-xl border-2 border-[#e879f9] p-3.5 sm:p-5 text-center space-y-2.5 max-w-lg mx-auto" style="background:linear-gradient(155deg,#241136 0%,#121a2a 100%)">
           <div class="text-3xl sm:text-4xl">${sk5 ? sk5.icon : '🌌'}</div>
@@ -13058,7 +13175,7 @@
             showZoneToast(`⚜️ 無盡第 ${state.wave} 層（${etInfo.short}）・鎮塔護法【${mb.name}】現身！`, `當前映照：${state.stage.name}${etInfo.affixCnt > 0 ? ` · ${etInfo.affixCnt} 詞綴` : ''}`);
           } else if (state.wave === 25 || state.wave === 45 || state.wave === 65) {
             sfx.breakthrough(); state.shake = 8;
-            showZoneToast(`⚡ 踏入無盡新域・第 ${state.wave} 層【${etInfo.label}】！`, state.wave === 25 ? '首領附帶 1 詞綴 · 掉落 Lv.90-100 裝備與二階魔核！' : state.wave === 45 ? '首領雙詞綴＋半血暴走 · 必帶孔洞 Lv.105-130 神裝！' : '靈界極限指數攀升，角逐天南仙榜巔峰！');
+            showZoneToast(`⚡ 踏入無盡新域・第 ${state.wave} 層【${etInfo.label}】！`, state.wave === 25 ? '首領附帶 1 詞綴 · 高階掉寶與二階魔核！' : state.wave === 45 ? '首領雙詞綴＋半血暴走 · 必帶孔洞神裝（滿等必掉 Lv.210）！' : '靈界極限指數攀升，角逐天南仙榜巔峰！');
           } else {
             const nextBossF = Math.ceil(state.wave / 5) * 5;
             showZoneToast(`🗼 無盡鎮魔塔・第 ${state.wave} 層 (${etInfo.short})`, `${state.stage.name} · 距鎮塔首領還有 ${nextBossF - state.wave} 層`);
@@ -14019,15 +14136,17 @@
   function drawStageWeatherOverlay(ctx, stg, time) {
     const bm = stg.biome || 'bamboo_valley', cnt = viewW < 640 ? 6 : 10;
     ctx.save();
-    // Subtle diagonal RO sunlight/moonlight shafts (low opacity so combat stays crisp)
-    const warmBiome = bm === 'bamboo_valley' || bm === 'tainan_market_trail' || bm === 'maple_herb_garden' || bm === 'sect_war_ruins' || bm === 'star_sea_coast';
-    const shaftCol = warmBiome ? 'rgba(254,243,199,0.045)' : 'rgba(186,230,253,0.036)';
-    for (let k = 0; k < 3; k++) {
-      const sx = ((k * 0.36 + 0.08) * viewW) + Math.sin(time * 0.22 + k) * 28;
-      const sg = ctx.createLinearGradient(sx, 0, sx + viewH * 0.45, viewH);
-      sg.addColorStop(0, shaftCol); sg.addColorStop(0.65, 'rgba(255,255,255,0.012)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = sg;
-      ctx.beginPath(); ctx.moveTo(sx - 45, 0); ctx.lineTo(sx + 48, 0); ctx.lineTo(sx + viewH * 0.56 + 65, viewH); ctx.lineTo(sx + viewH * 0.56 - 75, viewH); ctx.closePath(); ctx.fill();
+    // Subtle diagonal RO sunlight/moonlight shafts (skipped in low-power mode to cut full-screen overdraw!)
+    if (!lowPowerMode) {
+      const warmBiome = bm === 'bamboo_valley' || bm === 'tainan_market_trail' || bm === 'maple_herb_garden' || bm === 'sect_war_ruins' || bm === 'star_sea_coast';
+      const shaftCol = warmBiome ? 'rgba(254,243,199,0.045)' : 'rgba(186,230,253,0.036)';
+      for (let k = 0; k < 3; k++) {
+        const sx = ((k * 0.36 + 0.08) * viewW) + Math.sin(time * 0.22 + k) * 28;
+        const sg = ctx.createLinearGradient(sx, 0, sx + viewH * 0.45, viewH);
+        sg.addColorStop(0, shaftCol); sg.addColorStop(0.65, 'rgba(255,255,255,0.012)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath(); ctx.moveTo(sx - 45, 0); ctx.lineTo(sx + 48, 0); ctx.lineTo(sx + viewH * 0.56 + 65, viewH); ctx.lineTo(sx + viewH * 0.56 - 75, viewH); ctx.closePath(); ctx.fill();
+      }
     }
     for (let i = 0; i < cnt; i++) {
       const sp = 18 + (i % 5) * 9;
@@ -14068,9 +14187,12 @@
     ctx.save(); ctx.scale(cz, cz); ctx.translate(-camX, -camY);
     drawStageBiomeFloor(ctx, state.stage, camX, camY, visW, visH, state.time);
 
-    // Refined, Decluttered Ink-Wash Daoist Formations & Readable Enemy Telegraphs
-    if (state.effects.length > 44) state.effects.splice(0, state.effects.length - 44);
+    // Refined, Decluttered Ink-Wash Daoist Formations & Readable Enemy Telegraphs (with Frustum Culling!)
+    const cullX = visW * 0.58 + 80, cullY = visH * 0.58 + 80;
+    const maxFx = lowPowerMode ? 22 : 44;
+    if (state.effects.length > maxFx) state.effects.splice(0, state.effects.length - maxFx);
     for (const z of state.zones) {
+      if (Math.abs(z.x - p.x) > cullX + z.r || Math.abs(z.y - p.y) > cullY + z.r) continue;
       const prog = 1 - z.life / z.maxLife;
       const fade = Math.min(1, z.life / 0.35);
       const isHostileZone = z.kind === 'boss_telegraph' || z.kind === 'event_lightning' || z.kind === 'enemy_hazard';
@@ -14192,8 +14314,9 @@
       ctx.restore();
     }
 
-    // Pickups + DIABLO COLORED LOOT BEAMS!
+    // Pickups + DIABLO COLORED LOOT BEAMS (Frustum Culled!)
     for (const pk of state.pickups) {
+      if (Math.abs(pk.x - p.x) > cullX || Math.abs(pk.y - p.y) > cullY) continue;
       const bob = Math.sin(state.time * 5 + pk.x) * 3;
       if (pk.kind === 'exp') {
         ctx.fillStyle = pk.tier === 3 ? '#facc15' : pk.tier === 2 ? '#5eead4' : '#38bdf8';
@@ -14600,22 +14723,27 @@
       ctx.fillStyle = gr; ctx.fillRect(p.x - 28, p.y - 260, 56, 276);
     }
 
-    // Refined Crisp Player Projectiles (Adaptive Opacity Declutter during high-CDR spam!)
+    // Refined Crisp Player Projectiles (Adaptive Opacity + Frustum Culling + Low-Power Fast Draw!)
     const projAlpha = state.projectiles.length > 28 ? 0.58 : state.projectiles.length > 14 ? 0.74 : 0.86;
     for (const pr of state.projectiles) {
+      if (Math.abs(pr.x - p.x) > cullX || Math.abs(pr.y - p.y) > cullY) continue;
       ctx.save(); ctx.globalAlpha = projAlpha; ctx.translate(pr.x, pr.y); ctx.rotate(Math.atan2(pr.vy, pr.vx));
       if (pr.kind === 'sword') {
-        const tg = ctx.createLinearGradient(-28, 0, 14, 0);
-        tg.addColorStop(0, 'rgba(45,212,191,0)'); tg.addColorStop(0.55, 'rgba(94,234,212,0.52)'); tg.addColorStop(1, '#ffffff');
-        ctx.fillStyle = tg;
-        ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-28, -3.4); ctx.lineTo(-20, 0); ctx.lineTo(-28, 3.4); ctx.closePath(); ctx.fill();
+        if (!lowPowerMode) {
+          const tg = ctx.createLinearGradient(-28, 0, 14, 0);
+          tg.addColorStop(0, 'rgba(45,212,191,0)'); tg.addColorStop(0.55, 'rgba(94,234,212,0.52)'); tg.addColorStop(1, '#ffffff');
+          ctx.fillStyle = tg;
+          ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-28, -3.4); ctx.lineTo(-20, 0); ctx.lineTo(-28, 3.4); ctx.closePath(); ctx.fill();
+        }
         ctx.fillStyle = '#10b981'; ctx.strokeStyle = pr.color; ctx.lineWidth = 1.3;
         ctx.beginPath(); ctx.moveTo(15, 0); ctx.lineTo(-7, -3.2); ctx.lineTo(-4, 0); ctx.lineTo(-7, 3.2); ctx.closePath(); ctx.fill(); ctx.stroke();
       } else if (pr.kind === 'needle' || pr.kind === 'dart' || pr.kind === 'bone' || pr.kind === 'feather') {
-        const tg = ctx.createLinearGradient(-20, 0, 11, 0);
-        tg.addColorStop(0, 'rgba(255,255,255,0)'); tg.addColorStop(0.65, pr.color); tg.addColorStop(1, '#ffffff');
-        ctx.strokeStyle = tg; ctx.lineWidth = pr.kind === 'needle' ? 2.4 : 3.0; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-20, 0); ctx.lineTo(10, 0); ctx.stroke();
+        if (!lowPowerMode) {
+          const tg = ctx.createLinearGradient(-20, 0, 11, 0);
+          tg.addColorStop(0, 'rgba(255,255,255,0)'); tg.addColorStop(0.65, pr.color); tg.addColorStop(1, '#ffffff');
+          ctx.strokeStyle = tg; ctx.lineWidth = pr.kind === 'needle' ? 2.4 : 3.0; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(-20, 0); ctx.lineTo(10, 0); ctx.stroke();
+        }
         ctx.fillStyle = pr.color;
         ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-5, -2.6); ctx.lineTo(-2.5, 0); ctx.lineTo(-5, 2.6); ctx.closePath(); ctx.fill();
       } else if (pr.kind === 'wind') {
@@ -14776,7 +14904,7 @@
 
     // Subtle Energy Sparks (Capped & Restrained)
     if (state.particles && state.particles.length) {
-      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      ctx.save(); if (!lowPowerMode) ctx.globalCompositeOperation = 'lighter';
       for (const pt of state.particles) {
         const al = Math.max(0, pt.life / pt.maxLife);
         ctx.globalAlpha = al * 0.52;
@@ -14797,11 +14925,16 @@
       ctx.lineJoin = 'round'; ctx.lineCap = 'round';
       // Iconic RO Spiky Crimson-Gold CRIT Starburst Bubble behind Critical Damage!
       if (f.isDmg && f.isCrit) {
-        const spikes = 12;
+        const spikes = lowPowerMode ? 8 : 12;
         const rx = Math.max(22, f.text.length * 5.8 + 11), ry = 14.5;
-        const bg = ctx.createRadialGradient(0, -4, 2, 0, -4, rx);
-        bg.addColorStop(0, '#fff7cc'); bg.addColorStop(0.45, '#f97316'); bg.addColorStop(1, '#dc2626');
-        ctx.fillStyle = bg; ctx.strokeStyle = RO_INK; ctx.lineWidth = 2.0;
+        if (lowPowerMode) {
+          ctx.fillStyle = '#ea580c';
+        } else {
+          const bg = ctx.createRadialGradient(0, -4, 2, 0, -4, rx);
+          bg.addColorStop(0, '#fff7cc'); bg.addColorStop(0.45, '#f97316'); bg.addColorStop(1, '#dc2626');
+          ctx.fillStyle = bg;
+        }
+        ctx.strokeStyle = RO_INK; ctx.lineWidth = 2.0;
         ctx.beginPath();
         for (let k = 0; k < spikes * 2; k++) {
           const ang = (k / (spikes * 2)) * Math.PI * 2 - Math.PI / 2;
@@ -14823,16 +14956,26 @@
     drawStageWeatherOverlay(ctx, state.stage, state.time);
     // Active Event Weather Atmosphere Overlays (陰煞血霧 / 靈氣潮汐)
     if (state.eventBuffs && state.eventBuffs.mistTimer > 0) {
-      const mg = ctx.createRadialGradient(viewW / 2, viewH / 2, Math.min(viewW, viewH) * 0.22, viewW / 2, viewH / 2, Math.max(viewW, viewH) * 0.68);
-      mg.addColorStop(0, 'rgba(127,29,29,0.04)'); mg.addColorStop(1, 'rgba(153,27,27,0.48)');
-      ctx.fillStyle = mg; ctx.fillRect(0, 0, viewW, viewH);
+      if (lowPowerMode) {
+        ctx.fillStyle = 'rgba(153,27,27,0.16)'; ctx.fillRect(0, 0, viewW, viewH);
+      } else {
+        const mg = ctx.createRadialGradient(viewW / 2, viewH / 2, Math.min(viewW, viewH) * 0.22, viewW / 2, viewH / 2, Math.max(viewW, viewH) * 0.68);
+        mg.addColorStop(0, 'rgba(127,29,29,0.04)'); mg.addColorStop(1, 'rgba(153,27,27,0.48)');
+        ctx.fillStyle = mg; ctx.fillRect(0, 0, viewW, viewH);
+      }
     } else if (state.eventBuffs && state.eventBuffs.tideTimer > 0) {
-      const tg = ctx.createRadialGradient(viewW / 2, viewH / 2, Math.min(viewW, viewH) * 0.28, viewW / 2, viewH / 2, Math.max(viewW, viewH) * 0.72);
-      tg.addColorStop(0, 'rgba(45,212,191,0.03)'); tg.addColorStop(1, 'rgba(13,148,136,0.34)');
-      ctx.fillStyle = tg; ctx.fillRect(0, 0, viewW, viewH);
+      if (lowPowerMode) {
+        ctx.fillStyle = 'rgba(13,148,136,0.14)'; ctx.fillRect(0, 0, viewW, viewH);
+      } else {
+        const tg = ctx.createRadialGradient(viewW / 2, viewH / 2, Math.min(viewW, viewH) * 0.28, viewW / 2, viewH / 2, Math.max(viewW, viewH) * 0.72);
+        tg.addColorStop(0, 'rgba(45,212,191,0.03)'); tg.addColorStop(1, 'rgba(13,148,136,0.34)');
+        ctx.fillStyle = tg; ctx.fillRect(0, 0, viewW, viewH);
+      }
     }
-    const vig = ctx.createRadialGradient(viewW / 2, viewH / 2, Math.min(viewW, viewH) * 0.32, viewW / 2, viewH / 2, Math.max(viewW, viewH) * 0.72);
-    vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, th.vig); ctx.fillStyle = vig; ctx.fillRect(0, 0, viewW, viewH);
+    if (!lowPowerMode) {
+      const vig = ctx.createRadialGradient(viewW / 2, viewH / 2, Math.min(viewW, viewH) * 0.32, viewW / 2, viewH / 2, Math.max(viewW, viewH) * 0.72);
+      vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, th.vig); ctx.fillStyle = vig; ctx.fillRect(0, 0, viewW, viewH);
+    }
 
     // Off-Screen Valuable Drop, Boss/Mini-Boss & Active Event Directional Guide Arrows!
     const hasEventTarget = !!(state.activeEvent && ['spring','chest','altar','goblin','pillars','bounty','merchant'].includes(state.activeEvent.kind));
@@ -15010,7 +15153,7 @@
   // ===== Mobile Zero-Scrollbar Pagination & Tab State =====
   const isMobUI = () => window.innerWidth < 640;
   const isShortMob = () => window.innerWidth < 640 && window.innerHeight < 700;
-  let stageModalTab = 'stages', stageSelectedDiff = 'normal', trialRealmFilter = 2, trialMobPage = 0;
+  let stageModalTab = 'stages', stageSelectedDiff = null, trialRealmFilter = 2, trialMobPage = 0;
   let stageMobPage = 0, bagMobTab = 'equipped', bagMobPage = 0;
   let treasureMobTab = 'owned', treasureMode = 'owned', treasureMobPage = 0;
   let alchemyMobPage = 0, pauseMobPage = 0, saveMobTab = 'quick';
@@ -15530,18 +15673,18 @@
           </div>
         </div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5 text-[10.5px] sm:text-xs">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-1.5 text-[10.5px] sm:text-xs">
         <div class="rounded-lg bg-black/35 border border-[#14b8a6]/50 p-2 space-y-0.5">
           <div class="font-black text-[#5eead4]">🌿 1～24 層・結丹→元嬰</div>
           <div class="text-[#cbd5e1] leading-snug">普通 13～20 關 ×1.2 倍 · 每 10 層必得 ☄️ 隕鐵 ×1</div>
         </div>
         <div class="rounded-lg bg-black/35 border border-[#ea580c]/60 p-2 space-y-0.5">
           <div class="font-black text-[#fb923c]">🔥 25～44 層・魔劫試煉</div>
-          <div class="text-[#cbd5e1] leading-snug">首領 1 詞綴 · Lv.90-100 裝與二階魔核 · 每 10 層 ☄️ ×2</div>
+          <div class="text-[#cbd5e1] leading-snug">首領 1 詞綴 · 高階掉寶與二階魔核 · 每 10 層 ☄️ ×2</div>
         </div>
         <div class="rounded-lg bg-black/35 border border-[#e11d48]/60 p-2 space-y-0.5">
           <div class="font-black text-[#fb7185]">☠️ 45～64 層・修羅試煉</div>
-          <div class="text-[#cbd5e1] leading-snug">雙詞綴＋半血暴走 · 必帶孔洞 Lv.105-130 神裝 · 每 10 層 ☄️ ×3</div>
+          <div class="text-[#cbd5e1] leading-snug">雙詞綴＋半血暴走 · 必帶孔洞神裝 · 每 10 層 ☄️ ×3</div>
         </div>
         <div class="rounded-lg bg-black/35 border border-[#c084fc]/60 p-2 space-y-0.5">
           <div class="font-black text-[#e9d5ff]">🌌 65 層以上・靈界極限</div>
@@ -15617,7 +15760,7 @@
         b.onclick = () => {
           stageSelectedDiff = dk;
           if (unl) { saveData.selectedDifficulty = dk; writeSave(false); }
-          const perP = isShortMob() ? 2 : 3;
+          const perP = (window.innerHeight < 820) ? 2 : 3;
           const fIdx = Math.max(0, Math.min(STAGES.length - 1, getUnlockedStageForDiff(dk) - 1));
           stageMobPage = Math.floor(fIdx / perP);
           sfx.gem();
@@ -15634,9 +15777,11 @@
         diffBanner.style.borderColor = '#0f766e';
         diffBanner.style.background = 'rgba(12,36,32,0.85)';
         diffBanner.style.color = '#99f6e4';
-        diffBanner.innerHTML = mojieUnl
-          ? '🌿 <b>普通秘境</b>：凡人至元嬰 20 大主線秘境 · 已通關第 20 關，可切換至上方【🔥 魔劫】挑戰高階神裝與化神信物！'
-          : '🌿 <b>普通秘境</b>：依序挑戰 20 大主線秘境；通關第 20 關後將解鎖進階難度【🔥 魔劫】！';
+        diffBanner.innerHTML = mob
+          ? (mojieUnl ? '🌿 <b>普通秘境</b> · 已破第 20 關，可點上方【🔥 魔劫】挑戰！' : '🌿 <b>普通秘境</b> · 通關第 20 關解鎖【🔥 魔劫】！')
+          : (mojieUnl
+            ? '🌿 <b>普通秘境</b>：凡人至元嬰 20 大主線秘境 · 裝備依等級 ±10 掉落（滿等必掉 Lv.210）· 已通關第 20 關可挑戰【🔥 魔劫】！'
+            : '🌿 <b>普通秘境</b>：依序挑戰 20 大主線秘境（裝備依等級 ±10 掉落）；通關第 20 關後解鎖【🔥 魔劫】！');
       } else if (curDiff === 'mojie') {
         const unl = isDifficultyUnlocked('mojie');
         diffBanner.classList.remove('hidden');
@@ -15644,7 +15789,9 @@
         diffBanner.style.background = 'rgba(45,18,8,0.90)';
         diffBanner.style.color = '#fed7aa';
         diffBanner.innerHTML = unl
-          ? '🔥 <b>魔劫難度（推薦元嬰期 Lv.100）</b>：首領／小王附帶 <b>1 項魔劫詞綴</b> · 掉落高階 <b>Lv.90-100 裝備</b>與二階魔核 · 第 10／20 關首通獲【🌌 化神破境信物】，通關第 20 關解鎖【☠️ 修羅】！'
+          ? (mob
+            ? '🔥 <b>魔劫（Lv.100-150）</b>：首領 1 詞綴 · 10/20 關首通獲化神信物，破 20 解鎖修羅！'
+            : '🔥 <b>魔劫難度（推薦元嬰期 Lv.100-150）</b>：首領／小王附帶 <b>1 項魔劫詞綴</b> · 裝備依等級 ±10 掉落（滿等必掉 Lv.210）與二階魔核 · 第 10／20 關首通獲【🌌 化神破境信物】，通關第 20 關解鎖【☠️ 修羅】！')
           : '🔒 <b>魔劫難度尚未解鎖</b>：須先通關【普通・第 20 秘境】方可開啟🔥 魔劫！';
       } else {
         const unl = isDifficultyUnlocked('shura');
@@ -15653,13 +15800,15 @@
         diffBanner.style.background = 'rgba(43,10,24,0.92)';
         diffBanner.style.color = '#fecdd3';
         diffBanner.innerHTML = unl
-          ? '☠️ <b>修羅難度（推薦化神期 Lv.105-150）</b>：首領<b>雙詞綴＋半血提前暴走</b> · 必帶孔洞 <b>Lv.105-130 神裝</b>（有機緣直接帶 +1~+2 強化）與高階魔核 · 第 20 關首通獲永久至尊【☠️ 修羅滅世道印】！'
+          ? (mob
+            ? '☠️ <b>修羅（Lv.150-200）</b>：雙詞綴＋半血暴走 · 必帶孔洞神裝（滿等必掉 Lv.210）！'
+            : '☠️ <b>修羅難度（推薦化神期 Lv.150-200）</b>：首領<b>雙詞綴＋半血提前暴走</b> · 必帶孔洞高階神裝（依等級 ±10、滿等必掉 <b>Lv.210</b>，有機緣直接帶 +1~+2 強化） · 第 20 關首通獲【☠️ 修羅滅世道印】！')
           : '🔒 <b>修羅難度尚未解鎖</b>：須先通關【🔥 魔劫・第 20 秘境】方可開啟☠️ 修羅！';
       }
     }
 
     const cont = document.getElementById('stageListContainer'); cont.innerHTML = '';
-    const perPage = isShortMob() ? 2 : 3;
+    const perPage = mob ? (window.innerHeight < 820 ? 2 : 3) : 20;
     const totalPages = Math.max(1, Math.ceil(STAGES.length / perPage));
     if (stageMobPage >= totalPages) stageMobPage = totalPages - 1;
     if (stageMobPage < 0) stageMobPage = 0;
@@ -15746,10 +15895,17 @@
         </div>
         <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
           <span class="text-[10.5px] sm:text-xs font-bold text-[#cbd5e1]">🌀 20 波試煉 · <b class="font-mono text-[#5eead4]">${dispExp.toLocaleString()}</b> 修為</span>
-          <button class="xian-btn ${lock.ok ? (clr ? 'xian-btn-gold' : 'xian-btn-jade') : ''} px-3.5 sm:px-4 py-1.5 text-xs shrink-0" ${lock.ok ? '' : 'disabled'}>${lock.ok ? (clr ? '🔄 重遊秘境' : `⚔️ 踏入${curDiff !== 'normal' ? dCfg.name : '秘境'}`) : lock.shortBtn}</button>
+          <button type="button" class="xian-btn ${lock.ok ? (clr ? 'xian-btn-gold' : 'xian-btn-jade') : 'opacity-75'} px-3.5 sm:px-4 py-1.5 text-xs shrink-0">${lock.ok ? (clr ? '🔄 重遊秘境' : `⚔️ 踏入${curDiff !== 'normal' ? dCfg.name : '秘境'}`) : lock.shortBtn}</button>
         </div>
       `;
-      if (lock.ok) card.querySelector('button').onclick = () => enterStage(stg.id, curDiff);
+      card.style.cursor = 'pointer';
+      const onStageClick = () => {
+        if (lock.ok) enterStage(stg.id, curDiff);
+        else { sfx.hurt(); showZoneToast('🔒 秘境禁制未解！', lock.reason); }
+      };
+      card.onclick = onStageClick;
+      const actBtn = card.querySelector('button');
+      if (actBtn) actBtn.onclick = (ev) => { ev.stopPropagation(); onStageClick(); };
       cont.appendChild(card);
     });
     renderMobPager(document.getElementById('stageMobPager'), stageMobPage, totalPages, (np) => { stageMobPage = np; renderStageModal(); });
@@ -15764,7 +15920,7 @@
     trialRealmFilter = curTier >= 4 ? 4 : curTier === 3 ? 3 : 2;
     trialMobPage = 0;
     // Auto-jump mobile page to the player's current frontier unlocked stage in the selected difficulty!
-    const perPage = isShortMob() ? 2 : 3;
+    const perPage = isMobUI() ? (window.innerHeight < 820 ? 2 : 3) : 20;
     const frontIdx = Math.max(0, Math.min(STAGES.length - 1, getUnlockedStageForDiff(stageSelectedDiff) - 1));
     stageMobPage = Math.floor(frontIdx / perPage);
     renderStageModal();
@@ -17570,7 +17726,13 @@
     document.getElementById('bagInspectorSection').classList.toggle('mob-pane-hidden', mob && bagMobTab !== 'inspect');
     document.getElementById('bagInventorySection').classList.toggle('mob-pane-hidden', mob && bagMobTab !== 'bag');
 
-    // 1. 7 Equipped Slots (incl. Dual Rings: 靈戒・左 & 靈戒・右!)
+    // 1. 7 Equipped Slots (incl. Dual Rings: 靈戒・左 & 靈戒・右!) — Level stamped directly ON the item icon image!
+    const renderItemIconBox = (item, borderCol = null) => {
+      const rCol = borderCol || (RARITIES[item.rarity] && RARITIES[item.rarity].color) || '#64748b';
+      const enhEl = (item.identified && (item.enhance || 0) > 0) ? `<span class="eq-ico-enh">+${item.enhance}</span>` : '';
+      const lvEl = `<span class="eq-ico-lv">${mob ? `L${item.ilvl}` : `Lv${item.ilvl}`}</span>`;
+      return `<span class="eq-ico-box" style="border-color:${rCol}">${getItemSvgIcon(item)}${enhEl}${lvEl}</span>`;
+    };
     const eqGrid = document.getElementById('equippedGrid'); eqGrid.innerHTML = '';
     EQUIP_SLOTS.forEach(sl => {
       const it = saveData.equipped[sl.id];
@@ -17580,9 +17742,17 @@
         const skPips = formatSocketPips(it);
         d.className = `rounded-lg border-2 p-1.5 cursor-pointer transition ${rd.css} ${selectedEquipSlot === sl.id ? 'ring-2 ring-white' : ''}`;
         d.innerHTML = `
-          <div class="flex items-center justify-between text-[9.5px]"><span class="text-[#94a3b8] truncate">${sl.name}</span><span class="font-mono shrink-0" style="color:${rd.color}">${(it.enhance || 0) > 0 ? `<b style="color:#fdba74">+${it.enhance}</b> ` : ''}Lv.${it.ilvl}</span></div>
-          <div class="flex items-center gap-1 mt-0.5 min-w-0"><span class="eq-slot-ico">${getItemSvgIcon(it)}</span><span class="font-black text-[11px] truncate" style="color:${rd.color}">${getItemDisplayName(it)}</span></div>
-          <div class="eq-affix-sub flex items-center justify-between text-[9.5px] text-[#cbd5e1] mt-0.5"><span class="truncate">${it.affixes.length}詞綴</span>${skPips ? `<span class="text-[#38bdf8] font-black shrink-0">${skPips}</span>` : ''}</div>`;
+          <div class="flex items-center gap-1.5 min-w-0">
+            ${renderItemIconBox(it, rd.color)}
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1 text-[9.5px]">
+                <span class="text-[#94a3b8] truncate">${sl.name}</span>
+                ${skPips ? `<span class="text-[#38bdf8] font-black shrink-0">${skPips}</span>` : ''}
+              </div>
+              <div class="font-black text-[11px] truncate" style="color:${rd.color}">${getItemDisplayName(it)}</div>
+              <div class="eq-affix-sub text-[9.5px] text-[#cbd5e1] truncate">${it.affixes.length}詞綴</div>
+            </div>
+          </div>`;
         d.onclick = () => { selectedEquipSlot = sl.id; selectedBagUid = null; if (mob) bagMobTab = 'inspect'; renderBagModal(); };
       } else {
         d.className = `rounded-lg border border-dashed border-[#475569] bg-[#0f1622] p-1.5 min-h-[54px] text-center flex flex-col items-center justify-center gap-0.5`;
@@ -17638,7 +17808,7 @@
         const idCost = getIdentifyCost(curItem), sellVal = getSellValue(curItem);
         insp.innerHTML = `
           <div class="space-y-1">
-            <div class="flex items-center justify-between gap-1"><div class="flex items-center gap-1.5 min-w-0"><span class="eq-slot-ico">${getItemSvgIcon(curItem)}</span><span class="font-black text-xs sm:text-sm truncate" style="color:${rd.color}">❓ 未鑑定・${getItemRarityLabel(curItem)}${slName}</span></div><div class="flex items-center gap-1.5 shrink-0"><span class="font-mono text-xs text-[#cbd5e1]">Lv.${curItem.ilvl}</span>${mobBackHtml}</div></div>
+            <div class="flex items-center justify-between gap-1"><div class="flex items-center gap-1.5 min-w-0">${renderItemIconBox(curItem, rd.color)}<span class="font-black text-xs sm:text-sm truncate" style="color:${rd.color}">❓ 未鑑定・${getItemRarityLabel(curItem)}${slName}</span></div>${mobBackHtml ? `<div class="flex items-center gap-1.5 shrink-0">${mobBackHtml}</div>` : ''}</div>
             <div class="text-[11px] sm:text-xs text-[#fde047] font-bold">${rd.affixMin === rd.affixMax ? `${rd.affixMin} 條固定詞條` : `${rd.affixMin}-${rd.affixMax} 條固定詞條`} · 0-2 隨機菱形詞條 · 0-2 洞${curItem.pre30 ? ' · 通用暗金' : curItem.rarity === 'legendary' ? ' · 真＊暗金特效' : curItem.rarity === 'set' ? ' · 套裝' : ''}</div>
           </div>
           <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/10">
@@ -17737,7 +17907,7 @@
         }));
         insp.innerHTML = `
           <div class="space-y-1 min-w-0">
-            <div class="flex items-center justify-between gap-1"><div class="flex items-center gap-1.5 min-w-0"><span class="eq-slot-ico">${getItemSvgIcon(curItem)}</span><span class="font-black text-xs sm:text-sm truncate" style="color:${rd.color}">${getItemDisplayName(curItem)}</span></div><div class="flex items-center gap-1.5 shrink-0"><span class="font-mono text-[11px] text-[#cbd5e1]">Lv.${curItem.ilvl}</span>${mobBackHtml}</div></div>
+            <div class="flex items-center justify-between gap-1"><div class="flex items-center gap-1.5 min-w-0">${renderItemIconBox(curItem, rd.color)}<span class="font-black text-xs sm:text-sm truncate" style="color:${rd.color}">${getItemDisplayName(curItem)}</span></div>${mobBackHtml ? `<div class="flex items-center gap-1.5 shrink-0">${mobBackHtml}</div>` : ''}</div>
             <div class="flex items-center gap-1 flex-wrap"><span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40" style="color:${rd.color}">${getItemRarityLabel(curItem)}・${slName}</span>${sectReqTxt}${enhBadge}${skBadge}</div>
             <div class="${statBoxCls}">
               ${Object.entries(curItem.baseStats).map(([k, v]) => `<div class="text-[#5eead4] truncate">◆ ${formatStatLine(k, v)}</div>`).join('')}
@@ -17778,6 +17948,17 @@
     const idAllCost = unidItems.reduce((s, it) => s + getIdentifyCost(it), 0);
     document.getElementById('idAllCostText').textContent = idAllCost.toLocaleString();
     document.getElementById('btnIdAll').disabled = unidItems.length === 0;
+    const sellRareBtn = document.getElementById('btnSellRare');
+    if (sellRareBtn) {
+      const rareSellCnt = saveData.bag.filter(it => {
+        if (!it || it.rarity !== 'rare') return false;
+        const hasCore = (it.socketed || []).some(Boolean);
+        const isEnh = (it.enhance || 0) > 0;
+        return !hasCore && !isEnh;
+      }).length;
+      sellRareBtn.textContent = rareSellCnt > 0 ? `🟡 售黃裝(${rareSellCnt})` : '🟡 售黃裝';
+      sellRareBtn.classList.toggle('opacity-60', rareSellCnt === 0);
+    }
     const sellUnusableBtn = document.getElementById('btnSellUnusable');
     if (sellUnusableBtn) {
       const unusableCnt = saveData.bag.filter(it => {
@@ -17892,7 +18073,7 @@
           const actBtn = req5.ok
             ? `<button id="btnStatsBreakthrough" class="xian-btn xian-btn-gold px-2 py-0.5 text-[10px] sm:text-xs shrink-0">⚡ 突破化神</button>`
             : (scene === 'town' ? `<button id="btnStatsOpenMojie" class="xian-btn xian-btn-jade px-2 py-0.5 text-[10px] sm:text-xs shrink-0">🔥 魔劫</button>` : '');
-          tokBar.innerHTML = `<div class="flex items-center justify-between gap-1.5"><div class="flex items-center gap-1 flex-wrap min-w-0"><span class="font-black text-[#f5d0fe] shrink-0">🌌 化神信物(${req5.ownedTokens.length}/${req5.reqTokens.length})</span>${hsChips}${yyChip}</div>${actBtn}</div>`;
+          tokBar.innerHTML = `<div class="flex items-center justify-between gap-1.5"><div class="flex items-center gap-1 flex-wrap min-w-0"><span class="font-black text-[#f5d0fe] shrink-0">🌌 化神(Lv.${p.level}/150 · 信物${req5.ownedTokens.length}/${req5.reqTokens.length})</span>${hsChips}${yyChip}</div>${actBtn}</div>`;
           const b1 = tokBar.querySelector('#btnStatsBreakthrough');
           if (b1) b1.onclick = () => openBreakthroughModal(5);
           const bM = tokBar.querySelector('#btnStatsOpenMojie');
@@ -18378,7 +18559,7 @@
     document.getElementById('townTopBanner').classList.remove('hidden');
     const tsb = document.getElementById('townSocialBar'); if (tsb) tsb.classList.remove('hidden');
     document.getElementById('townBottomBar').classList.remove('hidden');
-    ['btnToggleMute','btnHudSave'].forEach(id => document.getElementById(id).classList.remove('hud-combat-hide-mob'));
+    ['btnToggleMute','btnTogglePerf','btnHudSave'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('hud-combat-hide-mob'); });
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause','hudLvPenalty'].forEach(id => document.getElementById(id).classList.add('hidden'));
     renderHudAvatar(); updateHud(1);
     if (t1) showZoneToast(t1, t2 || '');
@@ -18402,7 +18583,7 @@
     closeAllModals(); sfx.init(); scene = 'combat'; activeModal = null;
     state = createCombatState(stageId, null, false, curDiff); recalcStats(); state.player.hp = state.player.maxHp;
     ['townTopBanner','townSocialBar','townBottomBar','townNearbyHint'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
-    ['btnToggleMute','btnHudSave'].forEach(id => document.getElementById(id).classList.add('hud-combat-hide-mob'));
+    ['btnToggleMute','btnTogglePerf','btnHudSave'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hud-combat-hide-mob'); });
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
     const dCfg = STAGE_DIFFICULTIES[curDiff];
@@ -18423,7 +18604,7 @@
     closeAllModals(); sfx.init(); scene = 'combat'; activeModal = null;
     state = createCombatState(tr.id, tr); recalcStats(); state.player.hp = state.player.maxHp;
     ['townTopBanner','townSocialBar','townBottomBar','townNearbyHint'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
-    ['btnToggleMute','btnHudSave'].forEach(id => document.getElementById(id).classList.add('hud-combat-hide-mob'));
+    ['btnToggleMute','btnTogglePerf','btnHudSave'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hud-combat-hide-mob'); });
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
     const tok = TRIAL_TOKEN_MAP[tr.tokenId];
@@ -18463,7 +18644,7 @@
     }
     recalcStats(); state.player.hp = state.player.maxHp;
     ['townTopBanner','townSocialBar','townBottomBar','townNearbyHint'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
-    ['btnToggleMute','btnHudSave'].forEach(id => document.getElementById(id).classList.add('hud-combat-hide-mob'));
+    ['btnToggleMute','btnTogglePerf','btnHudSave'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hud-combat-hide-mob'); });
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
     const etInfo = getEndlessTierInfo(effStart);
@@ -18745,9 +18926,9 @@
     } else if (pObj.realmTier === 4) {
       const r5 = getBreakthroughReqStatus(5, pObj);
       if (r5.ok) { g.textContent = '⚡ 點擊突破化神！'; g.classList.add('bt-ready-pill'); }
-      else g.textContent = `→ 化神・魔劫信物${r5.ownedTokens.length}/2`;
+      else g.textContent = `→ 化神 Lv.150·信物${r5.ownedTokens.length}/2`;
     } else {
-      g.textContent = hasTrialToken('token_shura_20') ? '☠️ 修羅滅世道印(+20%)' : '🌌 化神・Lv.150 修羅';
+      g.textContent = hasTrialToken('token_shura_20') ? '☠️ 修羅滅世道印(+20%)' : '🌌 化神・Lv.200 修羅';
     }
 
     const unsp = getUnspentStatPoints(pObj), unid = saveData.bag.filter(x => !x.identified).length;
@@ -19293,6 +19474,23 @@
     showZoneToast(`💎 售出 ${cnt} 件白／藍裝！`, `獲得 +${gain.toLocaleString()} 靈石`);
     renderBagModal(); updateHud(1);
   };
+  const btnSellRare = document.getElementById('btnSellRare');
+  if (btnSellRare) {
+    btnSellRare.onclick = () => {
+      let gain = 0, cnt = 0;
+      saveData.bag = saveData.bag.filter(it => {
+        if (!it || it.rarity !== 'rare') return true;
+        const hasCore = (it.socketed || []).some(Boolean);
+        const isEnh = (it.enhance || 0) > 0;
+        if (!hasCore && !isEnh) { gain += getSellValue(it); cnt++; return false; }
+        return true;
+      });
+      if (!cnt) { showZoneToast('沒有可售出的黃裝', '暗金、套裝、已強化與已鑲嵌魔核的裝備已自動保護不會誤賣！'); return; }
+      saveData.stones += gain; selectedBagUid = null; writeSave(); sfx.gem();
+      showZoneToast(`🟡 售出 ${cnt} 件黃裝！`, `獲得 +${gain.toLocaleString()} 靈石`);
+      renderBagModal(); updateHud(1);
+    };
+  }
   const btnSellUnusable = document.getElementById('btnSellUnusable');
   if (btnSellUnusable) {
     btnSellUnusable.onclick = () => {
@@ -19419,9 +19617,40 @@
   // Refresh Title Summary & Showcase
   refreshTitleSummary();
 
-  let showT = 0, lastTs = performance.now();
+  let showT = 0, lastTs = performance.now(), lastRenderTs = 0, lastMountPreviewTs = 0, modalBackdropRendered = false;
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { lastTs = performance.now(); lastRenderTs = 0; }
+  });
+  const btnTogglePerfEl = document.getElementById('btnTogglePerf');
+  if (btnTogglePerfEl) btnTogglePerfEl.onclick = () => { sfx.init(); setLowPowerMode(!lowPowerMode, true); };
+  const btnPausePerfEl = document.getElementById('btnPausePerf');
+  if (btnPausePerfEl) btnPausePerfEl.onclick = () => { sfx.init(); setLowPowerMode(!lowPowerMode, true); };
+  const btnPauseMountsEl = document.getElementById('btnPauseMounts');
+  if (btnPauseMountsEl) btnPauseMountsEl.onclick = () => { sfx.init(); openMountModal(); };
+
   function frame(ts) {
+    requestAnimationFrame(frame);
+    if (document.hidden) { lastTs = ts; return; }
+    // Thermal-Friendly Frame Limiter: 30 FPS in 省電模式 (default on mobile), 60 FPS cap in 流暢模式 (prevents 120Hz overheating!)
+    const minFrameMs = lowPowerMode ? 32 : 15.5;
+    if (lastRenderTs && (ts - lastRenderTs) < minFrameMs) return;
+    lastRenderTs = ts;
     const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000)); lastTs = ts;
+    if (activeModal) {
+      // Full-screen modal open: pause heavy background world redraws to keep phone cool!
+      if (!modalBackdropRendered) {
+        modalBackdropRendered = true;
+        if (scene === 'town') { const foc = getTownCamFocus(); renderTown(ctx, townTime, foc.x, foc.y); }
+        else if (scene === 'combat' && state) renderCombatWorld();
+      }
+      if (activeModal === 'mounts' && (ts - lastMountPreviewTs) >= (lowPowerMode ? 65 : 33)) {
+        lastMountPreviewTs = ts;
+        showT += dt;
+        renderMountPreviewCanvas(showT);
+      }
+      return;
+    }
+    modalBackdropRendered = false;
     if (scene === 'title') {
       townTime += dt; showT += dt;
       renderTown(ctx, townTime, Math.sin(townTime * 0.2) * 70, Math.cos(townTime * 0.15) * 28);
@@ -19431,7 +19660,6 @@
       c2.clearRect(0, 0, 128, 128); drawCultivator(c2, 64, 84, { realmTier: 4, sectId: sec.id }, 1, showT * 6, showT, { scale: 1.68, noMount: true });
     } else if (scene === 'town') { showT += dt; updateTown(dt); const foc = getTownCamFocus(); renderTown(ctx, townTime, foc.x, foc.y); updateHud(dt); }
     else if (scene === 'combat') { showT += dt; updateCombat(dt); renderCombatWorld(); updateHud(dt); }
-    if (activeModal === 'mounts') renderMountPreviewCanvas(showT);
     if ((scene === 'town' || scene === 'combat') && !activeModal && touchOrigin && touchCur) {
       const dx = touchCur.x - touchOrigin.x, dy = touchCur.y - touchOrigin.y, d = Math.hypot(dx, dy);
       const maxR = 46, kx = d > maxR ? touchOrigin.x + (dx / d) * maxR : touchCur.x, ky = d > maxR ? touchOrigin.y + (dy / d) * maxR : touchCur.y;
@@ -19439,7 +19667,6 @@
       ctx.beginPath(); ctx.arc(touchOrigin.x, touchOrigin.y, maxR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = 'rgba(94,234,212,0.85)'; ctx.beginPath(); ctx.arc(kx, ky, 18, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     }
-    requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 })();
