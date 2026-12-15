@@ -548,15 +548,16 @@
       width: fit-content !important; bottom: max(92px, calc(86px + env(safe-area-inset-bottom, 0px))) !important;
       padding: 4px 10px !important; font-size: 11px !important;
     }
-    /* Zero-Scrollbar Mobile Level-Up Skill Picker (All 3 Cards Always Visible Inside Viewport!) */
+    /* Mobile Level-Up Skill Picker (Compact 3 Cards + Safe Vertical Scroll Fallback!) */
     #levelUpOverlay .xian-window { max-height: 94dvh !important; }
-    #levelUpOverlay .lvl-body { overflow: hidden !important; padding: 8px !important; }
+    #levelUpOverlay .lvl-body { overflow-y: auto !important; padding: 8px !important; }
     #lvlUpChoices { gap: 6px !important; }
-    .lvl-card { padding: 8px 10px !important; gap: 4px !important; }
+    .lvl-card { padding: 7px 9px !important; gap: 3px !important; }
     .lvl-card-ico { font-size: 1.25rem !important; line-height: 1 !important; }
     .lvl-card-title { font-size: 0.92rem !important; line-height: 1.2 !important; }
-    .lvl-card-desc { font-size: 11px !important; line-height: 1.28 !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .lvl-card-delta { font-size: 10.5px !important; line-height: 1.22 !important; padding: 3px 6px !important; margin-top: 2px !important; }
+    .lvl-card-desc { font-size: 11px !important; line-height: 1.26 !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .lvl-card-attrs { padding: 2px 5px !important; margin-top: 3px !important; gap: 3px !important; }
+    .lvl-card-delta { font-size: 10px !important; line-height: 1.2 !important; padding: 2.5px 6px !important; margin-top: 2px !important; }
     #lvlUpStatNote { display: none !important; }
     /* Zero-Scrollbar Single-Page Mobile Stats/Attributes Allocator (All 6 Stats + Live Power on 1 Screen!) */
     #statsOverlay .xian-window { max-height: 95dvh !important; }
@@ -2185,19 +2186,19 @@
     rogue: {
       id: 'rogue', name: '散修', en: 'Rogue Cultivator', icon: '☯️', weaponType: 'rogue', weaponLabel: '萬法靈器',
       color: '#14b8a6', accent: '#fde047', robe: '#334155', trim: '#5eead4',
-      styleTag: '全流派技能皆可抽 × 技能加成 +18%',
+      styleTag: '全流派技能皆可抽 × 技能加成 +30%',
       traitIcon: '🌌', traitName: '無門無派・博採眾長',
-      traitDesc: '升級抽功法可隨機抽到【全流派所有神通與心法】（依當前境界解鎖），且所有主動神通傷害與被動心法加成額外 +18%！可御使任意宗門兵器與通天法寶！',
-      desc: '不受宗門拘束的天南自由散修！融匯百家絕學、自由混搭六大宗門神通與心法，憑 +18% 全技能增幅與高重骰彈性獨步修仙界！',
+      traitDesc: '升級抽功法可隨機抽到【全流派所有神通與心法】（依當前境界解鎖），且所有主動神通傷害與被動心法加成額外 +30%！可御使任意宗門兵器與通天法寶！',
+      desc: '不受宗門拘束的天南自由散修！融匯百家絕學、自由混搭六大宗門神通與心法，憑 +30% 全技能增幅與高重骰彈性獨步修仙界！',
       recAttr: '推薦靈根：百搭全屬性，可依抽到的神通流派靈活主點 <b>靈力／神識／身法／體魄</b>',
       skills: { zhuji: 'spirit_shock', jiedan: 'core_nova', yuanying: 'nascent_beam', huashen: 'huashen_time_domain' },
       passives: ['divine_sense', 'core_resonance'],
       setName: '逍遙散仙套裝',
       set2Desc: '全神通傷害 +18%、禦風移速 +10%、神通冷卻縮減 -8%',
-      set4Desc: '施放任意主動神通有 22% 機率觸發【百家歸一】，免費追加一道追蹤五行靈劍氣！',
+      set4Desc: '施放任意主動神通有 35% 機率觸發【百家歸一】，免費齊發 3 道追蹤五行靈劍氣（對首領 +25%）！',
       specs: [
-        { id: 'ro_omni', name: '萬法歸宗道果', icon: '🌌', desc: '全主動神通與心法加成再 +10%（合計 +28%），局內選功法重骰次數再 +2' },
-        { id: 'ro_free', name: '逍遙遊天道果', icon: '🌬️', desc: '禦風移速 +15%、身法閃避 +12%、全神通冷卻縮減 -12%' },
+        { id: 'ro_omni', name: '萬法歸宗道果', icon: '🌌', desc: '全主動神通與心法加成再 +18%（合計 +48%），局內選功法重骰次數再 +2' },
+        { id: 'ro_free', name: '逍遙遊天道果', icon: '🌬️', desc: '禦風移速 +15%、身法閃避 +12%、冷卻縮減 -12%、全神通傷害 +12%、暴擊率 +6%' },
       ],
     },
   };
@@ -2271,7 +2272,7 @@
     talisman_basics:    { id:'talisman_basics',    name:'初級靈符學',   icon:'📜', color:'#fbbf24', type:'passive', req:'realm',    minTier:1, maxLv:8, bonuses:{ magicPct:0.02, critRate:0.01, bossPct:0.02 }, desc:'每級：法術 +2%、暴擊 +1%、對首領 +2%' },
 
     // ==================== 築基期通用 (Tier 2, Lv.30+ — 7 招: 3 主動 + 4 心法) ====================
-    spirit_shock:       { id:'spirit_shock',       name:'神識刺擊',     icon:'🧠', color:'#fde047', type:'active',  cat:'magic',  req:'realm',    minTier:2, maxLv:8, cd:1.55, dmg:138, scale:0.20, learnable:true, desc:'凝聚大衍神識朝前方轟出無形錐波，貫穿並短暫震暈敵人' },
+    spirit_shock:       { id:'spirit_shock',       name:'神識刺擊',     icon:'🧠', color:'#fde047', type:'active',  cat:'magic',  req:'realm',    minTier:2, maxLv:8, cd:1.45, dmg:168, scale:0.20, learnable:true, desc:'凝聚大衍神識朝前方轟出無形錐波，貫穿並短暫震暈敵人' },
     qingyuan_shield:    { id:'qingyuan_shield',    name:'青元護盾',     icon:'🛡️', color:'#2dd4bf', type:'active',  cat:'magic',  req:'realm',    minTier:2, maxLv:8, cd:2.85, dmg:86,  scale:0.20, learnable:true, desc:'釋放護體青罡脈衝，冰緩周圍妖獸、擊碎敵彈並回復 2% 最大氣血' },
     spirit_array:       { id:'spirit_array',       name:'聚靈殺陣',     icon:'⭕', color:'#06b6d4', type:'active',  cat:'magic',  req:'realm',    minTier:2, maxLv:8, cd:3.40, dmg:36,  scale:0.20, learnable:true, desc:'布下持續 3 秒的碧藍陣盤，緩速並持續絞殺陣內敵群' },
     zhuji_foundation:   { id:'zhuji_foundation',   name:'大道築基',     icon:'🏛️', color:'#60a5fa', type:'passive', req:'realm',    minTier:2, maxLv:8, bonuses:{ hpFlat:34, atkPct:0.03, armor:3 },        desc:'每級：最大氣血 +34、全傷害 +3%、防禦 +3' },
@@ -2280,7 +2281,7 @@
     treasure_sense:     { id:'treasure_sense',     name:'尋靈秘術',     icon:'💰', color:'#facc15', type:'passive', req:'realm',    minTier:2, maxLv:8, bonuses:{ stonePct:0.05, dropPct:0.04, expPct:0.03 }, desc:'每級：靈石 +5%、掉寶 +4%、修為經驗 +3%' },
 
     // ==================== 結丹期通用 (Tier 3, Lv.60+ — 7 招: 3 主動 + 4 心法) ====================
-    core_nova:          { id:'core_nova',          name:'金丹靈爆',     icon:'☀️', color:'#f59e0b', type:'active',  cat:'magic',  req:'realm',    minTier:3, maxLv:8, cd:2.30, dmg:198, scale:0.22, learnable:true, desc:'引動金丹真元向外爆發熾金衝擊環，重創並震暈周圍敵潮' },
+    core_nova:          { id:'core_nova',          name:'金丹靈爆',     icon:'☀️', color:'#f59e0b', type:'active',  cat:'magic',  req:'realm',    minTier:3, maxLv:8, cd:2.05, dmg:248, scale:0.22, learnable:true, desc:'引動金丹真元向外爆發熾金衝擊環，重創並震暈周圍敵潮' },
     core_flame:         { id:'core_flame',         name:'嬰火丹焰',     icon:'🔥', color:'#f97316', type:'active',  cat:'magic',  req:'realm',    minTier:3, maxLv:8, cd:2.05, dmg:96,  scale:0.22, learnable:true, desc:'噴吐多道螺旋金丹靈火，高速穿透並焚燒路徑上所有敵人' },
     tiangang_strike:    { id:'tiangang_strike',    name:'天罡降雷',     icon:'⚡', color:'#fde047', type:'active',  cat:'magic',  req:'realm',    minTier:3, maxLv:8, cd:2.20, dmg:158, scale:0.23, learnable:true, desc:'精準鎖定場上血量最高的首領／小王劈落天罡神雷並濺射周圍' },
     golden_core_body:   { id:'golden_core_body',   name:'無瑕金丹',     icon:'🌟', color:'#eab308', type:'passive', req:'realm',    minTier:3, maxLv:8, bonuses:{ hpFlat:52, atkPct:0.03, dmgReduce:0.01 }, desc:'每級：最大氣血 +52、全傷害 +3%、最終減傷 +1%' },
@@ -2289,7 +2290,7 @@
     core_pressure:      { id:'core_pressure',      name:'金丹威壓',     icon:'👑', color:'#fb923c', type:'passive', req:'realm',    minTier:3, maxLv:8, bonuses:{ critRate:0.02, critMult:0.06, bossPct:0.03 }, desc:'每級：暴擊 +2%、暴傷 +6%、對首領 +3%' },
 
     // ==================== 元嬰期通用 (Tier 4, Lv.100 悟道 — 7 招: 4 主動 + 3 心法) ====================
-    nascent_beam:       { id:'nascent_beam',       name:'元嬰法相天威', icon:'🌌', color:'#c084fc', type:'active',  cat:'magic',  req:'realm',    minTier:4, maxLv:8, cd:2.15, dmg:275, scale:0.24, learnable:true, desc:'元嬰法相睜目！朝前方發射貫穿全場的紫金太虛神光（Lv.5 雙束齊發）重創敵軍' },
+    nascent_beam:       { id:'nascent_beam',       name:'元嬰法相天威', icon:'🌌', color:'#c084fc', type:'active',  cat:'magic',  req:'realm',    minTier:4, maxLv:8, cd:1.78, dmg:410, scale:0.24, learnable:true, desc:'元嬰法相睜目！朝前方發射貫穿全場的紫金太虛神光（Lv.5 雙束齊發）重創敵軍' },
     space_rift:         { id:'space_rift',         name:'虛空裂縫',     icon:'🌀', color:'#a855f7', type:'active',  cat:'magic',  req:'realm',    minTier:4, maxLv:8, cd:3.80, dmg:88,  scale:0.24, learnable:true, desc:'撕裂空間形成持續 3.2 秒的暗紫黑洞，緩速並碾碎範圍內所有妖魔' },
     immortal_thunder:   { id:'immortal_thunder',   name:'天劫神雷',     icon:'🌩️', color:'#e879f9', type:'active',  cat:'magic',  req:'realm',    minTier:4, maxLv:8, cd:2.45, dmg:210, scale:0.24, learnable:true, desc:'引動元嬰雷劫環繞自身劈落 6 道滅世紫雷，清場並暈眩' },
     soul_clone_orb:     { id:'soul_clone_orb',     name:'元嬰出竅靈彈', icon:'👶', color:'#fef08a', type:'active',  cat:'ranged', req:'realm',    minTier:4, maxLv:8, cd:1.90, dmg:125, scale:0.24, learnable:true, desc:'浮空元嬰本體齊射 4 枚高能追蹤金彈，自動獵殺首領與強敵' },
@@ -2436,7 +2437,7 @@
     huashen_nine_tribulation: { id:'huashen_nine_tribulation', name:'九霄滅世神雷劫',     icon:'⛈️', color:'#e879f9', type:'active', cat:'magic',  req:'talisman', minTier:5, maxLv:7, cd:2.20, dmg:236, scale:0.26, learnable:true, desc:'引動化神九霄紫金雷劫，精準轟落 5～7 道滅世神雷並於敵群間高壓連鎖彈射（對首領 +35%）' },
     huashen_golden_emperor:   { id:'huashen_golden_emperor',   name:'真靈噬金蟲皇',       icon:'👑', color:'#fde047', type:'active', cat:'ranged', req:'spirit',   minTier:5, maxLv:7, cd:2.05, dmg:74,  scale:0.26, learnable:true, desc:'喚出成熟化神噬金蟲皇成隊出擊！超高速 6 連撕咬並引爆金光蝕靈衝擊波，專剋首領與密集妖潮' },
     huashen_six_extremes:     { id:'huashen_six_extremes',     name:'六極冥神真身',       icon:'👁️', color:'#c084fc', type:'active', cat:'magic',  req:'ghost',    minTier:5, maxLv:7, cd:2.85, dmg:215, scale:0.26, learnable:true, desc:'喚出六極冥神真影展開跟隨自身的 3.4 秒牽引冥域（對首領 +35%），並齊發 4 道追蹤冥神怨靈索命' },
-    huashen_time_domain:      { id:'huashen_time_domain',      name:'掌天時間領域',       icon:'⏳', color:'#5eead4', type:'active', cat:'magic',  req:'realm',    minTier:5, maxLv:7, cd:2.65, dmg:200, scale:0.26, learnable:true, desc:'引動掌天瓶時間法則！展開 3.4 秒青金時間凝滯領域，凍結緩速敵軍並高頻斬落時間道刃（全門派可修・散修本命）' },
+    huashen_time_domain:      { id:'huashen_time_domain',      name:'掌天時間領域',       icon:'⏳', color:'#5eead4', type:'active', cat:'magic',  req:'realm',    minTier:5, maxLv:7, cd:2.45, dmg:218, scale:0.26, learnable:true, desc:'引動掌天瓶時間法則！展開 3.4 秒青金時間凝滯領域並齊發 3 道追蹤時間道刃（對首領 +30%・全門派可修・散修本命）' },
   };
   // Enforce unified Lv.7 max level across ALL active & passive skills, and allow drafting ALL unlocked actives!
   for (const sk of Object.values(SKILLS)) {
@@ -2511,17 +2512,97 @@
   }
 
   function getSkillDmgInfo(sk) {
-    if (!sk) return { label: '物法通用', short: '通', kind: 'util', bg: '#132a2e', bd: '#2dd4bf', fg: '#99f6e4', ico: '☯️' };
+    if (!sk) return { label: '通用', short: '通', kind: 'util', bg: '#132a2e', bd: '#2dd4bf', fg: '#99f6e4', ico: '☯️' };
     if (sk.type === 'active') {
-      if (sk.cat === 'magic') return { label: '法傷', short: '法', kind: 'magic', bg: '#2e1065', bd: '#a855f7', fg: '#e9d5ff', ico: '🔮' };
-      return { label: '物傷', short: '物', kind: 'phys', bg: '#3b1212', bd: '#f87171', fg: '#fecaca', ico: '⚔️' };
+      if (sk.cat === 'melee') return { label: '近戰·物', short: '近', kind: 'melee', bg: '#3b1212', bd: '#f87171', fg: '#fecaca', ico: '🔪', root: '體魄', statKey: 'meleeMult' };
+      if (sk.cat === 'ranged') return { label: '飛劍·物', short: '飛', kind: 'ranged', bg: '#0c2a3e', bd: '#38bdf8', fg: '#bae6fd', ico: '🏹', root: '神識', statKey: 'rangedMult' };
+      return { label: '法術·法', short: '法', kind: 'magic', bg: '#2e1065', bd: '#a855f7', fg: '#e9d5ff', ico: '🔮', root: '靈力', statKey: 'magicMult' };
     }
     const b = sk.bonuses || {};
-    const hasMag = !!b.magicPct;
-    const hasPhys = !!(b.meleePct || b.rangedPct);
-    if (hasMag && !hasPhys) return { label: '法傷', short: '法', kind: 'magic', bg: '#2e1065', bd: '#a855f7', fg: '#e9d5ff', ico: '🔮' };
-    if (hasPhys && !hasMag) return { label: '物傷', short: '物', kind: 'phys', bg: '#3b1212', bd: '#f87171', fg: '#fecaca', ico: '⚔️' };
-    return { label: '物法通用', short: '通', kind: 'util', bg: '#132a2e', bd: '#2dd4bf', fg: '#99f6e4', ico: '☯️' };
+    const hasMelee = !!b.meleePct, hasRanged = !!b.rangedPct, hasMag = !!b.magicPct;
+    if (hasMelee && !hasRanged && !hasMag) return { label: '近戰心法', short: '近', kind: 'melee', bg: '#3b1212', bd: '#f87171', fg: '#fecaca', ico: '🔪' };
+    if (hasRanged && !hasMelee && !hasMag) return { label: '飛劍心法', short: '飛', kind: 'ranged', bg: '#0c2a3e', bd: '#38bdf8', fg: '#bae6fd', ico: '🏹' };
+    if (hasMag && !hasMelee && !hasRanged) return { label: '法術心法', short: '法', kind: 'magic', bg: '#2e1065', bd: '#a855f7', fg: '#e9d5ff', ico: '🔮' };
+    return { label: '通用心法', short: '通', kind: 'util', bg: '#132a2e', bd: '#2dd4bf', fg: '#99f6e4', ico: '☯️' };
+  }
+  const NON_AOE_CUSTOM_SKILLS = new Set([
+    'qi_needles','bamboo_swords','soul_banner','throwing_dart','wind_blade',
+    'core_flame','crimson_rush','ice_phoenix_wing','bone_spear','gold_beetles',
+  ]);
+  const BOSS_BONUS_CUSTOM_SKILLS = new Set([
+    'tiangang_strike','nascent_beam','soul_clone_orb','blood_cleave','whirlwind_blade',
+    'earth_splitter','sky_seal','xutian_cauldron','tihun_howl','venom_miasma','blood_domain',
+    'huashen_sword_domain','huashen_shura_cleave','huashen_xuantian_blade',
+    'huashen_nine_tribulation','huashen_six_extremes','huashen_time_domain',
+  ]);
+  const HEAL_CUSTOM_SKILLS = new Set([
+    'qi_shield_wave','qingyuan_shield','blood_cleave','crimson_rush','whirlwind_blade',
+    'blood_eruption','xutian_cauldron','soul_banner','blood_domain','huashen_shura_cleave',
+  ]);
+  function skillUsesAoe(sk) {
+    if (!sk || sk.type !== 'active') return false;
+    if (NON_AOE_CUSTOM_SKILLS.has(sk.id)) return false;
+    if (sk.castCfg) {
+      const c = sk.castCfg;
+      if (c.arch === 'proj') return !!(c.explodeR || c.pKind === 'wave' || c.pKind === 'beam_wave');
+      if (c.arch === 'summon') return !!c.explodeR;
+    }
+    return true;
+  }
+  function getSkillScalingInfo(sk, p = null) {
+    if (!sk) return { prefix: '屬性', tags: [], plain: '' };
+    const tags = [];
+    if (sk.type === 'active') {
+      const livePct = (k) => (p && typeof p[k] === 'number') ? ` ${Math.round(p[k] * 100)}%` : '';
+      if (sk.cat === 'melee') {
+        tags.push({ text: `🔪近戰·體魄${livePct('meleeMult')}`, primary: true, bg: 'rgba(127,29,29,0.82)', bd: '#f87171', fg: '#fecaca' });
+      } else if (sk.cat === 'ranged') {
+        const lbl = sk.req === 'spirit' ? '🏹飛劍/靈蟲·神識' : '🏹飛劍·神識';
+        tags.push({ text: `${lbl}${livePct('rangedMult')}`, primary: true, bg: 'rgba(12,74,110,0.82)', bd: '#38bdf8', fg: '#bae6fd' });
+      } else {
+        tags.push({ text: `🔮法術·靈力${livePct('magicMult')}`, primary: true, bg: 'rgba(88,28,135,0.82)', bd: '#c084fc', fg: '#f3e8ff' });
+      }
+      tags.push({ text: '⚔️全傷', bg: 'rgba(30,41,59,0.9)', bd: '#64748b', fg: '#e2e8f0' });
+      tags.push({ text: (sk.cat === 'melee' || sk.cat === 'ranged') ? '💥暴擊·破防' : '💥暴擊', bg: 'rgba(69,26,3,0.75)', bd: '#f59e0b', fg: '#fde68a' });
+      tags.push({ text: '⚡冷卻', bg: 'rgba(15,41,66,0.82)', bd: '#38bdf8', fg: '#bae6fd' });
+      if (skillUsesAoe(sk)) tags.push({ text: '📐範圍', bg: 'rgba(13,60,64,0.82)', bd: '#2dd4bf', fg: '#99f6e4' });
+      const hasBoss = getSkillTargetScope(sk) === 'single' || BOSS_BONUS_CUSTOM_SKILLS.has(sk.id) || !!(sk.castCfg && sk.castCfg.bossBonus);
+      if (hasBoss) tags.push({ text: '👑首領', bg: 'rgba(66,32,6,0.82)', bd: '#eab308', fg: '#fef08a' });
+      const hasHeal = HEAL_CUSTOM_SKILLS.has(sk.id) || !!(sk.castCfg && sk.castCfg.leech);
+      if (hasHeal) tags.push({ text: '❤️氣血回血', bg: 'rgba(20,83,45,0.78)', bd: '#4ade80', fg: '#bbf7d0' });
+      return { prefix: '吃屬性', tags, plain: tags.map(t => t.text).join(' · ') };
+    }
+    const b = sk.bonuses || {};
+    const pMap = [
+      ['meleePct',  '🔪近戰', true,  'rgba(127,29,29,0.82)', '#f87171', '#fecaca'],
+      ['rangedPct', '🏹飛劍', true,  'rgba(12,74,110,0.82)', '#38bdf8', '#bae6fd'],
+      ['magicPct',  '🔮法術', true,  'rgba(88,28,135,0.82)', '#c084fc', '#f3e8ff'],
+      ['atkPct',    '⚔️全傷', false, 'rgba(30,41,59,0.9)',   '#94a3b8', '#f1f5f9'],
+      ['critRate',  '💥暴擊', false, 'rgba(69,26,3,0.75)',   '#f59e0b', '#fde68a'],
+      ['critMult',  '💢暴傷', false, 'rgba(69,26,3,0.75)',   '#fb923c', '#fed7aa'],
+      ['cdr',       '⚡冷卻', false, 'rgba(15,41,66,0.82)',  '#38bdf8', '#bae6fd'],
+      ['aoePct',    '📐範圍', false, 'rgba(13,60,64,0.82)',  '#2dd4bf', '#99f6e4'],
+      ['bossPct',   '👑首領', false, 'rgba(66,32,6,0.82)',   '#eab308', '#fef08a'],
+      ['hpFlat',    '❤️氣血', false, 'rgba(20,83,45,0.78)',  '#4ade80', '#bbf7d0'],
+      ['regen',     '💚回血', false, 'rgba(20,83,45,0.78)',  '#4ade80', '#bbf7d0'],
+      ['armor',     '🛡️防禦', false, 'rgba(30,41,59,0.9)',   '#60a5fa', '#bfdbfe'],
+      ['dmgReduce', '🔰減傷', false, 'rgba(30,41,59,0.9)',   '#60a5fa', '#bfdbfe'],
+      ['speedPct',  '💨移速', false, 'rgba(12,74,110,0.75)', '#7dd3fc', '#e0f2fe'],
+      ['dodge',     '🌀閃避', false, 'rgba(59,7,100,0.75)',  '#c084fc', '#f3e8ff'],
+      ['dropPct',   '🎁掉寶', false, 'rgba(66,32,6,0.82)',   '#facc15', '#fef08a'],
+      ['stonePct',  '💎靈石', false, 'rgba(13,60,64,0.82)',  '#5eead4', '#ccfbf1'],
+      ['expPct',    '✨修為', false, 'rgba(30,27,75,0.82)',  '#818cf8', '#e0e7ff'],
+    ];
+    for (const [k, text, primary, bg, bd, fg] of pMap) {
+      if (b[k]) tags.push({ text, primary, bg, bd, fg });
+    }
+    return { prefix: '增益屬性', tags, plain: tags.map(t => t.text).join(' · ') };
+  }
+  function renderSkillScalingRow(sk, p = null) {
+    const info = getSkillScalingInfo(sk, p);
+    if (!info.tags.length) return '';
+    const chips = info.tags.map(t => `<span class="${t.primary ? 'font-black' : 'font-bold'} rounded whitespace-nowrap" style="background:${t.bg};border:1px solid ${t.bd};color:${t.fg};padding:0.5px 4.5px;font-size:9.5px;line-height:1.3">${t.text}</span>`).join('');
+    return `<div class="lvl-card-attrs mt-1 rounded bg-black/35 border border-[#334155]/90 px-1.5 py-1 flex items-center gap-1 flex-wrap"><span class="text-[9.5px] font-black text-[#94a3b8] shrink-0">${info.prefix}：</span>${chips}</div>`;
   }
   const SINGLE_TARGET_CUSTOM_SKILLS = new Set([
     'mortal_slash','throwing_dart','qi_needles','tiangang_strike','soul_clone_orb',
@@ -9414,8 +9495,8 @@
     const aB = at.body||0, aA = at.agi||0, aBo = at.bone||0, aQ = at.qi||0, aS = at.sense||0, aL = at.luck||0;
     const tB = Math.floor(aB/10), tA = Math.floor(aA/10), tBo = Math.floor(aBo/10), tQ = Math.floor(aQ/10), tS = Math.floor(aS/10), tL = Math.floor(aL/10);
 
-    // Data-Driven Passive Aggregator across ALL Realm & Sect Passives! (散修技能加成 +18% / 萬法歸宗 +28% / Lv.7 心法質變 2×＋專屬道韻!)
-    const roguePassMult = p.sectId === 'rogue' ? (p.specId === 'ro_omni' ? 1.28 : 1.18) : 1.0;
+    // Data-Driven Passive Aggregator across ALL Realm & Sect Passives! (散修技能加成 +30% / 萬法歸宗 +48% / Lv.7 心法質變 2×＋專屬道韻!)
+    const roguePassMult = p.sectId === 'rogue' ? (p.specId === 'ro_omni' ? 1.48 : 1.30) : 1.0;
     const pSum = { hpFlat:0, regen:0, speedPct:0, pickup:0, atkPct:0, expPct:0, critRate:0, critMult:0, dropPct:0, rangedPct:0, meleePct:0, magicPct:0, cdr:0, bossPct:0, armor:0, dmgReduce:0, aoePct:0, dodge:0, stonePct:0 };
     let trPassiveCnt = 0;
     const trIdsActive = (state && state.player === p) ? getTransmutedSkillIds() : [];
@@ -9446,7 +9527,7 @@
     p.hp = Math.min(p.maxHp, (p.hp || p.maxHp) + diff);
 
     const eb = (state && state.player === p && state.eventBuffs) ? state.eventBuffs : null;
-    p.atkMult    = (uAtk + lvAtk + realm.atkBonus + pSum.atkPct + (p.bonusAtk || 0) + (p.runBonusAtk || 0)) * (1 + gSum.atkPct + set2Atk + tm.atkPct + tB * 0.03 + weaponAffinityBonus) * (1 + (eb ? (eb.altarAtkPct || 0) : 0));
+    p.atkMult    = (uAtk + lvAtk + realm.atkBonus + pSum.atkPct + (p.bonusAtk || 0) + (p.runBonusAtk || 0)) * (1 + gSum.atkPct + set2Atk + tm.atkPct + tB * 0.03 + weaponAffinityBonus + (p.specId === 'ro_free' ? 0.12 : 0)) * (1 + (eb ? (eb.altarAtkPct || 0) : 0));
     p.meleeMult  = 1 + gSum.meleePct + pSum.meleePct + set2Melee + tm.meleePct + aB * 0.01 + tB * 0.03;
     p.magicMult  = 1 + gSum.magicPct + pSum.magicPct + set2Magic + tm.magicPct + aQ * 0.01 + tQ * 0.03;
     p.rangedMult = 1 + gSum.rangedPct + pSum.rangedPct + set2Ranged + tm.rangedPct + aS * 0.01 + tS * 0.03;
@@ -9455,7 +9536,7 @@
     const tideSpd = (eb && eb.tideTimer > 0) ? 0.18 : 0;
     const mountSpdCap = 390 + (eqMount && eqMount.stats && eqMount.stats.speedPct ? Math.round(eqMount.stats.speedPct * 240) : 0);
     p.speed    = Math.min(mountSpdCap, Math.round(166 * (1 + gSum.speedPct + pSum.speedPct + set2Spd + tm.speedPct + tideSpd + (p.sectId === 'sword' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.15 : 0) + ((p.realmTier || 0) >= 1 ? 0.05 : 0)) + aA + tA * 5));
-    p.critRate = Math.min(0.88, 0.06 + gSum.critRate + pSum.critRate + tm.critRate + (p.bonusCrit || 0) + (p.runBonusCrit || 0) + (eb && eb.bountyCritTimer > 0 ? 0.10 : 0) + tS * 0.03 + tL * 0.03 + (p.specId === 'sw_thunder' ? 0.18 : 0) + (p.specId === 'ta_chain' ? 0.12 : 0));
+    p.critRate = Math.min(0.88, 0.06 + gSum.critRate + pSum.critRate + tm.critRate + (p.bonusCrit || 0) + (p.runBonusCrit || 0) + (eb && eb.bountyCritTimer > 0 ? 0.10 : 0) + tS * 0.03 + tL * 0.03 + (p.specId === 'sw_thunder' ? 0.18 : 0) + (p.specId === 'ta_chain' ? 0.12 : 0) + (p.specId === 'ro_free' ? 0.06 : 0));
     p.critMult = Math.min(3.50, 1.30 + gSum.critMult + pSum.critMult + set2CritM + tm.critMult + aL * 0.005 + tL * 0.02 + tB * 0.04 + (p.specId === 'bl_crit' ? 0.60 : 0) + (p.specId === 'ta_chain' ? 0.25 : 0));
 
     let cdr = uHaste + gSum.cdr + pSum.cdr + set2Cdr + tm.cdr + Math.floor(aA / 2) * 0.01 + tB * 0.015 + tQ * 0.02 + tS * 0.02 + ((p.realmTier || 0) >= 1 ? 0.05 : 0) + (p.sectId === 'talisman' ? 0.12 : 0) + (p.specId === 'ro_free' ? 0.12 : 0);
@@ -9627,7 +9708,7 @@
     const sup = getLevelSuppression(p.level, state.stage.recLv);
     const isCrit = opts.forceCrit || (Math.random() < (p.critRate + (opts.bonusCrit || 0)));
     const bladeBerserk = p.sectId === 'blade' ? (1 + Math.floor(Math.max(0, 1 - p.hp / Math.max(1, p.maxHp)) * 10) * 0.07) : 1;
-    const rogueSkillMult = (p.sectId === 'rogue' && sk) ? (p.specId === 'ro_omni' ? 1.28 : 1.18) : 1;
+    const rogueSkillMult = (p.sectId === 'rogue' && sk) ? (p.specId === 'ro_omni' ? 1.48 : 1.30) : 1;
     const isPhys = !!(sk && sk.type === 'active' && (sk.cat === 'melee' || sk.cat === 'ranged'));
     const isSingleSk = !!(sk && sk.type === 'active' && getSkillTargetScope(sk) === 'single');
     const singleBossMult = (isSingleSk && (enemy.isBoss || enemy.isMiniBoss)) ? 1.18 : 1.0;
@@ -10648,7 +10729,7 @@
         const cnt = lv >= 5 ? 2 : 1, castHitMap = new Map();
         for (let i = 0; i < cnt; i++) {
           const a = aim + (cnt === 2 ? (i === 0 ? -0.10 : 0.10) : 0);
-          state.projectiles.push({ kind: 'beam_wave', x: p.x, y: p.y, vx: Math.cos(a) * 580, vy: Math.sin(a) * 580, r: (40 + lv * 3) * aoe, dmg: baseDmg, sid, pierce: 99, hitSet: new Set(), castHitMap, multiHitMult: 0.58, color: '#c084fc', life: 0.9, knockback: 220, bossBonus: 1.25 });
+          state.projectiles.push({ kind: 'beam_wave', x: p.x, y: p.y, vx: Math.cos(a) * 580, vy: Math.sin(a) * 580, r: (40 + lv * 3) * aoe, dmg: baseDmg, sid, pierce: 99, hitSet: new Set(), castHitMap, multiHitMult: 0.72, color: '#c084fc', life: 0.9, knockback: 220, bossBonus: 1.30 });
         }
         break;
       }
@@ -10927,7 +11008,7 @@
         break;
       }
       case 'huashen_time_domain': {
-        // 全流派／散修本命・掌天時間領域: 3.4s emerald-gold Time-Stasis Domain freezing/slowing foes + rapid golden time-blade ticks!
+        // 全流派／散修本命・掌天時間領域: 3.4s emerald-gold Time-Stasis Domain freezing/slowing foes + rapid golden time-blade ticks + 3 homing Time Blades!
         sfx.magic();
         const maxSame = isTr ? 2 : 1;
         const exist = state.zones.filter(z => z.sid === sid);
@@ -10935,14 +11016,23 @@
         const trTickMult = isTr ? 0.72 : 1.0;
         const r = (148 + lv * 8) * aoe;
         state.zones.push({
-          kind: 'time_domain', x: p.x, y: p.y, r, dmg: baseDmg * 0.88, sid,
+          kind: 'time_domain', x: p.x, y: p.y, r, dmg: baseDmg * 0.85, sid,
           life: 3.4, maxLife: 3.4, tick: 0.08, tickRate: Math.max(0.24, 0.42 * zoneCdr * trTickMult),
-          follow: true, pull: false, bossBonus: 1.35,
+          follow: true, pull: false, bossBonus: 1.32,
         });
         state.effects.push({ kind: 'ring', x: p.x, y: p.y, r, color: '#5eead4', life: 0.40, maxLife: 0.40 });
         for (const e of state.enemies) {
           if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) {
             dealDamage(e, (e.isBoss || e.isMiniBoss) ? baseDmg * 1.15 : baseDmg * 0.85, sid, { freeze: 1.1, slow: 2.2, color: '#5eead4' });
+          }
+        }
+        const ts = findNearest(p.x, p.y, 540, 3);
+        if (ts.length) {
+          const castHitMap = new Map();
+          for (let i = 0; i < 3; i++) {
+            const t = ts[i % ts.length];
+            const a = Math.atan2(t.y - p.y, t.x - p.x) + (ts.length < 3 ? (i - 1) * 0.16 : 0);
+            state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 610, vy: Math.sin(a) * 610, r: 10.5, dmg: baseDmg * 0.70, sid, pierce: 4, hitSet: new Set(), castHitMap, multiHitMult: 0.55, color: '#5eead4', life: 1.2, homing: true, slowOnHit: 1.6, bossBonus: 1.28 });
           }
         }
         break;
@@ -11094,13 +11184,17 @@
       spawnParticles(p.x, p.y, 6, '#a5b4fc', { spd: 120, size: 3.4, life: 0.32 });
       castSkill(sid, rawLv, true);
     }
-    // Rogue 4-piece Set 【百家歸一】: 22% chance on any active skill cast to fire a homing prismatic Five-Element Sword-Qi!
-    if (!isEcho && p.sectId === 'rogue' && p.activeSetCnt >= 4 && Math.random() < 0.22) {
-      const t = near || findNearest(p.x, p.y, 520, 1)[0];
-      if (t) {
-        const a = Math.atan2(t.y - p.y, t.x - p.x);
-        state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 580, vy: Math.sin(a) * 580, r: 9, dmg: Math.max(30, baseDmg * 0.65), sid, pierce: 3, hitSet: new Set(), color: '#5eead4', life: 1.1, homing: true });
-        spawnParticles(p.x, p.y, 5, '#5eead4', { spd: 120, size: 3.0, life: 0.28 });
+    // Rogue 4-piece Set 【百家歸一】: 35% chance on any active skill cast to unleash 3 homing prismatic Five-Element Sword-Qi (+25% vs Boss)!
+    if (!isEcho && p.sectId === 'rogue' && p.activeSetCnt >= 4 && Math.random() < 0.35) {
+      const ts = findNearest(p.x, p.y, 540, 3);
+      if (ts.length) {
+        const castHitMap = new Map();
+        for (let i = 0; i < 3; i++) {
+          const t = ts[i % ts.length];
+          const a = Math.atan2(t.y - p.y, t.x - p.x) + (ts.length < 3 ? (i - 1) * 0.16 : 0);
+          state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 600, vy: Math.sin(a) * 600, r: 9.5, dmg: Math.max(36, baseDmg * 0.78), sid, pierce: 4, hitSet: new Set(), castHitMap, multiHitMult: 0.60, color: '#5eead4', life: 1.15, homing: true, bossBonus: 1.25 });
+        }
+        spawnParticles(p.x, p.y, 6, '#5eead4', { spd: 130, size: 3.2, life: 0.30 });
       }
     }
   }
@@ -11185,8 +11279,10 @@
     const endlessBossMult = (!isEnd && w > maxW) ? (1 + (w - maxW) * 0.14) : 1;
     // Calibrated 20-stage x 20-wave difficulty curve + 6 Pinnacle Trial Dungeons:
     // Eliminates post-築基 one-shots by matching realm step-ups (Lv.30 / Lv.60 / Lv.100) to player multi-layer power spikes!
+    const isEndgameDiff = (diff === 'mojie' || diff === 'shura');
+    const uEnd = sIdx / 19; // 0.0 (Stage 1) -> 1.0 (Stage 20)
     const traitHpMult = isBoss
-      ? (stg.bossHpMult || 1.0)
+      ? (isEndgameDiff ? (1 + ((stg.bossHpMult || 1.0) - 1) * 0.25) : (stg.bossHpMult || 1.0))
       : isNemesis
         ? (nem.hpMult || 1.0)
         : (mDef.hpMult || 1.0);
@@ -11198,46 +11294,52 @@
         : isMini
           ? Math.min(0.46, (mDef.def || 0.10) + (isTr ? 0.12 : 0.07))
           : Math.min(0.42, (mDef.def || 0.08) + (isTr ? 0.08 : 0.02));
-    const traitDef = Math.min(0.55, baseDef + realmDefBonus);
+    // Plan 1: Dedicated smooth endgame defense for 魔劫 (34%->44% Boss) & 修羅 (38%->48% Boss) — eliminates Stage 1/10/20 inversion!
+    const traitDef = isEndgameDiff
+      ? Math.min(0.55, diff === 'shura'
+        ? (isBoss ? (0.38 + 0.10 * uEnd) : isMini ? (0.30 + 0.10 * uEnd) : (0.22 + 0.10 * uEnd))
+        : (isBoss ? (0.34 + 0.10 * uEnd) : isMini ? (0.26 + 0.10 * uEnd) : (0.18 + 0.10 * uEnd)))
+      : Math.min(0.55, baseDef + realmDefBonus);
 
     let hp, dmg;
-    if (diff === 'mojie' || diff === 'shura') {
-      // Calibrated Endgame Curves for 🔥 魔劫 (Lv.100~150 元嬰) & ☠️ 修羅 (Lv.150~200 化神 + Lv.130 +8 Gear)!
-      const u = sIdx / 19; // 0.0 (Stage 1) -> 1.0 (Stage 20)
+    if (isEndgameDiff) {
+      // Plan 1 + Plan 2 + Extra +10% Difficulty for 🔥 魔劫 (Lv.100~150 元嬰) & ☠️ 修羅 (Lv.150~200 化神 + Lv.210 +8 Gear)!
+      const u = uEnd;
+      const uC = Math.pow(u, 0.78); // Concave ramp tracks Lv.210 gear scaling cleanly through S10 -> S20!
       if (diff === 'mojie') {
-        const miniHp = Math.round(38000000 * Math.pow(6.2, u) * waveMult);
-        const miniDmg = Math.round(10800 * Math.pow(2.35, u) * dmgWaveMult);
+        const miniHp = Math.round(42000000 * Math.pow(5.4, uC) * waveMult);
+        const miniDmg = Math.round(11880 * Math.pow(2.35, u) * dmgWaveMult);
         hp = isBoss
-          ? Math.round(210000000 * Math.pow(6.4, u) * endlessBossMult * traitHpMult)
+          ? Math.round(275000000 * Math.pow(5.8, uC) * endlessBossMult * traitHpMult)
           : isNemesis
             ? Math.round(miniHp * 2.6 * traitHpMult)
             : isMini
               ? Math.round(miniHp * traitHpMult)
-              : Math.round(4600000 * Math.pow(6.0, u) * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
+              : Math.round(5300000 * Math.pow(4.6, uC) * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
         dmg = isBoss
-          ? Math.round(18500 * Math.pow(2.35, u))
+          ? Math.round(20350 * Math.pow(2.35, u))
           : isNemesis
             ? Math.round(miniDmg * 1.60)
             : isMini
               ? miniDmg
-              : Math.round(6600 * Math.pow(2.30, u) * dmgWaveMult);
+              : Math.round(7260 * Math.pow(2.30, u) * dmgWaveMult);
       } else {
-        const miniHp = Math.round(390000000 * Math.pow(4.5, u) * waveMult);
-        const miniDmg = Math.round(27500 * Math.pow(1.85, u) * dmgWaveMult);
+        const miniHp = Math.round(385000000 * Math.pow(4.0, uC) * waveMult);
+        const miniDmg = Math.round(30250 * Math.pow(1.85, u) * dmgWaveMult);
         hp = isBoss
-          ? Math.round(2600000000 * Math.pow(4.5, u) * endlessBossMult * traitHpMult)
+          ? Math.round(2530000000 * Math.pow(4.1, uC) * endlessBossMult * traitHpMult)
           : isNemesis
             ? Math.round(miniHp * 2.6 * traitHpMult)
             : isMini
               ? Math.round(miniHp * traitHpMult)
-              : Math.round(42000000 * Math.pow(4.5, u) * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
+              : Math.round(38500000 * Math.pow(3.7, uC) * waveMult * traitHpMult * (0.9 + Math.random() * 0.22));
         dmg = isBoss
-          ? Math.round(47500 * Math.pow(1.88, u))
+          ? Math.round(52250 * Math.pow(1.88, u))
           : isNemesis
             ? Math.round(miniDmg * 1.60)
             : isMini
               ? miniDmg
-              : Math.round(17000 * Math.pow(1.85, u) * dmgWaveMult);
+              : Math.round(18700 * Math.pow(1.85, u) * dmgWaveMult);
       }
     } else if (stg.id <= 6 && !isTr) {
       const arc = Math.sin((sIdx / 19) * Math.PI);
@@ -11823,6 +11925,7 @@
               </div>
             </div>
             <p class="lvl-card-desc text-xs text-[#cbd5e1] mt-1.5">${sk.desc}</p>
+            ${renderSkillScalingRow(sk, p)}
             ${showDelta ? `<div class="lvl-card-delta mt-1.5 rounded bg-[#0f1622] border border-[#475569] px-2 py-1 text-[11px] text-[#93c5fd]">${deltaTxt}</div>` : ''}
             ${transmuteHintHtml}
           </div>
@@ -12015,8 +12118,9 @@
           <div class="font-black text-lg sm:text-xl text-[#fde047]">金丹大道・${s.name}結丹修士</div>
           ${renderReqTokenSealBar(3)}
           <div class="bg-[#121822] border border-[#b5924c] rounded-lg p-2.5 sm:p-3 text-left text-xs space-y-1">
-            <div class="font-black text-[#fde047] flex items-center gap-1.5 flex-wrap"><span>解鎖結丹神通：${sk2.icon} ${sk2.name}</span>${renderSkillDmgBadge(sk2, false)}</div>
+            <div class="font-black text-[#fde047] flex items-center gap-1.5 flex-wrap"><span>解鎖結丹神通：${sk2.icon} ${sk2.name}</span>${renderSkillScopeBadge(sk2, false)}${renderSkillDmgBadge(sk2, false)}</div>
             <div class="text-[#cbd5e1]">${sk2.desc}</div>
+            ${renderSkillScalingRow(sk2)}
             <div class="pt-1.5 mt-1.5 border-t border-[#475569] text-[#fef08a]"><b>🌟 位階專屬特效【${REALMS[3].perkName}】：</b>${REALMS[3].perkDesc}</div>
           </div>
           <button id="btnConfirmBt" class="xian-btn xian-btn-gold w-full py-2.5 sm:py-3 text-sm">碎虛成丹・晉升結丹期！</button>
@@ -12032,8 +12136,9 @@
         <div class="space-y-2 sm:space-y-3">
           ${renderReqTokenSealBar(4)}
           <div class="bg-[#1e1529] border-2 border-[#a855f7] rounded-xl p-2.5 sm:p-3.5 text-center space-y-1">
-            <div class="font-black text-base sm:text-xl text-[#fde047] flex items-center justify-center gap-1.5 flex-wrap"><span>${sk3.icon} 元嬰神通：${sk3.name}</span>${renderSkillDmgBadge(sk3, false)}</div>
+            <div class="font-black text-base sm:text-xl text-[#fde047] flex items-center justify-center gap-1.5 flex-wrap"><span>${sk3.icon} 元嬰神通：${sk3.name}</span>${renderSkillScopeBadge(sk3, false)}${renderSkillDmgBadge(sk3, false)}</div>
             <p class="text-[11px] sm:text-xs text-[#e2e8f0]">${sk3.desc}</p>
+            ${renderSkillScalingRow(sk3)}
             <div class="text-[10.5px] sm:text-xs text-[#fde047] bg-black/30 border border-[#eab308]/50 rounded-lg px-2 py-1"><b>👑 位階特效【${REALMS[4].perkName}】：</b>${REALMS[4].perkDesc}</div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3" id="specRow"></div>
@@ -12057,7 +12162,7 @@
           <div class="font-black text-lg sm:text-xl text-[#f5d0fe]">九彩化神法相・${s.name}化神老祖</div>
           ${renderReqTokenSealBar(5)}
           <div class="bg-[#121822]/90 border border-[#c084fc] rounded-lg p-2.5 sm:p-3 text-left text-xs space-y-1.5">
-            ${sk5 ? `<div class="font-black text-[#fde047] flex items-center gap-1.5 flex-wrap"><span>解鎖化神鎮界絕學：${sk5.icon} ${sk5.name}</span>${renderSkillDmgBadge(sk5, false)}</div><div class="text-[#cbd5e1]">${sk5.desc}</div>` : ''}
+            ${sk5 ? `<div class="font-black text-[#fde047] flex items-center gap-1.5 flex-wrap"><span>解鎖化神鎮界絕學：${sk5.icon} ${sk5.name}</span>${renderSkillScopeBadge(sk5, false)}${renderSkillDmgBadge(sk5, false)}</div><div class="text-[#cbd5e1]">${sk5.desc}</div>${renderSkillScalingRow(sk5)}` : ''}
             <div class="pt-1.5 mt-1 border-t border-[#475569] text-[#5eead4]"><b>🌌 位階特效【${REALMS[5].perkName}】：</b>${REALMS[5].perkDesc}</div>
           </div>
           <button id="btnConfirmBt" class="xian-btn xian-btn-gold w-full py-2.5 sm:py-3 text-sm">破界化神・踏入化神期！🌌</button>
@@ -18850,9 +18955,10 @@
       const isTr = isSkillTransmuted(sid);
       const trMeta = isTr ? ((state.transmutedInfos && state.transmutedInfos[sid]) || getSkillTransmuteMeta(sid)) : null;
       const s = document.createElement('div'); s.className = `hotbar-slot${isTr ? ' transmuted' : ''}`;
+      const scInfo = getSkillScalingInfo(sk, p);
       s.title = isTr
-        ? `🌈【質變覺醒】${trMeta.evoName} Lv.${lv} — ${trMeta.summary}`
-        : `[${dInfo.label}] ${sk.name} Lv.${lv}/${MAX_SKILL_LEVEL} — ${sk.desc}`;
+        ? `🌈【質變覺醒】${trMeta.evoName} Lv.${lv}（${scInfo.prefix}：${scInfo.plain}）— ${trMeta.summary}`
+        : `[${dInfo.label}] ${sk.name} Lv.${lv}/${MAX_SKILL_LEVEL}（${scInfo.prefix}：${scInfo.plain}）— ${sk.desc}`;
       s.style.borderColor = '#eab308';
       s.innerHTML = `<span class="absolute top-0 left-0 font-black px-1 rounded-br leading-none" style="background:${isTr ? '#7e22ce' : dInfo.bg};color:${isTr ? '#fef08a' : dInfo.fg};font-size:8.5px;border-right:1px solid ${isTr ? '#fde047' : dInfo.bd};border-bottom:1px solid ${isTr ? '#fde047' : dInfo.bd}">${isTr ? '🌈' : dInfo.short}</span><span class="text-lg leading-none">${sk.icon}</span><div class="cd-mask absolute inset-x-0 bottom-0 bg-black/55 pointer-events-none" data-skill="${sid}" style="height:0%"></div><span class="absolute bottom-0 right-0 text-[9px] font-mono font-black px-1 ${isTr ? 'bg-[#7e22ce]/95 text-[#fef08a]' : 'bg-black/80 text-[#fde047]'} rounded-tl">${isTr ? '✦7' : `Lv${lv}`}</span>`;
       bar.appendChild(s);
