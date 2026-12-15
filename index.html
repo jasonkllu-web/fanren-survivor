@@ -199,6 +199,27 @@
   .text-\[\#fda4af\]{color:#fda4af}
   .text-\[\#c084fc\]{color:#c084fc}
   .tr-huashen-glow{box-shadow:inset 0 0 14px rgba(244,63,94,0.28),0 0 8px rgba(244,63,94,0.24)}
+  .vault-icon-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+  .bg-\[\#082f49\]{background-color:#082f49}
+  .bg-\[\#082f49\]\/90{background-color:rgba(8,47,73,0.9)}
+  .bg-\[\#2c210a\]{background-color:#2c210a}
+  .bg-\[\#2c210a\]\/90{background-color:rgba(44,33,10,0.9)}
+  .bg-\[\#2b1024\]\/90{background-color:rgba(43,16,36,0.9)}
+  .bg-\[\#0c2419\]{background-color:#0c2419}
+  .bg-\[\#0c2419\]\/90{background-color:rgba(12,36,25,0.9)}
+  .bg-\[\#1b160c\]{background-color:#1b160c}
+  .bg-\[\#6b21a8\]{background-color:#6b21a8}
+  .bg-\[\#0f172a\]{background-color:#0f172a}
+  .bg-black\/82{background-color:rgba(0,0,0,0.82)}
+  .bg-black\/85{background-color:rgba(0,0,0,0.85)}
+  .border-\[\#14b8a6\]{border-color:#14b8a6}
+  .border-\[\#16a34a\]{border-color:#16a34a}
+  .border-\[\#ec4899\]{border-color:#ec4899}
+  .border-\[\#2dd4bf\]\/70{border-color:rgba(45,212,191,0.7)}
+  .border-\[\#eab308\]\/70{border-color:rgba(234,179,8,0.7)}
+  .text-\[\#99f6e4\]{color:#99f6e4}
+  .text-\[\#bbf7d0\]{color:#bbf7d0}
+  .hover\:bg-\[\#1e293b\]:hover{background-color:#1e293b}
   .border-\[\#fca5a5\]{border-color:#fca5a5}
   .border-\[\#fde047\]{border-color:#fde047}
   .border-b{border-bottom-width:1px;border-bottom-style:solid}
@@ -429,8 +450,10 @@
     .sm\:w-\[360px\]{width:360px}
   }
   @media (min-width: 1024px) {
+    .lg\:col-span-4{grid-column:span 4 / span 4}
     .lg\:col-span-5{grid-column:span 5 / span 5}
     .lg\:col-span-7{grid-column:span 7 / span 7}
+    .lg\:col-span-8{grid-column:span 8 / span 8}
     .lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
     .lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
     .lg\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -477,7 +500,7 @@
     #authGateOverlay .xian-window, #titleOverlay .xian-window, #stageOverlay .xian-window, #bagOverlay .xian-window,
     #treasureOverlay .xian-window, #alchemyOverlay .xian-window, #breakthroughOverlay .xian-window,
     #pauseOverlay .xian-window, #saveOverlay .xian-window, #endOverlay .xian-window,
-    #equipConfirmOverlay .xian-window, #coreOverlay .xian-window, #socketPickerOverlay .xian-window, #petOverlay .xian-window, #compareOverlay .xian-window, #eventChoiceOverlay .xian-window, #dailyOverlay .xian-window, #leaderboardOverlay .xian-window {
+    #equipConfirmOverlay .xian-window, #coreOverlay .xian-window, #socketPickerOverlay .xian-window, #petOverlay .xian-window, #compareOverlay .xian-window, #eventChoiceOverlay .xian-window, #dailyOverlay .xian-window, #leaderboardOverlay .xian-window, #vaultOverlay .xian-window, #xutianOverlay .xian-window, #xutianChoiceOverlay .xian-window {
       max-height: 95dvh !important;
     }
     #authGateOverlay .xian-scroll, #titleOverlay .xian-scroll, #bagOverlay .xian-scroll,
@@ -486,9 +509,11 @@
     #equipConfirmOverlay .xian-scroll, #coreOverlay .xian-scroll, #socketPickerOverlay .xian-scroll, #petOverlay .xian-scroll, #compareOverlay .xian-scroll, #eventChoiceOverlay .xian-scroll, #dailyOverlay .xian-scroll, #leaderboardOverlay .xian-scroll {
       overflow: hidden !important; padding: 7px 9px !important;
     }
-    #stageOverlay .xian-scroll {
+    #stageOverlay .xian-scroll, #vaultOverlay .xian-scroll, #xutianOverlay .xian-scroll, #xutianChoiceOverlay .xian-scroll {
       overflow-y: auto !important; -webkit-overflow-scrolling: touch; padding: 7px 9px !important;
     }
+    .vault-icon-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 4px !important; }
+    #townSocialBar { flex-wrap: wrap !important; gap: 4px !important; }
     .backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-\[2px\] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
     #authGateOverlay .xian-scroll > * + *, #titleOverlay .xian-scroll > * + *, #saveOverlay .xian-scroll > * + *, #endOverlay .xian-scroll > * + *,
     #bagOverlay .xian-scroll > * + *, #treasureOverlay .xian-scroll > * + *, #alchemyOverlay .xian-scroll > * + *,
@@ -1092,6 +1117,9 @@
         <button id="btnTownEndless" class="xian-btn px-2.5 py-1 text-[11px] sm:text-xs flex items-center gap-1 border-[#c084fc] text-[#e9d5ff] whitespace-nowrap">
           <span>🗼 無盡塔</span>
         </button>
+        <button id="btnTownXutian" class="xian-btn px-2.5 py-1 text-[11px] sm:text-xs flex items-center gap-1 whitespace-nowrap" style="border-color:#2dd4bf;color:#99f6e4;">
+          <span>🏯 虛天殿</span>
+        </button>
       </div>
 
       <div id="combatTopBanner" class="hidden flex flex-col items-center w-full">
@@ -1315,6 +1343,7 @@
       <div class="font-brush font-black text-sm sm:text-base whitespace-nowrap">🎒<span class="hud-desktop-only"> 儲物袋與鑑定</span></div>
       <div class="flex items-center gap-1 sm:gap-2 shrink-0">
         <button id="btnAutoEquip" class="xian-btn xian-btn-jade px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] whitespace-nowrap" title="一鍵穿上最高品階（同階比最高素質）裝備">⚡<span class="hud-desktop-only"> 一鍵</span>穿裝</button>
+        <button id="btnBagOpenVault" class="xian-btn px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] whitespace-nowrap" style="border-color:#a855f7;color:#e9d5ff;" title="仙府靈倉（可存放 2,000 件裝備，依部位分類）">🏛️<span class="hud-desktop-only"> 倉庫</span><span id="bagVaultBadge" class="font-mono text-[9.5px] text-[#fde047] ml-0.5">0</span></button>
         <button id="btnBagOpenCores" class="xian-btn px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] border-[#38bdf8] text-[#bae6fd] whitespace-nowrap" title="魔核煉化">💠<span class="hud-desktop-only"> 魔核煉化</span></button>
         <span class="font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#fb923c] text-[#fdba74] px-1.5 sm:px-2 py-0.5 rounded whitespace-nowrap" title="天外隕鐵（強化裝備，最高 +8）">☄️<span id="bagIronVal">0</span></span>
         <span class="font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#5eead4]/50 text-[#5eead4] px-1.5 sm:px-2 py-0.5 rounded whitespace-nowrap">💎<span id="bagStonesVal">0</span></span>
@@ -1395,7 +1424,8 @@
             <span class="h-4 w-px bg-[#475569]"></span>
             <button id="btnSellJunk" class="xian-btn xian-btn-crimson px-1.5 sm:px-2 py-1 text-[10.5px] sm:text-xs">💰 售白/藍</button>
             <button id="btnSellRare" class="xian-btn xian-btn-crimson px-1.5 sm:px-2 py-1 text-[10.5px] sm:text-xs" style="border-color:#eab308;color:#fef08a;" title="一鍵販賣儲物袋中所有黃裝（自動保護已強化與已鑲魔核裝備）">🟡 售黃裝</button>
-            <button id="btnSellUnusable" class="xian-btn xian-btn-crimson px-1.5 sm:px-2 py-1 text-[10.5px] sm:text-xs" title="一鍵販賣儲物袋中已鑑定但目前無法穿戴的裝備（自動保護未鑑定、已強化與已鑲魔核裝備）">🚫 售不能穿</button>
+            <button id="btnSellLegend" class="xian-btn xian-btn-crimson px-1.5 sm:px-2 py-1 text-[10.5px] sm:text-xs" style="border-color:#f97316;color:#fed7aa;" title="一鍵販賣儲物袋中所有普通暗金（通用暗金／真＊暗金；自動保護上古＊暗金、綠套、已強化與已鑲魔核裝備）">🟠 售暗金</button>
+            <button id="btnSellUnusable" class="xian-btn xian-btn-crimson px-1.5 sm:px-2 py-1 text-[10.5px] sm:text-xs" title="一鍵販賣儲物袋中已鑑定但目前無法穿戴的裝備（自動保護未鑑定、上古裝、已強化與已鑲魔核裝備）">🚫 售不能穿</button>
           </div>
         </div>
         <div id="bagGrid" class="bag-icon-grid"></div>
@@ -1642,6 +1672,89 @@
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ==================== 2000-SLOT IMMORTAL VAULT MODAL (仙府靈倉) ==================== -->
+<div id="vaultOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
+  <div class="xian-window w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh]" style="border-color:#a855f7;">
+    <div class="xian-header px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2" style="background:linear-gradient(90deg,#1e1b4b 0%,#4c1d95 50%,#1e1b4b 100%);border-color:#c084fc;">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span class="font-brush font-black text-sm sm:text-base text-[#fef3c7] whitespace-nowrap">🏛️ 仙府靈倉</span>
+        <span id="vaultCountPill" class="font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#c084fc] text-[#fde047] px-1.5 py-0.5 rounded whitespace-nowrap">0 / 2,000</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnVaultGotoBag" class="xian-btn xian-btn-jade px-2 py-1 text-[10.5px] sm:text-xs whitespace-nowrap">🎒 儲物袋</button>
+        <button id="btnCloseVault" class="xian-btn px-2 sm:px-2.5 py-1 text-xs">✕</button>
+      </div>
+    </div>
+    <div class="p-2.5 sm:p-4 xian-scroll space-y-2">
+      <!-- Mobile 2-Tab Switcher (Clean Single-Hand View!) -->
+      <div id="vaultMobTabs" class="mob-only-bar mob-grid-2 gap-1">
+        <button data-vtab="grid" class="mob-tab-btn active">🏛️ 倉內裝備</button>
+        <button data-vtab="inspect" class="mob-tab-btn">🔍 裝備詳情</button>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5">
+        <!-- Vault Grid & Categorized Filters -->
+        <div id="vaultGridSection" class="lg:col-span-8 min-w-0 space-y-2">
+          <!-- Batch Deposit Shortcuts (From Bag -> Vault) -->
+          <div class="flex flex-wrap items-center justify-between gap-1.5 bg-[#141c28] border border-[#6b21a8]/70 rounded-lg px-2 py-1.5 text-[10.5px] sm:text-xs">
+            <span class="font-bold text-[#d8b4fe]">📦 快速存倉（儲物袋 <b id="vaultBagCntTag" class="font-mono text-[#5eead4]">0</b> 件）：</span>
+            <div class="flex items-center gap-1 flex-wrap">
+              <button id="btnVaultDepHigh" class="xian-btn xian-btn-gold px-2 py-0.5 text-[10px] sm:text-[11px] whitespace-nowrap" title="將儲物袋中所有已鑑定暗金／綠套／上古裝備一鍵存入靈倉">📦 存暗金/套裝/上古</button>
+              <button id="btnVaultDepAll" class="xian-btn px-2 py-0.5 text-[10px] sm:text-[11px] whitespace-nowrap" title="將儲物袋內全部裝備一鍵存入靈倉">📦 全部存倉</button>
+            </div>
+          </div>
+          <!-- Equipment Slot Type Tabs (兵器/法袍/道冠/法靴/玉帶/靈戒/玉佩) -->
+          <div class="bg-[#141c28] border border-[#475569] rounded-lg p-1.5 space-y-1.5">
+            <div id="vaultSlotFilterBar" class="flex items-center gap-1 flex-wrap"></div>
+            <div id="vaultRarFilterBar" class="flex items-center gap-1 flex-wrap border-t border-white/10 pt-1"></div>
+          </div>
+          <div id="vaultGrid" class="vault-icon-grid"></div>
+          <div id="vaultPager" class="flex items-center justify-between gap-2 pt-0.5"></div>
+        </div>
+        <!-- Vault Item Inspector -->
+        <div id="vaultInspectorSection" class="lg:col-span-4 min-w-0 flex flex-col">
+          <div id="vaultInspectorBox" class="min-w-0 bg-[#141c28] border-2 border-[#8a703e] rounded-xl p-2.5 flex-1 flex flex-col justify-between min-h-[180px]">
+            <div class="text-xs text-[#94a3b8] text-center my-auto">點擊靈倉內裝備查看詳情、取出或直接穿戴</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== XUTIAN HALL 9-FLOOR DUNGEON & TREASURY MODAL (虛天殿) ==================== -->
+<div id="xutianOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
+  <div class="xian-window w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]" style="border-color:#14b8a6;">
+    <div class="xian-header px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2" style="background:linear-gradient(90deg,#082f49 0%,#0f766e 50%,#1e1b4b 100%);border-color:#2dd4bf;">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span class="font-brush font-black text-sm sm:text-base text-[#fef3c7] whitespace-nowrap">🏯 虛天殿・九層奪寶</span>
+        <span id="xutianBestBadge" class="font-mono font-black text-[10px] sm:text-xs bg-black/40 border border-[#2dd4bf] text-[#5eead4] px-1.5 py-0.5 rounded whitespace-nowrap">最高 0/9 層</span>
+      </div>
+      <button id="btnCloseXutian" class="xian-btn px-2 sm:px-2.5 py-1 text-xs shrink-0">✕</button>
+    </div>
+    <div class="p-2.5 sm:p-4 xian-scroll space-y-2.5">
+      <!-- Resource Bar -->
+      <div id="xutianResStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10.5px] sm:text-xs"></div>
+      <!-- 2-Tab Switcher (Dungeon / Treasury) -->
+      <div id="xutianTabBar" class="grid grid-cols-2 gap-1.5">
+        <button data-xtab="dungeon" class="xian-btn xian-btn-jade py-1.5 text-xs font-black">⚔️ 九層奪寶</button>
+        <button data-xtab="treasury" class="xian-btn py-1.5 text-xs font-black">🏛️ 虛天寶庫・補天丹</button>
+      </div>
+      <div id="xutianBody" class="space-y-2.5"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== XUTIAN BETWEEN-FLOOR EXTRACT / CONTRACT CHOICE MODAL ==================== -->
+<div id="xutianChoiceOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/85 backdrop-blur-sm">
+  <div class="xian-window w-full max-w-2xl overflow-hidden flex flex-col max-h-[92vh]" style="border-color:#f59e0b;">
+    <div class="xian-header-gold px-4 py-2.5 text-center">
+      <div id="xtChoiceTitle" class="font-brush font-black text-base sm:text-lg">🏯 虛天抉擇・第 1 層突破！</div>
+      <div id="xtChoiceSub" class="text-[11px] opacity-95 mt-0.5">選擇攜寶安全撤離，或簽下虛天契約再押下一層！</div>
+    </div>
+    <div id="xtChoiceBody" class="p-3 sm:p-4 xian-scroll space-y-2.5"></div>
   </div>
 </div>
 
@@ -2899,6 +3012,7 @@
   // 4. DIABLO-STYLE RANDOM LOOT, IDENTIFICATION & SECT SET SYSTEM!
   // =========================================================================
   const MAX_BAG_SLOTS = 500;
+  const MAX_VAULT_SLOTS = 2000;
   const MAX_ITEM_LEVEL = 210;
   const BASE_MAX_ENHANCE_LV = 5;
   const SHURA_MAX_ENHANCE_LV = 8;
@@ -3067,6 +3181,53 @@
   };
   const ENDLESS_REQ_REALM_TIER = 3; // 結丹期解鎖無盡鎮魔塔
   const ENDLESS_DIFF_MULT = 1.2;    // 無盡鎮魔塔全體妖獸與首領難度較普通關卡提升 1.2 倍
+  // =========================================================================
+  // 🏯 虛天殿・九層奪寶（結丹期解鎖・全9層難度+20%・6天隨機法寶・2個月補天丹！）
+  // =========================================================================
+  const XUTIAN_REQ_REALM_TIER = 3;  // 結丹期（Lv.60）解鎖
+  const XUTIAN_FREE_DAILY = 1;      // 每日免費 1 場
+  const XUTIAN_EXTRA_COSTS = [80000, 180000]; // 第 2 場 8萬💎 / 第 3 場 18萬💎（每日上限 3 場）
+  const XUTIAN_MAX_DAILY = XUTIAN_FREE_DAILY + XUTIAN_EXTRA_COSTS.length;
+  const XUTIAN_DIFF_MULT = 1.20;    // 全 9 層較對應基準關卡再加強 +20%！
+  const BUTIAN_PILL_MAX = 30;       // 化神圓滿總上限 30 顆（約 2 個月吃滿！）
+  const BUTIAN_PILL_CAPS = { 0: 0, 1: 0, 2: 0, 3: 10, 4: 20, 5: 30 };
+  const XUTIAN_EXCHANGE_COSTS = { treasure: 30, pill: 25, tickets2: 3 };
+  const XUTIAN_FLOORS = [
+    { floor:1, zone:'外殿・靈霧階',   bossName:'虛天靈霧古獸',   diff:'normal', stageId:14, affixCnt:0, shards:4,  tixP:0.06, essP:0.03, pillP:0.000, bench:'普通 S14 × 1.2' },
+    { floor:2, zone:'外殿・冰火道',   bossName:'冰火雙煞魔將',   diff:'normal', stageId:17, affixCnt:0, shards:6,  tixP:0.10, essP:0.05, pillP:0.000, bench:'普通 S17 × 1.2' },
+    { floor:3, zone:'外殿・鬼霧橋',   bossName:'玄骨殘魂妖王',   diff:'normal', stageId:20, affixCnt:0, shards:8,  tixP:0.16, essP:0.08, pillP:0.006, bench:'普通 S20 × 1.2' },
+    { floor:4, zone:'中殿・古傀廊',   bossName:'上古金剛魔傀',   diff:'mojie',  stageId:3,  affixCnt:1, shards:9,  tixP:0.18, essP:0.10, pillP:0.010, bench:'魔劫 S3 × 1.2'  },
+    { floor:5, zone:'中殿・血煞壇',   bossName:'血玉蜘蛛古魔',   diff:'mojie',  stageId:9,  affixCnt:1, shards:11, tixP:0.22, essP:0.12, pillP:0.014, bench:'魔劫 S9 × 1.2'  },
+    { floor:6, zone:'中殿・極陰陣',   bossName:'天都屍王魔尊',   diff:'mojie',  stageId:16, affixCnt:1, shards:13, tixP:0.30, essP:0.16, pillP:0.020, bench:'魔劫 S16 × 1.2' },
+    { floor:7, zone:'內殿・玄冰梯',   bossName:'乾藍冰焰古魔',   diff:'shura',  stageId:2,  affixCnt:2, shards:14, tixP:0.34, essP:0.20, pillP:0.025, bench:'修羅 S2 × 1.2'  },
+    { floor:8, zone:'內殿・蠻胡臺',   bossName:'蠻胡托天魔影',   diff:'shura',  stageId:8,  affixCnt:2, shards:16, tixP:0.44, essP:0.28, pillP:0.035, bench:'修羅 S8 × 1.2'  },
+    { floor:9, zone:'頂層・虛天寶鼎', bossName:'虛天古魔・鼎靈', diff:'shura',  stageId:15, affixCnt:2, shards:22, tixP:0.70, essP:0.65, pillP:0.060, bench:'修羅 S15 × 1.2' },
+  ];
+  const XUTIAN_CONTRACTS = [
+    { id:'steady', icon:'🌿', name:'穩健破陣', color:'#4ade80', border:'#16a34a', hpMult:1.10, dmgMult:1.00, extraAffix:0, shardMult:1.00, rareMult:1.00, desc:'下層怪物血量 +10% · 獎勵維持 1.0×（穩定推進）' },
+    { id:'blood',  icon:'🔥', name:'血煞魔約', color:'#fb923c', border:'#ea580c', hpMult:1.28, dmgMult:1.18, extraAffix:0, shardMult:1.35, rareMult:1.25, desc:'下層怪物血 +28%／傷 +18% · 碎片 +35%、稀有機緣 ×1.25' },
+    { id:'abyss',  icon:'☠️', name:'逆天奪鼎', color:'#fb7185', border:'#e11d48', hpMult:1.55, dmgMult:1.32, extraAffix:1, shardMult:1.75, rareMult:1.55, desc:'下層怪物血 +55%／傷 +32%（守關加詞綴）· 碎片 +75%、稀有機緣 ×1.55！' },
+  ];
+  function getButianCap(ch = null) {
+    const t = (ch && ch.realmTier != null) ? ch.realmTier : ((saveData && saveData.char && saveData.char.realmTier) || 0);
+    return BUTIAN_PILL_CAPS[Math.max(0, Math.min(5, t))] || 0;
+  }
+  function getButianBonuses(sd = null) {
+    const d = sd || saveData;
+    const eaten = Math.max(0, Math.min(BUTIAN_PILL_MAX, Math.round(Number(d && d.butianEaten) || 0)));
+    return { eaten, finalDmgPct: eaten * 0.015, hpPct: eaten * 0.02, armorPct: eaten * 0.01 };
+  }
+  function getXutianDailyStatus() {
+    const today = getTodayDateKey();
+    if (!saveData.xutianDaily || saveData.xutianDaily.date !== today) {
+      saveData.xutianDaily = { date: today, used: 0 };
+    }
+    const used = Math.max(0, Math.min(XUTIAN_MAX_DAILY, Math.round(Number(saveData.xutianDaily.used) || 0)));
+    const rem = Math.max(0, XUTIAN_MAX_DAILY - used);
+    const isFree = used < XUTIAN_FREE_DAILY;
+    const nextCost = isFree ? 0 : (XUTIAN_EXTRA_COSTS[used - XUTIAN_FREE_DAILY] || 0);
+    return { used, max: XUTIAN_MAX_DAILY, rem, isFree, nextCost };
+  }
   const STAGE_DIFFICULTIES = {
     normal: { id:'normal', name:'普通', badge:'🌿 普通', short:'', color:'#5eead4', border:'#0f766e', bg:'#0c2420', mainMult:1.0, rareMult:1.0, qualBonus:0,    expMult:1.0, stoneMult:1.0, nemChance:0.30, affixCnt:0, enragePct:0.25 },
     mojie:  { id:'mojie',  name:'魔劫', badge:'🔥 魔劫', short:'🔥魔劫', color:'#fb923c', border:'#ea580c', bg:'#2d1208', mainMult:1.6, rareMult:1.5, qualBonus:0.45, expMult:1.8, stoneMult:1.8, nemChance:0.55, affixCnt:1, enragePct:0.25 },
@@ -4871,8 +5032,47 @@
     });
     it.shuraDrop = !!it.shuraDrop;
     it.ancientSet = !!it.ancientSet;
+    it.pre30 = !!it.pre30;
+    it.identified = it.identified !== false;
+    it.baseStats = (it.baseStats && typeof it.baseStats === 'object') ? it.baseStats : {};
+    it.affixes = Array.isArray(it.affixes) ? it.affixes : [];
     it.enhance = Math.max(0, Math.min(MAX_ENHANCE_LV, Math.round(Number(it.enhance) || 0)));
     return it;
+  }
+  function compactItemForSave(it) {
+    if (!it || typeof it !== 'object') return it;
+    const o = {
+      uid: it.uid, slot: it.slot, rarity: it.rarity, ilvl: it.ilvl, name: it.name, icon: it.icon,
+      identified: !!it.identified, baseStats: it.baseStats || {}, affixes: it.affixes || [],
+    };
+    if (it.sectReq) o.sectReq = it.sectReq;
+    if (it.setId) o.setId = it.setId;
+    if (it.ancientSet) o.ancientSet = true;
+    if (it.ancientId) o.ancientId = it.ancientId;
+    if (it.pre30) o.pre30 = true;
+    if (it.pre30Kind) o.pre30Kind = it.pre30Kind;
+    if (it.pre30Tag) o.pre30Tag = it.pre30Tag;
+    if (it.legTag) o.legTag = it.legTag;
+    if (it.legPower) o.legPower = it.legPower;
+    if (it.sockets > 0) {
+      o.sockets = it.sockets;
+      if (Array.isArray(it.socketed) && it.socketed.some(Boolean)) o.socketed = it.socketed;
+    }
+    if (it.shuraDrop) o.shuraDrop = true;
+    if (it.enhance > 0) o.enhance = it.enhance;
+    return o;
+  }
+  function serializeSaveData(sd) {
+    if (!sd || typeof sd !== 'object') return '{}';
+    const eq = {};
+    for (const [k, v] of Object.entries(sd.equipped || {})) eq[k] = v ? compactItemForSave(v) : null;
+    const slim = {
+      ...sd,
+      equipped: eq,
+      bag: Array.isArray(sd.bag) ? sd.bag.map(compactItemForSave) : [],
+      vault: Array.isArray(sd.vault) ? sd.vault.map(compactItemForSave) : [],
+    };
+    return JSON.stringify(slim);
   }
 
   // =========================================================================
@@ -5462,6 +5662,12 @@
       alchemy: {},
       equipped: { weapon: null, armor: null, helm: null, boots: null, belt: null, ring: null, ring2: null, amulet: null },
       bag: [],
+      vault: [],              // 🏛️ 仙府靈倉（最高 2,000 件，依裝備部位分類）
+      xutianEssence: 0,       // ✨ 虛天精魄（30 枚隨機開出 1 件未持有法寶）
+      butianPills: 0,         // 💊 補天丹庫存
+      butianEaten: 0,         // 💊 已服用補天丹（結丹10/元嬰20/化神30）
+      xutianDaily: { date: getTodayDateKey(), used: 0 },
+      bestXutianFloor: 0,     // 🏯 虛天殿最高通關層數（0..9）
       cores: {},              // { [coreId]: [t1Qty, t2Qty, t3Qty] }
       coreCodex: {},          // 永久解鎖魔核種類圖鑑 { [coreId]: true }
       petTickets: 0,          // 靈寵召靈券
@@ -5497,6 +5703,7 @@
     const normEq = { ...def.equipped, ...(p.equipped || {}) };
     for (const sl of EQUIP_SLOTS) if (normEq[sl.id]) normEq[sl.id] = normalizeItemSockets(normEq[sl.id]);
     const normBag = Array.isArray(p.bag) ? p.bag.slice(0, MAX_BAG_SLOTS).map(it => normalizeItemSockets(it)) : [];
+    const normVault = Array.isArray(p.vault) ? p.vault.slice(0, MAX_VAULT_SLOTS).map(it => normalizeItemSockets(it)) : [];
     const normCores = {};
     if (p.cores && typeof p.cores === 'object') {
       for (const [cid, arr] of Object.entries(p.cores)) {
@@ -5582,6 +5789,8 @@
       day: Math.max(0, Math.min(7, Math.round(Number(rawCk.day) || 0))),
       lastDate: typeof rawCk.lastDate === 'string' ? rawCk.lastDate : '',
     };
+    const rawXtD = (p.xutianDaily && typeof p.xutianDaily === 'object' && p.xutianDaily.date === todayKey) ? p.xutianDaily : null;
+    const normXutianDaily = { date: todayKey, used: rawXtD ? Math.max(0, Math.min(XUTIAN_MAX_DAILY, Math.round(Number(rawXtD.used) || 0))) : 0 };
     return {
       resetEpoch: SAVE_EPOCH,
       stones: Math.max(0, Math.round(Number(p.stones) || 0)),
@@ -5590,6 +5799,7 @@
       unlockedStageShura: Math.max(1, Math.min(STAGES.length, Math.round(Number(p.unlockedStageShura) || 1))),
       selectedDifficulty: ['normal','mojie','shura'].includes(p.selectedDifficulty) ? p.selectedDifficulty : 'normal',
       bestEndlessWave: Math.max(0, Math.round(Number(p.bestEndlessWave) || 0)),
+      bestXutianFloor: Math.max(0, Math.min(9, Math.round(Number(p.bestXutianFloor) || 0))),
       clearedStages: Array.isArray(p.clearedStages) ? [...new Set(p.clearedStages.map(Number).filter(n => Number.isFinite(n) && n >= 1 && n <= STAGES.length))] : [],
       clearedStagesMojie: Array.isArray(p.clearedStagesMojie) ? [...new Set(p.clearedStagesMojie.map(Number).filter(n => Number.isFinite(n) && n >= 1 && n <= STAGES.length))] : [],
       clearedStagesShura: Array.isArray(p.clearedStagesShura) ? [...new Set(p.clearedStagesShura.map(Number).filter(n => Number.isFinite(n) && n >= 1 && n <= STAGES.length))] : [],
@@ -5598,6 +5808,11 @@
       alchemy: normAlchemy,
       equipped: normEq,
       bag: normBag,
+      vault: normVault,
+      xutianEssence: Math.max(0, Math.round(Number(p.xutianEssence) || 0)),
+      butianPills: Math.max(0, Math.round(Number(p.butianPills) || 0)),
+      butianEaten: Math.max(0, Math.min(BUTIAN_PILL_MAX, Math.round(Number(p.butianEaten) || 0))),
+      xutianDaily: normXutianDaily,
       cores: normCores,
       coreCodex: normCoreCodex,
       petTickets: Math.max(0, Math.round(Number(p.petTickets) || 0)),
@@ -5967,7 +6182,7 @@
         lastSavedAt: Number(saveData.lastSavedAt) || Date.now(),
         resetEpoch: SAVE_EPOCH,
         schemaVersion: 3,
-        saveJson: JSON.stringify(saveData),
+        saveJson: serializeSaveData(saveData),
         updatedAt: srvTs,
       };
       // Full overwrite (no merge) so stale pre-1.0 fields can never co-exist with 1.0+ saves!
@@ -6189,7 +6404,7 @@
   let lastSaveResult = { ok: false, lsOk: false, winOk: false, idbOk: false };
   function writeLocalCacheOnly() {
     if (!saveData.lastSavedAt) saveData.lastSavedAt = Date.now();
-    const jsonStr = JSON.stringify(saveData);
+    const jsonStr = serializeSaveData(saveData);
     const sk = getActiveStorageKey(), wp = getActiveWinPrefix();
     let lsOk = false, winOk = false;
     try {
@@ -10301,6 +10516,11 @@
     gSum.hpPct += codexB.hpPct;
     gSum.dropPct += codexB.dropPct;
     gSum.stonePct += codexB.stonePct;
+    // 💊 虛天殿【補天丹】永久加成（每顆：獨立終傷 +1.5%、最大氣血 +2.0%、總防禦 +1.0%！）
+    const btB = getButianBonuses(saveData);
+    gSum.hpPct += btB.hpPct;
+    p.butianFinalMult = 1 + btB.finalDmgPct;
+    p.butianArmorPct = btB.armorPct;
 
     // 👑 上古＊暗金 (Ancient Legendaries) Static Stats (max 2 unique equipped)
     for (const ancId of ancients) {
@@ -10434,7 +10654,7 @@
     p.cdr = Math.min(evCdr > 0 ? 0.72 : 0.58, cdr + evCdr);
 
     p.dodge = Math.min(0.38, 0.02 + gSum.dodge + pSum.dodge * 0.8 + set2Dodge + tm.dodge + tA * 0.03 + (p.sectId === 'ghost' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.12 : 0));
-    p.armor = Math.round((1 + p.level * 0.25 + pSum.armor * 0.75 + gSum.armor + set2Armor + tm.armor + aBo) * (p.sectId === 'artifact' ? 1.25 : 1) * (1 + (tm.armorPct || 0)));
+    p.armor = Math.round((1 + p.level * 0.25 + pSum.armor * 0.75 + gSum.armor + set2Armor + tm.armor + aBo) * (p.sectId === 'artifact' ? 1.25 : 1) * (1 + (tm.armorPct || 0) + (p.butianArmorPct || 0)));
     p.regen = Math.max(1, Math.round(1 + p.level * 0.08 + pSum.regen * 0.60 + gSum.regen + tm.regen + p.maxHp * (gSum.regenPct + tm.regenPct) + tBo));
     p.aoeMult = Math.min(2.35, 1 + gSum.aoePct + pSum.aoePct + set2Aoe + tm.aoePct + tQ * 0.04 + (p.sectId === 'blade' ? 0.22 : p.sectId === 'artifact' ? 0.20 : 0) + (p.specId === 'bl_crit' || p.specId === 'ta_array' ? 0.35 : (p.specId === 'gh_toxic' ? 0.22 : 0)));
     p.dmgReduce = Math.min(0.42, pSum.dmgReduce * 0.75 + gSum.dmgReduce + tm.dmgReduce * 0.8 + tBo * 0.01 + (p.specId === 'bl_vamp' ? 0.10 : 0));
@@ -10448,13 +10668,14 @@
     p.dashMaxCd = Number(((legPowers.has('leg_dash') ? 1.80 : 2.5) * ancDashMult * ((p.realmTier || 0) >= 2 ? 0.85 : 1) * Math.max(0.45, 1 - totalDashCdr)).toFixed(2));
   }
 
-  function createCombatState(stageId, trialObj = null, isEndless = false, difficulty = 'normal', endlessStartWave = 1) {
+  function createCombatState(stageId, trialObj = null, isEndless = false, difficulty = 'normal', endlessStartWave = 1, isXutian = false) {
     const startW = isEndless ? Math.max(1, Math.round(endlessStartWave || 1)) : 1;
-    const stage = isEndless ? getEndlessStageForWave(startW) : (trialObj ? trialObj : (STAGES[stageId - 1] || STAGES[0])), ch = saveData.char;
-    const diff = (!trialObj && !isEndless && STAGE_DIFFICULTIES[difficulty]) ? difficulty : 'normal';
+    const xtFl0 = isXutian ? XUTIAN_FLOORS[0] : null;
+    const stage = isXutian ? (STAGES[xtFl0.stageId - 1] || STAGES[13]) : isEndless ? getEndlessStageForWave(startW) : (trialObj ? trialObj : (STAGES[stageId - 1] || STAGES[0])), ch = saveData.char;
+    const diff = isXutian ? xtFl0.diff : ((!trialObj && !isEndless && STAGE_DIFFICULTIES[difficulty]) ? difficulty : 'normal');
     const dCfg = STAGE_DIFFICULTIES[diff] || STAGE_DIFFICULTIES.normal;
-    const maxW = isEndless ? 999999 : (trialObj ? (trialObj.maxWaves || 10) : WAVES_PER_STAGE);
-    const waveDur = isEndless ? 16 : (trialObj ? (trialObj.waveDuration || 18) : WAVE_DURATION);
+    const maxW = isXutian ? XUTIAN_FLOORS.length : isEndless ? 999999 : (trialObj ? (trialObj.maxWaves || 10) : WAVES_PER_STAGE);
+    const waveDur = isXutian ? 15 : isEndless ? 16 : (trialObj ? (trialObj.waveDuration || 18) : WAVE_DURATION);
     const p = {
       x: 0, y: 0, vx: 0, vy: 0, dir: 1, walkPhase: 0,
       // Permanent Cultivation Level (Realms & Spirit Root Stat Points — saved permanently)
@@ -10490,6 +10711,9 @@
     const nemWave2 = Math.min(18, nemWave1 + 4 + Math.floor(Math.random() * 4));
     return {
       stage, difficulty: diff, isTrial: !!trialObj, trial: trialObj || null, isEndless: !!isEndless, endlessStartWave: startW, endlessClearedWave: 0,
+      isXutian: !!isXutian, xutianFloor: 1, xutianClearedFloor: 0, xutianBossSpawned: false, xutianContract: null,
+      xutianLoot: { shards: 0, tickets: 0, essence: 0, pills: 0 }, xutianCommittedLoot: null, xutianLastFloorGain: null,
+      xutianExtracted: false, xutianFinalCommitted: false,
       dailyKillsCommitted: 0, dailyClearCounted: false, tokenAwardedThisRun: null,
       transmutedSkillId: null, transmutedInfo: null, transmutedSkillIds: [], transmutedInfos: {},
       time: 0, kills: 0, stonesEarned: 0, stonesCommitted: 0,
@@ -10497,16 +10721,16 @@
       bossSpawned: false, stageCleared: false, postBossTimer: 0, endOpened: false,
       lootedThisRun: [], autoSoldLowCnt: 0, autoSoldLowStones: 0, treasuresThisRun: [], coresThisRun: [], mountsThisRun: [], ticketsThisRun: 0, dispellPillsThisRun: 0, marrowPillsThisRun: 0, ironThisRun: 0, autoPickNextType: 'active', player: p,
       petUnit: { x: 26, y: 12, dir: 1 },
-      nemesisEnabled: !trialObj && !isEndless && Math.random() < dCfg.nemChance,
+      nemesisEnabled: !trialObj && !isEndless && !isXutian && Math.random() < dCfg.nemChance,
       nemesisWave: nemWave1,
       nemesisSpawned: false,
-      nemesis2Enabled: !trialObj && !isEndless && diff === 'shura' && Math.random() < 0.30,
+      nemesis2Enabled: !trialObj && !isEndless && !isXutian && diff === 'shura' && Math.random() < 0.30,
       nemesisWave2: nemWave2,
       nemesis2Spawned: false,
       enemies: [], projectiles: [], enemyProjs: [], zones: [], effects: [], particles: [], pickups: [], floatTexts: [], summons: [],
       orbitAngle: 0, spawnTimer: 0, hordeCd: 18 + Math.random() * 14, pendingRealms: [], pendingLevelUps: 0, lastPts: 0, shake: 0,
       eventBuffs: { altarAtkPct:0, altarLootPct:0, altarStonePct:0, altarRiskTimer:0, springCdrTimer:0, bountyCritTimer:0, merchantShield:0, mistTimer:0, tideTimer:0 },
-      activeEvent: null, usedEventTypes: [], usedModalEvent: false, eventSchedule: isEndless ? [] : buildEventSchedule(!!trialObj), eventCooldown: 0,
+      activeEvent: null, usedEventTypes: [], usedModalEvent: false, eventSchedule: (isEndless || isXutian) ? [] : buildEventSchedule(!!trialObj), eventCooldown: 0,
     };
   }
 
@@ -10673,8 +10897,8 @@
     if ((p.setGhostCBuffTimer || 0) > 0) dynMult *= (1 + 0.42 * getSet5Amp(p, 'ghost_c'));
     if ((p.setRogueCTimer || 0) > 0) dynMult *= (1 + 0.45 * getSet5Amp(p, 'rogue_c'));
     if (hasSet5(p, 'sword_b') && sk && (skillId === 'dageng_array' || (sk.castCfg && sk.castCfg.arch === 'zone') || skillId === 'huashen_sword_domain')) dynMult *= (1 + 0.55 * getSet5Amp(p, 'sword_b'));
-    // 修羅上古＊綠套（乾坤玉帶）獨立終傷 & 對首領獨立終傷乘區！
-    dynMult *= (p.ancientSetFinalMult || 1.0);
+    // 修羅上古＊綠套（乾坤玉帶）＋ 虛天殿補天丹獨立終傷乘區！
+    dynMult *= (p.ancientSetFinalMult || 1.0) * (p.butianFinalMult || 1.0);
     if (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) dynMult *= (p.ancientSetBossFinalMult || 1.0);
     // 2 件修羅上古＊暗金玉帶獨立終傷特效（玄天乾坤百納帶／太初混沌縛龍帶）
     if (hasAnc(p, 'anc_qiankun_belt') && (p.legShieldHp || 0) > 0) dynMult *= 1.15;
@@ -10987,6 +11211,21 @@
     spawnParticles(e.x, e.y, e.isBoss ? 18 : e.isMiniBoss ? 10 : 4, e.isBoss ? '#fde047' : e.color, { spd: e.isBoss ? 190 : 115, size: e.isBoss ? 4.5 : 3.0, life: 0.45 });
     const greedBonus = ((e.isBoss || e.isMiniBoss || e.isNemesis) && p.legPowers.has('leg_greed')) ? 1.30 : 1.0;
     state.stonesEarned += Math.round(e.stones * p.stoneMult * greedBonus);
+
+    // 🏯 虛天殿純三柱獎池：不混入一般裝備／魔核／隕鐵／法寶直掉，改由鎮層古魔結算靈寵碎片、召靈券、虛天精魄、補天丹！
+    if (state.isXutian) {
+      if (e.isBoss) {
+        state.shake = Math.max(state.shake, 14);
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          state.pickups.push({ kind: 'exp', x: e.x + Math.cos(a) * 28, y: e.y + Math.sin(a) * 28, val: Math.round(e.exp / 6), runVal: Math.round((e.runExp || 200) / 6), tier: 3 });
+        }
+        onXutianFloorBossCleared(e);
+      } else {
+        state.pickups.push({ kind: 'exp', x: e.x, y: e.y, val: e.exp, runVal: e.runExp || 18, tier: e.isMiniBoss ? 2 : 1 });
+      }
+      return;
+    }
 
     const stgId = state.stage ? state.stage.id : 1;
     const diff = state.isEndless ? getEndlessTierInfo(state.wave).diff : (state.difficulty || 'normal');
@@ -12564,10 +12803,13 @@
     const p = state.player;
     const w = state ? (state.wave || 1) : 1;
     const isEnd = !!(state && state.isEndless);
+    const isXt = !!(state && state.isXutian);
+    const xtFl = isXt ? (XUTIAN_FLOORS[(state.xutianFloor || 1) - 1] || XUTIAN_FLOORS[0]) : null;
+    const xtCon = isXt ? state.xutianContract : null;
     const endInfo = isEnd ? getEndlessTierInfo(w) : null;
-    const diff = isEnd ? endInfo.diff : ((state && !state.isTrial && STAGE_DIFFICULTIES[state.difficulty]) ? state.difficulty : 'normal');
+    const diff = isXt ? xtFl.diff : isEnd ? endInfo.diff : ((state && !state.isTrial && STAGE_DIFFICULTIES[state.difficulty]) ? state.difficulty : 'normal');
     const dCfg = STAGE_DIFFICULTIES[diff] || STAGE_DIFFICULTIES.normal;
-    const stg = isEnd ? getEndlessStageForWave(w) : state.stage;
+    const stg = isXt ? (STAGES[xtFl.stageId - 1] || state.stage) : isEnd ? getEndlessStageForWave(w) : state.stage;
     const ang = (spawnOpts && typeof spawnOpts.ang === 'number') ? spawnOpts.ang : (Math.random() * Math.PI * 2);
     const dist = (spawnOpts && typeof spawnOpts.dist === 'number') ? spawnOpts.dist : (Math.max(viewW, viewH) * 0.56 + 75 + Math.random() * 70);
     const mobKey = isMini ? (stg.miniKind || stg.mobs[0]) : pickStageMobKey(stg);
@@ -12580,17 +12822,21 @@
     // Intra-stage wave ramp (20 waves normal; 10 waves pinnacle trials; Endless 結丹起 3-floor/stage + 1.2x + exponential post-24!)
     const waveProg = Math.min(1, Math.max(0, (w - 1) / Math.max(1, maxW - 1)));
     const endSubW = w <= 24 ? ((w - 1) % 3) : 2;
-    const waveMult = isEnd
-      ? (1.00 + endSubW * 0.14)
-      : isTr
-        ? (0.95 + waveProg * 0.75)
-        : (0.78 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.056 + Math.max(0, w - WAVES_PER_STAGE) * 0.11);
-    const dmgWaveMult = isEnd
-      ? (1.00 + endSubW * 0.05)
-      : isTr
-        ? (1.00 + waveProg * 0.28)
-        : (0.92 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.020 + Math.max(0, w - WAVES_PER_STAGE) * 0.05);
-    const endlessBossMult = (!isEnd && w > maxW) ? (1 + (w - maxW) * 0.14) : 1;
+    const waveMult = isXt
+      ? 1.15
+      : isEnd
+        ? (1.00 + endSubW * 0.14)
+        : isTr
+          ? (0.95 + waveProg * 0.75)
+          : (0.78 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.056 + Math.max(0, w - WAVES_PER_STAGE) * 0.11);
+    const dmgWaveMult = isXt
+      ? 1.05
+      : isEnd
+        ? (1.00 + endSubW * 0.05)
+        : isTr
+          ? (1.00 + waveProg * 0.28)
+          : (0.92 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.020 + Math.max(0, w - WAVES_PER_STAGE) * 0.05);
+    const endlessBossMult = (!isEnd && !isXt && w > maxW) ? (1 + (w - maxW) * 0.14) : 1;
     // Calibrated 20-stage x 20-wave difficulty curve + 6 Pinnacle Trial Dungeons:
     // Eliminates post-築基 one-shots by matching realm step-ups (Lv.30 / Lv.60 / Lv.100) to player multi-layer power spikes!
     const isEndgameDiff = (diff === 'mojie' || diff === 'shura');
@@ -12717,6 +12963,13 @@
     // Global Stage Difficulty Rebalance (+16% HP, +14% DMG across ALL stages, trials, 魔劫, 修羅 & 無盡塔!)
     hp = Math.max(1, Math.round(hp * 1.16));
     dmg = Math.max(1, Math.round(dmg * 1.14));
+    // 🏯 虛天殿九層：在對應基準關卡上再加強 +20% (XUTIAN_DIFF_MULT = 1.20) × 當前契約倍率！
+    if (isXt) {
+      const conHp = (xtCon && xtCon.hpMult) ? xtCon.hpMult : 1.0;
+      const conDmg = (xtCon && xtCon.dmgMult) ? xtCon.dmgMult : 1.0;
+      hp = Math.max(1, Math.round(hp * XUTIAN_DIFF_MULT * conHp));
+      dmg = Math.max(1, Math.round(dmg * XUTIAN_DIFF_MULT * conDmg));
+    }
     // Permanent EXP scaled for kill density; 魔劫 & 修羅 anchor to endgame EXP/Stones regardless of stage 1..20!
     const permScale = (diff === 'mojie' || diff === 'shura') ? 0.14 : (stg.id <= 2 ? 0.30 : stg.id <= 5 ? 0.20 : 0.14);
     const effMobExp = diff === 'shura' ? Math.round((7800 + sIdx * 360) * dCfg.expMult)
@@ -12757,8 +13010,9 @@
     const hazardElement = (mobKey.includes('flame') || mobKey.includes('corrupted') || mobKey.includes('magma')) ? 'flame'
       : (mobKey.includes('frost') || mobKey.includes('ice')) ? 'frost' : 'venom';
 
+    const xtAffixCnt = (isXt && isBoss) ? (xtFl.affixCnt + ((xtCon && xtCon.extraAffix) || 0)) : 0;
     const enemy = {
-      name: isBoss ? stg.bossName : isNemesis ? nem.fullName : isMini ? (stg.miniName || `${mDef.name}統領`) : mDef.name,
+      name: (isBoss && isXt) ? xtFl.bossName : isBoss ? stg.bossName : isNemesis ? nem.fullName : isMini ? (stg.miniName || `${mDef.name}統領`) : mDef.name,
       kind: isBoss ? stg.bossKind : isNemesis ? 'nemesis' : mobKey,
       coreId: isBoss ? `boss_${stg.id}` : mobKey,
       bossStyle: isBoss ? (stg.bossStyle || null) : isNemesis ? nem.style : null,
@@ -12782,7 +13036,7 @@
             ? Math.round(mDef.spd * 1.08 * realmSpdMult)
             : Math.round(mDef.spd * (0.94 + Math.random() * 0.12) * realmSpdMult),
       isBoss, isMiniBoss: isMini, isNemesis, enraged: false, bossPattern: 0, miniVolley: 0, castGlow: 0,
-      affixes: ((isBoss || isMini) && dCfg.affixCnt > 0) ? rollMojieAffixes(dCfg.affixCnt) : [],
+      affixes: isXt ? (xtAffixCnt > 0 ? rollMojieAffixes(xtAffixCnt) : []) : (((isBoss || isMini) && dCfg.affixCnt > 0) ? rollMojieAffixes(dCfg.affixCnt) : []),
       affixThunderCd: 3.0, affixFireCd: 1.4, affixVortexCd: 4.5, affixVortexPull: 0,
       seed: Math.random() * 99, hitFlash: 0, stunTimer: 0, freezeTimer: 0, slowTimer: 0, sunderTimer: 0,
       shootTimer: isNemesis ? 1.10 : isMini ? 1.35 : (projCfg ? (0.7 + Math.random() * projCfg.cd) : 2.4),
@@ -14732,6 +14986,19 @@
     if (state.stageCleared) {
       if (state.postBossTimer > 0) state.postBossTimer = Math.max(0, state.postBossTimer - dt);
       if (state.postBossTimer <= 0 && !activeModal && !state.endOpened) { state.endOpened = true; openEndModal(true); return; }
+    } else if (state.isXutian) {
+      if (!state.xutianBossSpawned) {
+        state.waveTimer -= dt;
+        if (state.waveTimer <= 0) {
+          state.xutianBossSpawned = true;
+          const b = spawnEnemy('boss'); sfx.boom(); state.shake = 10;
+          const fl = XUTIAN_FLOORS[(state.xutianFloor || 1) - 1] || XUTIAN_FLOORS[0];
+          const conLbl = state.xutianContract ? ` · ${state.xutianContract.icon}${state.xutianContract.name}` : '';
+          showZoneToast(`🏯 虛天殿第 ${fl.floor} 層・鎮層古魔【${b.name}】降臨！`, `${fl.zone}${conLbl} · 斬殺後抉擇安全撤離或簽約再下一層！`);
+        }
+      } else if (!state.enemies.some(e => e.isBoss && !e.dead) && !activeModal) {
+        onXutianFloorBossCleared();
+      }
     } else if (state.isEndless) {
       const bossAlive = state.enemies.some(e => e.isBoss && !e.dead);
       if (!bossAlive) {
@@ -14841,13 +15108,13 @@
       state.spawnTimer -= dt;
       if (state.spawnTimer <= 0) {
         const prog = Math.min(1, (state.wave - 1) / Math.max(1, maxW - 1));
-        const bossActive = state.wave === maxW;
-        const earlySpace = (!state.isTrial && state.stage.id === 1) ? 1.45 : (!state.isTrial && state.stage.id === 2) ? 1.22 : 1.0;
-        state.spawnTimer = bossActive ? 0.41 : Math.max(0.14, ((0.90 - prog * 0.50) * earlySpace) / 1.95);
-        const batch = bossActive ? 2 : (state.isTrial ? (state.wave <= 3 ? 3 : 4) : (state.stage.id === 1 ? (state.wave <= 10 ? 2 : 3) : (state.wave <= 4 ? 2 : state.wave <= 12 ? 3 : 4)));
+        const bossActive = state.isXutian ? state.xutianBossSpawned : (state.wave === maxW);
+        const earlySpace = (!state.isTrial && !state.isXutian && state.stage.id === 1) ? 1.45 : (!state.isTrial && !state.isXutian && state.stage.id === 2) ? 1.22 : 1.0;
+        state.spawnTimer = bossActive ? 0.45 : Math.max(0.14, ((0.90 - prog * 0.50) * earlySpace) / 1.95);
+        const batch = bossActive ? 2 : (state.isXutian ? 3 : state.isTrial ? (state.wave <= 3 ? 3 : 4) : (state.stage.id === 1 ? (state.wave <= 10 ? 2 : 3) : (state.wave <= 4 ? 2 : state.wave <= 12 ? 3 : 4)));
         for (let i = 0; i < batch; i++) spawnEnemy(false);
       }
-      if (state.wave >= 2 && state.wave < maxW) {
+      if (!state.isXutian && state.wave >= 2 && state.wave < maxW) {
         state.hordeCd = (state.hordeCd == null ? 20 : state.hordeCd) - dt;
         if (state.hordeCd <= 0) {
           if (Math.random() < 0.45 && state.enemies.length < 232) {
@@ -16724,9 +16991,11 @@
   // 15. MODALS: STAGES, DIABLO INVENTORY & IDENTIFICATION, STATS, ALCHEMY
   // =========================================================================
   let selectedBagUid = null, selectedEquipSlot = null, bagFilter = 'all', treasureFilter = 'all';
+  let vaultSlotFilter = 'all', vaultRarFilter = 'all', vaultPage = 0, vaultMobTab = 'grid', selectedVaultUid = null;
+  let xutianTab = 'dungeon';
 
   function closeAllModals(runPending = true) {
-    ['stageOverlay','bagOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','mountOverlay','codexOverlay','compareOverlay','dailyOverlay','leaderboardOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    ['stageOverlay','bagOverlay','vaultOverlay','xutianOverlay','xutianChoiceOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','mountOverlay','codexOverlay','compareOverlay','dailyOverlay','leaderboardOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     pendingDowngradeUid = null;
     pendingDowngradeSlot = null;
     socketPickerCtx = null;
@@ -17646,7 +17915,7 @@
 
   function openBagModal() {
     if (scene !== 'town' && scene !== 'combat') return;
-    if (activeModal === 'pause') document.getElementById('pauseOverlay').classList.add('hidden');
+    closeAllModals(false);
     activeModal = 'bag';
     bagMobTab = 'equipped'; bagMobPage = 0;
     renderBagModal();
@@ -17668,7 +17937,8 @@
     writeSave(); sfx.loot(item.rarity === 'ancient' || item.rarity === 'set' || item.rarity === 'legendary');
     const skTxt = (item.sockets || 0) > 0 ? `（含 ${item.sockets} 魔核孔洞！）` : '';
     showZoneToast(`🔍 鑑定成功！【${item.name}】`, `詞綴已揭露${skTxt}（消耗 ${cost} 靈石）`);
-    renderBagModal(); updateHud(1);
+    if (activeModal === 'vault') renderVaultModal(); else renderBagModal();
+    updateHud(1);
   }
 
   function enhanceItem(item) {
@@ -19554,6 +19824,7 @@
     if (state) syncPlayerToSave();
     document.getElementById('bagStonesVal').textContent = saveData.stones.toLocaleString();
     const biv = document.getElementById('bagIronVal'); if (biv) biv.textContent = (saveData.meteorIron || 0).toLocaleString();
+    const bvb = document.getElementById('bagVaultBadge'); if (bvb) bvb.textContent = (saveData.vault || []).length;
     const btnAutoEq = document.getElementById('btnAutoEquip');
     if (btnAutoEq) {
       const upCnt = findAutoEquipUpgrades(ch).length;
@@ -19708,12 +19979,13 @@
             <div class="flex items-center justify-between gap-1"><div class="flex items-center gap-1.5 min-w-0">${renderItemIconBox(curItem, curCol)}<span class="font-black text-xs sm:text-sm truncate" style="color:${curCol}">❓ 未鑑定・${getItemRarityLabel(curItem)}${slName}</span></div>${mobBackHtml ? `<div class="flex items-center gap-1.5 shrink-0">${mobBackHtml}</div>` : ''}</div>
             <div class="text-[11px] sm:text-xs text-[#fde047] font-bold">${rd.affixMin === rd.affixMax ? `${rd.affixMin} 條固定詞條` : `${rd.affixMin}-${rd.affixMax} 條固定詞條`} · ${isAncientSetItem(curItem) ? '保底 2 滿菱形 · 必帶 2 萬用玄槽 · 👑 上古綠套昇華' : curItem.rarity === 'ancient' ? '1-2 隨機菱形詞條 · 0-2 洞 · 👑 上古＊暗金玄天特效' : `0-2 隨機菱形詞條 · 0-2 洞${curItem.pre30 ? ' · 通用暗金' : curItem.rarity === 'legendary' ? ' · 真＊暗金特效' : curItem.rarity === 'set' ? ' · 3件/5件套裝' : ''}`}</div>
           </div>
-          <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/10">
-            <button id="btnInspId" class="xian-btn xian-btn-gold flex-1 py-1.5 sm:py-2 text-xs">🔍 鑑定 (💎 ${idCost.toLocaleString()})</button>
-            <span class="h-5 w-px bg-[#475569]"></span>
-            <button id="btnInspSell" class="xian-btn xian-btn-crimson px-3 py-1.5 sm:py-2 text-xs shrink-0">💰 售 +${sellVal}💎</button>
+          <div class="flex items-center justify-between gap-1.5 flex-wrap pt-1.5 border-t border-white/10">
+            <button id="btnInspId" class="xian-btn xian-btn-gold flex-1 py-1.5 sm:py-2 text-xs whitespace-nowrap">🔍 鑑定 (💎 ${idCost.toLocaleString()})</button>
+            <button id="btnInspDep" class="xian-btn px-2.5 py-1.5 sm:py-2 text-xs shrink-0 whitespace-nowrap" style="border-color:#a855f7;color:#e9d5ff;" title="存入仙府靈倉">📦 存倉</button>
+            <button id="btnInspSell" class="xian-btn xian-btn-crimson px-2.5 py-1.5 sm:py-2 text-xs shrink-0 whitespace-nowrap">💰 售 +${sellVal}💎</button>
           </div>`;
         insp.querySelector('#btnInspId').onclick = () => identifyItem(curItem);
+        const bDepUnid = insp.querySelector('#btnInspDep'); if (bDepUnid) bDepUnid.onclick = () => depositBagItemToVault(curItem.uid);
         insp.querySelector('#btnInspSell').onclick = () => sellBagItem(curItem.uid);
       } else {
         const chk = canEquipItem(curItem, ch, targetEqSlot), sellVal = getSellValue(curItem);
@@ -19809,8 +20081,8 @@
         const equipActionHtml = fromEquipped
           ? `<div class="flex items-center gap-1.5 flex-1">${sameSlotBagCand ? `<button id="btnInspCmpBag" class="xian-btn xian-btn-gold px-2.5 py-1.5 sm:py-2 text-xs shrink-0">⚖️ 比較儲物袋</button>` : ''}<button id="btnInspUneq" class="xian-btn flex-1 py-1.5 sm:py-2 text-xs">卸下</button></div>`
           : (bothRingsFull
-            ? `<button id="btnInspEqL" class="xian-btn xian-btn-jade flex-1 py-1.5 sm:py-2 text-[11px] sm:text-xs" ${chk.ok ? '' : 'disabled'}>💍 換左戒</button><button id="btnInspEqR" class="xian-btn xian-btn-gold flex-1 py-1.5 sm:py-2 text-[11px] sm:text-xs" ${chk.ok ? '' : 'disabled'}>💍 換右戒</button><button id="btnInspSell" class="xian-btn xian-btn-crimson px-2.5 py-1.5 sm:py-2 text-xs shrink-0">💰 +${sellVal}💎</button>`
-            : `<button id="btnInspEq" class="xian-btn ${isDown ? 'xian-btn-gold' : 'xian-btn-jade'} flex-1 py-1.5 sm:py-2 text-xs" ${chk.ok ? '' : 'disabled'}>${isDown ? '⚠️ 換裝（較低階）' : (curItem.slot === 'ring' ? `💍 穿戴(${targetEqSlot === 'ring2' ? '右戒' : '左戒'})` : '⚔️ 穿戴')}</button><span class="h-5 w-px bg-[#475569]"></span><button id="btnInspSell" class="xian-btn xian-btn-crimson px-3 py-1.5 sm:py-2 text-xs shrink-0">💰 售 +${sellVal}💎</button>`);
+            ? `<button id="btnInspEqL" class="xian-btn xian-btn-jade flex-1 py-1.5 sm:py-2 text-[11px] sm:text-xs whitespace-nowrap" ${chk.ok ? '' : 'disabled'}>💍 換左戒</button><button id="btnInspEqR" class="xian-btn xian-btn-gold flex-1 py-1.5 sm:py-2 text-[11px] sm:text-xs whitespace-nowrap" ${chk.ok ? '' : 'disabled'}>💍 換右戒</button><button id="btnInspDep" class="xian-btn px-2 py-1.5 sm:py-2 text-[11px] sm:text-xs shrink-0 whitespace-nowrap" style="border-color:#a855f7;color:#e9d5ff;" title="存入仙府靈倉">📦 存倉</button><button id="btnInspSell" class="xian-btn xian-btn-crimson px-2 py-1.5 sm:py-2 text-[11px] sm:text-xs shrink-0 whitespace-nowrap">💰 +${sellVal}💎</button>`
+            : `<button id="btnInspEq" class="xian-btn ${isDown ? 'xian-btn-gold' : 'xian-btn-jade'} flex-1 py-1.5 sm:py-2 text-xs whitespace-nowrap" ${chk.ok ? '' : 'disabled'}>${isDown ? '⚠️ 換裝（較低階）' : (curItem.slot === 'ring' ? `💍 穿戴(${targetEqSlot === 'ring2' ? '右戒' : '左戒'})` : '⚔️ 穿戴')}</button><button id="btnInspDep" class="xian-btn px-2.5 py-1.5 sm:py-2 text-xs shrink-0 whitespace-nowrap" style="border-color:#a855f7;color:#e9d5ff;" title="存入仙府靈倉">📦 存倉</button><button id="btnInspSell" class="xian-btn xian-btn-crimson px-2.5 py-1.5 sm:py-2 text-xs shrink-0 whitespace-nowrap">💰 售 +${sellVal}💎</button>`);
         const hasDupLegPower = !!(legObj && EQUIP_SLOTS.some(es => {
           const eqIt = saveData.equipped[es.id];
           return eqIt && eqIt.uid !== curItem.uid && eqIt.identified && eqIt.legPower === curItem.legPower && (!fromEquipped ? es.id !== targetEqSlot : true);
@@ -19830,7 +20102,7 @@
             ${cmpHtml}
             ${!fromEquipped && !chk.ok ? `<div class="text-[10.5px] font-bold text-[#fca5a5] truncate">⚠️ ${chk.reason}</div>` : ''}
           </div>
-          <div class="flex items-center justify-between gap-1.5 pt-1.5 border-t border-white/10">
+          <div class="flex items-center justify-between gap-1.5 flex-wrap pt-1.5 border-t border-white/10">
             ${equipActionHtml}
           </div>`;
         const bEnh = insp.querySelector('#btnInspEnhance');
@@ -19846,6 +20118,7 @@
           const bEq = insp.querySelector('#btnInspEq'); if (bEq) bEq.onclick = () => equipBagItem(curItem.uid, false, targetEqSlot);
           const bEqL = insp.querySelector('#btnInspEqL'); if (bEqL) bEqL.onclick = () => equipBagItem(curItem.uid, false, 'ring');
           const bEqR = insp.querySelector('#btnInspEqR'); if (bEqR) bEqR.onclick = () => equipBagItem(curItem.uid, false, 'ring2');
+          const bDep = insp.querySelector('#btnInspDep'); if (bDep) bDep.onclick = () => depositBagItemToVault(curItem.uid);
           const bSell = insp.querySelector('#btnInspSell'); if (bSell) bSell.onclick = () => sellBagItem(curItem.uid);
         }
       }
@@ -19868,6 +20141,17 @@
       }).length;
       sellRareBtn.textContent = rareSellCnt > 0 ? `🟡 售黃裝(${rareSellCnt})` : '🟡 售黃裝';
       sellRareBtn.classList.toggle('opacity-60', rareSellCnt === 0);
+    }
+    const sellLegendBtn = document.getElementById('btnSellLegend');
+    if (sellLegendBtn) {
+      const legSellCnt = saveData.bag.filter(it => {
+        if (!it || it.rarity !== 'legendary' || it.ancientId || it.ancientSet) return false;
+        const hasCore = (it.socketed || []).some(Boolean);
+        const isEnh = (it.enhance || 0) > 0;
+        return !hasCore && !isEnh;
+      }).length;
+      sellLegendBtn.textContent = legSellCnt > 0 ? `🟠 售暗金(${legSellCnt})` : '🟠 售暗金';
+      sellLegendBtn.classList.toggle('opacity-60', legSellCnt === 0);
     }
     const sellUnusableBtn = document.getElementById('btnSellUnusable');
     if (sellUnusableBtn) {
@@ -19933,6 +20217,395 @@
         pagerEl.querySelector('[data-bp="next"]').onclick = () => { if (bagMobPage < totalPages - 1) { bagMobPage++; renderBagModal(); } };
       }
     }
+  }
+
+  // ==================== 2000-SLOT CATEGORIZED IMMORTAL VAULT (仙府靈倉) ====================
+  const VAULT_SLOT_TABS = [
+    ['all', '全部'],
+    ['weapon', '⚔️兵器'],
+    ['armor', '🥋法袍'],
+    ['helm', '👑道冠'],
+    ['boots', '🥾法靴'],
+    ['belt', '🎗️玉帶'],
+    ['ring', '💍靈戒'],
+    ['amulet', '🧿玉佩'],
+  ];
+  const VAULT_RAR_TABS = [
+    ['all', '全品質'],
+    ['ancient', '👑上古'],
+    ['set', '🟢套裝'],
+    ['legendary', '🟠暗金'],
+    ['rare', '🟡珍品'],
+    ['low', '🔵⚪藍白'],
+  ];
+
+  function openVaultModal() {
+    if (scene !== 'town' && scene !== 'combat') return;
+    closeAllModals(false);
+    activeModal = 'vault';
+    vaultMobTab = 'grid';
+    vaultPage = 0;
+    renderVaultModal();
+    document.getElementById('vaultOverlay').classList.remove('hidden');
+  }
+
+  function depositBagItemToVault(uid) {
+    if (!Array.isArray(saveData.vault)) saveData.vault = [];
+    const idx = saveData.bag.findIndex(x => x.uid === uid);
+    if (idx === -1) return false;
+    if (saveData.vault.length >= MAX_VAULT_SLOTS) {
+      sfx.hurt();
+      showZoneToast(`🏛️ 仙府靈倉已滿 (${MAX_VAULT_SLOTS.toLocaleString()}/${MAX_VAULT_SLOTS.toLocaleString()})`, '請先出售或取出部分倉內裝備！');
+      return false;
+    }
+    const [it] = saveData.bag.splice(idx, 1);
+    saveData.vault.push(it);
+    if (selectedBagUid === uid) selectedBagUid = null;
+    selectedVaultUid = it.uid;
+    writeSave(); sfx.gem();
+    showZoneToast(`🏛️ 已存入仙府靈倉`, `${it.identified ? getItemDisplayName(it) : '未鑑定裝備'}（靈倉 ${saveData.vault.length}/${MAX_VAULT_SLOTS}）`);
+    if (activeModal === 'vault') renderVaultModal();
+    else renderBagModal();
+    updateHud(1);
+    return true;
+  }
+
+  function depositBatchToVault(mode = 'high') {
+    if (!Array.isArray(saveData.vault)) saveData.vault = [];
+    const free = MAX_VAULT_SLOTS - saveData.vault.length;
+    if (free <= 0) {
+      sfx.hurt();
+      showZoneToast(`🏛️ 仙府靈倉已滿 (${MAX_VAULT_SLOTS.toLocaleString()}/${MAX_VAULT_SLOTS.toLocaleString()})`, '請先清理或取出倉內裝備！');
+      return 0;
+    }
+    let moved = 0;
+    const remain = [];
+    for (const it of saveData.bag) {
+      const want = mode === 'all'
+        ? true
+        : !!(it && it.identified && (it.rarity === 'legendary' || it.rarity === 'set' || it.rarity === 'ancient' || it.ancientSet));
+      if (want && moved < free) {
+        saveData.vault.push(it);
+        if (selectedBagUid === it.uid) selectedBagUid = null;
+        moved++;
+      } else {
+        remain.push(it);
+      }
+    }
+    if (!moved) {
+      showZoneToast('📦 沒有符合條件的裝備可存倉', mode === 'high' ? '儲物袋內目前沒有已鑑定的暗金／套裝／上古裝備！' : '儲物袋目前已空！');
+      return 0;
+    }
+    saveData.bag = remain;
+    writeSave(true); sfx.gem();
+    const hitCap = saveData.vault.length >= MAX_VAULT_SLOTS;
+    showZoneToast(`🏛️ 已一鍵存入 ${moved} 件裝備！`, `仙府靈倉現存 ${saveData.vault.length.toLocaleString()} / ${MAX_VAULT_SLOTS.toLocaleString()} 件${hitCap ? '（靈倉已達上限）' : ''}`);
+    if (activeModal === 'vault') renderVaultModal(); else renderBagModal();
+    updateHud(1);
+    return moved;
+  }
+
+  function withdrawVaultItemToBag(uid) {
+    if (!Array.isArray(saveData.vault)) saveData.vault = [];
+    const idx = saveData.vault.findIndex(x => x.uid === uid);
+    if (idx === -1) return false;
+    if (saveData.bag.length >= MAX_BAG_SLOTS) {
+      sfx.hurt();
+      showZoneToast(`🎒 儲物袋已滿 (${MAX_BAG_SLOTS}/${MAX_BAG_SLOTS})`, '請先清理儲物袋，或直接在靈倉中穿戴／出售裝備！');
+      return false;
+    }
+    const [it] = saveData.vault.splice(idx, 1);
+    saveData.bag.push(it);
+    if (selectedVaultUid === uid) selectedVaultUid = null;
+    selectedBagUid = it.uid;
+    writeSave(); sfx.gem();
+    showZoneToast(`🎒 已取出至儲物袋`, `${it.identified ? getItemDisplayName(it) : '未鑑定裝備'}（袋內 ${saveData.bag.length}/${MAX_BAG_SLOTS}）`);
+    if (isMobUI() && activeModal === 'vault') vaultMobTab = 'grid';
+    renderVaultModal(); updateHud(1);
+    return true;
+  }
+
+  function equipVaultItemDirectly(uid, targetSlot = null) {
+    if (!Array.isArray(saveData.vault)) saveData.vault = [];
+    const idx = saveData.vault.findIndex(x => x.uid === uid);
+    if (idx === -1) return false;
+    const item = saveData.vault[idx];
+    const ch = (scene === 'combat' && state) ? state.player : saveData.char;
+    const eqSlot = getTargetEquipSlotForItem(item, ch, targetSlot);
+    const chk = canEquipItem(item, ch, eqSlot);
+    if (!chk.ok) { sfx.hurt(); showZoneToast('⚠️ 無法穿戴', chk.reason); return false; }
+    const old = saveData.equipped[eqSlot];
+    saveData.vault.splice(idx, 1);
+    saveData.equipped[eqSlot] = item;
+    if (old) {
+      saveData.vault.splice(idx, 0, old);
+      selectedVaultUid = old.uid;
+    } else {
+      selectedVaultUid = null;
+    }
+    if (state) recalcStats();
+    writeSave(); sfx.gem();
+    showZoneToast(`⚔️ 已從靈倉直接穿戴！`, `${getItemDisplayName(item)}${old ? `（原裝備【${getItemDisplayName(old)}】已放回靈倉）` : ''}`);
+    if (isMobUI()) vaultMobTab = 'grid';
+    renderVaultModal(); updateHud(1);
+    return true;
+  }
+
+  function sellVaultItem(uid) {
+    if (!Array.isArray(saveData.vault)) saveData.vault = [];
+    const idx = saveData.vault.findIndex(x => x.uid === uid);
+    if (idx === -1) return false;
+    const it = saveData.vault[idx], val = getSellValue(it);
+    let returned = 0;
+    for (const s of (it.socketed || [])) {
+      if (s && CORE_MAP[s.id]) { addCoreToVault(s.id, s.tier || 1, 1); returned++; }
+    }
+    saveData.vault.splice(idx, 1);
+    saveData.stones += val;
+    if (selectedVaultUid === uid) selectedVaultUid = null;
+    writeSave(); sfx.gem();
+    showZoneToast(`💎 靈倉售出 +${val.toLocaleString()} 靈石`, `已出售 ${it.identified ? getItemDisplayName(it) : '未鑑定裝備'}${returned ? `（返還 ${returned} 顆魔核）` : ''}`);
+    if (isMobUI()) vaultMobTab = 'grid';
+    renderVaultModal(); updateHud(1);
+    return true;
+  }
+
+  function renderVaultModal() {
+    if (!Array.isArray(saveData.vault)) saveData.vault = [];
+    const ch = (scene === 'combat' && state) ? state.player : saveData.char;
+    const mob = isMobUI();
+    const vault = saveData.vault;
+
+    const pill = document.getElementById('vaultCountPill');
+    if (pill) pill.textContent = `${vault.length.toLocaleString()} / ${MAX_VAULT_SLOTS.toLocaleString()}`;
+    const bagTag = document.getElementById('vaultBagCntTag');
+    if (bagTag) bagTag.textContent = `${saveData.bag.length}`;
+
+    // Per-slot counts for categorized tabs
+    const slotCnt = { all: vault.length, weapon: 0, armor: 0, helm: 0, boots: 0, belt: 0, ring: 0, amulet: 0 };
+    for (const it of vault) { if (it && slotCnt[it.slot] !== undefined) slotCnt[it.slot]++; }
+
+    const sBar = document.getElementById('vaultSlotFilterBar');
+    if (sBar) {
+      sBar.innerHTML = '';
+      VAULT_SLOT_TABS.forEach(([sid, lbl]) => {
+        const b = document.createElement('button');
+        const active = vaultSlotFilter === sid;
+        const cnt = slotCnt[sid] || 0;
+        b.className = `px-1.5 sm:px-2 py-0.5 sm:py-1 rounded border cursor-pointer font-bold text-[10.5px] sm:text-xs whitespace-nowrap transition ${active ? 'bg-[#6b21a8] text-[#fef08a] border-[#e879f9]' : 'bg-[#1e293b] text-[#cbd5e1] border-[#475569]'}`;
+        b.textContent = `${lbl}(${cnt})`;
+        b.onclick = () => { vaultSlotFilter = sid; vaultPage = 0; renderVaultModal(); };
+        sBar.appendChild(b);
+      });
+    }
+
+    const rBar = document.getElementById('vaultRarFilterBar');
+    if (rBar) {
+      rBar.innerHTML = '';
+      VAULT_RAR_TABS.forEach(([rid, lbl]) => {
+        const b = document.createElement('button');
+        const active = vaultRarFilter === rid;
+        b.className = `px-1.5 sm:px-2 py-0.5 rounded border cursor-pointer font-bold text-[10px] sm:text-[11px] whitespace-nowrap transition ${active ? 'bg-[#0f766e] text-white border-[#5eead4]' : 'bg-[#0f172a] text-[#94a3b8] border-[#334155]'}`;
+        b.textContent = lbl;
+        b.onclick = () => { vaultRarFilter = rid; vaultPage = 0; renderVaultModal(); };
+        rBar.appendChild(b);
+      });
+    }
+
+    // Filter + sort (Ancient > Set > Legendary > Rare > Magic > Common, then ilvl desc)
+    const filtered = vault.filter(it => {
+      if (!it) return false;
+      if (vaultSlotFilter !== 'all' && it.slot !== vaultSlotFilter) return false;
+      if (vaultRarFilter === 'all') return true;
+      if (vaultRarFilter === 'ancient') return it.rarity === 'ancient' || !!it.ancientSet;
+      if (vaultRarFilter === 'set') return it.rarity === 'set';
+      if (vaultRarFilter === 'legendary') return it.rarity === 'legendary';
+      if (vaultRarFilter === 'rare') return it.rarity === 'rare';
+      if (vaultRarFilter === 'low') return it.rarity === 'common' || it.rarity === 'magic';
+      return true;
+    }).sort((a, b) => {
+      const ra = a.ancientSet ? 6 : (RARITY_RANK[a.rarity] || 0);
+      const rb = b.ancientSet ? 6 : (RARITY_RANK[b.rarity] || 0);
+      if (rb !== ra) return rb - ra;
+      return (b.ilvl || 0) - (a.ilvl || 0);
+    });
+
+    // Mobile 2-tab switching
+    const vTabs = document.querySelectorAll('#vaultMobTabs .mob-tab-btn');
+    if (vTabs[0]) vTabs[0].textContent = `🏛️ 倉內(${filtered.length})`;
+    if (vTabs[1]) vTabs[1].textContent = '🔍 裝備詳情';
+    vTabs.forEach(b => b.classList.toggle('active', b.dataset.vtab === vaultMobTab));
+    const gSec = document.getElementById('vaultGridSection');
+    const iSec = document.getElementById('vaultInspectorSection');
+    if (gSec) gSec.classList.toggle('mob-pane-hidden', mob && vaultMobTab !== 'grid');
+    if (iSec) iSec.classList.toggle('mob-pane-hidden', mob && vaultMobTab !== 'inspect');
+
+    // Grid Pagination (30 per page = 6x5 on mobile; 50 per page = 10x5 on desktop)
+    const perPage = mob ? 30 : 50;
+    const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+    if (vaultPage >= totalPages) vaultPage = totalPages - 1;
+    const pageList = filtered.slice(vaultPage * perPage, (vaultPage + 1) * perPage);
+
+    const grid = document.getElementById('vaultGrid');
+    if (grid) {
+      grid.innerHTML = '';
+      if (!pageList.length) {
+        grid.innerHTML = '<div class="col-span-full text-center py-8 text-xs text-[#64748b]">此分類靈倉目前為空（可點上方「📦 存暗金/套裝/上古」或在儲物袋單件存入）</div>';
+      } else {
+        pageList.forEach(it => {
+          const slName = getItemSlotDisplayName(it.slot);
+          const skCnt = it.sockets || 0;
+          let sockHtml = '';
+          if (skCnt > 0) {
+            const pips = Array.from({ length: skCnt }, (_, si) => {
+              const s = (it.socketed || [])[si];
+              const isBoss = !!(s && CORE_MAP[s.id] && CORE_MAP[s.id].isBoss);
+              return `<span class="bag-sock-pip${s ? (isBoss ? ' boss' : ' filled') : ''}"></span>`;
+            }).join('');
+            sockHtml = `<div class="bag-tile-socks">${pips}</div>`;
+          }
+          const tile = document.createElement('div');
+          const enhTag = (it.identified && (it.enhance || 0) > 0) ? `<span class="bag-tile-enh">+${it.enhance}</span>` : '';
+          const lvTag = `<span class="bag-tile-lv">${mob ? `L${it.ilvl}` : `Lv${it.ilvl}`}</span>`;
+          tile.className = `bag-tile ${getItemRarityCss(it)}${!it.identified ? ' is-unid' : ''}${selectedVaultUid === it.uid ? ' selected' : ''}`;
+          tile.title = `${it.identified ? getItemDisplayName(it) : `未鑑定・${getItemRarityLabel(it)}${slName}`} (Lv.${it.ilvl})`;
+          tile.innerHTML = `${getItemSvgIcon(it, isAncientSetItem(it) ? '#34d399' : null)}${enhTag}${!it.identified ? '<span class="bag-tile-unid">?</span>' : ''}${lvTag}${sockHtml}`;
+          tile.onclick = () => { selectedVaultUid = it.uid; if (mob) vaultMobTab = 'inspect'; renderVaultModal(); };
+          grid.appendChild(tile);
+        });
+      }
+    }
+
+    const pager = document.getElementById('vaultPager');
+    if (pager) {
+      if (totalPages <= 1) {
+        pager.innerHTML = filtered.length > 0 ? `<div class="text-[10.5px] text-[#94a3b8] font-mono">共 ${filtered.length.toLocaleString()} 件符合分類</div>` : '';
+      } else {
+        pager.innerHTML = `
+          <div class="flex items-center gap-1">
+            ${totalPages > 3 ? `<button data-vp="first" class="xian-btn px-1.5 py-1 text-[10.5px]" ${vaultPage <= 0 ? 'disabled' : ''}>⏮</button>` : ''}
+            <button data-vp="prev" class="xian-btn px-2 py-1 text-[10.5px]" ${vaultPage <= 0 ? 'disabled' : ''}>◀ 上頁</button>
+          </div>
+          <span class="font-mono font-black text-[10.5px] sm:text-[11px] text-[#fde047]">第 ${vaultPage + 1} / ${totalPages} 頁（${filtered.length} 件）</span>
+          <div class="flex items-center gap-1">
+            <button data-vp="next" class="xian-btn px-2 py-1 text-[10.5px]" ${vaultPage >= totalPages - 1 ? 'disabled' : ''}>下頁 ▶</button>
+            ${totalPages > 3 ? `<button data-vp="last" class="xian-btn px-1.5 py-1 text-[10.5px]" ${vaultPage >= totalPages - 1 ? 'disabled' : ''}>⏭</button>` : ''}
+          </div>`;
+        const bF = pager.querySelector('[data-vp="first"]'); if (bF) bF.onclick = () => { vaultPage = 0; renderVaultModal(); };
+        const bP = pager.querySelector('[data-vp="prev"]'); if (bP) bP.onclick = () => { if (vaultPage > 0) { vaultPage--; renderVaultModal(); } };
+        const bN = pager.querySelector('[data-vp="next"]'); if (bN) bN.onclick = () => { if (vaultPage < totalPages - 1) { vaultPage++; renderVaultModal(); } };
+        const bL = pager.querySelector('[data-vp="last"]'); if (bL) bL.onclick = () => { vaultPage = totalPages - 1; renderVaultModal(); };
+      }
+    }
+
+    // Inspector Panel
+    const insp = document.getElementById('vaultInspectorBox');
+    if (!insp) return;
+    let curItem = selectedVaultUid ? vault.find(x => x.uid === selectedVaultUid) || null : null;
+    if (!curItem && filtered.length > 0 && !mob) { curItem = filtered[0]; selectedVaultUid = curItem.uid; }
+    const mobBackBtn = mob ? `<button id="btnVaultInspBack" class="xian-btn px-2 py-0.5 text-[10.5px] shrink-0">← 返回靈倉</button>` : '';
+    const renderIconBox = (item, borderCol) => {
+      const enhEl = (item.identified && (item.enhance || 0) > 0) ? `<span class="eq-ico-enh">+${item.enhance}</span>` : '';
+      const lvEl = `<span class="eq-ico-lv">${mob ? `L${item.ilvl}` : `Lv${item.ilvl}`}</span>`;
+      return `<span class="eq-ico-box" style="border-color:${borderCol}">${getItemSvgIcon(item, isAncientSetItem(item) ? '#34d399' : null)}${enhEl}${lvEl}</span>`;
+    };
+
+    if (!curItem) {
+      insp.className = 'min-w-0 bg-[#141c28] border-2 border-[#6b5835] rounded-xl p-3 flex-1 flex flex-col justify-center items-center gap-2 text-center text-xs text-[#94a3b8] min-h-[180px]';
+      insp.innerHTML = `<div>點擊靈倉內裝備查看詳情、取出或直接穿戴</div>${mobBackBtn}`;
+      const bk = insp.querySelector('#btnVaultInspBack');
+      if (bk) bk.onclick = () => { vaultMobTab = 'grid'; renderVaultModal(); };
+      return;
+    }
+
+    const curCss = getItemRarityCss(curItem), curCol = getItemRarityColor(curItem);
+    const slName = getItemSlotDisplayName(curItem.slot);
+    const sellVal = getSellValue(curItem);
+    insp.className = `min-w-0 border-2 rounded-xl ${mob ? 'p-2.5 gap-2' : 'p-3 gap-2'} flex-1 flex flex-col justify-between ${curCss}`;
+
+    if (!curItem.identified) {
+      const idCost = getIdentifyCost(curItem);
+      insp.innerHTML = `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">${renderIconBox(curItem, curCol)}<span class="font-black text-xs sm:text-sm truncate" style="color:${curCol}">❓ 未鑑定・${getItemRarityLabel(curItem)}${slName}</span></div>
+            ${mobBackBtn}
+          </div>
+          <div class="text-[11px] text-[#fde047] font-bold">可直接在靈倉內鑑定，或取出至儲物袋！</div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-white/10">
+          <button id="btnVInspId" class="xian-btn xian-btn-gold flex-1 py-1.5 text-xs whitespace-nowrap">🔍 鑑定 (${idCost.toLocaleString()}💎)</button>
+          <button id="btnVInspOut" class="xian-btn xian-btn-jade px-2.5 py-1.5 text-xs whitespace-nowrap">🎒 取出</button>
+          <button id="btnVInspSell" class="xian-btn xian-btn-crimson px-2.5 py-1.5 text-xs whitespace-nowrap">💰 +${sellVal}💎</button>
+        </div>`;
+      insp.querySelector('#btnVInspId').onclick = () => identifyItem(curItem);
+      insp.querySelector('#btnVInspOut').onclick = () => withdrawVaultItemToBag(curItem.uid);
+      insp.querySelector('#btnVInspSell').onclick = () => sellVaultItem(curItem.uid);
+    } else {
+      normalizeItemSockets(curItem);
+      const targetEqSlot = getTargetEquipSlotForItem(curItem, ch);
+      const chk = canEquipItem(curItem, ch, targetEqSlot);
+      const bothRingsFull = curItem.slot === 'ring' && !!saveData.equipped.ring && !!saveData.equipped.ring2;
+      const legObj = curItem.legPower ? LEGENDARY_POWERS.find(l => l.id === curItem.legPower) : null;
+      const ancObj = curItem.ancientId ? ANCIENT_MAP[curItem.ancientId] : null;
+      const setObj = curItem.setId ? getGreenSetDef(curItem.setId) : null;
+      const curEnh = curItem.enhance || 0;
+      const itemMaxEnh = getItemMaxEnhanceLv(curItem);
+      const skCount = curItem.sockets || 0;
+      const skBadge = skCount > 0 ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#0c2338] border border-[#38bdf8] text-[#7dd3fc]">${formatSocketPips(curItem)} ${skCount}洞</span>` : '';
+      const enhBadge = curEnh > 0 ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#2c1408;border:1px solid #fb923c;color:#fed7aa">☄️ +${curEnh}/${itemMaxEnh}</span>` : '';
+      const shuraBadge = isShuraForgedItem(curItem) ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#3b0a18;border:1px solid #f43f5e;color:#fda4af">☠️ 修羅裝</span>` : '';
+      const sectTag = isAncientSetItem(curItem)
+        ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#064e3b;border:1px solid #fde047;color:#fde047">👑 上古＊綠套</span>`
+        : curItem.rarity === 'ancient'
+          ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#3f0d22;border:1px solid #f43f5e;color:#fde047">👑 上古＊暗金</span>`
+          : curItem.sectReq
+            ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40 border border-[#6b5835] text-[#fde047]">${SECTS[curItem.sectReq].icon}${SECTS[curItem.sectReq].name}</span>`
+            : '';
+
+      const eqCur = saveData.equipped[targetEqSlot] || null;
+      const cmp = buildItemComparison(curItem, eqCur, ch);
+      let cmpHtml = '';
+      if (cmp && cmp.hasEq && eqCur) {
+        const deltaHtml = cmp.diffs.slice(0, 6).map(d => `<div class="${d.better ? 'text-[#4ade80]' : 'text-[#f87171]'} font-bold truncate">${d.better ? '▲' : '▼'} ${d.txt}</div>`).join('');
+        cmpHtml = `<div class="bg-[#0e1520]/90 border border-[#334155] rounded p-1.5 space-y-0.5"><div class="text-[10px] text-[#94a3b8] truncate">⚖️ 對比現穿：<b style="color:${getItemRarityColor(eqCur)}">${getItemDisplayName(eqCur)}</b> Lv.${eqCur.ilvl}</div><div class="grid grid-cols-2 gap-1 text-[10px]">${deltaHtml || '<div class="col-span-full text-[#94a3b8]">數值相近</div>'}</div></div>`;
+      } else {
+        cmpHtml = `<div class="rounded bg-[#0e2117] border border-[#166534] px-2 py-1 text-[10px] font-bold text-[#86efac]">✨ 目前此部位為空，可直接穿戴</div>`;
+      }
+
+      const eqBtns = bothRingsFull
+        ? `<button id="btnVInspEqL" class="xian-btn xian-btn-jade flex-1 py-1.5 text-[11px] whitespace-nowrap" ${chk.ok ? '' : 'disabled'}>💍 換左戒</button><button id="btnVInspEqR" class="xian-btn xian-btn-gold flex-1 py-1.5 text-[11px] whitespace-nowrap" ${chk.ok ? '' : 'disabled'}>💍 換右戒</button>`
+        : `<button id="btnVInspEq" class="xian-btn xian-btn-jade flex-1 py-1.5 text-xs whitespace-nowrap" ${chk.ok ? '' : 'disabled'}>⚔️ 直接穿戴</button>`;
+
+      insp.innerHTML = `
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">${renderIconBox(curItem, curCol)}<span class="font-black text-xs sm:text-sm truncate" style="color:${curCol}">${getItemDisplayName(curItem)}</span></div>
+            ${mobBackBtn}
+          </div>
+          <div class="flex items-center gap-1 flex-wrap"><span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40" style="color:${curCol}">${getItemRarityLabel(curItem)}・${slName}</span>${sectTag}${shuraBadge}${enhBadge}${skBadge}</div>
+          <div class="bg-black/30 rounded p-2 space-y-0.5 text-[11px]">
+            ${Object.entries(curItem.baseStats || {}).map(([k, v]) => `<div class="text-[#5eead4] truncate">◆ ${formatStatLine(k, v)}</div>`).join('')}
+            ${(curItem.affixes || []).map(a => `<div class="text-[#93c5fd] truncate">• ${formatStatLine(a.key, a.val)}</div>`).join('')}
+            ${ancObj ? `<div class="text-[#fda4af] font-bold pt-0.5 leading-snug">👑【${ancObj.powerName}】${ancObj.desc}</div>` : (legObj ? `<div class="text-[#fb923c] font-bold pt-0.5 leading-snug">🔥【${legObj.name}】${legObj.desc}</div>` : '')}
+            ${setObj ? `<div class="text-[#4ade80] font-bold pt-0.5 leading-snug">${isAncientSetItem(curItem) ? '👑 上古玉帶聯動・' : '🟢 '}${setObj.name}<div class="text-[9.5px] text-[#86efac] font-normal">3件：${setObj.set3Desc}</div><div class="text-[9.5px] text-[#fde047] font-normal">5件：${setObj.set5Desc}</div></div>` : ''}
+          </div>
+          ${cmpHtml}
+          ${!chk.ok ? `<div class="text-[10.5px] font-bold text-[#fca5a5]">⚠️ ${chk.reason}</div>` : ''}
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-white/10">
+          ${eqBtns}
+          <button id="btnVInspOut" class="xian-btn px-2.5 py-1.5 text-xs whitespace-nowrap">🎒 取出</button>
+          <button id="btnVInspSell" class="xian-btn xian-btn-crimson px-2.5 py-1.5 text-xs whitespace-nowrap">💰 +${sellVal}💎</button>
+        </div>`;
+      const bEq = insp.querySelector('#btnVInspEq'); if (bEq) bEq.onclick = () => equipVaultItemDirectly(curItem.uid, targetEqSlot);
+      const bEqL = insp.querySelector('#btnVInspEqL'); if (bEqL) bEqL.onclick = () => equipVaultItemDirectly(curItem.uid, 'ring');
+      const bEqR = insp.querySelector('#btnVInspEqR'); if (bEqR) bEqR.onclick = () => equipVaultItemDirectly(curItem.uid, 'ring2');
+      insp.querySelector('#btnVInspOut').onclick = () => withdrawVaultItemToBag(curItem.uid);
+      insp.querySelector('#btnVInspSell').onclick = () => sellVaultItem(curItem.uid);
+    }
+    const bk = insp.querySelector('#btnVaultInspBack');
+    if (bk) bk.onclick = () => { vaultMobTab = 'grid'; renderVaultModal(); };
   }
 
   function openStatsModal() {
@@ -20027,9 +20700,13 @@
     const activePerksHtml = (p.realmTier || 0) >= 1
       ? `<div class="mt-1 text-[#5eead4]"><b>✨ 位階特效（${REALMS.slice(1, (p.realmTier || 0) + 1).map(r => r.perkName).join(' ＋ ')}）：</b>${realm.perkDesc}</div>`
       : `<div class="mt-1 text-[#94a3b8]">💧 突破 <b>Lv.10 煉氣</b> 解鎖【${REALMS[1].perkName}】位階專屬特效！</div>`;
+    const btSt = getButianBonuses(saveData);
+    const btStatsHtml = btSt.eaten > 0
+      ? `<div class="mt-1 text-[#fde047]"><b>💊 補天丹道基（${btSt.eaten}/${BUTIAN_PILL_MAX} 顆）：</b>全神通獨立終傷 <b>+${(btSt.finalDmgPct * 100).toFixed(1)}%</b>（×${(1 + btSt.finalDmgPct).toFixed(3)}）· 氣血 +${(btSt.hpPct * 100).toFixed(0)}% · 防禦 +${(btSt.armorPct * 100).toFixed(0)}%</div>`
+      : '';
     document.getElementById('statsSectHint').innerHTML = (sect
       ? `<div>${sect.recAttr}</div><div class="mt-1 text-[#fde047]"><b>${sect.traitIcon} ${sect.traitName}：</b>${sect.traitDesc}</div>`
-      : `<div>💡 各項靈根上限 <b>${attrCap}</b> 點（化神期解鎖至 100）；洗髓重置需消耗 1 顆【💊 洗髓丹】！</div>`) + activePerksHtml;
+      : `<div>💡 各項靈根上限 <b>${attrCap}</b> 點（化神期解鎖至 100）；洗髓重置需消耗 1 顆【💊 洗髓丹】！</div>`) + activePerksHtml + btStatsHtml;
 
     const arch = p.sectId ? SECT_ARCHETYPES[p.sectId] : null;
     const rows = document.getElementById('statsRowsList'); rows.innerHTML = '';
@@ -20563,8 +21240,481 @@
     return true;
   }
 
+  // ==================== XUTIAN HALL 9-FLOOR DUNGEON COMBAT ENGINE (虛天殿・九層奪寶) ====================
+  function rollXutianCount(p) {
+    if (!p || p <= 0) return 0;
+    const base = Math.floor(p);
+    return base + (Math.random() < (p - base) ? 1 : 0);
+  }
+  function rollXutianFloorRewards(floorIdx, contract = null) {
+    const fl = XUTIAN_FLOORS[Math.max(0, Math.min(XUTIAN_FLOORS.length - 1, floorIdx))] || XUTIAN_FLOORS[0];
+    const c = contract || XUTIAN_CONTRACTS[0];
+    return {
+      shards: Math.max(1, Math.round(fl.shards * (c.shardMult || 1))),
+      tickets: rollXutianCount(fl.tixP * (c.rareMult || 1)),
+      essence: rollXutianCount(fl.essP * (c.rareMult || 1)),
+      pills: rollXutianCount(fl.pillP * (c.rareMult || 1)),
+    };
+  }
+  function commitXutianLoot(isVictory) {
+    if (!state || !state.isXutian || state.xutianFinalCommitted) return state ? state.xutianCommittedLoot : null;
+    state.xutianFinalCommitted = true;
+    state.xutianExtracted = !!isVictory;
+    const raw = state.xutianLoot || { shards: 0, tickets: 0, essence: 0, pills: 0 };
+    const finalLoot = isVictory
+      ? { shards: raw.shards, tickets: raw.tickets, essence: raw.essence, pills: raw.pills }
+      : {
+          shards: raw.shards > 0 ? Math.max(1, Math.floor(raw.shards * 0.5)) : 0,
+          tickets: Math.floor(raw.tickets * 0.5),
+          essence: Math.floor(raw.essence * 0.5),
+          pills: Math.floor(raw.pills * 0.5),
+        };
+    saveData.petShards = (saveData.petShards || 0) + finalLoot.shards;
+    saveData.petTickets = (saveData.petTickets || 0) + finalLoot.tickets;
+    saveData.xutianEssence = (saveData.xutianEssence || 0) + finalLoot.essence;
+    saveData.butianPills = (saveData.butianPills || 0) + finalLoot.pills;
+    state.xutianCommittedLoot = finalLoot;
+    syncPlayerToSave(true);
+    return finalLoot;
+  }
+  function enterXutianHall() {
+    const rt = (saveData.char && saveData.char.realmTier) || 0;
+    if (rt < XUTIAN_REQ_REALM_TIER) {
+      sfx.hurt();
+      showZoneToast('🔒 虛天殿禁制未解！', `須突破至【${REALMS[XUTIAN_REQ_REALM_TIER].name}（Lv.60）】方可步入虛天殿！`);
+      return false;
+    }
+    const st = getXutianDailyStatus();
+    if (st.rem <= 0) {
+      sfx.hurt();
+      showZoneToast(`🏯 今日虛天殿次數已用罄 (${st.used}/${st.max})`, '明日 00:00 自動重置（每日免費 1 場＋靈石加開 2 場）！');
+      return false;
+    }
+    if (!st.isFree && saveData.stones < st.nextCost) {
+      sfx.hurt();
+      showZoneToast('💎 靈石不足！', `加開今日第 ${st.used + 1} 場虛天殿需消耗 ${st.nextCost.toLocaleString()} 💎（目前 ${saveData.stones.toLocaleString()} 💎）！`);
+      return false;
+    }
+    if (!st.isFree) saveData.stones -= st.nextCost;
+    saveData.xutianDaily.used = st.used + 1;
+    writeSave(true);
+
+    closeAllModals(false); sfx.init(); scene = 'combat'; activeModal = null;
+    state = createCombatState(XUTIAN_FLOORS[0].stageId, null, false, XUTIAN_FLOORS[0].diff, 1, true);
+    const p = state.player;
+    // Grant realm-scaled baseline run skills + quick customization picks so players jump straight into F1-9 action!
+    const sect = p.sectId ? SECTS[p.sectId] : null;
+    const startSid = Object.keys(p.skills)[0];
+    if (startSid) p.skills[startSid] = rt >= 5 ? 6 : rt >= 4 ? 5 : 4;
+    if (sect) {
+      const secAct = rt >= 5 ? (sect.skills.huashen || sect.skills.yuanying) : rt >= 4 ? sect.skills.yuanying : sect.skills.jiedan;
+      if (secAct && !p.skills[secAct] && isSkillAllowed(secAct, p)) p.skills[secAct] = rt >= 5 ? 5 : rt >= 4 ? 4 : 3;
+      const fstPas = sect.passives && sect.passives[0];
+      if (fstPas && !p.skills[fstPas] && isSkillAllowed(fstPas, p)) p.skills[fstPas] = rt >= 5 ? 5 : rt >= 4 ? 4 : 3;
+    }
+    p.runLevel = rt >= 5 ? 16 : rt >= 4 ? 12 : 8;
+    p.runExpToNext = getRunExpToNext(p.runLevel);
+    state.pendingLevelUps = rt >= 5 ? 4 : rt >= 4 ? 3 : 2;
+
+    recalcStats(); state.player.hp = state.player.maxHp;
+    ['townTopBanner','townSocialBar','townBottomBar','townNearbyHint'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    ['btnToggleMute','btnTogglePerf','btnHudSave'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hud-combat-hide-mob'); });
+    ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+    renderHudAvatar(); updateHotbarUI(); updateHud(1);
+    const costNote = st.isFree ? '（今日免費場）' : `（消耗 ${st.nextCost.toLocaleString()} 💎）`;
+    showZoneToast(`🏯 踏入虛天殿・第 1/9 層【${XUTIAN_FLOORS[0].zone}】${costNote}`, '擊敗鎮層古魔後可選擇攜寶安全撤離（100%）或簽約再押下一層！');
+    if (state.pendingLevelUps > 0) processPendingModals();
+    return true;
+  }
+  function onXutianFloorBossCleared() {
+    if (!state || !state.isXutian) return;
+    if (state.xutianClearedFloor >= state.xutianFloor) return;
+    const flIdx = state.xutianFloor - 1;
+    const fl = XUTIAN_FLOORS[flIdx] || XUTIAN_FLOORS[0];
+    const gain = rollXutianFloorRewards(flIdx, state.xutianContract);
+    state.xutianLastFloorGain = gain;
+    state.xutianLoot.shards += gain.shards;
+    state.xutianLoot.tickets += gain.tickets;
+    state.xutianLoot.essence += gain.essence;
+    state.xutianLoot.pills += gain.pills;
+    state.xutianClearedFloor = state.xutianFloor;
+    if (state.xutianClearedFloor > (saveData.bestXutianFloor || 0)) {
+      saveData.bestXutianFloor = state.xutianClearedFloor;
+    }
+    if (!state.dailyClearCounted) {
+      state.dailyClearCounted = true;
+      recordDailyProgress('clears', 1, false);
+    }
+    // Clear remaining mobs & hazards so player is safe during choice
+    state.enemyProjs = [];
+    state.zones = state.zones.filter(z => z.kind !== 'boss_telegraph' && z.kind !== 'event_lightning');
+    for (const rem of state.enemies) { if (!rem.dead) { rem.dead = true; state.effects.push({ kind: 'pop', x: rem.x, y: rem.y, r: rem.r * 1.1, color: '#2dd4bf', life: 0.25, maxLife: 0.25 }); } }
+    healPlayer(Math.max(10, Math.round(state.player.maxHp * 0.30)), false);
+    sfx.breakthrough();
+
+    if (state.xutianFloor >= XUTIAN_FLOORS.length) {
+      commitXutianLoot(true);
+      state.stageCleared = true;
+      state.postBossTimer = 0.6;
+      showZoneToast('👑 虛天殿九層全破！奪得虛天寶鼎秘藏！', '全部靈寵碎片、召靈券、虛天精魄與補天丹 100% 滿額入袋！');
+    } else {
+      syncPlayerToSave(true);
+      openXutianChoiceModal();
+    }
+  }
+  function openXutianChoiceModal() {
+    if (!state || !state.isXutian) return;
+    activeModal = 'xutian_choice';
+    const curFl = XUTIAN_FLOORS[state.xutianFloor - 1] || XUTIAN_FLOORS[0];
+    const nextFl = XUTIAN_FLOORS[state.xutianFloor] || null;
+    const gain = state.xutianLastFloorGain || { shards: 0, tickets: 0, essence: 0, pills: 0 };
+    const tot = state.xutianLoot || { shards: 0, tickets: 0, essence: 0, pills: 0 };
+    document.getElementById('xtChoiceTitle').textContent = `🏯 第 ${curFl.floor}/9 層突破！【${curFl.zone}】`;
+    document.getElementById('xtChoiceSub').textContent = '攜寶安全撤離領取 100%，或簽署虛天契約續戰下一層（續戰敗陣僅保底 50%）';
+    const badge = (ico, lbl, val, col, bd, bg) => `<span class="px-2 py-0.5 rounded border font-black text-xs whitespace-nowrap" style="border-color:${bd};background:${bg};color:${col}">${ico} ${lbl} +${val}</span>`;
+    const gainHtml = [
+      badge('🐾', '靈寵碎片', gain.shards, '#86efac', '#16a34a', '#0c2419'),
+      ...(gain.tickets > 0 ? [badge('🎟️', '召靈券', gain.tickets, '#fbcfe8', '#ec4899', '#2b1024')] : []),
+      ...(gain.essence > 0 ? [badge('✨', '虛天精魄', gain.essence, '#5eead4', '#14b8a6', '#082f49')] : []),
+      ...(gain.pills > 0 ? [badge('💊', '補天丹', gain.pills, '#fde047', '#eab308', '#2c210a')] : []),
+    ].join('');
+    const totHtml = [
+      badge('🐾', '碎片', tot.shards, '#86efac', '#16a34a', '#0c2419'),
+      badge('🎟️', '召靈券', tot.tickets, '#fbcfe8', '#ec4899', '#2b1024'),
+      badge('✨', '精魄', tot.essence, '#5eead4', '#14b8a6', '#082f49'),
+      badge('💊', '補天丹', tot.pills, '#fde047', '#eab308', '#2c210a'),
+    ].join('');
+    const contractsHtml = nextFl ? XUTIAN_CONTRACTS.map(c => `
+      <button data-xtcon="${c.id}" class="w-full text-left rounded-xl p-2.5 border-2 bg-[#141c28] hover:bg-[#1e293b] cursor-pointer transition space-y-0.5" style="border-color:${c.border}">
+        <div class="flex items-center justify-between gap-1.5 flex-wrap">
+          <span class="font-black text-xs sm:text-sm" style="color:${c.color}">${c.icon} ${c.name}</span>
+          <span class="font-mono font-black text-[10.5px] px-1.5 py-0.5 rounded bg-black/40" style="color:${c.color}">碎片 ×${c.shardMult.toFixed(2)} · 稀有機緣 ×${c.rareMult.toFixed(2)}</span>
+        </div>
+        <div class="text-[11px] text-[#cbd5e1]">${c.desc}</div>
+      </button>`).join('') : '';
+    const body = document.getElementById('xtChoiceBody');
+    body.innerHTML = `
+      <div class="bg-[#141c28] border border-[#2dd4bf]/70 rounded-xl p-2.5 space-y-1.5">
+        <div class="text-[11px] font-black text-[#5eead4]">🎁 第 ${curFl.floor} 層斬獲：</div>
+        <div class="flex flex-wrap gap-1.5">${gainHtml}</div>
+      </div>
+      <div class="bg-[#0e1520] border border-[#eab308]/70 rounded-xl p-2.5 space-y-1.5">
+        <div class="flex items-center justify-between gap-1 flex-wrap">
+          <span class="text-[11px] font-black text-[#fde047]">💼 本場累計戰利品（尚未入庫）：</span>
+          <span class="text-[10px] font-bold text-[#fda4af]">⚠️ 續層戰敗僅保底帶回 50%</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5">${totHtml}</div>
+        <button id="btnXtExtract" class="xian-btn xian-btn-jade w-full py-2 text-xs sm:text-sm font-black mt-1">✅ 攜寶安全撤離（100% 滿額領取）</button>
+      </div>
+      ${nextFl ? `
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between gap-1 flex-wrap text-xs">
+          <span class="font-black text-[#fef3c7]">⚔️ 續戰第 ${nextFl.floor}/9 層【${nextFl.zone}】</span>
+          <span class="text-[10.5px] text-[#fca5a5] font-bold">鎮層古魔：${nextFl.bossName}（${nextFl.bench}）</span>
+        </div>
+        <div class="space-y-1.5">${contractsHtml}</div>
+      </div>` : ''}`;
+    body.querySelector('#btnXtExtract').onclick = () => extractXutianHall();
+    body.querySelectorAll('button[data-xtcon]').forEach(btn => {
+      btn.onclick = () => advanceXutianFloor(btn.dataset.xtcon);
+    });
+    document.getElementById('xutianChoiceOverlay').classList.remove('hidden');
+  }
+  function extractXutianHall() {
+    if (!state || !state.isXutian) return;
+    document.getElementById('xutianChoiceOverlay').classList.add('hidden');
+    commitXutianLoot(true);
+    state.stageCleared = true;
+    state.endOpened = true;
+    openEndModal(true);
+  }
+  function advanceXutianFloor(contractId) {
+    if (!state || !state.isXutian) return;
+    const nextNum = state.xutianFloor + 1;
+    if (nextNum > XUTIAN_FLOORS.length) { extractXutianHall(); return; }
+    const nextFl = XUTIAN_FLOORS[nextNum - 1];
+    const con = XUTIAN_CONTRACTS.find(c => c.id === contractId) || XUTIAN_CONTRACTS[0];
+    state.xutianFloor = nextNum;
+    state.wave = nextNum;
+    state.xutianBossSpawned = false;
+    state.xutianContract = con;
+    state.stage = STAGES[nextFl.stageId - 1] || STAGES[13];
+    state.difficulty = nextFl.diff;
+    state.waveTimer = 15;
+    state.enemies = []; state.enemyProjs = []; state.zones = [];
+    healPlayer(Math.max(12, Math.round(state.player.maxHp * 0.35)), false);
+    document.getElementById('xutianChoiceOverlay').classList.add('hidden');
+    activeModal = null;
+    sfx.gem();
+    updateHud(1);
+    showZoneToast(`🏯 步入第 ${nextNum}/9 層【${nextFl.zone}】· ${con.icon}${con.name}`, `鎮層古魔【${nextFl.bossName}】將於 15 秒後現身！`);
+  }
+
+  // ==================== XUTIAN HALL MODAL, TREASURY & BUTIAN PILL (虛天殿・虛天寶庫・補天丹) ====================
+  function openXutianModal(tab = 'dungeon') {
+    if (scene !== 'town') {
+      showZoneToast('🏯 請回主城開啟虛天殿', '戰鬥中無法開啟虛天殿介面，請先完成秘境或回城！');
+      return;
+    }
+    closeAllModals(false);
+    activeModal = 'xutian';
+    xutianTab = (tab === 'treasury') ? 'treasury' : 'dungeon';
+    renderXutianModal();
+    document.getElementById('xutianOverlay').classList.remove('hidden');
+  }
+
+  function eatButianPill() {
+    const pills = Math.max(0, Math.round(Number(saveData.butianPills) || 0));
+    const eaten = Math.max(0, Math.round(Number(saveData.butianEaten) || 0));
+    const cap = getButianCap(saveData.char);
+    if (pills <= 0) {
+      sfx.hurt();
+      showZoneToast('💊 尚無補天丹可服用', '可挑戰虛天殿中／內／頂層有機緣掉落，或在虛天寶庫以 25 ✨ 精魄兌換！');
+      return false;
+    }
+    if (eaten >= BUTIAN_PILL_MAX) {
+      sfx.hurt();
+      showZoneToast(`💊 補天丹已達圓滿上限 (${BUTIAN_PILL_MAX}/${BUTIAN_PILL_MAX})`, '多餘補天丹可使用下方「滿丹轉化」換取虛天精魄或靈寵碎片！');
+      return false;
+    }
+    if (eaten >= cap) {
+      sfx.hurt();
+      const nextNeed = (saveData.char.realmTier || 0) < 3 ? '結丹期 (上限10)' : (saveData.char.realmTier || 0) === 3 ? '元嬰期 (上限20)' : '化神期 (上限30)';
+      showZoneToast(`🔒 已達當前境界服丹上限 (${eaten}/${cap})`, `突破至【${nextNeed}】即可繼續服用更多補天丹！`);
+      return false;
+    }
+    saveData.butianPills = pills - 1;
+    saveData.butianEaten = eaten + 1;
+    if (state) recalcStats();
+    writeSave(true); sfx.breakthrough();
+    const bt = getButianBonuses(saveData);
+    showZoneToast(`💊 服用補天丹成功！（${bt.eaten}/${BUTIAN_PILL_MAX} 顆）`, `永久獲得獨立最終傷害 +${(bt.finalDmgPct * 100).toFixed(1)}% · 氣血 +${(bt.hpPct * 100).toFixed(0)}% · 防禦 +${(bt.armorPct * 100).toFixed(0)}%！`);
+    renderXutianModal(); updateHud(1);
+    return true;
+  }
+
+  function transmuteButianPill(target = 'essence') {
+    const pills = Math.max(0, Math.round(Number(saveData.butianPills) || 0));
+    const eaten = Math.max(0, Math.round(Number(saveData.butianEaten) || 0));
+    if (eaten < BUTIAN_PILL_MAX) {
+      sfx.hurt();
+      showZoneToast('⚠️ 尚未吃滿 30 顆補天丹', '須先服滿 30/30 顆補天丹圓滿後，才可將多餘補天丹轉化為其他資源！');
+      return false;
+    }
+    if (pills <= 0) {
+      sfx.hurt();
+      showZoneToast('💊 沒有多餘補天丹可轉化', '目前持有補天丹為 0 顆！');
+      return false;
+    }
+    saveData.butianPills = pills - 1;
+    if (target === 'shards') {
+      saveData.petShards = (saveData.petShards || 0) + 40;
+      writeSave(true); sfx.gem();
+      showZoneToast('🐾 滿丹轉化成功！', '消耗 1 顆補天丹 → 獲得 🐾 靈寵碎片 ×40！');
+    } else {
+      saveData.xutianEssence = (saveData.xutianEssence || 0) + 5;
+      writeSave(true); sfx.gem();
+      showZoneToast('✨ 滿丹轉化成功！', '消耗 1 顆補天丹 → 獲得 ✨ 虛天精魄 ×5！');
+    }
+    renderXutianModal(); updateHud(1);
+    return true;
+  }
+
+  function exchangeXutianEssence(kind) {
+    const cost = XUTIAN_EXCHANGE_COSTS[kind];
+    if (!cost) return false;
+    const have = Math.max(0, Math.round(Number(saveData.xutianEssence) || 0));
+    if (have < cost) {
+      sfx.hurt();
+      showZoneToast('✨ 虛天精魄不足！', `此項兌換需 ${cost} 枚虛天精魄（目前持有 ${have} 枚）！`);
+      return false;
+    }
+    if (kind === 'treasure') {
+      const tr = rollTreasureDrop(saveData.char);
+      if (!tr) {
+        sfx.hurt();
+        showZoneToast('🏺 全部通天法寶已集齊！', `您已擁有全數 ${TREASURES.length} 件通天法寶，不會重複兌換，建議改換補天丹或召靈券！`);
+        return false;
+      }
+      saveData.xutianEssence = have - cost;
+      if (!saveData.treasures || typeof saveData.treasures !== 'object') saveData.treasures = {};
+      saveData.treasures[tr.id] = Math.max(1, Number(saveData.treasures[tr.id]) || 0);
+      syncMilestoneMounts(false);
+      if (state) recalcStats();
+      writeSave(true); sfx.breakthrough();
+      showZoneToast(`🏺 虛天寶庫兌換成功！獲得【${tr.icon} ${tr.name}】！`, `消耗 ${cost} ✨ 精魄 · 全新未擁有通天法寶已收錄法寶閣！`);
+      renderXutianModal(); updateHud(1);
+      return tr;
+    }
+    if (kind === 'pill') {
+      saveData.xutianEssence = have - cost;
+      saveData.butianPills = (saveData.butianPills || 0) + 1;
+      writeSave(true); sfx.breakthrough();
+      showZoneToast('💊 兌換【補天丹 ×1】成功！', `消耗 ${cost} ✨ 精魄 · 可立即點擊上方按鈕服用強化道基！`);
+      renderXutianModal(); updateHud(1);
+      return true;
+    }
+    if (kind === 'tickets2') {
+      saveData.xutianEssence = have - cost;
+      saveData.petTickets = (saveData.petTickets || 0) + 2;
+      writeSave(true); sfx.gem();
+      showZoneToast('🎟️ 兌換【靈寵召靈券 ×2】成功！', `消耗 ${cost} ✨ 精魄 · 可前往靈獸齋召喚靈寵！`);
+      renderXutianModal(); updateHud(1);
+      return true;
+    }
+    return false;
+  }
+
+  function renderXutianModal() {
+    const ch = saveData.char || {};
+    const rt = ch.realmTier || 0;
+    const unlocked = rt >= XUTIAN_REQ_REALM_TIER;
+    const st = getXutianDailyStatus();
+    const best = saveData.bestXutianFloor || 0;
+    const bt = getButianBonuses(saveData);
+    const cap = getButianCap(ch);
+    const ess = Math.max(0, Math.round(Number(saveData.xutianEssence) || 0));
+    const pills = Math.max(0, Math.round(Number(saveData.butianPills) || 0));
+    const tix = Math.max(0, Math.round(Number(saveData.petTickets) || 0));
+    const shards = Math.max(0, Math.round(Number(saveData.petShards) || 0));
+
+    const bestEl = document.getElementById('xutianBestBadge');
+    if (bestEl) bestEl.textContent = `最高 ${best}/${XUTIAN_FLOORS.length} 層`;
+
+    const strip = document.getElementById('xutianResStrip');
+    if (strip) {
+      strip.innerHTML = `
+        <div class="bg-[#082f49]/90 border border-[#14b8a6] rounded-lg px-2 py-1 flex items-center justify-between"><span class="text-[#99f6e4] font-bold">✨ 虛天精魄</span><b class="font-mono text-[#5eead4]">${ess}</b></div>
+        <div class="bg-[#2c210a]/90 border border-[#eab308] rounded-lg px-2 py-1 flex items-center justify-between"><span class="text-[#fef08a] font-bold">💊 補天丹</span><b class="font-mono text-[#fde047]">${pills} <span class="text-[9.5px] text-[#cbd5e1]">(${bt.eaten}/${BUTIAN_PILL_MAX})</span></b></div>
+        <div class="bg-[#2b1024]/90 border border-[#ec4899] rounded-lg px-2 py-1 flex items-center justify-between"><span class="text-[#fbcfe8] font-bold">🎟️ 召靈券</span><b class="font-mono text-[#f9a8d4]">${tix}</b></div>
+        <div class="bg-[#0c2419]/90 border border-[#16a34a] rounded-lg px-2 py-1 flex items-center justify-between"><span class="text-[#bbf7d0] font-bold">🐾 靈寵碎片</span><b class="font-mono text-[#86efac]">${shards}</b></div>`;
+    }
+
+    document.querySelectorAll('#xutianTabBar button[data-xtab]').forEach(btn => {
+      const act = btn.dataset.xtab === xutianTab;
+      btn.className = `xian-btn ${act ? 'xian-btn-jade' : ''} py-1.5 text-xs font-black`;
+    });
+
+    const body = document.getElementById('xutianBody');
+    if (!body) return;
+
+    if (xutianTab === 'dungeon') {
+      const canPay = st.isFree || (saveData.stones || 0) >= st.nextCost;
+      const canEnter = unlocked && st.rem > 0 && canPay;
+      const btnLabel = !unlocked
+        ? '🔒 須突破【結丹期 (Lv.60)】解鎖'
+        : st.rem <= 0
+          ? `今日次數已用罄 (${st.used}/${st.max}) · 明日 00:00 重置`
+          : st.isFree
+            ? `🏯 踏入虛天殿（今日免費 · 剩 ${st.rem}/${st.max} 場）`
+            : `🏯 加開第 ${st.used + 1} 場（消耗 ${st.nextCost.toLocaleString()} 💎 · 剩 ${st.rem}/${st.max} 場）`;
+      const floorCards = XUTIAN_FLOORS.map(fl => {
+        const cleared = fl.floor <= best;
+        const zoneCol = fl.diff === 'shura' ? '#fb7185' : fl.diff === 'mojie' ? '#fb923c' : '#5eead4';
+        const bdCol = cleared ? '#16a34a' : (fl.diff === 'shura' ? '#9f1239' : fl.diff === 'mojie' ? '#9a3412' : '#0f766e');
+        const lootNote = fl.pillP > 0 ? `🐾碎片+${fl.shards} · 券／✨精魄／💊補天丹` : `🐾碎片+${fl.shards} · 召靈券／✨虛天精魄`;
+        return `
+          <div class="bg-[#141c28] rounded-lg p-2 border space-y-0.5" style="border-color:${bdCol}">
+            <div class="flex items-center justify-between gap-1 text-xs">
+              <span class="font-black" style="color:${zoneCol}">第 ${fl.floor} 層 · ${fl.zone}</span>
+              ${cleared ? '<span class="text-[9.5px] font-black px-1 py-0.5 rounded bg-[#14532d] text-[#86efac]">✓已破</span>' : `<span class="text-[9.5px] font-mono text-[#94a3b8]">${fl.bench}</span>`}
+            </div>
+            <div class="text-[10.5px] text-[#e2e8f0] font-bold truncate">👹 ${fl.bossName}${fl.affixCnt > 0 ? ` <span class="text-[#fda4af]">(${fl.affixCnt}詞綴)</span>` : ''}</div>
+            <div class="text-[10px] text-[#94a3b8] truncate">${lootNote}</div>
+          </div>`;
+      }).join('');
+      body.innerHTML = `
+        <div class="bg-[#141c28] border border-[#2dd4bf]/70 rounded-xl p-2.5 sm:p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+            <span class="font-black text-[#fef3c7]">⚔️ 九層高風險奪寶 · 全層難度再強化 +20%</span>
+            <span class="font-mono font-bold text-[#5eead4]">今日剩餘 ${st.rem}/${st.max} 場（免費 1 ＋ 8萬／18萬💎 加開 2）</span>
+          </div>
+          <div class="text-[11px] text-[#cbd5e1] leading-relaxed">
+            • 殿內為<b>純靈寵／精魄／補天丹</b>專屬奪寶池（不混入一般裝備／魔核）。<br>
+            • 每擊破 1 層可選擇<b>「✅ 攜寶安全撤離（100% 領取）」</b>，或簽署 3 階虛天契約續戰下一層（高契約加成碎片與稀有機緣，但續戰敗陣僅保底 <b>50%</b>）。
+          </div>
+          <button id="btnEnterXutian" class="xian-btn ${canEnter ? 'xian-btn-gold' : ''} w-full py-2 text-xs sm:text-sm font-black${canEnter ? '' : ' opacity-60'}" ${canEnter ? '' : 'disabled'}>${btnLabel}</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">${floorCards}</div>`;
+      const btnEnt = body.querySelector('#btnEnterXutian');
+      if (btnEnt) btnEnt.onclick = () => enterXutianHall();
+    } else {
+      const ownedTrCnt = Object.keys(saveData.treasures || {}).filter(id => saveData.treasures[id] > 0 && TREASURE_MAP[id]).length;
+      const unownedTrCnt = Math.max(0, TREASURES.length - ownedTrCnt);
+      const canEat = pills > 0 && bt.eaten < cap && bt.eaten < BUTIAN_PILL_MAX;
+      const isPillMaxed = bt.eaten >= BUTIAN_PILL_MAX;
+      const eatBtnLbl = isPillMaxed
+        ? `👑 補天丹已圓滿 (${BUTIAN_PILL_MAX}/${BUTIAN_PILL_MAX})`
+        : bt.eaten >= cap
+          ? `🔒 已達當前境界上限 (${bt.eaten}/${cap} · 破境解鎖)`
+          : pills <= 0
+            ? '💊 尚無補天丹可服用'
+            : `💊 立即服用 1 顆補天丹（持有 ${pills} 顆）`;
+      body.innerHTML = `
+        <div class="bg-[#1b160c] border-2 border-[#eab308] rounded-xl p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="font-brush font-black text-sm text-[#fef08a]">💊 補天丹・永久道基淬煉（${bt.eaten} / ${BUTIAN_PILL_MAX} 顆）</span>
+            <span class="text-[10.5px] font-bold px-2 py-0.5 rounded bg-black/40 border border-[#ca8a04] text-[#fde047]">境界上限：結丹10 / 元嬰20 / 化神30（現上限 ${cap}）</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
+            <div class="bg-black/35 rounded p-1.5 border border-[#854d0e]"><div class="text-[9.5px] text-[#cbd5e1]">獨立最終傷害</div><div class="font-mono font-black text-[#fde047]">+${(bt.finalDmgPct * 100).toFixed(1)}%</div></div>
+            <div class="bg-black/35 rounded p-1.5 border border-[#854d0e]"><div class="text-[9.5px] text-[#cbd5e1]">最大氣血</div><div class="font-mono font-black text-[#86efac]">+${(bt.hpPct * 100).toFixed(0)}%</div></div>
+            <div class="bg-black/35 rounded p-1.5 border border-[#854d0e]"><div class="text-[9.5px] text-[#cbd5e1]">基礎防禦</div><div class="font-mono font-black text-[#7dd3fc]">+${(bt.armorPct * 100).toFixed(0)}%</div></div>
+          </div>
+          <div class="text-[10.5px] text-[#e2e8f0]">每服 1 顆永久獲得：<b>獨立最終傷害 +1.5% · 氣血 +2.0% · 防禦 +1.0%</b>（與裝備／套裝／法寶獨立相乘，滿 30 顆共 ×1.45 獨立增傷！）</div>
+          <button id="btnEatButian" class="xian-btn ${canEat ? 'xian-btn-gold' : ''} w-full py-2 text-xs font-black${canEat ? '' : ' opacity-60'}" ${canEat ? '' : 'disabled'}>${eatBtnLbl}</button>
+          ${isPillMaxed ? `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 border-t border-white/10">
+            <button id="btnTransButianEss" class="xian-btn xian-btn-jade py-1.5 text-xs font-black${pills > 0 ? '' : ' opacity-60'}" ${pills > 0 ? '' : 'disabled'}>✨ 滿丹轉化：1 丹 → +5 虛天精魄</button>
+            <button id="btnTransButianShards" class="xian-btn py-1.5 text-xs font-black${pills > 0 ? '' : ' opacity-60'}" ${pills > 0 ? '' : 'disabled'}>🐾 滿丹轉化：1 丹 → +40 靈寵碎片</button>
+          </div>` : ''}
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-black text-[#5eead4]">✨ 虛天精魄兌換（現有 ${ess} 枚）</span>
+            <span class="text-[10.5px] text-[#94a3b8]">未擁有法寶：${unownedTrCnt} / ${TREASURES.length} 件</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="bg-[#141c28] border border-[#c084fc] rounded-xl p-2.5 flex flex-col justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="font-black text-xs text-[#f3e8ff]">🏺 隨機未擁有法寶</div>
+                <div class="text-[10.5px] text-[#cbd5e1]">自尚未持有的通天法寶中隨機開出 1 件（優先本門派／通用，<b>絕不重複</b>！）</div>
+              </div>
+              <button data-xtex="treasure" class="xian-btn ${ess >= XUTIAN_EXCHANGE_COSTS.treasure && unownedTrCnt > 0 ? 'xian-btn-gold' : ''} w-full py-1.5 text-xs font-black${ess >= XUTIAN_EXCHANGE_COSTS.treasure && unownedTrCnt > 0 ? '' : ' opacity-60'}" ${ess >= XUTIAN_EXCHANGE_COSTS.treasure && unownedTrCnt > 0 ? '' : 'disabled'}>${unownedTrCnt <= 0 ? '👑 已集齊 66 件' : `兌換 (${XUTIAN_EXCHANGE_COSTS.treasure} ✨)`}</button>
+            </div>
+            <div class="bg-[#141c28] border border-[#eab308] rounded-xl p-2.5 flex flex-col justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="font-black text-xs text-[#fde047]">💊 補天丹 ×1</div>
+                <div class="text-[10.5px] text-[#cbd5e1]">虛天鼎凝練之先天靈丹，永久提升獨立最終傷害、氣血與防禦！</div>
+              </div>
+              <button data-xtex="pill" class="xian-btn ${ess >= XUTIAN_EXCHANGE_COSTS.pill ? 'xian-btn-gold' : ''} w-full py-1.5 text-xs font-black${ess >= XUTIAN_EXCHANGE_COSTS.pill ? '' : ' opacity-60'}" ${ess >= XUTIAN_EXCHANGE_COSTS.pill ? '' : 'disabled'}>兌換 (${XUTIAN_EXCHANGE_COSTS.pill} ✨)</button>
+            </div>
+            <div class="bg-[#141c28] border border-[#ec4899] rounded-xl p-2.5 flex flex-col justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="font-black text-xs text-[#fbcfe8]">🎟️ 靈寵召靈券 ×2</div>
+                <div class="text-[10.5px] text-[#cbd5e1]">超值兌換 2 張靈寵召靈券，立即前往「柳玉・靈獸齋」召喚高階靈寵！</div>
+              </div>
+              <button data-xtex="tickets2" class="xian-btn ${ess >= XUTIAN_EXCHANGE_COSTS.tickets2 ? 'xian-btn-jade' : ''} w-full py-1.5 text-xs font-black${ess >= XUTIAN_EXCHANGE_COSTS.tickets2 ? '' : ' opacity-60'}" ${ess >= XUTIAN_EXCHANGE_COSTS.tickets2 ? '' : 'disabled'}>兌換 (${XUTIAN_EXCHANGE_COSTS.tickets2} ✨)</button>
+            </div>
+          </div>
+        </div>`;
+      const bEat = body.querySelector('#btnEatButian'); if (bEat) bEat.onclick = () => eatButianPill();
+      const bTe = body.querySelector('#btnTransButianEss'); if (bTe) bTe.onclick = () => transmuteButianPill('essence');
+      const bTs = body.querySelector('#btnTransButianShards'); if (bTs) bTs.onclick = () => transmuteButianPill('shards');
+      body.querySelectorAll('button[data-xtex]').forEach(btn => {
+        btn.onclick = () => exchangeXutianEssence(btn.dataset.xtex);
+      });
+    }
+  }
+
   function returnToTown() {
-    if (!state) return; syncPlayerToSave(true);
+    if (!state) return;
+    if (state.isXutian && !state.xutianFinalCommitted) {
+      const salv = commitXutianLoot(false) || { shards: 0, tickets: 0, essence: 0, pills: 0 };
+      enterTown('🏯 已捏碎傳送符撤離虛天殿！', `中途撤離保底帶回 50%：🐾碎片+${salv.shards} · 🎟️券+${salv.tickets} · ✨精魄+${salv.essence} · 💊補天丹+${salv.pills}`);
+      return;
+    }
+    syncPlayerToSave(true);
     const unidCnt = state.lootedThisRun.filter(x => !x.identified).length;
     enterTown('🌀 已捏碎傳送符返回黃楓谷仙坊！', `帶回 ${state.stonesEarned.toLocaleString()} 靈石與 ${state.lootedThisRun.length} 件裝備（${unidCnt} 件待鑑定）！`);
   }
@@ -20614,12 +21764,21 @@
   function openEndModal(win) {
     if (state) state.endOpened = true;
     const pb = document.getElementById('postBossActionBar'); if (pb) pb.classList.add('hidden');
+    if (state && state.isXutian && !state.xutianFinalCommitted) commitXutianLoot(!!win);
     activeModal = 'end'; syncPlayerToSave(true);
-    const p = state.player, stg = state.stage, isTrial = !!(state.isTrial && state.trial), tr = isTrial ? state.trial : null, isEnd = !!state.isEndless;
-    const nxt = (isTrial || isEnd) ? null : STAGES[stg.id], mob = isMobUI();
+    const p = state.player, stg = state.stage, isTrial = !!(state.isTrial && state.trial), tr = isTrial ? state.trial : null, isEnd = !!state.isEndless, isXt = !!state.isXutian;
+    const nxt = (isTrial || isEnd || isXt) ? null : STAGES[stg.id], mob = isMobUI();
     const maxW = state.maxWaves || WAVES_PER_STAGE;
     const nxtBt = getNextBreakthroughStatus(saveData.char);
-    if (isEnd) {
+    if (isXt) {
+      const clrF = state.xutianClearedFloor || 0;
+      const bestXt = saveData.bestXutianFloor || 0;
+      const full9 = clrF >= XUTIAN_FLOORS.length && win;
+      document.getElementById('endHeadline').textContent = full9 ? '👑 虛天殿九層全破！' : win ? `🏯 虛天殿・第 ${clrF} 層攜寶撤離！` : `💀 虛天殿第 ${state.xutianFloor} 層失利`;
+      document.getElementById('endSubline').textContent = win
+        ? `本場奪寶戰利品 100% 滿額入庫（歷史最高：第 ${bestXt}/9 層）！可至「🏛️ 虛天寶庫」兌換隨機未擁有法寶與服用補天丹！`
+        : `於第 ${state.xutianFloor} 層身受重傷，已保底搶救 50% 累計戰利品（已過 ${clrF} 層 · 歷史最高 ${bestXt}/9 層）！`;
+    } else if (isEnd) {
       const clearedF = state.endlessClearedWave || 0;
       const bestF = saveData.bestEndlessWave || 0;
       document.getElementById('endHeadline').textContent = `🗼 無盡鎮魔塔・通關第 ${clearedF} 層`;
@@ -20650,13 +21809,23 @@
                 : '恭喜制霸☠️ 修羅二十大秘境・登峰造極！')
         : '本場靈石、裝備、魔核與永久修為皆 100% 保留！可回前面秘境刷裝備與魔核強化戰力！';
     }
-    const waveSummaryTxt = isEnd ? `第${state.endlessClearedWave || 0}層·最高${saveData.bestEndlessWave || 0}層` : `第${state.wave}/${maxW}波·Lv.${p.runLevel}`;
+    const waveSummaryTxt = isXt ? `過${state.xutianClearedFloor || 0}/9層·最高${saveData.bestXutianFloor || 0}` : isEnd ? `第${state.endlessClearedWave || 0}層·最高${saveData.bestEndlessWave || 0}層` : `第${state.wave}/${maxW}波·Lv.${p.runLevel}`;
     document.getElementById('endSummaryGrid').innerHTML = `
       <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">永久境界</div><div class="font-black text-xs sm:text-sm text-[#fde047]">${REALMS[p.realmTier].short} Lv.${p.level}</div></div>
-      <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">${isEnd ? '無盡層數' : '波數 / 局內'}</div><div class="font-mono font-black text-xs sm:text-sm text-[#facc15]">${waveSummaryTxt}</div></div>
+      <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">${isXt ? '虛天殿層數' : isEnd ? '無盡層數' : '波數 / 局內'}</div><div class="font-mono font-black text-xs sm:text-sm text-[#facc15]">${waveSummaryTxt}</div></div>
       <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">斬殺妖獸</div><div class="font-mono font-black text-xs sm:text-sm text-[#f87171]">${state.kills}</div></div>
       <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">獲得靈石</div><div class="font-mono font-black text-xs sm:text-sm text-[#5eead4]">+${state.stonesEarned.toLocaleString()}</div></div>`;
     const dl = document.getElementById('endDropsList');
+    if (isXt) {
+      const floot = state.xutianCommittedLoot || { shards: 0, tickets: 0, essence: 0, pills: 0 };
+      const xtBadges = [
+        `<span class="px-2 py-0.5 rounded border border-[#16a34a] bg-[#0c2419] text-[#86efac] font-black">🐾 靈寵碎片 ×${floot.shards}</span>`,
+        `<span class="px-2 py-0.5 rounded border border-[#ec4899] bg-[#2b1024] text-[#fbcfe8] font-black">🎟️ 靈寵召靈券 ×${floot.tickets}</span>`,
+        `<span class="px-2 py-0.5 rounded border border-[#14b8a6] bg-[#082f49] text-[#5eead4] font-black">✨ 虛天精魄 ×${floot.essence}</span>`,
+        `<span class="px-2 py-0.5 rounded border border-[#eab308] bg-[#2c210a] text-[#fde047] font-black">💊 補天丹 ×${floot.pills}</span>`,
+      ];
+      dl.innerHTML = xtBadges.join('') + `<span class="px-2 py-0.5 rounded bg-[#1e293b] text-[#94a3b8] font-bold">${win ? '100% 滿額入庫' : '戰敗保底 50%'}</span>`;
+    } else {
     const tokBadges = (state.tokenAwardedThisRun && state.tokenAwardedThisRun.token)
       ? [`<span class="px-1.5 py-0.5 rounded border-2 border-[#fde047] bg-[#2c210a] text-[#fde047] font-black">🏅 ${state.tokenAwardedThisRun.token.icon} ${state.tokenAwardedThisRun.token.name}（永久信物）</span>`]
       : [];
@@ -20678,6 +21847,7 @@
     dl.innerHTML = allBadges.length
       ? allBadges.slice(0, maxB).join('') + (allBadges.length > maxB ? `<span class="px-1.5 py-0.5 rounded bg-[#1e293b] text-[#fde047] font-bold">…共 ${allBadges.length} 件</span>` : '')
       : '<span class="text-[#64748b]">本場尚未拾獲裝備、魔核或法寶</span>';
+    }
     const specialLabels = {
       nascent_soul:   { icon:'👑', name:'元嬰法相天雷', color:'#fde047' },
       wind_dash:      { icon:'🌬️', name:'築基御風殘影', color:'#38bdf8' },
@@ -20689,7 +21859,13 @@
     document.getElementById('endDamageBars').innerHTML = sorted.map(([sid, dmg]) => { const sk = SKILLS[sid] || specialLabels[sid] || { icon:'⚡', name:'法寶特效', color:'#f59e0b' }; const isTr = isSkillTransmuted(sid); const trMeta = isTr ? ((state.transmutedInfos && state.transmutedInfos[sid]) || getSkillTransmuteMeta(sid)) : null; const trTag = isTr ? ' <span class="transmute-pill">🌈質變</span>' : ''; const tagHtml = SKILLS[sid] ? ` ${renderSkillDmgBadge(SKILLS[sid], true)}` : ''; return `<div class="text-[11px] sm:text-xs"><div class="flex justify-between items-center font-bold mb-0.5"><span class="inline-flex items-center gap-1">${sk.icon} ${isTr ? trMeta.evoName : sk.name}${trTag}${tagHtml}</span><span class="font-mono">${dmg.toLocaleString()}</span></div><div class="bar-track h-1.5 sm:h-2 w-full"><div style="width:${Math.max(4, Math.round((dmg/maxD)*100))}%;background:${sk.color}" class="h-full"></div></div></div>`; }).join('');
     const row = document.getElementById('endActionRow'); row.innerHTML = '';
     row.className = mob ? 'grid grid-cols-2 gap-1.5 pt-0.5' : 'flex flex-col sm:flex-row gap-2.5 pt-1';
-    if (isEnd) {
+    if (isXt) {
+      const bx = document.createElement('button');
+      bx.className = `xian-btn xian-btn-jade ${mob ? 'col-span-full py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`;
+      bx.textContent = '🏛️ 回城開虛天寶庫／補天丹';
+      bx.onclick = () => { enterTown(); openXutianModal('treasury'); };
+      row.appendChild(bx);
+    } else if (isEnd) {
       const br = document.createElement('button');
       br.className = `xian-btn xian-btn-gold ${mob ? 'col-span-full py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`;
       br.textContent = `🔄 從第 ${state.endlessStartWave || 1} 層再戰`;
@@ -20888,6 +22064,13 @@
       btnTownEnd.innerHTML = endOk ? '<span>🗼 無盡塔</span>' : '<span>🔒 無盡塔</span>';
       btnTownEnd.classList.toggle('opacity-60', !endOk);
     }
+    const btnTownXt = document.getElementById('btnTownXutian');
+    if (btnTownXt) {
+      const xtOk = (pObj.realmTier || 0) >= XUTIAN_REQ_REALM_TIER;
+      const xtSt = getXutianDailyStatus();
+      btnTownXt.innerHTML = xtOk ? `<span>🏯 虛天殿 (${xtSt.rem}/${xtSt.max})</span>` : '<span>🔒 虛天殿</span>';
+      btnTownXt.classList.toggle('opacity-60', !xtOk);
+    }
 
     if (scene === 'town') {
       document.getElementById('hudStones').textContent = saveData.stones.toLocaleString();
@@ -20901,9 +22084,12 @@
     const maxW = state.maxWaves || WAVES_PER_STAGE;
     const miniWaves = (state.isTrial && state.trial && state.trial.miniWaves) ? state.trial.miniWaves : [5, 10, 15];
     const endTierHud = state.isEndless ? getEndlessTierInfo(state.wave) : null;
-    document.getElementById('hudWaveBadge').textContent = state.isEndless
-      ? `🗼 ${endTierHud.short} ${state.wave}層`
-      : (state.wave <= maxW ? `${state.wave}/${maxW}波` : `無盡${state.wave}波`);
+    const xtFlHud = state.isXutian ? (XUTIAN_FLOORS[(state.xutianFloor || 1) - 1] || XUTIAN_FLOORS[0]) : null;
+    document.getElementById('hudWaveBadge').textContent = state.isXutian
+      ? `🏯 ${state.xutianFloor}/${XUTIAN_FLOORS.length}層`
+      : state.isEndless
+        ? `🗼 ${endTierHud.short} ${state.wave}層`
+        : (state.wave <= maxW ? `${state.wave}/${maxW}波` : `無盡${state.wave}波`);
     document.getElementById('hudTimer').textContent = formatTime(state.time);
     const goalEl = document.getElementById('hudStageGoal');
     const pbBar = document.getElementById('postBossActionBar');
@@ -20918,7 +22104,15 @@
       }
     } else {
       if (pbBar) pbBar.classList.add('hidden');
-      if (state.isEndless) {
+      if (state.isXutian) {
+        if (state.xutianBossSpawned) {
+          goalEl.textContent = '👹 鎮層古魔';
+          goalEl.style.background = '#b91c1c';
+        } else {
+          goalEl.textContent = `古魔 ${formatTime(Math.max(0, state.waveTimer))}`;
+          goalEl.style.background = '#0f766e';
+        }
+      } else if (state.isEndless) {
         const bossUp = state.enemies.some(e => e.isBoss && !e.dead);
         if (bossUp) {
           goalEl.textContent = '👹 鎮塔首領';
@@ -20940,9 +22134,11 @@
     }
     const curDiffHud = state.difficulty || 'normal';
     const dPreHud = curDiffHud === 'shura' ? '☠️修羅 · ' : curDiffHud === 'mojie' ? '🔥魔劫 · ' : '';
-    document.getElementById('hudZone').textContent = state.isEndless
-      ? `🗼 無盡塔 · ${state.stage.name}`
-      : (state.isTrial ? `🏯 ${state.trial.name}` : `${dPreHud}${state.stage.name}`);
+    document.getElementById('hudZone').textContent = state.isXutian
+      ? `🏯 虛天殿 · ${xtFlHud.zone}${state.xutianContract ? ` · ${state.xutianContract.icon}` : ''}`
+      : state.isEndless
+        ? `🗼 無盡塔 · ${state.stage.name}`
+        : (state.isTrial ? `🏯 ${state.trial.name}` : `${dPreHud}${state.stage.name}`);
     // Active Event & Event Buffs Compact HUD Strip
     const evStrip = document.getElementById('hudEventStrip');
     if (evStrip) {
@@ -21069,6 +22265,16 @@
   if (btnHudCodexEl) btnHudCodexEl.onclick = () => { sfx.init(); if (activeModal === 'codex') closeAllModals(); else if (!activeModal || activeModal === 'pause') openCodexModal(); };
   document.getElementById('btnAutoEquip').onclick = () => { sfx.init(); autoEquipBestGear(); };
   document.getElementById('btnBagOpenCores').onclick = () => { sfx.init(); openCoreModal(); };
+  const btnBagVault = document.getElementById('btnBagOpenVault');
+  if (btnBagVault) btnBagVault.onclick = () => { sfx.init(); openVaultModal(); };
+  const btnVaultGotoBag = document.getElementById('btnVaultGotoBag');
+  if (btnVaultGotoBag) btnVaultGotoBag.onclick = () => { sfx.init(); openBagModal(); };
+  const btnVaultDepHigh = document.getElementById('btnVaultDepHigh');
+  if (btnVaultDepHigh) btnVaultDepHigh.onclick = () => { sfx.init(); depositBatchToVault('high'); };
+  const btnVaultDepAll = document.getElementById('btnVaultDepAll');
+  if (btnVaultDepAll) btnVaultDepAll.onclick = () => { sfx.init(); depositBatchToVault('all'); };
+  document.querySelectorAll('#vaultMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { vaultMobTab = b.dataset.vtab; renderVaultModal(); });
+  document.querySelectorAll('#xutianTabBar button[data-xtab]').forEach(b => b.onclick = () => { sfx.init(); xutianTab = b.dataset.xtab; renderXutianModal(); });
   document.getElementById('btnStageTabMain').onclick = () => { sfx.init(); stageModalTab = 'stages'; renderStageModal(); };
   document.getElementById('btnStageTabTrial').onclick = () => { sfx.init(); stageModalTab = 'trials'; renderStageModal(); };
   const btnStageEnd = document.getElementById('btnStageTabEndless');
@@ -21079,6 +22285,8 @@
   if (btnTRank) btnTRank.onclick = () => { sfx.init(); openLeaderboardModal('endless'); };
   const btnTEndless = document.getElementById('btnTownEndless');
   if (btnTEndless) btnTEndless.onclick = () => { sfx.init(); openStageModal('endless'); };
+  const btnTXutian = document.getElementById('btnTownXutian');
+  if (btnTXutian) btnTXutian.onclick = () => { sfx.init(); openXutianModal('dungeon'); };
   const btnRefLb = document.getElementById('btnRefreshLb');
   if (btnRefLb) btnRefLb.onclick = () => { sfx.init(); fetchGlobalLeaderboard(true); };
   document.querySelectorAll('#dailyMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { dailyMobTab = b.dataset.dailytab; renderDailyModal(); });
@@ -21096,7 +22304,7 @@
     }
     if (scene === 'town' && (ch.realmTier || 0) >= 2) { sfx.init(); openStageModal('trials'); }
   };
-  ['btnCloseStages','btnCloseBag','btnCloseTreasure','btnCloseStats','btnCloseAlchemy','btnCloseSave','btnCloseCore','btnClosePet','btnCloseMount','btnCloseCodex','btnCloseDaily','btnCloseLb','btnResume'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = closeAllModals; });
+  ['btnCloseStages','btnCloseBag','btnCloseVault','btnCloseXutian','btnCloseTreasure','btnCloseStats','btnCloseAlchemy','btnCloseSave','btnCloseCore','btnClosePet','btnCloseMount','btnCloseCodex','btnCloseDaily','btnCloseLb','btnResume'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = closeAllModals; });
   document.getElementById('btnCloseSocketPicker').onclick = closeSocketPicker;
   document.getElementById('btnCloseCompare').onclick = closeCompareModal;
   document.getElementById('btnPetPull1').onclick = () => drawPetGacha(1);
@@ -21374,6 +22582,8 @@
   window.addEventListener('resize', () => {
     if (activeModal === 'stages') renderStageModal();
     else if (activeModal === 'bag') renderBagModal();
+    else if (activeModal === 'vault') renderVaultModal();
+    else if (activeModal === 'xutian') renderXutianModal();
     else if (activeModal === 'cores') renderCoreModal();
     else if (activeModal === 'pets') renderPetModal();
     else if (activeModal === 'mounts') renderMountModal();
@@ -21424,6 +22634,23 @@
       if (!cnt) { showZoneToast('沒有可售出的黃裝', '暗金、套裝、已強化與已鑲嵌魔核的裝備已自動保護不會誤賣！'); return; }
       saveData.stones += gain; selectedBagUid = null; writeSave(); sfx.gem();
       showZoneToast(`🟡 售出 ${cnt} 件黃裝！`, `獲得 +${gain.toLocaleString()} 靈石`);
+      renderBagModal(); updateHud(1);
+    };
+  }
+  const btnSellLegend = document.getElementById('btnSellLegend');
+  if (btnSellLegend) {
+    btnSellLegend.onclick = () => {
+      let gain = 0, cnt = 0;
+      saveData.bag = saveData.bag.filter(it => {
+        if (!it || it.rarity !== 'legendary' || it.ancientId || it.ancientSet) return true;
+        const hasCore = (it.socketed || []).some(Boolean);
+        const isEnh = (it.enhance || 0) > 0;
+        if (!hasCore && !isEnh) { gain += getSellValue(it); cnt++; return false; }
+        return true;
+      });
+      if (!cnt) { showZoneToast('沒有可售出的普通暗金', '上古＊暗金、綠套、已強化與已鑲嵌魔核的裝備已自動保護不會誤賣！'); return; }
+      saveData.stones += gain; selectedBagUid = null; writeSave(); sfx.gem();
+      showZoneToast(`🟠 售出 ${cnt} 件普通暗金！`, `獲得 +${gain.toLocaleString()} 靈石（上古暗金／綠套／強化裝已自動保護）`);
       renderBagModal(); updateHud(1);
     };
   }
