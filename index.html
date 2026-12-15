@@ -654,7 +654,7 @@
     box-shadow: 0 8px 24px rgba(0,0,0,0.55); max-width: 96vw; overflow-x: auto;
   }
   .town-dock-btn {
-    position: relative; width: 38px; flex-shrink: 0; padding: 4px 1px;
+    position: relative; width: 35px; flex-shrink: 0; padding: 4px 1px;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
     font-size: 8.5px; line-height: 1.1; text-align: center;
   }
@@ -1193,6 +1193,7 @@
       <button id="dockCodex" class="xian-btn town-dock-btn border-[#e879f9] text-[#f5d0fe]"><span class="town-dock-ico">📖</span><span>圖鑑</span><span id="dockCodexCount" class="town-dock-sub text-[#f5d0fe]">0</span></button>
       <button id="dockStats" class="xian-btn town-dock-btn"><span class="town-dock-ico">☯️</span><span>靈根</span><span id="dockStatPtsBadge" class="hidden badge-pulse town-dock-badge">+0</span></button>
       <button id="dockAlchemy" class="xian-btn town-dock-btn"><span class="town-dock-ico">⚗️</span><span>煉丹</span></button>
+      <button id="dockXutianTreasury" class="xian-btn town-dock-btn border-[#14b8a6] text-[#99f6e4]"><span class="town-dock-ico">🏛️</span><span>寶庫</span><span id="dockXutianEssCount" class="town-dock-sub text-[#5eead4]">0✨</span></button>
     </div>
   </div>
 
@@ -1312,6 +1313,7 @@
         <button id="btnStageTabMain" class="xian-btn xian-btn-jade px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap">🌀 秘境(20)</button>
         <button id="btnStageTabTrial" class="xian-btn px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap border-[#eab308] text-[#fde047]">🏯 破境副本(6)</button>
         <button id="btnStageTabEndless" class="xian-btn px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap border-[#c084fc] text-[#e9d5ff]">🗼 無盡鎮魔塔</button>
+        <button id="btnStageTabXutian" class="xian-btn px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap border-[#14b8a6] text-[#5eead4]">🏯 虛天殿</button>
       </div>
       <button id="btnCloseStages" class="xian-btn px-2.5 py-1 text-xs shrink-0">✕</button>
     </div>
@@ -1331,6 +1333,9 @@
       </div>
       <div id="stageEndlessSection" class="hidden space-y-2.5">
         <div id="endlessTowerPanel" class="rounded-xl border-2 border-[#a855f7] p-3 sm:p-5 space-y-3" style="background:linear-gradient(155deg,#201233 0%,#121724 100%);"></div>
+      </div>
+      <div id="stageXutianSection" class="hidden space-y-2.5">
+        <div id="xutianStagePanel" class="space-y-2.5"></div>
       </div>
     </div>
   </div>
@@ -1724,24 +1729,22 @@
   </div>
 </div>
 
-<!-- ==================== XUTIAN HALL 9-FLOOR DUNGEON & TREASURY MODAL (虛天殿) ==================== -->
+<!-- ==================== XUTIAN TREASURY & BUTIAN PILL NPC MODAL (凌玉靈・虛天寶庫) ==================== -->
 <div id="xutianOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
   <div class="xian-window w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]" style="border-color:#14b8a6;">
     <div class="xian-header px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2" style="background:linear-gradient(90deg,#082f49 0%,#0f766e 50%,#1e1b4b 100%);border-color:#2dd4bf;">
       <div class="flex items-center gap-1.5 min-w-0">
-        <span class="font-brush font-black text-sm sm:text-base text-[#fef3c7] whitespace-nowrap">🏯 虛天殿・九層奪寶</span>
-        <span id="xutianBestBadge" class="font-mono font-black text-[10px] sm:text-xs bg-black/40 border border-[#2dd4bf] text-[#5eead4] px-1.5 py-0.5 rounded whitespace-nowrap">最高 0/9 層</span>
+        <span class="font-brush font-black text-sm sm:text-base text-[#fef3c7] whitespace-nowrap">🏛️ 凌玉靈・虛天寶庫</span>
+        <span id="xutianBestBadge" class="hud-desktop-only font-mono font-black text-[10px] sm:text-xs bg-black/40 border border-[#eab308] text-[#fde047] px-1.5 py-0.5 rounded whitespace-nowrap">補天丹 0/30</span>
       </div>
-      <button id="btnCloseXutian" class="xian-btn px-2 sm:px-2.5 py-1 text-xs shrink-0">✕</button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnTreasuryGotoXutian" class="xian-btn xian-btn-jade px-2 py-1 text-[10px] sm:text-xs whitespace-nowrap">🏯 虛天殿傳送</button>
+        <button id="btnCloseXutian" class="xian-btn px-2 sm:px-2.5 py-1 text-xs shrink-0">✕</button>
+      </div>
     </div>
     <div class="p-2.5 sm:p-4 xian-scroll space-y-2.5">
       <!-- Resource Bar -->
       <div id="xutianResStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10.5px] sm:text-xs"></div>
-      <!-- 2-Tab Switcher (Dungeon / Treasury) -->
-      <div id="xutianTabBar" class="grid grid-cols-2 gap-1.5">
-        <button data-xtab="dungeon" class="xian-btn xian-btn-jade py-1.5 text-xs font-black">⚔️ 九層奪寶</button>
-        <button data-xtab="treasury" class="xian-btn py-1.5 text-xs font-black">🏛️ 虛天寶庫・補天丹</button>
-      </div>
       <div id="xutianBody" class="space-y-2.5"></div>
     </div>
   </div>
@@ -9321,18 +9324,19 @@
   // 10. HUANGFENG VALLEY IMMORTAL TERRACE (太嶽山・黃楓谷仙坊 — RO 斐揚×崑崙 2.5D 仙俠主城!)
   // =========================================================================
   const TOWN_BOUNDS = { minX: -590, maxX: 590, minY: -385, maxY: 385 };
-  // 9 Iconic 《凡人修仙傳》 Characters + 1 Leaderboard Noticeboard Placed Spaciously Across Expanded Immortal Terrace (all ≥ 206px apart!)
+  // 10 Iconic 《凡人修仙傳》 Characters + 1 Leaderboard Noticeboard Placed Spaciously Across Expanded Immortal Terrace (all ≥ 190px apart!)
   const TOWN_NPCS = [
-    { id:'stages',      charKey:'lihuayuan',   name:'李化元・秘境傳送', role:'二十大秘境', icon:'🌀', x:-55,  y:-278, color:'#b91c1c', portal:true, action:()=>openStageModal() },
-    { id:'leaderboard', charKey:'noticeboard', name:'仙途金榜・告示牌', role:'全服排行榜', icon:'🏆', x:68,   y:-112, color:'#f59e0b', isProp:true, action:()=>openLeaderboardModal('endless') },
-    { id:'mounts',      charKey:'leiwanhe',    name:'雷萬鶴・御騎殿',   role:'修仙騎寵',   icon:'🐎', x:256,  y:-262, color:'#f59e0b', action:()=>openMountModal() },
-    { id:'cores',       charKey:'qiyunxiao',   name:'齊雲霄・魔核閣',   role:'魔核煉化',   icon:'💠', x:-418, y:-158, color:'#38bdf8', action:()=>openCoreModal() },
-    { id:'bag',         charKey:'nangongwan',  name:'南宮婉・寶光閣',   role:'裝備鑑定',   icon:'🎒', x:-278, y:12,   color:'#f472b6', action:()=>openBagModal() },
-    { id:'treasure',    charKey:'yinyue',      name:'銀月・法寶閣',     role:'通天法寶',   icon:'🏺', x:-375, y:206,  color:'#c084fc', action:()=>openTreasureModal() },
-    { id:'pets',        charKey:'liuyu',       name:'柳玉・靈獸齋',     role:'靈寵召靈',   icon:'🐾', x:438,  y:-148, color:'#34d399', action:()=>openPetModal() },
-    { id:'stats',       charKey:'mojuren',     name:'墨居仁・靈根殿',   role:'境界靈根',   icon:'☯️', x:432,  y:74,   color:'#2dd4bf', action:()=>openStatsModal() },
-    { id:'alchemy',     charKey:'xinruyin',    name:'辛如音・煉丹坊',   role:'煉丹強化',   icon:'⚗️', x:256,  y:248,  color:'#60a5fa', action:()=>openAlchemyModal() },
-    { id:'codex',       charKey:'dayan',       name:'大衍神君・圖鑑閣', role:'圖鑑共鳴',   icon:'📖', x:18,   y:272,  color:'#e879f9', action:()=>openCodexModal() },
+    { id:'stages',          charKey:'lihuayuan',   name:'李化元・秘境傳送', role:'秘境・無盡・虛天殿', icon:'🌀', x:-55,  y:-278, color:'#b91c1c', portal:true, action:()=>openStageModal() },
+    { id:'xutian_treasury', charKey:'lingyuling',  name:'凌玉靈・虛天寶庫', role:'精魄兌換・補天丹',   icon:'🏛️', x:-242, y:-238, color:'#14b8a6', action:()=>openXutianTreasuryModal() },
+    { id:'leaderboard',     charKey:'noticeboard', name:'仙途金榜・告示牌', role:'全服排行榜',         icon:'🏆', x:68,   y:-112, color:'#f59e0b', isProp:true, action:()=>openLeaderboardModal('endless') },
+    { id:'mounts',          charKey:'leiwanhe',    name:'雷萬鶴・御騎殿',   role:'修仙騎寵',           icon:'🐎', x:256,  y:-262, color:'#f59e0b', action:()=>openMountModal() },
+    { id:'cores',           charKey:'qiyunxiao',   name:'齊雲霄・魔核閣',   role:'魔核煉化',           icon:'💠', x:-418, y:-158, color:'#38bdf8', action:()=>openCoreModal() },
+    { id:'bag',             charKey:'nangongwan',  name:'南宮婉・寶光閣',   role:'裝備鑑定',           icon:'🎒', x:-278, y:12,   color:'#f472b6', action:()=>openBagModal() },
+    { id:'treasure',        charKey:'yinyue',      name:'銀月・法寶閣',     role:'通天法寶',           icon:'🏺', x:-375, y:206,  color:'#c084fc', action:()=>openTreasureModal() },
+    { id:'pets',            charKey:'liuyu',       name:'柳玉・靈獸齋',     role:'靈寵召靈',           icon:'🐾', x:438,  y:-148, color:'#34d399', action:()=>openPetModal() },
+    { id:'stats',           charKey:'mojuren',     name:'墨居仁・靈根殿',   role:'境界靈根',           icon:'☯️', x:432,  y:74,   color:'#2dd4bf', action:()=>openStatsModal() },
+    { id:'alchemy',         charKey:'xinruyin',    name:'辛如音・煉丹坊',   role:'煉丹強化',           icon:'⚗️', x:256,  y:248,  color:'#60a5fa', action:()=>openAlchemyModal() },
+    { id:'codex',           charKey:'dayan',       name:'大衍神君・圖鑑閣', role:'圖鑑共鳴',           icon:'📖', x:18,   y:272,  color:'#e879f9', action:()=>openCodexModal() },
   ];
 
   function drawTownNpc(ctx, npc, time, isNear) {
@@ -9475,7 +9479,7 @@
     }
 
     const bob = Math.sin(time * 2.4 + npc.x * 0.02) * (ck === 'yinyue' ? 2.2 : 0.9);
-    const isFemale = ck === 'nangongwan' || ck === 'yinyue' || ck === 'xinruyin' || ck === 'liuyu';
+    const isFemale = ck === 'nangongwan' || ck === 'yinyue' || ck === 'xinruyin' || ck === 'liuyu' || ck === 'lingyuling';
     const hy = -16.8;
     ctx.save(); ctx.translate(0, bob); ctx.scale(1.24, 1.24);
 
@@ -9586,6 +9590,24 @@
       ctx.beginPath(); ctx.moveTo(-5.5, 2.5); ctx.quadraticCurveTo(-2, -6.5, 6.5, -5.5); ctx.quadraticCurveTo(3.2, 0.5, 5.2, 4.0); ctx.quadraticCurveTo(-1.0, 2.0, -5.5, 2.5); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#fef9c3'; ctx.beginPath(); ctx.arc(0.5, -1.5, 1.5, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
+    } else if (ck === 'lingyuling') {
+      // 凌玉靈（星宮少主・虛天寶庫）: 星海青霓飄帶＋玄墨流瀑長髮＋懸浮青金【虛天小鼎】
+      ctx.strokeStyle = 'rgba(94,234,212,0.88)'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(-11, -3); ctx.quadraticCurveTo(-21, -17 + wind, -10, -26); ctx.quadraticCurveTo(0, -31 - wind * 0.35, 10, -26); ctx.quadraticCurveTo(21, -17 - wind, 11, -3); ctx.stroke();
+      const bhG = ctx.createLinearGradient(0, hy - 2, 0, 14.2); bhG.addColorStop(0, '#1e293b'); bhG.addColorStop(1, '#0b1120');
+      ctx.fillStyle = bhG; ctx.strokeStyle = INK; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(-8.3, hy - 2); ctx.bezierCurveTo(-12.6, -7, -12.6 - wind * 0.35, 5, -9.4 - wind * 0.55, 13.8); ctx.quadraticCurveTo(0, 15.2, 9.4 - wind * 0.35, 13.8); ctx.bezierCurveTo(12.6, 5, 12.6, -7, 8.3, hy - 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Orbiting miniature Xutian Cauldron (虛天寶鼎) emitting teal-gold aura!
+      ctx.save(); ctx.translate(17.5, -4.5 + Math.sin(time * 3.5) * 2.1);
+      const dg = ctx.createRadialGradient(0, -2, 1, 0, -2, 12); dg.addColorStop(0, 'rgba(94,234,212,0.75)'); dg.addColorStop(0.55, 'rgba(250,204,21,0.35)'); dg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(0, -2, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f766e'; ctx.strokeStyle = INK; ctx.lineWidth = 1.1;
+      ctx.fillRect(-3.8, 3.6, 1.8, 3.0); ctx.fillRect(2.0, 3.6, 1.8, 3.0);
+      const caulG = ctx.createLinearGradient(-5, -4, 5, 5); caulG.addColorStop(0, '#5eead4'); caulG.addColorStop(0.55, '#0d9488'); caulG.addColorStop(1, '#115e59');
+      ctx.fillStyle = caulG; ctx.beginPath(); ctx.arc(0, 0.4, 5.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.roundRect(-5.0, -4.8, 10.0, 2.2, 0.8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(0, -6.5 - (time * 6) % 3.2, 1.7, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
     } else if (ck === 'dayan') {
       // 大衍神君（天南百機宗師・萬象圖鑑閣）: 銀白長髮＋身側旋轉金紫天機玉卷光輪
       ctx.save(); ctx.translate(0, -11); ctx.rotate(time * 0.8);
@@ -9628,6 +9650,7 @@
       yinyue:     { inner:'#f8fafc', hi:'#c084fc', dark:'#581c87', trim:'#f5d0fe', sash:'#7e22ce' },
       xinruyin:   { inner:'#f0f9ff', hi:'#60a5fa', dark:'#1e40af', trim:'#e0f2fe', sash:'#2563eb' },
       dayan:      { inner:'#faf5ff', hi:'#9333ea', dark:'#3b0764', trim:'#fde047', sash:'#7e22ce' },
+      lingyuling: { inner:'#ecfeff', hi:'#0d9488', dark:'#115e59', trim:'#fde047', sash:'#0f766e' },
     }[ck];
 
     const sw = isFemale ? 5.8 : 6.8;
@@ -9673,7 +9696,7 @@
     ctx.beginPath(); ctx.moveTo(0, 3.1); ctx.quadraticCurveTo(-1.8 - wind * 0.3, 8.6, -2.6 - wind * 0.5, 14.0); ctx.stroke();
 
     // ---- Expressive RO 2.6-Head Jewel-Eyed Chibi Face ----
-    const eyeCol = ck === 'yinyue' || ck === 'dayan' ? '#7c3aed' : ck === 'mojuren' ? '#0f766e' : ck === 'nangongwan' ? '#d946ef' : ck === 'liuyu' ? '#10b981' : ck === 'xinruyin' ? '#0284c7' : ck === 'qiyunxiao' ? '#2563eb' : ck === 'leiwanhe' ? '#b45309' : '#991b1b';
+    const eyeCol = ck === 'yinyue' || ck === 'dayan' ? '#7c3aed' : ck === 'mojuren' || ck === 'lingyuling' ? '#0f766e' : ck === 'nangongwan' ? '#d946ef' : ck === 'liuyu' ? '#10b981' : ck === 'xinruyin' ? '#0284c7' : ck === 'qiyunxiao' ? '#2563eb' : ck === 'leiwanhe' ? '#b45309' : '#991b1b';
     drawRoChibiHead(ctx, hy, {
       female: isFemale,
       eyeCol,
@@ -9683,7 +9706,7 @@
     });
 
     // ---- Voluminous Swept RO Anime Hairstyles, Specular Hair Halo & Ornate Headgear ----
-    const topHairCol = ck === 'yinyue' || ck === 'dayan' ? '#f1f5f9' : ck === 'nangongwan' ? '#2c1c22' : ck === 'xinruyin' ? '#3f2b26' : ck === 'mojuren' ? '#2c394d' : ck === 'qiyunxiao' ? '#1e2c42' : '#332824';
+    const topHairCol = ck === 'yinyue' || ck === 'dayan' ? '#f1f5f9' : ck === 'nangongwan' ? '#2c1c22' : ck === 'xinruyin' ? '#3f2b26' : ck === 'mojuren' ? '#2c394d' : ck === 'qiyunxiao' || ck === 'lingyuling' ? '#1e2c42' : '#332824';
     const hairG = ctx.createLinearGradient(0, hy - 10, 0, hy + 8);
     hairG.addColorStop(0, roShade(topHairCol, 28)); hairG.addColorStop(0.55, topHairCol); hairG.addColorStop(1, roShade(topHairCol, -28));
     ctx.fillStyle = hairG; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.35;
@@ -9735,6 +9758,12 @@
       ctx.beginPath(); ctx.ellipse(0, hy - 8.6, 4.0, 3.0, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.roundRect(-8.4, hy - 8.6, 16.8, 2.0, 0.8); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(0, hy - 7.8, 2.0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (ck === 'lingyuling') {
+      ctx.fillStyle = hairG; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.ellipse(0, hy - 8.8, 3.8, 3.1, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.roundRect(-8.8, hy - 8.6, 17.6, 1.8, 0.8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#2dd4bf'; ctx.beginPath(); ctx.arc(0, hy - 8.0, 2.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(-0.6, hy - 8.6, 0.65, 0, Math.PI * 2); ctx.fill();
     } else if (ck === 'dayan') {
       ctx.fillStyle = hairG; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.3;
       ctx.beginPath(); ctx.ellipse(0, hy - 8.6, 4.0, 3.0, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -10035,6 +10064,7 @@
     drawSteppingCurve([[-408, -148], [-278, 12], [-145, 18], [-22, 16], [106, 40], [275, 58], [418, 72]]);
     drawSteppingCurve([[185, 22], [312, -58], [428, -138]]);
     drawSteppingCurve([[220, -148], [248, -242]]);
+    drawSteppingCurve([[-140, -150], [-192, -196], [-234, -228]]);
     drawSteppingCurve([[175, 58], [218, 152], [248, 232]]);
     drawSteppingCurve([[-22, 58], [8, 168], [18, 256]]);
     drawSteppingCurve([[-42, 46], [-208, 128], [-358, 198]]);
@@ -17692,14 +17722,80 @@
     panel.querySelector('#btnEndlessOpenRank').onclick = () => { closeAllModals(); openLeaderboardModal('endless'); };
   }
 
+  function renderXutianStageTab(ch, mob) {
+    const panel = document.getElementById('xutianStagePanel');
+    if (!panel) return;
+    const rt = (ch && ch.realmTier) || 0;
+    const unlocked = rt >= XUTIAN_REQ_REALM_TIER;
+    const st = getXutianDailyStatus();
+    const best = saveData.bestXutianFloor || 0;
+    const bt = getButianBonuses(saveData);
+    const ess = Math.max(0, Math.round(Number(saveData.xutianEssence) || 0));
+    const pills = Math.max(0, Math.round(Number(saveData.butianPills) || 0));
+    const tix = Math.max(0, Math.round(Number(saveData.petTickets) || 0));
+    const shards = Math.max(0, Math.round(Number(saveData.petShards) || 0));
+    const canPay = st.isFree || (saveData.stones || 0) >= st.nextCost;
+    const canEnter = unlocked && st.rem > 0 && canPay;
+    const btnLabel = !unlocked
+      ? '🔒 須突破【結丹期 (Lv.60)】解鎖'
+      : st.rem <= 0
+        ? `今日次數已用罄 (${st.used}/${st.max}) · 明日 00:00 重置`
+        : st.isFree
+          ? `🏯 踏入虛天殿（今日免費 · 剩 ${st.rem}/${st.max} 場）`
+          : `🏯 加開第 ${st.used + 1} 場（消耗 ${st.nextCost.toLocaleString()} 💎 · 剩 ${st.rem}/${st.max} 場）`;
+    const floorCards = XUTIAN_FLOORS.map(fl => {
+      const cleared = fl.floor <= best;
+      const zoneCol = fl.diff === 'shura' ? '#fb7185' : fl.diff === 'mojie' ? '#fb923c' : '#5eead4';
+      const bdCol = cleared ? '#16a34a' : (fl.diff === 'shura' ? '#9f1239' : fl.diff === 'mojie' ? '#9a3412' : '#0f766e');
+      const lootNote = fl.pillP > 0 ? `🐾碎片+${fl.shards} · 券／✨精魄／💊補天丹` : `🐾碎片+${fl.shards} · 召靈券／✨虛天精魄`;
+      return `
+        <div class="bg-[#141c28] rounded-lg p-2 border space-y-0.5" style="border-color:${bdCol}">
+          <div class="flex items-center justify-between gap-1 text-xs">
+            <span class="font-black" style="color:${zoneCol}">第 ${fl.floor} 層 · ${fl.zone}</span>
+            ${cleared ? '<span class="text-[9.5px] font-black px-1 py-0.5 rounded bg-[#14532d] text-[#86efac]">✓已破</span>' : `<span class="text-[9.5px] font-mono text-[#94a3b8]">${fl.bench}</span>`}
+          </div>
+          <div class="text-[10.5px] text-[#e2e8f0] font-bold truncate">👹 ${fl.bossName}${fl.affixCnt > 0 ? ` <span class="text-[#fda4af]">(${fl.affixCnt}詞綴)</span>` : ''}</div>
+          <div class="text-[10px] text-[#94a3b8] truncate">${lootNote}</div>
+        </div>`;
+    }).join('');
+    panel.innerHTML = `
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10.5px] sm:text-xs">
+        <div class="bg-[#082f49]/90 border border-[#14b8a6] rounded-lg px-2 py-1 flex items-center justify-between"><span class="text-[#99f6e4] font-bold">✨ 虛天精魄</span><b class="font-mono text-[#5eead4]">${ess}</b></div>
+        <div class="bg-[#2c210a]/90 border border-[#eab308] rounded-lg px-2 py-1 flex items-center justify-between"><span class="text-[#fef08a] font-bold">💊 補天丹</span><b class="font-mono text-[#fde047]">${pills} <span class="text-[9.5px] text-[#cbd5e1]">(${bt.eaten}/${BUTIAN_PILL_MAX})</span></b></div>
+        <div class="bg-[#2b1024]/90 border border-[#ec4899] rounded-lg px-2 py-1 flex items-center justify-between"><span class="text-[#fbcfe8] font-bold">🎟️ 召靈券</span><b class="font-mono text-[#f9a8d4]">${tix}</b></div>
+        <div class="bg-[#0c2419]/90 border border-[#16a34a] rounded-lg px-2 py-1 flex items-center justify-between"><span class="text-[#bbf7d0] font-bold">🐾 靈寵碎片</span><b class="font-mono text-[#86efac]">${shards}</b></div>
+      </div>
+      <div class="bg-[#141c28] border border-[#2dd4bf]/70 rounded-xl p-2.5 sm:p-3 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+          <span class="font-black text-[#fef3c7]">🏯 虛天殿・九層奪寶（最高 ${best}/${XUTIAN_FLOORS.length} 層 · 全層難度 +20%）</span>
+          <span class="font-mono font-bold text-[#5eead4]">今日剩餘 ${st.rem}/${st.max} 場（免費 1 ＋ 8萬／18萬💎 加開 2）</span>
+        </div>
+        <div class="text-[11px] text-[#cbd5e1] leading-relaxed">
+          • 殿內為<b>純靈寵／精魄／補天丹</b>專屬奪寶池（不混入一般裝備／魔核）。<br>
+          • 每擊破 1 層可選擇<b>「✅ 攜寶安全撤離（100%）」</b>，或簽約續戰下一層（敗陣保底 <b>50%</b>）；精魄與補天丹請至主城西北方找「<b>🏛️ 凌玉靈・虛天寶庫</b>」兌換與服用！
+        </div>
+        <div class="flex flex-col sm:flex-row gap-1.5">
+          <button id="btnEnterXutian" class="xian-btn ${canEnter ? 'xian-btn-gold' : ''} flex-1 py-2 text-xs sm:text-sm font-black${canEnter ? '' : ' opacity-60'}" ${canEnter ? '' : 'disabled'}>${btnLabel}</button>
+          <button id="btnStageGotoTreasury" class="xian-btn xian-btn-jade px-3 py-2 text-xs font-black shrink-0 whitespace-nowrap">🏛️ 前往虛天寶庫</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">${floorCards}</div>`;
+    const btnEnt = panel.querySelector('#btnEnterXutian');
+    if (btnEnt) btnEnt.onclick = () => enterXutianHall();
+    const btnTr = panel.querySelector('#btnStageGotoTreasury');
+    if (btnTr) btnTr.onclick = () => openXutianTreasuryModal();
+  }
+
   function renderStageModal() {
     const ch = saveData.char, mob = isMobUI();
     const btnMain = document.getElementById('btnStageTabMain');
     const btnTrial = document.getElementById('btnStageTabTrial');
     const btnEndless = document.getElementById('btnStageTabEndless');
+    const btnXutian = document.getElementById('btnStageTabXutian');
     const mainSec = document.getElementById('stageMainSection');
     const trialSec = document.getElementById('stageTrialSection');
     const endlessSec = document.getElementById('stageEndlessSection');
+    const xutianSec = document.getElementById('stageXutianSection');
     const ownedTokCnt = TRIAL_DUNGEONS.filter(tr => hasTrialToken(tr.tokenId)).length;
     const nxtBt = getNextBreakthroughStatus(ch);
     const needTokAlert = !!(nxtBt && nxtBt.targetTier <= 4 && nxtBt.lvOk && !nxtBt.tokensOk);
@@ -17714,15 +17810,26 @@
       const bestF = saveData.bestEndlessWave || 0;
       btnEndless.textContent = !endUnlocked ? '🔒 無盡塔(結丹)' : (bestF > 0 ? `🗼 無盡塔(${bestF}層)` : '🗼 無盡鎮魔塔');
     }
+    if (btnXutian) {
+      const xtUnlocked = (ch.realmTier || 0) >= XUTIAN_REQ_REALM_TIER;
+      const xtSt = getXutianDailyStatus();
+      btnXutian.className = `xian-btn ${stageModalTab === 'xutian' ? 'xian-btn-gold' : ''} px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap border-[#14b8a6] ${stageModalTab === 'xutian' ? '' : 'text-[#5eead4]'}`;
+      btnXutian.textContent = !xtUnlocked ? '🔒 虛天殿(結丹)' : `🏯 虛天殿(${xtSt.rem}/${xtSt.max})`;
+    }
     if (mainSec) mainSec.classList.toggle('hidden', stageModalTab !== 'stages');
     if (trialSec) trialSec.classList.toggle('hidden', stageModalTab !== 'trials');
     if (endlessSec) endlessSec.classList.toggle('hidden', stageModalTab !== 'endless');
+    if (xutianSec) xutianSec.classList.toggle('hidden', stageModalTab !== 'xutian');
     if (stageModalTab === 'trials') {
       renderTrialDungeonsTab(ch, mob);
       return;
     }
     if (stageModalTab === 'endless') {
       renderEndlessTowerTab(ch, mob);
+      return;
+    }
+    if (stageModalTab === 'xutian') {
+      renderXutianStageTab(ch, mob);
       return;
     }
 
@@ -17900,7 +18007,7 @@
   function openStageModal(initialTab = 'stages') {
     closeAllModals(false);
     activeModal = 'stages';
-    stageModalTab = (initialTab === 'trials' || initialTab === 'endless') ? initialTab : 'stages';
+    stageModalTab = (initialTab === 'trials' || initialTab === 'endless' || initialTab === 'xutian') ? initialTab : 'stages';
     if (!STAGE_DIFFICULTIES[stageSelectedDiff]) stageSelectedDiff = (saveData.selectedDifficulty && isDifficultyUnlocked(saveData.selectedDifficulty)) ? saveData.selectedDifficulty : 'normal';
     const curTier = (saveData.char && saveData.char.realmTier) || 0;
     trialRealmFilter = curTier >= 4 ? 4 : curTier === 3 ? 3 : 2;
@@ -21450,17 +21557,21 @@
     showZoneToast(`🏯 步入第 ${nextNum}/9 層【${nextFl.zone}】· ${con.icon}${con.name}`, `鎮層古魔【${nextFl.bossName}】將於 15 秒後現身！`);
   }
 
-  // ==================== XUTIAN HALL MODAL, TREASURY & BUTIAN PILL (虛天殿・虛天寶庫・補天丹) ====================
-  function openXutianModal(tab = 'dungeon') {
+  // ==================== XUTIAN TREASURY NPC MODAL & BUTIAN PILL (凌玉靈・虛天寶庫・補天丹) ====================
+  function openXutianTreasuryModal() {
     if (scene !== 'town') {
-      showZoneToast('🏯 請回主城開啟虛天殿', '戰鬥中無法開啟虛天殿介面，請先完成秘境或回城！');
+      showZoneToast('🏛️ 請回主城拜訪凌玉靈・虛天寶庫', '戰鬥中無法兌換寶庫物品，請先完成秘境或回城！');
       return;
     }
     closeAllModals(false);
     activeModal = 'xutian';
-    xutianTab = (tab === 'treasury') ? 'treasury' : 'dungeon';
+    xutianTab = 'treasury';
     renderXutianModal();
     document.getElementById('xutianOverlay').classList.remove('hidden');
+  }
+  function openXutianModal(tab = 'treasury') {
+    if (tab === 'dungeon') { openStageModal('xutian'); return; }
+    openXutianTreasuryModal();
   }
 
   function eatButianPill() {
@@ -21567,10 +21678,6 @@
 
   function renderXutianModal() {
     const ch = saveData.char || {};
-    const rt = ch.realmTier || 0;
-    const unlocked = rt >= XUTIAN_REQ_REALM_TIER;
-    const st = getXutianDailyStatus();
-    const best = saveData.bestXutianFloor || 0;
     const bt = getButianBonuses(saveData);
     const cap = getButianCap(ch);
     const ess = Math.max(0, Math.round(Number(saveData.xutianEssence) || 0));
@@ -21579,7 +21686,7 @@
     const shards = Math.max(0, Math.round(Number(saveData.petShards) || 0));
 
     const bestEl = document.getElementById('xutianBestBadge');
-    if (bestEl) bestEl.textContent = `最高 ${best}/${XUTIAN_FLOORS.length} 層`;
+    if (bestEl) bestEl.textContent = `補天丹 ${bt.eaten}/${BUTIAN_PILL_MAX}`;
 
     const strip = document.getElementById('xutianResStrip');
     if (strip) {
@@ -21590,121 +21697,74 @@
         <div class="bg-[#0c2419]/90 border border-[#16a34a] rounded-lg px-2 py-1 flex items-center justify-between"><span class="text-[#bbf7d0] font-bold">🐾 靈寵碎片</span><b class="font-mono text-[#86efac]">${shards}</b></div>`;
     }
 
-    document.querySelectorAll('#xutianTabBar button[data-xtab]').forEach(btn => {
-      const act = btn.dataset.xtab === xutianTab;
-      btn.className = `xian-btn ${act ? 'xian-btn-jade' : ''} py-1.5 text-xs font-black`;
-    });
-
     const body = document.getElementById('xutianBody');
     if (!body) return;
 
-    if (xutianTab === 'dungeon') {
-      const canPay = st.isFree || (saveData.stones || 0) >= st.nextCost;
-      const canEnter = unlocked && st.rem > 0 && canPay;
-      const btnLabel = !unlocked
-        ? '🔒 須突破【結丹期 (Lv.60)】解鎖'
-        : st.rem <= 0
-          ? `今日次數已用罄 (${st.used}/${st.max}) · 明日 00:00 重置`
-          : st.isFree
-            ? `🏯 踏入虛天殿（今日免費 · 剩 ${st.rem}/${st.max} 場）`
-            : `🏯 加開第 ${st.used + 1} 場（消耗 ${st.nextCost.toLocaleString()} 💎 · 剩 ${st.rem}/${st.max} 場）`;
-      const floorCards = XUTIAN_FLOORS.map(fl => {
-        const cleared = fl.floor <= best;
-        const zoneCol = fl.diff === 'shura' ? '#fb7185' : fl.diff === 'mojie' ? '#fb923c' : '#5eead4';
-        const bdCol = cleared ? '#16a34a' : (fl.diff === 'shura' ? '#9f1239' : fl.diff === 'mojie' ? '#9a3412' : '#0f766e');
-        const lootNote = fl.pillP > 0 ? `🐾碎片+${fl.shards} · 券／✨精魄／💊補天丹` : `🐾碎片+${fl.shards} · 召靈券／✨虛天精魄`;
-        return `
-          <div class="bg-[#141c28] rounded-lg p-2 border space-y-0.5" style="border-color:${bdCol}">
-            <div class="flex items-center justify-between gap-1 text-xs">
-              <span class="font-black" style="color:${zoneCol}">第 ${fl.floor} 層 · ${fl.zone}</span>
-              ${cleared ? '<span class="text-[9.5px] font-black px-1 py-0.5 rounded bg-[#14532d] text-[#86efac]">✓已破</span>' : `<span class="text-[9.5px] font-mono text-[#94a3b8]">${fl.bench}</span>`}
-            </div>
-            <div class="text-[10.5px] text-[#e2e8f0] font-bold truncate">👹 ${fl.bossName}${fl.affixCnt > 0 ? ` <span class="text-[#fda4af]">(${fl.affixCnt}詞綴)</span>` : ''}</div>
-            <div class="text-[10px] text-[#94a3b8] truncate">${lootNote}</div>
-          </div>`;
-      }).join('');
-      body.innerHTML = `
-        <div class="bg-[#141c28] border border-[#2dd4bf]/70 rounded-xl p-2.5 sm:p-3 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
-            <span class="font-black text-[#fef3c7]">⚔️ 九層高風險奪寶 · 全層難度再強化 +20%</span>
-            <span class="font-mono font-bold text-[#5eead4]">今日剩餘 ${st.rem}/${st.max} 場（免費 1 ＋ 8萬／18萬💎 加開 2）</span>
-          </div>
-          <div class="text-[11px] text-[#cbd5e1] leading-relaxed">
-            • 殿內為<b>純靈寵／精魄／補天丹</b>專屬奪寶池（不混入一般裝備／魔核）。<br>
-            • 每擊破 1 層可選擇<b>「✅ 攜寶安全撤離（100% 領取）」</b>，或簽署 3 階虛天契約續戰下一層（高契約加成碎片與稀有機緣，但續戰敗陣僅保底 <b>50%</b>）。
-          </div>
-          <button id="btnEnterXutian" class="xian-btn ${canEnter ? 'xian-btn-gold' : ''} w-full py-2 text-xs sm:text-sm font-black${canEnter ? '' : ' opacity-60'}" ${canEnter ? '' : 'disabled'}>${btnLabel}</button>
+    const ownedTrCnt = Object.keys(saveData.treasures || {}).filter(id => saveData.treasures[id] > 0 && TREASURE_MAP[id]).length;
+    const unownedTrCnt = Math.max(0, TREASURES.length - ownedTrCnt);
+    const canEat = pills > 0 && bt.eaten < cap && bt.eaten < BUTIAN_PILL_MAX;
+    const isPillMaxed = bt.eaten >= BUTIAN_PILL_MAX;
+    const eatBtnLbl = isPillMaxed
+      ? `👑 補天丹已圓滿 (${BUTIAN_PILL_MAX}/${BUTIAN_PILL_MAX})`
+      : bt.eaten >= cap
+        ? `🔒 已達當前境界上限 (${bt.eaten}/${cap} · 破境解鎖)`
+        : pills <= 0
+          ? '💊 尚無補天丹可服用'
+          : `💊 立即服用 1 顆補天丹（持有 ${pills} 顆）`;
+    body.innerHTML = `
+      <div class="bg-[#1b160c] border-2 border-[#eab308] rounded-xl p-3 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <span class="font-brush font-black text-sm text-[#fef08a]">💊 補天丹・永久道基淬煉（${bt.eaten} / ${BUTIAN_PILL_MAX} 顆）</span>
+          <span class="text-[10.5px] font-bold px-2 py-0.5 rounded bg-black/40 border border-[#ca8a04] text-[#fde047]">境界上限：結丹10 / 元嬰20 / 化神30（現上限 ${cap}）</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">${floorCards}</div>`;
-      const btnEnt = body.querySelector('#btnEnterXutian');
-      if (btnEnt) btnEnt.onclick = () => enterXutianHall();
-    } else {
-      const ownedTrCnt = Object.keys(saveData.treasures || {}).filter(id => saveData.treasures[id] > 0 && TREASURE_MAP[id]).length;
-      const unownedTrCnt = Math.max(0, TREASURES.length - ownedTrCnt);
-      const canEat = pills > 0 && bt.eaten < cap && bt.eaten < BUTIAN_PILL_MAX;
-      const isPillMaxed = bt.eaten >= BUTIAN_PILL_MAX;
-      const eatBtnLbl = isPillMaxed
-        ? `👑 補天丹已圓滿 (${BUTIAN_PILL_MAX}/${BUTIAN_PILL_MAX})`
-        : bt.eaten >= cap
-          ? `🔒 已達當前境界上限 (${bt.eaten}/${cap} · 破境解鎖)`
-          : pills <= 0
-            ? '💊 尚無補天丹可服用'
-            : `💊 立即服用 1 顆補天丹（持有 ${pills} 顆）`;
-      body.innerHTML = `
-        <div class="bg-[#1b160c] border-2 border-[#eab308] rounded-xl p-3 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-1.5">
-            <span class="font-brush font-black text-sm text-[#fef08a]">💊 補天丹・永久道基淬煉（${bt.eaten} / ${BUTIAN_PILL_MAX} 顆）</span>
-            <span class="text-[10.5px] font-bold px-2 py-0.5 rounded bg-black/40 border border-[#ca8a04] text-[#fde047]">境界上限：結丹10 / 元嬰20 / 化神30（現上限 ${cap}）</span>
-          </div>
-          <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
-            <div class="bg-black/35 rounded p-1.5 border border-[#854d0e]"><div class="text-[9.5px] text-[#cbd5e1]">獨立最終傷害</div><div class="font-mono font-black text-[#fde047]">+${(bt.finalDmgPct * 100).toFixed(1)}%</div></div>
-            <div class="bg-black/35 rounded p-1.5 border border-[#854d0e]"><div class="text-[9.5px] text-[#cbd5e1]">最大氣血</div><div class="font-mono font-black text-[#86efac]">+${(bt.hpPct * 100).toFixed(0)}%</div></div>
-            <div class="bg-black/35 rounded p-1.5 border border-[#854d0e]"><div class="text-[9.5px] text-[#cbd5e1]">基礎防禦</div><div class="font-mono font-black text-[#7dd3fc]">+${(bt.armorPct * 100).toFixed(0)}%</div></div>
-          </div>
-          <div class="text-[10.5px] text-[#e2e8f0]">每服 1 顆永久獲得：<b>獨立最終傷害 +1.5% · 氣血 +2.0% · 防禦 +1.0%</b>（與裝備／套裝／法寶獨立相乘，滿 30 顆共 ×1.45 獨立增傷！）</div>
-          <button id="btnEatButian" class="xian-btn ${canEat ? 'xian-btn-gold' : ''} w-full py-2 text-xs font-black${canEat ? '' : ' opacity-60'}" ${canEat ? '' : 'disabled'}>${eatBtnLbl}</button>
-          ${isPillMaxed ? `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 border-t border-white/10">
-            <button id="btnTransButianEss" class="xian-btn xian-btn-jade py-1.5 text-xs font-black${pills > 0 ? '' : ' opacity-60'}" ${pills > 0 ? '' : 'disabled'}>✨ 滿丹轉化：1 丹 → +5 虛天精魄</button>
-            <button id="btnTransButianShards" class="xian-btn py-1.5 text-xs font-black${pills > 0 ? '' : ' opacity-60'}" ${pills > 0 ? '' : 'disabled'}>🐾 滿丹轉化：1 丹 → +40 靈寵碎片</button>
-          </div>` : ''}
+        <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
+          <div class="bg-black/35 rounded p-1.5 border border-[#854d0e]"><div class="text-[9.5px] text-[#cbd5e1]">獨立最終傷害</div><div class="font-mono font-black text-[#fde047]">+${(bt.finalDmgPct * 100).toFixed(1)}%</div></div>
+          <div class="bg-black/35 rounded p-1.5 border border-[#854d0e]"><div class="text-[9.5px] text-[#cbd5e1]">最大氣血</div><div class="font-mono font-black text-[#86efac]">+${(bt.hpPct * 100).toFixed(0)}%</div></div>
+          <div class="bg-black/35 rounded p-1.5 border border-[#854d0e]"><div class="text-[9.5px] text-[#cbd5e1]">基礎防禦</div><div class="font-mono font-black text-[#7dd3fc]">+${(bt.armorPct * 100).toFixed(0)}%</div></div>
         </div>
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-black text-[#5eead4]">✨ 虛天精魄兌換（現有 ${ess} 枚）</span>
-            <span class="text-[10.5px] text-[#94a3b8]">未擁有法寶：${unownedTrCnt} / ${TREASURES.length} 件</span>
+        <div class="text-[10.5px] text-[#e2e8f0]">每服 1 顆永久獲得：<b>獨立最終傷害 +1.5% · 氣血 +2.0% · 防禦 +1.0%</b>（與裝備／套裝／法寶獨立相乘，滿 30 顆共 ×1.45 獨立增傷！）</div>
+        <button id="btnEatButian" class="xian-btn ${canEat ? 'xian-btn-gold' : ''} w-full py-2 text-xs font-black${canEat ? '' : ' opacity-60'}" ${canEat ? '' : 'disabled'}>${eatBtnLbl}</button>
+        ${isPillMaxed ? `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 border-t border-white/10">
+          <button id="btnTransButianEss" class="xian-btn xian-btn-jade py-1.5 text-xs font-black${pills > 0 ? '' : ' opacity-60'}" ${pills > 0 ? '' : 'disabled'}>✨ 滿丹轉化：1 丹 → +5 虛天精魄</button>
+          <button id="btnTransButianShards" class="xian-btn py-1.5 text-xs font-black${pills > 0 ? '' : ' opacity-60'}" ${pills > 0 ? '' : 'disabled'}>🐾 滿丹轉化：1 丹 → +40 靈寵碎片</button>
+        </div>` : ''}
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-black text-[#5eead4]">✨ 虛天精魄兌換（現有 ${ess} 枚）</span>
+          <span class="text-[10.5px] text-[#94a3b8]">未擁有法寶：${unownedTrCnt} / ${TREASURES.length} 件</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div class="bg-[#141c28] border border-[#c084fc] rounded-xl p-2.5 flex flex-col justify-between gap-2">
+            <div class="space-y-0.5">
+              <div class="font-black text-xs text-[#f3e8ff]">🏺 隨機未擁有法寶</div>
+              <div class="text-[10.5px] text-[#cbd5e1]">自尚未持有的通天法寶中隨機開出 1 件（優先本門派／通用，<b>絕不重複</b>！）</div>
+            </div>
+            <button data-xtex="treasure" class="xian-btn ${ess >= XUTIAN_EXCHANGE_COSTS.treasure && unownedTrCnt > 0 ? 'xian-btn-gold' : ''} w-full py-1.5 text-xs font-black${ess >= XUTIAN_EXCHANGE_COSTS.treasure && unownedTrCnt > 0 ? '' : ' opacity-60'}" ${ess >= XUTIAN_EXCHANGE_COSTS.treasure && unownedTrCnt > 0 ? '' : 'disabled'}>${unownedTrCnt <= 0 ? '👑 已集齊 66 件' : `兌換 (${XUTIAN_EXCHANGE_COSTS.treasure} ✨)`}</button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <div class="bg-[#141c28] border border-[#c084fc] rounded-xl p-2.5 flex flex-col justify-between gap-2">
-              <div class="space-y-0.5">
-                <div class="font-black text-xs text-[#f3e8ff]">🏺 隨機未擁有法寶</div>
-                <div class="text-[10.5px] text-[#cbd5e1]">自尚未持有的通天法寶中隨機開出 1 件（優先本門派／通用，<b>絕不重複</b>！）</div>
-              </div>
-              <button data-xtex="treasure" class="xian-btn ${ess >= XUTIAN_EXCHANGE_COSTS.treasure && unownedTrCnt > 0 ? 'xian-btn-gold' : ''} w-full py-1.5 text-xs font-black${ess >= XUTIAN_EXCHANGE_COSTS.treasure && unownedTrCnt > 0 ? '' : ' opacity-60'}" ${ess >= XUTIAN_EXCHANGE_COSTS.treasure && unownedTrCnt > 0 ? '' : 'disabled'}>${unownedTrCnt <= 0 ? '👑 已集齊 66 件' : `兌換 (${XUTIAN_EXCHANGE_COSTS.treasure} ✨)`}</button>
+          <div class="bg-[#141c28] border border-[#eab308] rounded-xl p-2.5 flex flex-col justify-between gap-2">
+            <div class="space-y-0.5">
+              <div class="font-black text-xs text-[#fde047]">💊 補天丹 ×1</div>
+              <div class="text-[10.5px] text-[#cbd5e1]">虛天鼎凝練之先天靈丹，永久提升獨立最終傷害、氣血與防禦！</div>
             </div>
-            <div class="bg-[#141c28] border border-[#eab308] rounded-xl p-2.5 flex flex-col justify-between gap-2">
-              <div class="space-y-0.5">
-                <div class="font-black text-xs text-[#fde047]">💊 補天丹 ×1</div>
-                <div class="text-[10.5px] text-[#cbd5e1]">虛天鼎凝練之先天靈丹，永久提升獨立最終傷害、氣血與防禦！</div>
-              </div>
-              <button data-xtex="pill" class="xian-btn ${ess >= XUTIAN_EXCHANGE_COSTS.pill ? 'xian-btn-gold' : ''} w-full py-1.5 text-xs font-black${ess >= XUTIAN_EXCHANGE_COSTS.pill ? '' : ' opacity-60'}" ${ess >= XUTIAN_EXCHANGE_COSTS.pill ? '' : 'disabled'}>兌換 (${XUTIAN_EXCHANGE_COSTS.pill} ✨)</button>
-            </div>
-            <div class="bg-[#141c28] border border-[#ec4899] rounded-xl p-2.5 flex flex-col justify-between gap-2">
-              <div class="space-y-0.5">
-                <div class="font-black text-xs text-[#fbcfe8]">🎟️ 靈寵召靈券 ×2</div>
-                <div class="text-[10.5px] text-[#cbd5e1]">超值兌換 2 張靈寵召靈券，立即前往「柳玉・靈獸齋」召喚高階靈寵！</div>
-              </div>
-              <button data-xtex="tickets2" class="xian-btn ${ess >= XUTIAN_EXCHANGE_COSTS.tickets2 ? 'xian-btn-jade' : ''} w-full py-1.5 text-xs font-black${ess >= XUTIAN_EXCHANGE_COSTS.tickets2 ? '' : ' opacity-60'}" ${ess >= XUTIAN_EXCHANGE_COSTS.tickets2 ? '' : 'disabled'}>兌換 (${XUTIAN_EXCHANGE_COSTS.tickets2} ✨)</button>
-            </div>
+            <button data-xtex="pill" class="xian-btn ${ess >= XUTIAN_EXCHANGE_COSTS.pill ? 'xian-btn-gold' : ''} w-full py-1.5 text-xs font-black${ess >= XUTIAN_EXCHANGE_COSTS.pill ? '' : ' opacity-60'}" ${ess >= XUTIAN_EXCHANGE_COSTS.pill ? '' : 'disabled'}>兌換 (${XUTIAN_EXCHANGE_COSTS.pill} ✨)</button>
           </div>
-        </div>`;
-      const bEat = body.querySelector('#btnEatButian'); if (bEat) bEat.onclick = () => eatButianPill();
-      const bTe = body.querySelector('#btnTransButianEss'); if (bTe) bTe.onclick = () => transmuteButianPill('essence');
-      const bTs = body.querySelector('#btnTransButianShards'); if (bTs) bTs.onclick = () => transmuteButianPill('shards');
-      body.querySelectorAll('button[data-xtex]').forEach(btn => {
-        btn.onclick = () => exchangeXutianEssence(btn.dataset.xtex);
-      });
-    }
+          <div class="bg-[#141c28] border border-[#ec4899] rounded-xl p-2.5 flex flex-col justify-between gap-2">
+            <div class="space-y-0.5">
+              <div class="font-black text-xs text-[#fbcfe8]">🎟️ 靈寵召靈券 ×2</div>
+              <div class="text-[10.5px] text-[#cbd5e1]">超值兌換 2 張靈寵召靈券，立即前往「柳玉・靈獸齋」召喚高階靈寵！</div>
+            </div>
+            <button data-xtex="tickets2" class="xian-btn ${ess >= XUTIAN_EXCHANGE_COSTS.tickets2 ? 'xian-btn-jade' : ''} w-full py-1.5 text-xs font-black${ess >= XUTIAN_EXCHANGE_COSTS.tickets2 ? '' : ' opacity-60'}" ${ess >= XUTIAN_EXCHANGE_COSTS.tickets2 ? '' : 'disabled'}>兌換 (${XUTIAN_EXCHANGE_COSTS.tickets2} ✨)</button>
+          </div>
+        </div>
+      </div>`;
+    const bEat = body.querySelector('#btnEatButian'); if (bEat) bEat.onclick = () => eatButianPill();
+    const bTe = body.querySelector('#btnTransButianEss'); if (bTe) bTe.onclick = () => transmuteButianPill('essence');
+    const bTs = body.querySelector('#btnTransButianShards'); if (bTs) bTs.onclick = () => transmuteButianPill('shards');
+    body.querySelectorAll('button[data-xtex]').forEach(btn => {
+      btn.onclick = () => exchangeXutianEssence(btn.dataset.xtex);
+    });
   }
 
   function returnToTown() {
@@ -22048,6 +22108,7 @@
     const dmc = document.getElementById('dockMountCount'); if (dmc) dmc.textContent = `${cdxHud.mountCnt}/${MOUNTS.length}`;
     const hxb = document.getElementById('hudCodexBadge'); if (hxb) hxb.textContent = `${cdxHud.totalUnlocked}/${cdxHud.totalMax}`;
     const dxc = document.getElementById('dockCodexCount'); if (dxc) dxc.textContent = `${cdxHud.totalUnlocked}`;
+    const dxt = document.getElementById('dockXutianEssCount'); if (dxt) dxt.textContent = `${Math.max(0, Math.round(Number(saveData.xutianEssence) || 0))}✨`;
     for (const id of ['hudPetTicketBadge','dockPetTicketBadge']) {
       const el = document.getElementById(id);
       if (el) { if (petTix > 0) { el.textContent = petTix; el.classList.remove('hidden'); } else el.classList.add('hidden'); }
@@ -22248,6 +22309,8 @@
   if (dockCodexEl) dockCodexEl.onclick = () => { sfx.init(); openCodexModal(); };
   document.getElementById('dockStats').onclick = () => { sfx.init(); openStatsModal(); };
   document.getElementById('dockAlchemy').onclick = () => { sfx.init(); openAlchemyModal(); };
+  const dockXtTr = document.getElementById('dockXutianTreasury');
+  if (dockXtTr) dockXtTr.onclick = () => { sfx.init(); openXutianTreasuryModal(); };
   document.getElementById('btnToggleTownDock').onclick = () => {
     const rail = document.getElementById('townDockRail'), btn = document.getElementById('btnToggleTownDock');
     const col = rail.classList.toggle('hidden');
@@ -22274,11 +22337,14 @@
   const btnVaultDepAll = document.getElementById('btnVaultDepAll');
   if (btnVaultDepAll) btnVaultDepAll.onclick = () => { sfx.init(); depositBatchToVault('all'); };
   document.querySelectorAll('#vaultMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { vaultMobTab = b.dataset.vtab; renderVaultModal(); });
-  document.querySelectorAll('#xutianTabBar button[data-xtab]').forEach(b => b.onclick = () => { sfx.init(); xutianTab = b.dataset.xtab; renderXutianModal(); });
+  const btnTrGotoXt = document.getElementById('btnTreasuryGotoXutian');
+  if (btnTrGotoXt) btnTrGotoXt.onclick = () => { sfx.init(); openStageModal('xutian'); };
   document.getElementById('btnStageTabMain').onclick = () => { sfx.init(); stageModalTab = 'stages'; renderStageModal(); };
   document.getElementById('btnStageTabTrial').onclick = () => { sfx.init(); stageModalTab = 'trials'; renderStageModal(); };
   const btnStageEnd = document.getElementById('btnStageTabEndless');
   if (btnStageEnd) btnStageEnd.onclick = () => { sfx.init(); stageModalTab = 'endless'; renderStageModal(); };
+  const btnStageXt = document.getElementById('btnStageTabXutian');
+  if (btnStageXt) btnStageXt.onclick = () => { sfx.init(); stageModalTab = 'xutian'; renderStageModal(); };
   const btnTDaily = document.getElementById('btnTownDaily');
   if (btnTDaily) btnTDaily.onclick = () => { sfx.init(); openDailyModal(); };
   const btnTRank = document.getElementById('btnTownRank');
@@ -22286,7 +22352,7 @@
   const btnTEndless = document.getElementById('btnTownEndless');
   if (btnTEndless) btnTEndless.onclick = () => { sfx.init(); openStageModal('endless'); };
   const btnTXutian = document.getElementById('btnTownXutian');
-  if (btnTXutian) btnTXutian.onclick = () => { sfx.init(); openXutianModal('dungeon'); };
+  if (btnTXutian) btnTXutian.onclick = () => { sfx.init(); openStageModal('xutian'); };
   const btnRefLb = document.getElementById('btnRefreshLb');
   if (btnRefLb) btnRefLb.onclick = () => { sfx.init(); fetchGlobalLeaderboard(true); };
   document.querySelectorAll('#dailyMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { dailyMobTab = b.dataset.dailytab; renderDailyModal(); });
