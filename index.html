@@ -3159,7 +3159,7 @@
     if (!it) return '';
     if (isAncientSetItem(it)) return '上古＊綠套';
     if (it.rarity === 'ancient') return '上古＊暗金';
-    if (it.rarity === 'legendary' && it.pre30) return '通用暗金';
+    if (it.rarity === 'legendary' && it.pre30) return '暗金';
     if (it.rarity === 'legendary') return '真＊暗金';
     const rd = RARITIES[it.rarity];
     return rd ? rd.name : '';
@@ -3835,10 +3835,7 @@
     { slot:'belt',   name:'玄鐵乾坤萬象帶', icon:'🎗️', kind:'phys',   bk:'dmgReduce', bv:0.05, power:'leg_shield',      tag:'修羅玄帶', shuraOnly:true },
     { slot:'belt',   name:'太虛靈韻納靈帶', icon:'🎗️', kind:'magic',  bk:'hpPct',     bv:0.08, power:'leg_cd_crit',     tag:'修羅玄帶', shuraOnly:true },
   ];
-  // Fold non-shura universal items into PRE30_LEGENDARIES as well (never include Shura-only belts!)
-  for (const _ul of UNIVERSAL_LEGENDARIES_20) {
-    if (!_ul.shuraOnly && PRE30_LEGENDARIES[_ul.slot]) PRE30_LEGENDARIES[_ul.slot].push(_ul);
-  }
+  // (All 90 universal Legendaries + 33 universal True Legendaries + 34 sect True Legendaries are unified in the all-level drop pool — no folding!)
 
   // +20 New Named Sect-Specific Endgame Legendaries (有門派專屬「真＊暗金」20 件 — 涵蓋七大門派與 15 大特效!)
   const SECT_LEGENDARIES = [
@@ -3976,10 +3973,14 @@
         if (!forcedSlot) slot = ancientTpl.slot;
       }
     } else if (rarity === 'legendary' && !forcedSect) {
+      // All-level unified Orange Legendary pool (不分等級，全 157 件暗金全數納入掉落池！)
+      // Belt (修羅限定): 65% 通用真＊暗金玉帶 / 35% 門派真＊暗金玉帶
+      // Standard 6 slots: 80% 普通暗金 (90件) / 10% 通用真＊暗金 (31件) / 10% 門派專屬真＊暗金 (34件+隨機)
+      const rLegPool = Math.random();
       const usePre30 = (slot === 'belt') ? false
         : (opts && opts.forcePre30) ? true
         : (opts && (opts.forceSectLeg || opts.forceUnivEndLeg)) ? false
-        : (pLv < 20 ? true : pLv < 30 ? (Math.random() < 0.55) : false);
+        : (rLegPool < 0.80);
       if (usePre30) {
         const pool = PRE30_LEGENDARIES[slot] || PRE30_LEGENDARIES.weapon;
         pre30Tpl = pool[Math.floor(Math.random() * pool.length)];
@@ -3987,7 +3988,7 @@
         const useUnivEnd = (slot === 'belt') ? (Math.random() < 0.65)
           : (opts && opts.forceUnivEndLeg) ? true
           : (opts && opts.forceSectLeg) ? false
-          : (Math.random() < 0.28);
+          : (rLegPool < 0.90); // 0.80..0.90 => 10% Universal True Legendary, 0.90..1.00 => 10% Sect True Legendary
         if (useUnivEnd) {
           const eligibleUniv = UNIVERSAL_LEGENDARIES_20.filter(u => isShuraDrop || !u.shuraOnly);
           const pool = (forcedSlot || slot === 'belt')
@@ -4022,7 +4023,7 @@
       const sPool = (forcedSlot || slot === 'belt')
         ? SECT_LEGENDARIES.filter(x => x.sect === sectReq && x.slot === slot)
         : SECT_LEGENDARIES.filter(x => x.sect === sectReq);
-      if (sPool.length && ((opts && opts.forceNamedSectLeg) || Math.random() < (forcedSlot ? 0.82 : 0.72))) {
+      if (sPool.length && ((opts && opts.forceNamedSectLeg) || Math.random() < (forcedSlot ? 0.85 : 0.80))) {
         sectLegTpl = sPool[Math.floor(Math.random() * sPool.length)];
         if (!forcedSlot && slot !== 'belt') slot = sectLegTpl.slot;
       }
@@ -4033,7 +4034,7 @@
     }
     const buildSect = sectReq || playerSect;
     const arch = (ancientTpl || pre30Tpl || univEndTpl) ? null : (buildSect ? SECT_ARCHETYPES[buildSect] : null);
-    const effMult = ancientSet ? 2.25 : (pre30Tpl ? 1.68 : rDef.mult); // Pre-30: 1.68x; 真＊暗金: 1.90x; 綠裝: 1.92x; 上古＊暗金: 2.15x; 上古＊綠套玉帶: 2.25x!
+    const effMult = ancientSet ? 2.25 : (pre30Tpl ? 1.75 : rDef.mult); // 暗金: 1.75x; 真＊暗金: 1.90x; 綠裝: 1.92x; 上古＊暗金: 2.15x; 上古＊綠套玉帶: 2.25x!
 
     // Determine item name & icon
     const tierIdx = Math.min(3, Math.floor(lv / 26));
@@ -4111,19 +4112,9 @@
       diamondPool.push(['cdr', pctInt((0.015 + lv * 0.00035) * effMult * roll(), 30)]);
       diamondPool.push(['bossPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 260)]);
     }
-    // Fold Named Legendary / Ancient signature bonus cleanly inside the 2-entry diamondPool (all scaled by ilvl * effMult!)
-    if (pre30Tpl && pre30Tpl.bk) {
-      const k = pre30Tpl.bk;
-      const isFlat = ['hpFlat','armor','regen'].includes(k);
-      const addV = isFlat ? Math.max(1, Math.round(pre30Tpl.bv * (0.85 + lv * 0.02)))
-        : k === 'regenPct' ? Math.min(18, Math.max(3, Math.round(pre30Tpl.bv * (0.9 + lv * 0.008) * 1000))) / 1000
-        : pctInt(pre30Tpl.bv * (0.9 + lv * 0.008), 35);
-      const match = diamondPool.find(e => e[0] === k);
-      if (match) match[1] += addV;
-      else if (diamondPool.length >= 2) diamondPool[1] = [k, addV];
-      else diamondPool.push([k, addV]);
-    } else if ((ancientTpl || univEndTpl || sectLegTpl) && (ancientTpl || univEndTpl || sectLegTpl).bk) {
-      const nTpl = ancientTpl || univEndTpl || sectLegTpl;
+    // Fold Named Legendary / Ancient signature bonus cleanly inside the 2-entry diamondPool (ALL scale smoothly Lv.1 -> Lv.210!)
+    if ((pre30Tpl || ancientTpl || univEndTpl || sectLegTpl) && (pre30Tpl || ancientTpl || univEndTpl || sectLegTpl).bk) {
+      const nTpl = ancientTpl || univEndTpl || sectLegTpl || pre30Tpl;
       const k = nTpl.bk;
       const hasK = diamondPool.find(e => e[0] === k);
       if (!hasK) {
@@ -4131,7 +4122,7 @@
         let sigV;
         if (k === 'regenPct') sigV = Math.min(30, Math.max(5, Math.round((0.004 + lv * 0.00010) * effMult * roll() * 1000))) / 1000;
         else if (afDef) {
-          const rawS = (afDef.base + lv * afDef.perLv) * effMult * roll() * (ancientTpl ? 0.96 : 0.88);
+          const rawS = (afDef.base + lv * afDef.perLv) * effMult * roll() * (ancientTpl ? 0.96 : pre30Tpl ? 0.84 : 0.88);
           const capS = k === 'critMult' ? 125 : k === 'critRate' ? 32 : k === 'cdr' ? 28 : k === 'dmgReduce' ? 30 : k === 'dodge' ? 26 : k === 'dropPct' ? 80 : 250;
           sigV = ['hpFlat','armor','regen'].includes(k) ? Math.max(2, Math.round(rawS)) : pctInt(rawS, capS);
         } else {
@@ -11347,7 +11338,7 @@
         if (isAncientSetItem(item)) {
           sfx.breakthrough();
           showZoneToast(`👑 逆天修羅奇珍！【上古＊綠套・乾坤玉帶】降臨！`, `未鑑定 Lv.${item.ilvl}【${item.name}】，雙洞＋雙滿菱形＋套裝全昇華！`);
-        } else showZoneToast(`⚜️ 小王伏誅！【${e.name}】爆出 Lv.${item.ilvl} 未鑑定裝備！`, p.level >= 20 ? 'Lv.20+ 擊殺秘境小王與首領有機會掉落【🟢 仙門綠裝套裝】與【真＊暗金】！' : '擊殺秘境小王有機會獲得【✨ 30等前通用暗金橘裝】！');
+        } else showZoneToast(`⚜️ 小王伏誅！【${e.name}】爆出 Lv.${item.ilvl} 未鑑定裝備！`, p.level >= 20 ? '擊殺秘境小王與首領有機會掉落【🟢 仙門綠套】、【🟠 暗金／真＊暗金】與【👑 上古＊暗金】！' : '擊殺秘境小王有機會獲得【🟠 暗金／真＊暗金】與【👑 上古＊暗金】！');
       }
     } else {
       eqDropChance = Math.min(0.15 * EQ_DROP_RATE_MULT, Math.min(0.018, 0.005 * p.lootMult) * dropM.mainMult * EQ_DROP_RATE_MULT);
@@ -14476,7 +14467,7 @@
       } else if (e.windupTimer > 0) {
         evx = 0; evy = 0;
       } else if (Math.hypot(evx, evy) < 1 && (e.stunTimer || 0) <= 0) {
-        const est = (e.spd || 75) * ((e.isBoss && e.enraged) ? 1.5 : 1.0);
+        const est = (e.spd || 75) * ((e.isBoss && e.enraged) ? 2.0 : 1.0);
         evx = (dx / d) * est; evy = (dy / d) * est;
       }
       const hardR = e.r + (e.isBoss ? 32 : 27);
@@ -15416,13 +15407,13 @@
       // Ranged monsters pause/strafe slower when within shooting range so they fight like true ranged attackers!
       const rangedHold = (e.ranged && !e.isMiniBoss && d > 155 && d < ((e.projCfg && e.projCfg.range) || 390) * 0.85) ? 0.42 : 1.0;
       const bloodlustOn = !!(e.affixes && e.affixes.includes('bloodlust') && e.hp < e.maxHp * 0.50);
-      const rageSpd = ((e.isBoss && e.enraged) ? 1.5 : 1.0) * (bloodlustOn ? 1.25 : 1.0) * (e.bountyEnraged ? 1.25 : 1.0) * (state.eventBuffs && state.eventBuffs.mistTimer > 0 ? 1.15 : 1.0);
+      const rageSpd = ((e.isBoss && e.enraged) ? 2.0 : 1.0) * (bloodlustOn ? 1.25 : 1.0) * (e.bountyEnraged ? 1.25 : 1.0) * (state.eventBuffs && state.eventBuffs.mistTimer > 0 ? 1.15 : 1.0);
       e.vx = Math.cos(a) * e.spd * sm * rangedHold * rageSpd; e.vy = Math.sin(a) * e.spd * sm * rangedHold * rageSpd;
       e.x += (e.vx + e.kbVx) * dt; e.y += (e.vy + e.kbVy) * dt; e.kbVx *= Math.pow(0.02, dt); e.kbVy *= Math.pow(0.02, dt);
 
       // 魔劫／修羅 Boss & Mini-Boss 詞綴機關 (⚡雷霆 / 🔥業火 / 🌀吸靈; 🛡️堅壁與🩸嗜血於減傷/速生效)
       if (e.affixes && e.affixes.length && sm > 0 && !state.stageCleared) {
-        const afTick = dt * (bloodlustOn ? 1.25 : 1.0);
+        const afTick = dt * ((e.isBoss && e.enraged) ? 2.0 : 1.0) * (bloodlustOn ? 1.25 : 1.0);
         if (e.affixes.includes('thunder')) {
           e.affixThunderCd = (e.affixThunderCd || 4.0) - afTick;
           if (e.affixThunderCd <= 0 && d < 520) {
@@ -15541,17 +15532,18 @@
           e.dmg = Math.round(e.dmg * 2);
           sfx.boom(); state.shake = Math.max(state.shake, 11);
           const pctTxt = Math.round(enrageThr * 100);
-          showZoneToast(`🔥 首領暴走！【${e.name}】傷害×2・跑速×1.5！`, `血量低於 ${pctTxt}% 進入狂暴，傷害加倍、跑速提升至 1.5 倍，請全力走位閃避！`);
+          showZoneToast(`🔥 首領狂暴！【${e.name}】攻速×2・跑速×2・傷害×2！`, `血量低於 ${pctTxt}% 進入狂暴，攻擊速度、移動速度與傷害全面加倍，請全力走位閃避！`);
         }
-        e.bossSkillTimer -= dt * (bloodlustOn ? 1.25 : 1.0);
+        e.bossSkillTimer -= dt * (e.enraged ? 2.0 : 1.0) * (bloodlustOn ? 1.25 : 1.0);
         if (e.bossSkillTimer <= 0) {
           const baseCd = Math.max(1.95, 2.90 - state.stage.id * 0.06);
-          e.bossSkillTimer = e.enraged ? baseCd * 0.80 : baseCd;
+          e.bossSkillTimer = baseCd;
           e.bossPattern = ((e.bossPattern || 0) + 1) % 4;
+          const bossProjCap = e.enraged ? 78 : 58;
           if (e.bossPattern === 0) {
             // Pattern 0: Aimed fan barrage (5/7 bolts) + 2 (enraged 3) crisp warning zones
             const half = e.enraged ? 3 : 2;
-            if (state.enemyProjs.length < 58) {
+            if (state.enemyProjs.length < bossProjCap) {
               for (let k = -half; k <= half; k++) {
                 const pa = a + k * 0.20;
                 state.enemyProjs.push({ style:'orb', x: e.x, y: e.y, vx: Math.cos(pa) * 250, vy: Math.sin(pa) * 250, r: 8.5, dmg: e.dmg, color: e.color, life: 3.0, isMajor: true });
@@ -15564,7 +15556,7 @@
             }
           } else if (e.bossPattern === 1) {
             // Pattern 1: Compact radial ring (10/14) + 2 golden snipe lances
-            if (state.enemyProjs.length < 56) {
+            if (state.enemyProjs.length < bossProjCap) {
               const ringCnt = e.enraged ? 14 : 10;
               const rotOff = state.time * 0.7;
               for (let k = 0; k < ringCnt; k++) {
@@ -15578,7 +15570,7 @@
             }
           } else if (e.bossPattern === 2) {
             // Pattern 2: Telegraphed Boss Dash-Slash (破空突襲斬 — crisp dashed trajectory, zero bullet spam!)
-            e.windupTimer = e.enraged ? 0.56 : 0.68;
+            e.windupTimer = e.enraged ? 0.45 : 0.68;
             e.dashAng = a;
             e.dashDist = Math.min(310, Math.max(150, d + 45));
           } else {
@@ -20084,7 +20076,7 @@
         insp.innerHTML = `
           <div class="space-y-1">
             <div class="flex items-center justify-between gap-1"><div class="flex items-center gap-1.5 min-w-0">${renderItemIconBox(curItem, curCol)}<span class="font-black text-xs sm:text-sm truncate" style="color:${curCol}">❓ 未鑑定・${getItemRarityLabel(curItem)}${slName}</span></div>${mobBackHtml ? `<div class="flex items-center gap-1.5 shrink-0">${mobBackHtml}</div>` : ''}</div>
-            <div class="text-[11px] sm:text-xs text-[#fde047] font-bold">${rd.affixMin === rd.affixMax ? `${rd.affixMin} 條固定詞條` : `${rd.affixMin}-${rd.affixMax} 條固定詞條`} · ${isAncientSetItem(curItem) ? '保底 2 滿菱形 · 必帶 2 萬用玄槽 · 👑 上古綠套昇華' : curItem.rarity === 'ancient' ? '1-2 隨機菱形詞條 · 0-2 洞 · 👑 上古＊暗金玄天特效' : `0-2 隨機菱形詞條 · 0-2 洞${curItem.pre30 ? ' · 通用暗金' : curItem.rarity === 'legendary' ? ' · 真＊暗金特效' : curItem.rarity === 'set' ? ' · 3件/5件套裝' : ''}`}</div>
+            <div class="text-[11px] sm:text-xs text-[#fde047] font-bold">${rd.affixMin === rd.affixMax ? `${rd.affixMin} 條固定詞條` : `${rd.affixMin}-${rd.affixMax} 條固定詞條`} · ${isAncientSetItem(curItem) ? '保底 2 滿菱形 · 必帶 2 萬用玄槽 · 👑 上古綠套昇華' : curItem.rarity === 'ancient' ? '1-2 隨機菱形詞條 · 0-2 洞 · 👑 上古＊暗金玄天特效' : `0-2 隨機菱形詞條 · 0-2 洞${curItem.pre30 ? ' · 全等級通用暗金' : curItem.rarity === 'legendary' ? ' · 真＊暗金特效' : curItem.rarity === 'set' ? ' · 3件/5件套裝' : ''}`}</div>
           </div>
           <div class="flex items-center justify-between gap-1.5 flex-wrap pt-1.5 border-t border-white/10">
             <button id="btnInspId" class="xian-btn xian-btn-gold flex-1 py-1.5 sm:py-2 text-xs whitespace-nowrap">🔍 鑑定 (💎 ${idCost.toLocaleString()})</button>
@@ -20107,7 +20099,7 @@
             : curItem.sectReq
               ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40 border border-[#6b5835] text-[#fde047]">${SECTS[curItem.sectReq].icon}${SECTS[curItem.sectReq].name}${curItem.legTag ? '·' + curItem.legTag : ''}</span>`
               : curItem.pre30
-                ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#2c1506;border:1px solid #fb923c;color:#fdba74">✨ 通用暗金·${curItem.pre30Kind === 'magic' ? '法術' : curItem.pre30Kind === 'phys' ? '物理' : '雙修'}</span>`
+                ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#2c1506;border:1px solid #fb923c;color:#fdba74">✨ 暗金·${curItem.pre30Kind === 'magic' ? '法術' : curItem.pre30Kind === 'phys' ? '物理' : '雙修'}</span>`
                 : curItem.rarity === 'legendary'
                   ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#2c1506;border:1px solid #fb923c;color:#fde68a">✨ 真＊暗金·通用${curItem.legTag ? '·' + curItem.legTag : ''}</span>`
                   : '<span class="text-[10px] text-[#94a3b8]">通用</span>';
@@ -20201,7 +20193,7 @@
             <div class="${statBoxCls}">
               ${Object.entries(curItem.baseStats).map(([k, v]) => `<div class="text-[#5eead4] truncate">◆ ${formatStatLine(k, v)}</div>`).join('')}
               ${curItem.affixes.map(a => `<div class="text-[#93c5fd] truncate">• ${formatStatLine(a.key, a.val)}</div>`).join('')}
-              ${ancObj ? `<div class="col-span-full text-[#fda4af] font-bold pt-0.5 leading-snug">👑【${ancObj.powerName}】${ancObj.desc}</div>` : (legObj ? `<div class="col-span-full text-[#fb923c] font-bold pt-0.5 leading-snug ${mob ? 'truncate' : ''}">🔥【${legObj.name}】${legObj.desc}${hasDupLegPower ? ' <span class="text-[#fca5a5]">⚠️ 同特效已生效（不疊加）</span>' : ''}</div>` : (curItem.pre30 && curItem.pre30Tag ? `<div class="col-span-full text-[#fdba74] font-bold pt-0.5 truncate">✨【${curItem.pre30Tag}】凡煉通用暗金（30等前無門派可穿）</div>` : ''))}
+              ${ancObj ? `<div class="col-span-full text-[#fda4af] font-bold pt-0.5 leading-snug">👑【${ancObj.powerName}】${ancObj.desc}</div>` : (legObj ? `<div class="col-span-full text-[#fb923c] font-bold pt-0.5 leading-snug ${mob ? 'truncate' : ''}">🔥【${legObj.name}】${legObj.desc}${hasDupLegPower ? ' <span class="text-[#fca5a5]">⚠️ 同特效已生效（不疊加）</span>' : ''}</div>` : (curItem.pre30 && curItem.pre30Tag ? `<div class="col-span-full text-[#fdba74] font-bold pt-0.5 truncate">✨【${curItem.pre30Tag}】全等級通用暗金（全門派無門檻可穿）</div>` : ''))}
               ${setObj ? `<div class="col-span-full text-[#4ade80] font-bold pt-0.5 leading-snug">${isAncientSetItem(curItem) ? '👑 上古玉帶聯動・' : '🟢 '}${setObj.name}（${setObj.role}）<div class="text-[9.5px] text-[#86efac] font-normal">3件：${setObj.set3Desc}</div><div class="text-[9.5px] text-[#fde047] font-normal">5件：${setObj.set5Desc}</div>${isAncientSetItem(curItem) ? '<div class="text-[9.5px] text-[#6ee7b7] font-black mt-0.5">✨ 上古昇華：達3件套（3件效果+25%・全神通獨立+10%）｜達5件套（5件效果+30%・累計獨立+25%・對王獨立+15%）</div>' : ''}</div>` : ''}
             </div>
             ${enhanceBarHtml}
