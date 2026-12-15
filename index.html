@@ -607,15 +607,15 @@
     pointer-events: auto; max-width: 96vw;
   }
   .town-dock-rail {
-    display: flex; flex-direction: row; gap: 3px; padding: 4px 4px;
+    display: flex; flex-direction: row; gap: 2px; padding: 3px 4px;
     background: rgba(13, 19, 29, 0.88); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
     border: 1.5px solid #8a703e; border-radius: 11px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.55); max-width: 96vw; overflow-x: auto;
   }
   .town-dock-btn {
-    position: relative; width: 43px; padding: 4px 1px;
+    position: relative; width: 38px; flex-shrink: 0; padding: 4px 1px;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-    font-size: 9px; line-height: 1.1; text-align: center;
+    font-size: 8.5px; line-height: 1.1; text-align: center;
   }
   .border-\[\#10b981\] { border-color: #10b981; }
   .border-\[\#f472b6\] { border-color: #f472b6; }
@@ -811,9 +811,9 @@
       left: auto; bottom: auto; right: 14px; top: 54%; margin: 0; transform: translateY(-50%);
       align-items: flex-end; max-width: none;
     }
-    .town-dock-rail { flex-direction: column; padding: 5px; }
-    .town-dock-btn { width: 64px; padding: 6px 4px; font-size: 11px; }
-    .town-dock-ico { font-size: 17px; }
+    .town-dock-rail { flex-direction: column; padding: 4px; gap: 3px; overflow-x: visible; }
+    .town-dock-btn { width: 62px; padding: 4px 3px; font-size: 10.5px; }
+    .town-dock-ico { font-size: 15px; }
   }
   /* Clean 10-per-row Diablo x Xianxia Icon Bag Grid */
   .bag-icon-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
@@ -837,8 +837,14 @@
     color: #fed7aa; background: rgba(67,20,7,0.92); border-radius: 3px; padding: 1px 2.5px;
     border: 1px solid rgba(251,146,60,0.8); pointer-events: none;
   }
+  .bag-tile-lv {
+    position: absolute; bottom: 2px; left: 2px; font-size: 8.5px; font-weight: 900; line-height: 1;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #f8fafc; background: rgba(10,16,28,0.90); border-radius: 3px; padding: 1px 2.5px;
+    border: 1px solid rgba(148,163,184,0.5); pointer-events: none;
+  }
   .bag-tile-socks {
-    position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+    position: absolute; bottom: 2px; right: 2px;
     display: flex; gap: 2px; pointer-events: none;
   }
   .bag-sock-pip { width: 5px; height: 5px; border-radius: 999px; border: 1px solid #38bdf8; background: rgba(8,14,24,0.88); }
@@ -852,6 +858,8 @@
     .bag-tile svg { width: 86%; height: 86%; }
     .bag-tile-unid { font-size: 7.5px; padding: 0.5px 2px; top: 1px; right: 1px; }
     .bag-tile-enh { font-size: 6.5px; padding: 0.5px 1.5px; top: 1px; left: 1px; }
+    .bag-tile-lv { font-size: 6.5px; padding: 0.5px 1.5px; bottom: 1px; left: 1px; }
+    .bag-tile-socks { bottom: 1.5px; right: 1.5px; gap: 1.5px; }
     .bag-sock-pip { width: 3.5px; height: 3.5px; }
     .eq-slot-ico { width: 18px; height: 18px; }
   }
@@ -911,6 +919,24 @@
     transition: transform 0.08s ease;
   }
   .mount-card-item:hover { filter: brightness(1.08); }
+  .codex-res-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .codex-res-card {
+    border-radius: 10px; padding: 8px 9px; border: 1px solid #334155; cursor: pointer;
+    background: linear-gradient(145deg, rgba(16,24,38,0.95), rgba(11,17,28,0.92));
+    display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+    transition: transform 0.08s ease, filter 0.12s ease, border-color 0.12s ease;
+  }
+  .codex-res-card:hover { filter: brightness(1.09); }
+  .codex-res-card.active {
+    border-color: #fde047 !important;
+    box-shadow: 0 0 0 1px rgba(253,224,71,0.5), inset 0 0 14px rgba(234,179,8,0.16);
+  }
+  .codex-cat-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .codex-item-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .codex-item-card {
+    border-radius: 9px; padding: 7px 8px; border: 1px solid #334155;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 3px;
+  }
   @media (max-width: 639px) {
     .checkin-grid-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
     .checkin-grid-7 > :last-child { grid-column: span 2; }
@@ -922,6 +948,11 @@
     .mount-preview-cv { width: 104px; height: 78px; }
     .mount-grid-9 { gap: 4px; }
     .mount-card-item { padding: 5px 5px; gap: 2px; }
+    .codex-res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+    .codex-res-card { padding: 6px 7px; gap: 3px; }
+    .codex-cat-tabs { gap: 4px; }
+    .codex-item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+    .codex-item-card { padding: 5px 6px; gap: 2px; }
   }
   .hotbar-slot.transmuted {
     border-color: #fde047 !important;
@@ -989,11 +1020,17 @@
           <button id="btnHudCores" class="xian-btn px-1.5 py-0.5 text-[10px] flex items-center gap-1 border-[#38bdf8] text-[#bae6fd]">
             <span>💠 魔核</span><span id="hudCoreBadge" class="font-mono text-[9px] text-[#7dd3fc]">0</span>
           </button>
-          <button id="btnHudPets" class="xian-btn px-1.5 py-0.5 text-[10px] flex items-center gap-1 border-[#10b981] text-[#a7f3d0]" title="靈寵 [P] ／ 騎寵 [M]">
+          <button id="btnHudPets" class="xian-btn px-1.5 py-0.5 text-[10px] flex items-center gap-1 border-[#10b981] text-[#a7f3d0]" title="靈寵召靈 [P]">
             <span>🐾 靈寵</span><span id="hudPetTicketBadge" class="hidden badge-pulse px-1 rounded-full bg-[#ec4899] text-white font-mono text-[9px]">0</span>
+          </button>
+          <button id="btnHudMounts" class="xian-btn px-1.5 py-0.5 text-[10px] flex items-center gap-1 border-[#f59e0b] text-[#fde68a]" title="修仙騎寵 [M]">
+            <span>🐎 騎寵</span><span id="hudMountBadge" class="font-mono text-[9px] text-[#fde047]">0/9</span>
           </button>
           <button id="btnHudTreasure" class="xian-btn px-1.5 py-0.5 text-[10px] flex items-center gap-1 border-[#c084fc] text-[#e9d5ff]">
             <span>🏺 法寶</span><span id="hudTreasureBadge" class="font-mono text-[9px] text-[#fde047]">0/49</span>
+          </button>
+          <button id="btnHudCodex" class="xian-btn px-1.5 py-0.5 text-[10px] flex items-center gap-1 border-[#e879f9] text-[#f5d0fe]" title="萬象圖鑑＆共鳴總覽 [J]">
+            <span>📖 圖鑑</span><span id="hudCodexBadge" class="font-mono text-[9px] text-[#fde047]">0</span>
           </button>
         </div>
       </div>
@@ -1083,8 +1120,10 @@
       <button id="dockStages" class="xian-btn xian-btn-jade town-dock-btn"><span class="town-dock-ico">🌀</span><span>秘境</span></button>
       <button id="dockBag" class="xian-btn xian-btn-gold town-dock-btn"><span class="town-dock-ico">🎒</span><span>裝備</span><span id="dockUnidBadge" class="hidden badge-pulse town-dock-badge">0</span></button>
       <button id="dockCores" class="xian-btn town-dock-btn border-[#38bdf8] text-[#e0f2fe]"><span class="town-dock-ico">💠</span><span>魔核</span><span id="dockCoreCount" class="town-dock-sub text-[#7dd3fc]">0</span></button>
-      <button id="dockPets" class="xian-btn town-dock-btn border-[#10b981] text-[#a7f3d0]"><span class="town-dock-ico">🐾</span><span>寵・騎</span><span id="dockPetCount" class="town-dock-sub text-[#6ee7b7]">0/90</span><span id="dockPetTicketBadge" class="hidden badge-pulse town-dock-badge" style="background:#db2777;">0</span></button>
+      <button id="dockPets" class="xian-btn town-dock-btn border-[#10b981] text-[#a7f3d0]"><span class="town-dock-ico">🐾</span><span>靈寵</span><span id="dockPetCount" class="town-dock-sub text-[#6ee7b7]">0/90</span><span id="dockPetTicketBadge" class="hidden badge-pulse town-dock-badge" style="background:#db2777;">0</span></button>
+      <button id="dockMounts" class="xian-btn town-dock-btn border-[#f59e0b] text-[#fde68a]"><span class="town-dock-ico">🐎</span><span>騎寵</span><span id="dockMountCount" class="town-dock-sub text-[#fde047]">0/9</span></button>
       <button id="dockTreasure" class="xian-btn town-dock-btn border-[#c084fc] text-[#f3e8ff]"><span class="town-dock-ico">🏺</span><span>法寶</span><span id="dockTreasureCount" class="town-dock-sub">0/49</span></button>
+      <button id="dockCodex" class="xian-btn town-dock-btn border-[#e879f9] text-[#f5d0fe]"><span class="town-dock-ico">📖</span><span>圖鑑</span><span id="dockCodexCount" class="town-dock-sub text-[#f5d0fe]">0</span></button>
       <button id="dockStats" class="xian-btn town-dock-btn"><span class="town-dock-ico">☯️</span><span>靈根</span><span id="dockStatPtsBadge" class="hidden badge-pulse town-dock-badge">+0</span></button>
       <button id="dockAlchemy" class="xian-btn town-dock-btn"><span class="town-dock-ico">⚗️</span><span>煉丹</span></button>
     </div>
@@ -1348,7 +1387,7 @@
               <span id="statsPowerVal" class="font-mono text-xs text-[#fde047]">0</span>
             </div>
             <div id="statsSummaryPanel" class="grid grid-cols-2 gap-1.5 text-xs"></div>
-            <div id="statsCodexResBox" class="mt-2 codex-res-bar"></div>
+            <button id="btnStatsOpenCodex" type="button" class="mt-2 w-full codex-res-bar cursor-pointer text-left hover:brightness-110 transition"></button>
           </div>
           <div id="statsSectHint" class="text-[11px] text-[#cbd5e1] bg-[#1c2636] rounded-lg p-2 border border-[#475569]"></div>
         </div>
@@ -1385,7 +1424,6 @@
         </div>
         <div id="equippedTreasureGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2"></div>
       </div>
-      <div id="treasureCodexResBar" class="codex-res-bar"></div>
       <!-- Owned / Codex Section -->
       <div id="treasureCodexSection" class="space-y-1.5 sm:space-y-2">
         <div id="treasureModeBar" class="hud-desktop-only flex items-center gap-1.5 pb-1 border-b border-[#334155] text-xs"></div>
@@ -1626,7 +1664,6 @@
       </div>
       <!-- Desktop Separated Mode Tabs -->
       <div id="coreModeBar" class="hud-desktop-only flex items-center gap-1.5 pb-1 border-b border-[#334155] text-xs"></div>
-      <div id="coreCodexResBar" class="codex-res-bar"></div>
       <!-- Filters (Slot & Sect — Strictly Separated from Mode Tabs) -->
       <div id="coreFilterWrap" class="space-y-1">
         <div id="coreModeAndSlotBar" class="flex flex-wrap items-center gap-1 text-[10.5px] sm:text-xs"></div>
@@ -1662,13 +1699,12 @@
   </div>
 </div>
 
-<!-- ==================== SPIRIT PETS & RIDING MOUNTS MODAL ==================== -->
+<!-- ==================== SPIRIT PETS MODAL (🐾 柳玉・靈獸齋) ==================== -->
 <div id="petOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
   <div class="xian-window w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh] border-[#10b981]">
     <div class="xian-header px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-1.5" style="background:linear-gradient(90deg,#064e3b 0%,#047857 50%,#064e3b 100%);border-color:#10b981;">
-      <div class="flex items-center gap-1.5 min-w-0">
-        <button id="btnPetSecPet" class="xian-btn xian-btn-gold px-2 sm:px-3 py-0.5 text-[11px] sm:text-xs font-black whitespace-nowrap">🐾 靈寵</button>
-        <button id="btnPetSecMount" class="xian-btn px-2 sm:px-3 py-0.5 text-[11px] sm:text-xs font-black border-[#eab308]/70 text-[#fef08a] whitespace-nowrap">🐎 騎寵 <span id="mountSecCntTag" class="font-mono text-[10px]">0/9</span></button>
+      <div class="font-brush font-black text-sm sm:text-base text-[#ecfdf5] flex items-center gap-1.5 min-w-0 truncate">
+        <span>🐾</span><span class="truncate">柳玉・靈獸齋（靈寵）</span>
       </div>
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
         <button id="btnPetQuickRankUp" class="xian-btn px-1.5 sm:px-2.5 py-0.5 text-[10px] sm:text-xs border-[#f97316] text-[#fed7aa] whitespace-nowrap" title="將所有同階滿 4 隻的靈寵自動連環往上升階">⬆️ 一鍵升階</button>
@@ -1679,14 +1715,14 @@
       </div>
     </div>
     <div class="p-2.5 sm:p-4 xian-scroll space-y-2">
-      <!-- Section A: Spirit Pets (靈寵) -->
+      <!-- Spirit Pets Body -->
       <div id="petBodyWrap" class="space-y-2">
         <!-- Mobile 4-Tab Switcher (Owned First!) -->
         <div id="petMobTabs" class="mob-only-bar mob-grid-4 gap-1">
           <button data-pettab="owned" class="mob-tab-btn active">🐾 持有</button>
           <button data-pettab="gacha" class="mob-tab-btn">🎰 召靈</button>
           <button data-pettab="synth" class="mob-tab-btn">🔥 合成</button>
-          <button data-pettab="codex" class="mob-tab-btn">📖 圖鑑</button>
+          <button data-pettab="codex" class="mob-tab-btn">📖 全部</button>
         </div>
         <!-- Top Row: Active Pet + Gacha Altar -->
         <div id="petTopSection" class="grid grid-cols-1 lg:grid-cols-12 gap-2">
@@ -1712,8 +1748,7 @@
             </div>
           </div>
         </div>
-        <!-- Bottom: Filterable & Paginated 90-Pet Vault / Synthesis / Codex -->
-        <div id="petCodexResBar" class="codex-res-bar"></div>
+        <!-- Bottom: Filterable & Paginated 90-Pet Vault / Synthesis -->
         <div id="petListSection" class="space-y-1.5">
           <div id="petFilterBar" class="flex flex-wrap items-center gap-1 text-[10px] sm:text-xs"></div>
           <div id="petSynthBanner" class="hidden rounded-lg border border-[#f97316]/70 bg-[#261409] px-2.5 py-1.5 flex items-center justify-between gap-2 text-[10px] sm:text-xs"></div>
@@ -1721,16 +1756,58 @@
           <div id="petPager" class="flex items-center justify-between gap-2 pt-0.5"></div>
         </div>
       </div>
+    </div>
+  </div>
+</div>
 
-      <!-- Section B: RO 2.5D Riding Mounts (🐎 九大修仙騎寵 — 精簡單頁版!) -->
-      <div id="mountSection" class="hidden space-y-1.5 sm:space-y-2">
-        <div id="mountCodexResBar" class="codex-res-bar"></div>
-        <div class="mount-hero-card">
-          <canvas id="mountPreviewCanvas" width="208" height="122" class="mount-preview-cv"></canvas>
-          <div id="mountDetailBox" class="flex-1 min-w-0 flex flex-col justify-between gap-1"></div>
-        </div>
-        <div id="mountGrid" class="mount-grid-9"></div>
+<!-- ==================== DEDICATED RIDING MOUNTS MODAL (🐎 雷萬鶴・御騎殿) ==================== -->
+<div id="mountOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
+  <div class="xian-window w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh] border-[#eab308]">
+    <div class="xian-header-gold px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2">
+      <div class="font-brush font-black text-sm sm:text-base flex items-center gap-1.5 min-w-0 truncate">
+        <span>🐎</span><span class="truncate">雷萬鶴・御騎殿<span class="hud-desktop-only">（九大修仙騎寵）</span></span>
       </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span id="mountOwnedTag" class="font-mono font-black text-[10.5px] sm:text-xs bg-black/45 border border-[#fde047] text-[#fef08a] px-2 py-0.5 rounded">0/9</span>
+        <button id="btnCloseMount" class="xian-btn px-2 py-1 text-xs">✕</button>
+      </div>
+    </div>
+    <div class="p-2.5 sm:p-4 xian-scroll space-y-2">
+      <div class="mount-hero-card">
+        <canvas id="mountPreviewCanvas" width="208" height="122" class="mount-preview-cv"></canvas>
+        <div id="mountDetailBox" class="flex-1 min-w-0 flex flex-col justify-between gap-1"></div>
+      </div>
+      <div id="mountGrid" class="mount-grid-9"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DEDICATED CODEX RESONANCE MODAL (📖 大衍神君・圖鑑閣) ==================== -->
+<div id="codexOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
+  <div class="xian-window w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh] border-[#eab308]">
+    <div class="xian-header px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2" style="background:linear-gradient(90deg,#1e1b4b 0%,#4338ca 50%,#1e1b4b 100%);border-color:#a5b4fc;">
+      <div class="font-brush font-black text-sm sm:text-base text-[#fef3c7] flex items-center gap-1.5 min-w-0 truncate">
+        <span>📖</span><span class="truncate">大衍神君・萬象圖鑑閣</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span id="codexTotalTag" class="font-mono font-black text-[10.5px] sm:text-xs bg-black/45 border border-[#fde047] text-[#fef08a] px-2 py-0.5 rounded">0 / 228</span>
+        <button id="btnCloseCodex" class="xian-btn px-2 py-1 text-xs">✕</button>
+      </div>
+    </div>
+    <div class="p-2.5 sm:p-4 xian-scroll space-y-2.5">
+      <!-- 4 Separated Codex Resonance Category Cards -->
+      <div id="codexResCards" class="codex-res-grid"></div>
+      <!-- Category Switcher & Status Filter -->
+      <div class="space-y-1.5">
+        <div id="codexCatTabs" class="codex-cat-tabs"></div>
+        <div class="flex items-center justify-between flex-wrap gap-1.5">
+          <div id="codexFilterBar" class="flex items-center gap-1 text-[10.5px] sm:text-xs"></div>
+          <div id="codexCatHint" class="text-[10px] sm:text-[11px] text-[#94a3b8] font-bold"></div>
+        </div>
+      </div>
+      <!-- Paginated Category Catalog Grid -->
+      <div id="codexGrid" class="codex-item-grid"></div>
+      <div id="codexPager" class="flex items-center justify-between gap-2 pt-0.5"></div>
     </div>
   </div>
 </div>
@@ -2619,23 +2696,35 @@
     if (diff === 'shura') return Array.isArray(saveData.clearedStagesShura) ? saveData.clearedStagesShura : [];
     return Array.isArray(saveData.clearedStages) ? saveData.clearedStages : [];
   }
-  function getEndlessStageForWave(wave = 1) {
-    // 結丹後開放：1～24 層每 3 層映照第 13～20 關（結丹初期 → 元嬰終極戰），25 層起固定映照第 20 關並指數強化
+  function getEndlessTierInfo(wave = 1) {
     const w = Math.max(1, Math.round(wave || 1));
-    const idx = Math.min(STAGES.length - 1, 12 + Math.floor((w - 1) / 3));
-    return STAGES[idx] || STAGES[12] || STAGES[0];
+    if (w <= 24) {
+      return { tier:'normal', label:'🌿 結丹→元嬰層', short:'🌿結丹', diff:'normal', stageId: Math.min(20, 13 + Math.floor((w - 1) / 3)), affixCnt: 0, enragePct: 0.25, ironOnTen: 1, overW: 0 };
+    }
+    if (w <= 44) {
+      return { tier:'mojie', label:'🔥 魔劫試煉層', short:'🔥魔劫', diff:'mojie', stageId: Math.min(20, w - 24), affixCnt: 1, enragePct: 0.25, ironOnTen: 2, overW: 0 };
+    }
+    if (w <= 64) {
+      return { tier:'shura', label:'☠️ 修羅試煉層', short:'☠️修羅', diff:'shura', stageId: Math.min(20, w - 44), affixCnt: 2, enragePct: 0.50, ironOnTen: 3, overW: 0 };
+    }
+    return { tier:'celestial', label:'🌌 靈界極限層', short:'🌌靈界', diff:'shura', stageId: 20, affixCnt: 2, enragePct: 0.50, ironOnTen: 3, overW: w - 64 };
+  }
+  function getEndlessStageForWave(wave = 1) {
+    const info = getEndlessTierInfo(wave);
+    return STAGES[Math.max(0, Math.min(STAGES.length - 1, info.stageId - 1))] || STAGES[12] || STAGES[0];
   }
   function getStageWaveDropMultipliers(stageId = 1, wave = 1, isTrial = false, trialId = null, isEndless = false, diff = 'normal') {
     const s = Math.max(1, Math.min(20, Math.round(stageId || 1)));
     const stageMainBase = 1.00 + (s - 1) * 0.10 + (s >= 7 ? 0.15 : 0) + (s >= 13 ? 0.20 : 0) + (s >= 19 ? 0.25 : 0);
     const stageRareBase = 1.00 + (s - 1) * 0.05 + (s >= 7 ? 0.10 : 0) + (s >= 13 ? 0.12 : 0) + (s >= 19 ? 0.13 : 0);
     const tb = (isTrial && trialId && TRIAL_DROP_BONUSES[trialId]) ? TRIAL_DROP_BONUSES[trialId] : { main: 1, rare: 1 };
-    const dCfg = (!isTrial && !isEndless && STAGE_DIFFICULTIES[diff]) ? STAGE_DIFFICULTIES[diff] : STAGE_DIFFICULTIES.normal;
+    const effDiff = isEndless ? getEndlessTierInfo(wave).diff : (!isTrial ? diff : 'normal');
+    const dCfg = STAGE_DIFFICULTIES[effDiff] || STAGE_DIFFICULTIES.normal;
     let waveMult, waveQualBoost;
     if (isEndless) {
       const ew = Math.max(1, Math.round(wave || 1));
       waveMult = Math.min(3.0, 1 + (ew - 1) * 0.03) * 1.15;
-      waveQualBoost = Math.min(0.35, (ew - 1) * 0.015);
+      waveQualBoost = Math.min(0.35, (ew - 1) * 0.015) + (dCfg.qualBonus || 0);
     } else {
       const maxW = isTrial ? 10 : WAVES_PER_STAGE;
       const w = Math.max(1, Math.min(maxW, Math.round(wave || 1)));
@@ -4328,7 +4417,7 @@
     }
     if (!silent) {
       try { sfx.breakthrough(); } catch (_) {}
-      showZoneToast(`🐎 獲得新騎寵【${m.icon} ${m.name}】！`, autoEq ? `已自動乘騎（${m.dashName}）· 騎寵圖鑑共鳴全傷/氣血 +1%！` : `已收入「柳玉・靈獸齋 → 🐎 騎寵」· 圖鑑共鳴全傷/氣血 +1%！`);
+      showZoneToast(`🐎 獲得新騎寵【${m.icon} ${m.name}】！`, autoEq ? `已自動乘騎（${m.dashName}）· 圖鑑共鳴請見「大衍神君・圖鑑閣」！` : `已收入「雷萬鶴・御騎殿」（[M]）· 圖鑑共鳴請見「大衍神君・圖鑑閣」！`);
     }
     return true;
   }
@@ -8170,15 +8259,17 @@
   // 10. HUANGFENG VALLEY IMMORTAL TERRACE (太嶽山・黃楓谷仙坊 — RO 斐揚×崑崙 2.5D 仙俠主城!)
   // =========================================================================
   const TOWN_BOUNDS = { minX: -430, maxX: 430, minY: -280, maxY: 280 };
-  // 7 Iconic 《凡人修仙傳》 Characters Placed Organically Along Cliff Terrace, Bridge, Bamboo Brook & Moonlit Pond!
+  // 9 Iconic 《凡人修仙傳》 Characters Placed Organically Along Cliff Terrace, Bridge, Bamboo Brook & Moonlit Pond!
   const TOWN_NPCS = [
     { id:'stages',   charKey:'lihuayuan',   name:'李化元・秘境傳送', role:'二十大秘境', icon:'🌀', x:-44,  y:-182, color:'#b91c1c', portal:true, action:()=>openStageModal() },
+    { id:'mounts',   charKey:'leiwanhe',    name:'雷萬鶴・御騎殿',   role:'修仙騎寵',   icon:'🐎', x:158,  y:-162, color:'#f59e0b', action:()=>openMountModal() },
     { id:'cores',    charKey:'qiyunxiao',   name:'齊雲霄・魔核閣',   role:'魔核煉化',   icon:'💠', x:-292, y:-104, color:'#38bdf8', action:()=>openCoreModal() },
     { id:'bag',      charKey:'nangongwan',  name:'南宮婉・寶光閣',   role:'裝備鑑定',   icon:'🎒', x:-186, y:16,   color:'#f472b6', action:()=>openBagModal() },
-    { id:'treasure', charKey:'yinyue',      name:'銀月・法寶閣',     role:'通天法寶',   icon:'🏺', x:-226, y:152,  color:'#c084fc', action:()=>openTreasureModal() },
-    { id:'pets',     charKey:'liuyu',       name:'柳玉・靈獸齋',     role:'靈寵・騎寵', icon:'🐾', x:266,  y:-104, color:'#34d399', action:()=>openPetModal() },
+    { id:'treasure', charKey:'yinyue',      name:'銀月・法寶閣',     role:'通天法寶',   icon:'🏺', x:-248, y:148,  color:'#c084fc', action:()=>openTreasureModal() },
+    { id:'pets',     charKey:'liuyu',       name:'柳玉・靈獸齋',     role:'靈寵召靈',   icon:'🐾', x:266,  y:-104, color:'#34d399', action:()=>openPetModal() },
     { id:'stats',    charKey:'mojuren',     name:'墨居仁・靈根殿',   role:'境界靈根',   icon:'☯️', x:304,  y:52,   color:'#2dd4bf', action:()=>openStatsModal() },
-    { id:'alchemy',  charKey:'xinruyin',    name:'辛如音・煉丹坊',   role:'煉丹強化',   icon:'⚗️', x:156,  y:168,  color:'#60a5fa', action:()=>openAlchemyModal() },
+    { id:'alchemy',  charKey:'xinruyin',    name:'辛如音・煉丹坊',   role:'煉丹強化',   icon:'⚗️', x:166,  y:168,  color:'#60a5fa', action:()=>openAlchemyModal() },
+    { id:'codex',    charKey:'dayan',       name:'大衍神君・圖鑑閣', role:'圖鑑共鳴',   icon:'📖', x:16,   y:186,  color:'#e879f9', action:()=>openCodexModal() },
   ];
 
   function drawTownNpc(ctx, npc, time, isNear) {
@@ -8315,6 +8406,35 @@
       ctx.beginPath(); ctx.arc(0, -5.2, 2.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(-0.8, -5.8, 0.9, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
+    } else if (ck === 'leiwanhe') {
+      // 雷萬鶴（黃楓谷結丹師伯・御騎殿主）: 飄逸棕黑長髮＋身側金翼御風靈駒符印
+      const bhG = ctx.createLinearGradient(0, hy - 2, 0, 7); bhG.addColorStop(0, '#3f2e22'); bhG.addColorStop(1, '#1c140e');
+      ctx.fillStyle = bhG; ctx.strokeStyle = INK; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(-7.8, hy - 2); ctx.bezierCurveTo(-11.2, -9, -10.8, 1, -8.8, 6.0); ctx.quadraticCurveTo(0, 7.2, 8.8, 6.0); ctx.bezierCurveTo(10.8, 1, 11.2, -9, 7.8, hy - 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.save(); ctx.translate(17.5, -5.0 + Math.sin(time * 3.8) * 2.2);
+      const wg = ctx.createRadialGradient(0, 0, 1, 0, 0, 11.5); wg.addColorStop(0, '#fef08a'); wg.addColorStop(0.55, 'rgba(245,158,11,0.5)'); wg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = wg; ctx.beginPath(); ctx.arc(0, 0, 11.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f59e0b'; ctx.strokeStyle = INK; ctx.lineWidth = 1.15;
+      ctx.beginPath(); ctx.moveTo(-5.5, 2.5); ctx.quadraticCurveTo(-2, -6.5, 6.5, -5.5); ctx.quadraticCurveTo(3.2, 0.5, 5.2, 4.0); ctx.quadraticCurveTo(-1.0, 2.0, -5.5, 2.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fef9c3'; ctx.beginPath(); ctx.arc(0.5, -1.5, 1.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    } else if (ck === 'dayan') {
+      // 大衍神君（天南百機宗師・萬象圖鑑閣）: 銀白長髮＋身側旋轉金紫天機玉卷光輪
+      ctx.save(); ctx.translate(0, -11); ctx.rotate(time * 0.8);
+      ctx.strokeStyle = 'rgba(232,121,249,0.58)'; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.arc(0, 0, 18.5, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+      const bhG = ctx.createLinearGradient(0, hy - 2, 0, 9); bhG.addColorStop(0, '#f1f5f9'); bhG.addColorStop(1, '#94a3b8');
+      ctx.fillStyle = bhG; ctx.strokeStyle = INK; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(-8.0, hy - 2); ctx.bezierCurveTo(-11.4, -8, -11.0, 2, -9.0, 8.2); ctx.quadraticCurveTo(0, 9.6, 9.0, 8.2); ctx.bezierCurveTo(11.0, 2, 11.4, -8, 8.0, hy - 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.save(); ctx.translate(-17.4, -4.5 + Math.sin(time * 3.2) * 2.0); ctx.rotate(-0.12);
+      const sg = ctx.createRadialGradient(0, 0, 1, 0, 0, 11); sg.addColorStop(0, '#f5d0fe'); sg.addColorStop(0.55, 'rgba(192,132,252,0.52)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = INK; ctx.lineWidth = 1.15;
+      ctx.beginPath(); ctx.roundRect(-4.6, -6.2, 9.2, 12.4, 1.5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#c084fc'; ctx.fillRect(-5.6, -6.4, 11.2, 2.0); ctx.fillRect(-5.6, 4.4, 11.2, 2.0);
+      ctx.strokeStyle = '#9333ea'; ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(-2.4, -2.0); ctx.lineTo(2.4, -2.0); ctx.moveTo(-2.4, 1.2); ctx.lineTo(2.4, 1.2); ctx.stroke();
+      ctx.restore();
     } else {
       // 李化元（黃楓谷結丹師尊）: 威嚴深棕長髮＋身後懸浮流光赤金飛劍
       const bhG = ctx.createLinearGradient(0, hy - 2, 0, 6); bhG.addColorStop(0, '#44352f'); bhG.addColorStop(1, '#201815');
@@ -8332,12 +8452,14 @@
     // ---- Sleek RO 2.6-Head Layered Cel-Shaded Fairy Dresses / Daoist Master Robes ----
     const robeMap = {
       lihuayuan:  { inner:'#fef3c7', hi:'#b91c1c', dark:'#5c0b0b', trim:'#f5c156', sash:'#b45309' },
+      leiwanhe:   { inner:'#fef9c3', hi:'#d97706', dark:'#78350f', trim:'#fde047', sash:'#b45309' },
       qiyunxiao:  { inner:'#e0f2fe', hi:'#0284c7', dark:'#0c4a6e', trim:'#7dd3fc', sash:'#0369a1' },
       liuyu:      { inner:'#ecfdf5', hi:'#10b981', dark:'#065f46', trim:'#fde047', sash:'#059669' },
       nangongwan: { inner:'#fff5f7', hi:'#f472b6', dark:'#be185d', trim:'#fde047', sash:'#fb7185' },
       mojuren:    { inner:'#d1fae5', hi:'#255359', dark:'#0f282e', trim:'#5eead4', sash:'#0f766e' },
       yinyue:     { inner:'#f8fafc', hi:'#c084fc', dark:'#581c87', trim:'#f5d0fe', sash:'#7e22ce' },
       xinruyin:   { inner:'#f0f9ff', hi:'#60a5fa', dark:'#1e40af', trim:'#e0f2fe', sash:'#2563eb' },
+      dayan:      { inner:'#faf5ff', hi:'#9333ea', dark:'#3b0764', trim:'#fde047', sash:'#7e22ce' },
     }[ck];
 
     const sw = isFemale ? 5.8 : 6.8;
@@ -8383,17 +8505,17 @@
     ctx.beginPath(); ctx.moveTo(0, 3.1); ctx.quadraticCurveTo(-1.8 - wind * 0.3, 8.6, -2.6 - wind * 0.5, 14.0); ctx.stroke();
 
     // ---- Expressive RO 2.6-Head Jewel-Eyed Chibi Face ----
-    const eyeCol = ck === 'yinyue' ? '#7c3aed' : ck === 'mojuren' ? '#0f766e' : ck === 'nangongwan' ? '#d946ef' : ck === 'liuyu' ? '#10b981' : ck === 'xinruyin' ? '#0284c7' : ck === 'qiyunxiao' ? '#2563eb' : '#991b1b';
+    const eyeCol = ck === 'yinyue' || ck === 'dayan' ? '#7c3aed' : ck === 'mojuren' ? '#0f766e' : ck === 'nangongwan' ? '#d946ef' : ck === 'liuyu' ? '#10b981' : ck === 'xinruyin' ? '#0284c7' : ck === 'qiyunxiao' ? '#2563eb' : ck === 'leiwanhe' ? '#b45309' : '#991b1b';
     drawRoChibiHead(ctx, hy, {
       female: isFemale,
       eyeCol,
-      fierce: ck === 'lihuayuan' || ck === 'mojuren',
-      beardCol: ck === 'lihuayuan' ? '#44403c' : ck === 'mojuren' ? '#94a3b8' : null,
-      noBlush: ck === 'lihuayuan' || ck === 'mojuren',
+      fierce: ck === 'lihuayuan' || ck === 'mojuren' || ck === 'leiwanhe',
+      beardCol: ck === 'lihuayuan' ? '#44403c' : ck === 'mojuren' ? '#94a3b8' : ck === 'dayan' ? '#e2e8f0' : null,
+      noBlush: ck === 'lihuayuan' || ck === 'mojuren' || ck === 'leiwanhe' || ck === 'dayan',
     });
 
     // ---- Voluminous Swept RO Anime Hairstyles, Specular Hair Halo & Ornate Headgear ----
-    const topHairCol = ck === 'yinyue' ? '#f8fafc' : ck === 'nangongwan' ? '#2c1c22' : ck === 'xinruyin' ? '#3f2b26' : ck === 'mojuren' ? '#2c394d' : ck === 'qiyunxiao' ? '#1e2c42' : '#332824';
+    const topHairCol = ck === 'yinyue' || ck === 'dayan' ? '#f1f5f9' : ck === 'nangongwan' ? '#2c1c22' : ck === 'xinruyin' ? '#3f2b26' : ck === 'mojuren' ? '#2c394d' : ck === 'qiyunxiao' ? '#1e2c42' : '#332824';
     const hairG = ctx.createLinearGradient(0, hy - 10, 0, hy + 8);
     hairG.addColorStop(0, roShade(topHairCol, 28)); hairG.addColorStop(0.55, topHairCol); hairG.addColorStop(1, roShade(topHairCol, -28));
     ctx.fillStyle = hairG; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.35;
@@ -8440,6 +8562,17 @@
       ctx.fillStyle = hairG; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.3;
       ctx.beginPath(); ctx.ellipse(0, hy - 8.6, 3.7, 2.9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#2dd4bf'; ctx.beginPath(); ctx.roundRect(-7.8, hy - 8.8, 15.6, 1.8, 0.8); ctx.fill(); ctx.stroke();
+    } else if (ck === 'leiwanhe') {
+      ctx.fillStyle = hairG; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.ellipse(0, hy - 8.6, 4.0, 3.0, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.roundRect(-8.4, hy - 8.6, 16.8, 2.0, 0.8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(0, hy - 7.8, 2.0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (ck === 'dayan') {
+      ctx.fillStyle = hairG; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.ellipse(0, hy - 8.6, 4.0, 3.0, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#7e22ce'; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.roundRect(-4.4, hy - 13.0, 8.8, 4.8, 1.4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(0, hy - 10.6, 1.6, 0, Math.PI * 2); ctx.fill();
     } else {
       ctx.fillStyle = hairG; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.3;
       ctx.beginPath(); ctx.ellipse(0, hy - 8.6, 4.1, 3.1, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -9238,8 +9371,9 @@
     p.dashMaxCd = Number(((legPowers.has('leg_dash') ? 1.65 : 2.5) * ((p.realmTier || 0) >= 2 ? 0.85 : 1) * Math.max(0.45, 1 - totalDashCdr)).toFixed(2));
   }
 
-  function createCombatState(stageId, trialObj = null, isEndless = false, difficulty = 'normal') {
-    const stage = isEndless ? getEndlessStageForWave(1) : (trialObj ? trialObj : (STAGES[stageId - 1] || STAGES[0])), ch = saveData.char;
+  function createCombatState(stageId, trialObj = null, isEndless = false, difficulty = 'normal', endlessStartWave = 1) {
+    const startW = isEndless ? Math.max(1, Math.round(endlessStartWave || 1)) : 1;
+    const stage = isEndless ? getEndlessStageForWave(startW) : (trialObj ? trialObj : (STAGES[stageId - 1] || STAGES[0])), ch = saveData.char;
     const diff = (!trialObj && !isEndless && STAGE_DIFFICULTIES[difficulty]) ? difficulty : 'normal';
     const dCfg = STAGE_DIFFICULTIES[diff] || STAGE_DIFFICULTIES.normal;
     const maxW = isEndless ? 999999 : (trialObj ? (trialObj.maxWaves || 10) : WAVES_PER_STAGE);
@@ -9271,13 +9405,13 @@
     const nemWave1 = 6 + Math.floor(Math.random() * 8);
     const nemWave2 = Math.min(18, nemWave1 + 4 + Math.floor(Math.random() * 4));
     return {
-      stage, difficulty: diff, isTrial: !!trialObj, trial: trialObj || null, isEndless: !!isEndless, endlessClearedWave: 0,
+      stage, difficulty: diff, isTrial: !!trialObj, trial: trialObj || null, isEndless: !!isEndless, endlessStartWave: startW, endlessClearedWave: 0,
       dailyKillsCommitted: 0, dailyClearCounted: false, tokenAwardedThisRun: null,
       transmutedSkillId: null, transmutedInfo: null, transmutedSkillIds: [], transmutedInfos: {},
       time: 0, kills: 0, stonesEarned: 0, stonesCommitted: 0,
-      wave: 1, maxWaves: maxW, waveTimer: waveDur, waveDuration: waveDur,
+      wave: startW, maxWaves: maxW, waveTimer: waveDur, waveDuration: waveDur,
       bossSpawned: false, stageCleared: false, postBossTimer: 0, endOpened: false,
-      lootedThisRun: [], treasuresThisRun: [], coresThisRun: [], mountsThisRun: [], ticketsThisRun: 0, dispellPillsThisRun: 0, marrowPillsThisRun: 0, ironThisRun: 0, autoPickNextType: 'active', player: p,
+      lootedThisRun: [], autoSoldLowCnt: 0, autoSoldLowStones: 0, treasuresThisRun: [], coresThisRun: [], mountsThisRun: [], ticketsThisRun: 0, dispellPillsThisRun: 0, marrowPillsThisRun: 0, ironThisRun: 0, autoPickNextType: 'active', player: p,
       petUnit: { x: 26, y: 12, dir: 1 },
       nemesisEnabled: !trialObj && !isEndless && Math.random() < dCfg.nemChance,
       nemesisWave: nemWave1,
@@ -9513,7 +9647,7 @@
     state.stonesEarned += Math.round(e.stones * p.stoneMult * greedBonus);
 
     const stgId = state.stage ? state.stage.id : 1;
-    const diff = state.difficulty || 'normal';
+    const diff = state.isEndless ? getEndlessTierInfo(state.wave).diff : (state.difficulty || 'normal');
     const dropM = getStageWaveDropMultipliers(stgId, state.wave, state.isTrial, state.trial ? state.trial.trialId : null, !!state.isEndless, diff);
     const nemMult = e.isNemesis ? 1.5 : 1.0;
     const rollPreEnh = () => (diff === 'shura' && Math.random() < 0.20) ? (Math.random() < 0.35 ? 2 : 1) : 0;
@@ -9535,7 +9669,7 @@
         if (mDrop) {
           state.pickups.push({ kind: 'mount', mountId: mDrop.id, x: e.x - 16, y: e.y - 16 });
           sfx.breakthrough();
-          showZoneToast(`🐎 絕世仙緣！爆出稀有騎寵【${mDrop.icon} ${mDrop.name}】！`, '快循著七彩祥雲光柱拾取，可於「柳玉・靈獸齋 → 🐎 騎寵」乘騎！');
+          showZoneToast(`🐎 絕世仙緣！爆出稀有騎寵【${mDrop.icon} ${mDrop.name}】！`, '快循著七彩祥雲光柱拾取，可於「雷萬鶴・御騎殿」（[M]）乘騎！');
         }
       }
     }
@@ -9639,20 +9773,22 @@
       }
       if (state.isEndless) {
         const floor = state.wave;
+        const endTier = getEndlessTierInfo(floor);
         state.endlessClearedWave = Math.max(state.endlessClearedWave || 0, floor);
         const isNewRec = state.endlessClearedWave > (saveData.bestEndlessWave || 0);
         if (isNewRec) {
           saveData.bestEndlessWave = state.endlessClearedWave;
           syncMilestoneMounts(false);
         }
-        const bonusStones = Math.round((300 + floor * 120) * (p.stoneMult || 1));
+        const tierStoneMult = endTier.diff === 'shura' ? 2.4 : endTier.diff === 'mojie' ? 1.6 : 1.0;
+        const bonusStones = Math.round((300 + floor * 120) * tierStoneMult * (p.stoneMult || 1));
         const bonusShards = 3 + Math.floor(floor / 5) * 2;
         state.stonesEarned += bonusStones;
         saveData.petShards = (saveData.petShards || 0) + bonusShards;
-        const gotIron = (floor % 10 === 0);
-        if (gotIron) {
-          saveData.meteorIron = (saveData.meteorIron || 0) + 1;
-          state.ironThisRun = (state.ironThisRun || 0) + 1;
+        const gotIronCnt = (floor % 10 === 0) ? (endTier.ironOnTen || 1) : 0;
+        if (gotIronCnt > 0) {
+          saveData.meteorIron = (saveData.meteorIron || 0) + gotIronCnt;
+          state.ironThisRun = (state.ironThisRun || 0) + gotIronCnt;
         }
         if (floor >= 5 && !state.dailyClearCounted) {
           state.dailyClearCounted = true;
@@ -9661,8 +9797,8 @@
         state.waveTimer = Math.min(state.waveTimer, 1.5);
         syncPlayerToSave(true); sfx.breakthrough();
         showZoneToast(
-          `🗼 第 ${floor} 層鎮塔首領【${e.name}】伏誅！${isNewRec ? ' 🎉刷新紀錄！' : ''}`,
-          `里程碑獎勵：💎 +${bonusStones.toLocaleString()} · 🧩 +${bonusShards}${gotIron ? ' · ☄️ +1 天外隕鐵！' : ''}`
+          `🗼 第 ${floor} 層（${endTier.short}）鎮塔首領【${e.name}】伏誅！${isNewRec ? ' 🎉刷新紀錄！' : ''}`,
+          `里程碑獎勵：💎 +${bonusStones.toLocaleString()} · 🧩 +${bonusShards}${gotIronCnt > 0 ? ` · ☄️ +${gotIronCnt} 天外隕鐵！` : ''}`
         );
       } else if (!state.stageCleared) {
         state.stageCleared = true;
@@ -9837,7 +9973,8 @@
       if (remPil > 0) effRaw *= (1 + remPil * 0.15);
     }
     const effArmor = (p.sunderedTimer || 0) > 0 ? (p.armor * 0.75) : p.armor;
-    const effStageForArmor = (state.difficulty === 'shura') ? (32 + state.stage.id * 0.9) : (state.difficulty === 'mojie') ? (20 + state.stage.id * 0.5) : state.stage.id;
+    const effDiffArmor = state.isEndless ? getEndlessTierInfo(state.wave).diff : (state.difficulty || 'normal');
+    const effStageForArmor = (effDiffArmor === 'shura') ? (32 + state.stage.id * 0.9) : (effDiffArmor === 'mojie') ? (20 + state.stage.id * 0.5) : state.stage.id;
     const defMit = effArmor / (effArmor + 135 + effStageForArmor * 30);
     const bladeDr = p.sectId === 'blade' ? Math.min(0.24, Math.floor(Math.max(0, 1 - p.hp / Math.max(1, p.maxHp)) * 10) * 0.03) : 0;
     const aegisLowDr = (p.legAegisLowTimer || 0) > 0 ? 0.45 : 0;
@@ -10909,7 +11046,8 @@
     const p = state.player;
     const w = state ? (state.wave || 1) : 1;
     const isEnd = !!(state && state.isEndless);
-    const diff = (!isEnd && state && !state.isTrial && STAGE_DIFFICULTIES[state.difficulty]) ? state.difficulty : 'normal';
+    const endInfo = isEnd ? getEndlessTierInfo(w) : null;
+    const diff = isEnd ? endInfo.diff : ((state && !state.isTrial && STAGE_DIFFICULTIES[state.difficulty]) ? state.difficulty : 'normal');
     const dCfg = STAGE_DIFFICULTIES[diff] || STAGE_DIFFICULTIES.normal;
     const stg = isEnd ? getEndlessStageForWave(w) : state.stage;
     const ang = (spawnOpts && typeof spawnOpts.ang === 'number') ? spawnOpts.ang : (Math.random() * Math.PI * 2);
@@ -11041,9 +11179,14 @@
             : Math.round(172.8 * Math.pow(1.175, z) * rDmg * trDmg * dmgWaveMult);
     }
     if (isEnd) {
-      const overW = Math.max(0, w - 24);
-      hp = Math.round(hp * ENDLESS_DIFF_MULT * Math.pow(1.16, overW));
-      dmg = Math.round(dmg * ENDLESS_DIFF_MULT * Math.pow(1.09, overW));
+      if (endInfo.tier === 'normal') {
+        hp = Math.round(hp * ENDLESS_DIFF_MULT);
+        dmg = Math.round(dmg * ENDLESS_DIFF_MULT);
+      } else if (endInfo.overW > 0) {
+        // 65 層起【🌌 靈界極限層】：以修羅 20 關為基底，每層血量 ×1.14、傷害 ×1.08 指數攀升！
+        hp = Math.round(hp * Math.pow(1.14, endInfo.overW));
+        dmg = Math.round(dmg * Math.pow(1.08, endInfo.overW));
+      }
     }
     // Permanent EXP scaled for kill density; 魔劫 & 修羅 anchor to endgame EXP/Stones regardless of stage 1..20!
     const permScale = (diff === 'mojie' || diff === 'shura') ? 0.14 : (stg.id <= 2 ? 0.30 : stg.id <= 5 ? 0.20 : 0.14);
@@ -12901,17 +13044,24 @@
           state.wave++;
           state.stage = getEndlessStageForWave(state.wave);
           state.waveTimer = state.waveDuration;
-          if (state.kills > 0) gainPermExp(Math.max(2, Math.round(state.stage.mobExp * 0.50)));
+          const etInfo = getEndlessTierInfo(state.wave);
+          if (state.kills > 0) {
+            const expMultEnd = etInfo.diff === 'shura' ? 2.4 : etInfo.diff === 'mojie' ? 1.7 : 1.0;
+            gainPermExp(Math.max(2, Math.round(state.stage.mobExp * 0.50 * expMultEnd)));
+          }
           if (state.wave % 5 === 0) {
             const b = spawnEnemy('boss'); sfx.boom(); state.shake = 10;
-            const ironNote = state.wave % 10 === 0 ? '・擊殺必得 ☄️ 天外隕鐵！' : '';
-            showZoneToast(`🗼 無盡第 ${state.wave} 層・鎮塔首領【${b.name}】降臨！`, `擊敗首領領取里程碑獎勵並續攀高層${ironNote}`);
+            const ironNote = state.wave % 10 === 0 ? `・擊殺必得 ☄️ 天外隕鐵 ×${etInfo.ironOnTen}！` : '';
+            showZoneToast(`🗼 無盡第 ${state.wave} 層（${etInfo.short}）・鎮塔首領【${b.name}】降臨！`, `擊敗首領領取里程碑獎勵並續攀高層${ironNote}`);
           } else if (state.wave % 5 === 3) {
             const mb = spawnEnemy('mini'); sfx.boom(); state.shake = 6;
-            showZoneToast(`⚜️ 無盡第 ${state.wave} 層・鎮塔護法【${mb.name}】現身！`, `當前境界映照：${state.stage.name}`);
+            showZoneToast(`⚜️ 無盡第 ${state.wave} 層（${etInfo.short}）・鎮塔護法【${mb.name}】現身！`, `當前映照：${state.stage.name}${etInfo.affixCnt > 0 ? ` · ${etInfo.affixCnt} 詞綴` : ''}`);
+          } else if (state.wave === 25 || state.wave === 45 || state.wave === 65) {
+            sfx.breakthrough(); state.shake = 8;
+            showZoneToast(`⚡ 踏入無盡新域・第 ${state.wave} 層【${etInfo.label}】！`, state.wave === 25 ? '首領附帶 1 詞綴 · 掉落 Lv.90-100 裝備與二階魔核！' : state.wave === 45 ? '首領雙詞綴＋半血暴走 · 必帶孔洞 Lv.105-130 神裝！' : '靈界極限指數攀升，角逐天南仙榜巔峰！');
           } else {
             const nextBossF = Math.ceil(state.wave / 5) * 5;
-            showZoneToast(`🗼 無盡鎮魔塔・第 ${state.wave} 層`, `${state.stage.name} · 距鎮塔首領還有 ${nextBossF - state.wave} 層`);
+            showZoneToast(`🗼 無盡鎮魔塔・第 ${state.wave} 層 (${etInfo.short})`, `${state.stage.name} · 距鎮塔首領還有 ${nextBossF - state.wave} 層`);
           }
           if (state.wave % 4 === 0 && !state.activeEvent && !activeModal) {
             triggerStageEvent();
@@ -13346,7 +13496,7 @@
       }
 
       if (e.isBoss) {
-        const enrageThr = (state.difficulty === 'shura') ? 0.50 : 0.25;
+        const enrageThr = (state.difficulty === 'shura' || (state.isEndless && state.wave >= 45)) ? 0.50 : 0.25;
         if (!e.enraged && e.hp <= e.maxHp * enrageThr) {
           e.enraged = true;
           e.dmg = Math.round(e.dmg * 2);
@@ -13508,7 +13658,15 @@
         }
       } else if (pk.kind === 'loot') {
         const it = pk.item, rd = RARITIES[it.rarity];
-        if (saveData.bag.length < MAX_BAG_SLOTS) {
+        // 築基期（tier >= 2）起，秘境打到的白裝與藍裝自動換成靈石，保持儲物袋清爽！
+        if ((p.realmTier || 0) >= 2 && (it.rarity === 'common' || it.rarity === 'magic')) {
+          const sv = getSellValue(it);
+          state.stonesEarned += sv;
+          state.autoSoldLowCnt = (state.autoSoldLowCnt || 0) + 1;
+          state.autoSoldLowStones = (state.autoSoldLowStones || 0) + sv;
+          sfx.gem();
+          addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}💰 ${rd.name}換錢 +${sv}💎`, '#fde047', 13);
+        } else if (saveData.bag.length < MAX_BAG_SLOTS) {
           saveData.bag.push(it); state.lootedThisRun.push(it); writeSave(); sfx.loot(it.rarity === 'set' || it.rarity === 'legendary');
           addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}${it.icon} ${it.identified ? it.name : `未鑑定${getItemRarityLabel(it)}`}`, rd.color, 15, true);
         } else {
@@ -14787,7 +14945,7 @@
   let selectedBagUid = null, selectedEquipSlot = null, bagFilter = 'all', treasureFilter = 'all';
 
   function closeAllModals(runPending = true) {
-    ['stageOverlay','bagOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','compareOverlay','dailyOverlay','leaderboardOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    ['stageOverlay','bagOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','mountOverlay','codexOverlay','compareOverlay','dailyOverlay','leaderboardOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     pendingDowngradeUid = null;
     pendingDowngradeSlot = null;
     socketPickerCtx = null;
@@ -14859,6 +15017,7 @@
   let coreMobTab = 'owned', coreMode = 'owned', coreSlotFilter = 'all', coreSectFilter = 'all', corePage = 0, selectedCoreId = null;
   let petMobTab = 'owned', petMode = 'owned', petTierFilter = 0, petPage = 0, lastPetPulls = [];
   let petModalSection = 'pet', mountTrackFilter = 'all', selectedMountId = 'wind_boat';
+  let codexActiveTab = 'treasure', codexStatusFilter = 'all', codexPage = 0;
   let socketPickerCtx = null, socketPickerPage = 0, compareBagUid = null, compareTargetSlot = null;
   let dailyMobTab = 'quests', lbActiveTab = 'endless', lbEntries = [], lbLoading = false, lbErrMsg = '', lbLastFetchAt = 0;
 
@@ -15052,11 +15211,6 @@
     const ownedCount = ownedIds.length;
     const univCount = TREASURES.filter(t => t.sect === null).length;
     document.getElementById('treasureOwnedTag').textContent = `已收錄 ${ownedCount} / ${TREASURES.length}`;
-    const trCdxBar = document.getElementById('treasureCodexResBar');
-    if (trCdxBar) {
-      const cdx = getCodexBonuses(saveData);
-      trCdxBar.innerHTML = `<span>📖 圖鑑共鳴：已收錄 <b class="font-mono text-[#fde047]">${cdx.trCnt}/${cdx.trMax}</b> 件</span><span class="text-[#5eead4]">永久 ⚔️ 全傷害 <b class="font-mono">+${Math.round(cdx.trAtkPct * 100)}%</b>（每收錄 1 件 +1%）</span>`;
-    }
     const attTitle = document.getElementById('treasureAttunedTitle');
     if (attTitle) {
       attTitle.textContent = `✨ 本命溫養（${saveData.equippedTreasures.length}/${maxTr} 件 · ${curRealm.short}${ (ch.realmTier || 0) < 4 ? ' · 升境+1' : '圓滿'}）`;
@@ -15330,6 +15484,7 @@
     renderMobPager(pager, trialMobPage, totalPages, (np) => { trialMobPage = np; renderStageModal(); });
   }
 
+  let endlessStartChoice = 1;
   function renderEndlessTowerTab(ch, mob) {
     const panel = document.getElementById('endlessTowerPanel');
     if (!panel) return;
@@ -15338,15 +15493,31 @@
     const r = REALMS[ch.realmTier || 0] || REALMS[0];
     const sect = ch.sectId ? SECTS[ch.sectId] : null;
     const unlocked = (ch.realmTier || 0) >= ENDLESS_REQ_REALM_TIER;
+    const unl25 = unlocked && (isDifficultyUnlocked('mojie') || best >= 25);
+    const unl45 = unlocked && (isDifficultyUnlocked('shura') || best >= 45);
+    if (endlessStartChoice === 45 && !unl45) endlessStartChoice = unl25 ? 25 : 1;
+    if (endlessStartChoice === 25 && !unl25) endlessStartChoice = 1;
     const nextTen = Math.max(10, (Math.floor(best / 10) + 1) * 10);
+    const startOpts = [
+      { w: 1,  ok: unlocked, icon: '🌿', title: '第 1 層起攀',  sub: '結丹→元嬰 (1.2×)', req: '結丹期解鎖', col: '#5eead4' },
+      { w: 25, ok: unl25,    icon: '🔥', title: '第 25 層起攀', sub: '魔劫區段・贈起始功法', req: '破普通20或達25層', col: '#fb923c' },
+      { w: 45, ok: unl45,    icon: '☠️', title: '第 45 層起攀', sub: '修羅區段・贈高階功法', req: '破魔劫20或達45層', col: '#f43f5e' },
+    ];
+    const startBtnsHtml = startOpts.map(o => {
+      const active = endlessStartChoice === o.w && o.ok;
+      return `<button data-estart="${o.w}" class="rounded-lg border-2 px-2 py-1.5 text-left transition ${o.ok ? 'cursor-pointer' : 'opacity-50 cursor-not-allowed'}" style="border-color:${active ? o.col : '#334155'};background:${active ? 'rgba(30,20,48,0.92)' : 'rgba(15,23,42,0.7)'}" ${o.ok ? '' : 'disabled'}>
+        <div class="font-black text-[11px] sm:text-xs" style="color:${o.ok ? o.col : '#94a3b8'}">${o.icon} ${o.title}${active ? ' ✓' : ''}</div>
+        <div class="text-[9.5px] sm:text-[10.5px] text-[#cbd5e1] truncate">${o.ok ? o.sub : `🔒 ${o.req}`}</div>
+      </button>`;
+    }).join('');
     panel.innerHTML = `
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-white/10 pb-2.5">
         <div>
           <div class="font-brush font-black text-base sm:text-xl text-[#f3e8ff] flex items-center gap-1.5 flex-wrap">
             <span>🗼</span><span>無盡鎮魔塔</span>
-            <span class="ver-pill-10">${unlocked ? '結丹已解鎖' : '🔒 結丹期解鎖'}</span>
+            <span class="ver-pill-10">${unlocked ? '四段式進階衝層' : '🔒 結丹期解鎖'}</span>
           </div>
-          <div class="text-[11px] sm:text-xs text-[#cbd5e1] mt-0.5">結丹期以上專屬高難無盡衝層（普通關卡 <b>1.2 倍</b>強度）· 最高層數角逐【🏆 天南仙榜】！</div>
+          <div class="text-[11px] sm:text-xs text-[#cbd5e1] mt-0.5">貫通結丹、🔥 魔劫、☠️ 修羅至 🌌 靈界極限！最高層數角逐【🏆 天南仙榜】！</div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <div class="rounded-lg bg-black/45 border border-[#c084fc] px-3 py-1.5 text-center">
@@ -15359,25 +15530,36 @@
           </div>
         </div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] sm:text-xs">
-        <div class="rounded-lg bg-black/35 border border-[#a855f7]/50 p-2.5 space-y-1">
-          <div class="font-black text-[#e9d5ff]">⚔️ 層數與 1.2× 難度</div>
-          <div class="text-[#cbd5e1] leading-snug">每 16 秒推進一層；1～24 層依序映照 <b>第 13～20 關（結丹→元嬰）× 1.2 倍</b>，<b>25 層起進入修羅極限模式</b>，氣血與傷害持續指數疊加！</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5 text-[10.5px] sm:text-xs">
+        <div class="rounded-lg bg-black/35 border border-[#14b8a6]/50 p-2 space-y-0.5">
+          <div class="font-black text-[#5eead4]">🌿 1～24 層・結丹→元嬰</div>
+          <div class="text-[#cbd5e1] leading-snug">普通 13～20 關 ×1.2 倍 · 每 10 層必得 ☄️ 隕鐵 ×1</div>
         </div>
-        <div class="rounded-lg bg-black/35 border border-[#eab308]/50 p-2.5 space-y-1">
-          <div class="font-black text-[#fde047]">🎁 鎮塔首領里程碑</div>
-          <div class="text-[#cbd5e1] leading-snug">每 <b>5 層</b>降臨鎮塔首領，擊敗即領大量 💎 靈石＋🧩 靈寵碎片；每 <b>10 層</b>更<b>必得 ☄️ 天外隕鐵 ×1</b>（下個目標：第 ${nextTen} 層）！</div>
+        <div class="rounded-lg bg-black/35 border border-[#ea580c]/60 p-2 space-y-0.5">
+          <div class="font-black text-[#fb923c]">🔥 25～44 層・魔劫試煉</div>
+          <div class="text-[#cbd5e1] leading-snug">首領 1 詞綴 · Lv.90-100 裝與二階魔核 · 每 10 層 ☄️ ×2</div>
         </div>
-        <div class="rounded-lg bg-black/35 border border-[#14b8a6]/50 p-2.5 space-y-1">
-          <div class="font-black text-[#5eead4]">📜 進入條件與修士</div>
-          <div class="text-[#cbd5e1] leading-snug"><b>${sect ? sect.name + '・' : ''}${r.name} Lv.${ch.level}</b><br/>${unlocked ? '✅ 已達結丹期，可隨時進塔衝榜！通達第 5 層亦計入每日懸賞。' : '🔒 須先突破至 <b class="text-[#fde047]">結丹期（Lv.60＋築基 3 信物）</b> 方可踏入此塔！'}</div>
+        <div class="rounded-lg bg-black/35 border border-[#e11d48]/60 p-2 space-y-0.5">
+          <div class="font-black text-[#fb7185]">☠️ 45～64 層・修羅試煉</div>
+          <div class="text-[#cbd5e1] leading-snug">雙詞綴＋半血暴走 · 必帶孔洞 Lv.105-130 神裝 · 每 10 層 ☄️ ×3</div>
+        </div>
+        <div class="rounded-lg bg-black/35 border border-[#c084fc]/60 p-2 space-y-0.5">
+          <div class="font-black text-[#e9d5ff]">🌌 65 層以上・靈界極限</div>
+          <div class="text-[#cbd5e1] leading-snug">修羅 20 基底指數攀升 · 下個 10 層里程碑：第 ${nextTen} 層</div>
         </div>
       </div>
-      <div class="flex flex-col sm:flex-row gap-2 pt-1">
-        <button id="btnStartEndlessTower" class="xian-btn ${unlocked ? 'xian-btn-gold' : ''} font-brush flex-1 py-2.5 text-sm sm:text-base tracking-wider" ${unlocked ? '' : 'disabled'}>${unlocked ? '🗼 踏入無盡鎮魔塔（結丹第 1 層起攀）' : `🔒 須突破【結丹期】解鎖（目前：${r.name} Lv.${ch.level}）`}</button>
+      <div class="space-y-1">
+        <div class="text-[10.5px] sm:text-xs font-black text-[#fde047]">🚀 選擇進塔起點（高層起攀自動給予起始功法並立即抽選技能）：</div>
+        <div class="grid grid-cols-3 gap-1.5">${startBtnsHtml}</div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2 pt-0.5">
+        <button id="btnStartEndlessTower" class="xian-btn ${unlocked ? 'xian-btn-gold' : ''} font-brush flex-1 py-2.5 text-sm sm:text-base tracking-wider" ${unlocked ? '' : 'disabled'}>${unlocked ? `🗼 踏入無盡鎮魔塔（從第 ${endlessStartChoice} 層起攀）` : `🔒 須突破【結丹期】解鎖（目前：${r.name} Lv.${ch.level}）`}</button>
         <button id="btnEndlessOpenRank" class="xian-btn px-4 py-2.5 text-xs sm:text-sm border-[#eab308] text-[#fde047] shrink-0">🏆 查看天南仙榜</button>
       </div>`;
-    panel.querySelector('#btnStartEndlessTower').onclick = () => enterEndlessTower();
+    panel.querySelectorAll('button[data-estart]').forEach(b => {
+      b.onclick = () => { endlessStartChoice = Number(b.dataset.estart) || 1; sfx.gem(); renderEndlessTowerTab(ch, mob); };
+    });
+    panel.querySelector('#btnStartEndlessTower').onclick = () => enterEndlessTower(endlessStartChoice);
     panel.querySelector('#btnEndlessOpenRank').onclick = () => { closeAllModals(); openLeaderboardModal('endless'); };
   }
 
@@ -16157,11 +16339,6 @@
 
     document.getElementById('coreOwnedTag').textContent = mob ? `${st.uniqueOwned}/${MONSTER_CORES.length}` : `${st.uniqueOwned} / ${MONSTER_CORES.length} 種 (庫存 ${st.totalOwned})`;
     document.getElementById('coreStonesVal').textContent = saveData.stones.toLocaleString();
-    const coreCdxBar = document.getElementById('coreCodexResBar');
-    if (coreCdxBar) {
-      const cdx = getCodexBonuses(saveData);
-      coreCdxBar.innerHTML = `<span>📖 魔核圖鑑共鳴：已解鎖 <b class="font-mono text-[#7dd3fc]">${cdx.coreCnt}/${cdx.coreMax}</b> 種</span><span class="text-[#5eead4]">永久 🎁 掉寶 <b class="font-mono">+${Math.round(cdx.dropPct * 100)}%</b> · 💎 靈石 <b class="font-mono">+${Math.round(cdx.stonePct * 100)}%</b>（消耗不掉）</span>`;
-    }
 
     const cTabs = document.querySelectorAll('#coreMobTabs .mob-tab-btn');
     if (cTabs[0]) cTabs[0].textContent = `💠 已持有(${st.totalOwned})`;
@@ -16368,21 +16545,28 @@
     if (jf) jf.onclick = () => { coreMode = 'fuse'; coreMobTab = 'fuse'; renderCoreModal(); };
   }
 
-  // ===== Spirit Pets & RO 2.5D Riding Mounts Modal =====
-  function openPetModal(initialSection = 'pet') {
+  // ===== Spirit Pets Modal (🐾 柳玉・靈獸齋) & Dedicated Riding Mounts Modal (🐎 雷萬鶴・御騎殿) =====
+  function openPetModal() {
     if (scene !== 'town' && scene !== 'combat') return;
-    if (activeModal === 'pause') document.getElementById('pauseOverlay').classList.add('hidden');
+    closeAllModals(false);
     activeModal = 'pets';
-    petModalSection = initialSection === 'mount' ? 'mount' : 'pet';
     petPage = 0;
     petTierFilter = 0;
     petMode = 'owned';
     petMobTab = 'owned';
+    renderPetModal();
+    document.getElementById('petOverlay').classList.remove('hidden');
+  }
+
+  function openMountModal() {
+    if (scene !== 'town' && scene !== 'combat') return;
+    closeAllModals(false);
+    activeModal = 'mounts';
     selectedMountId = (saveData && saveData.equippedMount && MOUNT_MAP[saveData.equippedMount])
       ? saveData.equippedMount
       : (MOUNTS.find(m => saveData && saveData.mounts && saveData.mounts[m.id]) || MOUNTS[0]).id;
-    renderPetModal();
-    document.getElementById('petOverlay').classList.remove('hidden');
+    renderMountModal();
+    document.getElementById('mountOverlay').classList.remove('hidden');
   }
 
   function equipMount(mid) {
@@ -16393,7 +16577,8 @@
     if (state) { recalcStats(); updateHotbarUI(); }
     writeSave(); sfx.breakthrough();
     showZoneToast(`🐎 乘騎出征！【${m.icon} ${m.name}】`, `${formatMountStats(m, true)} · 縮地【${m.dashName}】`);
-    renderPetModal(); updateHud(1);
+    if (activeModal === 'mounts') renderMountModal();
+    updateHud(1);
   }
 
   function unequipMount() {
@@ -16401,7 +16586,8 @@
     if (state) { recalcStats(); updateHotbarUI(); }
     writeSave(); sfx.gem();
     showZoneToast('🐎 已下馬休息', '騎寵圖鑑永久加成依然生效，隨時可再次乘騎！');
-    renderPetModal(); updateHud(1);
+    if (activeModal === 'mounts') renderMountModal();
+    updateHud(1);
   }
 
   function renderMountPreviewCanvas(t = 0) {
@@ -16435,17 +16621,14 @@
     return `${m.minStage}關+首領`;
   }
 
-  function renderMountSection() {
+  function renderMountModal() {
     const mob = isMobUI();
+    if (state) syncPlayerToSave();
     const cdx = getCodexBonuses(saveData);
     const ownedCount = cdx.mountCnt;
     const eqId = saveData && saveData.equippedMount;
-    const cdxBar = document.getElementById('mountCodexResBar');
-    if (cdxBar) {
-      cdxBar.innerHTML = mob
-        ? `<span>📖 圖鑑 <b class="font-mono text-[#fde047]">${ownedCount}/${MOUNTS.length}</b></span><span class="text-[#5eead4] font-mono">永久 ⚔️+${Math.round(cdx.mountAtkPct * 100)}% · ❤️+${Math.round(cdx.mountHpPct * 100)}%</span>`
-        : `<span>📖 騎寵圖鑑：<b class="font-mono text-[#fde047]">${ownedCount}/${MOUNTS.length}</b> 隻</span><span class="text-[#5eead4]">永久 ⚔️ 全傷 <b class="font-mono">+${Math.round(cdx.mountAtkPct * 100)}%</b> · ❤️ 氣血 <b class="font-mono">+${Math.round(cdx.mountHpPct * 100)}%</b>（每隻各 +1%）</span>`;
-    }
+    const ownTag = document.getElementById('mountOwnedTag');
+    if (ownTag) ownTag.textContent = `🐎 ${ownedCount}/${MOUNTS.length}`;
     const sel = MOUNT_MAP[selectedMountId] || MOUNTS[0];
     const selOwned = !!(saveData && saveData.mounts && saveData.mounts[sel.id]);
     const selEq = eqId === sel.id && selOwned;
@@ -16525,7 +16708,7 @@
             return;
           }
           selectedMountId = m.id;
-          renderMountSection();
+          renderMountModal();
         };
         const btn = card.querySelector('button[data-meq]');
         if (btn) {
@@ -16539,6 +16722,237 @@
       }
     }
     renderMountPreviewCanvas(showT);
+  }
+
+  // ===== Dedicated Codex Resonance Modal (📖 大衍神君・萬象圖鑑閣) =====
+  function getCodexUnlockedSets(sv = null) {
+    const s = sv || (typeof saveData !== 'undefined' ? saveData : null);
+    const trSet = new Set();
+    for (const [id, v] of Object.entries((s && s.treasures) || {})) if (v > 0 && TREASURE_MAP[id]) trSet.add(id);
+    const petSet = new Set();
+    for (const [id, v] of Object.entries((s && s.petCodex) || {})) if (v && PET_MAP[id]) petSet.add(id);
+    for (const [id, v] of Object.entries((s && s.pets) || {})) if (v > 0 && PET_MAP[id]) petSet.add(id);
+    const mountSet = new Set();
+    for (const [id, v] of Object.entries((s && s.mounts) || {})) if (v && MOUNT_MAP[id]) mountSet.add(id);
+    const coreSet = new Set();
+    for (const [id, v] of Object.entries((s && s.coreCodex) || {})) if (v && CORE_MAP[id]) coreSet.add(id);
+    for (const [id, arr] of Object.entries((s && s.cores) || {})) if (CORE_MAP[id] && Array.isArray(arr) && ((arr[0] || 0) + (arr[1] || 0) + (arr[2] || 0)) > 0) coreSet.add(id);
+    for (const sl of EQUIP_SLOTS) {
+      const it = s && s.equipped && s.equipped[sl.id];
+      if (it && Array.isArray(it.socketed)) for (const sk of it.socketed) if (sk && CORE_MAP[sk.id]) coreSet.add(sk.id);
+    }
+    return { treasure: trSet, pet: petSet, mount: mountSet, core: coreSet };
+  }
+
+  function openCodexModal(initialTab = null) {
+    if (scene !== 'town' && scene !== 'combat') return;
+    closeAllModals(false);
+    activeModal = 'codex';
+    if (initialTab && ['treasure', 'pet', 'mount', 'core'].includes(initialTab)) codexActiveTab = initialTab;
+    codexStatusFilter = 'all';
+    codexPage = 0;
+    renderCodexModal();
+    document.getElementById('codexOverlay').classList.remove('hidden');
+  }
+
+  function renderCodexModal() {
+    const mob = isMobUI();
+    if (state) syncPlayerToSave();
+    const cdx = getCodexBonuses(saveData);
+    const sets = getCodexUnlockedSets(saveData);
+
+    const totalTag = document.getElementById('codexTotalTag');
+    if (totalTag) totalTag.textContent = `已收錄 ${cdx.totalUnlocked} / ${cdx.totalMax}`;
+
+    // 1. Separated 4-Category Resonance Cards
+    const resDefs = [
+      {
+        id: 'treasure', icon: '🏺', title: '法寶共鳴', short: '法寶',
+        cnt: cdx.trCnt, max: cdx.trMax, color: '#c084fc', barBg: 'linear-gradient(90deg,#9333ea,#d8b4fe)',
+        bonusTxt: `⚔️ 全傷害 +${Math.round(cdx.trAtkPct * 100)}%`,
+        subTxt: '每收錄 1 件 +1% 全神通傷害',
+      },
+      {
+        id: 'pet', icon: '🐾', title: '靈寵共鳴', short: '靈寵',
+        cnt: cdx.petCnt, max: cdx.petMax, color: '#34d399', barBg: 'linear-gradient(90deg,#059669,#6ee7b7)',
+        bonusTxt: `❤️ 最大氣血 +${Math.round(cdx.petHpPct * 100)}%`,
+        subTxt: '每種 +1% 氣血（合成不掉加成）',
+      },
+      {
+        id: 'mount', icon: '🐎', title: '騎寵共鳴', short: '騎寵',
+        cnt: cdx.mountCnt, max: cdx.mountMax, color: '#facc15', barBg: 'linear-gradient(90deg,#ca8a04,#fef08a)',
+        bonusTxt: `⚔️ +${Math.round(cdx.mountAtkPct * 100)}% · ❤️ +${Math.round(cdx.mountHpPct * 100)}%`,
+        subTxt: '每解鎖 1 隻全傷與氣血各 +1%',
+      },
+      {
+        id: 'core', icon: '💠', title: '魔核共鳴', short: '魔核',
+        cnt: cdx.coreCnt, max: cdx.coreMax, color: '#38bdf8', barBg: 'linear-gradient(90deg,#0284c7,#7dd3fc)',
+        bonusTxt: `🎁 +${Math.round(cdx.dropPct * 100)}% · 💎 +${Math.round(cdx.stonePct * 100)}%`,
+        subTxt: '每種掉寶與靈石各 +1%（消耗不掉）',
+      },
+    ];
+
+    const resWrap = document.getElementById('codexResCards');
+    if (resWrap) {
+      resWrap.innerHTML = '';
+      for (const r of resDefs) {
+        const pct = Math.min(100, Math.round((r.cnt / Math.max(1, r.max)) * 100));
+        const act = codexActiveTab === r.id;
+        const card = document.createElement('div');
+        card.className = `codex-res-card ${act ? 'active' : ''}`;
+        card.style.borderColor = act ? '#fde047' : `${r.color}66`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-black text-[11px] sm:text-xs truncate" style="color:${r.color}">${r.icon} ${r.title}</span>
+            <span class="font-mono font-black text-[10.5px] sm:text-xs text-[#fde047] shrink-0">${r.cnt}/${r.max}</span>
+          </div>
+          <div class="bar-track h-1.5 w-full"><div class="h-full" style="width:${pct}%;background:${r.barBg}"></div></div>
+          <div class="font-mono font-black text-[10.5px] sm:text-xs text-[#5eead4] truncate">${r.bonusTxt}</div>
+          <div class="text-[9px] sm:text-[10px] text-[#94a3b8] truncate">${r.subTxt}</div>`;
+        card.onclick = () => { codexActiveTab = r.id; codexPage = 0; renderCodexModal(); };
+        resWrap.appendChild(card);
+      }
+    }
+
+    // 2. Category Tabs Bar
+    const tabBar = document.getElementById('codexCatTabs');
+    if (tabBar) {
+      tabBar.innerHTML = '';
+      for (const r of resDefs) {
+        const b = document.createElement('button');
+        b.className = `lb-tab-btn ${codexActiveTab === r.id ? 'active' : ''}`;
+        b.textContent = mob ? `${r.icon} ${r.short} ${r.cnt}/${r.max}` : `${r.icon} ${r.short}圖鑑 (${r.cnt}/${r.max})`;
+        b.onclick = () => { codexActiveTab = r.id; codexPage = 0; renderCodexModal(); };
+        tabBar.appendChild(b);
+      }
+    }
+
+    // 3. Status Filter Bar
+    const fBar = document.getElementById('codexFilterBar');
+    if (fBar) {
+      fBar.innerHTML = '';
+      [['all', '全部'], ['owned', '✅ 已收錄'], ['missing', '🔒 未收錄']].forEach(([f, lbl]) => {
+        const b = document.createElement('button');
+        const act = codexStatusFilter === f;
+        b.className = 'px-2 py-0.5 sm:px-2.5 sm:py-1 rounded border cursor-pointer font-black transition';
+        b.style.background = act ? '#4338ca' : '#141c28';
+        b.style.color = act ? '#fef3c7' : '#cbd5e1';
+        b.style.borderColor = act ? '#a5b4fc' : '#475569';
+        b.textContent = lbl;
+        b.onclick = () => { codexStatusFilter = f; codexPage = 0; renderCodexModal(); };
+        fBar.appendChild(b);
+      });
+    }
+    const hintEl = document.getElementById('codexCatHint');
+    if (hintEl) {
+      const activeDef = resDefs.find(x => x.id === codexActiveTab) || resDefs[0];
+      hintEl.textContent = mob ? activeDef.bonusTxt : `${activeDef.icon} ${activeDef.title}：${activeDef.bonusTxt}（${activeDef.subTxt}）`;
+    }
+
+    // 4. Category Catalog Items
+    const unlockedSet = sets[codexActiveTab] || new Set();
+    let rawItems = [];
+    if (codexActiveTab === 'treasure') rawItems = TREASURES;
+    else if (codexActiveTab === 'pet') rawItems = PETS;
+    else if (codexActiveTab === 'mount') rawItems = MOUNTS;
+    else rawItems = MONSTER_CORES;
+
+    const filtered = rawItems.filter(item => {
+      const ok = unlockedSet.has(item.id);
+      if (codexStatusFilter === 'owned') return ok;
+      if (codexStatusFilter === 'missing') return !ok;
+      return true;
+    });
+
+    const perPage = isShortMob() ? 6 : (mob ? 8 : 12);
+    const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+    if (codexPage >= totalPages) codexPage = totalPages - 1;
+    const slice = filtered.slice(codexPage * perPage, (codexPage + 1) * perPage);
+
+    const grid = document.getElementById('codexGrid');
+    if (grid) {
+      grid.innerHTML = '';
+      if (!slice.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-[#94a3b8]">${codexStatusFilter === 'owned' ? '此分類尚未收錄任何項目，快去秘境歷練蒐集吧！' : '太神啦！此分類已全數收錄圓滿 ✨'}</div>`;
+      } else {
+        for (const item of slice) {
+          const ok = unlockedSet.has(item.id);
+          const card = document.createElement('div');
+          card.className = 'codex-item-card';
+          if (codexActiveTab === 'treasure') {
+            const sectTag = item.sect ? `${SECTS[item.sect].icon}${SECTS[item.sect].name.replace('黃楓・','')}` : '✨通用';
+            const isAtt = (saveData.equippedTreasures || []).includes(item.id);
+            card.style.borderColor = ok ? '#c084fc' : '#334155';
+            card.style.background = ok ? 'rgba(46,16,101,0.52)' : 'rgba(15,20,30,0.68)';
+            card.innerHTML = `
+              <div class="flex items-center justify-between gap-1">
+                <div class="font-black text-[11px] sm:text-xs truncate ${ok ? 'text-[#fef3c7]' : 'text-[#94a3b8]'}">${item.icon} ${item.name}</div>
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-black shrink-0" style="background:${isAtt ? '#7e22ce' : (ok ? '#581c87' : '#1e293b')};color:${isAtt ? '#fef08a' : (ok ? '#e9d5ff' : '#64748b')}">${isAtt ? '溫養中' : (ok ? '✓ 已收錄' : '🔒')}</span>
+              </div>
+              <div class="text-[9.5px] font-bold text-[#d8b4fe]">${sectTag}</div>
+              <div class="text-[9.5px] sm:text-[10.5px] leading-snug ${ok ? 'text-[#e2e8f0]' : 'text-[#64748b]'}">${item.desc}</div>`;
+          } else if (codexActiveTab === 'pet') {
+            const td = PET_TIERS[item.tier] || PET_TIERS[1];
+            const ownCnt = (saveData.pets && saveData.pets[item.id]) || 0;
+            const isEq = saveData.equippedPet === item.id && ownCnt > 0;
+            card.style.borderColor = ok ? td.color : '#334155';
+            card.style.background = ok ? 'rgba(6,78,59,0.34)' : 'rgba(15,20,30,0.68)';
+            card.innerHTML = `
+              <div class="flex items-center justify-between gap-1">
+                <div class="font-black text-[11px] sm:text-xs truncate" style="color:${ok ? td.color : '#94a3b8'}">${item.icon} ${item.name}</div>
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-black shrink-0" style="background:${isEq ? '#10b981' : (ok ? '#064e3b' : '#1e293b')};color:${isEq ? '#042f2e' : (ok ? '#6ee7b7' : '#64748b')}">${isEq ? '出戰' : (ok ? (ownCnt > 0 ? `持有×${ownCnt}` : '✓ 已收錄') : '🔒')}</span>
+              </div>
+              <div class="flex items-center justify-between gap-1 text-[9.5px] font-bold">
+                <span style="color:${td.color}">${td.short}</span>
+                <span class="text-[#94a3b8]">${item.tier > PET_GACHA_MAX_TIER ? '僅限合成' : '召靈／合成'}</span>
+              </div>
+              <div class="text-[9.5px] sm:text-[10.5px] leading-snug ${ok ? 'text-[#5eead4]' : 'text-[#64748b]'}">${formatPetStats(item, mob)}</div>`;
+          } else if (codexActiveTab === 'mount') {
+            const isEq = saveData.equippedMount === item.id && ok;
+            const tm = MOUNT_TRACK_META[item.track] || MOUNT_TRACK_META.realm;
+            card.style.borderColor = isEq ? '#fde047' : (ok ? (item.rarityColor || '#eab308') : '#334155');
+            card.style.background = ok ? 'rgba(56,42,10,0.42)' : 'rgba(15,20,30,0.68)';
+            card.innerHTML = `
+              <div class="flex items-center justify-between gap-1">
+                <div class="font-black text-[11px] sm:text-xs truncate" style="color:${ok ? (item.rarityColor || '#fef08a') : '#94a3b8'}">${item.icon} ${item.name}</div>
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-black shrink-0" style="background:${isEq ? '#fde047' : (ok ? '#064e3b' : '#1e293b')};color:${isEq ? '#1c1304' : (ok ? '#6ee7b7' : '#64748b')}">${isEq ? '乘騎中' : (ok ? '✓ 已收錄' : '🔒')}</span>
+              </div>
+              <div class="text-[9.5px] sm:text-[10.5px] font-bold ${ok ? 'text-[#5eead4]' : 'text-[#64748b]'}">${formatMountStats(item, true)}</div>
+              <div class="text-[9.5px] leading-snug truncate" style="color:${ok ? '#fde047' : tm.color}">${ok ? `⚡ ${item.dashName}` : `🔓 ${mob ? getMountShortCue(item, saveData) : item.unlockDesc}`}</div>`;
+          } else {
+            const cnts = getCoreCounts(item.id);
+            const sum = cnts[0] + cnts[1] + cnts[2];
+            const slLbl = SLOT_SHORT_MAP[item.slot] || item.slot;
+            card.style.borderColor = ok ? (item.isBoss ? '#f59e0b' : '#38bdf8') : '#334155';
+            card.style.background = ok ? 'rgba(12,42,68,0.48)' : 'rgba(15,20,30,0.68)';
+            card.innerHTML = `
+              <div class="flex items-center justify-between gap-1">
+                <div class="font-black text-[11px] sm:text-xs truncate ${ok ? (item.isBoss ? 'text-[#fde047]' : 'text-[#e0f2fe]') : 'text-[#94a3b8]'}">${item.icon} ${item.name}</div>
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-black shrink-0" style="background:${ok ? '#0c4a6e' : '#1e293b'};color:${ok ? '#7dd3fc' : '#64748b'}">${ok ? (sum > 0 ? `庫存×${sum}` : '✓ 已收錄') : '🔒'}</span>
+              </div>
+              <div class="text-[9.5px] font-bold text-[#7dd3fc]">第${item.stageId}關 · ${slLbl}${item.isBoss ? ' · 👑首領' : ''}</div>
+              <div class="text-[9.5px] sm:text-[10px] leading-snug ${ok ? 'text-[#5eead4]' : 'text-[#64748b]'}">${mob ? formatCoreTierDesc(item, 3, true) + ' (三品)' : formatCoreTierRange(item)}</div>`;
+          }
+          grid.appendChild(card);
+        }
+      }
+    }
+
+    // 5. Pager
+    const pager = document.getElementById('codexPager');
+    if (pager) {
+      if (totalPages > 1) {
+        pager.innerHTML = `
+          <button id="btnCodexPrev" class="xian-btn px-2.5 py-1 text-[11px]" ${codexPage <= 0 ? 'disabled' : ''}>◀ 上一頁</button>
+          <span class="font-mono font-black text-xs text-[#fde047]">第 ${codexPage + 1} / ${totalPages} 頁（共 ${filtered.length} 項）</span>
+          <button id="btnCodexNext" class="xian-btn px-2.5 py-1 text-[11px]" ${codexPage >= totalPages - 1 ? 'disabled' : ''}>下一頁 ▶</button>`;
+        const pBtn = pager.querySelector('#btnCodexPrev'), nBtn = pager.querySelector('#btnCodexNext');
+        if (pBtn) pBtn.onclick = () => { if (codexPage > 0) { codexPage--; renderCodexModal(); } };
+        if (nBtn) nBtn.onclick = () => { if (codexPage < totalPages - 1) { codexPage++; renderCodexModal(); } };
+      } else {
+        pager.innerHTML = `<span class="text-[10.5px] text-[#94a3b8] font-bold">共 ${filtered.length} 項（點擊上方四大共鳴卡片可快速切換分類）</span>`;
+      }
+    }
   }
 
   function equipPet(pid) {
@@ -16829,30 +17243,6 @@
   function renderPetModal() {
     const mob = isMobUI();
     if (state) syncPlayerToSave();
-    const isMountSec = petModalSection === 'mount';
-    const mountOwnedCnt = Object.keys((saveData && saveData.mounts) || {}).filter(id => saveData.mounts[id] && MOUNT_MAP[id]).length;
-    const secPetBtn = document.getElementById('btnPetSecPet');
-    const secMountBtn = document.getElementById('btnPetSecMount');
-    const secMountCnt = document.getElementById('mountSecCntTag');
-    if (secMountCnt) secMountCnt.textContent = `${mountOwnedCnt}/${MOUNTS.length}`;
-    if (secPetBtn) secPetBtn.className = `xian-btn ${!isMountSec ? 'xian-btn-gold' : 'border-[#10b981]/60 text-[#a7f3d0]'} px-2 sm:px-3 py-0.5 text-[11px] sm:text-xs font-black whitespace-nowrap`;
-    if (secMountBtn) secMountBtn.className = `xian-btn ${isMountSec ? 'xian-btn-gold' : 'border-[#eab308]/60 text-[#fef08a]'} px-2 sm:px-3 py-0.5 text-[11px] sm:text-xs font-black whitespace-nowrap`;
-    const petBodyWrap = document.getElementById('petBodyWrap');
-    const mountSection = document.getElementById('mountSection');
-    if (petBodyWrap) petBodyWrap.classList.toggle('hidden', isMountSec);
-    if (mountSection) mountSection.classList.toggle('hidden', !isMountSec);
-    const qUpWrap = document.getElementById('btnPetQuickRankUp');
-    const tixChip = document.getElementById('petTicketsChip');
-    const shChip = document.getElementById('petShardsChip');
-    if (qUpWrap) qUpWrap.classList.toggle('hidden', isMountSec);
-    if (tixChip) tixChip.classList.toggle('hidden', isMountSec);
-    if (shChip) shChip.classList.toggle('hidden', isMountSec);
-    if (isMountSec) {
-      const ownTag = document.getElementById('petOwnedTag');
-      if (ownTag) ownTag.textContent = `🐎 ${mountOwnedCnt}/${MOUNTS.length}`;
-      renderMountSection();
-      return;
-    }
     const ownedIds = Object.keys(saveData.pets || {}).filter(id => saveData.pets[id] > 0 && PET_MAP[id]);
     const tix = saveData.petTickets || 0;
     const shards = saveData.petShards || 0;
@@ -16861,11 +17251,6 @@
     document.getElementById('petTicketsVal').textContent = tix;
     document.getElementById('petShardsVal').textContent = shards;
     document.getElementById('petOwnedTag').textContent = `${ownedIds.length}/${PETS.length}`;
-    const petCdxBar = document.getElementById('petCodexResBar');
-    if (petCdxBar) {
-      const cdx = getCodexBonuses(saveData);
-      petCdxBar.innerHTML = `<span>📖 靈寵圖鑑共鳴：永久解鎖 <b class="font-mono text-[#6ee7b7]">${cdx.petCnt}/${cdx.petMax}</b> 隻</span><span class="text-[#5eead4]">永久 ❤️ 最大氣血 <b class="font-mono">+${Math.round(cdx.petHpPct * 100)}%</b>（升階合成不掉加成）</span>`;
-    }
 
     const pTabs = document.querySelectorAll('#petMobTabs .mob-tab-btn');
     pTabs.forEach(b => {
@@ -17437,9 +17822,10 @@
         }
         const tile = document.createElement('div');
         const enhTag = (it.identified && (it.enhance || 0) > 0) ? `<span class="bag-tile-enh">+${it.enhance}</span>` : '';
+        const lvTag = `<span class="bag-tile-lv">${mob ? `L${it.ilvl}` : `Lv${it.ilvl}`}</span>`;
         tile.className = `bag-tile ${rd.css}${!it.identified ? ' is-unid' : ''}${selectedBagUid === it.uid ? ' selected' : ''}`;
         tile.title = `${it.identified ? getItemDisplayName(it) : `未鑑定・${getItemRarityLabel(it)}${slName}`} (Lv.${it.ilvl})`;
-        tile.innerHTML = `${getItemSvgIcon(it)}${enhTag}${!it.identified ? '<span class="bag-tile-unid">?</span>' : ''}${sockHtml}`;
+        tile.innerHTML = `${getItemSvgIcon(it)}${enhTag}${!it.identified ? '<span class="bag-tile-unid">?</span>' : ''}${lvTag}${sockHtml}`;
         tile.onclick = () => { selectedBagUid = it.uid; selectedEquipSlot = null; if (mob) bagMobTab = 'inspect'; renderBagModal(); };
         grid.appendChild(tile);
       });
@@ -17586,10 +17972,11 @@
     document.getElementById('statsSummaryPanel').innerHTML = sum.map(([k, v]) => `<div class="flex justify-between bg-[#0f1622] border border-[#334155] rounded px-2 py-1"><span class="text-[#94a3b8]">${k}</span><span class="font-mono font-black text-[#fde047]">${v}</span></div>`).join('');
     const pwEl = document.getElementById('statsPowerVal');
     if (pwEl) pwEl.textContent = computeCombatPower(p).toLocaleString();
-    const stCdx = document.getElementById('statsCodexResBox');
-    if (stCdx) {
+    const stCdxBtn = document.getElementById('btnStatsOpenCodex');
+    if (stCdxBtn) {
       const cdx = getCodexBonuses(saveData);
-      stCdx.innerHTML = `<span>📖 圖鑑共鳴 <b class="font-mono text-[#fde047]">${cdx.totalUnlocked}/${cdx.totalMax}</b></span><span class="text-[#5eead4] font-mono">🏺傷+${Math.round(cdx.trAtkPct * 100)}% · 🐾血+${Math.round(cdx.petHpPct * 100)}% · 🐎雙+${Math.round(cdx.mountAtkPct * 100)}% · 💠寶/石+${Math.round(cdx.dropPct * 100)}%</span>`;
+      stCdxBtn.innerHTML = `<span>📖 萬象圖鑑共鳴（<b class="font-mono text-[#fde047]">${cdx.totalUnlocked}/${cdx.totalMax}</b>）</span><span class="text-[#5eead4] font-black">大衍神君・圖鑑閣 ▸</span>`;
+      stCdxBtn.onclick = () => { sfx.init(); openCodexModal(); };
     }
     const mobSum = [sum[0], sum[2], sum[1], sum[8], sum[6], sum[11]];
     const mobSumEl = document.getElementById('statsMobSummary');
@@ -18044,20 +18431,44 @@
     return true;
   }
 
-  function enterEndlessTower() {
+  function enterEndlessTower(startWave = 1) {
     if ((saveData.char.realmTier || 0) < ENDLESS_REQ_REALM_TIER) {
       sfx.hurt();
       showZoneToast('🔒 無盡鎮魔塔禁制未解！', `須突破至【${REALMS[ENDLESS_REQ_REALM_TIER].name}】方可踏入無盡鎮魔塔！`);
       return false;
     }
+    const bestF = saveData.bestEndlessWave || 0;
+    const reqStart = Math.max(1, Math.round(startWave || 1));
+    let effStart = 1;
+    if (reqStart >= 45 && (isDifficultyUnlocked('shura') || bestF >= 45)) effStart = 45;
+    else if (reqStart >= 25 && (isDifficultyUnlocked('mojie') || bestF >= 25)) effStart = 25;
+    endlessStartChoice = effStart;
     closeAllModals(); sfx.init(); scene = 'combat'; activeModal = null;
-    state = createCombatState(1, null, true); recalcStats(); state.player.hp = state.player.maxHp;
+    state = createCombatState(1, null, true, 'normal', effStart);
+    const p = state.player;
+    // High-floor jump start: grant scaled sect baseline skills + immediate customization picks so you never enter naked!
+    if (effStart >= 25) {
+      const sect = p.sectId ? SECTS[p.sectId] : null;
+      const startSid = Object.keys(p.skills)[0];
+      if (startSid) p.skills[startSid] = effStart >= 45 ? 6 : 5;
+      if (sect) {
+        const secondAct = effStart >= 45 ? sect.skills.yuanying : sect.skills.jiedan;
+        if (secondAct && !p.skills[secondAct] && isSkillAllowed(secondAct, p)) p.skills[secondAct] = effStart >= 45 ? 5 : 3;
+        const firstPas = sect.passives && sect.passives[0];
+        if (firstPas && !p.skills[firstPas] && isSkillAllowed(firstPas, p)) p.skills[firstPas] = effStart >= 45 ? 5 : 3;
+      }
+      p.runLevel = effStart >= 45 ? 16 : 10;
+      p.runExpToNext = getRunExpToNext(p.runLevel);
+      state.pendingLevelUps = effStart >= 45 ? 4 : 3;
+    }
+    recalcStats(); state.player.hp = state.player.maxHp;
     ['townTopBanner','townSocialBar','townBottomBar','townNearbyHint'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     ['btnToggleMute','btnHudSave'].forEach(id => document.getElementById(id).classList.add('hud-combat-hide-mob'));
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
-    const bestF = saveData.bestEndlessWave || 0;
-    showZoneToast('🗼 踏入無盡鎮魔塔・第 1 層（1.2× 難度）', `1～24 層映照結丹至元嬰秘境 · 每 5 層首領、每 10 層必得隕鐵！（紀錄：第 ${bestF} 層）`);
+    const etInfo = getEndlessTierInfo(effStart);
+    showZoneToast(`🗼 踏入無盡鎮魔塔・第 ${effStart} 層（${etInfo.label}）`, `每 5 層鎮塔首領、每 10 層必得隕鐵 ×${etInfo.ironOnTen}！（最高紀錄：第 ${bestF} 層）`);
+    if (state.pendingLevelUps > 0) processPendingModals();
     return true;
   }
 
@@ -18167,8 +18578,11 @@
       ...((state.ironThisRun || 0) > 0 ? [`<span class="px-1.5 py-0.5 rounded border border-[#f97316] text-[#fed7aa] font-black" style="background:#2c1408">☄️ 天外隕鐵 ×${state.ironThisRun}</span>`] : []),
     ];
     const coreBadges = (state.coresThisRun || []).map(cid => { const c = CORE_MAP[cid]; return c ? `<span class="px-1.5 py-0.5 rounded border font-black" style="border-color:${c.isBoss ? '#f59e0b' : '#38bdf8'};color:${c.isBoss ? '#fde047' : '#7dd3fc'}">${c.isBoss ? '👑' : '💠'}${c.name}</span>` : ''; });
+    const autoSoldBadge = (state.autoSoldLowCnt || 0) > 0
+      ? [`<span class="px-1.5 py-0.5 rounded border border-[#eab308]/70 bg-[#241b0a] text-[#fde047] font-bold">💰 藍白裝自動換錢 ${state.autoSoldLowCnt}件 (+${(state.autoSoldLowStones || 0).toLocaleString()}💎)</span>`]
+      : [];
     const eqBadges = state.lootedThisRun.map(it => `<span class="px-1.5 py-0.5 rounded border font-bold" style="border-color:${RARITIES[it.rarity].color};color:${RARITIES[it.rarity].color}">${it.icon}${it.identified ? it.name : `未鑑定${RARITIES[it.rarity].name}`}</span>`);
-    const allBadges = [...tokBadges, ...mountBadges, ...trBadges, ...tixBadges, ...pillBadges, ...coreBadges, ...eqBadges];
+    const allBadges = [...tokBadges, ...mountBadges, ...trBadges, ...tixBadges, ...pillBadges, ...coreBadges, ...autoSoldBadge, ...eqBadges];
     const maxB = isShortMob() ? 2 : (mob ? 4 : 20);
     dl.innerHTML = allBadges.length
       ? allBadges.slice(0, maxB).join('') + (allBadges.length > maxB ? `<span class="px-1.5 py-0.5 rounded bg-[#1e293b] text-[#fde047] font-bold">…共 ${allBadges.length} 件</span>` : '')
@@ -18187,8 +18601,8 @@
     if (isEnd) {
       const br = document.createElement('button');
       br.className = `xian-btn xian-btn-gold ${mob ? 'col-span-full py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`;
-      br.textContent = '🔄 再次衝層';
-      br.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterEndlessTower(); };
+      br.textContent = `🔄 從第 ${state.endlessStartWave || 1} 層再戰`;
+      br.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); enterEndlessTower(state.endlessStartWave || 1); };
       row.appendChild(br);
       const bk = document.createElement('button');
       bk.className = `xian-btn ${mob ? 'py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'} border-[#eab308] text-[#fde047]`;
@@ -18350,6 +18764,11 @@
     const petOwnedCnt = Object.keys(saveData.pets || {}).filter(id => saveData.pets[id] > 0 && PET_MAP[id]).length;
     const petTix = saveData.petTickets || 0;
     const dpc = document.getElementById('dockPetCount'); if (dpc) dpc.textContent = `${petOwnedCnt}/${PETS.length}`;
+    const cdxHud = getCodexBonuses(saveData);
+    const hmb = document.getElementById('hudMountBadge'); if (hmb) hmb.textContent = `${cdxHud.mountCnt}/${MOUNTS.length}`;
+    const dmc = document.getElementById('dockMountCount'); if (dmc) dmc.textContent = `${cdxHud.mountCnt}/${MOUNTS.length}`;
+    const hxb = document.getElementById('hudCodexBadge'); if (hxb) hxb.textContent = `${cdxHud.totalUnlocked}/${cdxHud.totalMax}`;
+    const dxc = document.getElementById('dockCodexCount'); if (dxc) dxc.textContent = `${cdxHud.totalUnlocked}`;
     for (const id of ['hudPetTicketBadge','dockPetTicketBadge']) {
       const el = document.getElementById(id);
       if (el) { if (petTix > 0) { el.textContent = petTix; el.classList.remove('hidden'); } else el.classList.add('hidden'); }
@@ -18378,8 +18797,9 @@
     document.getElementById('hudRunLvMini').textContent = `Lv.${pObj.runLevel || 1}`;
     const maxW = state.maxWaves || WAVES_PER_STAGE;
     const miniWaves = (state.isTrial && state.trial && state.trial.miniWaves) ? state.trial.miniWaves : [5, 10, 15];
+    const endTierHud = state.isEndless ? getEndlessTierInfo(state.wave) : null;
     document.getElementById('hudWaveBadge').textContent = state.isEndless
-      ? `🗼 無盡 ${state.wave} 層`
+      ? `🗼 ${endTierHud.short} ${state.wave}層`
       : (state.wave <= maxW ? `${state.wave}/${maxW}波` : `無盡${state.wave}波`);
     document.getElementById('hudTimer').textContent = formatTime(state.time);
     const goalEl = document.getElementById('hudStageGoal');
@@ -18486,8 +18906,9 @@
     keys[k] = true;
     if (k === 'i' && (scene === 'town' || scene === 'combat')) { if (activeModal === 'bag') closeAllModals(); else if (!activeModal) openBagModal(); return; }
     if (k === 'k' && (scene === 'town' || scene === 'combat')) { if (activeModal === 'cores') closeAllModals(); else if (!activeModal) openCoreModal(); return; }
-    if (k === 'p' && (scene === 'town' || scene === 'combat')) { if (activeModal === 'pets' && petModalSection === 'pet') closeAllModals(); else if (!activeModal || activeModal === 'pets') openPetModal('pet'); return; }
-    if (k === 'm' && (scene === 'town' || scene === 'combat')) { if (activeModal === 'pets' && petModalSection === 'mount') closeAllModals(); else if (!activeModal || activeModal === 'pets') openPetModal('mount'); return; }
+    if (k === 'p' && (scene === 'town' || scene === 'combat')) { if (activeModal === 'pets') closeAllModals(); else if (!activeModal) openPetModal(); return; }
+    if (k === 'm' && (scene === 'town' || scene === 'combat')) { if (activeModal === 'mounts') closeAllModals(); else if (!activeModal) openMountModal(); return; }
+    if (k === 'j' && (scene === 'town' || scene === 'combat')) { if (activeModal === 'codex') closeAllModals(); else if (!activeModal) openCodexModal(); return; }
     if (k === 't' && (scene === 'town' || scene === 'combat')) { if (activeModal === 'treasure') closeAllModals(); else if (!activeModal) openTreasureModal(); return; }
     if (k === 'c' && (scene === 'town' || scene === 'combat')) { if (activeModal === 'stats') closeAllModals(); else if (!activeModal) openStatsModal(); return; }
     if (activeModal === 'levelup' && ['1','2','3'].includes(k)) { const bs = document.querySelectorAll('#lvlUpChoices button'); if (bs[Number(k)-1]) bs[Number(k)-1].click(); return; }
@@ -18521,7 +18942,11 @@
   document.getElementById('dockBag').onclick = () => { sfx.init(); openBagModal(); };
   document.getElementById('dockCores').onclick = () => { sfx.init(); openCoreModal(); };
   document.getElementById('dockPets').onclick = () => { sfx.init(); openPetModal(); };
+  const dockMountsEl = document.getElementById('dockMounts');
+  if (dockMountsEl) dockMountsEl.onclick = () => { sfx.init(); openMountModal(); };
   document.getElementById('dockTreasure').onclick = () => { sfx.init(); openTreasureModal(); };
+  const dockCodexEl = document.getElementById('dockCodex');
+  if (dockCodexEl) dockCodexEl.onclick = () => { sfx.init(); openCodexModal(); };
   document.getElementById('dockStats').onclick = () => { sfx.init(); openStatsModal(); };
   document.getElementById('dockAlchemy').onclick = () => { sfx.init(); openAlchemyModal(); };
   document.getElementById('btnToggleTownDock').onclick = () => {
@@ -18534,7 +18959,11 @@
   document.getElementById('btnHudBag').onclick = () => { sfx.init(); if (activeModal === 'bag') closeAllModals(); else if (!activeModal || activeModal === 'pause') openBagModal(); };
   document.getElementById('btnHudCores').onclick = () => { sfx.init(); if (activeModal === 'cores') closeAllModals(); else if (!activeModal || activeModal === 'pause') openCoreModal(); };
   document.getElementById('btnHudPets').onclick = () => { sfx.init(); if (activeModal === 'pets') closeAllModals(); else if (!activeModal || activeModal === 'pause') openPetModal(); };
+  const btnHudMountsEl = document.getElementById('btnHudMounts');
+  if (btnHudMountsEl) btnHudMountsEl.onclick = () => { sfx.init(); if (activeModal === 'mounts') closeAllModals(); else if (!activeModal || activeModal === 'pause') openMountModal(); };
   document.getElementById('btnHudTreasure').onclick = () => { sfx.init(); if (activeModal === 'treasure') closeAllModals(); else if (!activeModal || activeModal === 'pause') openTreasureModal(); };
+  const btnHudCodexEl = document.getElementById('btnHudCodex');
+  if (btnHudCodexEl) btnHudCodexEl.onclick = () => { sfx.init(); if (activeModal === 'codex') closeAllModals(); else if (!activeModal || activeModal === 'pause') openCodexModal(); };
   document.getElementById('btnAutoEquip').onclick = () => { sfx.init(); autoEquipBestGear(); };
   document.getElementById('btnBagOpenCores').onclick = () => { sfx.init(); openCoreModal(); };
   document.getElementById('btnStageTabMain').onclick = () => { sfx.init(); stageModalTab = 'stages'; renderStageModal(); };
@@ -18564,16 +18993,12 @@
     }
     if (scene === 'town' && (ch.realmTier || 0) >= 2) { sfx.init(); openStageModal('trials'); }
   };
-  ['btnCloseStages','btnCloseBag','btnCloseTreasure','btnCloseStats','btnCloseAlchemy','btnCloseSave','btnCloseCore','btnClosePet','btnCloseDaily','btnCloseLb','btnResume'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = closeAllModals; });
+  ['btnCloseStages','btnCloseBag','btnCloseTreasure','btnCloseStats','btnCloseAlchemy','btnCloseSave','btnCloseCore','btnClosePet','btnCloseMount','btnCloseCodex','btnCloseDaily','btnCloseLb','btnResume'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = closeAllModals; });
   document.getElementById('btnCloseSocketPicker').onclick = closeSocketPicker;
   document.getElementById('btnCloseCompare').onclick = closeCompareModal;
   document.getElementById('btnPetPull1').onclick = () => drawPetGacha(1);
   document.getElementById('btnPetPull10').onclick = () => drawPetGacha(10);
   document.getElementById('btnPetShardTicket').onclick = () => exchangeShardsForTicket();
-  const btnPetSecPetEl = document.getElementById('btnPetSecPet');
-  if (btnPetSecPetEl) btnPetSecPetEl.onclick = () => { petModalSection = 'pet'; renderPetModal(); };
-  const btnPetSecMountEl = document.getElementById('btnPetSecMount');
-  if (btnPetSecMountEl) btnPetSecMountEl.onclick = () => { petModalSection = 'mount'; renderPetModal(); };
   document.getElementById('btnCloseEquipConfirm').onclick = closeEquipConfirmModal;
   document.getElementById('btnEqConfirmCancel').onclick = closeEquipConfirmModal;
   document.getElementById('btnEqConfirmProceed').onclick = () => { if (pendingDowngradeUid) equipBagItem(pendingDowngradeUid, true, pendingDowngradeSlot); };
@@ -18834,6 +19259,8 @@
     else if (activeModal === 'bag') renderBagModal();
     else if (activeModal === 'cores') renderCoreModal();
     else if (activeModal === 'pets') renderPetModal();
+    else if (activeModal === 'mounts') renderMountModal();
+    else if (activeModal === 'codex') renderCodexModal();
     else if (activeModal === 'treasure') renderTreasureModal();
     else if (activeModal === 'alchemy') renderAlchemyModal();
     else if (activeModal === 'daily') renderDailyModal();
@@ -19004,7 +19431,7 @@
       c2.clearRect(0, 0, 128, 128); drawCultivator(c2, 64, 84, { realmTier: 4, sectId: sec.id }, 1, showT * 6, showT, { scale: 1.68, noMount: true });
     } else if (scene === 'town') { showT += dt; updateTown(dt); const foc = getTownCamFocus(); renderTown(ctx, townTime, foc.x, foc.y); updateHud(dt); }
     else if (scene === 'combat') { showT += dt; updateCombat(dt); renderCombatWorld(); updateHud(dt); }
-    if (activeModal === 'pets' && petModalSection === 'mount') renderMountPreviewCanvas(showT);
+    if (activeModal === 'mounts') renderMountPreviewCanvas(showT);
     if ((scene === 'town' || scene === 'combat') && !activeModal && touchOrigin && touchCur) {
       const dx = touchCur.x - touchOrigin.x, dy = touchCur.y - touchOrigin.y, d = Math.hypot(dx, dy);
       const maxR = 46, kx = d > maxR ? touchOrigin.x + (dx / d) * maxR : touchCur.x, ky = d > maxR ? touchOrigin.y + (dy / d) * maxR : touchCur.y;
