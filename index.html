@@ -85,8 +85,28 @@
   .bar-track { background: #0c1017; border: 1px solid #3c3424; border-radius: 4px; overflow: hidden; position: relative; }
   .bar-hp { background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%); transition: width 0.12s ease-out; }
   .bar-exp { background: linear-gradient(180deg, #2dd4bf 0%, #0f766e 100%); transition: width 0.15s ease-out; }
+  .bar-exp.bar-exp-locked { background: linear-gradient(180deg, #fbbf24 0%, #b45309 100%); }
   .bar-run { background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%); transition: width 0.15s ease-out; }
   .bar-boss { background: linear-gradient(180deg, #f97316 0%, #991b1b 100%); transition: width 0.1s linear; }
+  .char-slot-card {
+    background: linear-gradient(165deg, rgba(24,35,52,0.96) 0%, rgba(13,20,31,0.98) 100%);
+    border: 2px solid #475569; border-radius: 12px; transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    cursor: pointer;
+  }
+  .char-slot-card:hover { border-color: #eab308; transform: translateY(-2px); }
+  .char-slot-card.selected {
+    border-color: #facc15;
+    box-shadow: 0 0 0 1px rgba(250,204,21,0.55), 0 0 18px rgba(234,179,8,0.28);
+    background: linear-gradient(165deg, rgba(38,48,66,0.98) 0%, rgba(24,22,15,0.98) 100%);
+  }
+  .char-slot-card.empty {
+    border-style: dashed; border-color: #475569;
+    background: linear-gradient(165deg, rgba(16,24,36,0.82) 0%, rgba(10,15,24,0.88) 100%);
+  }
+  .char-slot-card.empty:hover { border-color: #5eead4; background: linear-gradient(165deg, rgba(15,44,44,0.85) 0%, rgba(10,20,24,0.92) 100%); }
+  .desktop-inline-flex { display: none !important; }
+  @media (min-width: 640px) { .desktop-inline-flex { display: inline-flex !important; } }
+  @media (min-width: 900px) { #charSlotsGrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
   .bar-dash { background: linear-gradient(180deg, #fde047 0%, #ca8a04 100%); }
 
   .xian-scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: #8a703e #121822; -webkit-overflow-scrolling: touch; }
@@ -501,7 +521,7 @@
     #authGateOverlay .xian-window, #titleOverlay .xian-window, #stageOverlay .xian-window, #bagOverlay .xian-window,
     #treasureOverlay .xian-window, #alchemyOverlay .xian-window, #breakthroughOverlay .xian-window,
     #pauseOverlay .xian-window, #saveOverlay .xian-window, #endOverlay .xian-window,
-    #equipConfirmOverlay .xian-window, #coreOverlay .xian-window, #socketPickerOverlay .xian-window, #petOverlay .xian-window, #compareOverlay .xian-window, #eventChoiceOverlay .xian-window, #dailyOverlay .xian-window, #leaderboardOverlay .xian-window, #vaultOverlay .xian-window, #xutianOverlay .xian-window, #xutianChoiceOverlay .xian-window {
+    #equipConfirmOverlay .xian-window, #coreOverlay .xian-window, #socketPickerOverlay .xian-window, #petOverlay .xian-window, #compareOverlay .xian-window, #eventChoiceOverlay .xian-window, #dailyOverlay .xian-window, #leaderboardOverlay .xian-window, #vaultOverlay .xian-window, #xutianOverlay .xian-window, #xutianChoiceOverlay .xian-window, #charSelectOverlay .xian-window, #charActionOverlay .xian-window {
       max-height: 95dvh !important;
     }
     #authGateOverlay .xian-scroll, #titleOverlay .xian-scroll, #bagOverlay .xian-scroll,
@@ -510,7 +530,7 @@
     #equipConfirmOverlay .xian-scroll, #coreOverlay .xian-scroll, #socketPickerOverlay .xian-scroll, #petOverlay .xian-scroll, #compareOverlay .xian-scroll, #eventChoiceOverlay .xian-scroll, #dailyOverlay .xian-scroll, #leaderboardOverlay .xian-scroll {
       overflow: hidden !important; padding: 7px 9px !important;
     }
-    #stageOverlay .xian-scroll, #vaultOverlay .xian-scroll, #xutianOverlay .xian-scroll, #xutianChoiceOverlay .xian-scroll {
+    #stageOverlay .xian-scroll, #vaultOverlay .xian-scroll, #xutianOverlay .xian-scroll, #xutianChoiceOverlay .xian-scroll, #charSelectOverlay .xian-scroll, #charActionOverlay .xian-scroll {
       overflow-y: auto !important; -webkit-overflow-scrolling: touch; padding: 7px 9px !important;
     }
     .vault-icon-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 4px !important; }
@@ -639,7 +659,7 @@
     .hud-top-row { padding: 0.65rem 0.75rem 0 0.75rem; }
   }
   #zoneToastContainer { top: 7.0rem; max-width: 86vw; }
-  @media (max-width: 639px) { #zoneToastContainer { top: calc(136px + env(safe-area-inset-top, 0px)); max-width: 84vw; } }
+  @media (max-width: 639px) { #zoneToastContainer { top: calc(164px + env(safe-area-inset-top, 0px)); max-width: 84vw; } }
 
   /* Town Quick Dock: Compact Horizontal Bottom Strip on Mobile (Zero NPC Blocking!), Collapsible Right Rail on Desktop */
   .town-side-dock {
@@ -1146,7 +1166,7 @@
             <span id="bossHpText" class="font-mono text-[10px] sm:text-[11px] text-[#cbd5e1] shrink-0">0 / 0</span>
           </div>
           <div class="bar-track boss-bar-track h-3 w-full"><div id="bossHpBar" class="bar-boss h-full" style="width:100%"></div></div>
-          <div id="bossEnrageTag" class="hidden mt-0.5 text-center font-mono text-[10px] sm:text-[11px] font-black rounded px-1.5 py-0.5" style="background:rgba(127,29,29,0.92);color:#fef08a;border:1px solid #ef4444;">⏳ 狂暴倒數：30 秒</div>
+          <div id="bossEnrageTag" class="hidden mt-0.5 text-center font-mono text-[10px] sm:text-[11px] font-black rounded px-1.5 py-0.5" style="background:rgba(127,29,29,0.92);color:#fef08a;border:1px solid #ef4444;text-shadow:0 1px 2px rgba(0,0,0,0.9);">⏳ 狂暴倒數：30 秒</div>
         </div>
         <div id="hudEventStrip" class="hidden mt-1 xian-hud px-2.5 py-0.5 text-[10.5px] sm:text-xs font-black text-[#fde047] border-[#eab308] flex items-center justify-center gap-1.5 max-w-[94vw] sm:max-w-[440px]"></div>
         <div id="postBossActionBar" class="hidden mt-1.5 xian-hud px-2.5 py-1.5 border-[#facc15] pointer-events-auto flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap max-w-[94vw]">
@@ -1165,6 +1185,7 @@
         </div>
         <button id="btnToggleMute" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="音效">🔊</button>
         <button id="btnTogglePerf" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="省電降溫模式（手機建議開啟：鎖 30FPS＋貼圖快取＋降解析度大幅降低發燙）">🔋<span class="hud-desktop-only"> 省電</span></button>
+        <button id="btnHudChars" class="hidden desktop-inline-flex hud-ctrl-btn xian-btn px-2 py-1 text-xs items-center gap-1 border-[#eab308]/80 text-[#fde68a]" title="切換／管理 4 個角色格">👥<span class="hud-desktop-only"> 角色</span></button>
         <button id="btnHudSave" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="存檔與 Google 雲端同步">💾<span class="hud-desktop-only"> 存檔</span><span id="hudCloudDot" class="hidden inline-block w-2 h-2 rounded-full ml-0.5 align-middle"></span></button>
         <button id="btnToggleAuto" class="hidden hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="自動巡獵＋自動選取推薦功法 [G]">🤖<span class="hud-desktop-only"> 巡獵</span></button>
         <button id="btnReturnTown" class="hidden hud-ctrl-btn xian-btn xian-btn-jade px-2 py-1 text-xs" title="回坊市">🌀<span class="hud-desktop-only"> 回坊市</span></button>
@@ -1299,11 +1320,57 @@
         <button id="btnEnterTown" class="xian-btn xian-btn-gold font-brush flex-1 py-3 text-lg tracking-widest">
           ⛰️ 踏入黃楓谷仙坊
         </button>
-        <button id="btnTitleSave" class="xian-btn px-4 py-3 text-xs sm:text-sm shrink-0">
-          💾 存檔／讀檔
+        <button id="btnTitleCharSelect" class="xian-btn xian-btn-jade px-4 py-2.5 sm:py-3 text-xs sm:text-sm shrink-0">
+          👥 選擇角色 <span id="titleSlotCount" class="font-mono text-[#fef08a]">(1/4)</span>
+        </button>
+        <button id="btnTitleSave" class="xian-btn px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm shrink-0">
+          💾 存檔
         </button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ==================== CHARACTER SELECT OVERLAY (4 SLOTS) ==================== -->
+<div id="charSelectOverlay" style="z-index:45" class="fixed inset-0 hidden flex items-center justify-center p-2 sm:p-4 bg-gradient-to-b from-[#070c14]/94 via-[#0d1624]/92 to-[#070b12]/96 backdrop-blur-sm">
+  <div class="xian-window w-full max-w-5xl overflow-hidden flex flex-col max-h-[94vh] border-[#eab308]">
+    <div class="xian-header-gold px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-base sm:text-lg">👥</span>
+        <span class="font-brush font-black tracking-widest text-sm sm:text-lg truncate">選擇修仙角色</span>
+        <span id="charSelectCountBadge" class="text-[10px] sm:text-xs font-mono font-black bg-black/35 px-2 py-0.5 rounded text-[#fef08a] shrink-0">1 / 4</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span id="charSelectAcctPill" class="desktop-inline-flex cloud-pill">💾 本機模式</span>
+        <button id="btnCharSelectBackTitle" class="xian-btn px-2.5 py-1 text-[11px] sm:text-xs">← 標題</button>
+      </div>
+    </div>
+    <div class="p-2.5 sm:p-4 xian-scroll space-y-2.5 sm:space-y-3">
+      <div id="charSelectRuleNotice" class="hidden rounded-lg border border-[#f59e0b]/80 bg-[#2b1d07]/90 px-2.5 py-1.5 text-[10.5px] sm:text-xs font-bold text-[#fde68a] leading-snug"></div>
+      <div id="charSlotsGrid" class="grid grid-cols-2 gap-2 sm:gap-3"></div>
+    </div>
+    <div class="px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 border-t border-[#334155] bg-[#0d1521]/95 shrink-0">
+      <div id="charSelectHint" class="text-[10.5px] sm:text-xs text-[#94a3b8] font-bold text-center sm:text-left">
+        4 個角色格彼此獨立（各自保存境界、裝備、倉庫、靈石與法寶）。
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnCharSelectSave" class="xian-btn px-3 py-2 text-xs shrink-0">💾 存檔</button>
+        <button id="btnCharSelectEnter" class="xian-btn xian-btn-gold font-brush flex-1 sm:flex-none px-5 sm:px-7 py-2 sm:py-2.5 text-sm sm:text-base tracking-widest">
+          ⚔️ 進入黃楓谷仙坊
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CHARACTER CREATE / DELETE CONFIRM OVERLAY ==================== -->
+<div id="charActionOverlay" style="z-index:62" class="fixed inset-0 hidden flex items-center justify-center p-3 bg-black/82 backdrop-blur-sm">
+  <div class="xian-window w-full max-w-md overflow-hidden flex flex-col max-h-[90vh] border-[#eab308]">
+    <div id="charActionHeader" class="xian-header-gold px-4 py-2 flex items-center justify-between gap-2">
+      <span id="charActionTitle" class="font-brush font-black text-sm sm:text-base">✨ 建立新角色</span>
+      <button id="btnCloseCharAction" class="xian-btn px-2 py-0.5 text-xs">✕</button>
+    </div>
+    <div id="charActionBody" class="p-3.5 sm:p-4 xian-scroll space-y-3 text-xs"></div>
   </div>
 </div>
 
@@ -1627,6 +1694,7 @@
         <button id="btnPauseTreasure" class="xian-btn px-2.5 py-2 text-xs border-[#c084fc] text-[#f3e8ff]">🏺 法寶</button>
         <button id="btnPauseStats" class="xian-btn px-2.5 py-2 text-xs">☯️ 靈根</button>
         <button id="btnPausePerf" class="xian-btn px-2.5 py-2 text-xs">🔋 省電</button>
+        <button id="btnPauseChars" class="xian-btn px-2.5 py-2 text-xs border-[#eab308]/80 text-[#fde68a]">👥 換角</button>
         <button id="btnPauseSave" class="xian-btn px-2.5 py-2 text-xs">💾 存檔</button>
         <button id="btnPauseReturn" class="xian-btn px-2.5 py-2 text-xs">🌀 坊市</button>
       </div>
@@ -1657,9 +1725,12 @@
           <label for="saveFileInput" id="btnUploadSave" class="xian-btn py-2 text-xs flex items-center justify-center cursor-pointer">⬆️ 匯入備份檔</label>
           <input id="saveFileInput" type="file" accept=".json,.txt,application/json,text/plain" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;" />
         </div>
-        <div class="flex items-center justify-between gap-2 pt-1 border-t border-[#334155]">
-          <button id="btnShareSync" class="xian-btn px-2.5 py-1.5 text-xs">📲 複製存檔碼備份</button>
-          <button id="btnWipeSave" class="xian-btn xian-btn-crimson px-3 py-1.5 text-xs shrink-0">🗑️ 清空存檔</button>
+        <div class="flex items-center justify-between gap-1.5 sm:gap-2 pt-1 border-t border-[#334155] flex-wrap">
+          <div class="flex items-center gap-1.5">
+            <button id="btnShareSync" class="xian-btn px-2.5 py-1.5 text-xs">📲 複製存檔碼</button>
+            <button id="btnSaveSwitchChar" class="xian-btn xian-btn-jade px-2.5 py-1.5 text-xs">👥 切換角色</button>
+          </div>
+          <button id="btnWipeSave" class="xian-btn xian-btn-crimson px-3 py-1.5 text-xs shrink-0">🗑️ 清空目前角色</button>
         </div>
       </div>
       <div id="saveCodeSection" class="space-y-2">
@@ -2112,11 +2183,16 @@
   const BASE_MAX_LEVEL = 100;
   const YUANYING_MAX_LEVEL = 150;
   const MAX_LEVEL = 200;
+  const MAX_REALM_TIER = 5;
+  const REALM_LEVEL_CAPS = { 0: 10, 1: 30, 2: 60, 3: 100, 4: YUANYING_MAX_LEVEL, 5: MAX_LEVEL };
   function getMaxLevelForChar(ch) {
-    const t = (ch && ch.realmTier) || 0;
-    if (t >= 5) return MAX_LEVEL;
-    if (t >= 4) return YUANYING_MAX_LEVEL;
-    return BASE_MAX_LEVEL;
+    const t = Math.max(0, Math.min(MAX_REALM_TIER, (ch && ch.realmTier) || 0));
+    return REALM_LEVEL_CAPS[t] || MAX_LEVEL;
+  }
+  function isRealmLevelLocked(ch) {
+    if (!ch) return false;
+    const t = Math.max(0, Math.min(MAX_REALM_TIER, ch.realmTier || 0));
+    return t < MAX_REALM_TIER && (ch.level || 1) >= getMaxLevelForChar(ch);
   }
   const MAX_SKILL_LEVEL = 7;          // 所有關卡主動／被動技能上限統一為 Lv.7（滿 7 等有機緣質變；元嬰前限 1 招，化神期上限 2 招）
   const MAX_ACTIVE_SKILLS = 3;        // 全境界關卡主動神通上限固定 3 招
@@ -2137,17 +2213,15 @@
   ];
   const REALM_THRESHOLDS = { 1: 10, 2: 30, 3: 60, 4: 100, 5: 150 };
 
-  // Permanent Cultivation Level EXP curve (Lv.1..100 + Lv.100..150 元嬰指數攀升 + Lv.150..200 化神指數攀升)
+  // Permanent Cultivation Level EXP curve — 方案 B 耐掛版 (未破境一律卡死在各境界上限，僅化神 Lv.200 開放悟道)
   function getExpToNext(lv, realmTier = 0) {
     if (lv < 10) return Math.round(720 * Math.pow(1.26, lv - 1));
-    if (lv < 30) return Math.round(6800 * Math.pow(1.132, lv - 10));
-    if (lv < 60) return Math.round(82000 * Math.pow(1.073, lv - 30));
-    if (lv < 100) return Math.round(680000 * Math.pow(1.062, lv - 60));
-    if (realmTier < 4) return 7600000; // 結丹未破元嬰前滿等悟道修為需求
-    if (lv < YUANYING_MAX_LEVEL) return Math.round(7800000 * Math.pow(1.052, lv - 100)); // Lv.100→150 元嬰期指數級修為曲線 (7.8M → 93.5M)
-    if (realmTier < 5) return 105000000; // Lv.150 元嬰圓滿悟道修為需求
-    if (lv < MAX_LEVEL) return Math.round(450000000 * Math.pow(1.070, lv - 150)); // Lv.150→200 化神期高階指數修為曲線 (4.5億 → 123.9億，累計 1,829.4億)
-    return 13500000000; // Lv.200 化神圓滿悟道修為需求 (135億)
+    if (lv < 30) return Math.round(7200 * Math.pow(1.138, lv - 10));
+    if (lv < 60) return Math.round(98000 * Math.pow(1.078, lv - 30));
+    if (lv < 100) return Math.round(960000 * Math.pow(1.066, lv - 60));
+    if (lv < YUANYING_MAX_LEVEL) return Math.round(13500000 * Math.pow(1.072, lv - 100)); // Lv.100→150 元嬰期指數級修為曲線 (1,350萬 → 4.07億，累計 58.76億)
+    if (lv < MAX_LEVEL) return Math.round(540000000 * Math.pow(1.028, lv - 150)); // Lv.150→200 化神期修為曲線 (5.4億 → 20.9億，累計 574.31億)
+    return 2500000000; // Lv.200 化神圓滿悟道修為需求 (25億)
   }
 
   // In-Stage Run Level EXP curve (resets to Lv.1 every stage; progressively steeper at higher levels!)
@@ -3262,6 +3336,21 @@
     mojie:  { id:'mojie',  name:'魔劫', badge:'🔥 魔劫', short:'🔥魔劫', color:'#fb923c', border:'#ea580c', bg:'#2d1208', mainMult:1.6, rareMult:1.5, qualBonus:0.45, expMult:1.8, stoneMult:1.8, nemChance:0.55, affixCnt:1, enragePct:0.25 },
     shura:  { id:'shura',  name:'修羅', badge:'☠️ 修羅', short:'☠️修羅', color:'#f43f5e', border:'#e11d48', bg:'#2b0a18', mainMult:2.3, rareMult:2.0, qualBonus:0.90, expMult:2.6, stoneMult:2.6, nemChance:0.80, affixCnt:2, enragePct:0.50 },
   };
+  // Shared per-mob base permanent EXP (before p.expMult & rank multipliers).
+  // Smooth S3..S6 permScale transition eliminates S5(20) > S6(19); Endless mirrors its mapped stage with no extra F65+ multiplier.
+  function getStageBasePermExp(stg, diff = 'normal') {
+    const dCfg = STAGE_DIFFICULTIES[diff] || STAGE_DIFFICULTIES.normal;
+    const isEndgameDiff = (diff === 'mojie' || diff === 'shura');
+    const hasStageId = !!(stg && typeof stg.id === 'number');
+    const sid = hasStageId ? stg.id : 20;
+    const sIdx = Math.max(0, sid - 1);
+    const permScale = isEndgameDiff ? 0.14
+      : (sid <= 2 ? 0.30 : sid === 3 ? 0.22 : sid === 4 ? 0.20 : sid === 5 ? 0.18 : sid === 6 ? 0.16 : 0.14);
+    const effMobExp = diff === 'shura' ? Math.round((7800 + sIdx * 360) * dCfg.expMult)
+      : diff === 'mojie' ? Math.round((4800 + sIdx * 210) * dCfg.expMult)
+      : ((stg && stg.mobExp) || 16);
+    return Math.max(2, Math.round(effMobExp * permScale));
+  }
   const MOJIE_AFFIXES = [
     { id:'thunder',   icon:'⚡', name:'雷霆', color:'#fde047', desc:'定期降下 2 道預警天雷' },
     { id:'bulwark',   icon:'🛡️', name:'堅壁', color:'#93c5fd', desc:'護體減傷強化' },
@@ -4342,7 +4431,7 @@
     { id:'hp',    name:'洗髓伐毛丹', icon:'❤️', max:20, baseCost:400, step:6,  unit:'%', sign:'+', desc:'每階永久 +6% 最大氣血' },
     { id:'atk',   name:'聚靈增元丹', icon:'⚔️', max:20, baseCost:500, step:7,  unit:'%', sign:'+', desc:'每階永久 +7% 全神通傷害' },
     { id:'haste', name:'清心凝神丹', icon:'⚡', max:20, baseCost:550, step:1.5, unit:'%', sign:'-', desc:'每階永久 -1.5% 神通冷卻' },
-    { id:'exp',   name:'合氣修煉丹', icon:'📘', max:20, baseCost:650, step:10, unit:'%', sign:'+', desc:'每階永久 +10% 獲得修為經驗' },
+    { id:'exp',   name:'合氣修煉丹', icon:'📘', max:20, baseCost:650, step:10, unit:'%', sign:'+', desc:'每階永久 +10% 獲得修為經驗（常駐倍率上限 500%）' },
     { id:'stone', name:'聚寶納靈訣', icon:'💎', max:20, baseCost:450, step:15, unit:'%', sign:'+', desc:'每階永久 +15% 靈石掉落量' },
     { id:'loot',  name:'尋寶靈瞳丹', icon:'🎁', max:10, baseCost:600, step:7,  unit:'%', sign:'+', desc:'每階永久 +7% 高階裝備與套裝掉率' },
   ];
@@ -5517,10 +5606,38 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.6';
+  const CLIENT_BUILD = '1.0.7';
+  const MAX_CHAR_SLOTS = 4;
+  const SLOT_CN_NUMS = ['壹', '貳', '參', '肆'];
+  const DEFAULT_CHAR_NAMES = ['韓立', '厲飛雨', '南宮婉', '紫靈', '銀月', '元瑤', '曲魂', '墨彩環', '張鐵', '文思月', '向之禮', '青易居士'];
+  let activeSlotIdx = 0;
+  let selectedSlotIdx = 0;
+  let charRoster = { version: 1, resetEpoch: SAVE_EPOCH, activeSlot: 0, slots: [null, null, null, null] };
+  let fbSlotsRuleDenied = false;
+  let runtimeReady = false;
+  let rosterMutatedByUser = false;
+  let charPendingAction = null; // { mode: 'create' | 'delete', slotIdx: number }
+  function sanitizeCharName(raw) {
+    return String(raw || '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 12);
+  }
+  function pickRandomCharName(excludeUsed = true) {
+    const used = new Set(excludeUsed ? (charRoster.slots || []).filter(Boolean).map(m => m.name) : []);
+    const pool = DEFAULT_CHAR_NAMES.filter(n => !used.has(n));
+    const list = pool.length ? pool : DEFAULT_CHAR_NAMES;
+    return list[Math.floor(Math.random() * list.length)];
+  }
+  function getCharDisplayName(ch, slotIdx = activeSlotIdx) {
+    const nm = sanitizeCharName(ch && ch.name);
+    if (nm) return nm;
+    const cn = SLOT_CN_NUMS[slotIdx >= 0 ? slotIdx : 0] || String((slotIdx || 0) + 1);
+    return `道友${cn}`;
+  }
   const GAME_VERSION_LABEL = '正式版 1.0';
   let saveEpochWipedNotice = false;
   let saveLockedByRemoteEpoch = false;
+  let forceReloadShouldPurge = false;
+  let lockedByMaintenance = false;
+  let fbConfigUnsub = null;
   let fbPlayerUnsub = null;
   let fbCloudDocConfirmed = false;
   let versionNoticeShown = false;
@@ -5528,7 +5645,12 @@
     return !!(obj && typeof obj === 'object' && (Number(obj.resetEpoch) || 1) >= SAVE_EPOCH);
   }
   function purgeAllLocalSaveCaches() {
-    const keys = [STORAGE_KEY, getActiveStorageKey()];
+    const bases = [STORAGE_KEY, getAccountBaseKey()];
+    const keys = [];
+    for (const b of new Set(bases)) {
+      keys.push(b, `${b}_roster_v1`);
+      for (let i = 0; i < MAX_CHAR_SLOTS; i++) keys.push(`${b}_slot_${i}`);
+    }
     keys.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
     try { window.name = ''; } catch (_) {}
     openSaveIdb().then(db => {
@@ -5541,21 +5663,83 @@
       } catch (_) {}
     });
   }
-  function triggerForceReloadLock(title, msg, purgeLocal = false) {
+  function compareBuild(a, b) {
+    const pa = String(a || '0').split('.').map(n => parseInt(n, 10) || 0);
+    const pb = String(b || '0').split('.').map(n => parseInt(n, 10) || 0);
+    const len = Math.max(pa.length, pb.length);
+    for (let i = 0; i < len; i++) {
+      const da = pa[i] || 0, db = pb[i] || 0;
+      if (da !== db) return da < db ? -1 : 1;
+    }
+    return 0;
+  }
+  function triggerForceReloadLock(title, msg, purgeLocal = false, opts = {}) {
     saveLockedByRemoteEpoch = true;
+    if (purgeLocal) forceReloadShouldPurge = true;
+    else if (!forceReloadShouldPurge) forceReloadShouldPurge = false;
+    lockedByMaintenance = !forceReloadShouldPurge && !!opts.isMaintenance;
     fbDirty = false;
     clearTimeout(fbPushTimer);
     if (purgeLocal) purgeAllLocalSaveCaches();
-    activeModal = 'forceReload';
+    if (runtimeReady) activeModal = 'forceReload';
     const ov = document.getElementById('forceReloadOverlay');
     const ti = document.getElementById('forceReloadTitle');
     const ms = document.getElementById('forceReloadMsg');
+    const bt = document.getElementById('btnForceReloadNow');
     if (ti && title) ti.textContent = title;
     if (ms && msg) ms.textContent = msg;
+    if (bt) bt.textContent = opts.btnText || (lockedByMaintenance ? '🔄 重新檢查是否開服' : '🔄 立即重新整理網頁');
     if (ov) ov.classList.remove('hidden');
   }
+  function applyRemoteServerConfig(cfg) {
+    if (!cfg || typeof cfg !== 'object' || forceReloadShouldPurge) return;
+    const minEp = Number(cfg.minEpoch) || 0;
+    if (minEp > SAVE_EPOCH) {
+      triggerForceReloadLock(
+        '⚠️ 仙界重大改版重置',
+        cfg.resetMsg || '伺服器已發布新版重置紀錄，舊分頁存檔已鎖定作廢！請立即重新整理網頁載入最新版本。',
+        true
+      );
+      return;
+    }
+    if (cfg.maintenance === true) {
+      const mMsg = (typeof cfg.maintenanceMsg === 'string' && cfg.maintenanceMsg.trim())
+        ? cfg.maintenanceMsg.trim()
+        : '伺服器正在進行改版維護，已暫停寫入以保護您的存檔（進度完全保留）。維護完成後畫面將自動解除或提示重整！';
+      triggerForceReloadLock('🔧 伺服器停機維護中', mMsg, false, { isMaintenance: true });
+      return;
+    }
+    const minB = (typeof cfg.minBuild === 'string' && cfg.minBuild.trim()) ? cfg.minBuild.trim() : '';
+    if (minB && compareBuild(CLIENT_BUILD, minB) < 0) {
+      const uMsg = (typeof cfg.updateMsg === 'string' && cfg.updateMsg.trim())
+        ? cfg.updateMsg.trim()
+        : `伺服器已更新至 v${minB}（目前為 v${CLIENT_BUILD}）。為避免舊版覆蓋存檔，已暫停本頁寫入，請點擊下方按鈕重新整理（進度完全保留）！`;
+      triggerForceReloadLock(lockedByMaintenance ? '✅ 維護完成・請更新版本' : '🔄 仙界版本已更新', uMsg, false);
+      return;
+    }
+    if (lockedByMaintenance) {
+      lockedByMaintenance = false;
+      saveLockedByRemoteEpoch = false;
+      const ov = document.getElementById('forceReloadOverlay');
+      if (ov) ov.classList.add('hidden');
+      if (runtimeReady && activeModal === 'forceReload') activeModal = null;
+      if (typeof showZoneToast === 'function') showZoneToast('✅ 維護完成！', '伺服器已重新開放，歡迎繼續修仙！');
+    }
+  }
+  function attachServerConfigListener() {
+    if (!fbDb || fbConfigUnsub) return;
+    try {
+      fbConfigUnsub = fbDb.collection('config').doc('game').onSnapshot((snap) => {
+        if (!snap || !snap.exists) {
+          if (lockedByMaintenance) applyRemoteServerConfig({ maintenance: false });
+          return;
+        }
+        applyRemoteServerConfig(snap.data() || {});
+      }, () => {});
+    } catch (_) {}
+  }
   async function checkLiveServerVersion() {
-    if (!isWebOrigin() || saveLockedByRemoteEpoch) return;
+    if (!isWebOrigin() || forceReloadShouldPurge || lockedByMaintenance) return;
     try {
       const url = `${location.pathname}?_vchk=${Date.now()}`;
       const resp = await fetch(url, { cache: 'no-store' });
@@ -5573,9 +5757,13 @@
       }
       const bdMatch = html.match(/const\s+CLIENT_BUILD\s*=\s*'([^']+)'\s*;/);
       const remoteBuild = bdMatch ? bdMatch[1] : CLIENT_BUILD;
-      if (remoteBuild !== CLIENT_BUILD && !versionNoticeShown) {
+      if (remoteBuild !== CLIENT_BUILD && compareBuild(CLIENT_BUILD, remoteBuild) < 0) {
         versionNoticeShown = true;
-        showZoneToast('🔄 偵測到新版更新！', '重新整理網頁即可套用最新平衡與功能（進度不會遺失）');
+        triggerForceReloadLock(
+          '🔄 仙界版本已更新',
+          `伺服器已更新至 v${remoteBuild}（目前為 v${CLIENT_BUILD}）。為保護您的角色與雲端存檔，已暫停本頁寫入，請立即重新整理網頁（所有進度完全保留）！`,
+          false
+        );
       }
     } catch (_) {}
   }
@@ -5690,8 +5878,9 @@
     const progScore = (snap.realmTier || 0) * 1500 + (snap.level || 1) * 25 + (snap.paragon || 0) * 60;
     return Math.max(100, Math.round(offScore + defScore + progScore));
   }
-  function createDefaultChar() {
+  function createDefaultChar(name = '') {
     return {
+      name: sanitizeCharName(name),
       level: 1, exp: 0, expToNext: getExpToNext(1), paragon: 0,
       realmTier: 0, // 0凡人 1煉氣 2築基 3結丹 4元嬰
       sectId: null, specId: null,
@@ -5743,8 +5932,11 @@
     };
     if (!p || typeof p !== 'object') return def;
     const ch = (p.char && typeof p.char === 'object') ? { ...createDefaultChar(), ...p.char } : createDefaultChar();
-    ch.realmTier = Math.max(0, Math.min(5, Math.round(Number(ch.realmTier) || 0)));
-    ch.level = Math.max(1, Math.min(getMaxLevelForChar(ch), Math.round(Number(ch.level) || 1)));
+    ch.name = sanitizeCharName(ch.name);
+    ch.realmTier = Math.max(0, Math.min(MAX_REALM_TIER, Math.round(Number(ch.realmTier) || 0)));
+    // Preserve already-earned levels from legacy saves that exceeded Tier 0..2 caps; further leveling/paragon stays locked until breakthrough.
+    const legacyMaxLv = ch.realmTier >= 5 ? MAX_LEVEL : ch.realmTier >= 4 ? YUANYING_MAX_LEVEL : BASE_MAX_LEVEL;
+    ch.level = Math.max(1, Math.min(legacyMaxLv, Math.round(Number(ch.level) || 1)));
     ch.paragon = Math.max(0, Math.round(Number(ch.paragon) || 0));
     ch.sectId = (ch.sectId && SECTS[ch.sectId]) ? ch.sectId : null;
     ch.attrs = { ...createDefaultAttrs(), ...(ch.attrs || {}) };
@@ -5752,7 +5944,13 @@
     for (const aDef of ATTR_DEFS) {
       ch.attrs[aDef.id] = Math.max(0, Math.min(attrCap, Math.round(Number(ch.attrs[aDef.id]) || 0)));
     }
+    const prevExpToNext = Math.max(0, Number(ch.expToNext) || 0);
     ch.expToNext = getExpToNext(ch.level, ch.realmTier);
+    const rawExp = Math.max(0, Math.floor(Number(ch.exp) || 0));
+    const scaledExp = (prevExpToNext > ch.expToNext && ch.expToNext > 0)
+      ? Math.round(rawExp * (ch.expToNext / prevExpToNext))
+      : rawExp;
+    ch.exp = isRealmLevelLocked(ch) ? 0 : Math.min(scaledExp, Math.max(0, ch.expToNext - 1));
     delete ch.skills; // Run-drafted skills are strictly ephemeral per stage run!
     const normEq = { ...def.equipped, ...(p.equipped || {}) };
     for (const sl of EQUIP_SLOTS) if (normEq[sl.id]) normEq[sl.id] = normalizeItemSockets(normEq[sl.id]);
@@ -5884,6 +6082,7 @@
       daily: normDaily,
       checkin: normCheckin,
       char: ch,
+      createdAt: Number(p.createdAt) || Number(p.lastSavedAt) || Date.now(),
       lastSavedAt: p.lastSavedAt || null,
     };
   }
@@ -5923,11 +6122,204 @@
       } catch (_) { done(null); }
     });
   }
+  function getAccountBaseKey(uidOverride = null) {
+    const uid = uidOverride || ((typeof fbUser !== 'undefined' && fbUser && fbUser.uid) ? fbUser.uid : null);
+    return uid ? `${STORAGE_KEY}_uid_${uid}` : STORAGE_KEY;
+  }
+  function getRosterStorageKey(uidOverride = null) {
+    return `${getAccountBaseKey(uidOverride)}_roster_v1`;
+  }
+  function getSlotStorageKey(slotIdx, uidOverride = null) {
+    const i = Math.max(0, Math.min(MAX_CHAR_SLOTS - 1, Math.round(Number(slotIdx) || 0)));
+    return `${getAccountBaseKey(uidOverride)}_slot_${i}`;
+  }
+  function getSlotWinPrefix(slotIdx, uidOverride = null) {
+    const uid = uidOverride || ((typeof fbUser !== 'undefined' && fbUser && fbUser.uid) ? fbUser.uid : null);
+    const i = Math.max(0, Math.min(MAX_CHAR_SLOTS - 1, Math.round(Number(slotIdx) || 0)));
+    return uid ? `${WIN_SAVE_PREFIX}${uid}:s${i}:` : `${WIN_SAVE_PREFIX}s${i}:`;
+  }
   function getActiveStorageKey() {
-    return (typeof fbUser !== 'undefined' && fbUser && fbUser.uid) ? `${STORAGE_KEY}_uid_${fbUser.uid}` : STORAGE_KEY;
+    return getSlotStorageKey(Math.max(0, activeSlotIdx));
   }
   function getActiveWinPrefix() {
-    return (typeof fbUser !== 'undefined' && fbUser && fbUser.uid) ? `${WIN_SAVE_PREFIX}${fbUser.uid}:` : WIN_SAVE_PREFIX;
+    return getSlotWinPrefix(Math.max(0, activeSlotIdx));
+  }
+  function idbDeleteSave(key, timeoutMs = 400) {
+    return openSaveIdb(timeoutMs).then(db => {
+      if (!db) return false;
+      return new Promise((resolve) => {
+        let settled = false;
+        const done = (v) => { if (!settled) { settled = true; clearTimeout(tid); try { db.close(); } catch (_) {} resolve(v); } };
+        const tid = setTimeout(() => done(false), timeoutMs);
+        try {
+          const tx = db.transaction('saves', 'readwrite');
+          tx.objectStore('saves').delete(key);
+          tx.oncomplete = () => done(true);
+          tx.onerror = () => done(false);
+          tx.onabort = () => done(false);
+        } catch (_) { done(false); }
+      });
+    });
+  }
+  function createEmptyRoster() {
+    return { version: 1, resetEpoch: SAVE_EPOCH, activeSlot: -1, slots: [null, null, null, null] };
+  }
+  function buildSlotMeta(slotIdx, sd, withCp = true) {
+    if (!sd || !sd.char) return null;
+    const ch = sd.char;
+    const prevMeta = (charRoster && Array.isArray(charRoster.slots)) ? charRoster.slots[slotIdx] : null;
+    let cdx = { trCnt: 0, petCnt: 0, coreCnt: 0, totalUnlocked: 0 };
+    try { cdx = getCodexBonuses(sd); } catch (_) {}
+    let cp = (prevMeta && Number(prevMeta.combatPower)) || 100;
+    if (withCp) {
+      const prevSd = saveData;
+      try { saveData = sd; cp = computeCombatPower(ch); } catch (_) {} finally { saveData = prevSd; }
+    }
+    return {
+      slot: slotIdx,
+      name: sanitizeCharName(ch.name) || (prevMeta && sanitizeCharName(prevMeta.name)) || getCharDisplayName(ch, slotIdx),
+      level: Number(ch.level) || 1,
+      paragon: Number(ch.paragon) || 0,
+      realmTier: Number(ch.realmTier) || 0,
+      sectId: ch.sectId || null,
+      specId: ch.specId || null,
+      unlockedStage: Number(sd.unlockedStage) || 1,
+      mojieCleared: Array.isArray(sd.clearedStagesMojie) ? sd.clearedStagesMojie.length : 0,
+      shuraCleared: Array.isArray(sd.clearedStagesShura) ? sd.clearedStagesShura.length : 0,
+      bestEndlessWave: Number(sd.bestEndlessWave) || 0,
+      combatPower: cp,
+      codexTreasures: cdx.trCnt || 0,
+      codexPets: cdx.petCnt || 0,
+      codexCores: cdx.coreCnt || 0,
+      codexTotal: cdx.totalUnlocked || 0,
+      stones: Number(sd.stones) || 0,
+      createdAt: Number(sd.createdAt) || (prevMeta && Number(prevMeta.createdAt)) || Number(sd.lastSavedAt) || Date.now(),
+      lastSavedAt: Number(sd.lastSavedAt) || Date.now(),
+    };
+  }
+  function normalizeRosterObject(raw) {
+    const out = createEmptyRoster();
+    if (!raw || typeof raw !== 'object' || !isSaveEpochCurrent(raw)) return out;
+    const arr = Array.isArray(raw.slots) ? raw.slots : [];
+    for (let i = 0; i < MAX_CHAR_SLOTS; i++) {
+      const m = arr[i];
+      if (!m || typeof m !== 'object') { out.slots[i] = null; continue; }
+      out.slots[i] = {
+        slot: i,
+        name: sanitizeCharName(m.name) || getCharDisplayName({ name: '' }, i),
+        level: Math.max(1, Math.min(MAX_LEVEL, Math.round(Number(m.level) || 1))),
+        paragon: Math.max(0, Math.round(Number(m.paragon) || 0)),
+        realmTier: Math.max(0, Math.min(MAX_REALM_TIER, Math.round(Number(m.realmTier) || 0))),
+        sectId: (m.sectId && SECTS[m.sectId]) ? m.sectId : null,
+        specId: m.specId || null,
+        unlockedStage: Math.max(1, Math.min(STAGES.length, Math.round(Number(m.unlockedStage) || 1))),
+        mojieCleared: Math.max(0, Math.round(Number(m.mojieCleared) || 0)),
+        shuraCleared: Math.max(0, Math.round(Number(m.shuraCleared) || 0)),
+        bestEndlessWave: Math.max(0, Math.round(Number(m.bestEndlessWave) || 0)),
+        combatPower: Math.max(100, Math.round(Number(m.combatPower) || 100)),
+        codexTreasures: Math.max(0, Math.round(Number(m.codexTreasures) || 0)),
+        codexPets: Math.max(0, Math.round(Number(m.codexPets) || 0)),
+        codexCores: Math.max(0, Math.round(Number(m.codexCores) || 0)),
+        codexTotal: Math.max(0, Math.round(Number(m.codexTotal) || 0)),
+        stones: Math.max(0, Math.round(Number(m.stones) || 0)),
+        createdAt: Number(m.createdAt) || Number(m.lastSavedAt) || Date.now(),
+        lastSavedAt: Number(m.lastSavedAt) || 0,
+      };
+    }
+    const a = Number(raw.activeSlot);
+    out.activeSlot = (Number.isInteger(a) && a >= 0 && a < MAX_CHAR_SLOTS && out.slots[a]) ? a : out.slots.findIndex(Boolean);
+    return out;
+  }
+  function saveRosterLocal(uidOverride = null) {
+    charRoster.version = 1;
+    charRoster.resetEpoch = SAVE_EPOCH;
+    const rk = getRosterStorageKey(uidOverride);
+    const json = JSON.stringify(charRoster);
+    try { localStorage.setItem(rk, json); } catch (_) {}
+    idbWriteSave(json, 400, rk);
+  }
+  function loadRosterLocalSync(uidOverride = null) {
+    try {
+      const raw = localStorage.getItem(getRosterStorageKey(uidOverride));
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!isSaveEpochCurrent(parsed)) return null;
+      return normalizeRosterObject(parsed);
+    } catch (_) { return null; }
+  }
+  async function readRosterLocalAsync(uidOverride = null) {
+    const syncR = loadRosterLocalSync(uidOverride);
+    if (syncR) return syncR;
+    try {
+      const raw = await idbReadSave(400, getRosterStorageKey(uidOverride));
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!isSaveEpochCurrent(parsed)) return null;
+      return normalizeRosterObject(parsed);
+    } catch (_) { return null; }
+  }
+  function writeSlotLocal(slotIdx, sd, uidOverride = null) {
+    if (slotIdx < 0 || slotIdx >= MAX_CHAR_SLOTS || !sd) return { ok: false, lsOk: false, winOk: false, idbOk: false };
+    if (!sd.lastSavedAt) sd.lastSavedAt = Date.now();
+    const jsonStr = serializeSaveData(sd);
+    const sk = getSlotStorageKey(slotIdx, uidOverride), wp = getSlotWinPrefix(slotIdx, uidOverride);
+    let lsOk = false, winOk = false;
+    try { localStorage.setItem(sk, jsonStr); lsOk = localStorage.getItem(sk) === jsonStr; } catch (_) {}
+    if (slotIdx === activeSlotIdx) {
+      try { window.name = wp + jsonStr; winOk = window.name.startsWith(wp); } catch (_) {}
+    }
+    const res = { ok: lsOk || winOk, lsOk, winOk, idbOk: false };
+    idbWriteSave(jsonStr, 400, sk).then(ok => { res.idbOk = ok; if (ok) res.ok = true; if (slotIdx === activeSlotIdx) lastSaveResult = res; });
+    if (slotIdx === activeSlotIdx) lastSaveResult = res;
+    return res;
+  }
+  function loadSlotLocalSync(slotIdx, uidOverride = null) {
+    return loadSaveSync(getSlotStorageKey(slotIdx, uidOverride), getSlotWinPrefix(slotIdx, uidOverride));
+  }
+  function readLatestSlotLocal(slotIdx, uidOverride = null) {
+    return readLatestLocalSave(getSlotStorageKey(slotIdx, uidOverride), getSlotWinPrefix(slotIdx, uidOverride));
+  }
+  function deleteSlotLocal(slotIdx, uidOverride = null) {
+    const sk = getSlotStorageKey(slotIdx, uidOverride), wp = getSlotWinPrefix(slotIdx, uidOverride);
+    try { localStorage.removeItem(sk); } catch (_) {}
+    try { if (typeof window.name === 'string' && window.name.startsWith(wp)) window.name = ''; } catch (_) {}
+    idbDeleteSave(sk);
+  }
+  function getOccupiedSlotCount() {
+    return (charRoster && Array.isArray(charRoster.slots)) ? charRoster.slots.filter(Boolean).length : 0;
+  }
+  function computeBestAccountSummary(fallbackSd = null) {
+    const list = (charRoster && Array.isArray(charRoster.slots)) ? charRoster.slots.filter(Boolean) : [];
+    const curMeta = (activeSlotIdx >= 0 && fallbackSd && fallbackSd.char && charRoster.slots[activeSlotIdx])
+      ? buildSlotMeta(activeSlotIdx, fallbackSd, true) : null;
+    if (curMeta) {
+      const idx = list.findIndex(m => m.slot === curMeta.slot);
+      if (idx >= 0) list[idx] = curMeta; else list.push(curMeta);
+    }
+    if (!list.length) {
+      return { name: '', level: 1, paragon: 0, realmTier: 0, sectId: null, unlockedStage: 1, mojieCleared: 0, shuraCleared: 0, bestEndlessWave: 0, combatPower: 100, codexTreasures: 0, codexPets: 0, codexCores: 0, codexTotal: 0, stones: 0 };
+    }
+    const primary = list.slice().sort((a, b) =>
+      (b.bestEndlessWave - a.bestEndlessWave) || (b.combatPower - a.combatPower) || (b.realmTier - a.realmTier) || (b.level - a.level) || (b.paragon - a.paragon)
+    )[0];
+    const bestRealm = list.slice().sort((a, b) => (b.realmTier - a.realmTier) || (b.level - a.level) || (b.paragon - a.paragon))[0];
+    return {
+      name: primary.name || '',
+      level: bestRealm.level || 1,
+      paragon: bestRealm.paragon || 0,
+      realmTier: bestRealm.realmTier || 0,
+      sectId: primary.sectId || null,
+      unlockedStage: Math.max(...list.map(m => m.unlockedStage || 1)),
+      mojieCleared: Math.max(...list.map(m => m.mojieCleared || 0)),
+      shuraCleared: Math.max(...list.map(m => m.shuraCleared || 0)),
+      bestEndlessWave: Math.max(...list.map(m => m.bestEndlessWave || 0)),
+      combatPower: Math.max(...list.map(m => m.combatPower || 100)),
+      codexTreasures: Math.max(...list.map(m => m.codexTreasures || 0)),
+      codexPets: Math.max(...list.map(m => m.codexPets || 0)),
+      codexCores: Math.max(...list.map(m => m.codexCores || 0)),
+      codexTotal: Math.max(...list.map(m => m.codexTotal || 0)),
+      stones: Math.max(...list.map(m => m.stones || 0)),
+    };
   }
   async function idbWriteSave(jsonStr, timeoutMs = 400, keyOverride = null) {
     const db = await openSaveIdb(timeoutMs);
@@ -6101,6 +6493,8 @@
       if (actBtn) actBtn.textContent = '☁️ 登入';
     }
     if (bdgEl) { bdgEl.className = badgeCfg.cls; bdgEl.textContent = badgeCfg.txt; }
+    const csPill = document.getElementById('charSelectAcctPill');
+    if (csPill) { csPill.className = `desktop-inline-flex ${badgeCfg.cls}`; csPill.textContent = fbUser ? `${badgeCfg.txt} · ${(fbUser.displayName || 'Google').slice(0, 10)}` : badgeCfg.txt; }
 
     // 2. HUD cloud status dot
     const dotEl = document.getElementById('hudCloudDot');
@@ -6203,7 +6597,7 @@
     fbSdkReady = true;
     return true;
   }
-  async function fbPushCloudSave() {
+  async function fbPushCloudSave(slotOverride = null, sdOverride = null) {
     if (!fbUser || !fbDb) return false;
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       fbSyncState = 'offline'; fbDirty = true; updateAccountSyncUI(); return false;
@@ -6213,53 +6607,84 @@
     fbWriteInFlight = true; fbWriteQueued = false; fbDirty = false;
     fbSyncState = 'syncing'; fbSyncError = ''; updateAccountSyncUI();
     try {
-      saveData.resetEpoch = SAVE_EPOCH;
-      const cdx = getCodexBonuses(saveData);
-      const cp = computeCombatPower(saveData.char);
+      const idx = (typeof slotOverride === 'number') ? slotOverride : activeSlotIdx;
+      const targetSd = sdOverride || saveData;
       const srvTs = (window.firebase && firebase.firestore && firebase.firestore.FieldValue)
         ? firebase.firestore.FieldValue.serverTimestamp() : Date.now();
+      let slotJson = null;
+      if (idx >= 0 && idx < MAX_CHAR_SLOTS && charRoster.slots[idx] && targetSd && targetSd.char) {
+        targetSd.resetEpoch = SAVE_EPOCH;
+        if (!targetSd.lastSavedAt) targetSd.lastSavedAt = Date.now();
+        charRoster.slots[idx] = buildSlotMeta(idx, targetSd, true);
+        charRoster.activeSlot = activeSlotIdx;
+        slotJson = serializeSaveData(targetSd);
+        if (!fbSlotsRuleDenied) {
+          try {
+            await fbDb.collection('players').doc(fbUser.uid).collection('slots').doc(`slot_${idx}`).set({
+              slotIndex: idx,
+              resetEpoch: SAVE_EPOCH,
+              meta: charRoster.slots[idx],
+              saveJson: slotJson,
+              lastSavedAt: Number(targetSd.lastSavedAt) || Date.now(),
+              updatedAt: srvTs,
+            });
+          } catch (subErr) {
+            if (subErr && subErr.code === 'permission-denied') {
+              fbSlotsRuleDenied = true;
+            } else {
+              throw subErr;
+            }
+          }
+        }
+      }
+      const best = computeBestAccountSummary(targetSd);
       const payload = {
         uid: fbUser.uid,
         email: fbUser.email || '',
         displayName: fbUser.displayName || 'Google 道友',
-        level: saveData.char.level,
-        paragon: saveData.char.paragon || 0,
-        realmTier: saveData.char.realmTier || 0,
-        sectId: saveData.char.sectId || null,
-        unlockedStage: saveData.unlockedStage || 1,
-        mojieCleared: Array.isArray(saveData.clearedStagesMojie) ? saveData.clearedStagesMojie.length : 0,
-        shuraCleared: Array.isArray(saveData.clearedStagesShura) ? saveData.clearedStagesShura.length : 0,
-        bestEndlessWave: saveData.bestEndlessWave || 0,
-        combatPower: cp,
-        codexTotal: cdx.totalUnlocked,
-        stones: saveData.stones || 0,
-        lastSavedAt: Number(saveData.lastSavedAt) || Date.now(),
+        charName: best.name || '',
+        level: best.level,
+        paragon: best.paragon,
+        realmTier: best.realmTier,
+        sectId: best.sectId,
+        unlockedStage: best.unlockedStage,
+        mojieCleared: best.mojieCleared,
+        shuraCleared: best.shuraCleared,
+        bestEndlessWave: best.bestEndlessWave,
+        combatPower: best.combatPower,
+        codexTotal: best.codexTotal,
+        stones: best.stones,
+        activeSlot: activeSlotIdx,
+        slotsMeta: charRoster.slots.map(m => m || null),
+        lastSavedAt: Date.now(),
         resetEpoch: SAVE_EPOCH,
-        schemaVersion: 3,
-        saveJson: serializeSaveData(saveData),
+        schemaVersion: fbSlotsRuleDenied ? 3 : 4,
         updatedAt: srvTs,
       };
+      // If Firestore subcollection rule isn't added yet, fall back to storing active slot JSON on root doc so no save is ever lost!
+      if (fbSlotsRuleDenied && slotJson) payload.saveJson = slotJson;
       // Full overwrite (no merge) so stale pre-1.0 fields can never co-exist with 1.0+ saves!
       await fbDb.collection('players').doc(fbUser.uid).set(payload);
       fbCloudDocConfirmed = true;
-      // Public Leaderboard summary doc (non-sensitive display fields only; isolated try/catch so saves never fail!)
+      // Public Leaderboard summary doc (best across all 4 slots so rolling a Lv.1 alt never overwrites your main!)
       try {
         await fbDb.collection('leaderboard').doc(fbUser.uid).set({
           uid: fbUser.uid,
           displayName: fbUser.displayName || 'Google 道友',
-          level: saveData.char.level,
-          paragon: saveData.char.paragon || 0,
-          realmTier: saveData.char.realmTier || 0,
-          sectId: saveData.char.sectId || null,
-          unlockedStage: saveData.unlockedStage || 1,
-          mojieCleared: Array.isArray(saveData.clearedStagesMojie) ? saveData.clearedStagesMojie.length : 0,
-          shuraCleared: Array.isArray(saveData.clearedStagesShura) ? saveData.clearedStagesShura.length : 0,
-          bestEndlessWave: saveData.bestEndlessWave || 0,
-          combatPower: cp,
-          codexTreasures: cdx.trCnt,
-          codexPets: cdx.petCnt,
-          codexCores: cdx.coreCnt,
-          codexTotal: cdx.totalUnlocked,
+          charName: best.name || '',
+          level: best.level,
+          paragon: best.paragon,
+          realmTier: best.realmTier,
+          sectId: best.sectId,
+          unlockedStage: best.unlockedStage,
+          mojieCleared: best.mojieCleared,
+          shuraCleared: best.shuraCleared,
+          bestEndlessWave: best.bestEndlessWave,
+          combatPower: best.combatPower,
+          codexTreasures: best.codexTreasures,
+          codexPets: best.codexPets,
+          codexCores: best.codexCores,
+          codexTotal: best.codexTotal,
           resetEpoch: SAVE_EPOCH,
           updatedAt: srvTs,
         }, { merge: true });
@@ -6284,9 +6709,41 @@
       }
     }
   }
+  async function fbDeleteCloudSlot(slotIdx) {
+    if (!fbUser || !fbDb || saveLockedByRemoteEpoch) return;
+    if (!fbSlotsRuleDenied) {
+      try {
+        await fbDb.collection('players').doc(fbUser.uid).collection('slots').doc(`slot_${slotIdx}`).delete();
+      } catch (e) {
+        if (e && e.code === 'permission-denied') fbSlotsRuleDenied = true;
+      }
+    }
+    await fbPushCloudSave();
+  }
+  async function fbPullSlotCloud(uid, slotIdx) {
+    if (!fbDb || !uid || fbSlotsRuleDenied) return null;
+    try {
+      const snap = await fbDb.collection('players').doc(uid).collection('slots').doc(`slot_${slotIdx}`).get();
+      if (!snap || !snap.exists) return null;
+      const d = snap.data();
+      if (!d || (Number(d.resetEpoch) || 1) < SAVE_EPOCH) return null;
+      const rawObj = (typeof d.saveJson === 'string' && d.saveJson) ? JSON.parse(d.saveJson) : (d.char ? d : null);
+      if (!rawObj || (Number(rawObj.resetEpoch) || 1) < SAVE_EPOCH) return null;
+      const norm = normalizeSaveObject(rawObj);
+      if (!norm.lastSavedAt && d.lastSavedAt) norm.lastSavedAt = Number(d.lastSavedAt) || Date.now();
+      return norm;
+    } catch (e) {
+      if (e && e.code === 'permission-denied') fbSlotsRuleDenied = true;
+      return null;
+    }
+  }
   let fbPullForceWiped = false;
   async function fbPullCloudSave(uid) {
     if (!fbDb || !uid) return null;
+    if (activeSlotIdx >= 0 && !fbSlotsRuleDenied) {
+      const slotObj = await fbPullSlotCloud(uid, activeSlotIdx);
+      if (slotObj) return slotObj;
+    }
     const snap = await fbDb.collection('players').doc(uid).get();
     if (!snap || !snap.exists) return null;
     const data = snap.data();
@@ -6301,11 +6758,9 @@
     else if (data.char) rawObj = data;
     if (!rawObj) return null;
     // Strict 正式版 1.0 wipe check: BOTH outer Firestore doc AND inner saveJson must have resetEpoch >= SAVE_EPOCH!
-    // Prevents unclosed pre-1.0 tabs from smuggling old saveJson via merge onto a resetEpoch:2 header.
     const innerEpoch = Number(rawObj.resetEpoch) || 1;
     const outerEpoch = Number(data.resetEpoch) || 1;
-    const effEpoch = Math.min(innerEpoch, outerEpoch);
-    if (effEpoch < SAVE_EPOCH) {
+    if (Math.min(innerEpoch, outerEpoch) < SAVE_EPOCH) {
       saveEpochWipedNotice = true;
       return null;
     }
@@ -6317,42 +6772,154 @@
   let fbLastPullHadDupTreasures = false;
   async function handleSignedInUser(user) {
     fbUser = user;
+    rosterMutatedByUser = true;
+    fbSlotsRuleDenied = false;
     fbSyncState = 'syncing'; updateAccountSyncUI();
     setAuthGateStatus(`☁️ 已登入 ${user.displayName || user.email || 'Google 帳號'}，正在讀取雲端仙籍...`, 'info');
     try {
       fbLastPullHadDupTreasures = false;
       fbPullForceWiped = false;
-      const cloudObj = await fbPullCloudSave(user.uid);
-      if (fbPullForceWiped) purgeAllLocalSaveCaches();
-      const localFound = fbPullForceWiped ? null : await readLatestLocalSave();
-      let adopted = null, migratedLegacy = false;
-      if (fbPullForceWiped) {
-        adopted = normalizeSaveObject(null);
-      } else if (cloudObj) {
-        const cTs = Number(cloudObj.lastSavedAt) || 0;
-        const lTs = (localFound && localFound.obj) ? (Number(localFound.obj.lastSavedAt) || 0) : 0;
-        adopted = (lTs > cTs && localFound && hasMeaningfulProgress(localFound.obj)) ? localFound.obj : cloudObj;
+      const rootSnap = await fbDb.collection('players').doc(user.uid).get();
+      const rootData = (rootSnap && rootSnap.exists) ? rootSnap.data() : null;
+      let needsPush = false, migratedLegacy = false;
+      const mergedSlotsData = [null, null, null, null];
+      const mergedRoster = createEmptyRoster();
+
+      if (rootData && rootData.forceWipe === true) {
+        fbPullForceWiped = true;
+        saveEpochWipedNotice = true;
+        purgeAllLocalSaveCaches();
+        needsPush = true;
       } else {
-        // Brand-new Google cloud save: migrate existing local/legacy progress if any!
-        if (localFound && hasMeaningfulProgress(localFound.obj)) {
-          adopted = localFound.obj; migratedLegacy = true;
-        } else {
-          const legacyFound = await readLatestLocalSave(STORAGE_KEY, WIN_SAVE_PREFIX);
-          if (legacyFound && hasMeaningfulProgress(legacyFound.obj)) {
-            adopted = legacyFound.obj; migratedLegacy = true;
-          } else {
-            adopted = normalizeSaveObject(null);
+        const outerEpoch = rootData ? (Number(rootData.resetEpoch) || 1) : SAVE_EPOCH;
+        const cloudValid = !!(rootData && outerEpoch >= SAVE_EPOCH);
+        if (rootData && !cloudValid) { saveEpochWipedNotice = true; needsPush = true; }
+
+        // 1. Load local roster & per-slot caches for this UID
+        const localRoster = await readRosterLocalAsync(user.uid);
+        const localSlots = [null, null, null, null];
+        for (let i = 0; i < MAX_CHAR_SLOTS; i++) {
+          if (localRoster && localRoster.slots[i]) {
+            const lf = await readLatestSlotLocal(i, user.uid);
+            if (lf && lf.obj) localSlots[i] = lf.obj;
           }
         }
+
+        // 2. Load cloud subcollection slots if available
+        const cloudSlots = [null, null, null, null];
+        if (cloudValid) {
+          try {
+            const sSnap = await fbDb.collection('players').doc(user.uid).collection('slots').get();
+            sSnap.forEach(d => {
+              const sd = d.data();
+              const idx = Number(sd && sd.slotIndex);
+              if (!Number.isInteger(idx) || idx < 0 || idx >= MAX_CHAR_SLOTS) return;
+              if ((Number(sd.resetEpoch) || 1) < SAVE_EPOCH) return;
+              try {
+                const rawObj = (typeof sd.saveJson === 'string' && sd.saveJson) ? JSON.parse(sd.saveJson) : (sd.char ? sd : null);
+                if (!rawObj || (Number(rawObj.resetEpoch) || 1) < SAVE_EPOCH) return;
+                if (hasDuplicateTreasuresInRaw(rawObj)) fbLastPullHadDupTreasures = true;
+                const norm = normalizeSaveObject(rawObj);
+                if (!norm.lastSavedAt && sd.lastSavedAt) norm.lastSavedAt = Number(sd.lastSavedAt) || Date.now();
+                cloudSlots[idx] = norm;
+              } catch (_) {}
+            });
+          } catch (subErr) {
+            if (subErr && subErr.code === 'permission-denied') fbSlotsRuleDenied = true;
+          }
+          // Legacy single-doc cloud save -> migrate into slot 0 (or rootData.activeSlot if valid)
+          if (typeof rootData.saveJson === 'string' && rootData.saveJson) {
+            try {
+              const rawObj = JSON.parse(rootData.saveJson);
+              if (rawObj && (Number(rawObj.resetEpoch) || 1) >= SAVE_EPOCH) {
+                const legIdx = (Number.isInteger(rootData.activeSlot) && rootData.activeSlot >= 0 && rootData.activeSlot < MAX_CHAR_SLOTS) ? rootData.activeSlot : 0;
+                if (!cloudSlots[legIdx]) {
+                  if (hasDuplicateTreasuresInRaw(rawObj)) fbLastPullHadDupTreasures = true;
+                  const norm = normalizeSaveObject(rawObj);
+                  if (!norm.lastSavedAt && rootData.lastSavedAt) norm.lastSavedAt = Number(rootData.lastSavedAt) || Date.now();
+                  cloudSlots[legIdx] = norm;
+                  if (!fbSlotsRuleDenied) needsPush = true;
+                }
+              }
+            } catch (_) {}
+          }
+        }
+
+        // 3. Merge cloud vs local per slot by latest timestamp
+        for (let i = 0; i < MAX_CHAR_SLOTS; i++) {
+          const cObj = cloudSlots[i], lObj = localSlots[i];
+          if (cObj && lObj) {
+            const cTs = Number(cObj.lastSavedAt) || 0, lTs = Number(lObj.lastSavedAt) || 0;
+            if (lTs > cTs && hasMeaningfulProgress(lObj)) { mergedSlotsData[i] = lObj; needsPush = true; }
+            else mergedSlotsData[i] = cObj;
+          } else if (cObj) {
+            mergedSlotsData[i] = cObj;
+          } else if (lObj) {
+            mergedSlotsData[i] = lObj;
+            if (hasMeaningfulProgress(lObj)) needsPush = true;
+          }
+        }
+
+        // 4. If still empty across all 4 slots, migrate legacy single-key UID or offline local save into Slot 0
+        if (!mergedSlotsData.some(Boolean)) {
+          const legUid = await readLatestLocalSave(`${STORAGE_KEY}_uid_${user.uid}`, `${WIN_SAVE_PREFIX}${user.uid}:`);
+          const legOff = await readLatestLocalSave(STORAGE_KEY, WIN_SAVE_PREFIX);
+          const legOffSlot0 = await readLatestLocalSave(`${STORAGE_KEY}_slot_0`, `${WIN_SAVE_PREFIX}s0:`);
+          const pick = [legUid, legOff, legOffSlot0]
+            .filter(x => x && x.obj && hasMeaningfulProgress(x.obj))
+            .sort((a, b) => (Number(b.obj.lastSavedAt) || 0) - (Number(a.obj.lastSavedAt) || 0))[0];
+          if (pick) {
+            mergedSlotsData[0] = pick.obj;
+            migratedLegacy = true;
+            needsPush = true;
+          } else {
+            // Fresh account: pre-create Slot 0 so player can enter immediately or delete/create freely
+            const fresh = normalizeSaveObject(null);
+            fresh.char.name = pickRandomCharName(false);
+            fresh.createdAt = fresh.lastSavedAt = Date.now();
+            mergedSlotsData[0] = fresh;
+            needsPush = true;
+          }
+        }
+
+        // 5. Build roster metadata
+        for (let i = 0; i < MAX_CHAR_SLOTS; i++) {
+          if (mergedSlotsData[i]) {
+            mergedSlotsData[i].resetEpoch = SAVE_EPOCH;
+            if (!mergedSlotsData[i].lastSavedAt) mergedSlotsData[i].lastSavedAt = Date.now();
+            if (!mergedSlotsData[i].char.name) mergedSlotsData[i].char.name = getCharDisplayName(mergedSlotsData[i].char, i);
+            mergedRoster.slots[i] = buildSlotMeta(i, mergedSlotsData[i], true);
+            writeSlotLocal(i, mergedSlotsData[i], user.uid);
+          }
+        }
+        const prefA = (cloudValid && Number.isInteger(rootData.activeSlot)) ? rootData.activeSlot : (localRoster ? localRoster.activeSlot : 0);
+        mergedRoster.activeSlot = (prefA >= 0 && prefA < MAX_CHAR_SLOTS && mergedRoster.slots[prefA]) ? prefA : mergedRoster.slots.findIndex(Boolean);
       }
-      saveData = adopted;
+
+      if (fbPullForceWiped) {
+        const fresh = normalizeSaveObject(null);
+        fresh.char.name = pickRandomCharName(false);
+        fresh.createdAt = fresh.lastSavedAt = Date.now();
+        mergedSlotsData[0] = fresh;
+        mergedRoster.slots[0] = buildSlotMeta(0, fresh, true);
+        mergedRoster.activeSlot = 0;
+        writeSlotLocal(0, fresh, user.uid);
+      }
+
+      charRoster = mergedRoster;
+      activeSlotIdx = mergedRoster.activeSlot;
+      selectedSlotIdx = activeSlotIdx >= 0 ? activeSlotIdx : 0;
+      saveData = (activeSlotIdx >= 0 && mergedSlotsData[activeSlotIdx]) ? mergedSlotsData[activeSlotIdx] : normalizeSaveObject(null);
       saveData.resetEpoch = SAVE_EPOCH;
-      const retroMounts = syncMilestoneMounts(true);
-      if (!saveData.lastSavedAt) saveData.lastSavedAt = Date.now();
-      // Persist to per-UID local cache and ensure cloud has latest (also overwrites pre-1.0 wiped saves!)
-      writeLocalCacheOnly();
-      if (!cloudObj || migratedLegacy || saveEpochWipedNotice || fbLastPullHadDupTreasures || retroMounts.length > 0 || (Number(saveData.lastSavedAt) || 0) > (Number(cloudObj.lastSavedAt) || 0)) {
-        await fbPushCloudSave();
+      const retroMounts = (activeSlotIdx >= 0) ? syncMilestoneMounts(true) : [];
+      if (retroMounts.length > 0 && activeSlotIdx >= 0) {
+        charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
+        writeSlotLocal(activeSlotIdx, saveData, user.uid);
+        needsPush = true;
+      }
+      saveRosterLocal(user.uid);
+      if (needsPush || !rootData || saveEpochWipedNotice || fbLastPullHadDupTreasures) {
+        await fbPushCloudSave(activeSlotIdx, saveData);
       } else {
         fbCloudDocConfirmed = true;
         fbLastCloudAt = Date.now(); fbSyncState = 'synced';
@@ -6379,20 +6946,22 @@
       refreshTitleSummary();
       updateAccountSyncUI();
       closeAuthGate();
+      openCharSelectOverlay();
       if (saveEpochWipedNotice) {
         saveEpochWipedNotice = false;
         showZoneToast('🎉 歡迎來到《凡人修仙傳：倖存者》正式版 1.0！', '全服舊版紀錄已統一重置，祝道友重登仙道高峰！');
       } else if (migratedLegacy) {
-        showZoneToast('☁️ 已將本機進度綁定至 Google 帳號！', `永久 Lv.${saveData.char.level} 已同步上傳雲端`);
+        showZoneToast('☁️ 已將本機進度綁定至 1 號角色格！', `永久 Lv.${saveData.char.level} 已同步上傳雲端`);
       }
     } catch (e) {
-      const localFound = await readLatestLocalSave();
+      const localFound = await readLatestSlotLocal(Math.max(0, activeSlotIdx));
       if (localFound && localFound.obj) saveData = localFound.obj;
       fbSyncState = 'error';
       fbSyncError = (e && e.code === 'permission-denied') ? 'Firestore 安全規則權限被拒' : ((e && e.message) || '雲端讀取異常');
       refreshTitleSummary();
       updateAccountSyncUI();
       closeAuthGate();
+      openCharSelectOverlay();
       showZoneToast('⚠️ 雲端讀取失敗，暫用本機快取', fbSyncError);
     }
   }
@@ -6442,36 +7011,65 @@
       }
     }
     try { if (fbAuth) await fbAuth.signOut(); } catch (_) {}
-    fbUser = null; fbSyncState = 'local'; fbLastCloudAt = 0; fbDirty = false;
+    fbUser = null; fbSyncState = 'local'; fbLastCloudAt = 0; fbDirty = false; fbSlotsRuleDenied = false;
     closeAllModals();
-    scene = 'title'; state = null; activeModal = null;
-    ['hudLayer','endOverlay','levelUpOverlay','breakthroughOverlay'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    scene = 'title'; state = null; activeModal = saveLockedByRemoteEpoch ? 'forceReload' : null;
+    ['hudLayer','endOverlay','levelUpOverlay','breakthroughOverlay','charSelectOverlay','charActionOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     document.getElementById('titleOverlay').classList.remove('hidden');
-    saveData = normalizeSaveObject(null);
+    charRoster = createEmptyRoster();
+    activeSlotIdx = 0; selectedSlotIdx = 0;
+    saveData = bootstrapLocalRosterSync();
     refreshTitleSummary();
     updateAccountSyncUI();
     openAuthGate();
     setAuthGateStatus('✅ 已安全登出並同步雲端存檔，請選擇下一個 Google 帳號登入。', 'ok');
   }
 
-  let saveData = loadSave();
+  let saveData = null;
   let lastSaveResult = { ok: false, lsOk: false, winOk: false, idbOk: false };
+  function bootstrapLocalRosterSync() {
+    const existing = loadRosterLocalSync();
+    if (existing) {
+      charRoster = existing;
+      activeSlotIdx = existing.activeSlot;
+      selectedSlotIdx = activeSlotIdx >= 0 ? activeSlotIdx : 0;
+      return activeSlotIdx >= 0 ? loadSlotLocalSync(activeSlotIdx) : normalizeSaveObject(null);
+    }
+    // Auto-migrate legacy single-slot local save into Slot 0 (zero data loss!)
+    charRoster = createEmptyRoster();
+    const baseKey = getAccountBaseKey();
+    const leg = loadSaveSync(baseKey, WIN_SAVE_PREFIX);
+    let hasLegacyRaw = false;
+    try { hasLegacyRaw = !!localStorage.getItem(baseKey); } catch (_) {}
+    if (!hasLegacyRaw) { try { hasLegacyRaw = typeof window.name === 'string' && window.name.startsWith(WIN_SAVE_PREFIX) && !window.name.startsWith(`${WIN_SAVE_PREFIX}s`); } catch (_) {} }
+    if (hasLegacyRaw || hasMeaningfulProgress(leg)) {
+      if (!leg.char.name) leg.char.name = '韓立';
+      if (!leg.createdAt) leg.createdAt = leg.lastSavedAt || Date.now();
+      activeSlotIdx = 0; selectedSlotIdx = 0; charRoster.activeSlot = 0;
+      charRoster.slots[0] = buildSlotMeta(0, leg, false);
+      writeSlotLocal(0, leg);
+      saveRosterLocal();
+      return leg;
+    }
+    // Fresh offline player: initialize Slot 0 ready to play (can delete/create up to 4 slots freely!)
+    const fresh = normalizeSaveObject(null);
+    fresh.char.name = '韓立';
+    fresh.createdAt = fresh.lastSavedAt = Date.now();
+    activeSlotIdx = 0; selectedSlotIdx = 0; charRoster.activeSlot = 0;
+    charRoster.slots[0] = buildSlotMeta(0, fresh, false);
+    return fresh;
+  }
+  saveData = bootstrapLocalRosterSync();
   function writeLocalCacheOnly() {
+    if (activeSlotIdx < 0 || !saveData) return { ok: false, lsOk: false, winOk: false, idbOk: false };
     if (!saveData.lastSavedAt) saveData.lastSavedAt = Date.now();
-    const jsonStr = serializeSaveData(saveData);
-    const sk = getActiveStorageKey(), wp = getActiveWinPrefix();
-    let lsOk = false, winOk = false;
-    try {
-      localStorage.setItem(sk, jsonStr);
-      lsOk = localStorage.getItem(sk) === jsonStr;
-    } catch (_) {}
-    try {
-      window.name = wp + jsonStr;
-      winOk = window.name.startsWith(wp);
-    } catch (_) {}
-    lastSaveResult = { ok: lsOk || winOk, lsOk, winOk, idbOk: false };
-    idbWriteSave(jsonStr, 400, sk).then(ok => { lastSaveResult.idbOk = ok; if (ok) lastSaveResult.ok = true; });
-    return lastSaveResult;
+    const res = writeSlotLocal(activeSlotIdx, saveData);
+    if (charRoster.slots[activeSlotIdx]) {
+      charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, runtimeReady);
+      charRoster.activeSlot = activeSlotIdx;
+      saveRosterLocal();
+    }
+    return res;
   }
   // If local cache contained legacy duplicate treasures or earned retroactive milestone mounts, persist cleanly!
   try {
@@ -6480,7 +7078,8 @@
     if ((_rawBoot && hasDuplicateTreasuresInRaw(JSON.parse(_rawBoot))) || _retroBoot.length > 0) writeLocalCacheOnly();
   } catch (_) {}
   function writeSave(immediateCloud = false) {
-    if (saveLockedByRemoteEpoch) return { ok: false, lsOk: false, winOk: false, idbOk: false };
+    if (saveLockedByRemoteEpoch || activeSlotIdx < 0 || !charRoster.slots[activeSlotIdx]) return { ok: false, lsOk: false, winOk: false, idbOk: false };
+    rosterMutatedByUser = true;
     saveData.lastSavedAt = Date.now();
     const res = writeLocalCacheOnly();
     if (fbUser && fbDb) {
@@ -6495,21 +7094,29 @@
     }
     return res;
   }
-  // Async IndexedDB hydrate on startup (only for offline mode before Google login)
+  // Async IndexedDB hydrate on startup (only for offline mode when localStorage had no roster & user hasn't mutated slots yet)
   if (!isMandatoryGoogleMode()) {
-    idbReadSave().then(raw => {
-      if (!raw || fbUser) return;
-      try {
-        const parsed = JSON.parse(raw);
-        if (!isSaveEpochCurrent(parsed)) { saveEpochWipedNotice = true; writeLocalCacheOnly(); return; }
-        const idbObj = normalizeSaveObject(parsed);
-        if ((Number(idbObj.lastSavedAt) || 0) > (Number(saveData.lastSavedAt) || 0)) {
-          saveData = idbObj;
-          if (syncMilestoneMounts(true).length > 0) writeLocalCacheOnly();
-          refreshTitleSummary();
-          if (scene === 'town' || scene === 'combat') { renderHudAvatar(); updateHud(1); }
-        }
-      } catch (_) {}
+    const _hadSyncRoster = !!loadRosterLocalSync();
+    readRosterLocalAsync().then(async (idbR) => {
+      if (fbUser || rosterMutatedByUser || _hadSyncRoster) return;
+      if (idbR && idbR.activeSlot >= 0) {
+        const idbRaw = await idbReadSave(400, getSlotStorageKey(idbR.activeSlot));
+        if (fbUser || rosterMutatedByUser || !idbRaw) return;
+        try {
+          const parsed = JSON.parse(idbRaw);
+          if (!isSaveEpochCurrent(parsed)) return;
+          const idbObj = normalizeSaveObject(parsed);
+          if ((Number(idbObj.lastSavedAt) || 0) > (Number(saveData.lastSavedAt) || 0)) {
+            charRoster = idbR;
+            activeSlotIdx = idbR.activeSlot;
+            selectedSlotIdx = activeSlotIdx;
+            saveData = idbObj;
+            if (syncMilestoneMounts(true).length > 0) writeLocalCacheOnly();
+            refreshTitleSummary();
+            if (scene === 'town' || scene === 'combat') { renderHudAvatar(); updateHud(1); }
+          }
+        } catch (_) {}
+      }
     });
   }
   function encodeSaveCode(obj) {
@@ -10524,7 +11131,7 @@
     const uHp    = 1 + getAlchLv('hp') * 0.06;
     const uAtk   = 1 + getAlchLv('atk') * 0.07;
     const uHaste = getAlchLv('haste') * 0.015;
-    const uExp   = 1 + getAlchLv('exp') * 0.10;
+    const alchExp = getAlchLv('exp') * 0.10;
     const uStone = 1 + getAlchLv('stone') * 0.15;
     const uLoot  = 1 + getAlchLv('loot') * 0.07;
 
@@ -10740,7 +11347,8 @@
     p.aoeMult = Math.min(2.35, 1 + gSum.aoePct + pSum.aoePct + set2Aoe + tm.aoePct + tQ * 0.04 + (p.sectId === 'blade' ? 0.22 : p.sectId === 'artifact' ? 0.20 : 0) + (p.specId === 'bl_crit' || p.specId === 'ta_array' ? 0.35 : (p.specId === 'gh_toxic' ? 0.22 : 0)));
     p.dmgReduce = Math.min(0.42, pSum.dmgReduce * 0.75 + gSum.dmgReduce + tm.dmgReduce * 0.8 + tBo * 0.01 + (p.specId === 'bl_vamp' ? 0.10 : 0));
     p.pickupRadius = Math.round(96 * (1 + pSum.pickup + (tm.pickupPct || 0)));
-    p.expMult = uExp * (1 + gSum.expPct + pSum.expPct + tm.expPct) * (eb && eb.mistTimer > 0 ? 1.50 : 1.0);
+    const EXP_MULT_CAP = 5.0; // 修為經驗常駐倍率上限 500%（血霧事件 ×1.50 另計）
+    p.expMult = Math.min(EXP_MULT_CAP, 1 + alchExp + gSum.expPct + pSum.expPct + tm.expPct) * (eb && eb.mistTimer > 0 ? 1.50 : 1.0);
     p.runExpMult = 1 + pSum.expPct * 0.6;
     p.stoneMult = uStone * (1 + gSum.stonePct + pSum.stonePct + tm.stonePct + aL * 0.01) * (1 + (eb ? (eb.altarStonePct || 0) : 0)) * (eb && eb.mistTimer > 0 ? 1.50 : 1.0);
     p.lootMult = uLoot * (1 + gSum.dropPct + pSum.dropPct + (tm.dropPct || 0) + aL * 0.01 + tL * 0.03) * (1 + (eb ? (eb.altarLootPct || 0) : 0));
@@ -10760,6 +11368,7 @@
     const p = {
       x: 0, y: 0, vx: 0, vy: 0, dir: 1, walkPhase: 0,
       // Permanent Cultivation Level (Realms & Spirit Root Stat Points — saved permanently)
+      name: sanitizeCharName(ch.name),
       level: ch.level, exp: ch.exp, expToNext: getExpToNext(ch.level, ch.realmTier || 0), paragon: ch.paragon || 0,
       realmTier: ch.realmTier || 0, queuedTier: ch.realmTier || 0,
       sectId: ch.sectId, specId: ch.specId,
@@ -10839,7 +11448,8 @@
     const p = state.player;
     // Save ONLY permanent cultivation fields (in-stage runLevel & drafted skills stay ephemeral per run!)
     saveData.char = {
-      level: p.level, exp: Math.floor(p.exp), expToNext: getExpToNext(p.level, p.realmTier || 0), paragon: p.paragon || 0,
+      name: sanitizeCharName(p.name || (saveData && saveData.char && saveData.char.name) || ''),
+      level: p.level, exp: isRealmLevelLocked(p) ? 0 : Math.floor(p.exp), expToNext: getExpToNext(p.level, p.realmTier || 0), paragon: p.paragon || 0,
       realmTier: p.realmTier, sectId: p.sectId, specId: p.specId,
       attrs: { ...p.attrs },
       bonusHp: p.bonusHp || 0, bonusAtk: p.bonusAtk || 0, bonusCrit: p.bonusCrit || 0,
@@ -12873,8 +13483,52 @@
   // =========================================================================
   // 13. SPAWNING, LEVELING, BREAKTHROUGHS (10 / 30 / 60 / 100) & SKILL CARDS
   // =========================================================================
-  const BOSS_ENRAGE_TIME = 180;     // 首領登場後 3 分鐘（180 秒）未擊殺強制狂暴
-  const BOSS_ENRAGE_WARN_SEC = 30;  // 狂暴前 30 秒顯示警告與倒數
+  const BOSS_ENRAGE_TIME = 180;     // 首領登場後 3 分鐘（180 秒）進入第一階段暴走
+  const BOSS_ENRAGE_WARN_SEC = 30;  // 每個暴走階段前 30 秒顯示警告與倒數
+  // 首領三階段分階暴走（依《凡人修仙傳》修仙意象命名：3分 30% / 4分 70% / 5分 100%）
+  const BOSS_ENRAGE_STAGES = [
+    {
+      stage: 1, time: 180, pct: 30, name: '煞氣翻湧', short: '煞湧', icon: '🔥',
+      color: '#fb923c', border: '#f97316', bg: 'rgba(124,45,18,0.92)',
+      dmgMult: 1.30, atkMult: 1.30, spdMult: 1.85, walkFloor: 1.02, dashAvgFloor: 0, dashBoost: 1.18,
+      cc: { stun: 0.48, freeze: 0.68, slow: 0.80 }, blinkDist: 0, blinkCd: 0, extraPatterns: false,
+    },
+    {
+      stage: 2, time: 240, pct: 70, name: '魔血焚元', short: '焚元', icon: '🩸',
+      color: '#f43f5e', border: '#ef4444', bg: 'rgba(136,19,55,0.94)',
+      dmgMult: 1.70, atkMult: 1.70, spdMult: 3.10, walkFloor: 1.25, dashAvgFloor: 0.96, dashBoost: 1.42,
+      cc: { stun: 0.75, freeze: 0.85, slow: 0.92 }, blinkDist: 400, blinkCd: 6.0, extraPatterns: true,
+    },
+    {
+      stage: 3, time: 300, pct: 100, name: '天魔噬魂', short: '噬魂', icon: '☠️',
+      color: '#e879f9', border: '#d946ef', bg: 'rgba(88,28,135,0.95)',
+      dmgMult: 2.00, atkMult: 2.00, spdMult: 4.50, walkFloor: 1.45, dashAvgFloor: 1.12, dashBoost: 1.60,
+      cc: { stun: 1.0, freeze: 1.0, slow: 1.0 }, blinkDist: 360, blinkCd: 4.0, extraPatterns: true,
+    },
+  ];
+  function getBossEnrageCfg(e) {
+    if (!e || !e.isBoss) return null;
+    const st = e.enrageStage || 0;
+    return st >= 1 ? (BOSS_ENRAGE_STAGES[Math.min(BOSS_ENRAGE_STAGES.length, st) - 1] || null) : null;
+  }
+  function getBossEnrageNextInfo(e) {
+    if (!e || !e.isBoss) return null;
+    const st = e.enrageStage || 0;
+    if (st >= BOSS_ENRAGE_STAGES.length) return null;
+    const next = BOSS_ENRAGE_STAGES[st];
+    const rem = Math.max(0, next.time - (e.enrageElapsed || 0));
+    return { next, rem };
+  }
+  function getBossEnrageDashSpeed(e, p, effSm = 1.0) {
+    const baseDs = (e.spd || 75) * (e.dashSpdMult || (e.isBoss ? 3.2 : 2.3));
+    const cfg = getBossEnrageCfg(e);
+    if (!cfg) return baseDs * Math.max(0.5, effSm);
+    const walk = (p && (p.lastEffSpd || p.speed)) || 200;
+    const dashAvg = getPlayerDashAvgSpeed(p);
+    if (cfg.stage >= 3) return Math.max(baseDs * cfg.dashBoost, dashAvg * 1.65, walk * 2.1);
+    if (cfg.stage === 2) return Math.max(baseDs * cfg.dashBoost, dashAvg * 1.25, walk * 1.65);
+    return Math.max(baseDs * cfg.dashBoost, walk * 1.30) * Math.max(0.75, effSm);
+  }
   function getPlayerDashAvgSpeed(p) {
     const walk = (p && (p.lastEffSpd || p.speed)) || 200;
     const cd = Math.max(0.45, (p && p.dashMaxCd) || 2.5);
@@ -13084,11 +13738,7 @@
       dmg = Math.max(1, Math.round(dmg * XUTIAN_DIFF_MULT * conDmg));
     }
     // Permanent EXP scaled for kill density; 魔劫 & 修羅 anchor to endgame EXP/Stones regardless of stage 1..20!
-    const permScale = (diff === 'mojie' || diff === 'shura') ? 0.14 : (stg.id <= 2 ? 0.30 : stg.id <= 5 ? 0.20 : 0.14);
-    const effMobExp = diff === 'shura' ? Math.round((7800 + sIdx * 360) * dCfg.expMult)
-      : diff === 'mojie' ? Math.round((4800 + sIdx * 210) * dCfg.expMult)
-      : stg.mobExp;
-    const basePermExp = Math.max(2, Math.round(effMobExp * permScale));
+    const basePermExp = getStageBasePermExp(stg, diff);
     const miniExp = Math.round(basePermExp * 14);
     const exp = isBoss ? Math.round(basePermExp * 36) : isNemesis ? Math.round(miniExp * 2.2) : isMini ? miniExp : basePermExp;
     const runExpScale = isEnd ? 2.20 : (isTr ? 1.95 : diff === 'shura' ? 1.55 : diff === 'mojie' ? 1.35 : 1.0);
@@ -13140,7 +13790,7 @@
       color: isBoss ? stg.bossCol : isNemesis ? nem.color : mDef.color,
       r: isBoss ? 38 : isNemesis ? 30 : isMini ? 26 : mDef.r,
       x: p.x + Math.cos(ang) * dist, y: p.y + Math.sin(ang) * dist, vx: 0, vy: 0, kbVx: 0, kbVy: 0,
-      hp, maxHp: hp, def: traitDef, dmg, exp, runExp, stones,
+      hp, maxHp: hp, def: traitDef, dmg, baseDmg: dmg, exp, runExp, stones,
       ranged: isRangedEnemy,
       projCfg,
       mobSkill, hazardElement,
@@ -13154,7 +13804,7 @@
           : isMini
             ? Math.round(mDef.spd * 1.08 * realmSpdMult)
             : Math.round(mDef.spd * (0.94 + Math.random() * 0.12) * realmSpdMult),
-      isBoss, isMiniBoss: isMini, isNemesis, enraged: false, enrageTimer: isBoss ? BOSS_ENRAGE_TIME : 0, enrageWarned: false, rageBlinkCd: 2.0, bossPattern: 0, miniVolley: 0, castGlow: 0,
+      isBoss, isMiniBoss: isMini, isNemesis, enraged: false, enrageStage: 0, enrageElapsed: 0, enrageWarnedStage: 0, enrageTimer: isBoss ? BOSS_ENRAGE_TIME : 0, rageBlinkCd: 2.0, bossPattern: 0, miniVolley: 0, castGlow: 0,
       affixes: isXt ? (effAffixCnt > 0 ? rollMojieAffixes(effAffixCnt) : []) : (((isBoss || isMini) && effAffixCnt > 0) ? rollMojieAffixes(effAffixCnt) : []),
       affixThunderCd: 3.0, affixFireCd: 1.4, affixVortexCd: 4.5, affixVortexPull: 0,
       seed: Math.random() * 99, hitFlash: 0, stunTimer: 0, freezeTimer: 0, slowTimer: 0, sunderTimer: 0,
@@ -13165,63 +13815,66 @@
     return enemy;
   }
 
-  // Permanent Cultivation EXP: governs Permanent Level (1..100, up to 150 in 化神期), Spirit Root Stat Points & Realm Breakthroughs!
+  function queueBreakthroughIfReady(p, showMissingToast = false) {
+    if (!state || !p) return false;
+    const effT = Math.max(p.realmTier || 0, p.queuedTier || 0);
+    if (effT >= MAX_REALM_TIER) return false;
+    const nxtT = effT + 1;
+    const needLv = REALM_THRESHOLDS[nxtT];
+    if (!needLv || (p.level || 1) < needLv) return false;
+    const req = getBreakthroughReqStatus(nxtT, p);
+    if (req.ok) {
+      p.queuedTier = nxtT;
+      if (!state.pendingRealms.includes(nxtT)) state.pendingRealms.push(nxtT);
+      return true;
+    }
+    if (showMissingToast) {
+      const src = nxtT === 5 ? '「秘境 → 🔥 魔劫」首通第 10 關與第 20 關' : `「秘境 → 🏯 破境副本」通關${nxtT === 3 ? '三大築基' : '兩大結丹'}副本`;
+      showZoneToast(`🔒 已達${REALMS[effT].short}上限 Lv.${needLv}（待破境）`, `尚缺${REALMS[nxtT].short}信物 (${req.ownedTokens.length}/${req.reqTokens.length})，等級已鎖定，請至${src}集齊信物！`);
+    }
+    return false;
+  }
+
+  // Permanent Cultivation EXP: strictly locked at each realm cap until breakthrough (no level spillover or paragon); only 化神 Lv.200 gains paragon!
   function gainPermExp(val) {
     if (!state || val <= 0) return;
     const p = state.player;
+    if (isRealmLevelLocked(p)) {
+      p.exp = 0;
+      if (queueBreakthroughIfReady(p, false) && !state.stageCleared) processPendingModals();
+      return;
+    }
     p.exp += val * p.expMult;
     let leveled = false, pts = 0, hitTen = 0, paragonUp = false;
     while (p.exp >= p.expToNext) {
-      p.exp -= p.expToNext;
       const curMaxLv = getMaxLevelForChar(p);
       if (p.level < curMaxLv) {
+        p.exp -= p.expToNext;
         p.level++; p.expToNext = getExpToNext(p.level, p.realmTier || 0);
         p.beamTimer = 1.1; leveled = true; pts += getLevelStatGain(p.level);
         if (p.level % 10 === 0) hitTen = p.level;
         recalcStats(); healPlayer(Math.round(p.maxHp * 0.16), false); sfx.loot(false);
-
-        const effT = Math.max(p.realmTier, p.queuedTier);
-        if (effT === 0 && p.level >= REALM_THRESHOLDS[1]) { p.queuedTier = 1; state.pendingRealms.push(1); }
-        else if (effT === 1 && p.level >= REALM_THRESHOLDS[2]) { p.queuedTier = 2; state.pendingRealms.push(2); }
-        else if (effT === 2 && p.level >= REALM_THRESHOLDS[3]) {
-          const req3 = getBreakthroughReqStatus(3, p);
-          if (req3.ok) { p.queuedTier = 3; state.pendingRealms.push(3); }
-          else if (p.level === REALM_THRESHOLDS[3]) {
-            showZoneToast(`⚠️ 修為已達 Lv.60！尚缺結丹破境信物 (${req3.ownedTokens.length}/${req3.reqTokens.length})`, '請至「秘境 → 🏯 破境副本」通關三大築基副本集齊信物！');
-          }
-        }
-        else if (effT === 3 && p.level >= REALM_THRESHOLDS[4]) {
-          const req4 = getBreakthroughReqStatus(4, p);
-          if (req4.ok) { p.queuedTier = 4; state.pendingRealms.push(4); }
-          else if (p.level === REALM_THRESHOLDS[4]) {
-            showZoneToast(`⚠️ 修為已達 Lv.100！尚缺元嬰破境信物 (${req4.ownedTokens.length}/${req4.reqTokens.length})`, '請至「秘境 → 🏯 破境副本」通關兩大結丹副本集齊信物！');
-          }
-        }
-        else if (effT === 4 && p.level >= REALM_THRESHOLDS[5]) {
-          const req5 = getBreakthroughReqStatus(5, p);
-          if (req5.ok) { p.queuedTier = 5; state.pendingRealms.push(5); }
-          else if (p.level === REALM_THRESHOLDS[5]) {
-            showZoneToast(`⚠️ 修為已達 Lv.150！尚缺化神破境信物 (${req5.ownedTokens.length}/${req5.reqTokens.length})`, '請至「秘境 → 🔥 魔劫」首通第 10 關與第 20 關集齊兩枚化神信物！');
-          }
-        }
-      } else {
-        // 境界滿等永久悟道：每滿一條永久 +1 靈根點！
+        queueBreakthroughIfReady(p, p.level === curMaxLv);
+        if (isRealmLevelLocked(p)) { p.exp = 0; break; }
+      } else if ((p.realmTier || 0) >= MAX_REALM_TIER) {
+        // 僅化神 Lv.200 圓滿開放永久悟道：每滿一條永久 +1 靈根點！
+        p.exp -= p.expToNext;
         p.paragon = (p.paragon || 0) + 1;
-        p.expToNext = getExpToNext(curMaxLv, p.realmTier || 0);
+        p.expToNext = getExpToNext(MAX_LEVEL, MAX_REALM_TIER);
         p.beamTimer = 1.1; leveled = true; paragonUp = true; pts += 1;
         recalcStats(); healPlayer(Math.round(p.maxHp * 0.20), false); sfx.loot(true);
-        const effT = Math.max(p.realmTier, p.queuedTier);
-        if (effT === 4) {
-          const req5 = getBreakthroughReqStatus(5, p);
-          if (req5.ok) { p.queuedTier = 5; state.pendingRealms.push(5); }
-        }
+      } else {
+        p.exp = 0;
+        queueBreakthroughIfReady(p, false);
+        break;
       }
     }
     if (leveled) {
       state.lastPts = pts;
       if (paragonUp && hitTen === 0) addFloatText(p.x, p.y - 46, `👑 境界悟道 +${p.paragon}！永久 +${pts} 靈根點`, '#e879f9', 15, true);
       else addFloatText(p.x, p.y - 46, hitTen ? `🎉 永久境界 Lv.${hitTen}！+${pts} 靈根點` : `✨ 永久境界 Lv.${p.level} (+${pts} 靈根點)`, '#5eead4', hitTen ? 16 : 13, true);
-      syncPlayerToSave(); processPendingModals();
+      syncPlayerToSave();
+      if (!state.stageCleared || state.pendingRealms.length === 0) processPendingModals();
     }
   }
 
@@ -13877,6 +14530,8 @@
     }
     p.realmTier = Math.max(p.realmTier || 0, tier);
     if (inCombat) p.queuedTier = Math.max(p.queuedTier || 0, tier);
+    p.expToNext = getExpToNext(p.level, p.realmTier);
+    if (isRealmLevelLocked(p) || (p.exp || 0) >= p.expToNext) p.exp = 0;
     if (sectId) p.sectId = sectId;
     if (specId) p.specId = specId;
 
@@ -13932,6 +14587,7 @@
     } else {
       saveData.char.realmTier = p.realmTier;
       saveData.char.expToNext = getExpToNext(saveData.char.level, p.realmTier);
+      saveData.char.exp = isRealmLevelLocked(saveData.char) ? 0 : Math.min(Math.max(0, Math.floor(saveData.char.exp || 0)), Math.max(0, saveData.char.expToNext - 1));
       if (sectId) saveData.char.sectId = sectId;
       if (specId) saveData.char.specId = specId;
       syncMilestoneMounts(false);
@@ -14179,10 +14835,14 @@
               if (oe.hp <= 0) killEnemy(oe, false);
             }
           }
-          const expGain = Math.max(25, Math.round(stg.mobExp * 10));
+          const evEnd = state.isEndless ? getEndlessTierInfo(state.wave) : null;
+          const evDiff = state.isEndless ? evEnd.diff : (state.isTrial ? 'normal' : (state.difficulty || 'normal'));
+          const expGain = Math.max(25, Math.round(getStageBasePermExp(stg, evDiff) * 20));
+          const lockedBefore = isRealmLevelLocked(p);
           gainPermExp(expGain);
           healPlayer(Math.round(p.maxHp * 0.25), false);
-          showZoneToast('⚡ 四象封鎖陣瓦解！', `全場雷震重創敵群，獲得 +${expGain.toLocaleString()} 永久修為並回血 25%！`);
+          const expShown = Math.round(expGain * p.expMult).toLocaleString();
+          showZoneToast('⚡ 四象封鎖陣瓦解！', lockedBefore ? '全場雷震重創敵群並回血 25%（修為已達境界瓶頸，待破境）！' : `全場雷震重創敵群，獲得 +${expShown} 永久修為並回血 25%！`);
         }
       }
     } else if (e.eventRole === 'bounty') {
@@ -14561,14 +15221,15 @@
       let evx = e.vx || 0, evy = e.vy || 0;
       const isLunging = (e.windupTimer > 0 || e.dashTimer > 0);
       if (e.dashTimer > 0) {
-        const baseDs = e.spd * (e.dashSpdMult || 2.3);
-        const ds = (e.isBoss && e.enraged) ? Math.max(baseDs * 1.6, getPlayerDashAvgSpeed(p) * 1.65, (p.lastEffSpd || p.speed || 200) * 2.1) : baseDs;
+        const ds = getBossEnrageDashSpeed(e, p, 1.0);
         evx = Math.cos(e.dashAng) * ds; evy = Math.sin(e.dashAng) * ds;
       } else if (e.windupTimer > 0) {
         evx = 0; evy = 0;
       } else if (Math.hypot(evx, evy) < 1 && ((e.stunTimer || 0) <= 0 || e.isBoss)) {
-        const est = (e.isBoss && e.enraged)
-          ? Math.max((e.spd || 75) * 4.5, (p.lastEffSpd || p.speed || 200) * 1.45, getPlayerDashAvgSpeed(p) * 1.12)
+        const eCfg = getBossEnrageCfg(e);
+        const pWalk = (p.lastEffSpd || p.speed || 200);
+        const est = eCfg
+          ? Math.max((e.spd || 75) * eCfg.spdMult, pWalk * eCfg.walkFloor, eCfg.dashAvgFloor > 0 ? getPlayerDashAvgSpeed(p) * eCfg.dashAvgFloor : 0)
           : (e.spd || 75);
         evx = (dx / d) * est; evy = (dy / d) * est;
       }
@@ -15173,8 +15834,7 @@
           state.waveTimer = state.waveDuration;
           const etInfo = getEndlessTierInfo(state.wave);
           if (state.kills > 0) {
-            const expMultEnd = etInfo.diff === 'shura' ? 2.4 : etInfo.diff === 'mojie' ? 1.7 : 1.0;
-            gainPermExp(Math.max(2, Math.round(state.stage.mobExp * 0.50 * expMultEnd)));
+            gainPermExp(Math.max(5, Math.round(getStageBasePermExp(state.stage, etInfo.diff) * 3)));
           }
           if (state.wave % 5 === 0) {
             const b = spawnEnemy('boss'); sfx.boom(); state.shake = 10;
@@ -15188,7 +15848,7 @@
             showZoneToast(`⚜️ 無盡第 ${state.wave} 層（${etInfo.short}）・鎮塔護法【${mb.name}】現身！`, `當前映照：${state.stage.name}${etInfo.affixCnt > 0 ? ` · ${etInfo.affixCnt} 詞綴` : ''}`);
           } else if (state.wave === 25 || state.wave === 45 || state.wave === 65) {
             sfx.breakthrough(); state.shake = 8;
-            showZoneToast(`⚡ 踏入無盡新域・第 ${state.wave} 層【${etInfo.label}】！`, state.wave === 25 ? '強化魔劫 · 1～2詞綴＋破甲提速，39層起魔劫煞壓！' : state.wave === 45 ? '強化修羅 · 2～3詞綴＋半血極速狂暴＋修羅煞壓（治療/護盾 -12%~-20%）！' : '靈界極限啟動！三詞綴＋高坡度強化＋破甲加速＋靈界威壓（最高 -50%）！');
+            showZoneToast(`⚡ 踏入無盡新域・第 ${state.wave} 層【${etInfo.label}】！`, state.wave === 25 ? '強化魔劫 · 1～2詞綴＋破甲提速，39層起魔劫煞壓！' : state.wave === 45 ? '強化修羅 · 2～3詞綴＋半血觸發煞湧・分階暴走＋修羅煞壓（治療/護盾 -12%~-20%）！' : '靈界極限啟動！三詞綴＋高坡度強化＋破甲加速＋靈界威壓（最高 -50%）！');
           } else {
             const nextBossF = Math.ceil(state.wave / 5) * 5;
             showZoneToast(`🗼 無盡鎮魔塔・第 ${state.wave} 層 (${etInfo.short})`, `${state.stage.name} · 距鎮塔首領還有 ${nextBossF - state.wave} 層`);
@@ -15205,7 +15865,10 @@
         state.wave++;
         state.waveTimer = state.waveDuration;
         // Modest wave-clear permanent EXP bonus (only if actively slaying demons!)
-        if (state.kills > 0) gainPermExp(Math.max(2, Math.round(state.stage.mobExp * 0.45)));
+        if (state.kills > 0) {
+          const waveDiff = state.isTrial ? 'normal' : (state.difficulty || 'normal');
+          gainPermExp(Math.max(5, Math.round(getStageBasePermExp(state.stage, waveDiff) * 3)));
+        }
         if (miniWaves.includes(state.wave)) {
           const mb = spawnEnemy('mini'); sfx.boom(); state.shake = 6;
           showZoneToast(`⚜️ 第 ${state.wave} / ${maxW} 波・${state.isTrial ? '副本護法' : '秘境小王'}【${mb.name}】！`, '擊殺有機會爆出高階裝備與【🟢 仙門綠裝套裝】！');
@@ -15265,11 +15928,14 @@
     if (!state.stageCleared && state.enemies.length < 255) {
       state.spawnTimer -= dt;
       if (state.spawnTimer <= 0) {
-        const prog = Math.min(1, (state.wave - 1) / Math.max(1, maxW - 1));
-        const bossActive = state.isXutian ? state.xutianBossSpawned : (state.wave === maxW);
-        const earlySpace = (!state.isTrial && !state.isXutian && state.stage.id === 1) ? 1.45 : (!state.isTrial && !state.isXutian && state.stage.id === 2) ? 1.22 : 1.0;
+        const prog = state.isEndless
+          ? (0.15 + (((state.wave - 1) % 5) / 4) * 0.45)
+          : Math.min(1, (state.wave - 1) / Math.max(1, maxW - 1));
+        const bossActive = state.isXutian ? state.xutianBossSpawned : state.isEndless ? state.enemies.some(e => e.isBoss && !e.dead) : (state.wave === maxW);
+        const isNormalStory = (!state.isTrial && !state.isXutian && !state.isEndless && (state.difficulty || 'normal') === 'normal');
+        const earlySpace = (isNormalStory && state.stage.id === 1) ? 1.45 : (isNormalStory && state.stage.id === 2) ? 1.22 : 1.0;
         state.spawnTimer = bossActive ? 0.45 : Math.max(0.14, ((0.90 - prog * 0.50) * earlySpace) / 1.95);
-        const batch = bossActive ? 2 : (state.isXutian ? 3 : state.isTrial ? (state.wave <= 3 ? 3 : 4) : (state.stage.id === 1 ? (state.wave <= 10 ? 2 : 3) : (state.wave <= 4 ? 2 : state.wave <= 12 ? 3 : 4)));
+        const batch = bossActive ? 2 : (state.isXutian ? 3 : state.isTrial ? (state.wave <= 3 ? 3 : 4) : ((isNormalStory && state.stage.id === 1) ? (state.wave <= 10 ? 2 : 3) : (state.wave <= 4 ? 2 : state.wave <= 12 ? 3 : 4)));
         for (let i = 0; i < batch; i++) spawnEnemy(false);
       }
       if (!state.isXutian && state.wave >= 2 && state.wave < maxW) {
@@ -15551,9 +16217,9 @@
       if (e.orbImm) for (const k in e.orbImm) e.orbImm[k] -= dt;
       if (e.eventRole === 'chest' || e.eventRole === 'pillar') { e.vx = 0; e.vy = 0; e.kbVx = 0; e.kbVy = 0; continue; }
       const sm = e.stunTimer > 0 ? 0 : e.freezeTimer > 0 ? 0.25 : e.slowTimer > 0 ? 0.52 : 1;
-      const bossEnraged = !!(e.isBoss && e.enraged);
-      const effSm = bossEnraged
-        ? 1.0 // 狂暴霸體：完全免疫減速／冰凍／暈眩！
+      const bossRageCfg = getBossEnrageCfg(e);
+      const effSm = bossRageCfg
+        ? (e.stunTimer > 0 ? bossRageCfg.cc.stun : e.freezeTimer > 0 ? bossRageCfg.cc.freeze : e.slowTimer > 0 ? bossRageCfg.cc.slow : 1.0)
         : e.isBoss
           ? (e.stunTimer > 0 ? 0.35 : e.freezeTimer > 0 ? 0.55 : e.slowTimer > 0 ? 0.72 : 1.0)
           : sm;
@@ -15581,9 +16247,7 @@
       }
       if (e.dashTimer > 0) {
         e.dashTimer -= dt;
-        const ds = bossEnraged
-          ? Math.max(e.spd * (e.dashSpdMult || 3.2) * 1.6, getPlayerDashAvgSpeed(p) * 1.65, (p.lastEffSpd || p.speed || 200) * 2.1)
-          : (e.spd * (e.dashSpdMult || 2.3) * Math.max(0.5, effSm));
+        const ds = getBossEnrageDashSpeed(e, p, effSm);
         e.vx = Math.cos(e.dashAng) * ds; e.vy = Math.sin(e.dashAng) * ds;
         e.x += e.vx * dt; e.y += e.vy * dt;
         if (e.dashTimer <= 0 && e.isBoss) {
@@ -15598,22 +16262,25 @@
       // Ranged monsters pause/strafe slower when within shooting range so they fight like true ranged attackers!
       const rangedHold = (e.ranged && !e.isMiniBoss && d > 155 && d < ((e.projCfg && e.projCfg.range) || 390) * 0.85) ? 0.42 : 1.0;
       const bloodlustOn = !!(e.affixes && e.affixes.includes('bloodlust') && e.hp < e.maxHp * 0.50);
-      const rageSpd = (bossEnraged ? 4.5 : 1.0) * (bloodlustOn ? 1.25 : 1.0) * (e.bountyEnraged ? 1.25 : 1.0) * (state.eventBuffs && state.eventBuffs.mistTimer > 0 ? 1.15 : 1.0);
+      const rageSpd = (bossRageCfg ? bossRageCfg.spdMult : 1.0) * (bloodlustOn ? 1.25 : 1.0) * (e.bountyEnraged ? 1.25 : 1.0) * (state.eventBuffs && state.eventBuffs.mistTimer > 0 ? 1.15 : 1.0);
       let moveSpd = e.spd * effSm * rangedHold * rageSpd;
-      if (bossEnraged) {
+      if (bossRageCfg) {
         const pSpdNow = p.lastEffSpd || p.speed || 200;
         const pDashAvg = getPlayerDashAvgSpeed(p);
-        // 狂暴必追保底（完全免控）：計入玩家縮地衝刺後的實質均速 ×1.12（且至少步行 ×1.45），徹底杜絕風箏耗死
-        moveSpd = Math.max(moveSpd, pSpdNow * 1.45, pDashAvg * 1.12);
-        e.rageBlinkCd = Math.max(0, (e.rageBlinkCd || 0) - dt);
-        if (d > 360 && e.rageBlinkCd <= 0 && !state.stageCleared) {
-          e.rageBlinkCd = 4.0;
-          state.effects.push({ kind: 'pop', x: e.x, y: e.y, r: e.r * 1.8, color: '#ef4444', life: 0.30, maxLife: 0.30 });
-          const sideA = a + (Math.random() < 0.5 ? 1.25 : -1.25);
-          e.x = p.x + Math.cos(sideA) * 125; e.y = p.y + Math.sin(sideA) * 125;
-          state.effects.push({ kind: 'ring', x: e.x, y: e.y, r: 92, color: '#f43f5e', life: 0.32, maxLife: 0.32 });
-          state.zones.push({ kind: 'boss_telegraph', x: p.x, y: p.y, r: 74, dmg: Math.round(e.dmg * 1.10), life: 0.50, maxLife: 0.50, color: '#f43f5e', isMajor: true });
-          addFloatText(e.x, e.y - e.r - 20, '⚡ 狂暴閃襲！', '#fca5a5', 14, true);
+        // 分階段追擊保底（Stage 1 略快於步行、Stage 2 貼近縮地、Stage 3 天魔噬魂完全免控必追）
+        const floorSpd = Math.max(pSpdNow * bossRageCfg.walkFloor, bossRageCfg.dashAvgFloor > 0 ? pDashAvg * bossRageCfg.dashAvgFloor : 0);
+        moveSpd = Math.max(moveSpd, floorSpd * (bossRageCfg.stage >= 3 ? 1.0 : Math.max(0.70, effSm)));
+        if (bossRageCfg.blinkDist > 0) {
+          e.rageBlinkCd = Math.max(0, (e.rageBlinkCd || 0) - dt);
+          if (d > bossRageCfg.blinkDist && e.rageBlinkCd <= 0 && !state.stageCleared) {
+            e.rageBlinkCd = bossRageCfg.blinkCd;
+            state.effects.push({ kind: 'pop', x: e.x, y: e.y, r: e.r * 1.8, color: bossRageCfg.color, life: 0.30, maxLife: 0.30 });
+            const sideA = a + (Math.random() < 0.5 ? 1.25 : -1.25);
+            e.x = p.x + Math.cos(sideA) * 125; e.y = p.y + Math.sin(sideA) * 125;
+            state.effects.push({ kind: 'ring', x: e.x, y: e.y, r: 92, color: bossRageCfg.color, life: 0.32, maxLife: 0.32 });
+            state.zones.push({ kind: 'boss_telegraph', x: p.x, y: p.y, r: 74, dmg: Math.round(e.dmg * 1.10), life: 0.50, maxLife: 0.50, color: bossRageCfg.color, isMajor: true });
+            addFloatText(e.x, e.y - e.r - 20, `${bossRageCfg.icon} ${bossRageCfg.short}閃襲！`, bossRageCfg.color, 14, true);
+          }
         }
       }
       const chaseA = Math.atan2(p.y - e.y, p.x - e.x);
@@ -15622,7 +16289,7 @@
 
       // 魔劫／修羅 Boss & Mini-Boss 詞綴機關 (⚡雷霆 / 🔥業火 / 🌀吸靈; 🛡️堅壁與🩸嗜血於減傷/速生效)
       if (e.affixes && e.affixes.length && effSm > 0 && !state.stageCleared) {
-        const afTick = dt * ((e.isBoss && e.enraged) ? 2.0 : 1.0) * (bloodlustOn ? 1.25 : 1.0);
+        const afTick = dt * (bossRageCfg ? bossRageCfg.atkMult : 1.0) * (bloodlustOn ? 1.25 : 1.0);
         if (e.affixes.includes('thunder')) {
           e.affixThunderCd = (e.affixThunderCd || 4.0) - afTick;
           if (e.affixThunderCd <= 0 && d < 520) {
@@ -15789,28 +16456,46 @@
       }
 
       if (e.isBoss) {
-        const enrageThr = (state.difficulty === 'shura' || (state.isEndless && state.wave >= 45)) ? 0.50 : 0.25;
-        if (!e.enraged && !state.stageCleared) {
-          if (typeof e.enrageTimer === 'number') e.enrageTimer = Math.max(0, e.enrageTimer - dt);
-          if (!e.enrageWarned && typeof e.enrageTimer === 'number' && e.enrageTimer <= BOSS_ENRAGE_WARN_SEC && e.enrageTimer > 0) {
-            e.enrageWarned = true;
-            sfx.boom();
-            showZoneToast(`⏳ 狂暴倒數！【${e.name}】將於 ${Math.ceil(e.enrageTimer)} 秒後狂暴！`, '請在倒數結束前擊殺首領，否則將強制進入免控極速狂暴！');
-          }
-          const byHp = e.hp <= e.maxHp * enrageThr;
-          const byTime = typeof e.enrageTimer === 'number' && e.enrageTimer <= 0;
-          if (byHp || byTime) {
+        const enrageThr = (state.difficulty === 'shura' || (state.isEndless && state.wave >= 45) || (state.isXutian && (state.xutianFloor || 1) >= 7)) ? 0.50 : 0.25;
+        if (!state.stageCleared && (e.enrageStage || 0) < BOSS_ENRAGE_STAGES.length) {
+          e.enrageElapsed = (e.enrageElapsed || 0) + dt;
+          let byTimeStage = 0;
+          for (const stDef of BOSS_ENRAGE_STAGES) if (e.enrageElapsed >= stDef.time) byTimeStage = stDef.stage;
+          const byHpStage = (e.hp <= e.maxHp * enrageThr) ? 1 : 0;
+          const targetStage = Math.max(e.enrageStage || 0, byTimeStage, byHpStage);
+          if (targetStage > (e.enrageStage || 0)) {
+            e.enrageStage = targetStage;
             e.enraged = true;
-            e.stunTimer = 0; e.freezeTimer = 0; e.slowTimer = 0;
-            e.dmg = Math.round(e.dmg * 2);
-            e.rageBlinkCd = 1.5;
-            sfx.boom(); state.shake = Math.max(state.shake, 12);
-            const pctTxt = Math.round(enrageThr * 100);
-            const reason = byTime ? '戰鬥已逾 3 分鐘！強制進入狂暴霸體' : `血量低於 ${pctTxt}% 進入狂暴霸體`;
-            showZoneToast(`🔥 首領狂暴！【${e.name}】攻速×2・跑速×4.5・傷害×2！`, `${reason}，免疫控場並全速追擊（拉開距離將閃襲貼近）！`);
+            const cfg = getBossEnrageCfg(e);
+            const baseD = (typeof e.baseDmg === 'number' && e.baseDmg > 0) ? e.baseDmg : e.dmg;
+            e.baseDmg = baseD;
+            e.dmg = Math.round(baseD * cfg.dmgMult);
+            if (targetStage >= 3) { e.stunTimer = 0; e.freezeTimer = 0; e.slowTimer = 0; }
+            else if (targetStage === 2) { e.stunTimer *= 0.5; e.freezeTimer *= 0.5; e.slowTimer *= 0.5; }
+            if (cfg.blinkDist > 0) e.rageBlinkCd = Math.min(e.rageBlinkCd || 2.0, targetStage >= 3 ? 1.5 : 2.5);
+            sfx.boom(); state.shake = Math.max(state.shake, targetStage >= 3 ? 15 : targetStage === 2 ? 12 : 9);
+            state.effects.push({ kind: 'ring', x: e.x, y: e.y, r: e.r + 120, color: cfg.color, life: 0.55, maxLife: 0.55 });
+            const minTxt = Math.round(cfg.time / 60);
+            const triggeredByTime = byTimeStage >= targetStage;
+            const reason = triggeredByTime
+              ? `戰鬥已逾 ${minTxt} 分鐘`
+              : `血量低於 ${Math.round(enrageThr * 100)}%`;
+            const extraNote = targetStage >= 3 ? '免疫控場並全速閃襲追擊！' : targetStage === 2 ? '大幅抗控，拉開距離將閃襲貼近並強化彈幕！' : '攻勢加劇，後續將於 4 分／5 分繼續攀升！';
+            showZoneToast(`${cfg.icon} 暴走 ${cfg.pct}%・【${cfg.name}】！`, `【${e.name}】${reason}：傷害×${cfg.dmgMult.toFixed(1)}・攻速×${cfg.atkMult.toFixed(1)}・移速×${cfg.spdMult.toFixed(2)}；${extraNote}`);
+          } else {
+            const nxt = getBossEnrageNextInfo(e);
+            if (nxt && nxt.rem > 0 && nxt.rem <= BOSS_ENRAGE_WARN_SEC && (e.enrageWarnedStage || 0) < nxt.next.stage) {
+              e.enrageWarnedStage = nxt.next.stage;
+              sfx.boom();
+              showZoneToast(`⏳ 暴走倒數！【${e.name}】${Math.ceil(nxt.rem)} 秒後進入【${nxt.next.icon} ${nxt.next.name} ${nxt.next.pct}%】！`, nxt.next.stage >= 3 ? '完全暴走將免控極速追擊，請儘速斬殺首領！' : '首領煞氣急遽攀升，請把握時間集火！');
+            }
           }
+          const nxtSync = getBossEnrageNextInfo(e);
+          e.enrageTimer = nxtSync ? nxtSync.rem : 0;
         }
-        e.bossSkillTimer -= dt * (e.enraged ? 2.0 : 1.0) * (bloodlustOn ? 1.25 : 1.0);
+        const curRageCfg = getBossEnrageCfg(e);
+        const heavyRage = !!(curRageCfg && curRageCfg.extraPatterns);
+        e.bossSkillTimer -= dt * (curRageCfg ? curRageCfg.atkMult : 1.0) * (bloodlustOn ? 1.25 : 1.0);
         if (e.bossSkillTimer <= 0) {
           const baseCd = Math.max(1.90, 2.85 - state.stage.id * 0.055);
           e.bossSkillTimer = baseCd;
@@ -15821,17 +16506,17 @@
           let nextPat = Math.floor(Math.random() * poolSize);
           if (poolSize > 1 && nextPat === prevPat) nextPat = (nextPat + 1) % poolSize;
           e.bossPattern = nextPat;
-          const bossProjCap = e.enraged ? 84 : 62;
+          const bossProjCap = heavyRage ? 84 : 62;
           if (e.bossPattern === 0) {
             // Pattern 0: Aimed fan barrage (5/7 bolts) + 2 (enraged 3) crisp warning zones
-            const half = e.enraged ? 3 : 2;
+            const half = heavyRage ? 3 : 2;
             if (state.enemyProjs.length < bossProjCap) {
               for (let k = -half; k <= half; k++) {
                 const pa = a + k * 0.20;
                 state.enemyProjs.push({ style:'orb', x: e.x, y: e.y, vx: Math.cos(pa) * 250, vy: Math.sin(pa) * 250, r: 8.5, dmg: e.dmg, color: e.color, life: 3.0, isMajor: true });
               }
             }
-            const zCnt = e.enraged ? 3 : 2;
+            const zCnt = heavyRage ? 3 : 2;
             for (let k = 0; k < zCnt; k++) {
               const ox = k === 0 ? 0 : (Math.random() - 0.5) * 210, oy = k === 0 ? 0 : (Math.random() - 0.5) * 210;
               state.zones.push({ kind: 'boss_telegraph', x: p.x + ox, y: p.y + oy, r: 78, dmg: Math.round(e.dmg * 1.65), life: 1.0, maxLife: 1.0 });
@@ -15839,7 +16524,7 @@
           } else if (e.bossPattern === 1) {
             // Pattern 1: Compact radial ring (10/14) + 2 golden snipe lances
             if (state.enemyProjs.length < bossProjCap) {
-              const ringCnt = e.enraged ? 14 : 10;
+              const ringCnt = heavyRage ? 14 : 10;
               const rotOff = state.time * 0.7;
               for (let k = 0; k < ringCnt; k++) {
                 const pa = rotOff + (k / ringCnt) * Math.PI * 2;
@@ -15852,7 +16537,7 @@
             }
           } else if (e.bossPattern === 2) {
             // Pattern 2: Telegraphed Boss Dash-Slash (破空突襲斬)
-            e.windupTimer = e.enraged ? 0.45 : 0.68;
+            e.windupTimer = heavyRage ? 0.45 : curRageCfg ? 0.58 : 0.68;
             e.dashAng = a;
             e.dashDist = Math.min(310, Math.max(150, d + 45));
           } else if (e.bossPattern === 3) {
@@ -15862,15 +16547,15 @@
               const ca = baseRot + (k * Math.PI) / 2;
               state.zones.push({ kind: 'boss_telegraph', x: p.x + Math.cos(ca) * 92, y: p.y + Math.sin(ca) * 92, r: 56, dmg: Math.round(e.dmg * 1.65), life: 1.05, maxLife: 1.05 });
             }
-            if (e.enraged) {
+            if (heavyRage) {
               state.zones.push({ kind: 'boss_telegraph', x: p.x, y: p.y, r: 62, dmg: Math.round(e.dmg * 1.70), life: 0.90, maxLife: 0.90 });
             }
           } else if (e.bossPattern === 4) {
             // Pattern 4: 滅世橫掃扇斬 (125° 巨幅扇形預警斬擊 + 狂暴追加兩側分裂裂星彈)
-            const dur = e.enraged ? 0.68 : 0.90;
+            const dur = heavyRage ? 0.68 : 0.90;
             state.zones.push({ kind: 'boss_cone', x: e.x, y: e.y, ang: a, spread: 2.18, r: 255, dmg: Math.round(e.dmg * 1.75), life: dur, maxLife: dur, color: e.color || '#ef4444', isMajor: true });
             addFloatText(e.x, e.y - e.r - 22, '⚔️ 滅世橫掃！', '#fca5a5', 13, true);
-            if (e.enraged && state.enemyProjs.length < bossProjCap) {
+            if (heavyRage && state.enemyProjs.length < bossProjCap) {
               for (const off of [-0.55, 0.55]) {
                 const pa = a + off;
                 state.enemyProjs.push({ style:'orb', x: e.x, y: e.y, vx: Math.cos(pa) * 205, vy: Math.sin(pa) * 205, r: 10, dmg: Math.round(e.dmg * 1.15), color: '#fde047', life: 1.15, maxLife: 1.15, splitCnt: 4, splitColor: e.color || '#f43f5e', isMajor: true });
@@ -15878,19 +16563,19 @@
             }
           } else if (e.bossPattern === 5) {
             // Pattern 5: 天罰交叉雷射 (2~3 道長距直線預警光束)
-            const dur = e.enraged ? 0.72 : 0.95;
-            const offs = e.enraged ? [-0.36, 0, 0.36] : [-0.24, 0.24];
+            const dur = heavyRage ? 0.72 : 0.95;
+            const offs = heavyRage ? [-0.36, 0, 0.36] : [-0.24, 0.24];
             for (const off of offs) {
               state.zones.push({ kind: 'boss_beam', x: e.x, y: e.y, ang: a + off, len: 520, r: 520, halfW: 20, dmg: Math.round(e.dmg * 1.80), life: dur, maxLife: dur, color: '#f43f5e', isMajor: true });
             }
             addFloatText(e.x, e.y - e.r - 22, '⚡ 天罰雷射！', '#fde047', 13, true);
           } else if (e.bossPattern === 6) {
             // Pattern 6: 乾坤震盪環 (內安外危中空環 — 逼迫衝進安全眼或瞬移出圈!)
-            const dur = e.enraged ? 0.78 : 1.02;
+            const dur = heavyRage ? 0.78 : 1.02;
             const cx = d < 280 ? e.x : p.x, cy = d < 280 ? e.y : p.y;
             state.zones.push({ kind: 'boss_donut', x: cx, y: cy, innerR: 88, outerR: 238, r: 238, dmg: Math.round(e.dmg * 1.70), life: dur, maxLife: dur, color: '#fb923c', isMajor: true });
             addFloatText(e.x, e.y - e.r - 22, '🌀 乾坤震盪環！', '#fdba74', 13, true);
-            if (e.enraged && state.enemyProjs.length < bossProjCap) {
+            if (heavyRage && state.enemyProjs.length < bossProjCap) {
               for (let k = 0; k < 4; k++) {
                 const pa = a + (k * Math.PI) / 2;
                 state.enemyProjs.push({ style:'chakram', x: e.x, y: e.y, originX: e.x, originY: e.y, vx: Math.cos(pa) * 265, vy: Math.sin(pa) * 265, baseSpd: 265, r: 9.0, dmg: Math.round(e.dmg * 1.0), color: '#fde047', life: 2.5, maxLife: 2.5, boomerang: true, isMajor: true });
@@ -15900,12 +16585,12 @@
             // Pattern 7: 雙螺旋迴旋星刃＋分裂裂星彈
             addFloatText(e.x, e.y - e.r - 22, '🌙 迴旋裂星潮！', '#e879f9', 13, true);
             if (state.enemyProjs.length < bossProjCap) {
-              const bCnt = e.enraged ? 6 : 4;
+              const bCnt = heavyRage ? 6 : 4;
               for (let k = 0; k < bCnt; k++) {
                 const pa = a + (k / bCnt) * Math.PI * 2;
                 state.enemyProjs.push({ style:'chakram', x: e.x, y: e.y, originX: e.x, originY: e.y, vx: Math.cos(pa) * 255, vy: Math.sin(pa) * 255, baseSpd: 255, r: 9.0, dmg: Math.round(e.dmg * 1.0), color: e.color || '#c084fc', life: 2.4, maxLife: 2.4, boomerang: true, isMajor: true });
               }
-              const sCnt = e.enraged ? 3 : 2;
+              const sCnt = heavyRage ? 3 : 2;
               for (let k = 0; k < sCnt; k++) {
                 const pa = a + (k - (sCnt - 1) / 2) * 0.42;
                 state.enemyProjs.push({ style:'orb', x: e.x, y: e.y, vx: Math.cos(pa) * 195, vy: Math.sin(pa) * 195, r: 10.5, dmg: Math.round(e.dmg * 1.15), color: '#fde047', life: 1.25, maxLife: 1.25, homing: 0.45, waveAmp: 58, waveFreq: 7.5, age: k * 1.3, splitCnt: 5, splitColor: e.color || '#f43f5e', isMajor: true });
@@ -16912,9 +17597,20 @@
               ctx.save(); ctx.strokeStyle = (e.projCfg && e.projCfg.color) || '#fde047'; ctx.lineWidth = 2.2; ctx.globalAlpha = 0.75;
               ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 7, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
             }
-            if (e.isBoss && e.enraged) {
-              ctx.save(); ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3; ctx.globalAlpha = 0.45 + Math.sin(state.time * 12) * 0.25;
-              ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 12, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+            const _bCfg = getBossEnrageCfg(e);
+            if (_bCfg) {
+              const freq = _bCfg.stage >= 3 ? 18 : _bCfg.stage === 2 ? 13 : 8;
+              ctx.save();
+              ctx.strokeStyle = _bCfg.stage >= 3 ? '#ef4444' : _bCfg.color;
+              ctx.lineWidth = _bCfg.stage >= 3 ? 3.4 : _bCfg.stage === 2 ? 3.0 : 2.4;
+              ctx.globalAlpha = 0.48 + Math.sin(state.time * freq) * 0.28;
+              ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 11, 0, Math.PI * 2); ctx.stroke();
+              if (_bCfg.stage >= 3) {
+                ctx.strokeStyle = _bCfg.color; ctx.lineWidth = 2.6;
+                ctx.globalAlpha = 0.42 + Math.cos(state.time * freq) * 0.28;
+                ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 17, 0, Math.PI * 2); ctx.stroke();
+              }
+              ctx.restore();
             }
             if (e.guardTimer > 0) {
               ctx.save(); ctx.translate(e.x, e.y); ctx.strokeStyle = 'rgba(250,204,21,0.58)'; ctx.lineWidth = 1.6;
@@ -17417,23 +18113,37 @@
   let xutianTab = 'dungeon';
 
   function closeAllModals(runPending = true) {
-    ['stageOverlay','bagOverlay','vaultOverlay','xutianOverlay','xutianChoiceOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','mountOverlay','codexOverlay','compareOverlay','dailyOverlay','leaderboardOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    ['stageOverlay','bagOverlay','vaultOverlay','xutianOverlay','xutianChoiceOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','mountOverlay','codexOverlay','compareOverlay','dailyOverlay','leaderboardOverlay','charActionOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     pendingDowngradeUid = null;
     pendingDowngradeSlot = null;
     socketPickerCtx = null;
     compareBagUid = null;
-    activeModal = null;
-    if (runPending && scene === 'combat' && state) processPendingModals();
+    activeModal = saveLockedByRemoteEpoch ? 'forceReload' : null;
+    if (runPending && !saveLockedByRemoteEpoch && scene === 'combat' && state) processPendingModals();
   }
 
   let wipeConfirmArmed = false;
   function refreshTitleSummary() {
+    const occ = getOccupiedSlotCount();
+    const scEl = document.getElementById('titleSlotCount');
+    if (scEl) scEl.textContent = `(${occ}/${MAX_CHAR_SLOTS})`;
+    const enterBtn = document.getElementById('btnEnterTown');
+    if (activeSlotIdx < 0 || !charRoster.slots[activeSlotIdx]) {
+      document.getElementById('titleCurChar').textContent = '尚無角色';
+      document.getElementById('titleStageProg').textContent = `0 / ${STAGES.length}`;
+      document.getElementById('titleEqProg').textContent = `0/${EQUIP_SLOTS.length} · 0/${TREASURES.length}`;
+      document.getElementById('titleStones').textContent = '0 💎';
+      if (enterBtn) enterBtn.textContent = '✨ 建立新角色開始修仙';
+      return;
+    }
     const ch = saveData.char, r = REALMS[ch.realmTier || 0], s = ch.sectId ? SECTS[ch.sectId] : null;
-    document.getElementById('titleCurChar').textContent = `${s ? s.name + '・' : ''}${r.short} Lv.${ch.level}`;
+    const nm = sanitizeCharName(ch.name);
+    document.getElementById('titleCurChar').textContent = `${nm ? nm + '・' : ''}${s ? s.name + '・' : ''}${r.short} Lv.${ch.level}`;
     document.getElementById('titleStageProg').textContent = `${saveData.unlockedStage} / ${STAGES.length}`;
     const trOwned = Object.keys(saveData.treasures || {}).filter(id => saveData.treasures[id] > 0 && TREASURE_MAP[id]).length;
     document.getElementById('titleEqProg').textContent = `${Object.values(saveData.equipped).filter(Boolean).length}/${EQUIP_SLOTS.length} · ${trOwned}/${TREASURES.length}`;
     document.getElementById('titleStones').textContent = `${saveData.stones.toLocaleString()} 💎`;
+    if (enterBtn) enterBtn.textContent = '⛰️ 踏入黃楓谷仙坊';
   }
 
   function setSaveStatus(text, isErr = false) {
@@ -17461,9 +18171,10 @@
     const eqCnt = Object.values(saveData.equipped || {}).filter(Boolean).length;
     const petCnt = Object.keys(saveData.pets || {}).filter(id => saveData.pets[id] > 0 && PET_MAP[id]).length;
     const savedStr = saveData.lastSavedAt ? new Date(saveData.lastSavedAt).toLocaleString('zh-TW', { hour12: false }) : '尚未手動寫入';
+    const slotTag = activeSlotIdx >= 0 ? `【格位${SLOT_CN_NUMS[activeSlotIdx]}】${getCharDisplayName(ch, activeSlotIdx)} · ` : '';
     document.getElementById('saveSummaryBox').innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="font-black text-sm text-[#fde047]">👤 ${s ? s.name + '・' : ''}${r.name} 永久 Lv.${ch.level}${ch.paragon ? ` (+${ch.paragon}悟道)` : ''}</span>
+        <span class="font-black text-sm text-[#fde047]">👤 ${escHtml(slotTag)}${s ? s.name + '・' : ''}${r.name} Lv.${ch.level}${ch.paragon ? ` (+${ch.paragon}悟道)` : ''}</span>
         <span class="text-[11px] font-mono text-[#94a3b8]">上次存檔：${savedStr}</span>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 pt-1 text-center">
@@ -17476,7 +18187,7 @@
     setSaveStatus(statusText, isErr);
     updateAccountSyncUI();
     wipeConfirmArmed = false;
-    document.getElementById('btnWipeSave').textContent = '🗑️ 清空存檔';
+    document.getElementById('btnWipeSave').textContent = '🗑️ 清空目前角色';
   }
 
   // ===== Mobile Zero-Scrollbar Pagination & Tab State =====
@@ -17653,17 +18364,24 @@
   }
 
   function applyImportedSave(newObj, sourceLabel) {
+    if (activeSlotIdx < 0) activeSlotIdx = 0;
+    selectedSlotIdx = activeSlotIdx;
+    if (!newObj.char.name) newObj.char.name = getCharDisplayName(newObj.char, activeSlotIdx);
     saveData = newObj;
+    charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
+    charRoster.activeSlot = activeSlotIdx;
     writeSave(true);
     refreshTitleSummary();
     updateAccountSyncUI();
+    const csOv = document.getElementById('charSelectOverlay');
+    if (csOv && !csOv.classList.contains('hidden')) renderCharSelectOverlay();
     if (scene === 'combat') {
       enterTown(`📥 已從【${sourceLabel}】載入存檔！`, `歡迎歸來，${REALMS[saveData.char.realmTier || 0].name} Lv.${saveData.char.level} 修士！`);
     } else if (scene === 'town') {
       closeAllModals(); renderHudAvatar(); updateHud(1);
       showZoneToast(`📥 已從【${sourceLabel}】載入存檔！`, `永久境界 Lv.${saveData.char.level}、裝備與法寶已全部還原！`);
     } else {
-      renderSaveModal(`✅ 已成功從【${sourceLabel}】還原存檔！點擊「踏入黃楓谷仙坊」即可接續修仙！`);
+      renderSaveModal(`✅ 已成功從【${sourceLabel}】還原至格位${SLOT_CN_NUMS[activeSlotIdx]}！`);
     }
   }
 
@@ -18092,11 +18810,11 @@
         </div>
         <div class="rounded-lg bg-black/35 border border-[#e11d48]/60 p-2 space-y-0.5">
           <div class="font-black text-[#fb7185]">☠️ 45～64 層・修羅試煉</div>
-          <div class="text-[#cbd5e1] leading-snug">強化修羅 · 2～3詞綴（57層起三詞綴）＋半血極速狂暴＋煞壓 · 每 10 層 ☄️ ×3</div>
+          <div class="text-[#cbd5e1] leading-snug">強化修羅 · 2～3詞綴（57層起三詞綴）＋半血觸發煞湧・分階暴走＋煞壓 · 每 10 層 ☄️ ×3</div>
         </div>
         <div class="rounded-lg bg-black/35 border border-[#c084fc]/60 p-2 space-y-0.5">
           <div class="font-black text-[#e9d5ff]">🌌 65 層以上・靈界極限</div>
-          <div class="text-[#cbd5e1] leading-snug">高坡度攀升＋破甲加速 · 三詞綴 · 靈界威壓(-25%~-50%) · 下個里程碑：第 ${nextTen} 層</div>
+          <div class="text-[#cbd5e1] leading-snug">高坡度攀升＋破甲加速 · 三詞綴 · 靈界威壓(-25%~-50%) · 修為同修羅 20 關 · 下個里程碑：第 ${nextTen} 層</div>
         </div>
       </div>
       <div class="space-y-1">
@@ -18286,8 +19004,8 @@
         diffBanner.style.color = '#fecdd3';
         diffBanner.innerHTML = unl
           ? (mob
-            ? '☠️ <b>修羅（Lv.150-200）</b>：強化破甲提速＋半血極速狂暴 · 13關起三詞綴 · 修羅煞壓(-12%~-20%)！'
-            : '☠️ <b>修羅難度（推薦化神期 Lv.150-200）</b>：強化血攻＋高破甲提速 · <b>2～3 項詞綴（13 關起三詞綴）＋半血極速狂暴</b> · 全程附帶<b>修羅煞壓（治療／護盾 -12%~-20%）</b> · 必帶孔洞神裝（滿等必掉 <b>Lv.210</b>）與修羅限定乾坤玉帶！')
+            ? '☠️ <b>修羅（Lv.150-200）</b>：強化破甲提速＋半血觸發煞湧・分階暴走 · 13關起三詞綴 · 修羅煞壓(-12%~-20%)！'
+            : '☠️ <b>修羅難度（推薦化神期 Lv.150-200）</b>：強化血攻＋高破甲提速 · <b>2～3 項詞綴（13 關起三詞綴）＋半血觸發煞湧・分階暴走</b> · 全程附帶<b>修羅煞壓（治療／護盾 -12%~-20%）</b> · 必帶孔洞神裝（滿等必掉 <b>Lv.210</b>）與修羅限定乾坤玉帶！')
           : '🔒 <b>修羅難度尚未解鎖</b>：須先通關【🔥 魔劫・第 20 秘境】方可開啟☠️ 修羅！';
       }
     }
@@ -18351,9 +19069,7 @@
             ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded border border-[#f43f5e] text-[#fecdd3]" style="background:rgba(136,19,55,0.9)">☠️ 首通・修羅道印${hasTrialToken('token_shura_20') ? '✓' : ''}</span>`
             : '';
       const numStr = String(stg.id).padStart(2, '0');
-      const dispExp = curDiff === 'shura' ? Math.round((7800 + (stg.id - 1) * 360) * dCfg.expMult)
-        : curDiff === 'mojie' ? Math.round((4800 + (stg.id - 1) * 210) * dCfg.expMult)
-        : stg.mobExp;
+      const dispExp = getStageBasePermExp(stg, curDiff);
       const stgAfCnt = getStageAffixCount(curDiff, stg.id);
       const stgPen = getStageHealShieldPen(curDiff, stg.id);
       const diffChip = curDiff !== 'normal' ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded border" style="border-color:${dCfg.color};color:${dCfg.color};background:${dCfg.bg}">${dCfg.short}${stgPen > 0 ? `·煞壓-${Math.round(stgPen * 100)}%` : ''}</span>` : '';
@@ -18381,7 +19097,7 @@
           </div>
         </div>
         <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-          <span class="text-[10.5px] sm:text-xs font-bold text-[#cbd5e1]">🌀 20 波試煉 · <b class="font-mono text-[#5eead4]">${dispExp.toLocaleString()}</b> 修為</span>
+          <span class="text-[10.5px] sm:text-xs font-bold text-[#cbd5e1]">🌀 20 波試煉 · <b class="font-mono text-[#5eead4]">${dispExp.toLocaleString()}</b> 修為/怪</span>
           <button type="button" class="xian-btn ${lock.ok ? (clr ? 'xian-btn-gold' : 'xian-btn-jade') : 'opacity-75'} px-3.5 sm:px-4 py-1.5 text-xs shrink-0">${lock.ok ? (clr ? '🔄 重遊秘境' : `⚔️ 踏入${curDiff !== 'normal' ? dCfg.name : '秘境'}`) : lock.shortBtn}</button>
         </div>
       `;
@@ -21142,9 +21858,15 @@
       const curTier = p.realmTier || 0;
       const mobS = isMobUI();
       const anyTok = TRIAL_TOKENS.some(t => hasTrialToken(t.id));
-      if (curTier >= 2 || anyTok) {
+      const lockedStats = isRealmLevelLocked(p);
+      if (curTier >= 2 || anyTok || lockedStats) {
         tokBar.classList.remove('hidden');
-        if (curTier === 2 || curTier === 3) {
+        if (curTier < 2 && lockedStats) {
+          const nxtT = curTier + 1;
+          tokBar.innerHTML = `<div class="flex items-center justify-between gap-1.5"><span class="font-black text-[#fde047] shrink-0">⚡ ${realm.short}已達上限 Lv.${p.level}，可立即突破【${REALMS[nxtT].name}】！</span><button id="btnStatsBreakthrough" class="xian-btn xian-btn-gold px-2 py-0.5 text-[10px] sm:text-xs shrink-0">⚡ 突破${REALMS[nxtT].short}</button></div>`;
+          const b0 = tokBar.querySelector('#btnStatsBreakthrough');
+          if (b0) b0.onclick = () => openBreakthroughModal(nxtT);
+        } else if (curTier === 2 || curTier === 3) {
           const nxtT = curTier + 1;
           const req = getBreakthroughReqStatus(nxtT, p);
           const chips = req.reqTokens.map(id => {
@@ -21196,7 +21918,11 @@
     document.getElementById('statsUnspentVal').textContent = unspent;
     const mobUnsp = document.getElementById('statsUnspentMob'); if (mobUnsp) mobUnsp.textContent = unspent;
     document.getElementById('statsTotalVal').textContent = total;
-    document.getElementById('statsNextBonusHint').textContent = p.level >= curMaxLv ? `👑 ${realm.short}圓滿 (+${p.paragon || 0})` : `下個 +5：Lv.${nextTen}`;
+    document.getElementById('statsNextBonusHint').textContent = isRealmLevelLocked(p)
+      ? `🔒 瓶頸 Lv.${p.level}（需破境）`
+      : (p.level >= MAX_LEVEL && (p.realmTier || 0) >= MAX_REALM_TIER)
+        ? `👑 ${realm.short}圓滿 (+${p.paragon || 0})`
+        : `下個 +5：Lv.${nextTen}`;
     const hasSpent = getSpentStatPoints(p.attrs) > 0;
     const marrowPills = saveData.marrowPills || 0;
     const mvDesk = document.getElementById('statsMarrowVal'); if (mvDesk) mvDesk.textContent = marrowPills;
@@ -21465,24 +22191,24 @@
   }
 
   function buildSelfLeaderboardEntry() {
-    const ch = (scene === 'combat' && state) ? state.player : saveData.char;
-    const cdx = getCodexBonuses(saveData);
+    const best = computeBestAccountSummary(saveData);
     return {
       uid: (fbUser && fbUser.uid) ? fbUser.uid : '__local_self__',
       displayName: (fbUser && (fbUser.displayName || fbUser.email)) ? (fbUser.displayName || fbUser.email.split('@')[0]) : '本機道友（我）',
-      level: ch.level || 1,
-      paragon: ch.paragon || 0,
-      realmTier: ch.realmTier || 0,
-      sectId: ch.sectId || null,
-      unlockedStage: saveData.unlockedStage || 1,
-      mojieCleared: Array.isArray(saveData.clearedStagesMojie) ? saveData.clearedStagesMojie.length : 0,
-      shuraCleared: Array.isArray(saveData.clearedStagesShura) ? saveData.clearedStagesShura.length : 0,
-      bestEndlessWave: saveData.bestEndlessWave || 0,
-      combatPower: computeCombatPower(ch),
-      codexTreasures: cdx.trCnt,
-      codexPets: cdx.petCnt,
-      codexCores: cdx.coreCnt,
-      codexTotal: cdx.totalUnlocked,
+      charName: best.name || '',
+      level: best.level,
+      paragon: best.paragon,
+      realmTier: best.realmTier,
+      sectId: best.sectId,
+      unlockedStage: best.unlockedStage,
+      mojieCleared: best.mojieCleared,
+      shuraCleared: best.shuraCleared,
+      bestEndlessWave: best.bestEndlessWave,
+      combatPower: best.combatPower,
+      codexTreasures: best.codexTreasures,
+      codexPets: best.codexPets,
+      codexCores: best.codexCores,
+      codexTotal: best.codexTotal,
       resetEpoch: SAVE_EPOCH,
       isSelf: true,
     };
@@ -21646,14 +22372,344 @@
   }
 
   // =========================================================================
+  // 15Z. 4-SLOT CHARACTER SELECT / CREATE / SWITCH / DELETE
+  // =========================================================================
+  function fmtSlotTime(ts) {
+    if (!ts) return '剛建立';
+    const diff = Date.now() - Number(ts);
+    if (diff < 60000) return '剛剛';
+    if (diff < 3600000) return `${Math.floor(diff / 60000)} 分鐘前`;
+    if (diff < 86400000) return `${Math.floor(diff / 3600000)} 小時前`;
+    const d = new Date(Number(ts));
+    return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  }
+  function closeCharActionOverlay() {
+    charPendingAction = null;
+    const ov = document.getElementById('charActionOverlay');
+    if (ov) ov.classList.add('hidden');
+  }
+  function openCharCreateModal(slotIdx) {
+    if (slotIdx < 0 || slotIdx >= MAX_CHAR_SLOTS || charRoster.slots[slotIdx]) return;
+    charPendingAction = { mode: 'create', slotIdx };
+    const hdr = document.getElementById('charActionHeader');
+    if (hdr) hdr.className = 'xian-header-gold px-4 py-2 flex items-center justify-between gap-2';
+    document.getElementById('charActionTitle').textContent = `✨ 建立新角色（格位 ${SLOT_CN_NUMS[slotIdx]}）`;
+    const suggested = pickRandomCharName(true);
+    const body = document.getElementById('charActionBody');
+    body.innerHTML = `
+      <div class="text-[#cbd5e1] leading-relaxed">
+        將於 <b class="text-[#fde047]">第 ${SLOT_CN_NUMS[slotIdx]} 人物格</b> 建立全新的 <b class="text-[#5eead4]">凡人境 Lv.1</b> 修士（獨立保存裝備、倉庫、靈石與法寶，不影響其他角色格）。
+      </div>
+      <div class="space-y-1.5">
+        <label for="charCreateNameInput" class="block font-black text-[#fde047]">道號（最多 12 字，留空將隨機取名）</label>
+        <div class="flex items-center gap-1.5">
+          <input id="charCreateNameInput" type="text" maxlength="12" value="${escHtml(suggested)}" placeholder="例如：韓立、南宮婉、厲飛雨…"
+            class="flex-1 rounded-lg bg-[#0c1119] border border-[#64748b] px-3 py-2 text-sm font-bold text-[#fef3c7] focus:outline-none focus:border-[#facc15]" />
+          <button type="button" id="btnCharRandName" class="xian-btn px-3 py-2 text-xs shrink-0" title="隨機道號">🎲 隨機</button>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#334155]">
+        <button type="button" id="btnCharCreateCancel" class="xian-btn px-3 py-2 text-xs">取消</button>
+        <button type="button" id="btnCharCreateOnly" class="xian-btn xian-btn-jade px-3.5 py-2 text-xs">僅建立</button>
+        <button type="button" id="btnCharCreateEnter" class="xian-btn xian-btn-gold px-4 py-2 text-xs">✨ 建立並進入</button>
+      </div>`;
+    const inp = body.querySelector('#charCreateNameInput');
+    body.querySelector('#btnCharRandName').onclick = () => { sfx.gem(); inp.value = pickRandomCharName(true); inp.focus(); };
+    body.querySelector('#btnCharCreateCancel').onclick = closeCharActionOverlay;
+    body.querySelector('#btnCharCreateOnly').onclick = () => createCharacterInSlot(slotIdx, inp.value, false);
+    body.querySelector('#btnCharCreateEnter').onclick = () => createCharacterInSlot(slotIdx, inp.value, true);
+    inp.onkeydown = (ev) => { if (ev.key === 'Enter') createCharacterInSlot(slotIdx, inp.value, true); };
+    document.getElementById('charActionOverlay').classList.remove('hidden');
+    setTimeout(() => { try { inp.focus(); inp.select(); } catch (_) {} }, 30);
+  }
+  function openCharDeleteModal(slotIdx) {
+    const meta = charRoster.slots[slotIdx];
+    if (!meta) return;
+    charPendingAction = { mode: 'delete', slotIdx };
+    const r = REALMS[meta.realmTier || 0] || REALMS[0];
+    const s = meta.sectId ? SECTS[meta.sectId] : null;
+    const needPhrase = (meta.level >= 30 || meta.realmTier >= 2);
+    const hdr = document.getElementById('charActionHeader');
+    if (hdr) hdr.className = 'px-4 py-2 flex items-center justify-between gap-2 bg-gradient-to-r from-[#7f1d1d] to-[#450a0a] border-b border-[#ef4444] text-[#fef2f2]';
+    document.getElementById('charActionTitle').textContent = `🗑️ 刪除角色（格位 ${SLOT_CN_NUMS[slotIdx]}）`;
+    const body = document.getElementById('charActionBody');
+    body.innerHTML = `
+      <div class="rounded-lg border border-[#ef4444]/80 bg-[#2b0a12]/90 p-3 space-y-1">
+        <div class="font-black text-sm text-[#fecdd3]">${escHtml(meta.name)}</div>
+        <div class="text-[#fca5a5] font-bold">${s ? `${s.icon} ${s.name} · ` : ''}${r.name} Lv.${meta.level}${meta.paragon ? ` (+${meta.paragon}悟道)` : ''}</div>
+        <div class="text-[11px] font-mono text-[#fda4af]">⚔️ 戰力 ${(meta.combatPower || 100).toLocaleString()} · 🗼 無盡 ${meta.bestEndlessWave || 0} 層 · 💎 ${(meta.stones || 0).toLocaleString()}</div>
+      </div>
+      <div class="text-[#fecaca] font-bold leading-relaxed">
+        ⚠️ 此操作將<b class="text-[#ffffff]">永久刪除</b>該角色格的所有等級、裝備、倉庫、靈石與法寶，無法復原！（其他角色格不受影響）
+      </div>
+      ${needPhrase ? `
+        <div class="space-y-1">
+          <label for="charDeletePhraseInput" class="block font-black text-[#fde047]">高階角色保護：請輸入「<span class="text-[#fb7185]">刪除</span>」以啟用按鈕</label>
+          <input id="charDeletePhraseInput" type="text" maxlength="6" placeholder="請輸入：刪除"
+            class="w-full rounded-lg bg-[#0c1119] border border-[#ef4444]/70 px-3 py-1.5 text-sm font-bold text-[#fef2f2] focus:outline-none focus:border-[#f43f5e]" />
+        </div>` : ''}
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#334155]">
+        <button type="button" id="btnCharDelCancel" class="xian-btn px-3.5 py-2 text-xs">取消保留</button>
+        <button type="button" id="btnCharDelConfirm" class="xian-btn xian-btn-crimson px-4 py-2 text-xs${needPhrase ? ' opacity-50' : ''}" ${needPhrase ? 'disabled' : ''}>⚠️ 確認永久刪除</button>
+      </div>`;
+    const btnOk = body.querySelector('#btnCharDelConfirm');
+    if (needPhrase) {
+      const pInp = body.querySelector('#charDeletePhraseInput');
+      pInp.oninput = () => {
+        const ok = pInp.value.trim() === '刪除';
+        btnOk.disabled = !ok;
+        btnOk.classList.toggle('opacity-50', !ok);
+      };
+    }
+    body.querySelector('#btnCharDelCancel').onclick = closeCharActionOverlay;
+    btnOk.onclick = () => deleteCharacterInSlot(slotIdx);
+    document.getElementById('charActionOverlay').classList.remove('hidden');
+  }
+  async function createCharacterInSlot(slotIdx, rawName, enterAfter = true) {
+    if (slotIdx < 0 || slotIdx >= MAX_CHAR_SLOTS || charRoster.slots[slotIdx]) return false;
+    rosterMutatedByUser = true;
+    if (activeSlotIdx >= 0 && charRoster.slots[activeSlotIdx]) {
+      writeSlotLocal(activeSlotIdx, saveData);
+      charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
+    }
+    const fresh = normalizeSaveObject(null);
+    fresh.char.name = sanitizeCharName(rawName) || pickRandomCharName(true);
+    fresh.createdAt = Date.now();
+    fresh.lastSavedAt = Date.now();
+    activeSlotIdx = slotIdx;
+    selectedSlotIdx = slotIdx;
+    charRoster.activeSlot = slotIdx;
+    saveData = fresh;
+    charRoster.slots[slotIdx] = buildSlotMeta(slotIdx, fresh, true);
+    writeSlotLocal(slotIdx, fresh);
+    saveRosterLocal();
+    closeCharActionOverlay();
+    stageSelectedDiff = 'normal'; bagMobPage = 0; vaultPage = 0; lbLastFetchAt = 0;
+    refreshTitleSummary();
+    sfx.breakthrough();
+    writeSave(true);
+    if (enterAfter) {
+      enterTown(`✨ 道號【${fresh.char.name}】降世！`, `已於格位 ${SLOT_CN_NUMS[slotIdx]} 開啟凡人 Lv.1 修仙之路！`);
+    } else {
+      renderCharSelectOverlay();
+      showZoneToast(`✨ 已建立角色【${fresh.char.name}】`, `位於格位 ${SLOT_CN_NUMS[slotIdx]}（凡人 Lv.1）`);
+    }
+    return true;
+  }
+  async function switchCharacterSlot(slotIdx, enterAfter = false) {
+    if (slotIdx < 0 || slotIdx >= MAX_CHAR_SLOTS || !charRoster.slots[slotIdx]) return false;
+    rosterMutatedByUser = true;
+    if (scene === 'combat' && state) syncPlayerToSave(false);
+    if (activeSlotIdx !== slotIdx) {
+      if (activeSlotIdx >= 0 && charRoster.slots[activeSlotIdx]) {
+        charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
+        writeSlotLocal(activeSlotIdx, saveData);
+      }
+      const lf = await readLatestSlotLocal(slotIdx);
+      let loaded = (lf && lf.obj) ? lf.obj : loadSlotLocalSync(slotIdx);
+      if (fbUser && fbDb && !fbSlotsRuleDenied) {
+        const cf = await fbPullSlotCloud(fbUser.uid, slotIdx);
+        if (cf && (!loaded || (Number(cf.lastSavedAt) || 0) > (Number(loaded.lastSavedAt) || 0))) {
+          loaded = cf;
+          writeSlotLocal(slotIdx, loaded);
+        }
+      }
+      if (!loaded.char.name && charRoster.slots[slotIdx].name) loaded.char.name = charRoster.slots[slotIdx].name;
+      activeSlotIdx = slotIdx;
+      charRoster.activeSlot = slotIdx;
+      saveData = loaded;
+      charRoster.slots[slotIdx] = buildSlotMeta(slotIdx, saveData, true);
+      saveRosterLocal();
+      stageSelectedDiff = saveData.selectedDifficulty || 'normal';
+      bagMobPage = 0; vaultPage = 0; lbLastFetchAt = 0;
+      if (fbUser && fbDb) fbPushCloudSave(slotIdx, saveData);
+    }
+    selectedSlotIdx = slotIdx;
+    refreshTitleSummary();
+    if (enterAfter) {
+      enterTown();
+    } else {
+      renderCharSelectOverlay();
+      if (scene === 'town') { renderHudAvatar(); updateHud(1); }
+    }
+    return true;
+  }
+  async function deleteCharacterInSlot(slotIdx) {
+    if (slotIdx < 0 || slotIdx >= MAX_CHAR_SLOTS || !charRoster.slots[slotIdx]) return false;
+    rosterMutatedByUser = true;
+    const delName = charRoster.slots[slotIdx].name || `格位${SLOT_CN_NUMS[slotIdx]}`;
+    const wasActive = (activeSlotIdx === slotIdx);
+    if (wasActive && (scene === 'combat' || scene === 'town')) {
+      state = null; scene = 'title'; activeModal = null;
+      ['hudLayer','endOverlay','levelUpOverlay','breakthroughOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    }
+    charRoster.slots[slotIdx] = null;
+    deleteSlotLocal(slotIdx);
+    if (wasActive) {
+      const nxt = charRoster.slots.findIndex(Boolean);
+      if (nxt >= 0) {
+        activeSlotIdx = nxt;
+        selectedSlotIdx = nxt;
+        const lf = await readLatestSlotLocal(nxt);
+        saveData = (lf && lf.obj) ? lf.obj : loadSlotLocalSync(nxt);
+      } else {
+        activeSlotIdx = -1;
+        selectedSlotIdx = slotIdx;
+        saveData = normalizeSaveObject(null);
+      }
+    } else if (selectedSlotIdx === slotIdx) {
+      selectedSlotIdx = activeSlotIdx >= 0 ? activeSlotIdx : 0;
+    }
+    charRoster.activeSlot = activeSlotIdx;
+    saveRosterLocal();
+    closeCharActionOverlay();
+    refreshTitleSummary();
+    sfx.hurt();
+    if (fbUser && fbDb) fbDeleteCloudSlot(slotIdx);
+    renderCharSelectOverlay();
+    showZoneToast(`🗑️ 已刪除角色【${delName}】`, getOccupiedSlotCount() > 0 ? '已為您保留其餘角色格進度。' : '目前尚無角色，請點擊任意空格建立新修士！');
+    return true;
+  }
+  function renderCharSelectOverlay() {
+    const grid = document.getElementById('charSlotsGrid');
+    if (!grid) return;
+    const occ = getOccupiedSlotCount();
+    const badge = document.getElementById('charSelectCountBadge');
+    if (badge) badge.textContent = `${occ} / ${MAX_CHAR_SLOTS}`;
+    const ruleNotice = document.getElementById('charSelectRuleNotice');
+    if (ruleNotice) {
+      if (fbUser && fbSlotsRuleDenied) {
+        ruleNotice.classList.remove('hidden');
+        ruleNotice.textContent = '⚠️ Firestore 尚未開啟 players/{userId}/slots 子集合規則：目前「使用中角色」已正常雲端同步，其餘角色格暫存於本機；請於 Firebase Console 補上 slots 子集合規則以啟用 4 格跨裝置雲端同步。';
+      } else {
+        ruleNotice.classList.add('hidden');
+      }
+    }
+    if (selectedSlotIdx < 0 || selectedSlotIdx >= MAX_CHAR_SLOTS) selectedSlotIdx = activeSlotIdx >= 0 ? activeSlotIdx : 0;
+    if (!charRoster.slots[selectedSlotIdx] && occ > 0 && activeSlotIdx >= 0) selectedSlotIdx = activeSlotIdx;
+    const mob = isMobUI();
+    grid.innerHTML = '';
+    for (let i = 0; i < MAX_CHAR_SLOTS; i++) {
+      const meta = charRoster.slots[i];
+      const card = document.createElement('div');
+      card.dataset.slot = String(i);
+      if (!meta) {
+        card.className = `char-slot-card empty p-2.5 sm:p-3.5 flex flex-col items-center justify-center text-center min-h-[188px] sm:min-h-[268px] gap-1.5 sm:gap-2`;
+        card.innerHTML = `
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-dashed border-[#5eead4]/70 bg-[#0c2420]/70 flex items-center justify-center text-2xl sm:text-3xl text-[#5eead4]">＋</div>
+          <div class="font-brush font-black text-sm sm:text-base text-[#fef3c7]">建立新角色</div>
+          <div class="text-[10px] sm:text-[11px] font-bold text-[#94a3b8]">格位 ${SLOT_CN_NUMS[i]} · 空置</div>
+          <span class="mt-0.5 text-[10px] font-black px-2 py-0.5 rounded bg-[#0f3330] border border-[#14b8a6]/60 text-[#5eead4]">凡人 Lv.1 起步</span>`;
+        card.onclick = () => { sfx.gem(); openCharCreateModal(i); };
+      } else {
+        const isSel = (i === selectedSlotIdx);
+        const r = REALMS[meta.realmTier || 0] || REALMS[0];
+        const s = meta.sectId ? SECTS[meta.sectId] : null;
+        card.className = `char-slot-card${isSel ? ' selected' : ''} p-2 sm:p-3 flex flex-col justify-between min-h-[188px] sm:min-h-[268px] gap-1.5`;
+        card.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[9.5px] sm:text-[10px] font-mono font-black px-1.5 py-0.5 rounded bg-black/45 border border-white/15 text-[#cbd5e1]">格位 ${SLOT_CN_NUMS[i]}</span>
+              ${isSel ? '<span class="text-[9.5px] sm:text-[10px] font-black px-1.5 py-0.5 rounded bg-[#14532d] border border-[#22c55e] text-[#86efac]">✓ 已選</span>' : `<span class="text-[9px] text-[#94a3b8] truncate">${fmtSlotTime(meta.lastSavedAt)}</span>`}
+            </div>
+            <div class="flex flex-col items-center">
+              <canvas data-slot-canvas="${i}" width="96" height="96" class="${mob ? 'w-14 h-14' : 'w-20 h-20'} drop-shadow"></canvas>
+              <div class="font-brush font-black text-sm sm:text-base text-[#fef3c7] truncate max-w-full leading-tight">${escHtml(meta.name)}</div>
+              <div class="flex items-center justify-center gap-1 flex-wrap mt-0.5">
+                <span class="text-[9.5px] sm:text-[10px] font-black px-1.5 py-0.5 rounded text-white" style="background:${r.color}">${r.short}</span>
+                <span class="font-mono font-black text-[11px] sm:text-xs text-[#5eead4]">Lv.${meta.level}${meta.paragon ? `<span class="text-[#e879f9]">+${meta.paragon}</span>` : ''}</span>
+              </div>
+              <div class="text-[10px] font-bold text-[#fde68a] truncate max-w-full mt-0.5">${s ? `${s.icon} ${s.name}` : '散野凡修（未拜宗）'}</div>
+            </div>
+            <div class="grid grid-cols-2 gap-1 text-[9.5px] sm:text-[10.5px] font-mono bg-black/35 border border-white/10 rounded-lg px-1.5 py-1 text-center">
+              <div class="text-[#fb923c] truncate" title="綜合戰力">⚔️${(meta.combatPower || 100).toLocaleString()}</div>
+              <div class="text-[#c084fc] truncate" title="無盡最高層">🗼${meta.bestEndlessWave || 0}層</div>
+              <div class="text-[#5eead4] truncate" title="主線秘境">🌀${meta.unlockedStage || 1}/20</div>
+              <div class="text-[#fde047] truncate" title="靈石">💎${(meta.stones || 0).toLocaleString()}</div>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-1 pt-0.5">
+            <button type="button" data-del-slot="${i}" class="xian-btn xian-btn-crimson px-2 py-0.5 text-[10px] opacity-90 hover:opacity-100">🗑️ 刪除</button>
+          </div>`;
+        card.onclick = (ev) => {
+          if (ev.target && ev.target.closest && ev.target.closest('[data-del-slot]')) return;
+          sfx.gem();
+          if (selectedSlotIdx === i && activeSlotIdx === i) return;
+          selectedSlotIdx = i;
+          renderCharSelectOverlay();
+        };
+        card.ondblclick = (ev) => {
+          if (ev.target && ev.target.closest && ev.target.closest('[data-del-slot]')) return;
+          sfx.init();
+          switchCharacterSlot(i, true);
+        };
+        const delBtn = card.querySelector(`[data-del-slot="${i}"]`);
+        if (delBtn) delBtn.onclick = (ev) => { ev.stopPropagation(); sfx.gem(); openCharDeleteModal(i); };
+      }
+      grid.appendChild(card);
+    }
+    // Render crisp RO cultivator previews on occupied slots
+    for (let i = 0; i < MAX_CHAR_SLOTS; i++) {
+      const meta = charRoster.slots[i];
+      if (!meta) continue;
+      const cv = grid.querySelector(`canvas[data-slot-canvas="${i}"]`);
+      if (cv) {
+        const c2 = cv.getContext('2d');
+        c2.clearRect(0, 0, 96, 96);
+        drawCultivator(c2, 48, 70, { realmTier: meta.realmTier || 0, sectId: meta.sectId || null }, 1, 0, 1.2 + i * 0.7, { scale: 1.18, noMount: true, noLev: true });
+      }
+    }
+    const enterBtn = document.getElementById('btnCharSelectEnter');
+    if (enterBtn) {
+      const canEnter = !!(selectedSlotIdx >= 0 && charRoster.slots[selectedSlotIdx]);
+      enterBtn.disabled = !canEnter;
+      enterBtn.classList.toggle('opacity-50', !canEnter);
+      if (canEnter) {
+        const sm = charRoster.slots[selectedSlotIdx];
+        enterBtn.textContent = `⚔️ 以【${sm.name}】進入仙坊`;
+      } else {
+        enterBtn.textContent = '✨ 請先建立角色';
+      }
+    }
+    updateAccountSyncUI();
+  }
+  function openCharSelectOverlay() {
+    if (isMandatoryGoogleMode() && !fbUser) { openAuthGate(); return; }
+    if (scene === 'combat' && state) syncPlayerToSave(false);
+    if (activeSlotIdx >= 0 && charRoster.slots[activeSlotIdx] && saveData && saveData.char) {
+      charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
+      saveRosterLocal();
+    }
+    closeAllModals(false);
+    closeCharActionOverlay();
+    ['hudLayer','endOverlay','levelUpOverlay','breakthroughOverlay','eventChoiceOverlay','titleOverlay','postBossActionBar','hudEventStrip'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.classList.add('hidden');
+    });
+    scene = 'title'; state = null; activeModal = saveLockedByRemoteEpoch ? 'forceReload' : null;
+    selectedSlotIdx = (activeSlotIdx >= 0 && charRoster.slots[activeSlotIdx]) ? activeSlotIdx : Math.max(0, charRoster.slots.findIndex(Boolean));
+    renderCharSelectOverlay();
+    const ov = document.getElementById('charSelectOverlay');
+    if (ov) ov.classList.remove('hidden');
+  }
+  function closeCharSelectToTitle() {
+    closeCharActionOverlay();
+    const ov = document.getElementById('charSelectOverlay');
+    if (ov) ov.classList.add('hidden');
+    const tov = document.getElementById('titleOverlay');
+    if (tov) tov.classList.remove('hidden');
+    refreshTitleSummary();
+  }
+
+  // =========================================================================
   // 16. SCENE TRANSITIONS, HUD, PAUSE, END SCREEN & INPUTS
   // =========================================================================
   function enterTown(t1 = null, t2 = null) {
     if (isMandatoryGoogleMode() && !fbUser) { openAuthGate(); return; }
+    if (activeSlotIdx < 0 || !charRoster.slots[activeSlotIdx]) { openCharSelectOverlay(); return; }
     closeAllModals();
-    ['titleOverlay','endOverlay','levelUpOverlay','breakthroughOverlay','eventChoiceOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    ['titleOverlay','charSelectOverlay','charActionOverlay','endOverlay','levelUpOverlay','breakthroughOverlay','eventChoiceOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     ['postBossActionBar','hudEventStrip'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
-    scene = 'town'; activeModal = null; state = null; townPlayer = { x: -22, y: 16, dir: 1, walkPhase: 0 };
+    scene = 'town'; activeModal = saveLockedByRemoteEpoch ? 'forceReload' : null; state = null; townPlayer = { x: -22, y: 16, dir: 1, walkPhase: 0 };
     if (zoneToastTimer) { clearTimeout(zoneToastTimer); zoneToastTimer = null; }
     const ztc = document.getElementById('zoneToastContainer'); if (ztc) ztc.innerHTML = '';
     document.getElementById('hudLayer').classList.remove('hidden');
@@ -22370,11 +23426,11 @@
       row.appendChild(br);
     } else {
       const curDiff = state.difficulty || 'normal';
-      if (win && nxtBt && nxtBt.ok && nxtBt.targetTier === 5) {
+      if (win && nxtBt && nxtBt.ok) {
         const bBt = document.createElement('button');
         bBt.className = `xian-btn xian-btn-gold ${mob ? 'col-span-full py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`;
-        bBt.textContent = '🌌 立即突破【化神期】！';
-        bBt.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); openBreakthroughModal(5); };
+        bBt.textContent = `⚡ 立即突破【${REALMS[nxtBt.targetTier].name}】！`;
+        bBt.onclick = () => { document.getElementById('endOverlay').classList.add('hidden'); openBreakthroughModal(nxtBt.targetTier); };
         row.appendChild(bBt);
       } else if (win && nxt) {
         const b = document.createElement('button');
@@ -22465,25 +23521,46 @@
     hudAccum += dt; if (hudAccum < 0.08) return; hudAccum = 0;
     const pObj = (scene === 'combat' && state) ? state.player : (() => { const t = { ...saveData.char, maxHp: 120, hp: 120 }; recalcStats(t); t.hp = t.maxHp; return t; })();
     const r = REALMS[pObj.realmTier || 0], sect = pObj.sectId ? SECTS[pObj.sectId] : null;
-    document.getElementById('hudSectName').textContent = sect ? `${sect.name}` : `${r.name}`;
+    const _dispNm = sanitizeCharName(pObj.name);
+    document.getElementById('hudSectName').textContent = _dispNm ? (sect ? `${_dispNm}・${sect.name.slice(0, 2)}` : _dispNm) : (sect ? sect.name : r.name);
+    const _btnHudChars = document.getElementById('btnHudChars');
+    if (_btnHudChars) {
+      if (scene === 'town') { _btnHudChars.classList.add('desktop-inline-flex'); _btnHudChars.classList.remove('hidden'); }
+      else { _btnHudChars.classList.remove('desktop-inline-flex'); _btnHudChars.classList.add('hidden'); }
+    }
     document.getElementById('hudRealmBadge').textContent = r.short;
     document.getElementById('hudRealmBadge').style.background = r.color;
     document.getElementById('hudLevel').textContent = `Lv.${pObj.level}`;
 
     document.getElementById('hudHpBar').style.width = `${Math.max(0, Math.min(100, (pObj.hp / pObj.maxHp) * 100))}%`;
     document.getElementById('hudHpText').textContent = `${Math.ceil(pObj.hp).toLocaleString()} / ${pObj.maxHp.toLocaleString()}`;
-    const isMax = pObj.level >= getMaxLevelForChar(pObj);
-    const ep = Math.min(100, (pObj.exp / Math.max(1, pObj.expToNext)) * 100);
-    document.getElementById('hudExpBar').style.width = `${ep}%`;
-    document.getElementById('hudExpText').textContent = isMax ? `悟道+${pObj.paragon || 0} (${Math.floor(ep)}%)` : `修為 ${Math.floor(ep)}%`;
+    const realmLocked = isRealmLevelLocked(pObj);
+    const isFinalMax = (pObj.realmTier || 0) >= MAX_REALM_TIER && pObj.level >= MAX_LEVEL;
+    const ep = realmLocked ? 100 : Math.min(100, (pObj.exp / Math.max(1, pObj.expToNext)) * 100);
+    const nxtBtHud = getNextBreakthroughStatus(pObj);
+    const hudLvEl = document.getElementById('hudLevel');
+    const btReadyNow = !!(nxtBtHud && nxtBtHud.ok);
+    hudLvEl.textContent = realmLocked ? `Lv.${pObj.level}${btReadyNow ? '⚡' : '🔒'}` : `Lv.${pObj.level}`;
+    hudLvEl.style.color = realmLocked ? (btReadyNow ? '#fde047' : '#fbbf24') : '';
+    const expBarEl = document.getElementById('hudExpBar');
+    expBarEl.style.width = `${ep}%`;
+    expBarEl.classList.toggle('bar-exp-locked', realmLocked);
+    document.getElementById('hudExpText').textContent = realmLocked
+      ? ((nxtBtHud && nxtBtHud.ok) ? '⚡ 已滿・點擊破境' : '🔒 已滿・待破境')
+      : isFinalMax
+        ? `悟道+${pObj.paragon || 0} (${Math.floor(ep)}%)`
+        : `修為 ${Math.floor(ep)}%`;
 
     const g = document.getElementById('hudRealmGoal');
-    const nxtBtHud = getNextBreakthroughStatus(pObj);
     g.classList.remove('bt-ready-pill');
     g.style.cursor = (pObj.realmTier >= 2 || (nxtBtHud && nxtBtHud.ok)) ? 'pointer' : 'default';
-    if (pObj.realmTier === 0) g.textContent = `→ 煉氣 Lv.10`;
-    else if (pObj.realmTier === 1) g.textContent = `→ 築基 Lv.30`;
-    else if (pObj.realmTier === 2) {
+    if (pObj.realmTier === 0) {
+      if (nxtBtHud && nxtBtHud.ok) { g.textContent = '⚡ 點擊突破煉氣！'; g.classList.add('bt-ready-pill'); }
+      else g.textContent = `→ 煉氣 Lv.10`;
+    } else if (pObj.realmTier === 1) {
+      if (nxtBtHud && nxtBtHud.ok) { g.textContent = '⚡ 點擊突破築基！'; g.classList.add('bt-ready-pill'); }
+      else g.textContent = `→ 築基 Lv.30`;
+    } else if (pObj.realmTier === 2) {
       const r3 = getBreakthroughReqStatus(3, pObj);
       if (r3.ok) { g.textContent = '⚡ 點擊突破結丹！'; g.classList.add('bt-ready-pill'); }
       else g.textContent = `→ 結丹 Lv.60·信物${r3.ownedTokens.length}/3`;
@@ -22675,20 +23752,36 @@
             ? ` [${tracked.affixes.map(id => MOJIE_AFFIX_MAP[id] ? MOJIE_AFFIX_MAP[id].icon : id).join('')}]`
             : ` [${tracked.affixes.map(id => MOJIE_AFFIX_MAP[id] ? `${MOJIE_AFFIX_MAP[id].icon}${MOJIE_AFFIX_MAP[id].name}` : id).join('·')}]`)
         : '';
+      const bRage = boss ? getBossEnrageCfg(boss) : null;
+      const bNxt = boss ? getBossEnrageNextInfo(boss) : null;
+      const ragePrefix = bRage ? `${bRage.icon}${viewW < 520 ? bRage.short : `${bRage.name}(${bRage.pct}%)`}・` : '';
       document.getElementById('bossName').textContent = boss
-        ? `${boss.enraged ? '🔥狂暴・' : ''}${boss.isHuman ? '⚔️' : '👹'} ${boss.name}${afTag}`
+        ? `${ragePrefix}${boss.isHuman ? '⚔️' : '👹'} ${boss.name}${afTag}`
         : `🩸 伏殺強敵・${nem.name}${afTag}`;
       document.getElementById('bossHpText').textContent = `${fmtHp(tracked.hp)} / ${fmtHp(tracked.maxHp)}`;
       document.getElementById('bossHpBar').style.width = `${Math.max(0,(tracked.hp/tracked.maxHp)*100)}%`;
       const enTag = document.getElementById('bossEnrageTag');
       if (enTag) {
-        const showWarn = !!(boss && !boss.enraged && typeof boss.enrageTimer === 'number' && boss.enrageTimer <= BOSS_ENRAGE_WARN_SEC && boss.enrageTimer > 0 && !state.stageCleared);
+        const showWarn = !!(boss && bNxt && bNxt.rem > 0 && bNxt.rem <= BOSS_ENRAGE_WARN_SEC && !state.stageCleared);
         if (showWarn) {
-          const sec = Math.ceil(boss.enrageTimer);
+          const sec = Math.ceil(bNxt.rem);
           enTag.classList.remove('hidden');
-          enTag.textContent = `⏳ 狂暴倒數：${sec} 秒`;
-          enTag.style.background = sec <= 10 ? 'rgba(185,28,28,0.96)' : 'rgba(127,29,29,0.90)';
+          enTag.textContent = `⏳ ${bNxt.next.icon}${bNxt.next.name}(${bNxt.next.pct}%) 倒數：${sec} 秒`;
+          enTag.style.background = sec <= 10 ? 'rgba(185,28,28,0.96)' : bNxt.next.bg;
+          enTag.style.borderColor = sec <= 10 ? '#fca5a5' : bNxt.next.border;
           enTag.style.color = sec <= 10 ? '#ffffff' : '#fef08a';
+        } else if (boss && bRage && !state.stageCleared) {
+          enTag.classList.remove('hidden');
+          if (bNxt) {
+            const remS = Math.ceil(bNxt.rem);
+            const mm = Math.floor(remS / 60), ss = String(remS % 60).padStart(2, '0');
+            enTag.textContent = `${bRage.icon} ${bRage.name} ${bRage.pct}% · 下階 ${mm}:${ss}`;
+          } else {
+            enTag.textContent = `${bRage.icon} ${bRage.name} ${bRage.pct}%・完全暴走（免控極速）`;
+          }
+          enTag.style.background = bRage.bg;
+          enTag.style.borderColor = bRage.border;
+          enTag.style.color = bRage.stage >= 3 ? '#fdf4ff' : '#fef08a';
         } else {
           enTag.classList.add('hidden');
         }
@@ -22737,7 +23830,21 @@
   window.addEventListener('pointercancel', () => { pointerDown = false; touchOrigin = null; touchCur = null; });
   window.addEventListener('blur', () => { pointerDown = false; touchOrigin = null; touchCur = null; for (const k in keys) keys[k] = false; });
 
-  document.getElementById('btnEnterTown').onclick = () => { sfx.init(); enterTown(); };
+  document.getElementById('btnEnterTown').onclick = () => { sfx.init(); if (activeSlotIdx < 0 || !charRoster.slots[activeSlotIdx]) openCharSelectOverlay(); else enterTown(); };
+  document.getElementById('btnTitleCharSelect').onclick = () => { sfx.init(); openCharSelectOverlay(); };
+  document.getElementById('btnCharSelectBackTitle').onclick = () => { sfx.init(); closeCharSelectToTitle(); };
+  document.getElementById('btnCharSelectSave').onclick = () => { sfx.init(); openSaveModal(); };
+  document.getElementById('btnCharSelectEnter').onclick = () => {
+    sfx.init();
+    if (selectedSlotIdx >= 0 && charRoster.slots[selectedSlotIdx]) switchCharacterSlot(selectedSlotIdx, true);
+  };
+  document.getElementById('btnCloseCharAction').onclick = closeCharActionOverlay;
+  const _btnHudCharsEl = document.getElementById('btnHudChars');
+  if (_btnHudCharsEl) _btnHudCharsEl.onclick = () => { sfx.init(); openCharSelectOverlay(); };
+  const _btnSaveSwitchEl = document.getElementById('btnSaveSwitchChar');
+  if (_btnSaveSwitchEl) _btnSaveSwitchEl.onclick = () => { sfx.init(); openCharSelectOverlay(); };
+  const _btnPauseCharsEl = document.getElementById('btnPauseChars');
+  if (_btnPauseCharsEl) _btnPauseCharsEl.onclick = () => { sfx.init(); openCharSelectOverlay(); };
   document.getElementById('dockStages').onclick = () => { sfx.init(); openStageModal(); };
   document.getElementById('dockBag').onclick = () => { sfx.init(); openBagModal(); };
   document.getElementById('dockCores').onclick = () => { sfx.init(); openCoreModal(); };
@@ -22825,7 +23932,7 @@
   document.getElementById('btnGoogleSignIn').onclick = () => { sfx.init(); fbSignInWithGoogle(); };
   document.getElementById('btnAuthOfflinePreview').onclick = () => {
     if (isMandatoryGoogleMode()) return;
-    sfx.init(); closeAuthGate(); updateAccountSyncUI();
+    sfx.init(); closeAuthGate(); updateAccountSyncUI(); openCharSelectOverlay();
   };
   document.getElementById('btnTitleAuthAction').onclick = () => {
     sfx.init();
@@ -22984,18 +24091,29 @@
       setSaveStatus('⚠️ 警告：清空將刪除所有境界、裝備、魔核、靈寵與靈石！若需保留請先下載備份。', true);
       return;
     }
-    const sk = getActiveStorageKey();
-    try { localStorage.removeItem(sk); } catch (_) {}
-    try { window.name = ''; } catch (_) {}
-    openSaveIdb().then(db => { if (!db) return; try { const tx = db.transaction('saves','readwrite'); tx.objectStore('saves').delete(sk); tx.oncomplete = () => db.close(); } catch (_) {} });
-    saveData = normalizeSaveObject(null); writeSave(true); refreshTitleSummary();
-    if (scene === 'combat' || scene === 'town') enterTown('🗑️ 已清空存檔重新開始！', '一切從凡人 Lv.1 重新踏上修仙大道！');
-    else renderSaveModal(fbUser ? '🗑️ 已清空並同步重置 Google 雲端存檔為凡人 Lv.1！' : '🗑️ 已清空存檔，恢復為凡人 Lv.1 初始進度！');
+    if (activeSlotIdx < 0) { setSaveStatus('⚠️ 目前沒有選中的角色格。', true); return; }
+    const keepName = (charRoster.slots[activeSlotIdx] && charRoster.slots[activeSlotIdx].name) || getCharDisplayName(saveData.char, activeSlotIdx);
+    deleteSlotLocal(activeSlotIdx);
+    saveData = normalizeSaveObject(null);
+    saveData.char.name = keepName;
+    saveData.createdAt = saveData.lastSavedAt = Date.now();
+    charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
+    writeSave(true); refreshTitleSummary();
+    const csOv = document.getElementById('charSelectOverlay');
+    if (csOv && !csOv.classList.contains('hidden')) renderCharSelectOverlay();
+    if (scene === 'combat' || scene === 'town') enterTown(`🗑️ 已清空【${keepName}】重新開始！`, '一切從凡人 Lv.1 重新踏上修仙大道（其餘角色格不受影響）！');
+    else renderSaveModal(fbUser ? `🗑️ 已清空格位${SLOT_CN_NUMS[activeSlotIdx]}【${keepName}】並同步重置雲端為凡人 Lv.1！` : `🗑️ 已清空格位${SLOT_CN_NUMS[activeSlotIdx]}【${keepName}】，恢復為凡人 Lv.1！`);
   };
   const _btnForceReload = document.getElementById('btnForceReloadNow');
   if (_btnForceReload) _btnForceReload.onclick = () => {
-    purgeAllLocalSaveCaches();
-    location.reload();
+    if (forceReloadShouldPurge) purgeAllLocalSaveCaches();
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set('_v', String(Date.now()));
+      location.replace(u.toString());
+    } catch (_) {
+      location.reload();
+    }
   };
   window.addEventListener('online', () => { if (!saveLockedByRemoteEpoch && fbUser && fbDb && fbDirty) fbPushCloudSave(); });
   document.addEventListener('visibilitychange', () => {
@@ -23015,7 +24133,7 @@
   });
   if (isWebOrigin()) {
     setTimeout(() => checkLiveServerVersion(), 4000);
-    setInterval(() => checkLiveServerVersion(), 120000);
+    setInterval(() => checkLiveServerVersion(), 60000);
   }
   document.getElementById('btnPauseBag').onclick = () => openBagModal();
   document.getElementById('btnPauseCores').onclick = () => openCoreModal();
@@ -23259,6 +24377,7 @@
       setAuthGateStatus('⏳ 正在檢查 Google 登入狀態…', 'info');
       try {
         await ensureFirebaseReady();
+        attachServerConfigListener();
         fbAuth.getRedirectResult().catch((e) => {
           if (e) setAuthGateStatus('❌ ' + translateFirebaseAuthErr(e), 'err');
         });
@@ -23283,7 +24402,11 @@
     }
   })();
 
-  // Refresh Title Summary & Showcase
+  // Hydrate initial slot CP metadata now that state/scene/recalcStats are initialized, then refresh Title
+  runtimeReady = true;
+  if (activeSlotIdx >= 0 && charRoster.slots[activeSlotIdx] && saveData && saveData.char) {
+    charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
+  }
   refreshTitleSummary();
 
   let showT = 0, lastTs = performance.now(), lastRenderTs = 0, lastMountPreviewTs = 0, modalBackdropRendered = false;
@@ -23323,10 +24446,13 @@
     if (scene === 'title') {
       townTime += dt; showT += dt;
       renderTown(ctx, townTime, Math.sin(townTime * 0.2) * 70, Math.cos(townTime * 0.15) * 28);
-      const sec = SECT_LIST[Math.floor(showT / 2.4) % SECT_LIST.length];
-      document.getElementById('titleHeroLabel').textContent = `${sec.name}・元嬰修士`;
-      const c = document.getElementById('titleHeroCanvas'), c2 = c.getContext('2d');
-      c2.clearRect(0, 0, 128, 128); drawCultivator(c2, 64, 84, { realmTier: 4, sectId: sec.id }, 1, showT * 6, showT, { scale: 1.68, noMount: true });
+      const _tOv = document.getElementById('titleOverlay');
+      if (_tOv && !_tOv.classList.contains('hidden')) {
+        const sec = SECT_LIST[Math.floor(showT / 2.4) % SECT_LIST.length];
+        document.getElementById('titleHeroLabel').textContent = `${sec.name}・元嬰修士`;
+        const c = document.getElementById('titleHeroCanvas'), c2 = c.getContext('2d');
+        c2.clearRect(0, 0, 128, 128); drawCultivator(c2, 64, 84, { realmTier: 4, sectId: sec.id }, 1, showT * 6, showT, { scale: 1.68, noMount: true });
+      }
     } else if (scene === 'town') { showT += dt; updateTown(dt); const foc = getTownCamFocus(); renderTown(ctx, townTime, foc.x, foc.y); updateHud(dt); }
     else if (scene === 'combat') { showT += dt; updateCombat(dt); renderCombatWorld(); updateHud(dt); }
     if ((scene === 'town' || scene === 'combat') && !activeModal && touchOrigin && touchCur) {
