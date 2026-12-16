@@ -460,13 +460,14 @@
   }
 
   /* ===== High-Priority Rarity & Toggle Overrides ===== */
-  .rar-common    { border-color: #94a3b8 !important; background: linear-gradient(160deg, #252c38 0%, #181d26 100%); }
-  .rar-magic     { border-color: #3b82f6 !important; background: linear-gradient(160deg, #1b2a46 0%, #141c2e 100%); box-shadow: inset 0 0 12px rgba(59,130,246,0.18); }
-  .rar-rare      { border-color: #eab308 !important; background: linear-gradient(160deg, #382f15 0%, #211c10 100%); box-shadow: inset 0 0 14px rgba(234,179,8,0.22); }
-  .rar-legendary { border-color: #f97316 !important; background: linear-gradient(160deg, #422311 0%, #24140d 100%); box-shadow: inset 0 0 16px rgba(249,115,22,0.28); }
-  .rar-set       { border-color: #22c55e !important; background: linear-gradient(160deg, #123622 0%, #0e2117 100%); box-shadow: inset 0 0 16px rgba(34,197,94,0.28); }
-  .rar-ancient   { border-color: #f43f5e !important; background: linear-gradient(160deg, #4c0d24 0%, #230914 55%, #3a190a 100%); box-shadow: inset 0 0 18px rgba(251,191,36,0.34), 0 0 8px rgba(244,63,94,0.32); }
-  .rar-ancient-set { border-color: #34d399 !important; background: linear-gradient(150deg, #064e3b 0%, #1c1026 52%, #4a151b 100%); box-shadow: inset 0 0 20px rgba(52,211,153,0.42), 0 0 10px rgba(251,191,36,0.38); }
+  .rar-common         { border-color: #94a3b8 !important; background: linear-gradient(160deg, #252c38 0%, #181d26 100%); }
+  .rar-magic          { border-color: #3b82f6 !important; background: linear-gradient(160deg, #1b2a46 0%, #141c2e 100%); box-shadow: inset 0 0 12px rgba(59,130,246,0.20); }
+  .rar-rare           { border-color: #eab308 !important; background: linear-gradient(160deg, #3a3014 0%, #211c10 100%); box-shadow: inset 0 0 14px rgba(234,179,8,0.24); }
+  .rar-legendary      { border-color: #f97316 !important; background: linear-gradient(160deg, #442410 0%, #24140d 100%); box-shadow: inset 0 0 16px rgba(249,115,22,0.30); }
+  .rar-true-legendary { border-color: #a855f7 !important; background: linear-gradient(160deg, #3b1360 0%, #1d0c30 60%, #2c1046 100%); box-shadow: inset 0 0 18px rgba(168,85,247,0.40), 0 0 6px rgba(192,132,252,0.30); }
+  .rar-set            { border-color: #22c55e !important; background: linear-gradient(160deg, #113822 0%, #0d2116 100%); box-shadow: inset 0 0 16px rgba(34,197,94,0.30); }
+  .rar-ancient        { border-color: #f43f5e !important; background: linear-gradient(160deg, #520c25 0%, #240814 55%, #3d1808 100%); box-shadow: inset 0 0 19px rgba(251,191,36,0.40), 0 0 9px rgba(244,63,94,0.42); }
+  .rar-ancient-set    { border-color: #14b8a6 !important; background: linear-gradient(150deg, #064e4b 0%, #0b2530 55%, #163d3b 100%); box-shadow: inset 0 0 20px rgba(45,212,191,0.48), 0 0 10px rgba(250,204,21,0.48); }
   .auto-on { background: linear-gradient(180deg, #10b981 0%, #047857 100%) !important; border-color: #6ee7b7 !important; color: #fff !important; box-shadow: 0 0 12px rgba(16,185,129,0.55) !important; }
   .hud-run-txt { color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.95), 0 0 4px rgba(0,0,0,0.85); }
   .hud-top-row {
@@ -1429,7 +1430,7 @@
             <span class="h-4 w-px bg-[#475569]"></span>
             <button id="btnSellJunk" class="xian-btn xian-btn-crimson px-1.5 sm:px-2 py-1 text-[10.5px] sm:text-xs">💰 售白/藍</button>
             <button id="btnSellRare" class="xian-btn xian-btn-crimson px-1.5 sm:px-2 py-1 text-[10.5px] sm:text-xs" style="border-color:#eab308;color:#fef08a;" title="一鍵販賣儲物袋中所有黃裝（自動保護已強化與已鑲魔核裝備）">🟡 售黃裝</button>
-            <button id="btnSellLegend" class="xian-btn xian-btn-crimson px-1.5 sm:px-2 py-1 text-[10.5px] sm:text-xs" style="border-color:#f97316;color:#fed7aa;" title="一鍵販賣儲物袋中所有普通暗金（通用暗金／真＊暗金；自動保護上古＊暗金、綠套、已強化與已鑲魔核裝備）">🟠 售暗金</button>
+            <button id="btnSellLegend" class="xian-btn xian-btn-crimson px-1.5 sm:px-2 py-1 text-[10.5px] sm:text-xs" style="border-color:#f97316;color:#fed7aa;" title="一鍵販賣儲物袋中所有【🟠 普通暗金】（自動保護 🟣 真＊暗金、🔴 上古＊暗金、🟢 綠套、🩵 上古＊綠套、已強化與已鑲魔核裝備）">🟠 售普通暗金</button>
             <button id="btnSellUnusable" class="xian-btn xian-btn-crimson px-1.5 sm:px-2 py-1 text-[10.5px] sm:text-xs" title="一鍵販賣儲物袋中已鑑定但目前無法穿戴的裝備（自動保護未鑑定、上古裝、已強化與已鑲魔核裝備）">🚫 售不能穿</button>
           </div>
         </div>
@@ -3099,8 +3100,7 @@
     return getItemSlotDef(slotId).name;
   }
   function getItemSvgIcon(item, colorOverride = null) {
-    const rd = (item && RARITIES[item.rarity]) || RARITIES.common;
-    const c = colorOverride || rd.color;
+    const c = colorOverride || getItemRarityColor(item);
     const slot = item ? (item.slot || item.itemSlot || 'weapon') : 'weapon';
     const sect = item ? (item.sectReq || '') : '';
     const hi = 'rgba(255,255,255,0.74)';
@@ -3140,7 +3140,7 @@
     common:    { id:'common',    name:'凡品',       color:'#cbd5e1', css:'rar-common',    affixMin:1, affixMax:1, mult:1.0,  needId:false, idBase:0,   sellBase:18,  beam:null },
     magic:     { id:'magic',     name:'靈品',       color:'#60a5fa', css:'rar-magic',     affixMin:2, affixMax:2, mult:1.25, needId:true,  idBase:35,  sellBase:45,  beam:'#3b82f6' },
     rare:      { id:'rare',      name:'珍品',       color:'#facc15', css:'rar-rare',      affixMin:3, affixMax:3, mult:1.55, needId:true,  idBase:85,  sellBase:110, beam:'#eab308' },
-    legendary: { id:'legendary', name:'真＊暗金',   color:'#fb923c', css:'rar-legendary', affixMin:4, affixMax:4, mult:1.90, needId:true,  idBase:210, sellBase:280, beam:'#f97316' },
+    legendary: { id:'legendary', name:'暗金',       color:'#fb923c', css:'rar-legendary', affixMin:4, affixMax:4, mult:1.90, needId:true,  idBase:210, sellBase:280, beam:'#f97316' },
     set:       { id:'set',       name:'仙門套裝',   color:'#4ade80', css:'rar-set',       affixMin:4, affixMax:4, mult:1.92, needId:true,  idBase:240, sellBase:320, beam:'#22c55e' },
     ancient:   { id:'ancient',   name:'上古＊暗金', color:'#fb7185', css:'rar-ancient',   affixMin:4, affixMax:4, mult:2.15, needId:true,  idBase:360, sellBase:520, beam:'#f43f5e' },
   };
@@ -3148,19 +3148,43 @@
   function isAncientSetItem(it) {
     return !!(it && it.rarity === 'set' && it.ancientSet);
   }
+  function isTrueLegendaryItem(it) {
+    return !!(it && it.rarity === 'legendary' && !it.ancientId && !it.ancientSet && (!it.pre30 || !!it.legPower));
+  }
+  function isPlainLegendaryItem(it) {
+    return !!(it && it.rarity === 'legendary' && !!it.pre30 && !it.legPower && !it.ancientId && !it.ancientSet);
+  }
+  function getItemTierRank(it) {
+    if (!it) return 0;
+    if (isAncientSetItem(it)) return 7;
+    if (it.rarity === 'ancient') return 6;
+    if (it.rarity === 'set') return 5;
+    if (isTrueLegendaryItem(it)) return 4;
+    if (it.rarity === 'legendary') return 3;
+    if (it.rarity === 'rare') return 2;
+    if (it.rarity === 'magic') return 1;
+    return 0;
+  }
   function getItemRarityCss(it) {
     if (isAncientSetItem(it)) return 'rar-ancient-set';
+    if (isTrueLegendaryItem(it)) return 'rar-true-legendary';
     return (it && RARITIES[it.rarity] && RARITIES[it.rarity].css) || 'rar-common';
   }
   function getItemRarityColor(it) {
-    if (isAncientSetItem(it)) return '#6ee7b7';
+    if (isAncientSetItem(it)) return '#2dd4bf';
+    if (isTrueLegendaryItem(it)) return '#c084fc';
     return (it && RARITIES[it.rarity] && RARITIES[it.rarity].color) || '#cbd5e1';
+  }
+  function getItemRarityBeam(it) {
+    if (isAncientSetItem(it)) return '#14b8a6';
+    if (isTrueLegendaryItem(it)) return '#a855f7';
+    return (it && RARITIES[it.rarity] && RARITIES[it.rarity].beam) || null;
   }
   function getItemRarityLabel(it) {
     if (!it) return '';
     if (isAncientSetItem(it)) return '上古＊綠套';
     if (it.rarity === 'ancient') return '上古＊暗金';
-    if (it.rarity === 'legendary' && it.pre30) return '暗金';
+    if (isPlainLegendaryItem(it)) return '暗金';
     if (it.rarity === 'legendary') return '真＊暗金';
     const rd = RARITIES[it.rarity];
     return rd ? rd.name : '';
@@ -11475,7 +11499,7 @@
           syncMilestoneMounts(false);
           recalcStats();
           state.enemyProjs = [];
-          state.zones = state.zones.filter(z => z.kind !== 'boss_telegraph' && z.kind !== 'event_lightning');
+          state.zones = state.zones.filter(z => !HOSTILE_TELEGRAPH_KINDS.has(z.kind));
           for (const rem of state.enemies) { if (!rem.dead && !rem.isBoss) { rem.dead = true; state.effects.push({ kind: 'pop', x: rem.x, y: rem.y, r: rem.r * 1.2, color: '#fde047', life: 0.25, maxLife: 0.25 }); } }
           syncPlayerToSave(true); sfx.breakthrough();
           const nxtBt = getNextBreakthroughStatus(p);
@@ -11519,7 +11543,7 @@
           }
           // Clear hostile bullets, red zones & disperse remaining mobs so player gets a crisp 5s loot collection window!
           state.enemyProjs = [];
-          state.zones = state.zones.filter(z => z.kind !== 'boss_telegraph' && z.kind !== 'event_lightning' && z.kind !== 'enemy_hazard');
+          state.zones = state.zones.filter(z => !HOSTILE_ZONE_KINDS.has(z.kind));
           for (const rem of state.enemies) { if (!rem.dead && !rem.isBoss) { rem.dead = true; state.effects.push({ kind: 'pop', x: rem.x, y: rem.y, r: rem.r * 1.2, color: '#fde047', life: 0.25, maxLife: 0.25 }); } }
           syncPlayerToSave(true); sfx.breakthrough();
           const nxtBt2 = getNextBreakthroughStatus(p);
@@ -12848,6 +12872,14 @@
   // =========================================================================
   // 13. SPAWNING, LEVELING, BREAKTHROUGHS (10 / 30 / 60 / 100) & SKILL CARDS
   // =========================================================================
+  const HOSTILE_TELEGRAPH_KINDS = new Set(['boss_telegraph', 'boss_cone', 'boss_beam', 'boss_donut', 'event_lightning']);
+  const HOSTILE_ZONE_KINDS = new Set(['boss_telegraph', 'boss_cone', 'boss_beam', 'boss_donut', 'event_lightning', 'enemy_hazard']);
+  function ptSegDist2D(qx, qy, ax, ay, bx, by) {
+    const sx = bx - ax, sy = by - ay, l2 = sx * sx + sy * sy;
+    if (l2 < 1e-4) return Math.hypot(qx - ax, qy - ay);
+    const t = Math.max(0, Math.min(1, ((qx - ax) * sx + (qy - ay) * sy) / l2));
+    return Math.hypot(qx - (ax + sx * t), qy - (ay + sy * t));
+  }
   const RANGED_MOB_SPAWN_WEIGHT = 0.40; // 遠程怪生成權重減半（1遠+2近 -> 約16.7%遠程 / 83.3%近戰，畫面清爽不彈幕海）
   function pickStageMobKey(stg) {
     const list = (stg && stg.mobs && stg.mobs.length) ? stg.mobs : ['wolf_gang_thug'];
@@ -13079,7 +13111,11 @@
       : ['wolf','tiger','fox','assassin','yaksha','beetle','roc','bandit','tianque'].includes(shapeOrStyle) ? 'lunge'
       : ['golem','boar','turtle','crab','knight','corpse_puppet','blood_jiangshi'].includes(shapeOrStyle) ? 'guard'
       : ['toad','spider','vine','wraith','evil_cultivator','ghost_cultivator'].includes(shapeOrStyle) ? 'hazard'
-      : null;
+      : ['ape','demon','rival_disciple'].includes(shapeOrStyle) ? 'slam'
+      : ['bat','hehuan','snake'].includes(shapeOrStyle) ? 'swoop'
+      : ['skull','eye','star_elder'].includes(shapeOrStyle) ? 'blink'
+      : (isRangedEnemy || ['bee','rogue','star_guard','mulan'].includes(shapeOrStyle)) ? 'volley'
+      : 'slam';
     const hazardElement = (mobKey.includes('flame') || mobKey.includes('corrupted') || mobKey.includes('magma')) ? 'flame'
       : (mobKey.includes('frost') || mobKey.includes('ice')) ? 'frost' : 'venom';
 
@@ -14281,7 +14317,7 @@
             const evDiff = state.isEndless ? getEndlessTierInfo(state.wave).diff : (state.difficulty || 'normal');
             const item = generateItem(rollDropItemLevel(p.level, 'mini', evDiff, stg.id), rollLootRarity('mini', stg.id, p.level), null, null, { playerLv: p.level, stageId: stg.id, diff: evDiff });
             saveData.bag.push(item); state.lootedThisRun.push(item); writeSave(); sfx.loot(true);
-            addFloatText(p.x, p.y - 36, `🎁 黑市盲盒：未鑑定${RARITIES[item.rarity].name}`, RARITIES[item.rarity].color, 15, true);
+            addFloatText(p.x, p.y - 36, `🎁 黑市盲盒：未鑑定${getItemRarityLabel(item)}`, getItemRarityColor(item), 15, true);
             showZoneToast(`🎁 黑市盲盒入手【未鑑定${RARITIES[item.rarity].name}】！`, `Lv.${item.ilvl} 已收入儲物袋，回坊市鑑定！`);
             return true;
           },
@@ -14516,12 +14552,15 @@
       let evx = e.vx || 0, evy = e.vy || 0;
       const isLunging = (e.windupTimer > 0 || e.dashTimer > 0);
       if (e.dashTimer > 0) {
-        const ds = e.spd * (e.dashSpdMult || 2.3);
+        const baseDs = e.spd * (e.dashSpdMult || 2.3);
+        const ds = (e.isBoss && e.enraged) ? Math.max(baseDs * 1.5, (p.lastEffSpd || p.speed || 200) * 1.65) : baseDs;
         evx = Math.cos(e.dashAng) * ds; evy = Math.sin(e.dashAng) * ds;
       } else if (e.windupTimer > 0) {
         evx = 0; evy = 0;
-      } else if (Math.hypot(evx, evy) < 1 && (e.stunTimer || 0) <= 0) {
-        const est = (e.spd || 75) * ((e.isBoss && e.enraged) ? 2.0 : 1.0);
+      } else if (Math.hypot(evx, evy) < 1 && ((e.stunTimer || 0) <= 0 || (e.isBoss && e.enraged))) {
+        const est = (e.isBoss && e.enraged)
+          ? Math.max((e.spd || 75) * 4.0, (p.lastEffSpd || p.speed || 200) * 1.15)
+          : (e.spd || 75);
         evx = (dx / d) * est; evy = (dy / d) * est;
       }
       const hardR = e.r + (e.isBoss ? 32 : 27);
@@ -14545,21 +14584,29 @@
     const dangerZones = [];
     let urgentTelegraph = false;
     for (const z of state.zones) {
-      if (z.kind !== 'boss_telegraph' && z.kind !== 'event_lightning' && z.kind !== 'enemy_hazard') continue;
+      if (!HOSTILE_ZONE_KINDS.has(z.kind)) continue;
+      const effR = z.r || z.outerR || z.len || 80;
       const zd = Math.hypot(p.x - z.x, p.y - z.y);
-      if (zd < z.r + 160) {
+      if (zd < effR + 160) {
         dangerZones.push(z);
-        if (z.kind !== 'enemy_hazard' && zd < z.r + 16 && z.life < 0.52) urgentTelegraph = true;
+        if (z.kind !== 'enemy_hazard' && z.life < 0.52) {
+          if (z.kind === 'boss_donut') {
+            if (zd >= (z.innerR || 0) - 10 && zd <= (z.outerR || effR) + 14) urgentTelegraph = true;
+          } else if (z.kind === 'boss_beam') {
+            const bd = ptSegDist2D(p.x, p.y, z.x, z.y, z.x + Math.cos(z.ang) * (z.len || 300), z.y + Math.sin(z.ang) * (z.len || 300));
+            if (bd < (z.halfW || 16) + 14) urgentTelegraph = true;
+          } else if (z.kind === 'boss_cone') {
+            const da = Math.abs(Math.atan2(Math.sin(Math.atan2(p.y - z.y, p.x - z.x) - z.ang), Math.cos(Math.atan2(p.y - z.y, p.x - z.x) - z.ang)));
+            if (zd < effR + 14 && da <= (z.spread || 1.2) * 0.55) urgentTelegraph = true;
+          } else if (zd < effR + 16) {
+            urgentTelegraph = true;
+          }
+        }
       }
     }
 
     // Distance from point (qx, qy) to segment (ax, ay)-(bx, by)
-    const ptSegDist = (qx, qy, ax, ay, bx, by) => {
-      const sx = bx - ax, sy = by - ay, l2 = sx * sx + sy * sy;
-      if (l2 < 1e-4) return Math.hypot(qx - ax, qy - ay);
-      const t = Math.max(0, Math.min(1, ((qx - ax) * sx + (qy - ay) * sy) / l2));
-      return Math.hypot(qx - (ax + sx * t), qy - (ay + sy * t));
-    };
+    const ptSegDist = ptSegDist2D;
 
     // Unified predictive danger evaluator at world coordinate (qx, qy) after dtAhead seconds
     const evalDanger = (qx, qy, dtAhead) => {
@@ -14594,16 +14641,40 @@
         const pRad = (ep.r || 6.5) + 24;
         if (pd < pRad) pen += 380 + (pRad - pd) * 18;
       }
-      // Red boss warning telegraphs, lightning strikes & enemy hazard pools
+      // Red boss warning telegraphs (circle, cone, beam, donut), lightning strikes & enemy hazard pools
       for (let i = 0; i < dangerZones.length; i++) {
         const z = dangerZones[i];
+        const urg = z.life < 0.7 ? 2.0 : 1.1;
+        if (z.kind === 'boss_beam') {
+          const bx2 = z.x + Math.cos(z.ang) * (z.len || 300), by2 = z.y + Math.sin(z.ang) * (z.len || 300);
+          const bd = ptSegDist(qx, qy, z.x, z.y, bx2, by2);
+          const bRad = (z.halfW || 16) + 26;
+          if (bd < bRad) pen += (560 + (bRad - bd) * 18) * urg;
+          continue;
+        }
         const zd = Math.hypot(qx - z.x, qy - z.y);
+        if (z.kind === 'boss_donut') {
+          const inR = (z.innerR || 80) - 18, outR = (z.outerR || z.r || 220) + 24;
+          if (zd >= inR && zd <= outR) {
+            const distEdge = Math.min(zd - inR, outR - zd);
+            pen += (540 + distEdge * 14) * urg;
+          }
+          continue;
+        }
+        if (z.kind === 'boss_cone') {
+          const cR = (z.r || 160) + 24;
+          if (zd < cR) {
+            const da = Math.abs(Math.atan2(Math.sin(Math.atan2(qy - z.y, qx - z.x) - z.ang), Math.cos(Math.atan2(qy - z.y, qx - z.x) - z.ang)));
+            const halfSp = (z.spread || 1.2) * 0.56;
+            if (da <= halfSp) pen += (540 + (cR - zd) * 12) * urg;
+          }
+          continue;
+        }
         const margin = z.kind === 'enemy_hazard' ? 20 : 28;
         if (zd < z.r + margin) {
           if (z.kind === 'enemy_hazard') {
             pen += 210 + (z.r + margin - zd) * 8;
           } else {
-            const urg = z.life < 0.7 ? 2.0 : 1.1;
             pen += (540 + (z.r + margin - zd) * 16) * urg;
           }
         }
@@ -14984,6 +15055,7 @@
       * ((p.setSpiritCStacks > 0 && p.setSpiritCTimer > 0) ? (1 + p.setSpiritCStacks * 0.025) : 1)
       * ((p.setRogueCTimer || 0) > 0 ? 1.20 : 1);
     const effSpd = p.speed * (p.spiritHaste > 0 ? 1.18 : 1) * legMoveSpdMult;
+    p.lastEffSpd = effSpd;
     if (p.dashTimer > 0) { p.dashTimer -= dt; p.vx = p.dashDx * effSpd * 2.9; p.vy = p.dashDy * effSpd * 2.9; }
     else { const ml = Math.hypot(mx, my); if (ml > 0) { p.vx = (mx / ml) * effSpd; p.vy = (my / ml) * effSpd; if (Math.abs(mx) > 0.1) p.dir = mx < 0 ? -1 : 1; p.walkPhase += dt * 11; } else { p.vx = 0; p.vy = 0; } }
     p.x += p.vx * dt; p.y += p.vy * dt;
@@ -15107,7 +15179,7 @@
             showZoneToast(`⚜️ 無盡第 ${state.wave} 層（${etInfo.short}）・鎮塔護法【${mb.name}】現身！`, `當前映照：${state.stage.name}${etInfo.affixCnt > 0 ? ` · ${etInfo.affixCnt} 詞綴` : ''}`);
           } else if (state.wave === 25 || state.wave === 45 || state.wave === 65) {
             sfx.breakthrough(); state.shake = 8;
-            showZoneToast(`⚡ 踏入無盡新域・第 ${state.wave} 層【${etInfo.label}】！`, state.wave === 25 ? '強化魔劫 · 1～2詞綴＋破甲提速，39層起魔劫煞壓！' : state.wave === 45 ? '強化修羅 · 2～3詞綴＋半血雙倍狂暴＋修羅煞壓（治療/護盾 -12%~-20%）！' : '靈界極限啟動！三詞綴＋高坡度強化＋破甲加速＋靈界威壓（最高 -50%）！');
+            showZoneToast(`⚡ 踏入無盡新域・第 ${state.wave} 層【${etInfo.label}】！`, state.wave === 25 ? '強化魔劫 · 1～2詞綴＋破甲提速，39層起魔劫煞壓！' : state.wave === 45 ? '強化修羅 · 2～3詞綴＋半血極速狂暴＋修羅煞壓（治療/護盾 -12%~-20%）！' : '靈界極限啟動！三詞綴＋高坡度強化＋破甲加速＋靈界威壓（最高 -50%）！');
           } else {
             const nextBossF = Math.ceil(state.wave / 5) * 5;
             showZoneToast(`🗼 無盡鎮魔塔・第 ${state.wave} 層 (${etInfo.short})`, `${state.stage.name} · 距鎮塔首領還有 ${nextBossF - state.wave} 層`);
@@ -15298,7 +15370,43 @@
     for (let i = state.zones.length - 1; i >= 0; i--) {
       const z = state.zones[i]; z.life -= dt; if (z.followPlayer) { z.x = p.x; z.y = p.y; }
       if (z.kind === 'boss_telegraph') {
-        if (z.life <= 0) { sfx.boom(); state.effects.push({ kind: 'ring', x: z.x, y: z.y, r: z.r, color: '#ef4444', life: 0.30, maxLife: 0.30 }); if (Math.hypot(p.x - z.x, p.y - z.y) <= z.r) hurtPlayer(z.dmg, true); state.zones.splice(i, 1); }
+        if (z.life <= 0) { sfx.boom(); state.effects.push({ kind: 'ring', x: z.x, y: z.y, r: z.r, color: z.color || '#ef4444', life: 0.30, maxLife: 0.30 }); if (Math.hypot(p.x - z.x, p.y - z.y) <= z.r) hurtPlayer(z.dmg, z.isMajor !== false); state.zones.splice(i, 1); }
+        continue;
+      }
+      if (z.kind === 'boss_cone') {
+        if (z.life <= 0) {
+          sfx.slash();
+          const col = z.color || '#ef4444';
+          state.effects.push({ kind: 'arc', x: z.x, y: z.y, ang: z.ang, r: z.r, spread: z.spread, color: col, life: 0.28, maxLife: 0.28 });
+          const dd = Math.hypot(p.x - z.x, p.y - z.y);
+          const da = Math.abs(Math.atan2(Math.sin(Math.atan2(p.y - z.y, p.x - z.x) - z.ang), Math.cos(Math.atan2(p.y - z.y, p.x - z.x) - z.ang)));
+          if (dd <= z.r + 6 && da <= z.spread * 0.52) hurtPlayer(z.dmg, z.isMajor !== false);
+          state.zones.splice(i, 1);
+        }
+        continue;
+      }
+      if (z.kind === 'boss_beam') {
+        if (z.life <= 0) {
+          sfx.boom();
+          const col = z.color || '#f43f5e';
+          const len = z.len || 360, hw = z.halfW || 18;
+          state.effects.push({ kind: 'beam', x: z.x, y: z.y, ang: z.ang, len, halfW: hw, color: col, life: 0.28, maxLife: 0.28 });
+          const bd = ptSegDist2D(p.x, p.y, z.x, z.y, z.x + Math.cos(z.ang) * len, z.y + Math.sin(z.ang) * len);
+          if (bd <= hw + 9) hurtPlayer(z.dmg, z.isMajor !== false);
+          state.zones.splice(i, 1);
+        }
+        continue;
+      }
+      if (z.kind === 'boss_donut') {
+        if (z.life <= 0) {
+          sfx.boom();
+          const col = z.color || '#fb923c';
+          state.effects.push({ kind: 'ring', x: z.x, y: z.y, r: z.outerR, color: col, life: 0.34, maxLife: 0.34 });
+          state.effects.push({ kind: 'ring', x: z.x, y: z.y, r: z.innerR, color: '#5eead4', life: 0.28, maxLife: 0.28 });
+          const dd = Math.hypot(p.x - z.x, p.y - z.y);
+          if (dd >= z.innerR - 4 && dd <= z.outerR + 4) hurtPlayer(z.dmg, z.isMajor !== false);
+          state.zones.splice(i, 1);
+        }
         continue;
       }
       if (z.kind === 'enemy_hazard') {
@@ -15363,8 +15471,11 @@
     // Enemies (+ Clean Archetype Skills: Lunge / Guard / Hazard Pool + Mini-Boss & 4-Pattern Boss Skills!)
     let activeLungers = 0;
     for (const _e of state.enemies) if (!_e.dead && !_e.isBoss && !_e.isMiniBoss && (_e.windupTimer > 0 || _e.dashTimer > 0)) activeLungers++;
-    let activeHazards = 0;
-    for (const _z of state.zones) if (_z.kind === 'enemy_hazard') activeHazards++;
+    let activeHazards = 0, activeMobZones = 0;
+    for (const _z of state.zones) {
+      if (_z.kind === 'enemy_hazard') activeHazards++;
+      else if (_z.fromMob) activeMobZones++;
+    }
 
     for (let i = state.enemies.length - 1; i >= 0; i--) {
       const e = state.enemies[i]; if (e.dead) { state.enemies.splice(i, 1); continue; }
@@ -15419,11 +15530,22 @@
         }
         if (e.poisonTimer <= 0) e.poisonStacks = 0;
       }
-      if (e.guardTimer > 0) e.guardTimer = Math.max(0, e.guardTimer - dt);
+      if (e.guardTimer > 0) {
+        e.guardTimer = Math.max(0, e.guardTimer - dt);
+        if (e.guardTimer <= 0 && !e.isBoss && !e.dead && d < 180) {
+          // 鐵壁護體解除時震出近身小衝擊波，避免近戰無腦貼臉站樁
+          state.effects.push({ kind: 'ring', x: e.x, y: e.y, r: 68, color: '#fbbf24', life: 0.26, maxLife: 0.26 });
+          if (d <= 72) hurtPlayer(Math.max(4, Math.round(e.dmg * 0.55)), false);
+        }
+      }
       if (e.castGlow > 0) e.castGlow = Math.max(0, e.castGlow - dt);
       if (e.orbImm) for (const k in e.orbImm) e.orbImm[k] -= dt;
       if (e.eventRole === 'chest' || e.eventRole === 'pillar') { e.vx = 0; e.vy = 0; e.kbVx = 0; e.kbVy = 0; continue; }
       const sm = e.stunTimer > 0 ? 0 : e.freezeTimer > 0 ? 0.25 : e.slowTimer > 0 ? 0.52 : 1;
+      const bossEnraged = !!(e.isBoss && e.enraged);
+      const effSm = bossEnraged
+        ? (e.stunTimer > 0 ? 0.55 : e.freezeTimer > 0 ? 0.75 : e.slowTimer > 0 ? 0.88 : 1.0)
+        : sm;
       if (e.eventRole === 'goblin') {
         const fleeA = Math.atan2(e.y - p.y, e.x - p.x) + Math.sin(state.time * 3.6 + e.seed) * 0.55;
         const gSpd = d > 460 ? e.spd * 0.35 : e.spd;
@@ -15448,7 +15570,9 @@
       }
       if (e.dashTimer > 0) {
         e.dashTimer -= dt;
-        const ds = e.spd * (e.dashSpdMult || 2.3) * Math.max(0.5, sm);
+        const ds = bossEnraged
+          ? Math.max(e.spd * (e.dashSpdMult || 3.2) * 1.5 * Math.max(0.75, effSm), (p.lastEffSpd || p.speed || 200) * 1.65)
+          : (e.spd * (e.dashSpdMult || 2.3) * Math.max(0.5, sm));
         e.vx = Math.cos(e.dashAng) * ds; e.vy = Math.sin(e.dashAng) * ds;
         e.x += e.vx * dt; e.y += e.vy * dt;
         if (e.dashTimer <= 0 && e.isBoss) {
@@ -15463,8 +15587,15 @@
       // Ranged monsters pause/strafe slower when within shooting range so they fight like true ranged attackers!
       const rangedHold = (e.ranged && !e.isMiniBoss && d > 155 && d < ((e.projCfg && e.projCfg.range) || 390) * 0.85) ? 0.42 : 1.0;
       const bloodlustOn = !!(e.affixes && e.affixes.includes('bloodlust') && e.hp < e.maxHp * 0.50);
-      const rageSpd = ((e.isBoss && e.enraged) ? 2.0 : 1.0) * (bloodlustOn ? 1.25 : 1.0) * (e.bountyEnraged ? 1.25 : 1.0) * (state.eventBuffs && state.eventBuffs.mistTimer > 0 ? 1.15 : 1.0);
-      e.vx = Math.cos(a) * e.spd * sm * rangedHold * rageSpd; e.vy = Math.sin(a) * e.spd * sm * rangedHold * rageSpd;
+      const rageSpd = (bossEnraged ? 4.0 : 1.0) * (bloodlustOn ? 1.25 : 1.0) * (e.bountyEnraged ? 1.25 : 1.0) * (state.eventBuffs && state.eventBuffs.mistTimer > 0 ? 1.15 : 1.0);
+      let moveSpd = e.spd * effSm * rangedHold * rageSpd;
+      if (bossEnraged) {
+        const pSpdNow = p.lastEffSpd || p.speed || 200;
+        // 狂暴必追保底：常態至少玩家移速 1.15 倍，被減速仍保有 1.05 倍（冰凍 0.90 倍／暈眩 0.72 倍），徹底杜絕純風箏耗死首領
+        const floorMult = e.stunTimer > 0 ? 0.72 : e.freezeTimer > 0 ? 0.90 : e.slowTimer > 0 ? 1.05 : 1.15;
+        moveSpd = Math.max(moveSpd, pSpdNow * floorMult);
+      }
+      e.vx = Math.cos(a) * moveSpd; e.vy = Math.sin(a) * moveSpd;
       e.x += (e.vx + e.kbVx) * dt; e.y += (e.vy + e.kbVy) * dt; e.kbVx *= Math.pow(0.02, dt); e.kbVy *= Math.pow(0.02, dt);
 
       // 魔劫／修羅 Boss & Mini-Boss 詞綴機關 (⚡雷霆 / 🔥業火 / 🌀吸靈; 🛡️堅壁與🩸嗜血於減傷/速生效)
@@ -15509,25 +15640,60 @@
         }
       }
 
-      // Normal Mob Archetype Skills (Strictly capped to keep combat crisp & uncluttered!)
+      // Normal Mob Archetype Skills (7 distinct archetypes covering 100% of MOB_TYPES; strictly capped for crisp readability!)
       if (!e.isBoss && !e.isMiniBoss && e.mobSkill && sm > 0) {
         e.skillCd = (e.skillCd || 4) - dt;
         if (e.skillCd <= 0) {
-          if (e.mobSkill === 'lunge' && d > 110 && d < 250 && activeLungers < 2) {
+          if (e.mobSkill === 'lunge' && d > 110 && d < 260 && activeLungers < 3) {
             activeLungers++;
-            e.windupTimer = 0.46; e.dashAng = a; e.dashDist = Math.min(200, d + 32);
-            e.skillCd = 6.0 + Math.random() * 2.5;
+            e.windupTimer = 0.46; e.dashAng = a; e.dashDist = Math.min(205, d + 32);
+            e.skillCd = 5.6 + Math.random() * 2.4;
           } else if (e.mobSkill === 'guard' && e.hp < e.maxHp * 0.85 && e.guardTimer <= 0) {
             e.guardTimer = 2.6;
-            e.skillCd = 7.8 + Math.random() * 2.2;
-          } else if (e.mobSkill === 'hazard' && d < 320 && activeHazards < 3) {
+            e.skillCd = 7.4 + Math.random() * 2.2;
+          } else if (e.mobSkill === 'hazard' && d < 320 && activeHazards < 4) {
             activeHazards++;
             state.zones.push({
               kind: 'enemy_hazard', elem: e.hazardElement || 'venom',
               x: p.x + (Math.random() - 0.5) * 60, y: p.y + (Math.random() - 0.5) * 60,
               r: 44, dmg: Math.max(4, Math.round(e.dmg * 0.42)), tick: 0.35, tickRate: 0.65, life: 3.4, maxLife: 3.4,
             });
-            e.skillCd = 7.0 + Math.random() * 2.5;
+            e.skillCd = 6.8 + Math.random() * 2.4;
+          } else if (e.mobSkill === 'slam' && d < 155 && activeMobZones < 3) {
+            activeMobZones++;
+            state.zones.push({ kind: 'boss_telegraph', x: e.x + Math.cos(a) * Math.min(48, d * 0.5), y: e.y + Math.sin(a) * Math.min(48, d * 0.5), r: 62, dmg: Math.max(5, Math.round(e.dmg * 0.95)), life: 0.82, maxLife: 0.82, color: '#f97316', isMajor: false, fromMob: true });
+            e.castGlow = 0.55;
+            e.skillCd = 6.2 + Math.random() * 2.4;
+          } else if (e.mobSkill === 'swoop' && d < 195 && activeMobZones < 3) {
+            activeMobZones++;
+            state.zones.push({ kind: 'boss_cone', x: e.x, y: e.y, ang: a, spread: 0.82, r: 132, dmg: Math.max(5, Math.round(e.dmg * 0.90)), life: 0.78, maxLife: 0.78, color: e.color || '#f43f5e', isMajor: false, fromMob: true });
+            e.castGlow = 0.55;
+            e.skillCd = 5.8 + Math.random() * 2.4;
+          } else if (e.mobSkill === 'blink' && d > 165 && d < 395 && activeMobZones < 2) {
+            activeMobZones++;
+            state.effects.push({ kind: 'pop', x: e.x, y: e.y, r: e.r * 1.4, color: '#c084fc', life: 0.25, maxLife: 0.25 });
+            const sideA = Math.atan2(e.y - p.y, e.x - p.x) + (Math.random() < 0.5 ? 1.15 : -1.15);
+            const bDist = 165 + Math.random() * 35;
+            e.x = p.x + Math.cos(sideA) * bDist; e.y = p.y + Math.sin(sideA) * bDist;
+            const aimAfter = Math.atan2(p.y - e.y, p.x - e.x);
+            state.zones.push({ kind: 'boss_beam', x: e.x, y: e.y, ang: aimAfter, len: 235, r: 235, halfW: 11, dmg: Math.max(5, Math.round(e.dmg * 0.92)), life: 0.90, maxLife: 0.90, color: '#e879f9', isMajor: false, fromMob: true });
+            e.castGlow = 0.65;
+            e.skillCd = 7.4 + Math.random() * 2.6;
+          } else if (e.mobSkill === 'volley' && d > 110 && d < 370 && state.enemyProjs.length < 24) {
+            const pc = e.projCfg || {};
+            const pCol = pc.color || e.color || '#38bdf8';
+            if (Math.random() < 0.42) {
+              // 迴旋星刃／骨刃
+              state.enemyProjs.push({ style: 'chakram', x: e.x, y: e.y, originX: e.x, originY: e.y, vx: Math.cos(a) * 235, vy: Math.sin(a) * 235, baseSpd: 235, r: 7.5, dmg: Math.round(e.dmg * 0.85), color: pCol, life: 2.3, maxLife: 2.3, boomerang: true, isMajor: false });
+            } else {
+              // 3 枚蛇行扇形散射彈
+              for (let k = -1; k <= 1; k++) {
+                const pa = a + k * 0.22;
+                state.enemyProjs.push({ style: pc.style || 'orb', x: e.x, y: e.y, vx: Math.cos(pa) * 195, vy: Math.sin(pa) * 195, r: 6.0, dmg: Math.round(e.dmg * 0.72), color: pCol, life: 2.2, waveAmp: 68, waveFreq: 8.5, age: k * 0.9, isMajor: false });
+              }
+            }
+            e.castGlow = 0.45;
+            e.skillCd = 6.0 + Math.random() * 2.4;
           } else {
             e.skillCd = 1.4;
           }
@@ -15542,7 +15708,7 @@
           if (e.shootTimer <= 0) {
             e.shootTimer = pc.cd * (0.9 + Math.random() * 0.2);
             // Screen-clutter guard: cap ambient normal-mob projectiles at 22 so combat stays crisp even during 1.5x horde bursts!
-            const projCap = (e.isMiniBoss || e.isNemesis) ? 44 : 22;
+            const projCap = (e.isMiniBoss || e.isNemesis) ? 46 : 26;
             if (state.enemyProjs.length < projCap) {
               const cnt = pc.cnt || 1, sp = pc.spread || 0;
               for (let k = 0; k < cnt; k++) {
@@ -15559,24 +15725,43 @@
         }
       }
 
-      // Mini-Boss / Nemesis Clean Tactical Skills (both melee & ranged Mini-Bosses!)
+      // Mini-Boss / Nemesis Tactical Skills (5 varied patterns across melee & ranged!)
       if (e.isMiniBoss && !e.isBoss && sm > 0) {
         e.skillCd = (e.skillCd == null ? 3.5 : e.skillCd) - dt;
-        if (e.skillCd <= 0 && d < 440) {
-          e.skillCd = e.isNemesis ? 3.6 : 4.2;
-          e.miniSkillPat = ((e.miniSkillPat || 0) + 1) % 2;
-          if (!e.ranged && e.miniSkillPat === 0 && d > 95) {
-            // Melee Mini-Boss: Crisp Telegraphed Line Charge!
-            e.windupTimer = 0.58; e.dashAng = a; e.dashDist = Math.min(240, d + 40);
-          } else if (e.ranged && e.miniSkillPat === 1 && state.enemyProjs.length < 40) {
-            // Ranged Mini-Boss / Nemesis: Compact 6-orb ring pulse
-            for (let k = 0; k < 6; k++) {
-              const pa = a + (k / 6) * Math.PI * 2;
-              state.enemyProjs.push({ style:'orb', x: e.x, y: e.y, vx: Math.cos(pa) * 205, vy: Math.sin(pa) * 205, r: 7.2, dmg: Math.round(e.dmg * 0.90), color: e.color || '#c084fc', life: 2.6, isMajor: true });
+        if (e.skillCd <= 0 && d < 460) {
+          e.skillCd = e.isNemesis ? 3.3 : 3.9;
+          e.miniSkillPat = ((e.miniSkillPat || 0) + 1) % 5;
+          if (e.miniSkillPat === 0 && !e.ranged && d > 95) {
+            // 0: 破空線性突刺
+            e.windupTimer = 0.56; e.dashAng = a; e.dashDist = Math.min(255, d + 45);
+          } else if (e.miniSkillPat === 1 && state.enemyProjs.length < 44) {
+            if (e.ranged) {
+              // 1a: 遠程小王 6~8 枚環形靈彈
+              const rCnt = e.isNemesis ? 8 : 6;
+              for (let k = 0; k < rCnt; k++) {
+                const pa = a + (k / rCnt) * Math.PI * 2;
+                state.enemyProjs.push({ style:'orb', x: e.x, y: e.y, vx: Math.cos(pa) * 210, vy: Math.sin(pa) * 210, r: 7.2, dmg: Math.round(e.dmg * 0.90), color: e.color || '#c084fc', life: 2.6, isMajor: true });
+              }
+            } else {
+              // 1b: 近戰小王 迴旋雙月輪
+              for (const off of [-0.28, 0.28]) {
+                const pa = a + off;
+                state.enemyProjs.push({ style:'chakram', x: e.x, y: e.y, originX: e.x, originY: e.y, vx: Math.cos(pa) * 255, vy: Math.sin(pa) * 255, baseSpd: 255, r: 8.5, dmg: Math.round(e.dmg * 0.95), color: e.color || '#fb923c', life: 2.4, maxLife: 2.4, boomerang: true, isMajor: true });
+              }
             }
+          } else if (e.miniSkillPat === 2) {
+            // 2: 裂地扇形斬擊
+            state.zones.push({ kind: 'boss_cone', x: e.x, y: e.y, ang: a, spread: 1.92, r: 178, dmg: Math.round(e.dmg * 1.45), life: 0.88, maxLife: 0.88, color: e.color || '#f43f5e', isMajor: true });
+          } else if (e.miniSkillPat === 3) {
+            // 3: 穿心直線雷槍
+            state.zones.push({ kind: 'boss_beam', x: e.x, y: e.y, ang: a, len: 345, r: 345, halfW: 16, dmg: Math.round(e.dmg * 1.50), life: 0.92, maxLife: 0.92, color: e.color || '#fde047', isMajor: true });
           } else {
-            // Clean single targeted warning ring
-            state.zones.push({ kind: 'boss_telegraph', x: p.x + (Math.random() - 0.5) * 70, y: p.y + (Math.random() - 0.5) * 70, r: 68, dmg: Math.round(e.dmg * 1.40), life: 1.0, maxLife: 1.0 });
+            // 4: 錯開雙／三落雷預警圈
+            const cnt = e.isNemesis ? 3 : 2;
+            for (let k = 0; k < cnt; k++) {
+              const ox = k === 0 ? 0 : (Math.random() - 0.5) * 165, oy = k === 0 ? 0 : (Math.random() - 0.5) * 165;
+              state.zones.push({ kind: 'boss_telegraph', x: p.x + ox, y: p.y + oy, r: 66, dmg: Math.round(e.dmg * 1.35), life: 0.95 + k * 0.14, maxLife: 0.95 + k * 0.14, isMajor: true });
+            }
           }
         }
       }
@@ -15588,14 +15773,20 @@
           e.dmg = Math.round(e.dmg * 2);
           sfx.boom(); state.shake = Math.max(state.shake, 11);
           const pctTxt = Math.round(enrageThr * 100);
-          showZoneToast(`🔥 首領狂暴！【${e.name}】攻速×2・跑速×2・傷害×2！`, `血量低於 ${pctTxt}% 進入狂暴，攻擊速度、移動速度與傷害全面加倍，請全力走位閃避！`);
+          showZoneToast(`🔥 首領狂暴！【${e.name}】攻速×2・跑速×4・傷害×2！`, `血量低於 ${pctTxt}% 進入狂暴霸體，跑速再加倍（保底追擊）且大幅抗控，無法純靠風箏耗死！`);
         }
         e.bossSkillTimer -= dt * (e.enraged ? 2.0 : 1.0) * (bloodlustOn ? 1.25 : 1.0);
         if (e.bossSkillTimer <= 0) {
-          const baseCd = Math.max(1.95, 2.90 - state.stage.id * 0.06);
+          const baseCd = Math.max(1.90, 2.85 - state.stage.id * 0.055);
           e.bossSkillTimer = baseCd;
-          e.bossPattern = ((e.bossPattern || 0) + 1) % 4;
-          const bossProjCap = e.enraged ? 78 : 58;
+          // 依關卡進度解鎖 5 → 6 → 8 招首領招式池，隨機不連出同一招避免單調！
+          const isNormalStory = !state.isEndless && !state.isXutian && !state.isTrial && (state.difficulty || 'normal') === 'normal';
+          const poolSize = isNormalStory ? (state.stage.id <= 3 ? 5 : state.stage.id <= 6 ? 6 : 8) : 8;
+          const prevPat = typeof e.bossPattern === 'number' ? e.bossPattern : -1;
+          let nextPat = Math.floor(Math.random() * poolSize);
+          if (poolSize > 1 && nextPat === prevPat) nextPat = (nextPat + 1) % poolSize;
+          e.bossPattern = nextPat;
+          const bossProjCap = e.enraged ? 84 : 62;
           if (e.bossPattern === 0) {
             // Pattern 0: Aimed fan barrage (5/7 bolts) + 2 (enraged 3) crisp warning zones
             const half = e.enraged ? 3 : 2;
@@ -15625,16 +15816,65 @@
               }
             }
           } else if (e.bossPattern === 2) {
-            // Pattern 2: Telegraphed Boss Dash-Slash (破空突襲斬 — crisp dashed trajectory, zero bullet spam!)
+            // Pattern 2: Telegraphed Boss Dash-Slash (破空突襲斬)
             e.windupTimer = e.enraged ? 0.45 : 0.68;
             e.dashAng = a;
             e.dashDist = Math.min(310, Math.max(150, d + 45));
-          } else {
-            // Pattern 3: Four-Direction Cross Formation (四象十字陣 — 4 clean compact circles with safe gaps!)
+          } else if (e.bossPattern === 3) {
+            // Pattern 3: Four/Five-Direction Cross Formation (四象十字陣)
             const baseRot = (Math.floor(state.time) % 2 === 0) ? 0 : Math.PI / 4;
             for (let k = 0; k < 4; k++) {
               const ca = baseRot + (k * Math.PI) / 2;
               state.zones.push({ kind: 'boss_telegraph', x: p.x + Math.cos(ca) * 92, y: p.y + Math.sin(ca) * 92, r: 56, dmg: Math.round(e.dmg * 1.65), life: 1.05, maxLife: 1.05 });
+            }
+            if (e.enraged) {
+              state.zones.push({ kind: 'boss_telegraph', x: p.x, y: p.y, r: 62, dmg: Math.round(e.dmg * 1.70), life: 0.90, maxLife: 0.90 });
+            }
+          } else if (e.bossPattern === 4) {
+            // Pattern 4: 滅世橫掃扇斬 (125° 巨幅扇形預警斬擊 + 狂暴追加兩側分裂裂星彈)
+            const dur = e.enraged ? 0.68 : 0.90;
+            state.zones.push({ kind: 'boss_cone', x: e.x, y: e.y, ang: a, spread: 2.18, r: 255, dmg: Math.round(e.dmg * 1.75), life: dur, maxLife: dur, color: e.color || '#ef4444', isMajor: true });
+            addFloatText(e.x, e.y - e.r - 22, '⚔️ 滅世橫掃！', '#fca5a5', 13, true);
+            if (e.enraged && state.enemyProjs.length < bossProjCap) {
+              for (const off of [-0.55, 0.55]) {
+                const pa = a + off;
+                state.enemyProjs.push({ style:'orb', x: e.x, y: e.y, vx: Math.cos(pa) * 205, vy: Math.sin(pa) * 205, r: 10, dmg: Math.round(e.dmg * 1.15), color: '#fde047', life: 1.15, maxLife: 1.15, splitCnt: 4, splitColor: e.color || '#f43f5e', isMajor: true });
+              }
+            }
+          } else if (e.bossPattern === 5) {
+            // Pattern 5: 天罰交叉雷射 (2~3 道長距直線預警光束)
+            const dur = e.enraged ? 0.72 : 0.95;
+            const offs = e.enraged ? [-0.36, 0, 0.36] : [-0.24, 0.24];
+            for (const off of offs) {
+              state.zones.push({ kind: 'boss_beam', x: e.x, y: e.y, ang: a + off, len: 520, r: 520, halfW: 20, dmg: Math.round(e.dmg * 1.80), life: dur, maxLife: dur, color: '#f43f5e', isMajor: true });
+            }
+            addFloatText(e.x, e.y - e.r - 22, '⚡ 天罰雷射！', '#fde047', 13, true);
+          } else if (e.bossPattern === 6) {
+            // Pattern 6: 乾坤震盪環 (內安外危中空環 — 逼迫衝進安全眼或瞬移出圈!)
+            const dur = e.enraged ? 0.78 : 1.02;
+            const cx = d < 280 ? e.x : p.x, cy = d < 280 ? e.y : p.y;
+            state.zones.push({ kind: 'boss_donut', x: cx, y: cy, innerR: 88, outerR: 238, r: 238, dmg: Math.round(e.dmg * 1.70), life: dur, maxLife: dur, color: '#fb923c', isMajor: true });
+            addFloatText(e.x, e.y - e.r - 22, '🌀 乾坤震盪環！', '#fdba74', 13, true);
+            if (e.enraged && state.enemyProjs.length < bossProjCap) {
+              for (let k = 0; k < 4; k++) {
+                const pa = a + (k * Math.PI) / 2;
+                state.enemyProjs.push({ style:'chakram', x: e.x, y: e.y, originX: e.x, originY: e.y, vx: Math.cos(pa) * 265, vy: Math.sin(pa) * 265, baseSpd: 265, r: 9.0, dmg: Math.round(e.dmg * 1.0), color: '#fde047', life: 2.5, maxLife: 2.5, boomerang: true, isMajor: true });
+              }
+            }
+          } else {
+            // Pattern 7: 雙螺旋迴旋星刃＋分裂裂星彈
+            addFloatText(e.x, e.y - e.r - 22, '🌙 迴旋裂星潮！', '#e879f9', 13, true);
+            if (state.enemyProjs.length < bossProjCap) {
+              const bCnt = e.enraged ? 6 : 4;
+              for (let k = 0; k < bCnt; k++) {
+                const pa = a + (k / bCnt) * Math.PI * 2;
+                state.enemyProjs.push({ style:'chakram', x: e.x, y: e.y, originX: e.x, originY: e.y, vx: Math.cos(pa) * 255, vy: Math.sin(pa) * 255, baseSpd: 255, r: 9.0, dmg: Math.round(e.dmg * 1.0), color: e.color || '#c084fc', life: 2.4, maxLife: 2.4, boomerang: true, isMajor: true });
+              }
+              const sCnt = e.enraged ? 3 : 2;
+              for (let k = 0; k < sCnt; k++) {
+                const pa = a + (k - (sCnt - 1) / 2) * 0.42;
+                state.enemyProjs.push({ style:'orb', x: e.x, y: e.y, vx: Math.cos(pa) * 195, vy: Math.sin(pa) * 195, r: 10.5, dmg: Math.round(e.dmg * 1.15), color: '#fde047', life: 1.25, maxLife: 1.25, homing: 0.45, waveAmp: 58, waveFreq: 7.5, age: k * 1.3, splitCnt: 5, splitColor: e.color || '#f43f5e', isMajor: true });
+              }
             }
           }
         }
@@ -15644,14 +15884,39 @@
 
     for (let i = state.enemyProjs.length - 1; i >= 0; i--) {
       const ep = state.enemyProjs[i]; ep.life -= dt;
-      if (ep.homing && ep.homing > 0) {
+      ep.age = (ep.age || 0) + dt;
+      if (ep.boomerang && ep.maxLife) {
+        const ratio = ep.life / ep.maxLife;
+        if (ratio < 0.52) {
+          const des = Math.atan2((ep.originY || 0) - ep.y, (ep.originX || 0) - ep.x);
+          const cur = Math.atan2(ep.vy, ep.vx), spd = ep.baseSpd || Math.hypot(ep.vx, ep.vy) || 220;
+          const turn = Math.max(-6.2 * dt, Math.min(6.2 * dt, Math.atan2(Math.sin(des - cur), Math.cos(des - cur))));
+          ep.vx = Math.cos(cur + turn) * spd; ep.vy = Math.sin(cur + turn) * spd;
+        }
+      } else if (ep.homing && ep.homing > 0) {
         ep.homing -= dt;
         const des = Math.atan2(p.y - ep.y, p.x - ep.x), cur = Math.atan2(ep.vy, ep.vx), spd = Math.hypot(ep.vx, ep.vy);
         const turn = Math.max(-1.8 * dt, Math.min(1.8 * dt, Math.atan2(Math.sin(des - cur), Math.cos(des - cur))));
         ep.vx = Math.cos(cur + turn) * spd; ep.vy = Math.sin(cur + turn) * spd;
       }
-      ep.x += ep.vx * dt; ep.y += ep.vy * dt;
-      if (ep.life <= 0) { state.enemyProjs.splice(i, 1); continue; }
+      let wx = 0, wy = 0;
+      if (ep.waveAmp && ep.waveFreq) {
+        const spd = Math.max(1, Math.hypot(ep.vx, ep.vy));
+        const wob = Math.cos(ep.age * ep.waveFreq) * ep.waveAmp;
+        wx = (-ep.vy / spd) * wob; wy = (ep.vx / spd) * wob;
+      }
+      ep.x += (ep.vx + wx) * dt; ep.y += (ep.vy + wy) * dt;
+      if (ep.life <= 0) {
+        if (ep.splitCnt > 0 && state.enemyProjs.length < 88) {
+          state.effects.push({ kind: 'pop', x: ep.x, y: ep.y, r: 24, color: ep.splitColor || '#fde047', life: 0.22, maxLife: 0.22 });
+          const baseA = Math.atan2(ep.vy, ep.vx);
+          for (let k = 0; k < ep.splitCnt; k++) {
+            const sa = baseA + (k / ep.splitCnt) * Math.PI * 2;
+            state.enemyProjs.push({ style: 'bolt', x: ep.x, y: ep.y, vx: Math.cos(sa) * 235, vy: Math.sin(sa) * 235, r: 6.5, dmg: Math.max(4, Math.round(ep.dmg * 0.72)), color: ep.splitColor || '#f43f5e', life: 1.9, isMajor: !!ep.isMajor });
+          }
+        }
+        state.enemyProjs.splice(i, 1); continue;
+      }
       if (Math.hypot(ep.x - p.x, ep.y - p.y) <= ep.r + 11) { hurtPlayer(ep.dmg, !!ep.isMajor); state.enemyProjs.splice(i, 1); }
     }
 
@@ -15755,7 +16020,7 @@
           addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}💰 ${rd.name}換錢 +${sv}💎`, '#fde047', 13);
         } else if (saveData.bag.length < MAX_BAG_SLOTS) {
           saveData.bag.push(it); state.lootedThisRun.push(it); writeSave(); sfx.loot(it.rarity === 'ancient' || it.rarity === 'set' || it.rarity === 'legendary');
-          addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}${it.icon} ${it.identified ? it.name : `未鑑定${getItemRarityLabel(it)}`}`, rd.color, 15, true);
+          addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}${it.icon} ${it.identified ? it.name : `未鑑定${getItemRarityLabel(it)}`}`, getItemRarityColor(it), 15, true);
         } else {
           const sv = getSellValue(it); state.stonesEarned += sv;
           addFloatText(fx, fy - 34, `儲物袋滿！自動轉化 +${sv} 靈石`, '#5eead4', 13);
@@ -16165,14 +16430,43 @@
       if (Math.abs(z.x - p.x) > cullX + z.r || Math.abs(z.y - p.y) > cullY + z.r) continue;
       const prog = 1 - z.life / z.maxLife;
       const fade = Math.min(1, z.life / 0.35);
-      const isHostileZone = z.kind === 'boss_telegraph' || z.kind === 'event_lightning' || z.kind === 'enemy_hazard';
+      const isHostileZone = HOSTILE_ZONE_KINDS.has(z.kind);
       ctx.save(); ctx.translate(z.x, z.y); ctx.globalAlpha = isHostileZone ? fade * 0.88 : fade * 0.52;
       if (z.kind === 'boss_telegraph') {
+        const sc = z.color || '#ef4444';
         ctx.fillStyle = 'rgba(220,38,38,0.13)'; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = 'rgba(239,68,68,0.88)'; ctx.lineWidth = 1.8; ctx.stroke();
-        ctx.fillStyle = 'rgba(239,68,68,0.22)'; ctx.beginPath(); ctx.arc(0, 0, z.r * prog, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = sc; ctx.lineWidth = 1.8; ctx.stroke();
+        ctx.fillStyle = 'rgba(239,68,68,0.24)'; ctx.beginPath(); ctx.arc(0, 0, z.r * prog, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = 'rgba(252,165,165,0.65)'; ctx.lineWidth = 1.1; ctx.setLineDash([5, 5]);
         ctx.beginPath(); ctx.arc(0, 0, z.r * 0.72, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      } else if (z.kind === 'boss_cone') {
+        const half = (z.spread || 1.2) * 0.5;
+        ctx.rotate(z.ang);
+        ctx.fillStyle = 'rgba(220,38,38,0.14)';
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, z.r, -half, half); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = z.color || '#ef4444'; ctx.lineWidth = 1.9; ctx.stroke();
+        ctx.fillStyle = 'rgba(248,113,113,0.28)';
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, z.r * prog, -half, half); ctx.closePath(); ctx.fill();
+      } else if (z.kind === 'boss_beam') {
+        const len = z.len || 360, hw = z.halfW || 18;
+        ctx.rotate(z.ang);
+        ctx.fillStyle = 'rgba(244,63,94,0.14)'; ctx.fillRect(0, -hw, len, hw * 2);
+        const curW = Math.max(2, hw * prog);
+        ctx.fillStyle = 'rgba(251,113,133,0.34)'; ctx.fillRect(0, -curW, len, curW * 2);
+        ctx.strokeStyle = z.color || '#f43f5e'; ctx.lineWidth = 1.6; ctx.setLineDash([8, 5]);
+        ctx.strokeRect(0, -hw, len, hw * 2); ctx.setLineDash([]);
+        ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(len, 0); ctx.stroke();
+      } else if (z.kind === 'boss_donut') {
+        const inR = z.innerR || 88, outR = z.outerR || z.r || 238;
+        ctx.fillStyle = 'rgba(249,115,22,0.16)';
+        ctx.beginPath(); ctx.arc(0, 0, outR, 0, Math.PI * 2); ctx.arc(0, 0, inR, 0, Math.PI * 2, true); ctx.fill('evenodd');
+        const fillR = inR + (outR - inR) * prog;
+        ctx.fillStyle = 'rgba(251,146,60,0.30)';
+        ctx.beginPath(); ctx.arc(0, 0, fillR, 0, Math.PI * 2); ctx.arc(0, 0, inR, 0, Math.PI * 2, true); ctx.fill('evenodd');
+        ctx.strokeStyle = z.color || '#fb923c'; ctx.lineWidth = 2.0; ctx.beginPath(); ctx.arc(0, 0, outR, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#5eead4'; ctx.lineWidth = 1.8; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.arc(0, 0, inR, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
       } else if (z.kind === 'enemy_hazard') {
         const hc = z.elem === 'flame' ? ['rgba(249,115,22,0.14)', '#fb923c'] : z.elem === 'frost' ? ['rgba(56,189,248,0.14)', '#7dd3fc'] : ['rgba(34,197,94,0.14)', '#4ade80'];
         ctx.fillStyle = hc[0]; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
@@ -16426,21 +16720,22 @@
       } else if (pk.kind === 'loot') {
         const it = pk.item, rd = RARITIES[it.rarity];
         const isAncSet = isAncientSetItem(it);
-        const beamCol = isAncSet ? '#34d399' : rd.beam;
+        const isTrueLeg = isTrueLegendaryItem(it);
+        const beamCol = getItemRarityBeam(it);
         const lblCol = getItemRarityColor(it);
         if (beamCol) {
-          const h = isAncSet ? 340 : it.rarity === 'ancient' ? 320 : (it.rarity === 'set' || it.rarity === 'legendary') ? 260 : 150;
+          const h = isAncSet ? 340 : it.rarity === 'ancient' ? 320 : isTrueLeg ? 290 : (it.rarity === 'set' || it.rarity === 'legendary') ? 255 : 150;
           const gr = ctx.createLinearGradient(pk.x, pk.y, pk.x, pk.y - h);
           gr.addColorStop(0, beamCol + 'e0'); gr.addColorStop(1, beamCol + '00');
-          ctx.fillStyle = gr; ctx.fillRect(pk.x - (isAncSet || it.rarity === 'ancient' ? 19 : 14), pk.y - h, isAncSet || it.rarity === 'ancient' ? 38 : 28, h);
-          ctx.fillStyle = isAncSet ? 'rgba(251,191,36,0.92)' : it.rarity === 'ancient' ? 'rgba(253,224,71,0.88)' : 'rgba(255,255,255,0.75)';
+          ctx.fillStyle = gr; ctx.fillRect(pk.x - (isAncSet || it.rarity === 'ancient' ? 19 : isTrueLeg ? 16 : 14), pk.y - h, isAncSet || it.rarity === 'ancient' ? 38 : isTrueLeg ? 32 : 28, h);
+          ctx.fillStyle = isAncSet ? 'rgba(250,204,21,0.92)' : it.rarity === 'ancient' ? 'rgba(253,224,71,0.88)' : isTrueLeg ? 'rgba(245,208,254,0.88)' : 'rgba(255,255,255,0.75)';
           ctx.fillRect(pk.x - 3, pk.y - h * 0.88, 6, h * 0.88);
         }
         ctx.font = '20px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(it.icon, pk.x, pk.y + 6 + bob);
         const lbl = it.identified ? it.name : `❓${getItemRarityLabel(it)}`;
         ctx.font = `900 11px ${CALLIG_FONT}`;
         const lw = ctx.measureText(lbl).width + 12;
-        ctx.fillStyle = isAncSet ? 'rgba(6,40,30,0.94)' : 'rgba(12,17,26,0.88)'; ctx.strokeStyle = isAncSet ? '#fde047' : lblCol; ctx.lineWidth = isAncSet ? 1.8 : 1.3;
+        ctx.fillStyle = isAncSet ? 'rgba(6,40,42,0.94)' : isTrueLeg ? 'rgba(36,12,58,0.94)' : 'rgba(12,17,26,0.88)'; ctx.strokeStyle = isAncSet ? '#fde047' : lblCol; ctx.lineWidth = isAncSet ? 1.8 : isTrueLeg ? 1.5 : 1.3;
         ctx.beginPath(); ctx.roundRect(pk.x - lw / 2, pk.y - 30 + bob, lw, 17, 4); ctx.fill(); ctx.stroke();
         ctx.fillStyle = lblCol; ctx.fillText(lbl, pk.x, pk.y - 18 + bob);
       }
@@ -16800,13 +17095,23 @@
         ctx.beginPath(); ctx.roundRect(-ep.r * 1.5, -ep.r * 0.46, ep.r * 3.0, ep.r * 0.92, ep.r * 0.46); ctx.fill();
         ctx.fillStyle = '#ffffff';
         ctx.beginPath(); ctx.roundRect(-ep.r * 0.85, -ep.r * 0.20, ep.r * 1.7, ep.r * 0.40, ep.r * 0.20); ctx.fill();
+      } else if (ep.style === 'chakram') {
+        ctx.rotate((ep.age || 0) * 14);
+        ctx.strokeStyle = ep.color; ctx.lineWidth = 2.8;
+        ctx.beginPath(); ctx.arc(0, 0, ep.r, 0, Math.PI * 1.45); ctx.stroke();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(0, 0, ep.r * 0.78, Math.PI, Math.PI * 2.2); ctx.stroke();
       } else if (ep.style === 'skull') {
         ctx.fillStyle = ep.color; ctx.beginPath(); ctx.arc(0, 0, ep.r, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#1e1b4b'; ctx.beginPath(); ctx.arc(2, -1.8, 1.5, 0, Math.PI * 2); ctx.arc(2, 1.8, 1.5, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = '#f5d0fe'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, ep.r, 0, Math.PI * 2); ctx.stroke();
       } else {
         ctx.fillStyle = ep.color; ctx.beginPath(); ctx.arc(0, 0, ep.r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#fffbeb'; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.strokeStyle = ep.splitCnt > 0 ? '#fde047' : '#fffbeb'; ctx.lineWidth = ep.splitCnt > 0 ? 2.2 : 1.2; ctx.stroke();
+        if (ep.splitCnt > 0) {
+          ctx.strokeStyle = ep.splitColor || '#f43f5e'; ctx.lineWidth = 1.3; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.arc(0, 0, ep.r + 4.5, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        }
         ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(1.2, 0, ep.r * 0.38, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
@@ -16827,6 +17132,11 @@
         sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.6, fx.color + 'aa'); sg.addColorStop(1, 'rgba(255,255,255,0.85)');
         ctx.fillStyle = sg; ctx.fill();
         ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, oR * 0.96, -h * 0.90, h * 0.90); ctx.stroke();
+      } else if (fx.kind === 'beam') {
+        const len = fx.len || 360, hw = (fx.halfW || 18) * (0.4 + a * 0.65);
+        ctx.translate(fx.x, fx.y); ctx.rotate(fx.ang);
+        ctx.fillStyle = fx.color + 'aa'; ctx.fillRect(0, -hw, len, hw * 2);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, -hw * 0.38, len, hw * 0.76);
       } else if (fx.kind === 'pillar') {
         const gr = ctx.createLinearGradient(fx.x, fx.y + 10, fx.x, fx.y - 180);
         gr.addColorStop(0, fx.color + '88'); gr.addColorStop(0.55, fx.color + '33'); gr.addColorStop(1, 'rgba(255,255,255,0)');
@@ -17002,9 +17312,8 @@
         if (pk.kind === 'treasure') { color = '#e879f9'; icon = '🏺'; prio = 10; pulse = true; }
         else if (pk.kind === 'mount') { color = '#fde047'; icon = '🐎'; prio = 11.5; pulse = true; }
         else if (pk.kind === 'loot' && pk.item) {
-          const rd = RARITIES[pk.item.rarity] || RARITIES.common;
-          color = rd.color; icon = pk.item.icon || '⚔️';
-          prio = 2 + (RARITY_RANK[pk.item.rarity] || 0) * 1.6;
+          color = getItemRarityColor(pk.item); icon = pk.item.icon || '⚔️';
+          prio = 2 + getItemTierRank(pk.item) * 1.25;
           pulse = pk.item.rarity === 'ancient' || pk.item.rarity === 'legendary' || pk.item.rarity === 'set';
         } else if (pk.kind === 'core') {
           const cd = CORE_MAP[pk.coreId];
@@ -17247,8 +17556,8 @@
             ${Object.entries(it.baseStats).map(([k, v]) => `<div class="text-[#5eead4] truncate">◆ ${formatStatLine(k, v)}</div>`).join('')}
             ${it.affixes.slice(0, afLimit).map(a => `<div class="text-[#93c5fd] truncate">• ${formatStatLine(a.key, a.val)}</div>`).join('')}
             ${it.affixes.length > afLimit ? `<div class="text-[#64748b] text-[9px]">…共 ${it.affixes.length} 條詞綴</div>` : ''}
-            ${ancObj ? `<div class="text-[#fda4af] font-bold truncate">👑 【${ancObj.powerName}】</div>` : (legObj ? `<div class="text-[#fb923c] font-bold truncate">🔥 ${legObj.name}</div>` : (it.pre30 && it.pre30Tag ? `<div class="text-[#fdba74] font-bold truncate">✨ 通用·${it.pre30Tag}</div>` : ''))}
-            ${setObj ? `<div class="text-[#4ade80] font-bold truncate">${isAncientSetItem(it) ? '👑 上古昇華·' : '🟢 '}${setObj.name}（${setObj.role}）</div>` : ''}
+            ${ancObj ? `<div class="text-[#fda4af] font-bold truncate">👑 【${ancObj.powerName}】</div>` : (legObj ? `<div class="text-[#c084fc] font-bold truncate">🟣 ${legObj.name}</div>` : (it.pre30 && it.pre30Tag ? `<div class="text-[#fdba74] font-bold truncate">✨ 通用·${it.pre30Tag}</div>` : ''))}
+            ${setObj ? `<div class="${isAncientSetItem(it) ? 'text-[#2dd4bf]' : 'text-[#4ade80]'} font-bold truncate">${isAncientSetItem(it) ? '🩵 上古昇華·' : '🟢 '}${setObj.name}（${setObj.role}）</div>` : ''}
             ${coreLines.length ? `<div class="text-[#7dd3fc] truncate border-t border-white/10 pt-0.5">${coreLines.join(' ')}</div>` : ''}
           </div>
         </div>`;
@@ -17748,7 +18057,7 @@
         </div>
         <div class="rounded-lg bg-black/35 border border-[#e11d48]/60 p-2 space-y-0.5">
           <div class="font-black text-[#fb7185]">☠️ 45～64 層・修羅試煉</div>
-          <div class="text-[#cbd5e1] leading-snug">強化修羅 · 2～3詞綴（57層起三詞綴）＋半血雙倍狂暴＋煞壓 · 每 10 層 ☄️ ×3</div>
+          <div class="text-[#cbd5e1] leading-snug">強化修羅 · 2～3詞綴（57層起三詞綴）＋半血極速狂暴＋煞壓 · 每 10 層 ☄️ ×3</div>
         </div>
         <div class="rounded-lg bg-black/35 border border-[#c084fc]/60 p-2 space-y-0.5">
           <div class="font-black text-[#e9d5ff]">🌌 65 層以上・靈界極限</div>
@@ -17942,8 +18251,8 @@
         diffBanner.style.color = '#fecdd3';
         diffBanner.innerHTML = unl
           ? (mob
-            ? '☠️ <b>修羅（Lv.150-200）</b>：強化破甲提速＋半血雙倍狂暴 · 13關起三詞綴 · 修羅煞壓(-12%~-20%)！'
-            : '☠️ <b>修羅難度（推薦化神期 Lv.150-200）</b>：強化血攻＋高破甲提速 · <b>2～3 項詞綴（13 關起三詞綴）＋半血雙倍狂暴</b> · 全程附帶<b>修羅煞壓（治療／護盾 -12%~-20%）</b> · 必帶孔洞神裝（滿等必掉 <b>Lv.210</b>）與修羅限定乾坤玉帶！')
+            ? '☠️ <b>修羅（Lv.150-200）</b>：強化破甲提速＋半血極速狂暴 · 13關起三詞綴 · 修羅煞壓(-12%~-20%)！'
+            : '☠️ <b>修羅難度（推薦化神期 Lv.150-200）</b>：強化血攻＋高破甲提速 · <b>2～3 項詞綴（13 關起三詞綴）＋半血極速狂暴</b> · 全程附帶<b>修羅煞壓（治療／護盾 -12%~-20%）</b> · 必帶孔洞神裝（滿等必掉 <b>Lv.210</b>）與修羅限定乾坤玉帶！')
           : '🔒 <b>修羅難度尚未解鎖</b>：須先通關【🔥 魔劫・第 20 秘境】方可開啟☠️ 修羅！';
       }
     }
@@ -18542,7 +18851,7 @@
     if (actual === 1 && bestItem) {
       const rar = bestItem.rarity;
       showZoneToast(
-        bestItem.identified ? `🎲 ${tierDef.name}賭出 Lv.${bestItem.ilvl}【${bestItem.name}】(${RARITIES[rar].name})` : `🎲 ${tierDef.name}賭出 Lv.${bestItem.ilvl}【未鑑定${getItemRarityLabel(bestItem)}】！`,
+        bestItem.identified ? `🎲 ${tierDef.name}賭出 Lv.${bestItem.ilvl}【${bestItem.name}】(${getItemRarityLabel(bestItem)})` : `🎲 ${tierDef.name}賭出 Lv.${bestItem.ilvl}【未鑑定${getItemRarityLabel(bestItem)}】！`,
         bestItem.identified ? '凡品裝備可直接裝備或出售換回少量靈石' : '快消耗靈石鑑定看看極品詞綴與孔洞吧！'
       );
     } else {
@@ -20034,7 +20343,7 @@
       const rCol = borderCol || getItemRarityColor(item) || '#64748b';
       const enhEl = (item.identified && (item.enhance || 0) > 0) ? `<span class="eq-ico-enh">+${item.enhance}</span>` : '';
       const lvEl = `<span class="eq-ico-lv">${mob ? `L${item.ilvl}` : `Lv${item.ilvl}`}</span>`;
-      return `<span class="eq-ico-box" style="border-color:${rCol}">${getItemSvgIcon(item, isAncientSetItem(item) ? '#34d399' : null)}${enhEl}${lvEl}</span>`;
+      return `<span class="eq-ico-box" style="border-color:${rCol}">${getItemSvgIcon(item)}${enhEl}${lvEl}</span>`;
     };
     const eqGrid = document.getElementById('equippedGrid'); eqGrid.innerHTML = '';
     EQUIP_SLOTS.forEach(sl => {
@@ -20251,8 +20560,8 @@
             <div class="${statBoxCls}">
               ${Object.entries(curItem.baseStats).map(([k, v]) => `<div class="text-[#5eead4] truncate">◆ ${formatStatLine(k, v)}</div>`).join('')}
               ${curItem.affixes.map(a => `<div class="text-[#93c5fd] truncate">• ${formatStatLine(a.key, a.val)}</div>`).join('')}
-              ${ancObj ? `<div class="col-span-full text-[#fda4af] font-bold pt-0.5 leading-snug">👑【${ancObj.powerName}】${ancObj.desc}</div>` : (legObj ? `<div class="col-span-full text-[#fb923c] font-bold pt-0.5 leading-snug ${mob ? 'truncate' : ''}">🔥【${legObj.name}】${legObj.desc}${hasDupLegPower ? ' <span class="text-[#fca5a5]">⚠️ 同特效已生效（不疊加）</span>' : ''}</div>` : (curItem.pre30 && curItem.pre30Tag ? `<div class="col-span-full text-[#fdba74] font-bold pt-0.5 truncate">✨【${curItem.pre30Tag}】全等級通用暗金（全門派無門檻可穿）</div>` : ''))}
-              ${setObj ? `<div class="col-span-full text-[#4ade80] font-bold pt-0.5 leading-snug">${isAncientSetItem(curItem) ? '👑 上古玉帶聯動・' : '🟢 '}${setObj.name}（${setObj.role}）<div class="text-[9.5px] text-[#86efac] font-normal">3件：${setObj.set3Desc}</div><div class="text-[9.5px] text-[#fde047] font-normal">5件：${setObj.set5Desc}</div>${isAncientSetItem(curItem) ? '<div class="text-[9.5px] text-[#6ee7b7] font-black mt-0.5">✨ 上古昇華：達3件套（3件效果+25%・全神通獨立+10%）｜達5件套（5件效果+30%・累計獨立+25%・對王獨立+15%）</div>' : ''}</div>` : ''}
+              ${ancObj ? `<div class="col-span-full text-[#fda4af] font-bold pt-0.5 leading-snug">👑【${ancObj.powerName}】${ancObj.desc}</div>` : (legObj ? `<div class="col-span-full text-[#c084fc] font-bold pt-0.5 leading-snug ${mob ? 'truncate' : ''}">🟣【${legObj.name}】${legObj.desc}${hasDupLegPower ? ' <span class="text-[#fca5a5]">⚠️ 同特效已生效（不疊加）</span>' : ''}</div>` : (curItem.pre30 && curItem.pre30Tag ? `<div class="col-span-full text-[#fdba74] font-bold pt-0.5 truncate">✨【${curItem.pre30Tag}】全等級通用暗金（全門派無門檻可穿）</div>` : ''))}
+              ${setObj ? `<div class="col-span-full ${isAncientSetItem(curItem) ? 'text-[#2dd4bf]' : 'text-[#4ade80]'} font-bold pt-0.5 leading-snug">${isAncientSetItem(curItem) ? '🩵 上古玉帶聯動・' : '🟢 '}${setObj.name}（${setObj.role}）<div class="text-[9.5px] text-[#86efac] font-normal">3件：${setObj.set3Desc}</div><div class="text-[9.5px] text-[#fde047] font-normal">5件：${setObj.set5Desc}</div>${isAncientSetItem(curItem) ? '<div class="text-[9.5px] text-[#5eead4] font-black mt-0.5">✨ 上古昇華：達3件套（3件效果+25%・全神通獨立+10%）｜達5件套（5件效果+30%・累計獨立+25%・對王獨立+15%）</div>' : ''}</div>` : ''}
             </div>
             ${enhanceBarHtml}
             ${socketsHtml}
@@ -20302,12 +20611,12 @@
     const sellLegendBtn = document.getElementById('btnSellLegend');
     if (sellLegendBtn) {
       const legSellCnt = saveData.bag.filter(it => {
-        if (!it || it.rarity !== 'legendary' || it.ancientId || it.ancientSet) return false;
+        if (!isPlainLegendaryItem(it)) return false;
         const hasCore = (it.socketed || []).some(Boolean);
         const isEnh = (it.enhance || 0) > 0;
         return !hasCore && !isEnh;
       }).length;
-      sellLegendBtn.textContent = legSellCnt > 0 ? `🟠 售暗金(${legSellCnt})` : '🟠 售暗金';
+      sellLegendBtn.textContent = legSellCnt > 0 ? `🟠 售普通暗金(${legSellCnt})` : '🟠 售普通暗金';
       sellLegendBtn.classList.toggle('opacity-60', legSellCnt === 0);
     }
     const sellUnusableBtn = document.getElementById('btnSellUnusable');
@@ -20323,14 +20632,23 @@
     }
 
     const fBar = document.getElementById('bagFilterBar'); fBar.innerHTML = '';
-    [['all',`全部(${saveData.bag.length}/${MAX_BAG_SLOTS})`],['unid',`未鑑定(${unidItems.length})`],['ancient','👑上古'],['set','🟢套裝'],['legendary','🟠暗金'],['rare','🟡珍品']].forEach(([fid, lbl]) => {
+    [['all',`全部(${saveData.bag.length}/${MAX_BAG_SLOTS})`],['unid',`未鑑定(${unidItems.length})`],['ancient_set','🩵上古綠'],['ancient','🔴上古'],['set','🟢綠套'],['true_legendary','🟣真暗金'],['legendary','🟠暗金'],['rare','🟡珍品']].forEach(([fid, lbl]) => {
       const b = document.createElement('button');
       b.className = `px-1.5 sm:px-2 py-0.5 sm:py-1 rounded border cursor-pointer font-bold text-[10.5px] sm:text-xs ${bagFilter === fid ? 'bg-[#0f766e] text-white border-[#5eead4]' : 'bg-[#1e293b] text-[#cbd5e1] border-[#475569]'}`;
       b.textContent = lbl; b.onclick = () => { bagFilter = fid; bagMobPage = 0; renderBagModal(); }; fBar.appendChild(b);
     });
 
     // 4. Clean 10-Per-Row Icon Bag Grid (50 items = 5 rows x 10 per page on BOTH Desktop & Mobile!)
-    const list = saveData.bag.filter(it => bagFilter === 'all' ? true : bagFilter === 'unid' ? !it.identified : bagFilter === 'ancient' ? (it.rarity === 'ancient' || it.ancientSet) : it.rarity === bagFilter);
+    const list = saveData.bag.filter(it => {
+      if (bagFilter === 'all') return true;
+      if (bagFilter === 'unid') return !it.identified;
+      if (bagFilter === 'ancient_set') return isAncientSetItem(it);
+      if (bagFilter === 'ancient') return it.rarity === 'ancient';
+      if (bagFilter === 'set') return it.rarity === 'set' && !isAncientSetItem(it);
+      if (bagFilter === 'true_legendary') return isTrueLegendaryItem(it);
+      if (bagFilter === 'legendary') return isPlainLegendaryItem(it);
+      return it.rarity === bagFilter;
+    });
     const perPage = 50;
     const totalPages = Math.max(1, Math.ceil(list.length / perPage));
     if (bagMobPage >= totalPages) bagMobPage = totalPages - 1;
@@ -20357,7 +20675,7 @@
         const lvTag = `<span class="bag-tile-lv">${mob ? `L${it.ilvl}` : `Lv${it.ilvl}`}</span>`;
         tile.className = `bag-tile ${getItemRarityCss(it)}${!it.identified ? ' is-unid' : ''}${selectedBagUid === it.uid ? ' selected' : ''}`;
         tile.title = `${it.identified ? getItemDisplayName(it) : `未鑑定・${getItemRarityLabel(it)}${slName}`} (Lv.${it.ilvl})`;
-        tile.innerHTML = `${getItemSvgIcon(it, isAncientSetItem(it) ? '#34d399' : null)}${enhTag}${!it.identified ? '<span class="bag-tile-unid">?</span>' : ''}${lvTag}${sockHtml}`;
+        tile.innerHTML = `${getItemSvgIcon(it)}${enhTag}${!it.identified ? '<span class="bag-tile-unid">?</span>' : ''}${lvTag}${sockHtml}`;
         tile.onclick = () => { selectedBagUid = it.uid; selectedEquipSlot = null; if (mob) bagMobTab = 'inspect'; renderBagModal(); };
         grid.appendChild(tile);
       });
@@ -20389,8 +20707,10 @@
   ];
   const VAULT_RAR_TABS = [
     ['all', '全品質'],
-    ['ancient', '👑上古'],
-    ['set', '🟢套裝'],
+    ['ancient_set', '🩵上古綠'],
+    ['ancient', '🔴上古暗金'],
+    ['set', '🟢綠套'],
+    ['true_legendary', '🟣真暗金'],
     ['legendary', '🟠暗金'],
     ['rare', '🟡珍品'],
     ['low', '🔵⚪藍白'],
@@ -20569,20 +20889,22 @@
       });
     }
 
-    // Filter + sort (Ancient > Set > Legendary > Rare > Magic > Common, then ilvl desc)
+    // Filter + sort (上古綠 > 上古暗金 > 綠套 > 真暗金 > 暗金 > 珍品 > 靈品 > 凡品, then ilvl desc)
     const filtered = vault.filter(it => {
       if (!it) return false;
       if (vaultSlotFilter !== 'all' && it.slot !== vaultSlotFilter) return false;
       if (vaultRarFilter === 'all') return true;
-      if (vaultRarFilter === 'ancient') return it.rarity === 'ancient' || !!it.ancientSet;
-      if (vaultRarFilter === 'set') return it.rarity === 'set';
-      if (vaultRarFilter === 'legendary') return it.rarity === 'legendary';
+      if (vaultRarFilter === 'ancient_set') return isAncientSetItem(it);
+      if (vaultRarFilter === 'ancient') return it.rarity === 'ancient';
+      if (vaultRarFilter === 'set') return it.rarity === 'set' && !isAncientSetItem(it);
+      if (vaultRarFilter === 'true_legendary') return isTrueLegendaryItem(it);
+      if (vaultRarFilter === 'legendary') return isPlainLegendaryItem(it);
       if (vaultRarFilter === 'rare') return it.rarity === 'rare';
       if (vaultRarFilter === 'low') return it.rarity === 'common' || it.rarity === 'magic';
       return true;
     }).sort((a, b) => {
-      const ra = a.ancientSet ? 6 : (RARITY_RANK[a.rarity] || 0);
-      const rb = b.ancientSet ? 6 : (RARITY_RANK[b.rarity] || 0);
+      const ra = getItemTierRank(a);
+      const rb = getItemTierRank(b);
       if (rb !== ra) return rb - ra;
       return (b.ilvl || 0) - (a.ilvl || 0);
     });
@@ -20626,7 +20948,7 @@
           const lvTag = `<span class="bag-tile-lv">${mob ? `L${it.ilvl}` : `Lv${it.ilvl}`}</span>`;
           tile.className = `bag-tile ${getItemRarityCss(it)}${!it.identified ? ' is-unid' : ''}${selectedVaultUid === it.uid ? ' selected' : ''}`;
           tile.title = `${it.identified ? getItemDisplayName(it) : `未鑑定・${getItemRarityLabel(it)}${slName}`} (Lv.${it.ilvl})`;
-          tile.innerHTML = `${getItemSvgIcon(it, isAncientSetItem(it) ? '#34d399' : null)}${enhTag}${!it.identified ? '<span class="bag-tile-unid">?</span>' : ''}${lvTag}${sockHtml}`;
+          tile.innerHTML = `${getItemSvgIcon(it)}${enhTag}${!it.identified ? '<span class="bag-tile-unid">?</span>' : ''}${lvTag}${sockHtml}`;
           tile.onclick = () => { selectedVaultUid = it.uid; if (mob) vaultMobTab = 'inspect'; renderVaultModal(); };
           grid.appendChild(tile);
         });
@@ -20664,7 +20986,7 @@
     const renderIconBox = (item, borderCol) => {
       const enhEl = (item.identified && (item.enhance || 0) > 0) ? `<span class="eq-ico-enh">+${item.enhance}</span>` : '';
       const lvEl = `<span class="eq-ico-lv">${mob ? `L${item.ilvl}` : `Lv${item.ilvl}`}</span>`;
-      return `<span class="eq-ico-box" style="border-color:${borderCol}">${getItemSvgIcon(item, isAncientSetItem(item) ? '#34d399' : null)}${enhEl}${lvEl}</span>`;
+      return `<span class="eq-ico-box" style="border-color:${borderCol}">${getItemSvgIcon(item)}${enhEl}${lvEl}</span>`;
     };
 
     if (!curItem) {
@@ -20744,8 +21066,8 @@
           <div class="bg-black/30 rounded p-2 space-y-0.5 text-[11px]">
             ${Object.entries(curItem.baseStats || {}).map(([k, v]) => `<div class="text-[#5eead4] truncate">◆ ${formatStatLine(k, v)}</div>`).join('')}
             ${(curItem.affixes || []).map(a => `<div class="text-[#93c5fd] truncate">• ${formatStatLine(a.key, a.val)}</div>`).join('')}
-            ${ancObj ? `<div class="text-[#fda4af] font-bold pt-0.5 leading-snug">👑【${ancObj.powerName}】${ancObj.desc}</div>` : (legObj ? `<div class="text-[#fb923c] font-bold pt-0.5 leading-snug">🔥【${legObj.name}】${legObj.desc}</div>` : '')}
-            ${setObj ? `<div class="text-[#4ade80] font-bold pt-0.5 leading-snug">${isAncientSetItem(curItem) ? '👑 上古玉帶聯動・' : '🟢 '}${setObj.name}<div class="text-[9.5px] text-[#86efac] font-normal">3件：${setObj.set3Desc}</div><div class="text-[9.5px] text-[#fde047] font-normal">5件：${setObj.set5Desc}</div></div>` : ''}
+            ${ancObj ? `<div class="text-[#fda4af] font-bold pt-0.5 leading-snug">👑【${ancObj.powerName}】${ancObj.desc}</div>` : (legObj ? `<div class="text-[#c084fc] font-bold pt-0.5 leading-snug">🟣【${legObj.name}】${legObj.desc}</div>` : '')}
+            ${setObj ? `<div class="${isAncientSetItem(curItem) ? 'text-[#2dd4bf]' : 'text-[#4ade80]'} font-bold pt-0.5 leading-snug">${isAncientSetItem(curItem) ? '🩵 上古玉帶聯動・' : '🟢 '}${setObj.name}<div class="text-[9.5px] text-[#86efac] font-normal">3件：${setObj.set3Desc}</div><div class="text-[9.5px] text-[#fde047] font-normal">5件：${setObj.set5Desc}</div></div>` : ''}
           </div>
           ${cmpHtml}
           ${!chk.ok ? `<div class="text-[10.5px] font-bold text-[#fca5a5]">⚠️ ${chk.reason}</div>` : ''}
@@ -21507,7 +21829,7 @@
     }
     // Clear remaining mobs & hazards so player is safe during choice
     state.enemyProjs = [];
-    state.zones = state.zones.filter(z => z.kind !== 'boss_telegraph' && z.kind !== 'event_lightning');
+    state.zones = state.zones.filter(z => !HOSTILE_TELEGRAPH_KINDS.has(z.kind));
     for (const rem of state.enemies) { if (!rem.dead) { rem.dead = true; state.effects.push({ kind: 'pop', x: rem.x, y: rem.y, r: rem.r * 1.1, color: '#2dd4bf', life: 0.25, maxLife: 0.25 }); } }
     healPlayer(Math.max(10, Math.round(state.player.maxHp * 0.30)), false);
     sfx.breakthrough();
@@ -21954,7 +22276,7 @@
     const autoSoldBadge = (state.autoSoldLowCnt || 0) > 0
       ? [`<span class="px-1.5 py-0.5 rounded border border-[#eab308]/70 bg-[#241b0a] text-[#fde047] font-bold">💰 藍白裝自動換錢 ${state.autoSoldLowCnt}件 (+${(state.autoSoldLowStones || 0).toLocaleString()}💎)</span>`]
       : [];
-    const eqBadges = state.lootedThisRun.map(it => `<span class="px-1.5 py-0.5 rounded border font-bold" style="border-color:${RARITIES[it.rarity].color};color:${RARITIES[it.rarity].color}">${it.icon}${it.identified ? it.name : `未鑑定${RARITIES[it.rarity].name}`}</span>`);
+    const eqBadges = state.lootedThisRun.map(it => { const rc = getItemRarityColor(it); return `<span class="px-1.5 py-0.5 rounded border font-bold" style="border-color:${rc};color:${rc}">${it.icon}${it.identified ? it.name : `未鑑定${getItemRarityLabel(it)}`}</span>`; });
     const allBadges = [...tokBadges, ...mountBadges, ...trBadges, ...tixBadges, ...pillBadges, ...coreBadges, ...autoSoldBadge, ...eqBadges];
     const maxB = isShortMob() ? 2 : (mob ? 4 : 20);
     dl.innerHTML = allBadges.length
@@ -22778,15 +23100,15 @@
     btnSellLegend.onclick = () => {
       let gain = 0, cnt = 0;
       saveData.bag = saveData.bag.filter(it => {
-        if (!it || it.rarity !== 'legendary' || it.ancientId || it.ancientSet) return true;
+        if (!isPlainLegendaryItem(it)) return true;
         const hasCore = (it.socketed || []).some(Boolean);
         const isEnh = (it.enhance || 0) > 0;
         if (!hasCore && !isEnh) { gain += getSellValue(it); cnt++; return false; }
         return true;
       });
-      if (!cnt) { showZoneToast('沒有可售出的普通暗金', '上古＊暗金、綠套、已強化與已鑲嵌魔核的裝備已自動保護不會誤賣！'); return; }
+      if (!cnt) { showZoneToast('沒有可售出的普通暗金', '🟣 真＊暗金、🔴 上古＊暗金、🟢 綠套、🩵 上古＊綠套、已強化與已鑲嵌魔核的裝備已自動保護不會誤賣！'); return; }
       saveData.stones += gain; selectedBagUid = null; writeSave(); sfx.gem();
-      showZoneToast(`🟠 售出 ${cnt} 件普通暗金！`, `獲得 +${gain.toLocaleString()} 靈石（上古暗金／綠套／強化裝已自動保護）`);
+      showZoneToast(`🟠 售出 ${cnt} 件普通暗金！`, `獲得 +${gain.toLocaleString()} 靈石（真＊暗金／上古／綠套／強化裝已自動保護）`);
       renderBagModal(); updateHud(1);
     };
   }
