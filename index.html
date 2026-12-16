@@ -700,15 +700,15 @@
     pointer-events: auto; max-width: 96vw;
   }
   .town-dock-rail {
-    display: flex; flex-direction: row; gap: 2px; padding: 3px 4px;
+    display: flex; flex-direction: row; gap: 1.5px; padding: 3px;
     background: rgba(13, 19, 29, 0.88); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
     border: 1.5px solid #8a703e; border-radius: 11px;
     box-shadow: 0 8px 24px rgba(0,0,0,0.55); max-width: 96vw; overflow-x: auto;
   }
   .town-dock-btn {
-    position: relative; width: 35px; flex-shrink: 0; padding: 4px 1px;
+    position: relative; width: 31px; flex-shrink: 0; padding: 4px 1px;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-    font-size: 8.5px; line-height: 1.1; text-align: center;
+    font-size: 8px; line-height: 1.1; text-align: center;
   }
   .border-\[\#10b981\] { border-color: #10b981; }
   .border-\[\#f472b6\] { border-color: #f472b6; }
@@ -904,9 +904,9 @@
       left: auto; bottom: auto; right: 14px; top: 54%; margin: 0; transform: translateY(-50%);
       align-items: flex-end; max-width: none;
     }
-    .town-dock-rail { flex-direction: column; padding: 4px; gap: 3px; overflow-x: visible; }
-    .town-dock-btn { width: 62px; padding: 4px 3px; font-size: 10.5px; }
-    .town-dock-ico { font-size: 15px; }
+    .town-dock-rail { flex-direction: column; padding: 3px; gap: 2px; overflow-x: visible; }
+    .town-dock-btn { width: 60px; padding: 3px 2px; font-size: 10px; }
+    .town-dock-ico { font-size: 14px; }
   }
   /* Clean 10-per-row Diablo x Xianxia Icon Bag Grid */
   .bag-icon-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
@@ -1141,8 +1141,19 @@
   }
   .wd-pill.on { border-color: #5eead4; background: #0f2f2c; color: #5eead4; }
   .wd-pill-sm { padding: 2px 6px; font-size: 10px; }
-  .wd-panel-scroll { max-height: 49vh; overflow-y: auto; padding-right: 8px; display: flex; flex-direction: column; gap: 8px; }
-  @media (min-width: 768px) { .wd-panel-scroll { max-height: 58vh; gap: 10px; } }
+  .wd-tabs-bar {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    padding: 6px 12px; background: rgba(9, 13, 22, 0.78); border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .wd-tab-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    padding: 5px 8px; border-radius: 9px; border: 1.5px solid #334155; background: rgba(15,23,42,0.75);
+    color: #94a3b8; cursor: pointer; text-align: center; transition: border-color 0.14s, background 0.14s, color 0.14s;
+  }
+  .wd-tab-btn .wd-tab-title { font-size: 12px; font-weight: 900; line-height: 1.2; display: flex; align-items: center; gap: 4px; }
+  .wd-tab-btn .wd-tab-sub { font-size: 9.5px; opacity: 0.78; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .wd-panel-scroll { max-height: 44vh; overflow-y: auto; padding-right: 8px; display: flex; flex-direction: column; gap: 8px; }
+  @media (min-width: 768px) { .wd-panel-scroll { max-height: 54vh; gap: 10px; } }
   .wd-slot-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   @media (min-width: 640px) { .wd-slot-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .wd-cos-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 6px; }
@@ -1253,7 +1264,7 @@
           <span>🏆 天南仙榜</span>
         </button>
         <button id="btnTownEndless" class="xian-btn px-2.5 py-1 text-[11px] sm:text-xs flex items-center gap-1 border-[#c084fc] text-[#e9d5ff] whitespace-nowrap">
-          <span>🗼 無盡塔</span>
+          <span>🗼 鎮魔塔</span>
         </button>
         <button id="btnTownXutian" class="xian-btn px-2.5 py-1 text-[11px] sm:text-xs flex items-center gap-1 whitespace-nowrap" style="border-color:#2dd4bf;color:#99f6e4;">
           <span>🏯 虛天殿</span>
@@ -1334,6 +1345,7 @@
       <button id="dockStats" class="xian-btn town-dock-btn"><span class="town-dock-ico">☯️</span><span>仙資</span><span id="dockStatPtsBadge" class="hidden badge-pulse town-dock-badge">+0</span></button>
       <button id="dockAlchemy" class="xian-btn town-dock-btn"><span class="town-dock-ico">⚗️</span><span>煉丹</span></button>
       <button id="dockXutianTreasury" class="xian-btn town-dock-btn border-[#14b8a6] text-[#99f6e4]"><span class="town-dock-ico">🏛️</span><span>寶庫</span><span id="dockXutianEssCount" class="town-dock-sub text-[#5eead4]">0✨</span></button>
+      <button id="dockWardrobe" class="xian-btn town-dock-btn" style="border-color:#f472b6;color:#fbcfe8" title="霓裳・更衣櫃（紙娃娃＆賽季外觀）"><span class="town-dock-ico">🪞</span><span>外觀</span></button>
     </div>
   </div>
 
@@ -1368,7 +1380,7 @@
           請先登入 <b class="text-[#fde047]">Google 帳號</b>，修為、裝備、魔核、靈寵與通天法寶將自動雲端存檔，手機與電腦即時互通不掉檔！
         </p>
         <div class="rounded-lg border px-2 py-1 text-[10.5px] font-bold text-[#fed7aa]" style="background:rgba(67,20,7,0.75);border-color:rgba(251,146,60,0.65);">
-          🎉 正式版 1.0 盛大開服！全體紀錄已統一重置・新增【🏆 天南仙榜】【🗼 無盡鎮魔塔】【📅 每日懸賞】【📖 圖鑑共鳴】
+          🎉 正式版 1.0 盛大開服！全體紀錄已統一重置・新增【🏆 天南仙榜】【🗼 鎮魔塔】【📅 每日懸賞】【📖 圖鑑共鳴】
         </div>
       </div>
       <div id="authGateStatus" class="hidden rounded-lg border border-[#334155] bg-[#101827] px-2.5 py-2 text-[11px] font-bold text-[#cbd5e1] text-left leading-snug"></div>
@@ -1495,14 +1507,21 @@
 <div id="wardrobeOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
   <div class="xian-window w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]" style="border-color:#f472b6">
     <div class="xian-header px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2" style="background:linear-gradient(90deg,#3b1236 0%,#1f1433 60%,#132030 100%);border-bottom:1px solid #f472b6">
-      <div class="flex items-center gap-2 min-w-0 flex-wrap">
-        <span class="font-brush font-black text-sm sm:text-base shrink-0" style="color:#fce7f3">🪞 霓裳易容閣</span>
-        <div class="flex items-center gap-1">
-          <button type="button" id="btnWdTabBase" class="xian-btn px-2 py-0.5 text-[10.5px] sm:text-xs" style="border-color:#5eead4;color:#5eead4">✨ 易容換裝</button>
-          <button type="button" id="btnWdTabSeason" class="xian-btn px-2 py-0.5 text-[10.5px] sm:text-xs" style="border-color:#c084fc;color:#e9d5ff">🏆 賽季外觀(預留)</button>
-        </div>
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="font-brush font-black text-sm sm:text-base shrink-0" style="color:#fce7f3">🪞 霓裳・更衣櫃</span>
+        <span class="text-[10px] text-[#f9a8d4] hidden sm:inline truncate">純造型外觀・不影響戰力</span>
       </div>
       <button type="button" id="btnCloseWardrobe" class="xian-btn px-2.5 py-1 text-xs shrink-0">✕</button>
+    </div>
+    <div class="wd-tabs-bar">
+      <button type="button" id="btnWdTabBase" class="wd-tab-btn">
+        <span class="wd-tab-title">✨ 易容換裝</span>
+        <span class="wd-tab-sub">髮型・髮色・膚色・瞳色・額飾・服色</span>
+      </button>
+      <button type="button" id="btnWdTabSeason" class="wd-tab-btn">
+        <span class="wd-tab-title">🏆 賽季外觀 <span id="wdSeasonCnt" class="font-mono text-[10px] px-1 rounded" style="background:rgba(88,28,135,0.65);border:1px solid #a855f7;color:#e9d5ff">0/8</span></span>
+        <span class="wd-tab-sub">羽翼・光環・法陣・飄帶（預留）</span>
+      </button>
     </div>
     <div id="wardrobeBody" class="p-3 sm:p-4 xian-scroll space-y-2.5"></div>
     <div class="px-3.5 sm:px-5 py-2 border-t border-white/10 bg-black/40 flex items-center justify-between gap-2 flex-wrap">
@@ -1522,7 +1541,7 @@
       <div class="flex items-center gap-1 sm:gap-2 min-w-0 flex-wrap">
         <button id="btnStageTabMain" class="xian-btn xian-btn-jade px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap">🌀 秘境(20)</button>
         <button id="btnStageTabTrial" class="xian-btn px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap border-[#eab308] text-[#fde047]">🏯 破境副本(6)</button>
-        <button id="btnStageTabEndless" class="xian-btn px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap border-[#c084fc] text-[#e9d5ff]">🗼 無盡鎮魔塔</button>
+        <button id="btnStageTabEndless" class="xian-btn px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap border-[#c084fc] text-[#e9d5ff]">🗼 鎮魔塔</button>
         <button id="btnStageTabXutian" class="xian-btn px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap border-[#14b8a6] text-[#5eead4]">🏯 虛天殿</button>
       </div>
       <button id="btnCloseStages" class="xian-btn px-2.5 py-1 text-xs shrink-0">✕</button>
@@ -1659,7 +1678,6 @@
         <span class="hud-mobile-only text-[11px] font-bold bg-black/35 border border-[#f59e0b] text-[#fde047] px-2 py-0.5 rounded">餘 <b id="statsUnspentMob" class="font-mono text-[#f87171]">0</b> 點</span>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btnStatsWardrobe" class="xian-btn px-2 py-0.5 text-[10.5px] sm:text-xs" style="border-color:#f472b6;color:#fbcfe8" title="易容換裝・紙娃娃">🪞 外觀</button>
         <button id="btnResetStatsMob" class="hud-mobile-only xian-btn px-2 py-0.5 text-[11px] text-[#fca5a5]">💊洗髓(<span id="statsMarrowMob">0</span>)</button>
         <button id="btnCloseStats" class="xian-btn px-2.5 py-1 text-xs shrink-0">✕</button>
       </div>
@@ -2254,7 +2272,7 @@
     <div class="p-2.5 sm:p-4 xian-scroll space-y-2">
       <!-- 4 Ranking Tabs -->
       <div id="lbTabsBar" class="lb-tabs-4">
-        <button data-lbtab="endless" class="lb-tab-btn active">🗼 無盡塔</button>
+        <button data-lbtab="endless" class="lb-tab-btn active">🗼 鎮魔塔</button>
         <button data-lbtab="power" class="lb-tab-btn">⚔️ 戰力</button>
         <button data-lbtab="realm" class="lb-tab-btn">⚡ 境界</button>
         <button data-lbtab="codex" class="lb-tab-btn">📖 圖鑑</button>
@@ -2351,7 +2369,7 @@
     { tier: 0, name: '凡人境', short: '凡人', minLv: 1,   color: '#64748b', hpBonus: 0,    atkBonus: 0,    perkName: '凡胎肉身', perkDesc: '關卡固定 3 主動＋2 被動上限（最高 Lv.7，滿等有機緣質變）；尚待引氣入體，於凡俗磨礪根基', desc: '凡俗武者，擁 29 招凡人基礎武學與心法，蓄勢待發' },
     { tier: 1, name: '煉氣期', short: '煉氣', minLv: 10,  color: '#0d9488', hpBonus: 70,   atkBonus: 0.22, perkName: '靈識初開・護體靈光', perkDesc: '法寶溫養上限增至 3 件；神通冷卻 -5%、移速 +5%；每 18 秒自動凝聚【護體靈光】抵擋 1 次小怪受擊（首領／小王減傷 25%）', desc: '引氣入體！解鎖 28 招煉氣期修仙法術與長春心法，法寶溫養增至 3 件' },
     { tier: 2, name: '築基期', short: '築基', minLv: 30,  color: '#2563eb', hpBonus: 180,  atkBonus: 0.52, perkName: '御風縮地・築基靈感', perkDesc: '法寶溫養上限增至 4 件；瞬移冷卻 -15% 且原地殘留靈爆緩速敵人；每次局內選功法重骰次數增至 2 次', desc: '大道築基！擇一踏入七大流派、解鎖築基神通與破境副本，法寶溫養增至 4 件！' },
-    { tier: 3, name: '結丹期', short: '結丹', minLv: 60,  color: '#d97706', hpBonus: 390,  atkBonus: 0.96, perkName: '金丹靈壓・丹紋破甲', perkDesc: '法寶溫養上限增至 5 件並解鎖無盡鎮魔塔；每 9.5 秒自動綻放金丹靈壓震退周圍小怪，並施加 3 秒【丹紋破甲】（受傷害 +10%）', desc: '凝結金丹！解鎖結丹神通、無盡鎮魔塔與宗門結丹絕學，法寶溫養增至 5 件！' },
+    { tier: 3, name: '結丹期', short: '結丹', minLv: 60,  color: '#d97706', hpBonus: 390,  atkBonus: 0.96, perkName: '金丹靈壓・丹紋破甲', perkDesc: '法寶溫養上限增至 5 件；每 9.5 秒自動綻放金丹靈壓震退周圍小怪，並施加 3 秒【丹紋破甲】（受傷害 +10%）', desc: '凝結金丹！解鎖結丹神通與宗門結丹絕學，法寶溫養增至 5 件！' },
     { tier: 4, name: '元嬰期', short: '元嬰', minLv: 100, color: '#9333ea', hpBonus: 720,  atkBonus: 1.66, perkName: '元嬰法相協戰・出竅保命', perkDesc: '等級上限突破至 Lv.150、法寶溫養上限增至 6 件；元嬰法相每 3.2 秒降下金色天雷協戰；每場限 1 次瀕死【元嬰出竅】回 40% 血並瞬移脫險', desc: '碎丹成嬰！等級上限提升至 Lv.150，解鎖元嬰大道與宗門終極神通，達 Lv.150 並集齊兩枚魔劫信物即可突破化神！' },
     { tier: 5, name: '化神期', short: '化神', minLv: 150, color: '#e879f9', hpBonus: 1650, atkBonus: 2.90, perkName: '天地元氣領域・乾坤玉帶', perkDesc: '等級上限突破至 Lv.200、解鎖第 8 裝備位【🎗️ 乾坤玉帶】（修羅限定掉落・萬用魔核玄槽）、仙資單項上限 100、法寶溫養增至 7 件、每場可雙神通質變；每 10 秒展開 3.5 秒【天地元氣領域】（敵傷 -20%、受我方傷害 +25%、自身每秒回血 4%）', desc: '溝通天地元氣！等級上限達 Lv.200，解鎖第 8 裝備位【乾坤玉帶】、雙神通質變與七大宗門化神鎮界絕學！' },
   ];
@@ -3719,9 +3737,9 @@
     trial_jd_2: { main: 1.40, rare: 1.32 },
     trial_yy_1: { main: 1.40, rare: 1.35 },
   };
-  const ENDLESS_REQ_REALM_TIER = 3; // 結丹期解鎖無盡鎮魔塔
+  const ENDLESS_REQ_REALM_TIER = 0; // 已解除境界限制，凡人期 Lv.1 即可進入鎮魔塔
   const ENDLESS_MAX_FLOOR = 50;     // 壓縮為 50 層，每週一 00:00 重置（當週已通關樓層不可重複挑戰）
-  const ENDLESS_DIFF_MULT = 1.2;    // 無盡鎮魔塔普通區段（1–15 層）全體妖獸與首領難度較普通關卡提升 1.2 倍
+  const ENDLESS_DIFF_MULT = 1.2;    // 鎮魔塔普通區段（1–15 層）全體妖獸與首領難度較普通關卡提升 1.2 倍
   function getCurrentWeekKey(now = new Date()) {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const day = d.getDay(); // 0=Sun, 1=Mon..6=Sat
@@ -5978,7 +5996,7 @@
   const MOUNT_DROP_RATE = 0.008; // Internal rare unique drop base on Stage >= 7/13 Boss/Trial/Nemesis (hidden from UI)
   const MOUNT_TRACK_META = {
     realm:   { label: '🏆 境界／試煉成就', short: '成就解鎖', color: '#fde047', bg: 'rgba(66,44,12,0.72)' },
-    endless: { label: '🗼 無盡鎮魔塔里程碑', short: '無盡鎮魔塔', color: '#38bdf8', bg: 'rgba(12,38,62,0.75)' },
+    endless: { label: '🗼 鎮魔塔里程碑', short: '鎮魔塔', color: '#38bdf8', bg: 'rgba(12,38,62,0.75)' },
     drop:    { label: '👑 秘境首領稀有掉落', short: '首領掉落', color: '#e879f9', bg: 'rgba(48,16,66,0.75)' },
   };
   const MOUNTS = [
@@ -6021,7 +6039,7 @@
       color: '#38bdf8', accent: '#fef08a', rarityColor: '#60a5fa',
       townSpdPct: 0.42, stats: { speedPct: 0.08, atkPct: 0.06 }, dashCdr: 0.10,
       dashName: '萬劍流影', dashDesc: '縮地疾射 3 道穿透金青劍影斬穿敵陣',
-      unlockDesc: '無盡鎮魔塔通關達第 10 層',
+      unlockDesc: '鎮魔塔通關達第 10 層',
       lore: '三丈青金巨劍凌空御行，劍鳴錚然，乃劍修夢寐以求之御劍座駕。',
     },
     {
@@ -6029,7 +6047,7 @@
       color: '#eab308', accent: '#fef08a', rarityColor: '#facc15',
       townSpdPct: 0.52, stats: { speedPct: 0.10, bossPct: 0.10 }, dashCdr: 0.14,
       dashName: '扶搖金羽', dashDesc: '縮地激射 5 道追蹤金鵬神羽，貫穿強敵',
-      unlockDesc: '無盡鎮魔塔通關達第 25 層',
+      unlockDesc: '鎮魔塔通關達第 25 層',
       lore: '真靈大鵬血脈所化金羽神禽，雙翅展開遮天蔽日，瞬息萬里。',
     },
     {
@@ -6037,7 +6055,7 @@
       color: '#ec4899', accent: '#fde047', rarityColor: '#e879f9',
       townSpdPct: 0.65, stats: { speedPct: 0.14, atkPct: 0.12, hpPct: 0.12 }, dashCdr: 0.18,
       dashName: '鴻蒙涅槃翼', dashDesc: '清除周遭敵彈、回復 4% 最大氣血並綻放虹霞震波',
-      unlockDesc: '無盡鎮魔塔通關達第 40 層',
+      unlockDesc: '鎮魔塔通關達第 40 層',
       lore: '傳說中飛升靈界之五色涅槃仙鳳，羽翼過處祥雲綻放、萬邪退避。',
     },
     // --- 👑 秘境首領／魔道強敵稀有掉落 (2) ---
@@ -6104,7 +6122,7 @@
     }
     if (m.track === 'endless') {
       const req = m.minEndless || 10;
-      return { owned: false, ratio: Math.min(1, bestE / req), text: `無盡塔最高：第 ${bestE}/${req} 層` };
+      return { owned: false, ratio: Math.min(1, bestE / req), text: `鎮魔塔最高：第 ${bestE}/${req} 層` };
     }
     return { owned: false, ratio: 0, text: `需挑戰第 ${m.minStage || 7} 關以上首領／魔道強敵` };
   }
@@ -6167,7 +6185,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.13';
+  const CLIENT_BUILD = '1.0.14';
   const MAX_CHAR_SLOTS = 4;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆'];
   const DEFAULT_CHAR_NAMES_MALE = ['韓立', '厲飛雨', '曲魂', '張鐵', '向之禮', '青易居士', '齊雲霄', '玄骨', '凌嘯風', '陳巧天'];
@@ -6328,7 +6346,7 @@
     saveData.ownedCosmetics[id] = true;
     if (!silent) {
       try { sfx.breakthrough(); } catch (_) {}
-      showZoneToast(`✨ 解鎖賽季外觀【${def.icon} ${def.name}】！`, '可於「🪞 霓裳易容閣 → 賽季外觀」隨時穿戴！', 3200, { theme: 'success' });
+      showZoneToast(`✨ 解鎖賽季外觀【${def.icon} ${def.name}】！`, '可於「🪞 霓裳・更衣櫃 → 賽季外觀」隨時穿戴！', 3200, { theme: 'success' });
       writeSave(true);
     }
     return true;
@@ -6503,7 +6521,7 @@
   }
   const DAILY_QUEST_DEFS = [
     { id: 'q1', field: 'kills',  target: 300, icon: '⚔️', name: '斬妖除魔', desc: '今日累計擊殺 300 隻妖獸',           rewardTxt: '💎 +2,000 · 🧩 +10', reward: { stones: 2000, petShards: 10 } },
-    { id: 'q2', field: 'clears', target: 1,   icon: '🌀', name: '秘境歷練', desc: '通關任意秘境／副本，或無盡塔達 5 層', rewardTxt: '☄️ +1 隕鐵 · 💎 +1,500', reward: { meteorIron: 1, stones: 1500 } },
+    { id: 'q2', field: 'clears', target: 1,   icon: '🌀', name: '秘境歷練', desc: '通關任意秘境／副本，或鎮魔塔達 5 層', rewardTxt: '☄️ +1 隕鐵 · 💎 +1,500', reward: { meteorIron: 1, stones: 1500 } },
     { id: 'q3', field: 'crafts', target: 3,   icon: '🔨', name: '煉器悟道', desc: '鑑定／強化／賭寶／煉丹／煉核累計 3 次', rewardTxt: '🧩 +15 · 💎 +1,500', reward: { petShards: 15, stones: 1500 } },
   ];
   const DAILY_BONUS_REWARD = { petTickets: 1, meteorIron: 1 };
@@ -11302,9 +11320,10 @@
   const TOWN_BOUNDS = { minX: -590, maxX: 590, minY: -385, maxY: 385 };
   // 10 Iconic 《凡人修仙傳》 Characters + 1 Leaderboard Noticeboard Placed Spaciously Across Expanded Immortal Terrace (all ≥ 190px apart!)
   const TOWN_NPCS = [
-    { id:'stages',          charKey:'lihuayuan',   name:'李化元・秘境傳送', role:'秘境・無盡・虛天殿', icon:'🌀', x:-55,  y:-278, color:'#b91c1c', portal:true, action:()=>openStageModal() },
+    { id:'stages',          charKey:'lihuayuan',   name:'李化元・秘境傳送', role:'秘境・鎮魔塔・虛天殿', icon:'🌀', x:-55,  y:-278, color:'#b91c1c', portal:true, action:()=>openStageModal() },
     { id:'xutian_treasury', charKey:'lingyuling',  name:'凌玉靈・虛天寶庫', role:'精魄兌換・補天丹',   icon:'🏛️', x:-242, y:-238, color:'#14b8a6', action:()=>openXutianTreasuryModal() },
     { id:'leaderboard',     charKey:'noticeboard', name:'仙途金榜・告示牌', role:'全服排行榜',         icon:'🏆', x:68,   y:-112, color:'#f59e0b', isProp:true, action:()=>openLeaderboardModal('endless') },
+    { id:'wardrobe',        charKey:'wardrobe',    name:'霓裳・更衣櫃',     role:'易容換裝・賽季外觀', icon:'🪞', x:-148, y:-76,  color:'#f472b6', isProp:true, action:()=>openWardrobeModal('base') },
     { id:'mounts',          charKey:'leiwanhe',    name:'雷萬鶴・御騎殿',   role:'修仙騎寵',           icon:'🐎', x:256,  y:-262, color:'#f59e0b', action:()=>openMountModal() },
     { id:'cores',           charKey:'qiyunxiao',   name:'齊雲霄・魔核閣',   role:'魔核煉化',           icon:'💠', x:-418, y:-158, color:'#38bdf8', action:()=>openCoreModal() },
     { id:'bag',             charKey:'nangongwan',  name:'南宮婉・寶光閣',   role:'裝備鑑定',           icon:'🎒', x:-278, y:12,   color:'#f472b6', action:()=>openBagModal() },
@@ -11422,6 +11441,121 @@
       ctx.strokeStyle = isNear ? '#f59e0b' : 'rgba(250,204,21,0.72)'; ctx.lineWidth = isNear ? 2.0 : 1.3;
       ctx.beginPath(); ctx.roundRect(-w / 2, -66, w, 20, 6); ctx.fill(); ctx.stroke();
       ctx.fillStyle = isNear ? '#451a03' : '#fef08a'; ctx.fillText(label, 0, -52);
+      ctx.restore();
+      return;
+    }
+
+    // Bespoke 2.5D RO Payon-Style Rosewood Wardrobe & Brass Mirror (霓裳・更衣櫃!)
+    if (ck === 'wardrobe') {
+      // Soft rose-gold ground interaction halo
+      ctx.save(); ctx.translate(0, 17); ctx.scale(1, 0.42);
+      ctx.strokeStyle = isNear ? 'rgba(244,114,182,0.98)' : 'rgba(251,207,232,0.50)'; ctx.lineWidth = isNear ? 2.6 : 1.3;
+      ctx.fillStyle = isNear ? 'rgba(244,114,182,0.24)' : 'rgba(28,12,24,0.22)';
+      ctx.beginPath(); ctx.arc(0, 0, isNear ? 40 : 30, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      if (isNear) {
+        ctx.rotate(-time * 0.85);
+        ctx.strokeStyle = 'rgba(253,242,248,0.92)'; ctx.lineWidth = 1.3; ctx.setLineDash([6, 5]);
+        ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      }
+      ctx.restore();
+
+      // Diagonal ground shadow
+      ctx.fillStyle = 'rgba(12,16,28,0.42)';
+      ctx.beginPath(); ctx.ellipse(4, 17, 30, 8.5, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Carved rosewood wardrobe feet
+      ctx.fillStyle = '#4c0519'; ctx.strokeStyle = INK; ctx.lineWidth = 1.3;
+      for (const fx of [-22, 4]) {
+        ctx.beginPath(); ctx.roundRect(fx, 11, 5.5, 6, 1.2); ctx.fill(); ctx.stroke();
+      }
+
+      // Main double-door lacquer wardrobe cabinet
+      const cabG = ctx.createLinearGradient(-24, -24, 10, 13);
+      cabG.addColorStop(0, '#881337'); cabG.addColorStop(0.5, '#6b1230'); cabG.addColorStop(1, '#3b0718');
+      ctx.fillStyle = cabG; ctx.strokeStyle = INK; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(-24, -24, 34, 37, 2.5); ctx.fill(); ctx.stroke();
+      // Outer golden trim & center split
+      ctx.strokeStyle = '#f5c156'; ctx.lineWidth = 1.1;
+      ctx.strokeRect(-21.5, -21.5, 29, 32);
+      ctx.beginPath(); ctx.moveTo(-7, -21.5); ctx.lineTo(-7, 10.5); ctx.stroke();
+      // Inner decorative rose panels
+      ctx.fillStyle = 'rgba(244,114,182,0.16)'; ctx.strokeStyle = '#fbcfe8'; ctx.lineWidth = 0.7;
+      ctx.strokeRect(-19, -18.5, 9.5, 22); ctx.fillRect(-19, -18.5, 9.5, 22);
+      ctx.strokeRect(-4.5, -18.5, 9.5, 22); ctx.fillRect(-4.5, -18.5, 9.5, 22);
+      // Slightly glowing silk glimpse on right panel
+      const silkG = ctx.createLinearGradient(-3, -16, 4, 2);
+      silkG.addColorStop(0, 'rgba(94,234,212,0.55)'); silkG.addColorStop(0.55, 'rgba(249,168,212,0.68)'); silkG.addColorStop(1, 'rgba(254,240,138,0.45)');
+      ctx.fillStyle = silkG; ctx.fillRect(-3.2, -16.5, 6.8, 17);
+      // Lower drawer line + twin brass handles
+      ctx.strokeStyle = '#f5c156'; ctx.lineWidth = 0.9;
+      ctx.beginPath(); ctx.moveTo(-21, 5.2); ctx.lineTo(7, 5.2); ctx.stroke();
+      ctx.fillStyle = '#fde047'; ctx.strokeStyle = INK; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.arc(-9.2, -6.5, 1.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(-4.8, -6.5, 1.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(-7, 8.0, 1.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Standing gilded oval full-length mirror to the right
+      ctx.fillStyle = '#5c1a2e'; ctx.strokeStyle = INK; ctx.lineWidth = 1.25;
+      ctx.beginPath(); ctx.roundRect(12, 12.5, 14, 4, 1.2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(14.5, 12.5); ctx.lineTo(13.5, -14); ctx.moveTo(23.5, 12.5); ctx.lineTo(24.5, -14); ctx.stroke();
+      ctx.fillStyle = '#f5c156'; ctx.strokeStyle = INK; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.ellipse(19, -4, 7.6, 15.2, 0.04, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      const mirG = ctx.createLinearGradient(12, -18, 26, 10);
+      mirG.addColorStop(0, '#e0f2fe'); mirG.addColorStop(0.45, '#93c5fd'); mirG.addColorStop(0.85, '#c4b5fd'); mirG.addColorStop(1, '#fbcfe8');
+      ctx.fillStyle = mirG;
+      ctx.beginPath(); ctx.ellipse(19, -4, 5.8, 13.0, 0.04, 0, Math.PI * 2); ctx.fill();
+      // Animated mirror shimmer streak
+      const shShift = Math.sin(time * 2.1) * 3.5;
+      ctx.save();
+      ctx.beginPath(); ctx.ellipse(19, -4, 5.6, 12.6, 0.04, 0, Math.PI * 2); ctx.clip();
+      ctx.strokeStyle = 'rgba(255,255,255,0.78)'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(11, -10 + shShift); ctx.lineTo(27, -2 + shShift); ctx.stroke();
+      ctx.restore();
+
+      // Upturned Plum-Rose Glazed Tiled Canopy Roof with Golden Ridge
+      const rfG = ctx.createLinearGradient(0, -45, 0, -23);
+      rfG.addColorStop(0, '#ec4899'); rfG.addColorStop(0.5, '#be185d'); rfG.addColorStop(1, '#701a45');
+      ctx.fillStyle = rfG; ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-34, -23); ctx.quadraticCurveTo(-18, -32, 0, -42); ctx.quadraticCurveTo(18, -32, 34, -23);
+      ctx.lineTo(28, -20); ctx.quadraticCurveTo(0, -22, -28, -20); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(-30, -23); ctx.quadraticCurveTo(0, -39, 30, -23); ctx.stroke();
+      // Glowing pearl finial orb
+      const orbP = 0.55 + Math.sin(time * 3.1 + 1.2) * 0.25;
+      const og = ctx.createRadialGradient(0, -44, 1, 0, -44, 11);
+      og.addColorStop(0, `rgba(251,207,232,${orbP})`); og.addColorStop(1, 'rgba(244,114,182,0)');
+      ctx.fillStyle = og; ctx.beginPath(); ctx.arc(0, -44, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fbcfe8'; ctx.strokeStyle = INK; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.arc(0, -43.5, 3.0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // 2 Swaying Tiny Pink Lanterns
+      for (const lx of [-27, 27]) {
+        const sw = Math.sin(time * 2.3 + lx) * 1.4;
+        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 0.9;
+        ctx.beginPath(); ctx.moveTo(lx, -21); ctx.lineTo(lx + sw, -15.5); ctx.stroke();
+        ctx.fillStyle = '#f472b6'; ctx.strokeStyle = INK; ctx.lineWidth = 1.0;
+        ctx.beginPath(); ctx.ellipse(lx + sw, -12.5, 2.7, 3.6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff1f2'; ctx.beginPath(); ctx.arc(lx + sw, -12.5, 1.0, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Floating RO Emote Bubble when approached
+      if (isNear) {
+        const ebY = -74 + Math.sin(time * 5.2) * 2.6;
+        ctx.fillStyle = '#fdf2f8'; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.roundRect(-13, ebY - 12, 26, 16, 7); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-3, ebY + 4); ctx.lineTo(0, ebY + 8.5); ctx.lineTo(3, ebY + 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#db2777'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('🪞', 0, ebY - 1);
+      }
+
+      // Nameplate
+      ctx.font = `900 11.5px ${CALLIG_FONT}`; ctx.textAlign = 'center';
+      const label = `${npc.icon} ${npc.name}`, w = Math.max(108, ctx.measureText(label).width + 16);
+      ctx.fillStyle = isNear ? 'rgba(253,242,248,0.96)' : 'rgba(34,12,28,0.88)';
+      ctx.strokeStyle = isNear ? '#f472b6' : 'rgba(244,114,182,0.75)'; ctx.lineWidth = isNear ? 2.0 : 1.3;
+      ctx.beginPath(); ctx.roundRect(-w / 2, -66, w, 20, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = isNear ? '#500724' : '#fce7f3'; ctx.fillText(label, 0, -52);
       ctx.restore();
       return;
     }
@@ -12037,6 +12171,7 @@
     };
     drawSteppingCurve([[-26, -246], [-26, -110], [-22, 16]]);
     drawSteppingCurve([[-22, -72], [68, -96]]);
+    drawSteppingCurve([[-118, 14], [-142, -52]]);
     drawSteppingCurve([[-408, -148], [-278, 12], [-145, 18], [-22, 16], [106, 40], [275, 58], [418, 72]]);
     drawSteppingCurve([[185, 22], [312, -58], [428, -138]]);
     drawSteppingCurve([[220, -148], [248, -242]]);
@@ -13457,7 +13592,7 @@
         if (res && res.allCleared) {
           syncPlayerToSave(true); sfx.breakthrough();
           showZoneToast(
-            `👑 無盡鎮魔塔 ${ENDLESS_MAX_FLOOR}/${ENDLESS_MAX_FLOOR} 層全破！`,
+            `👑 鎮魔塔 ${ENDLESS_MAX_FLOOR}/${ENDLESS_MAX_FLOOR} 層全破！`,
             `週獎勵已入袋：${rewStr} · 5 秒後自動結算（下週一 00:00 重置）！`,
             3600, { theme: 'success' }
           );
@@ -17376,12 +17511,12 @@
         const afNote = etNow.affixCnt > 0 ? ` · ${etNow.affixCnt} 詞綴` : '';
         const penLbl = etNow.tier === 'celestial' ? '靈界威壓' : etNow.tier === 'shura' ? '修羅煞壓' : '魔劫煞壓';
         const penNote = (etNow.healShieldPen || 0) > 0 ? ` · ⛓️ ${penLbl}（治療/護盾 -${Math.round(etNow.healShieldPen * 100)}%）` : '';
-        showZoneToast(`🗼 無盡第 ${state.wave}/${ENDLESS_MAX_FLOOR} 層（${etNow.short}）・鎮塔首領【${b.name}】降臨！`, `擊敗首領領取本層週獎勵${afNote}${penNote}`);
+        showZoneToast(`🗼 鎮魔塔第 ${state.wave}/${ENDLESS_MAX_FLOOR} 層（${etNow.short}）・鎮塔首領【${b.name}】降臨！`, `擊敗首領領取本層週獎勵${afNote}${penNote}`);
       } else if (state.wave % 5 === 3 && state.endlessMiniSpawnedWave !== state.wave) {
         state.endlessMiniSpawnedWave = state.wave;
         const etNow = getEndlessTierInfo(state.wave);
         const mb = spawnEnemy('mini'); sfx.boom(); state.shake = 6;
-        showZoneToast(`⚜️ 無盡第 ${state.wave}/${ENDLESS_MAX_FLOOR} 層（${etNow.short}）・鎮塔護法【${mb.name}】現身！`, `當前映照：${state.stage.name}${etNow.affixCnt > 0 ? ` · ${etNow.affixCnt} 詞綴` : ''}`);
+        showZoneToast(`⚜️ 鎮魔塔第 ${state.wave}/${ENDLESS_MAX_FLOOR} 層（${etNow.short}）・鎮塔護法【${mb.name}】現身！`, `當前映照：${state.stage.name}${etNow.affixCnt > 0 ? ` · ${etNow.affixCnt} 詞綴` : ''}`);
       }
       const bossAlive = state.enemies.some(e => e.isBoss && !e.dead);
       if (!bossAlive) {
@@ -17411,17 +17546,17 @@
             const penLbl = etInfo.tier === 'celestial' ? '靈界威壓' : etInfo.tier === 'shura' ? '修羅煞壓' : '魔劫煞壓';
             const penNote = (etInfo.healShieldPen || 0) > 0 ? ` · ⛓️ ${penLbl}（治療/護盾 -${Math.round(etInfo.healShieldPen * 100)}%）` : '';
             const finalTag = state.wave === ENDLESS_MAX_FLOOR ? '👑 最終首領' : '鎮塔首領';
-            showZoneToast(`🗼 無盡第 ${state.wave}/${ENDLESS_MAX_FLOOR} 層（${etInfo.short}）・${finalTag}【${b.name}】降臨！`, `${prevRewTxt}擊敗首領領取週獎勵${afNote}${penNote}`);
+            showZoneToast(`🗼 鎮魔塔第 ${state.wave}/${ENDLESS_MAX_FLOOR} 層（${etInfo.short}）・${finalTag}【${b.name}】降臨！`, `${prevRewTxt}擊敗首領領取週獎勵${afNote}${penNote}`);
           } else if (state.wave % 5 === 3) {
             state.endlessMiniSpawnedWave = state.wave;
             const mb = spawnEnemy('mini'); sfx.boom(); state.shake = 6;
-            showZoneToast(`⚜️ 無盡第 ${state.wave}/${ENDLESS_MAX_FLOOR} 層（${etInfo.short}）・鎮塔護法【${mb.name}】現身！`, `${prevRewTxt}${state.stage.name}${etInfo.affixCnt > 0 ? ` · ${etInfo.affixCnt} 詞綴` : ''}`);
+            showZoneToast(`⚜️ 鎮魔塔第 ${state.wave}/${ENDLESS_MAX_FLOOR} 層（${etInfo.short}）・鎮塔護法【${mb.name}】現身！`, `${prevRewTxt}${state.stage.name}${etInfo.affixCnt > 0 ? ` · ${etInfo.affixCnt} 詞綴` : ''}`);
           } else if (state.wave === 16 || state.wave === 31 || state.wave === 43) {
             sfx.breakthrough(); state.shake = 8;
-            showZoneToast(`⚡ 踏入無盡新域・第 ${state.wave}/${ENDLESS_MAX_FLOOR} 層【${etInfo.label}】！`, prevRewTxt + (state.wave === 16 ? '強化魔劫 · 1～2詞綴＋煞壓！' : state.wave === 31 ? '強化修羅 · 2～3詞綴＋半血煞湧＋修羅煞壓！' : '靈界極限啟動！三詞綴＋高坡度攀升＋靈界威壓（最高 -50%）！'));
+            showZoneToast(`⚡ 踏入鎮魔新域・第 ${state.wave}/${ENDLESS_MAX_FLOOR} 層【${etInfo.label}】！`, prevRewTxt + (state.wave === 16 ? '強化魔劫 · 1～2詞綴＋煞壓！' : state.wave === 31 ? '強化修羅 · 2～3詞綴＋半血煞湧＋修羅煞壓！' : '靈界極限啟動！三詞綴＋高坡度攀升＋靈界威壓（最高 -50%）！'));
           } else {
             const nextBossF = Math.min(ENDLESS_MAX_FLOOR, Math.ceil(state.wave / 5) * 5);
-            showZoneToast(`🗼 無盡鎮魔塔・第 ${state.wave}/${ENDLESS_MAX_FLOOR} 層 (${etInfo.short})`, `${prevRewTxt}${state.stage.name} · 距鎮塔首領還有 ${nextBossF - state.wave} 層`);
+            showZoneToast(`🗼 鎮魔塔・第 ${state.wave}/${ENDLESS_MAX_FLOOR} 層 (${etInfo.short})`, `${prevRewTxt}${state.stage.name} · 距鎮塔首領還有 ${nextBossF - state.wave} 層`);
           }
           if (state.wave % 4 === 0 && !state.activeEvent && !activeModal) {
             triggerStageEvent();
@@ -20331,7 +20466,7 @@
     const best = Math.min(ENDLESS_MAX_FLOOR, Math.max(saveData.bestEndlessWave || 0, wk.clearedFloor));
     const cp = computeCombatPower(ch);
     const r = REALMS[ch.realmTier || 0] || REALMS[0];
-    const unlocked = (ch.realmTier || 0) >= ENDLESS_REQ_REALM_TIER;
+    const unlocked = ENDLESS_REQ_REALM_TIER <= 0 || (ch.realmTier || 0) >= ENDLESS_REQ_REALM_TIER;
     const pct = Math.round((wk.clearedFloor / ENDLESS_MAX_FLOOR) * 100);
     const nextTier = getEndlessTierInfo(Math.min(ENDLESS_MAX_FLOOR, wk.nextFloor));
     const remTot = wk.isAllCleared ? null : getEndlessWeeklyTotalReward(wk.nextFloor, ENDLESS_MAX_FLOOR);
@@ -20372,7 +20507,7 @@
     }
     const canEnter = unlocked && !wk.isAllCleared;
     const enterLabel = !unlocked
-      ? `🔒 須突破【結丹期】解鎖（目前：${r.name} Lv.${ch.level}）`
+      ? `🔒 須突破【${REALMS[ENDLESS_REQ_REALM_TIER].name}】解鎖（目前：${r.name} Lv.${ch.level}）`
       : wk.isAllCleared
         ? `✅ 本週已全破 ${ENDLESS_MAX_FLOOR}/${ENDLESS_MAX_FLOOR} 層（${wk.resetInfo.dateStr} 重置）`
         : `🗼 ${wk.clearedFloor > 0 ? `續戰第 ${wk.nextFloor} 層` : '從第 1 層開始挑戰'}（${nextTier.short}）`;
@@ -20382,8 +20517,8 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-2">
         <div class="min-w-0">
           <div class="font-brush font-black text-base sm:text-xl text-[#f3e8ff] flex items-center gap-1.5 flex-wrap">
-            <span>🗼</span><span>無盡鎮魔塔</span>
-            <span class="ver-pill-10">${unlocked ? '每週重置 · 共 50 層' : '🔒 結丹期解鎖'}</span>
+            <span>🗼</span><span>鎮魔塔</span>
+            <span class="ver-pill-10">${unlocked ? '無境界限制 · 每週重置 · 共 50 層' : `🔒 ${REALMS[ENDLESS_REQ_REALM_TIER].name}解鎖`}</span>
           </div>
           <div class="text-[10.5px] sm:text-xs text-[#cbd5e1] mt-0.5">每週一 00:00 重置（尚餘 <b class="text-[#fde047]">${wk.resetInfo.label}</b>）；當週已通關樓層不可重複挑戰，每層通關自動領取週獎勵！</div>
         </div>
@@ -20413,7 +20548,7 @@
       </div>
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-1.5 text-[10px] sm:text-[11px]">
         <div class="rounded-lg bg-black/35 border border-[#14b8a6]/50 px-2 py-1.5">
-          <div class="font-black text-[#5eead4]">🌿 1～15 層・結丹→元嬰</div>
+          <div class="font-black text-[#5eead4]">🌿 1～15 層・建議結丹→元嬰</div>
           <div class="text-[#cbd5e1]">普通 13～20 關 ×1.2</div>
         </div>
         <div class="rounded-lg bg-black/35 border border-[#ea580c]/60 px-2 py-1.5">
@@ -20533,10 +20668,10 @@
       btnTrial.textContent = `🏯 破境副本(${ownedTokCnt}/6)${needTokAlert ? '❗' : ''}`;
     }
     if (btnEndless) {
-      const endUnlocked = (ch.realmTier || 0) >= ENDLESS_REQ_REALM_TIER;
+      const endUnlocked = ENDLESS_REQ_REALM_TIER <= 0 || (ch.realmTier || 0) >= ENDLESS_REQ_REALM_TIER;
       btnEndless.className = `xian-btn ${stageModalTab === 'endless' ? 'xian-btn-gold' : ''} px-2 sm:px-3 py-1 text-[10.5px] sm:text-xs whitespace-nowrap border-[#c084fc] ${stageModalTab === 'endless' ? '' : 'text-[#e9d5ff]'}`;
       const wkSt = getEndlessWeeklyStatus();
-      btnEndless.textContent = !endUnlocked ? '🔒 無盡塔(結丹)' : `🗼 無盡塔(${wkSt.clearedFloor}/${ENDLESS_MAX_FLOOR}${wkSt.isAllCleared ? '✅' : ''})`;
+      btnEndless.textContent = !endUnlocked ? `🔒 鎮魔塔(${REALMS[ENDLESS_REQ_REALM_TIER].short})` : `🗼 鎮魔塔(${wkSt.clearedFloor}/${ENDLESS_MAX_FLOOR}${wkSt.isAllCleared ? '✅' : ''})`;
     }
     if (btnXutian) {
       const xtUnlocked = (ch.realmTier || 0) >= XUTIAN_REQ_REALM_TIER;
@@ -20784,7 +20919,7 @@
     if (curEnh >= itemMaxEnh) {
       sfx.hurt();
       const extraHint = itemMaxEnh < SHURA_MAX_ENHANCE_LV
-        ? `一般裝備最高強化至 +${BASE_MAX_ENHANCE_LV}（僅【☠️ 修羅】秘境／無盡塔 31 層以上掉落裝備可強化至 +${SHURA_MAX_ENHANCE_LV}）！`
+        ? `一般裝備最高強化至 +${BASE_MAX_ENHANCE_LV}（僅【☠️ 修羅】秘境／鎮魔塔 31 層以上掉落裝備可強化至 +${SHURA_MAX_ENHANCE_LV}）！`
         : `【${getItemDisplayName(item)}】已淬煉至極致！`;
       showZoneToast(`☄️ 已達強化上限 (+${itemMaxEnh})`, extraHint);
       return false;
@@ -24192,13 +24327,17 @@
     const bBase = document.getElementById('btnWdTabBase'), bSea = document.getElementById('btnWdTabSeason');
     if (bBase && bSea) {
       const onB = wdState.tab === 'base';
-      bBase.style.background = onB ? '#0f2f2c' : '';
+      bBase.style.background = onB ? 'linear-gradient(180deg,rgba(15,47,44,0.96),rgba(10,30,30,0.96))' : 'rgba(15,23,42,0.72)';
       bBase.style.borderColor = onB ? '#5eead4' : '#334155';
       bBase.style.color = onB ? '#5eead4' : '#94a3b8';
-      bSea.style.background = !onB ? '#2a1442' : '';
+      bBase.style.boxShadow = onB ? '0 0 12px rgba(94,234,212,0.22)' : 'none';
+      bSea.style.background = !onB ? 'linear-gradient(180deg,rgba(46,16,101,0.96),rgba(28,12,56,0.96))' : 'rgba(15,23,42,0.72)';
       bSea.style.borderColor = !onB ? '#c084fc' : '#334155';
       bSea.style.color = !onB ? '#e9d5ff' : '#94a3b8';
+      bSea.style.boxShadow = !onB ? '0 0 12px rgba(192,132,252,0.24)' : 'none';
     }
+    const scEl = document.getElementById('wdSeasonCnt');
+    if (scEl) scEl.textContent = `${Object.keys(owned).length}/${SEASON_COSMETICS.length}`;
     const fNote = document.getElementById('wardrobeFooterNote');
     if (fNote) {
       fNote.innerHTML = unownedPrev.length
@@ -24413,7 +24552,7 @@
           </button>
         </div>
         <div id="charCreateCustomBox" class="cc-custom-box"></div>
-        <div class="text-[9.5px] text-[#94a3b8] text-center">性別建立後不可更改；髮型、髮色、膚色、瞳色、額飾與服飾色調日後皆可於「🪞 外觀」免費更換。</div>
+        <div class="text-[9.5px] text-[#94a3b8] text-center">性別建立後不可更改；髮型、髮色、膚色、瞳色、額飾與服飾色調日後皆可於「🪞 霓裳・更衣櫃」免費更換。</div>
       </div>
       <div class="space-y-1.5">
         <label for="charCreateNameInput" class="block font-black text-[#fde047]">道號（最多 12 字，留空將隨機取名）</label>
@@ -24525,7 +24664,7 @@
       <div class="rounded-lg border border-[#ef4444]/80 bg-[#2b0a12]/90 p-3 space-y-1">
         <div class="font-black text-sm text-[#fecdd3]">${escHtml(meta.name)}</div>
         <div class="text-[#fca5a5] font-bold">${s ? `${s.icon} ${s.name} · ` : ''}${r.name} Lv.${meta.level}${meta.paragon ? ` (+${meta.paragon}悟道)` : ''}</div>
-        <div class="text-[11px] font-mono text-[#fda4af]">⚔️ 戰力 ${(meta.combatPower || 100).toLocaleString()} · 🗼 無盡 ${Math.min(ENDLESS_MAX_FLOOR, meta.bestEndlessWave || 0)}/${ENDLESS_MAX_FLOOR} 層 · 💎 ${(meta.stones || 0).toLocaleString()}</div>
+        <div class="text-[11px] font-mono text-[#fda4af]">⚔️ 戰力 ${(meta.combatPower || 100).toLocaleString()} · 🗼 鎮魔塔 ${Math.min(ENDLESS_MAX_FLOOR, meta.bestEndlessWave || 0)}/${ENDLESS_MAX_FLOOR} 層 · 💎 ${(meta.stones || 0).toLocaleString()}</div>
       </div>
       <div class="text-[#fecaca] font-bold leading-relaxed">
         ⚠️ 此操作將<b class="text-[#ffffff]">永久刪除</b>該角色格的所有等級、裝備、倉庫、靈石與法寶，無法復原！（其他角色格不受影響）
@@ -24715,7 +24854,7 @@
             </div>
             <div class="grid grid-cols-2 gap-1 text-[9.5px] sm:text-[10.5px] font-mono bg-black/35 border border-white/10 rounded-lg px-1.5 py-1 text-center">
               <div class="text-[#fb923c] truncate" title="綜合戰力">⚔️${(meta.combatPower || 100).toLocaleString()}</div>
-              <div class="text-[#c084fc] truncate" title="無盡最高層">🗼${Math.min(ENDLESS_MAX_FLOOR, meta.bestEndlessWave || 0)}/${ENDLESS_MAX_FLOOR}層</div>
+              <div class="text-[#c084fc] truncate" title="鎮魔塔最高層">🗼${Math.min(ENDLESS_MAX_FLOOR, meta.bestEndlessWave || 0)}/${ENDLESS_MAX_FLOOR}層</div>
               <div class="text-[#5eead4] truncate" title="主線秘境">🌀${meta.unlockedStage || 1}/20</div>
               <div class="text-[#fde047] truncate" title="靈石">💎${(meta.stones || 0).toLocaleString()}</div>
             </div>
@@ -24865,15 +25004,15 @@
   }
 
   function enterEndlessTower() {
-    if ((saveData.char.realmTier || 0) < ENDLESS_REQ_REALM_TIER) {
+    if (ENDLESS_REQ_REALM_TIER > 0 && (saveData.char.realmTier || 0) < ENDLESS_REQ_REALM_TIER) {
       sfx.hurt();
-      showZoneToast('🔒 無盡鎮魔塔禁制未解！', `須突破至【${REALMS[ENDLESS_REQ_REALM_TIER].name}】方可踏入無盡鎮魔塔！`);
+      showZoneToast('🔒 鎮魔塔禁制未解！', `須突破至【${REALMS[ENDLESS_REQ_REALM_TIER].name}】方可踏入鎮魔塔！`);
       return false;
     }
     const wk = getEndlessWeeklyStatus();
     if (wk.isAllCleared) {
       sfx.hurt();
-      showZoneToast(`🗼 本週無盡鎮魔塔已全破 ${ENDLESS_MAX_FLOOR}/${ENDLESS_MAX_FLOOR} 層！`, `已通關樓層當週不可重複挑戰，將於 ${wk.resetInfo.dateStr} 重置！`, 3000);
+      showZoneToast(`🗼 本週鎮魔塔已全破 ${ENDLESS_MAX_FLOOR}/${ENDLESS_MAX_FLOOR} 層！`, `已通關樓層當週不可重複挑戰，將於 ${wk.resetInfo.dateStr} 重置！`, 3000);
       return false;
     }
     closeAllModals();
@@ -24904,7 +25043,7 @@
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
     const etInfo = getEndlessTierInfo(effStart);
-    showZoneToast(`🗼 踏入無盡鎮魔塔・第 ${effStart}/${ENDLESS_MAX_FLOOR} 層（${etInfo.label}）`, `每層通關自動領取本週獎勵（本週 ${wk.clearedFloor}/${ENDLESS_MAX_FLOOR} · 歷史最高 ${bestF} 層）`);
+    showZoneToast(`🗼 踏入鎮魔塔・第 ${effStart}/${ENDLESS_MAX_FLOOR} 層（${etInfo.label}）`, `每層通關自動領取本週獎勵（本週 ${wk.clearedFloor}/${ENDLESS_MAX_FLOOR} · 歷史最高 ${bestF} 層）`);
     if (state.pendingLevelUps > 0) processPendingModals();
     return true;
   }
@@ -25406,8 +25545,8 @@
       const bestF = Math.min(ENDLESS_MAX_FLOOR, saveData.bestEndlessWave || 0);
       const runFloors = (state.endlessRewardsThisRun && state.endlessRewardsThisRun.floors) || 0;
       document.getElementById('endHeadline').textContent = wkEnd.isAllCleared
-        ? `👑 無盡鎮魔塔・本週 ${ENDLESS_MAX_FLOOR}/${ENDLESS_MAX_FLOOR} 層全破！`
-        : `🗼 無盡鎮魔塔・本週通關 ${clearedF}/${ENDLESS_MAX_FLOOR} 層`;
+        ? `👑 鎮魔塔・本週 ${ENDLESS_MAX_FLOOR}/${ENDLESS_MAX_FLOOR} 層全破！`
+        : `🗼 鎮魔塔・本週通關 ${clearedF}/${ENDLESS_MAX_FLOOR} 層`;
       document.getElementById('endSubline').textContent = wkEnd.isAllCleared
         ? `本場解鎖 ${runFloors} 層週獎勵（全部已自動入袋）· 將於 ${wkEnd.resetInfo.dateStr} 重置！歷史最高：${bestF}/${ENDLESS_MAX_FLOOR} 層。`
         : `止步於第 ${state.wave} 層 · 本場新通關 ${runFloors} 層（已過樓層當週不可重打，下次從第 ${wkEnd.nextFloor} 層續戰）· 歷史最高：${bestF}/${ENDLESS_MAX_FLOOR} 層！`;
@@ -25440,7 +25579,7 @@
     const waveSummaryTxt = isXt ? `過${state.xutianClearedFloor || 0}/9層·最高${saveData.bestXutianFloor || 0}` : isEnd ? `${Math.min(ENDLESS_MAX_FLOOR, getEndlessWeeklyStatus().clearedFloor)}/${ENDLESS_MAX_FLOOR} · 最高${Math.min(ENDLESS_MAX_FLOOR, saveData.bestEndlessWave || 0)}` : `第${state.wave}/${maxW}波·Lv.${p.runLevel}`;
     document.getElementById('endSummaryGrid').innerHTML = `
       <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">永久境界</div><div class="font-black text-xs sm:text-sm text-[#fde047]">${REALMS[p.realmTier].short} Lv.${p.level}</div></div>
-      <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">${isXt ? '虛天殿層數' : isEnd ? '無盡層數' : '波數 / 局內'}</div><div class="font-mono font-black text-xs sm:text-sm text-[#facc15]">${waveSummaryTxt}</div></div>
+      <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">${isXt ? '虛天殿層數' : isEnd ? '鎮魔塔層數' : '波數 / 局內'}</div><div class="font-mono font-black text-xs sm:text-sm text-[#facc15]">${waveSummaryTxt}</div></div>
       <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">斬殺妖獸</div><div class="font-mono font-black text-xs sm:text-sm text-[#f87171]">${state.kills}</div></div>
       <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">獲得靈石</div><div class="font-mono font-black text-xs sm:text-sm text-[#5eead4]">+${state.stonesEarned.toLocaleString()}</div></div>`;
     const dl = document.getElementById('endDropsList');
@@ -25720,9 +25859,9 @@
     }
     const btnTownEnd = document.getElementById('btnTownEndless');
     if (btnTownEnd) {
-      const endOk = (pObj.realmTier || 0) >= ENDLESS_REQ_REALM_TIER;
+      const endOk = ENDLESS_REQ_REALM_TIER <= 0 || (pObj.realmTier || 0) >= ENDLESS_REQ_REALM_TIER;
       const endWk = endOk ? getEndlessWeeklyStatus() : null;
-      btnTownEnd.innerHTML = endOk ? `<span>🗼 無盡塔 (${endWk.clearedFloor}/${ENDLESS_MAX_FLOOR})</span>` : '<span>🔒 無盡塔</span>';
+      btnTownEnd.innerHTML = endOk ? `<span>🗼 鎮魔塔 (${endWk.clearedFloor}/${ENDLESS_MAX_FLOOR})</span>` : '<span>🔒 鎮魔塔</span>';
       btnTownEnd.classList.toggle('opacity-60', !endOk);
     }
     const btnTownXt = document.getElementById('btnTownXutian');
@@ -25750,7 +25889,7 @@
       ? `🏯 ${state.xutianFloor}/${XUTIAN_FLOORS.length}層`
       : state.isEndless
         ? `🗼 ${endTierHud.short} ${Math.min(ENDLESS_MAX_FLOOR, state.wave)}/${ENDLESS_MAX_FLOOR}層`
-        : (state.wave <= maxW ? `${state.wave}/${maxW}波` : `無盡${state.wave}波`);
+        : (state.wave <= maxW ? `${state.wave}/${maxW}波` : `第${state.wave}波`);
     document.getElementById('hudTimer').textContent = formatTime(state.time);
     const goalEl = document.getElementById('hudStageGoal');
     const pbBar = document.getElementById('postBossActionBar');
@@ -25798,7 +25937,7 @@
     document.getElementById('hudZone').textContent = state.isXutian
       ? `🏯 虛天殿 · ${xtFlHud.zone}${state.xutianContract ? ` · ${state.xutianContract.icon}` : ''}`
       : state.isEndless
-        ? `🗼 無盡塔 · ${state.stage.name}`
+        ? `🗼 鎮魔塔 · ${state.stage.name}`
         : (state.isTrial ? `🏯 ${state.trial.name}` : `${dPreHud}${state.stage.name}`);
     // Active Event & Event Buffs Compact HUD Strip
     const evStrip = document.getElementById('hudEventStrip');
@@ -25971,6 +26110,8 @@
   document.getElementById('dockAlchemy').onclick = () => { sfx.init(); openAlchemyModal(); };
   const dockXtTr = document.getElementById('dockXutianTreasury');
   if (dockXtTr) dockXtTr.onclick = () => { sfx.init(); openXutianTreasuryModal(); };
+  const dockWdEl = document.getElementById('dockWardrobe');
+  if (dockWdEl) dockWdEl.onclick = () => { sfx.init(); openWardrobeModal('base'); };
   document.getElementById('btnToggleTownDock').onclick = () => {
     const rail = document.getElementById('townDockRail'), btn = document.getElementById('btnToggleTownDock');
     const col = rail.classList.toggle('hidden');
@@ -26037,9 +26178,7 @@
   if (_btnWdTabB) _btnWdTabB.onclick = () => { sfx.gem(); wdState.tab = 'base'; renderWardrobeModal(); };
   if (_btnWdTabS) _btnWdTabS.onclick = () => { sfx.gem(); wdState.tab = 'season'; renderWardrobeModal(); };
   const _btnHudWd = document.getElementById('btnHudWardrobe');
-  if (_btnHudWd) _btnHudWd.onclick = () => { sfx.init(); openWardrobeModal('base'); };
-  const _btnStatsWd = document.getElementById('btnStatsWardrobe');
-  if (_btnStatsWd) _btnStatsWd.onclick = () => { sfx.init(); closeAllModals(false); openWardrobeModal('base'); };
+  if (_btnHudWd) _btnHudWd.onclick = () => { sfx.init(); if (activeModal === 'wardrobe') closeAllModals(); else if (!activeModal || activeModal === 'pause') openWardrobeModal('base'); };
   const _hudAvBox = document.getElementById('hudAvatarBox');
   if (_hudAvBox) _hudAvBox.onclick = () => { if (!activeModal && (scene === 'town' || scene === 'combat')) { sfx.init(); openWardrobeModal('base'); } };
   document.getElementById('btnCloseSocketPicker').onclick = closeSocketPicker;
