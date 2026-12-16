@@ -2120,7 +2120,8 @@
   const MAX_ACTIVE_SKILLS = 3;        // 全境界關卡主動神通上限固定 3 招
   const BASE_MAX_ACTIVE_SKILLS = 3;
   const MAX_PASSIVE_SKILLS = 2;       // 全境界關卡被動心法上限固定 2 招
-  const SKILL_TRANSMUTE_CHANCE = 0.35; // 技能升至 Lv.7 當下觸發質變的機率
+  const SKILL_TRANSMUTE_CHANCE_ACTIVE = 0.60;  // 主動神通升至 Lv.7 當下觸發質變覺醒的機率
+  const SKILL_TRANSMUTE_CHANCE_PASSIVE = 0.40; // 被動心法升至 Lv.7 當下觸發質變覺醒的機率
   const POST_BOSS_LOOT_SECONDS = 5.0;
   const WAVES_PER_STAGE = 20;
   const WAVE_DURATION = 20; // Seconds per wave (2x doubled: Waves 1..19 = 380s, Wave 20 = Stage Boss!)
@@ -2561,7 +2562,7 @@
     bone_spear:         { id:'bone_spear',         name:'幽冥白骨矛',   icon:'🦴', color:'#e2e8f0', type:'active',  cat:'magic',  req:'ghost',    minTier:2, maxLv:8, cd:1.40, dmg:48,  scale:0.21, learnable:true, desc:'激射多柄慘白穿透骨矛，單體破甲貫穿並施加減速蝕魂' },
     ghost_claw_slash:   { id:'ghost_claw_slash',   name:'九幽鬼爪',     icon:'🐾', color:'#c084fc', type:'active',  cat:'magic',  req:'ghost',    minTier:2, maxLv:8, cd:1.30, dmg:74,  scale:0.21, learnable:true, desc:'向前撕裂出巨幅幽紫冥爪弧影，緩速並微吸敵人精血', castCfg:{ arch:'arc', r:92, rPer:5, spread:1.8, kb:130, slow:1.5, leech:0.01 } },
     wraith_fireballs:   { id:'wraith_fireballs',   name:'幽冥鬼火彈',   icon:'🟣', color:'#e879f9', type:'active',  cat:'magic',  req:'ghost',    minTier:2, maxLv:8, cd:1.75, dmg:64,  scale:0.21, learnable:true, desc:'釋放追蹤索命的紫炎鬼火球，命中炸開冥火重創周遭', castCfg:{ arch:'proj', pKind:'soul', cnt:2, cntPer:3, spread:0.20, spd:420, pr:9.5, pierce:1, life:1.35, homing:true, explodeR:54 } },
-    soul_banner:        { id:'soul_banner',        name:'萬魂幡鬼影',   icon:'👻', color:'#c084fc', type:'active',  cat:'magic',  req:'ghost',    minTier:3, maxLv:8, cd:1.35, dmg:126, scale:0.22, desc:'祭動萬魂幡釋放多道追蹤穿透怨靈，撕咬強敵並微幅反哺氣血' },
+    soul_banner:        { id:'soul_banner',        name:'萬魂幡鬼影',   icon:'👻', color:'#c084fc', type:'active',  cat:'magic',  req:'ghost',    minTier:3, maxLv:8, cd:1.40, dmg:96,  scale:0.22, desc:'祭動萬魂幡釋放多道追蹤穿透怨靈，單體點殺強敵並微幅反哺氣血；命中疊加 1 層【劇毒蝕骨】，目標每層劇毒 +5% 傷害' },
     yin_frost_nova:     { id:'yin_frost_nova',     name:'玄陰寒冥爆',   icon:'❄️', color:'#a855f7', type:'active',  cat:'magic',  req:'ghost',    minTier:3, maxLv:8, cd:2.05, dmg:178, scale:0.23, learnable:true, desc:'引爆紫黑玄陰寒氣環，重度冰凍周遭敵潮並持續侵蝕' },
     curse_chain_sigil:  { id:'curse_chain_sigil',  name:'鎖魂咒鏈',     icon:'⛓️', color:'#d946ef', type:'active',  cat:'magic',  req:'ghost',    minTier:3, maxLv:8, cd:1.50, dmg:126, scale:0.22, learnable:true, desc:'陰冥魂鏈在妖群間瘋狂串聯灼燒並施加虛弱緩速', castCfg:{ arch:'chain', jumps:6, jumpsPer:2, range:230, slow:1.8, col:'#e879f9' } },
     corpse_explosion_wave:{ id:'corpse_explosion_wave',name:'煉屍毒爆環',icon:'☠️', color:'#4ade80', type:'active',  cat:'magic',  req:'ghost',    minTier:3, maxLv:8, cd:2.05, dmg:180, scale:0.22, learnable:true, desc:'引爆周身碧磷陰屍瘴氣，大範圍重傷緩速並疊加【劇毒蝕骨】（目標每層劇毒 +6% 傷害）', castCfg:{ arch:'radial', fxKind:'ring', r:116, rPer:7, kb:200, slow:2.0, poison:2, poisonBonus:0.06, poisonDetonate:true } },
@@ -2919,7 +2920,7 @@
       tags.push({ text: (sk.cat === 'melee' || sk.cat === 'ranged') ? '💥暴擊·破防' : '💥暴擊', bg: 'rgba(69,26,3,0.75)', bd: '#f59e0b', fg: '#fde68a' });
       tags.push({ text: '⚡冷卻', bg: 'rgba(15,41,66,0.82)', bd: '#38bdf8', fg: '#bae6fd' });
       if (skillUsesAoe(sk)) tags.push({ text: '📐範圍', bg: 'rgba(13,60,64,0.82)', bd: '#2dd4bf', fg: '#99f6e4' });
-      const hasPoison = sk.id === 'venom_miasma' || sk.id === 'corpse_explosion_wave' || sk.id === 'herb_miasma' || !!(sk.castCfg && (sk.castCfg.poison || sk.castCfg.zKind === 'poison' || sk.castCfg.poisonBonus || sk.castCfg.poisonDetonate));
+      const hasPoison = sk.id === 'venom_miasma' || sk.id === 'soul_banner' || sk.id === 'corpse_explosion_wave' || sk.id === 'herb_miasma' || !!(sk.castCfg && (sk.castCfg.poison || sk.castCfg.zKind === 'poison' || sk.castCfg.poisonBonus || sk.castCfg.poisonDetonate));
       if (hasPoison) tags.push({ text: '🧪劇毒蝕骨', bg: 'rgba(20,83,45,0.85)', bd: '#4ade80', fg: '#bbf7d0' });
       const hasBoss = getSkillTargetScope(sk) === 'single' || BOSS_BONUS_CUSTOM_SKILLS.has(sk.id) || !!(sk.castCfg && sk.castCfg.bossBonus);
       if (hasBoss) tags.push({ text: '👑首領', bg: 'rgba(66,32,6,0.82)', bd: '#eab308', fg: '#fef08a' });
@@ -2962,7 +2963,7 @@
   const SINGLE_TARGET_CUSTOM_SKILLS = new Set([
     'mortal_slash','throwing_dart','qi_needles','tiangang_strike','soul_clone_orb',
     'dageng_array','iron_shields','chain_thunder','pierce_star_sword',
-    'crimson_rush','ice_phoenix_wing','purple_gourd_beam','gold_needle_talisman','bone_spear',
+    'crimson_rush','ice_phoenix_wing','purple_gourd_beam','gold_needle_talisman','bone_spear','soul_banner',
     'heaven_wrath_talisman',
   ]);
   const SKILL_SCOPE_TUNING = {
@@ -3567,7 +3568,7 @@
     sword_b: {
       id:'sword_b', sect:'sword', name:'大庚劍陣套裝', prefix:'大庚', role:'劍陣清圖',
       set3Desc:'飛劍與劍陣範圍 +28%、神通冷卻 -15%、全神通傷害 +26%',
-      set5Desc:'所有劍陣／旋轉／領域神通傷害 +55% 且轉速 +40%；每擊殺 8 敵於身周爆發【青元萬劍蓮】斬殺（冷卻 2 秒）',
+      set5Desc:'所有劍陣／旋轉劍環／領域神通傷害 +55%（大庚劍陣轉速 +40%）；每擊殺 8 敵於身周爆發【青元萬劍蓮】斬殺（冷卻 2 秒）',
       s3:{ aoePct:0.28, cdr:0.15, atkPct:0.26 }, s5:{},
     },
     sword_c: {
@@ -10951,7 +10952,9 @@
     if (hasSet5(p, 'ghost') && ((enemy.slowTimer || 0) > 0 || (enemy.poisonStacks || 0) > 0)) dynMult *= (1 + 0.45 * getSet5Amp(p, 'ghost'));
     if ((p.setGhostCBuffTimer || 0) > 0) dynMult *= (1 + 0.42 * getSet5Amp(p, 'ghost_c'));
     if ((p.setRogueCTimer || 0) > 0) dynMult *= (1 + 0.45 * getSet5Amp(p, 'rogue_c'));
-    if (hasSet5(p, 'sword_b') && sk && (skillId === 'dageng_array' || (sk.castCfg && sk.castCfg.arch === 'zone') || skillId === 'huashen_sword_domain')) dynMult *= (1 + 0.55 * getSet5Amp(p, 'sword_b'));
+    const isSwordSpin = !!(sk && sk.req === 'sword' && sk.castCfg && sk.castCfg.arch === 'radial' && sk.castCfg.fxKind === 'spin');
+    const isSwordArray = !!(sk && (skillId === 'dageng_array' || (sk.castCfg && sk.castCfg.arch === 'zone') || isSwordSpin || skillId === 'huashen_sword_domain'));
+    if (hasSet5(p, 'sword_b') && isSwordArray) dynMult *= (1 + 0.55 * getSet5Amp(p, 'sword_b'));
     // 修羅上古＊綠套（乾坤玉帶）＋ 虛天殿補天丹獨立終傷乘區！
     dynMult *= (p.ancientSetFinalMult || 1.0) * (p.butianFinalMult || 1.0);
     if (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) dynMult *= (p.ancientSetBossFinalMult || 1.0);
@@ -10972,7 +10975,7 @@
     if ((p.trDashDmgTimer || 0) > 0 && (tm.dashDmgPct || 0) > 0) dynMult *= (1 + tm.dashDmgPct);
     if ((tm.shieldDmgPct || 0) > 0 && (p.legShieldHp || 0) > 0) dynMult *= (1 + tm.shieldDmgPct);
     if ((tm.ccFinalPct || 0) > 0 && hasNegStatus) dynMult *= (1 + tm.ccFinalPct);
-    if ((tm.swordOrbitDmg || 0) > 0 && sk && (skillId === 'dageng_array' || (sk.req === 'sword' && sk.castCfg && sk.castCfg.arch === 'zone') || skillId === 'huashen_sword_domain')) dynMult *= (1 + tm.swordOrbitDmg);
+    if ((tm.swordOrbitDmg || 0) > 0 && isSwordArray && (sk.req === 'sword' || skillId === 'dageng_array' || skillId === 'huashen_sword_domain')) dynMult *= (1 + tm.swordOrbitDmg);
     if ((tm.artZoneFinal || 0) > 0 && sk && sk.req === 'artifact') dynMult *= (1 + tm.artZoneFinal);
     if ((tm.talBurstFinal || 0) > 0 && sk && sk.req === 'talisman' && (skillId === 'five_thunder_array' || skillId === 'huashen_nine_tribulation' || (sk.castCfg && (sk.castCfg.arch === 'pillar' || sk.castCfg.arch === 'zone' || sk.castCfg.arch === 'seal')))) dynMult *= (1 + tm.talBurstFinal);
     if ((tm.summonFinalPct || 0) > 0 && (opts.fromSummon || (sk && sk.req === 'spirit' && sk.castCfg && sk.castCfg.arch === 'summon'))) dynMult *= (1 + tm.summonFinalPct);
@@ -11916,7 +11919,8 @@
     const rad = Math.min(118, Math.round(rawRad));
     const innerRad = cnt >= 6 ? Math.max(52, Math.round(rad * 0.60)) : rad;
     const hitR = (isTr ? 23 : 19) + (!isSw && p.specId === 'ar_orbit' ? 7 : 0) + Math.min(10, Math.round(Math.max(0, p.aoeMult - 1) * 8));
-    const dmgMult = ((!isSw && p.specId === 'ar_orbit') ? 1.45 : 1.0) * ((isSw && hasSet5(p, 'sword_b')) ? 1.55 : 1.0);
+    // Note: sword_b 5pc +55% damage (and Ancient Belt ascension via getSet5Amp) is applied once in dealDamage() — no double multiplication here!
+    const dmgMult = (!isSw && p.specId === 'ar_orbit') ? 1.45 : 1.0;
     return { cnt, rad, innerRad, hitR, dmgMult, icd: (isSw ? 0.36 : 0.40) * cdrScale * (!isSw && p.specId === 'ar_orbit' ? 0.85 : 1.0) * ((isSw && hasSet5(p, 'sword_b')) ? 0.72 : 1.0) * (isTr ? 0.80 : 1.0) };
   }
 
@@ -12169,7 +12173,7 @@
         for (let i = 0; i < cnt; i++) {
           const t = ts[i % ts.length];
           const a = Math.atan2(t.y - p.y, t.x - p.x) + (ts.length < cnt ? (i - (cnt - 1) / 2) * 0.16 : 0);
-          state.projectiles.push({ kind: 'soul', x: p.x, y: p.y, vx: Math.cos(a) * 410, vy: Math.sin(a) * 410, r: 9.5, dmg: baseDmg, sid, pierce: 3 + (p.specId === 'gh_soul' ? 1 : 0) + (tm.soulPierce || 0), hitSet: new Set(), castHitMap, multiHitMult: 0.48, color: '#c084fc', life: 1.55, homing: true, leechOnce: i === 0 ? (p.specId === 'gh_soul' ? 0.007 : 0.004) : 0 });
+          state.projectiles.push({ kind: 'soul', x: p.x, y: p.y, vx: Math.cos(a) * 410, vy: Math.sin(a) * 410, r: 9.5, dmg: baseDmg, sid, pierce: 3 + (p.specId === 'gh_soul' ? 1 : 0) + (tm.soulPierce || 0), hitSet: new Set(), castHitMap, multiHitMult: 0.54, poisonOnHit: 1, poisonBonus: 0.05, color: '#c084fc', life: 1.55, homing: true, leechOnce: i === 0 ? (p.specId === 'gh_soul' ? 0.007 : 0.004) : 0 });
         }
         break;
       }
@@ -13232,7 +13236,7 @@
     else if (sid === 'gold_beetles' || sid === 'beetle_swarm') lines.push(`召喚蟲數：${(sid === 'beetle_swarm' ? 5 : 2) + Math.floor(curLv / 2)} → <b>${(sid === 'beetle_swarm' ? 5 : 2) + Math.floor(nextLv / 2)}</b>`);
     else if (sid === 'puppet_guardian') lines.push(`傀儡數量：${curLv >= 4 ? 2 : 1} → <b>${nextLv >= 4 ? 2 : 1} 尊</b> · 衝擊 ${3 + Math.floor(nextLv / 3)} 次`);
     else if (sid === 'venom_miasma') lines.push(`毒潭數：${curLv >= 6 ? 2 : 1} → <b>${nextLv >= 6 ? 2 : 1}</b>（上限 2 潭） · 半徑 ${66 + nextLv * 4}`);
-    else if (sid === 'soul_banner') lines.push(`怨靈數：${3 + Math.floor(curLv / 3)} → <b>${3 + Math.floor(nextLv / 3)}</b> · 穿透追蹤微吸血`);
+    else if (sid === 'soul_banner') lines.push(`怨靈數：${3 + Math.floor(curLv / 3)} → <b>${3 + Math.floor(nextLv / 3)}</b> · 單體破甲 · 穿透追蹤疊毒微吸血`);
     else if (sid === 'blood_domain') lines.push(`血海半徑：${134 + curLv * 7} → <b>${134 + nextLv * 7}</b>（每 0.48s 蝕魂微吸）`);
     else if (sid === 'throwing_dart') lines.push(`暗鏢數：${1 + Math.floor(curLv / 2)} → <b>${1 + Math.floor(nextLv / 2)}</b>${nextLv === 5 ? ' · <span class="text-[#fde047] font-black">穿透 +1！</span>' : ''}`);
     else if (sid === 'iron_sweep') lines.push(`掃腿半徑：${56 + curLv * 4} → <b>${56 + nextLv * 4}</b> · 強力擊退`);
@@ -13442,7 +13446,8 @@
       p.skills[c.id] = nxt;
       let didTransmute = false;
       if (nxt === MAX_SKILL_LEVEL && state && canTransmuteMore(p) && !isSkillTransmuted(c.id)) {
-        if (Math.random() < SKILL_TRANSMUTE_CHANCE) {
+        const trChance = sk.type === 'active' ? SKILL_TRANSMUTE_CHANCE_ACTIVE : SKILL_TRANSMUTE_CHANCE_PASSIVE;
+        if (Math.random() < trChance) {
           didTransmute = triggerSkillTransmutation(c.id, p);
         }
       }
