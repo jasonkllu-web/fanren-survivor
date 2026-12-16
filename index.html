@@ -3739,7 +3739,21 @@
   };
   const ENDLESS_REQ_REALM_TIER = 0; // 已解除境界限制，凡人期 Lv.1 即可進入鎮魔塔
   const ENDLESS_MAX_FLOOR = 50;     // 壓縮為 50 層，每週一 00:00 重置（當週已通關樓層不可重複挑戰）
-  const ENDLESS_DIFF_MULT = 1.2;    // 鎮魔塔普通區段（1–15 層）全體妖獸與首領難度較普通關卡提升 1.2 倍
+  const ENDLESS_DIFF_MULT = 1.2;    // 鎮魔塔普通高段（11–15 層）上限倍率（1–5 層 1.0×、6–10 層 1.1×、11–15 層 1.2×）
+  const ENDLESS_WEEKLY_RULES = [
+    { id:'thunder_trial',   icon:'⚡', name:'天雷劫塔', color:'#fde047', desc:'首領／護法必附「雷霆」詞綴 · 玩家暴擊率 +10%',           player:{ critRate:0.10 }, forcedAffix:'thunder' },
+    { id:'sword_resonance', icon:'🗡️', name:'劍意共鳴', color:'#5eead4', desc:'玩家總攻擊 +15% · 首領血量 +12%',                          player:{ atkPct:0.15 },   bossHpMult:1.12 },
+    { id:'blood_vigor',     icon:'🩸', name:'血氣沸騰', color:'#fb7185', desc:'玩家氣血 +20%、冷卻縮減 +8% · 怪物傷害 +10%',             player:{ hpPct:0.20, cdr:0.08 }, enemyDmgMult:1.10 },
+    { id:'swift_wind',      icon:'🌬️', name:'疾風幻境', color:'#38bdf8', desc:'玩家移速 +12%、閃避 +8% · 怪物移速 +10%',                 player:{ speedPct:0.12, dodge:0.08 }, enemySpdMult:1.10 },
+    { id:'iron_bastion',    icon:'🛡️', name:'玄鐵重壓', color:'#93c5fd', desc:'首領／護法必附「堅壁」詞綴 · 玩家護甲 +25%、減傷 +6%',    player:{ armorPct:0.25, dmgReduce:0.06 }, forcedAffix:'bulwark' },
+    { id:'greedy_fortune',  icon:'💎', name:'靈脈湧泉', color:'#c084fc', desc:'塔內擊殺靈石 +50% · 怪物血量 +15%',                       player:{ stonePct:0.50 }, enemyHpMult:1.15 },
+  ];
+  function getCurrentEndlessRule(weekKey = null) {
+    const wk = weekKey || getCurrentWeekKey();
+    let h = 0;
+    for (let i = 0; i < wk.length; i++) h = (h * 31 + wk.charCodeAt(i)) >>> 0;
+    return ENDLESS_WEEKLY_RULES[h % ENDLESS_WEEKLY_RULES.length];
+  }
   function getCurrentWeekKey(now = new Date()) {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const day = d.getDay(); // 0=Sun, 1=Mon..6=Sat
@@ -3758,37 +3772,39 @@
     const dateStr = `下週一 ${nextMon.getMonth() + 1}/${nextMon.getDate()} 00:00`;
     return { nextMon, msLeft, label, dateStr };
   }
+  // 🗼 鎮魔塔專屬週獎勵：專產💎靈石／☄️天外隕鐵／💊洗髓丹／🧪散藥丹（靈寵與虛天精魄改由虛天殿專屬產出！）
   const ENDLESS_BOSS_REWARDS = {
-    5:  { stones: 20000,  meteorIron: 2,  petShards: 20,  petTickets: 1 },
-    10: { stones: 35000,  meteorIron: 3,  petShards: 30,  petTickets: 2, marrowPills: 2 },
-    15: { stones: 45000,  meteorIron: 3,  petShards: 30,  petTickets: 1, marrowPills: 2 },
-    20: { stones: 75000,  meteorIron: 5,  petShards: 45,  petTickets: 2, marrowPills: 3, xutianEssence: 2 },
-    25: { stones: 90000,  meteorIron: 5,  petShards: 45,  petTickets: 2, marrowPills: 3 },
-    30: { stones: 140000, meteorIron: 8,  petShards: 65,  petTickets: 3, marrowPills: 4, xutianEssence: 3 },
-    35: { stones: 160000, meteorIron: 7,  petShards: 60,  petTickets: 2, marrowPills: 4, xutianEssence: 2 },
-    40: { stones: 240000, meteorIron: 12, petShards: 90,  petTickets: 4, marrowPills: 6, xutianEssence: 5 },
-    45: { stones: 280000, meteorIron: 10, petShards: 80,  petTickets: 3, marrowPills: 5, xutianEssence: 4 },
-    50: { stones: 500000, meteorIron: 20, petShards: 150, petTickets: 6, marrowPills: 10, xutianEssence: 8 },
+    5:  { stones: 25000,  meteorIron: 3,  marrowPills: 2 },
+    10: { stones: 45000,  meteorIron: 4,  marrowPills: 3,  dispellPills: 1 },
+    15: { stones: 65000,  meteorIron: 5,  marrowPills: 4,  dispellPills: 1 },
+    20: { stones: 100000, meteorIron: 7,  marrowPills: 5,  dispellPills: 2 },
+    25: { stones: 130000, meteorIron: 8,  marrowPills: 6,  dispellPills: 2 },
+    30: { stones: 185000, meteorIron: 11, marrowPills: 8,  dispellPills: 3 },
+    35: { stones: 220000, meteorIron: 12, marrowPills: 8,  dispellPills: 3 },
+    40: { stones: 320000, meteorIron: 16, marrowPills: 11, dispellPills: 4 },
+    45: { stones: 380000, meteorIron: 15, marrowPills: 11, dispellPills: 4 },
+    50: { stones: 680000, meteorIron: 28, marrowPills: 18, dispellPills: 6 },
   };
   function getEndlessFloorReward(floor) {
     const f = Math.max(1, Math.min(ENDLESS_MAX_FLOOR, Math.round(Number(floor) || 1)));
     if (ENDLESS_BOSS_REWARDS[f]) return { ...ENDLESS_BOSS_REWARDS[f] };
     const tIdx = f <= 15 ? 0 : f <= 30 ? 1 : f <= 42 ? 2 : 3;
-    const stones = tIdx === 0 ? (4000 + (f - 1) * 800)
-      : tIdx === 1 ? (18000 + (f - 16) * 2000)
-      : tIdx === 2 ? (52000 + (f - 31) * 4500)
-      : (120000 + (f - 43) * 15000);
+    const stones = tIdx === 0 ? (5000 + (f - 1) * 1200)
+      : tIdx === 1 ? (24000 + (f - 16) * 2600)
+      : tIdx === 2 ? (68000 + (f - 31) * 5500)
+      : (150000 + (f - 43) * 18000);
     const rew = { stones };
     const mod = f % 5;
     if (mod === 1) {
-      rew.petShards = [10, 18, 28, 40][tIdx];
+      rew.meteorIron = [1, 2, 4, 6][tIdx];
+      rew.marrowPills = [1, 2, 3, 5][tIdx];
     } else if (mod === 2) {
-      rew.meteorIron = [1, 2, 3, 5][tIdx];
+      rew.meteorIron = [1, 2, 4, 6][tIdx];
     } else if (mod === 3) {
-      rew.marrowPills = [1, 2, 3, 4][tIdx];
-      rew.petShards = [6, 10, 16, 24][tIdx];
+      rew.marrowPills = [1, 2, 3, 5][tIdx];
+      rew.dispellPills = [1, 1, 2, 3][tIdx];
     } else {
-      rew.meteorIron = [1, 2, 3, 4][tIdx];
+      rew.meteorIron = [2, 3, 5, 7][tIdx];
       rew.dispellPills = [1, 1, 2, 3][tIdx];
     }
     return rew;
@@ -3846,17 +3862,45 @@
   const BUTIAN_PILL_MAX = 30;       // 化神圓滿總上限 30 顆（約 2 個月吃滿！）
   const BUTIAN_PILL_CAPS = { 0: 0, 1: 0, 2: 0, 3: 10, 4: 20, 5: 30 };
   const XUTIAN_EXCHANGE_COSTS = { treasure: 30, pill: 25, tickets2: 3 };
+  // 🏯 虛天殿專屬產出：承接原鎮魔塔靈寵碎片／召靈券（碎片 +30%、券 +25%），精魄與補天丹維持 6 天法寶／2 個月吃滿節奏！
   const XUTIAN_FLOORS = [
-    { floor:1, zone:'外殿・靈霧階',   bossName:'虛天靈霧古獸',   diff:'normal', stageId:14, affixCnt:0, shards:4,  tixP:0.06, essP:0.03, pillP:0.000, bench:'普通 S14 × 1.2' },
-    { floor:2, zone:'外殿・冰火道',   bossName:'冰火雙煞魔將',   diff:'normal', stageId:17, affixCnt:0, shards:6,  tixP:0.10, essP:0.05, pillP:0.000, bench:'普通 S17 × 1.2' },
-    { floor:3, zone:'外殿・鬼霧橋',   bossName:'玄骨殘魂妖王',   diff:'normal', stageId:20, affixCnt:0, shards:8,  tixP:0.16, essP:0.08, pillP:0.006, bench:'普通 S20 × 1.2' },
-    { floor:4, zone:'中殿・古傀廊',   bossName:'上古金剛魔傀',   diff:'mojie',  stageId:3,  affixCnt:1, shards:9,  tixP:0.18, essP:0.10, pillP:0.010, bench:'魔劫 S3 × 1.2'  },
-    { floor:5, zone:'中殿・血煞壇',   bossName:'血玉蜘蛛古魔',   diff:'mojie',  stageId:9,  affixCnt:1, shards:11, tixP:0.22, essP:0.12, pillP:0.014, bench:'魔劫 S9 × 1.2'  },
-    { floor:6, zone:'中殿・極陰陣',   bossName:'天都屍王魔尊',   diff:'mojie',  stageId:16, affixCnt:1, shards:13, tixP:0.30, essP:0.16, pillP:0.020, bench:'魔劫 S16 × 1.2' },
-    { floor:7, zone:'內殿・玄冰梯',   bossName:'乾藍冰焰古魔',   diff:'shura',  stageId:2,  affixCnt:2, shards:14, tixP:0.34, essP:0.20, pillP:0.025, bench:'修羅 S2 × 1.2'  },
-    { floor:8, zone:'內殿・蠻胡臺',   bossName:'蠻胡托天魔影',   diff:'shura',  stageId:8,  affixCnt:2, shards:16, tixP:0.44, essP:0.28, pillP:0.035, bench:'修羅 S8 × 1.2'  },
-    { floor:9, zone:'頂層・虛天寶鼎', bossName:'虛天古魔・鼎靈', diff:'shura',  stageId:15, affixCnt:2, shards:22, tixP:0.70, essP:0.65, pillP:0.060, bench:'修羅 S15 × 1.2' },
+    { floor:1, zone:'外殿・靈霧階',   bossName:'虛天靈霧古獸',   diff:'normal', stageId:14, affixCnt:0, shards:5,  tixP:0.08, essP:0.03, pillP:0.000, bench:'普通 S14 × 1.2' },
+    { floor:2, zone:'外殿・冰火道',   bossName:'冰火雙煞魔將',   diff:'normal', stageId:17, affixCnt:0, shards:8,  tixP:0.13, essP:0.05, pillP:0.000, bench:'普通 S17 × 1.2' },
+    { floor:3, zone:'外殿・鬼霧橋',   bossName:'玄骨殘魂妖王',   diff:'normal', stageId:20, affixCnt:0, shards:10, tixP:0.20, essP:0.08, pillP:0.006, bench:'普通 S20 × 1.2' },
+    { floor:4, zone:'中殿・古傀廊',   bossName:'上古金剛魔傀',   diff:'mojie',  stageId:3,  affixCnt:1, shards:12, tixP:0.23, essP:0.10, pillP:0.010, bench:'魔劫 S3 × 1.2'  },
+    { floor:5, zone:'中殿・血煞壇',   bossName:'血玉蜘蛛古魔',   diff:'mojie',  stageId:9,  affixCnt:1, shards:14, tixP:0.28, essP:0.12, pillP:0.014, bench:'魔劫 S9 × 1.2'  },
+    { floor:6, zone:'中殿・極陰陣',   bossName:'天都屍王魔尊',   diff:'mojie',  stageId:16, affixCnt:1, shards:17, tixP:0.38, essP:0.16, pillP:0.020, bench:'魔劫 S16 × 1.2' },
+    { floor:7, zone:'內殿・玄冰梯',   bossName:'乾藍冰焰古魔',   diff:'shura',  stageId:2,  affixCnt:2, shards:18, tixP:0.43, essP:0.20, pillP:0.025, bench:'修羅 S2 × 1.2'  },
+    { floor:8, zone:'內殿・蠻胡臺',   bossName:'蠻胡托天魔影',   diff:'shura',  stageId:8,  affixCnt:2, shards:21, tixP:0.55, essP:0.28, pillP:0.035, bench:'修羅 S8 × 1.2'  },
+    { floor:9, zone:'頂層・虛天寶鼎', bossName:'虛天古魔・鼎靈', diff:'shura',  stageId:15, affixCnt:2, shards:29, tixP:0.88, essP:0.65, pillP:0.060, bench:'修羅 S15 × 1.2' },
   ];
+  const XUTIAN_RELICS = [
+    { id:'xt_sword', icon:'🗡️', name:'青竹秘劍', color:'#2dd4bf', desc:'對首領傷害 +22%',         bossPct:0.22 },
+    { id:'xt_atk',   icon:'🔥', name:'乾藍爆炎', color:'#fb923c', desc:'總攻擊倍率 +20%',         atkPct:0.20 },
+    { id:'xt_crit',  icon:'⚡', name:'雷鵬真眼', color:'#fde047', desc:'暴擊率 +10%・暴傷 +28%',  critRate:0.10, critMult:0.28 },
+    { id:'xt_cdr',   icon:'⏳', name:'虛天沙漏', color:'#c084fc', desc:'技能冷卻縮減 +10%',       cdr:0.10 },
+    { id:'xt_hp',    icon:'❤️', name:'萬年靈乳', color:'#fb7185', desc:'氣血上限 +28%',           hpPct:0.28 },
+    { id:'xt_def',   icon:'🛡️', name:'玄玉寶甲', color:'#60a5fa', desc:'護甲 +30%・減傷 +8%',     armorPct:0.30, dmgReduce:0.08 },
+    { id:'xt_spd',   icon:'🌬️', name:'風雷翅羽', color:'#38bdf8', desc:'移速 +14%・縮地冷卻 -15%', speedPct:0.14, dashCdr:0.15 },
+    { id:'xt_regen', icon:'🌿', name:'養魂木靈', color:'#4ade80', desc:'每秒回復 +2.5% 最大氣血', regenPct:0.025 },
+    { id:'xt_aoe',   icon:'🌌', name:'八卦陣盤', color:'#e879f9', desc:'技能範圍 +20%・總攻 +10%', aoePct:0.20, atkPct:0.10 },
+    { id:'xt_dodge', icon:'💨', name:'幻影仙紗', color:'#fbcfe8', desc:'閃避率 +10%・暴傷 +20%',  dodge:0.10, critMult:0.20 },
+  ];
+  const XUTIAN_RELIC_MAP = Object.fromEntries(XUTIAN_RELICS.map(r => [r.id, r]));
+  function rollXutianRelicChoices(cnt = 3) {
+    const pool = [...XUTIAN_RELICS].sort(() => Math.random() - 0.5);
+    return pool.slice(0, Math.min(cnt, pool.length));
+  }
+  function getXutianRelicBonuses(relicIds) {
+    const b = { bossPct:0, atkPct:0, critRate:0, critMult:0, cdr:0, hpPct:0, armorPct:0, dmgReduce:0, speedPct:0, dashCdr:0, regenPct:0, aoePct:0, dodge:0 };
+    if (!Array.isArray(relicIds)) return b;
+    for (const id of relicIds) {
+      const r = XUTIAN_RELIC_MAP[id];
+      if (!r) continue;
+      for (const k of Object.keys(b)) if (r[k]) b[k] += r[k];
+    }
+    return b;
+  }
   const XUTIAN_CONTRACTS = [
     { id:'steady', icon:'🌿', name:'穩健破陣', color:'#4ade80', border:'#16a34a', hpMult:1.10, dmgMult:1.00, extraAffix:0, shardMult:1.00, rareMult:1.00, desc:'下層怪物血量 +10% · 獎勵維持 1.0×（穩定推進）' },
     { id:'blood',  icon:'🔥', name:'血煞魔約', color:'#fb923c', border:'#ea580c', hpMult:1.28, dmgMult:1.18, extraAffix:0, shardMult:1.35, rareMult:1.25, desc:'下層怪物血 +28%／傷 +18% · 碎片 +35%、稀有機緣 ×1.25' },
@@ -3952,8 +3996,11 @@
   function getEndlessTierInfo(wave = 1) {
     const w = Math.max(1, Math.min(ENDLESS_MAX_FLOOR, Math.round(wave || 1)));
     if (w <= 15) {
-      const sId = Math.min(20, 13 + Math.round(((w - 1) / 14) * 7));
-      return { tier:'normal', label:'🌿 結丹→元嬰層', short:'🌿結丹', diff:'normal', stageId: sId, affixCnt: 0, enragePct: 0.25, overW: 0, armorPenStage: 0, spdBonus: 0, healShieldPen: 0 };
+      const sId = Math.min(20, Math.round(3 + ((w - 1) / 14) * 17)); // S3(煉氣) -> S20(結丹) 平滑涵蓋全期
+      const label = w <= 5 ? '🌱 煉氣初試層' : w <= 10 ? '🌿 築基破陣層' : '🍃 結丹淬煉層';
+      const short = w <= 5 ? '🌱煉氣' : w <= 10 ? '🌿築基' : '🍃結丹';
+      const normalMult = w <= 5 ? 1.0 : w <= 10 ? 1.1 : ENDLESS_DIFF_MULT;
+      return { tier:'normal', label, short, diff:'normal', stageId: sId, normalMult, affixCnt: 0, enragePct: 0.25, overW: 0, armorPenStage: 0, spdBonus: 0, healShieldPen: 0 };
     }
     if (w <= 30) {
       const sId = Math.min(20, 1 + Math.round(((w - 16) / 14) * 19));
@@ -6185,7 +6232,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.14';
+  const CLIENT_BUILD = '1.0.16';
   const MAX_CHAR_SLOTS = 4;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆'];
   const DEFAULT_CHAR_NAMES_MALE = ['韓立', '厲飛雨', '曲魂', '張鐵', '向之禮', '青易居士', '齊雲霄', '玄骨', '凌嘯風', '陳巧天'];
@@ -12775,43 +12822,62 @@
     const lvHp = (p.level - 1) * 8.5 + Math.pow(Math.max(0, p.level - 1), 1.18) * 0.30;
     const lvAtk = (p.level - 1) * 0.022 + Math.pow(Math.max(0, p.level - 1), 1.14) * 0.0036;
 
-    let maxHp = (95 + lvHp + realm.hpBonus + pSum.hpFlat * 0.72 + (p.bonusHp || 0) + (p.runBonusHp || 0) + gSum.hpFlat + aBo * 10 + aB * 4) * uHp * (1 + gSum.hpPct + set2HpPct + tm.hpPct + rogueDivBonus + trPassiveHpPct + tBo * 0.02 + (p.sectId === 'blade' ? 0.22 : 0) + (p.sectId === 'ghost' ? -0.12 : 0) + (p.specId === 'bl_vamp' ? 0.20 : 0));
+    const inRunEnd = !!(state && state.isEndless && state.player === p);
+    const inRunXt  = !!(state && state.isXutian && state.player === p);
+    const ewP = (inRunEnd && state.endlessRule && state.endlessRule.player) ? state.endlessRule.player : null;
+    const xr  = inRunXt ? getXutianRelicBonuses(state.xutianRelics) : null;
+    const mHpPct    = (ewP ? (ewP.hpPct || 0) : 0) + (xr ? xr.hpPct : 0);
+    const mAtkPct   = (ewP ? (ewP.atkPct || 0) : 0) + (xr ? xr.atkPct : 0);
+    const mBossPct  = xr ? xr.bossPct : 0;
+    const mSpdPct   = (ewP ? (ewP.speedPct || 0) : 0) + (xr ? xr.speedPct : 0);
+    const mCritRate = (ewP ? (ewP.critRate || 0) : 0) + (xr ? xr.critRate : 0);
+    const mCritMult = xr ? xr.critMult : 0;
+    const mCdr      = (ewP ? (ewP.cdr || 0) : 0) + (xr ? xr.cdr : 0);
+    const mDodge    = (ewP ? (ewP.dodge || 0) : 0) + (xr ? xr.dodge : 0);
+    const mArmorPct = (ewP ? (ewP.armorPct || 0) : 0) + (xr ? xr.armorPct : 0);
+    const mRegenPct = xr ? xr.regenPct : 0;
+    const mAoePct   = xr ? xr.aoePct : 0;
+    const mDmgRed   = (ewP ? (ewP.dmgReduce || 0) : 0) + (xr ? xr.dmgReduce : 0);
+    const mStonePct = ewP ? (ewP.stonePct || 0) : 0;
+    const mDashCdr  = xr ? xr.dashCdr : 0;
+
+    let maxHp = (95 + lvHp + realm.hpBonus + pSum.hpFlat * 0.72 + (p.bonusHp || 0) + (p.runBonusHp || 0) + gSum.hpFlat + aBo * 10 + aB * 4) * uHp * (1 + gSum.hpPct + set2HpPct + tm.hpPct + rogueDivBonus + trPassiveHpPct + mHpPct + tBo * 0.02 + (p.sectId === 'blade' ? 0.22 : 0) + (p.sectId === 'ghost' ? -0.12 : 0) + (p.specId === 'bl_vamp' ? 0.20 : 0));
     const newMax = Math.round(maxHp);
     const diff = Math.max(0, newMax - (p.maxHp || 95));
     p.maxHp = newMax;
     p.hp = Math.min(p.maxHp, (p.hp || p.maxHp) + diff);
 
     const eb = (state && state.player === p && state.eventBuffs) ? state.eventBuffs : null;
-    p.atkMult    = (uAtk + lvAtk + realm.atkBonus + pSum.atkPct + (p.bonusAtk || 0) + (p.runBonusAtk || 0)) * (1 + gSum.atkPct + set2Atk + tm.atkPct + tB * 0.03 + weaponAffinityBonus + (p.specId === 'ro_free' ? 0.12 : 0)) * (1 + (eb ? (eb.altarAtkPct || 0) : 0));
+    p.atkMult    = (uAtk + lvAtk + realm.atkBonus + pSum.atkPct + (p.bonusAtk || 0) + (p.runBonusAtk || 0)) * (1 + gSum.atkPct + set2Atk + tm.atkPct + mAtkPct + tB * 0.03 + weaponAffinityBonus + (p.specId === 'ro_free' ? 0.12 : 0)) * (1 + (eb ? (eb.altarAtkPct || 0) : 0));
     p.meleeMult  = 1 + gSum.meleePct + pSum.meleePct + set2Melee + tm.meleePct + aB * 0.01 + tB * 0.03;
     p.magicMult  = 1 + gSum.magicPct + pSum.magicPct + set2Magic + tm.magicPct + aQ * 0.01 + tQ * 0.03;
     p.rangedMult = 1 + gSum.rangedPct + pSum.rangedPct + set2Ranged + tm.rangedPct + aS * 0.01 + tS * 0.03;
-    p.bossMult   = 1 + gSum.bossPct + pSum.bossPct + tm.bossPct + tS * 0.03 + (p.specId === 'sw_thunder' ? 0.35 : 0);
+    p.bossMult   = 1 + gSum.bossPct + pSum.bossPct + tm.bossPct + mBossPct + tS * 0.03 + (p.specId === 'sw_thunder' ? 0.35 : 0);
 
     const tideSpd = (eb && eb.tideTimer > 0) ? 0.18 : 0;
     const mountSpdCap = 390 + (eqMount && eqMount.stats && eqMount.stats.speedPct ? Math.round(eqMount.stats.speedPct * 240) : 0);
-    p.speed    = Math.min(mountSpdCap, Math.round(166 * (1 + gSum.speedPct + pSum.speedPct + set2Spd + tm.speedPct + tideSpd + (p.sectId === 'sword' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.15 : 0) + ((p.realmTier || 0) >= 1 ? 0.05 : 0)) + aA + tA * 5));
-    p.critRate = Math.min(0.88, 0.06 + gSum.critRate + pSum.critRate + tm.critRate + (p.bonusCrit || 0) + (p.runBonusCrit || 0) + (eb && eb.bountyCritTimer > 0 ? 0.10 : 0) + tS * 0.03 + tL * 0.03 + (p.specId === 'sw_thunder' ? 0.18 : 0) + (p.specId === 'ta_chain' ? 0.12 : 0) + (p.specId === 'ro_free' ? 0.06 : 0));
-    p.critMult = Math.min(3.50, 1.30 + gSum.critMult + pSum.critMult + set2CritM + tm.critMult + aL * 0.005 + tL * 0.02 + tB * 0.04 + (p.specId === 'bl_crit' ? 0.60 : 0) + (p.specId === 'ta_chain' ? 0.25 : 0));
+    p.speed    = Math.min(mountSpdCap + Math.round(mSpdPct * 120), Math.round(166 * (1 + gSum.speedPct + pSum.speedPct + set2Spd + tm.speedPct + mSpdPct + tideSpd + (p.sectId === 'sword' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.15 : 0) + ((p.realmTier || 0) >= 1 ? 0.05 : 0)) + aA + tA * 5));
+    p.critRate = Math.min(0.95, 0.06 + gSum.critRate + pSum.critRate + tm.critRate + mCritRate + (p.bonusCrit || 0) + (p.runBonusCrit || 0) + (eb && eb.bountyCritTimer > 0 ? 0.10 : 0) + tS * 0.03 + tL * 0.03 + (p.specId === 'sw_thunder' ? 0.18 : 0) + (p.specId === 'ta_chain' ? 0.12 : 0) + (p.specId === 'ro_free' ? 0.06 : 0));
+    p.critMult = Math.min(4.20, 1.30 + gSum.critMult + pSum.critMult + set2CritM + tm.critMult + mCritMult + aL * 0.005 + tL * 0.02 + tB * 0.04 + (p.specId === 'bl_crit' ? 0.60 : 0) + (p.specId === 'ta_chain' ? 0.25 : 0));
 
-    let cdr = uHaste + gSum.cdr + pSum.cdr + set2Cdr + tm.cdr + Math.floor(aA / 2) * 0.01 + tB * 0.015 + tQ * 0.02 + tS * 0.02 + ((p.realmTier || 0) >= 1 ? 0.05 : 0) + (p.sectId === 'talisman' ? 0.12 : 0) + (p.specId === 'ro_free' ? 0.12 : 0);
+    let cdr = uHaste + gSum.cdr + pSum.cdr + set2Cdr + tm.cdr + mCdr + Math.floor(aA / 2) * 0.01 + tB * 0.015 + tQ * 0.02 + tS * 0.02 + ((p.realmTier || 0) >= 1 ? 0.05 : 0) + (p.sectId === 'talisman' ? 0.12 : 0) + (p.specId === 'ro_free' ? 0.12 : 0);
     if (p.specId === 'sw_rain') cdr += 0.15;
     if (p.specId === 'ta_chain') cdr += 0.08;
     const evCdr = (eb && eb.springCdrTimer > 0 ? 0.25 : 0) + (eb && eb.tideTimer > 0 ? 0.25 : 0);
-    p.cdr = Math.min(evCdr > 0 ? 0.72 : 0.58, cdr + evCdr);
+    p.cdr = Math.min((evCdr > 0 || mCdr > 0) ? 0.72 : 0.58, cdr + evCdr);
 
-    p.dodge = Math.min(0.38, 0.02 + gSum.dodge + pSum.dodge * 0.8 + set2Dodge + tm.dodge + tA * 0.03 + (p.sectId === 'ghost' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.12 : 0));
-    p.armor = Math.round((1 + p.level * 0.25 + pSum.armor * 0.75 + gSum.armor + set2Armor + tm.armor + aBo) * (p.sectId === 'artifact' ? 1.25 : 1) * (1 + (tm.armorPct || 0) + (p.butianArmorPct || 0) + (p.rootArmorPct || 0)));
-    p.regen = Math.max(1, Math.round(1 + p.level * 0.08 + pSum.regen * 0.60 + gSum.regen + tm.regen + p.maxHp * (gSum.regenPct + tm.regenPct) + tBo));
-    p.aoeMult = Math.min(2.35, 1 + gSum.aoePct + pSum.aoePct + set2Aoe + tm.aoePct + tQ * 0.04 + (p.sectId === 'blade' ? 0.22 : p.sectId === 'artifact' ? 0.20 : 0) + (p.specId === 'bl_crit' || p.specId === 'ta_array' ? 0.35 : (p.specId === 'gh_toxic' ? 0.22 : 0)));
-    p.dmgReduce = Math.min(0.42, pSum.dmgReduce * 0.75 + gSum.dmgReduce + tm.dmgReduce * 0.8 + tBo * 0.01 + (p.specId === 'bl_vamp' ? 0.10 : 0));
+    p.dodge = Math.min(0.50, 0.02 + gSum.dodge + pSum.dodge * 0.8 + set2Dodge + tm.dodge + mDodge + tA * 0.03 + (p.sectId === 'ghost' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.12 : 0));
+    p.armor = Math.round((1 + p.level * 0.25 + pSum.armor * 0.75 + gSum.armor + set2Armor + tm.armor + aBo) * (p.sectId === 'artifact' ? 1.25 : 1) * (1 + (tm.armorPct || 0) + (p.butianArmorPct || 0) + (p.rootArmorPct || 0) + mArmorPct));
+    p.regen = Math.max(1, Math.round(1 + p.level * 0.08 + pSum.regen * 0.60 + gSum.regen + tm.regen + p.maxHp * (gSum.regenPct + tm.regenPct + mRegenPct) + tBo));
+    p.aoeMult = Math.min(2.60, 1 + gSum.aoePct + pSum.aoePct + set2Aoe + tm.aoePct + mAoePct + tQ * 0.04 + (p.sectId === 'blade' ? 0.22 : p.sectId === 'artifact' ? 0.20 : 0) + (p.specId === 'bl_crit' || p.specId === 'ta_array' ? 0.35 : (p.specId === 'gh_toxic' ? 0.22 : 0)));
+    p.dmgReduce = Math.min(0.55, pSum.dmgReduce * 0.75 + gSum.dmgReduce + tm.dmgReduce * 0.8 + mDmgRed + tBo * 0.01 + (p.specId === 'bl_vamp' ? 0.10 : 0));
     p.pickupRadius = Math.round(96 * (1 + pSum.pickup + (tm.pickupPct || 0)));
     const EXP_MULT_CAP = 5.0; // 修為經驗常駐倍率上限 500%（血霧事件 ×1.50 另計）
     p.expMult = Math.min(EXP_MULT_CAP, 1 + alchExp + gSum.expPct + pSum.expPct + tm.expPct) * (eb && eb.mistTimer > 0 ? 1.50 : 1.0);
     p.runExpMult = 1 + pSum.expPct * 0.6;
-    p.stoneMult = uStone * (1 + gSum.stonePct + pSum.stonePct + tm.stonePct + aL * 0.01) * (1 + (eb ? (eb.altarStonePct || 0) : 0)) * (eb && eb.mistTimer > 0 ? 1.50 : 1.0);
+    p.stoneMult = uStone * (1 + gSum.stonePct + pSum.stonePct + tm.stonePct + mStonePct + aL * 0.01) * (1 + (eb ? (eb.altarStonePct || 0) : 0)) * (eb && eb.mistTimer > 0 ? 1.50 : 1.0);
     p.lootMult = Math.min(LOOT_MULT_CAP, uLoot * (1 + gSum.dropPct + pSum.dropPct + (tm.dropPct || 0) + aL * 0.01 + tL * 0.03) * (1 + (eb ? (eb.altarLootPct || 0) : 0)));
-    const totalDashCdr = (gSum.dashCdr || 0) + (tm.dashCdr || 0) + (eqMount ? (eqMount.dashCdr || 0) : 0);
+    const totalDashCdr = (gSum.dashCdr || 0) + (tm.dashCdr || 0) + (eqMount ? (eqMount.dashCdr || 0) : 0) + mDashCdr;
     const ancDashMult = hasAnc(p, 'anc_kunpeng') ? 0.50 : 1.0;
     p.dashMaxCd = Number(((legPowers.has('leg_dash') ? 1.80 : 2.5) * ancDashMult * ((p.realmTier || 0) >= 2 ? 0.85 : 1) * Math.max(0.45, 1 - totalDashCdr)).toFixed(2));
   }
@@ -12823,7 +12889,7 @@
     const diff = isXutian ? xtFl0.diff : ((!trialObj && !isEndless && STAGE_DIFFICULTIES[difficulty]) ? difficulty : 'normal');
     const dCfg = STAGE_DIFFICULTIES[diff] || STAGE_DIFFICULTIES.normal;
     const maxW = isXutian ? XUTIAN_FLOORS.length : isEndless ? ENDLESS_MAX_FLOOR : (trialObj ? (trialObj.maxWaves || 10) : WAVES_PER_STAGE);
-    const waveDur = isXutian ? 15 : isEndless ? 16 : (trialObj ? (trialObj.waveDuration || 18) : WAVE_DURATION);
+    const waveDur = isXutian ? 1.5 : isEndless ? 16 : (trialObj ? (trialObj.waveDuration || 18) : WAVE_DURATION);
     const p = {
       x: 0, y: 0, vx: 0, vy: 0, dir: 1, walkPhase: 0,
       // Permanent Cultivation Level (Realms & Spirit Root Stat Points — saved permanently)
@@ -12866,7 +12932,9 @@
       stage, difficulty: diff, isTrial: !!trialObj, trial: trialObj || null, isEndless: !!isEndless, endlessStartWave: startW, endlessClearedWave: Math.max(0, startW - 1),
       endlessLastDoneWave: Math.max(0, startW - 1), endlessBossSpawnedWave: 0, endlessMiniSpawnedWave: 0,
       endlessRewardsThisRun: { floors: 0, stones: 0, meteorIron: 0, petShards: 0, petTickets: 0, marrowPills: 0, dispellPills: 0, xutianEssence: 0 },
+      endlessRule: isEndless ? getCurrentEndlessRule() : null,
       isXutian: !!isXutian, xutianFloor: 1, xutianClearedFloor: 0, xutianBossSpawned: false, xutianContract: null,
+      xutianRelics: [], xutianRelicChoices: null, xutianSelectedRelic: null,
       xutianLoot: { shards: 0, tickets: 0, essence: 0, pills: 0 }, xutianCommittedLoot: null, xutianLastFloorGain: null,
       xutianExtracted: false, xutianFinalCommitted: false,
       dailyKillsCommitted: 0, dailyClearCounted: false, tokenAwardedThisRun: null,
@@ -15239,12 +15307,19 @@
     }
     if (isEnd) {
       if (endInfo.tier === 'normal') {
-        hp = Math.round(hp * ENDLESS_DIFF_MULT);
-        dmg = Math.round(dmg * ENDLESS_DIFF_MULT);
+        const nm = endInfo.normalMult != null ? endInfo.normalMult : ENDLESS_DIFF_MULT;
+        hp = Math.round(hp * nm);
+        dmg = Math.round(dmg * nm);
       } else if (endInfo.overW > 0) {
         // 43～50 層【🌌 靈界極限層】：以修羅 20 關為基底，每層血量 ×1.30、傷害 ×1.18 壓縮攀升（F50 ≈ 原 74 層強度）！
         hp = Math.round(hp * Math.pow(1.30, endInfo.overW));
         dmg = Math.round(dmg * Math.pow(1.18, endInfo.overW));
+      }
+      const ewRule = state && state.endlessRule;
+      if (ewRule) {
+        if (ewRule.enemyHpMult) hp = Math.round(hp * ewRule.enemyHpMult);
+        if (isBoss && ewRule.bossHpMult) hp = Math.round(hp * ewRule.bossHpMult);
+        if (ewRule.enemyDmgMult) dmg = Math.round(dmg * ewRule.enemyDmgMult);
       }
     }
     // Global Stage Difficulty Rebalance (+16% HP, +14% DMG across ALL stages, trials, 魔劫, 修羅 & 無盡塔!)
@@ -15274,7 +15349,8 @@
           : Math.max(1, Math.round((4 + ((diff === 'mojie' || diff === 'shura') ? 18 : stg.id) * 2.5) * 0.5 * dCfg.stoneMult));
 
     // Mini-bosses only use ranged attacks if their underlying species is ranged (keeps max 2-3 ranged species per map!)
-    const endSpdBoost = (isEnd && endInfo && (endInfo.spdBonus || 0) > 0) ? (1 + endInfo.spdBonus) : 1;
+    const endRuleSpd = (isEnd && state && state.endlessRule && state.endlessRule.enemySpdMult) ? state.endlessRule.enemySpdMult : 1;
+    const endSpdBoost = ((isEnd && endInfo && (endInfo.spdBonus || 0) > 0) ? (1 + endInfo.spdBonus) : 1) * endRuleSpd;
     const realmSpdMult = (diff === 'shura' ? (1.26 + uEnd * 0.12) : diff === 'mojie' ? (1.20 + uEnd * 0.08) : isTr ? 1.16 : (stg.id >= 19 ? 1.16 : stg.id >= 13 ? 1.11 : stg.id >= 7 ? 1.06 : 1.0)) * endSpdBoost;
     const rangedCdMult = diff === 'shura' ? 0.78 : diff === 'mojie' ? 0.82 : isTr ? 0.80 : (stg.id >= 13 ? 0.85 : stg.id >= 7 ? 0.90 : 0.95);
     const isRangedEnemy = isBoss ? false : isNemesis ? true : !!mDef.ranged;
@@ -15300,6 +15376,10 @@
 
     const xtAffixCnt = (isXt && isBoss) ? (xtFl.affixCnt + ((xtCon && xtCon.extraAffix) || 0)) : 0;
     const effAffixCnt = isXt ? xtAffixCnt : (isEnd ? (endInfo.affixCnt || 0) : getStageAffixCount(diff, stg.id));
+    const baseAffixes = isXt ? (effAffixCnt > 0 ? rollMojieAffixes(effAffixCnt) : []) : (((isBoss || isMini) && effAffixCnt > 0) ? rollMojieAffixes(effAffixCnt) : []);
+    if (isEnd && (isBoss || isMini) && state && state.endlessRule && state.endlessRule.forcedAffix && !baseAffixes.includes(state.endlessRule.forcedAffix)) {
+      baseAffixes.unshift(state.endlessRule.forcedAffix);
+    }
     const enemy = {
       name: (isBoss && isXt) ? xtFl.bossName : isBoss ? stg.bossName : isNemesis ? nem.fullName : isMini ? (stg.miniName || `${mDef.name}統領`) : mDef.name,
       kind: isBoss ? stg.bossKind : isNemesis ? 'nemesis' : mobKey,
@@ -15325,7 +15405,7 @@
             ? Math.round(mDef.spd * 1.08 * realmSpdMult)
             : Math.round(mDef.spd * (0.94 + Math.random() * 0.12) * realmSpdMult),
       isBoss, isMiniBoss: isMini, isNemesis, enraged: false, enrageStage: 0, enrageElapsed: 0, enrageWarnedStage: 0, enrageTimer: isBoss ? BOSS_ENRAGE_TIME : 0, rageBlinkCd: 2.0, bossPattern: 0, miniVolley: 0, castGlow: 0,
-      affixes: isXt ? (effAffixCnt > 0 ? rollMojieAffixes(effAffixCnt) : []) : (((isBoss || isMini) && effAffixCnt > 0) ? rollMojieAffixes(effAffixCnt) : []),
+      affixes: baseAffixes,
       affixThunderCd: 3.0, affixFireCd: 1.4, affixVortexCd: 4.5, affixVortexPull: 0,
       seed: Math.random() * 99, hitFlash: 0, stunTimer: 0, freezeTimer: 0, slowTimer: 0, sunderTimer: 0,
       shootTimer: isNemesis ? 1.10 : isMini ? 1.35 : (projCfg ? (0.7 + Math.random() * projCfg.cd) : 2.4),
@@ -17630,7 +17710,8 @@
       }
     }
     // 1.5x Monster Density (1.95x total vs early baseline, cap 255) + 1.5x Sudden Monster Horde Surges (妖群突襲)!
-    if (!state.stageCleared && state.enemies.length < 255) {
+    // 🏯 虛天殿改為純 Boss Rush（跳過小怪波次，直接單挑鎮層古魔！）
+    if (!state.stageCleared && !state.isXutian && state.enemies.length < 255) {
       state.spawnTimer -= dt;
       if (state.spawnTimer <= 0) {
         const prog = state.isEndless
@@ -20472,7 +20553,7 @@
     const remTot = wk.isAllCleared ? null : getEndlessWeeklyTotalReward(wk.nextFloor, ENDLESS_MAX_FLOOR);
     const fullTot = getEndlessWeeklyTotalReward(1, ENDLESS_MAX_FLOOR);
     const tierRanges = [
-      { id: 't1', label: '🌿 1–15',  from: 1,  to: 15, col: '#5eead4' },
+      { id: 't1', label: '🌱 1–15',  from: 1,  to: 15, col: '#5eead4' },
       { id: 't2', label: '🔥 16–30', from: 16, to: 30, col: '#fb923c' },
       { id: 't3', label: '☠️ 31–42', from: 31, to: 42, col: '#fb7185' },
       { id: 't4', label: '🌌 43–50', from: 43, to: 50, col: '#e9d5ff' },
@@ -20510,9 +20591,10 @@
       ? `🔒 須突破【${REALMS[ENDLESS_REQ_REALM_TIER].name}】解鎖（目前：${r.name} Lv.${ch.level}）`
       : wk.isAllCleared
         ? `✅ 本週已全破 ${ENDLESS_MAX_FLOOR}/${ENDLESS_MAX_FLOOR} 層（${wk.resetInfo.dateStr} 重置）`
-        : `🗼 ${wk.clearedFloor > 0 ? `續戰第 ${wk.nextFloor} 層` : '從第 1 層開始挑戰'}（${nextTier.short}）`;
+        : `🗼 ${wk.clearedFloor > 0 ? `續戰第 ${wk.nextFloor} 層` : '從第 1 層開始挑戰'}`;
     const totBarTitle = wk.isAllCleared ? '本週 50 層全獎勵已領畢：' : `本週尚餘 ${wk.remaining} 層可領：`;
     const totBarItems = formatEndlessRewardItems(wk.isAllCleared ? fullTot : remTot, true).join(' · ');
+    const wkRule = getCurrentEndlessRule(wk.weekKey);
     panel.innerHTML = `
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-2">
         <div class="min-w-0">
@@ -20520,7 +20602,7 @@
             <span>🗼</span><span>鎮魔塔</span>
             <span class="ver-pill-10">${unlocked ? '無境界限制 · 每週重置 · 共 50 層' : `🔒 ${REALMS[ENDLESS_REQ_REALM_TIER].name}解鎖`}</span>
           </div>
-          <div class="text-[10.5px] sm:text-xs text-[#cbd5e1] mt-0.5">每週一 00:00 重置（尚餘 <b class="text-[#fde047]">${wk.resetInfo.label}</b>）；當週已通關樓層不可重複挑戰，每層通關自動領取週獎勵！</div>
+          <div class="text-[10.5px] sm:text-xs text-[#cbd5e1] mt-0.5">每週一 00:00 重置（尚餘 <b class="text-[#fde047]">${wk.resetInfo.label}</b>）；專產 <b>💎靈石・☄️隕鐵・💊洗髓丹・🧪散藥丹・🐎騎寵</b>（靈寵／精魄／補天丹已專屬移至虛天殿）。</div>
         </div>
         <div class="grid grid-cols-3 sm:flex items-center gap-1.5 shrink-0">
           <div class="rounded-lg bg-black/45 border border-[#22c55e]/70 px-2.5 py-1 text-center">
@@ -20537,6 +20619,10 @@
           </div>
         </div>
       </div>
+      <div class="rounded-lg border px-2.5 py-1.5 flex items-center justify-between gap-2 flex-wrap text-[10.5px] sm:text-xs" style="border-color:${wkRule.color};background:rgba(15,23,42,0.72)">
+        <span class="font-black" style="color:${wkRule.color}">${wkRule.icon} 本週輪換塔規：【${wkRule.name}】</span>
+        <span class="text-[#e2e8f0] font-bold">${wkRule.desc}</span>
+      </div>
       <div class="space-y-1">
         <div class="flex items-center justify-between text-[10px] font-bold text-[#cbd5e1]">
           <span>本週攀登進度：${wk.clearedFloor} / ${ENDLESS_MAX_FLOOR} 層（${pct}%）</span>
@@ -20548,8 +20634,8 @@
       </div>
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-1.5 text-[10px] sm:text-[11px]">
         <div class="rounded-lg bg-black/35 border border-[#14b8a6]/50 px-2 py-1.5">
-          <div class="font-black text-[#5eead4]">🌿 1～15 層・建議結丹→元嬰</div>
-          <div class="text-[#cbd5e1]">普通 13～20 關 ×1.2</div>
+          <div class="font-black text-[#5eead4]">🌱 1～15 層・煉氣→結丹</div>
+          <div class="text-[#cbd5e1]">普通 S3～S20 · 平滑攀升</div>
         </div>
         <div class="rounded-lg bg-black/35 border border-[#ea580c]/60 px-2 py-1.5">
           <div class="font-black text-[#fb923c]">🔥 16～30 層・魔劫試煉</div>
@@ -20630,12 +20716,13 @@
       </div>
       <div class="bg-[#141c28] border border-[#2dd4bf]/70 rounded-xl p-2.5 sm:p-3 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
-          <span class="font-black text-[#fef3c7]">🏯 虛天殿・九層奪寶（最高 ${best}/${XUTIAN_FLOORS.length} 層 · 全層難度 +20%）</span>
+          <span class="font-black text-[#fef3c7]">🏯 虛天殿・九尊古魔連戰 (Boss Rush · 最高 ${best}/${XUTIAN_FLOORS.length} 層)</span>
           <span class="font-mono font-bold text-[#5eead4]">今日剩餘 ${st.rem}/${st.max} 場（免費 1 ＋ 8萬／18萬💎 加開 2）</span>
         </div>
         <div class="text-[11px] text-[#cbd5e1] leading-relaxed">
-          • 殿內為<b>純靈寵／精魄／補天丹</b>專屬奪寶池（不混入一般裝備／魔核）。<br>
-          • 每擊破 1 層可選擇<b>「✅ 攜寶安全撤離（100%）」</b>，或簽約續戰下一層（敗陣保底 <b>50%</b>）；精魄與補天丹請至主城西北方找「<b>🏛️ 凌玉靈・虛天寶庫</b>」兌換與服用！
+          • <b>跳過小怪直接單挑古魔</b>（全層難度 +20%），每擊破 1 層必抽 <b>3 選 1 虛天秘寶強化卡</b>（本場疊加生效）！<br>
+          • <b>全服專屬產出</b>：靈寵碎片、召靈券、虛天精魄、補天丹（不混入一般裝備／魔核）。<br>
+          • 每層可選<b>「✅ 攜寶安全撤離（100%）」</b>或簽約續戰下一層（敗陣保底 <b>50%</b>）；請至主城找「<b>🏛️ 凌玉靈・虛天寶庫</b>」兌換與服用！
         </div>
         <div class="flex flex-col sm:flex-row gap-1.5">
           <button id="btnEnterXutian" class="xian-btn ${canEnter ? 'xian-btn-gold' : ''} flex-1 py-2 text-xs sm:text-sm font-black${canEnter ? '' : ' opacity-60'}" ${canEnter ? '' : 'disabled'}>${btnLabel}</button>
@@ -25043,7 +25130,8 @@
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
     const etInfo = getEndlessTierInfo(effStart);
-    showZoneToast(`🗼 踏入鎮魔塔・第 ${effStart}/${ENDLESS_MAX_FLOOR} 層（${etInfo.label}）`, `每層通關自動領取本週獎勵（本週 ${wk.clearedFloor}/${ENDLESS_MAX_FLOOR} · 歷史最高 ${bestF} 層）`);
+    const ewR = state.endlessRule;
+    showZoneToast(`🗼 踏入鎮魔塔・第 ${effStart}/${ENDLESS_MAX_FLOOR} 層（${etInfo.label}）`, `${ewR ? `${ewR.icon} 塔規【${ewR.name}】· ` : ''}每層通關自動領取週獎勵（本週 ${wk.clearedFloor}/${ENDLESS_MAX_FLOOR} · 歷史最高 ${bestF} 層）`);
     if (state.pendingLevelUps > 0) processPendingModals();
     return true;
   }
@@ -25120,9 +25208,9 @@
       const fstPas = sect.passives && sect.passives[0];
       if (fstPas && !p.skills[fstPas] && isSkillAllowed(fstPas, p)) p.skills[fstPas] = rt >= 5 ? 5 : rt >= 4 ? 4 : 3;
     }
-    p.runLevel = rt >= 5 ? 16 : rt >= 4 ? 12 : 8;
+    p.runLevel = rt >= 5 ? 18 : rt >= 4 ? 14 : 10;
     p.runExpToNext = getRunExpToNext(p.runLevel);
-    state.pendingLevelUps = rt >= 5 ? 4 : rt >= 4 ? 3 : 2;
+    state.pendingLevelUps = rt >= 5 ? 5 : rt >= 4 ? 4 : 3;
 
     recalcStats(); state.player.hp = state.player.maxHp;
     ['townTopBanner','townSocialBar','townBottomBar','townNearbyHint'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
@@ -25130,7 +25218,7 @@
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
     const costNote = st.isFree ? '（今日免費場）' : `（消耗 ${st.nextCost.toLocaleString()} 💎）`;
-    showZoneToast(`🏯 踏入虛天殿・第 1/9 層【${XUTIAN_FLOORS[0].zone}】${costNote}`, '擊敗鎮層古魔後可選擇攜寶安全撤離（100%）或簽約再押下一層！');
+    showZoneToast(`🏯 虛天殿 Boss Rush・第 1/9 層【${XUTIAN_FLOORS[0].zone}】${costNote}`, '選完起始功法後鎮層古魔將立即降臨！斬殺後可選秘寶＋簽約或撤離！');
     if (state.pendingLevelUps > 0) processPendingModals();
     return true;
   }
@@ -25178,7 +25266,7 @@
     const gain = state.xutianLastFloorGain || { shards: 0, tickets: 0, essence: 0, pills: 0 };
     const tot = state.xutianLoot || { shards: 0, tickets: 0, essence: 0, pills: 0 };
     document.getElementById('xtChoiceTitle').textContent = `🏯 第 ${curFl.floor}/9 層突破！【${curFl.zone}】`;
-    document.getElementById('xtChoiceSub').textContent = '攜寶安全撤離領取 100%，或簽署虛天契約續戰下一層（續戰敗陣僅保底 50%）';
+    document.getElementById('xtChoiceSub').textContent = '攜寶安全撤離領取 100%，或挑選秘寶並簽署契約直挑下一尊古魔（敗陣僅保底 50%）';
     const badge = (ico, lbl, val, col, bd, bg) => `<span class="px-2 py-0.5 rounded border font-black text-xs whitespace-nowrap" style="border-color:${bd};background:${bg};color:${col}">${ico} ${lbl} +${val}</span>`;
     const gainHtml = [
       badge('🐾', '靈寵碎片', gain.shards, '#86efac', '#16a34a', '#0c2419'),
@@ -25192,6 +25280,33 @@
       badge('✨', '精魄', tot.essence, '#5eead4', '#14b8a6', '#082f49'),
       badge('💊', '補天丹', tot.pills, '#fde047', '#eab308', '#2c210a'),
     ].join('');
+    if (nextFl && (!Array.isArray(state.xutianRelicChoices) || state.xutianRelicChoices.length === 0)) {
+      state.xutianRelicChoices = rollXutianRelicChoices(3);
+      state.xutianSelectedRelic = state.xutianRelicChoices[0].id;
+    }
+    const selRelId = state.xutianSelectedRelic;
+    const ownedRelList = (state.xutianRelics || []).map(id => XUTIAN_RELIC_MAP[id]).filter(Boolean);
+    const ownedRelHtml = ownedRelList.length
+      ? `<div class="text-[10px] text-[#cbd5e1] flex flex-wrap gap-1"><span>已持秘寶：</span>${ownedRelList.map(r => `<span class="px-1 rounded bg-black/40 border font-bold" style="border-color:${r.color};color:${r.color}">${r.icon}${r.name}</span>`).join('')}</div>`
+      : '';
+    const relicHtml = (nextFl && state.xutianRelicChoices) ? `
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between gap-1 text-xs">
+          <span class="font-black text-[#5eead4]">🔮 步驟一：挑選 1 件虛天秘寶（續戰生效・可疊加）</span>
+          <span class="text-[10px] text-[#94a3b8]">已選 1 件</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+          ${state.xutianRelicChoices.map(r => {
+            const on = r.id === selRelId;
+            return `<button type="button" data-xtrel="${r.id}" class="rounded-xl p-2 border-2 text-center cursor-pointer transition space-y-0.5" style="border-color:${on ? '#fde047' : '#334155'};background:${on ? 'rgba(66,46,12,0.58)' : '#141c28'}">
+              <div class="text-lg leading-none">${r.icon}</div>
+              <div class="font-black text-[11px] truncate" style="color:${r.color}">${r.name}${on ? ' ✓' : ''}</div>
+              <div class="text-[9.5px] text-[#e2e8f0] leading-tight">${r.desc}</div>
+            </button>`;
+          }).join('')}
+        </div>
+        ${ownedRelHtml}
+      </div>` : '';
     const contractsHtml = nextFl ? XUTIAN_CONTRACTS.map(c => `
       <button data-xtcon="${c.id}" class="w-full text-left rounded-xl p-2.5 border-2 bg-[#141c28] hover:bg-[#1e293b] cursor-pointer transition space-y-0.5" style="border-color:${c.border}">
         <div class="flex items-center justify-between gap-1.5 flex-wrap">
@@ -25214,17 +25329,21 @@
         <div class="flex flex-wrap gap-1.5">${totHtml}</div>
         <button id="btnXtExtract" class="xian-btn xian-btn-jade w-full py-2 text-xs sm:text-sm font-black mt-1">✅ 攜寶安全撤離（100% 滿額領取）</button>
       </div>
+      ${relicHtml}
       ${nextFl ? `
       <div class="space-y-1.5">
         <div class="flex items-center justify-between gap-1 flex-wrap text-xs">
-          <span class="font-black text-[#fef3c7]">⚔️ 續戰第 ${nextFl.floor}/9 層【${nextFl.zone}】</span>
-          <span class="text-[10.5px] text-[#fca5a5] font-bold">鎮層古魔：${nextFl.bossName}（${nextFl.bench}）</span>
+          <span class="font-black text-[#fef3c7]">⚔️ 步驟二：簽約直挑第 ${nextFl.floor}/9 尊古魔【${nextFl.zone}】</span>
+          <span class="text-[10.5px] text-[#fca5a5] font-bold">👹 ${nextFl.bossName}（${nextFl.bench}）</span>
         </div>
         <div class="space-y-1.5">${contractsHtml}</div>
       </div>` : ''}`;
     body.querySelector('#btnXtExtract').onclick = () => extractXutianHall();
+    body.querySelectorAll('button[data-xtrel]').forEach(btn => {
+      btn.onclick = () => { sfx.gem(); state.xutianSelectedRelic = btn.dataset.xtrel; openXutianChoiceModal(); };
+    });
     body.querySelectorAll('button[data-xtcon]').forEach(btn => {
-      btn.onclick = () => advanceXutianFloor(btn.dataset.xtcon);
+      btn.onclick = () => advanceXutianFloor(btn.dataset.xtcon, state.xutianSelectedRelic);
     });
     document.getElementById('xutianChoiceOverlay').classList.remove('hidden');
   }
@@ -25236,26 +25355,35 @@
     state.endOpened = true;
     openEndModal(true);
   }
-  function advanceXutianFloor(contractId) {
+  function advanceXutianFloor(contractId, relicId = null) {
     if (!state || !state.isXutian) return;
     const nextNum = state.xutianFloor + 1;
     if (nextNum > XUTIAN_FLOORS.length) { extractXutianHall(); return; }
     const nextFl = XUTIAN_FLOORS[nextNum - 1];
     const con = XUTIAN_CONTRACTS.find(c => c.id === contractId) || XUTIAN_CONTRACTS[0];
+    const pickRel = (relicId && XUTIAN_RELIC_MAP[relicId]) ? XUTIAN_RELIC_MAP[relicId] : null;
+    if (pickRel) {
+      if (!Array.isArray(state.xutianRelics)) state.xutianRelics = [];
+      state.xutianRelics.push(pickRel.id);
+    }
+    state.xutianRelicChoices = null;
+    state.xutianSelectedRelic = null;
     state.xutianFloor = nextNum;
     state.wave = nextNum;
     state.xutianBossSpawned = false;
     state.xutianContract = con;
     state.stage = STAGES[nextFl.stageId - 1] || STAGES[13];
     state.difficulty = nextFl.diff;
-    state.waveTimer = 15;
+    state.waveTimer = 1.2;
     state.enemies = []; state.enemyProjs = []; state.zones = [];
+    recalcStats();
     healPlayer(Math.max(12, Math.round(state.player.maxHp * 0.35)), false);
     document.getElementById('xutianChoiceOverlay').classList.add('hidden');
     activeModal = null;
     sfx.gem();
     updateHud(1);
-    showZoneToast(`🏯 步入第 ${nextNum}/9 層【${nextFl.zone}】· ${con.icon}${con.name}`, `鎮層古魔【${nextFl.bossName}】將於 15 秒後現身！`);
+    const relNote = pickRel ? ` · 獲得 ${pickRel.icon}${pickRel.name}` : '';
+    showZoneToast(`🏯 直挑第 ${nextNum}/9 層【${nextFl.zone}】· ${con.icon}${con.name}${relNote}`, `鎮層古魔【${nextFl.bossName}】即將降臨！`);
   }
 
   // ==================== XUTIAN TREASURY NPC MODAL & BUTIAN PILL (凌玉靈・虛天寶庫・補天丹) ====================
@@ -25861,14 +25989,18 @@
     if (btnTownEnd) {
       const endOk = ENDLESS_REQ_REALM_TIER <= 0 || (pObj.realmTier || 0) >= ENDLESS_REQ_REALM_TIER;
       const endWk = endOk ? getEndlessWeeklyStatus() : null;
-      btnTownEnd.innerHTML = endOk ? `<span>🗼 鎮魔塔 (${endWk.clearedFloor}/${ENDLESS_MAX_FLOOR})</span>` : '<span>🔒 鎮魔塔</span>';
+      const endTxt = endOk ? `🗼 鎮魔塔 (${endWk.clearedFloor}/${ENDLESS_MAX_FLOOR})` : '🔒 鎮魔塔';
+      const endSp = btnTownEnd.firstElementChild || btnTownEnd;
+      if (endSp.textContent !== endTxt) endSp.textContent = endTxt;
       btnTownEnd.classList.toggle('opacity-60', !endOk);
     }
     const btnTownXt = document.getElementById('btnTownXutian');
     if (btnTownXt) {
       const xtOk = (pObj.realmTier || 0) >= XUTIAN_REQ_REALM_TIER;
       const xtSt = getXutianDailyStatus();
-      btnTownXt.innerHTML = xtOk ? `<span>🏯 虛天殿 (${xtSt.rem}/${xtSt.max})</span>` : '<span>🔒 虛天殿</span>';
+      const xtTxt = xtOk ? `🏯 虛天殿 (${xtSt.rem}/${xtSt.max})` : '🔒 虛天殿';
+      const xtSp = btnTownXt.firstElementChild || btnTownXt;
+      if (xtSp.textContent !== xtTxt) xtSp.textContent = xtTxt;
       btnTownXt.classList.toggle('opacity-60', !xtOk);
     }
 
@@ -25909,7 +26041,7 @@
           goalEl.textContent = '👹 鎮層古魔';
           goalEl.style.background = '#b91c1c';
         } else {
-          goalEl.textContent = `古魔 ${formatTime(Math.max(0, state.waveTimer))}`;
+          goalEl.textContent = `👹 降臨 ${Math.max(0, state.waveTimer).toFixed(1)}s`;
           goalEl.style.background = '#0f766e';
         }
       } else if (state.isEndless) {
@@ -25944,6 +26076,12 @@
     if (evStrip) {
       const parts = [];
       const combatPen = getCombatHealShieldPen();
+      if (state.isEndless && state.endlessRule && !state.stageCleared) {
+        parts.push(`${state.endlessRule.icon} 塔規：${state.endlessRule.name}`);
+      }
+      if (state.isXutian && state.xutianRelics && state.xutianRelics.length > 0 && !state.stageCleared) {
+        parts.push(`🔮 虛天秘寶 ×${state.xutianRelics.length}`);
+      }
       if (state.isEndless && endTierHud && endTierHud.overW > 0 && !state.stageCleared) {
         parts.push(`🌌 靈界破甲 · 怪速+${Math.round(endTierHud.spdBonus * 100)}%`);
         if (combatPen > 0) parts.push(`⛓️ 靈界威壓 治療/護盾-${Math.round(combatPen * 100)}%`);
@@ -26619,8 +26757,10 @@
       townPlayer.walkPhase += dt * 11;
     }
     const near = getNearestTownNpc(), hint = document.getElementById('townNearbyHint');
-    if (near) { hint.classList.remove('hidden'); hint.innerHTML = `${near.icon} <b>${near.name}</b> · 點擊開啟`; }
-    else hint.classList.add('hidden');
+    if (near) {
+      hint.classList.remove('hidden');
+      if (hint.dataset.npcId !== near.id) { hint.dataset.npcId = near.id; hint.innerHTML = `${near.icon} <b>${near.name}</b> · 點擊開啟`; }
+    } else if (!hint.classList.contains('hidden')) { hint.classList.add('hidden'); }
   }
 
   // Startup: Google Auth Gate + URL Sync Link (#save=FRSV1:...)
