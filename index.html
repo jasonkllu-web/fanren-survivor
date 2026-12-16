@@ -2145,8 +2145,8 @@
     if (realmTier < 4) return 7600000; // 結丹未破元嬰前滿等悟道修為需求
     if (lv < YUANYING_MAX_LEVEL) return Math.round(7800000 * Math.pow(1.052, lv - 100)); // Lv.100→150 元嬰期指數級修為曲線 (7.8M → 93.5M)
     if (realmTier < 5) return 105000000; // Lv.150 元嬰圓滿悟道修為需求
-    if (lv < MAX_LEVEL) return Math.round(105000000 * Math.pow(1.058, lv - 150)); // Lv.150→200 化神期指數級修為曲線 (105M → 1.66B)
-    return 1800000000; // Lv.200 化神圓滿悟道修為需求
+    if (lv < MAX_LEVEL) return Math.round(450000000 * Math.pow(1.070, lv - 150)); // Lv.150→200 化神期高階指數修為曲線 (4.5億 → 123.9億，累計 1,829.4億)
+    return 13500000000; // Lv.200 化神圓滿悟道修為需求 (135億)
   }
 
   // In-Stage Run Level EXP curve (resets to Lv.1 every stage; progressively steeper at higher levels!)
