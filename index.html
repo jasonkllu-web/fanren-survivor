@@ -1146,6 +1146,7 @@
             <span id="bossHpText" class="font-mono text-[10px] sm:text-[11px] text-[#cbd5e1] shrink-0">0 / 0</span>
           </div>
           <div class="bar-track boss-bar-track h-3 w-full"><div id="bossHpBar" class="bar-boss h-full" style="width:100%"></div></div>
+          <div id="bossEnrageTag" class="hidden mt-0.5 text-center font-mono text-[10px] sm:text-[11px] font-black rounded px-1.5 py-0.5" style="background:rgba(127,29,29,0.92);color:#fef08a;border:1px solid #ef4444;">⏳ 狂暴倒數：30 秒</div>
         </div>
         <div id="hudEventStrip" class="hidden mt-1 xian-hud px-2.5 py-0.5 text-[10.5px] sm:text-xs font-black text-[#fde047] border-[#eab308] flex items-center justify-center gap-1.5 max-w-[94vw] sm:max-w-[440px]"></div>
         <div id="postBossActionBar" class="hidden mt-1.5 xian-hud px-2.5 py-1.5 border-[#facc15] pointer-events-auto flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap max-w-[94vw]">
@@ -12872,6 +12873,14 @@
   // =========================================================================
   // 13. SPAWNING, LEVELING, BREAKTHROUGHS (10 / 30 / 60 / 100) & SKILL CARDS
   // =========================================================================
+  const BOSS_ENRAGE_TIME = 180;     // 首領登場後 3 分鐘（180 秒）未擊殺強制狂暴
+  const BOSS_ENRAGE_WARN_SEC = 30;  // 狂暴前 30 秒顯示警告與倒數
+  function getPlayerDashAvgSpeed(p) {
+    const walk = (p && (p.lastEffSpd || p.speed)) || 200;
+    const cd = Math.max(0.45, (p && p.dashMaxCd) || 2.5);
+    const dashFrac = Math.min(0.60, 0.20 / cd); // 縮地持續 0.2s、速度 2.9×
+    return walk * (1 + dashFrac * 1.9);
+  }
   const HOSTILE_TELEGRAPH_KINDS = new Set(['boss_telegraph', 'boss_cone', 'boss_beam', 'boss_donut', 'event_lightning']);
   const HOSTILE_ZONE_KINDS = new Set(['boss_telegraph', 'boss_cone', 'boss_beam', 'boss_donut', 'event_lightning', 'enemy_hazard']);
   function ptSegDist2D(qx, qy, ax, ay, bx, by) {
@@ -13139,13 +13148,13 @@
       miniSkillPat: 0,
       windupTimer: 0, dashTimer: 0, dashAng: 0, dashDist: 0, dashSpdMult: 2.3, guardTimer: 0,
       spd: isBoss
-        ? Math.round(((stg.bossSpd || 94) + sIdx * 0.6) * realmSpdMult)
+        ? Math.round(((stg.bossSpd || 94) + sIdx * 0.6) * realmSpdMult * 1.35)
         : isNemesis
           ? Math.round(((nem.spd || 94) + sIdx * 0.4) * realmSpdMult)
           : isMini
             ? Math.round(mDef.spd * 1.08 * realmSpdMult)
             : Math.round(mDef.spd * (0.94 + Math.random() * 0.12) * realmSpdMult),
-      isBoss, isMiniBoss: isMini, isNemesis, enraged: false, bossPattern: 0, miniVolley: 0, castGlow: 0,
+      isBoss, isMiniBoss: isMini, isNemesis, enraged: false, enrageTimer: isBoss ? BOSS_ENRAGE_TIME : 0, enrageWarned: false, rageBlinkCd: 2.0, bossPattern: 0, miniVolley: 0, castGlow: 0,
       affixes: isXt ? (effAffixCnt > 0 ? rollMojieAffixes(effAffixCnt) : []) : (((isBoss || isMini) && effAffixCnt > 0) ? rollMojieAffixes(effAffixCnt) : []),
       affixThunderCd: 3.0, affixFireCd: 1.4, affixVortexCd: 4.5, affixVortexPull: 0,
       seed: Math.random() * 99, hitFlash: 0, stunTimer: 0, freezeTimer: 0, slowTimer: 0, sunderTimer: 0,
@@ -14553,13 +14562,13 @@
       const isLunging = (e.windupTimer > 0 || e.dashTimer > 0);
       if (e.dashTimer > 0) {
         const baseDs = e.spd * (e.dashSpdMult || 2.3);
-        const ds = (e.isBoss && e.enraged) ? Math.max(baseDs * 1.5, (p.lastEffSpd || p.speed || 200) * 1.65) : baseDs;
+        const ds = (e.isBoss && e.enraged) ? Math.max(baseDs * 1.6, getPlayerDashAvgSpeed(p) * 1.65, (p.lastEffSpd || p.speed || 200) * 2.1) : baseDs;
         evx = Math.cos(e.dashAng) * ds; evy = Math.sin(e.dashAng) * ds;
       } else if (e.windupTimer > 0) {
         evx = 0; evy = 0;
-      } else if (Math.hypot(evx, evy) < 1 && ((e.stunTimer || 0) <= 0 || (e.isBoss && e.enraged))) {
+      } else if (Math.hypot(evx, evy) < 1 && ((e.stunTimer || 0) <= 0 || e.isBoss)) {
         const est = (e.isBoss && e.enraged)
-          ? Math.max((e.spd || 75) * 4.0, (p.lastEffSpd || p.speed || 200) * 1.15)
+          ? Math.max((e.spd || 75) * 4.5, (p.lastEffSpd || p.speed || 200) * 1.45, getPlayerDashAvgSpeed(p) * 1.12)
           : (e.spd || 75);
         evx = (dx / d) * est; evy = (dy / d) * est;
       }
@@ -15544,8 +15553,10 @@
       const sm = e.stunTimer > 0 ? 0 : e.freezeTimer > 0 ? 0.25 : e.slowTimer > 0 ? 0.52 : 1;
       const bossEnraged = !!(e.isBoss && e.enraged);
       const effSm = bossEnraged
-        ? (e.stunTimer > 0 ? 0.55 : e.freezeTimer > 0 ? 0.75 : e.slowTimer > 0 ? 0.88 : 1.0)
-        : sm;
+        ? 1.0 // 狂暴霸體：完全免疫減速／冰凍／暈眩！
+        : e.isBoss
+          ? (e.stunTimer > 0 ? 0.35 : e.freezeTimer > 0 ? 0.55 : e.slowTimer > 0 ? 0.72 : 1.0)
+          : sm;
       if (e.eventRole === 'goblin') {
         const fleeA = Math.atan2(e.y - p.y, e.x - p.x) + Math.sin(state.time * 3.6 + e.seed) * 0.55;
         const gSpd = d > 460 ? e.spd * 0.35 : e.spd;
@@ -15571,8 +15582,8 @@
       if (e.dashTimer > 0) {
         e.dashTimer -= dt;
         const ds = bossEnraged
-          ? Math.max(e.spd * (e.dashSpdMult || 3.2) * 1.5 * Math.max(0.75, effSm), (p.lastEffSpd || p.speed || 200) * 1.65)
-          : (e.spd * (e.dashSpdMult || 2.3) * Math.max(0.5, sm));
+          ? Math.max(e.spd * (e.dashSpdMult || 3.2) * 1.6, getPlayerDashAvgSpeed(p) * 1.65, (p.lastEffSpd || p.speed || 200) * 2.1)
+          : (e.spd * (e.dashSpdMult || 2.3) * Math.max(0.5, effSm));
         e.vx = Math.cos(e.dashAng) * ds; e.vy = Math.sin(e.dashAng) * ds;
         e.x += e.vx * dt; e.y += e.vy * dt;
         if (e.dashTimer <= 0 && e.isBoss) {
@@ -15587,19 +15598,30 @@
       // Ranged monsters pause/strafe slower when within shooting range so they fight like true ranged attackers!
       const rangedHold = (e.ranged && !e.isMiniBoss && d > 155 && d < ((e.projCfg && e.projCfg.range) || 390) * 0.85) ? 0.42 : 1.0;
       const bloodlustOn = !!(e.affixes && e.affixes.includes('bloodlust') && e.hp < e.maxHp * 0.50);
-      const rageSpd = (bossEnraged ? 4.0 : 1.0) * (bloodlustOn ? 1.25 : 1.0) * (e.bountyEnraged ? 1.25 : 1.0) * (state.eventBuffs && state.eventBuffs.mistTimer > 0 ? 1.15 : 1.0);
+      const rageSpd = (bossEnraged ? 4.5 : 1.0) * (bloodlustOn ? 1.25 : 1.0) * (e.bountyEnraged ? 1.25 : 1.0) * (state.eventBuffs && state.eventBuffs.mistTimer > 0 ? 1.15 : 1.0);
       let moveSpd = e.spd * effSm * rangedHold * rageSpd;
       if (bossEnraged) {
         const pSpdNow = p.lastEffSpd || p.speed || 200;
-        // 狂暴必追保底：常態至少玩家移速 1.15 倍，被減速仍保有 1.05 倍（冰凍 0.90 倍／暈眩 0.72 倍），徹底杜絕純風箏耗死首領
-        const floorMult = e.stunTimer > 0 ? 0.72 : e.freezeTimer > 0 ? 0.90 : e.slowTimer > 0 ? 1.05 : 1.15;
-        moveSpd = Math.max(moveSpd, pSpdNow * floorMult);
+        const pDashAvg = getPlayerDashAvgSpeed(p);
+        // 狂暴必追保底（完全免控）：計入玩家縮地衝刺後的實質均速 ×1.12（且至少步行 ×1.45），徹底杜絕風箏耗死
+        moveSpd = Math.max(moveSpd, pSpdNow * 1.45, pDashAvg * 1.12);
+        e.rageBlinkCd = Math.max(0, (e.rageBlinkCd || 0) - dt);
+        if (d > 360 && e.rageBlinkCd <= 0 && !state.stageCleared) {
+          e.rageBlinkCd = 4.0;
+          state.effects.push({ kind: 'pop', x: e.x, y: e.y, r: e.r * 1.8, color: '#ef4444', life: 0.30, maxLife: 0.30 });
+          const sideA = a + (Math.random() < 0.5 ? 1.25 : -1.25);
+          e.x = p.x + Math.cos(sideA) * 125; e.y = p.y + Math.sin(sideA) * 125;
+          state.effects.push({ kind: 'ring', x: e.x, y: e.y, r: 92, color: '#f43f5e', life: 0.32, maxLife: 0.32 });
+          state.zones.push({ kind: 'boss_telegraph', x: p.x, y: p.y, r: 74, dmg: Math.round(e.dmg * 1.10), life: 0.50, maxLife: 0.50, color: '#f43f5e', isMajor: true });
+          addFloatText(e.x, e.y - e.r - 20, '⚡ 狂暴閃襲！', '#fca5a5', 14, true);
+        }
       }
-      e.vx = Math.cos(a) * moveSpd; e.vy = Math.sin(a) * moveSpd;
+      const chaseA = Math.atan2(p.y - e.y, p.x - e.x);
+      e.vx = Math.cos(chaseA) * moveSpd; e.vy = Math.sin(chaseA) * moveSpd;
       e.x += (e.vx + e.kbVx) * dt; e.y += (e.vy + e.kbVy) * dt; e.kbVx *= Math.pow(0.02, dt); e.kbVy *= Math.pow(0.02, dt);
 
       // 魔劫／修羅 Boss & Mini-Boss 詞綴機關 (⚡雷霆 / 🔥業火 / 🌀吸靈; 🛡️堅壁與🩸嗜血於減傷/速生效)
-      if (e.affixes && e.affixes.length && sm > 0 && !state.stageCleared) {
+      if (e.affixes && e.affixes.length && effSm > 0 && !state.stageCleared) {
         const afTick = dt * ((e.isBoss && e.enraged) ? 2.0 : 1.0) * (bloodlustOn ? 1.25 : 1.0);
         if (e.affixes.includes('thunder')) {
           e.affixThunderCd = (e.affixThunderCd || 4.0) - afTick;
@@ -15768,12 +15790,25 @@
 
       if (e.isBoss) {
         const enrageThr = (state.difficulty === 'shura' || (state.isEndless && state.wave >= 45)) ? 0.50 : 0.25;
-        if (!e.enraged && e.hp <= e.maxHp * enrageThr) {
-          e.enraged = true;
-          e.dmg = Math.round(e.dmg * 2);
-          sfx.boom(); state.shake = Math.max(state.shake, 11);
-          const pctTxt = Math.round(enrageThr * 100);
-          showZoneToast(`🔥 首領狂暴！【${e.name}】攻速×2・跑速×4・傷害×2！`, `血量低於 ${pctTxt}% 進入狂暴霸體，跑速再加倍（保底追擊）且大幅抗控，無法純靠風箏耗死！`);
+        if (!e.enraged && !state.stageCleared) {
+          if (typeof e.enrageTimer === 'number') e.enrageTimer = Math.max(0, e.enrageTimer - dt);
+          if (!e.enrageWarned && typeof e.enrageTimer === 'number' && e.enrageTimer <= BOSS_ENRAGE_WARN_SEC && e.enrageTimer > 0) {
+            e.enrageWarned = true;
+            sfx.boom();
+            showZoneToast(`⏳ 狂暴倒數！【${e.name}】將於 ${Math.ceil(e.enrageTimer)} 秒後狂暴！`, '請在倒數結束前擊殺首領，否則將強制進入免控極速狂暴！');
+          }
+          const byHp = e.hp <= e.maxHp * enrageThr;
+          const byTime = typeof e.enrageTimer === 'number' && e.enrageTimer <= 0;
+          if (byHp || byTime) {
+            e.enraged = true;
+            e.stunTimer = 0; e.freezeTimer = 0; e.slowTimer = 0;
+            e.dmg = Math.round(e.dmg * 2);
+            e.rageBlinkCd = 1.5;
+            sfx.boom(); state.shake = Math.max(state.shake, 12);
+            const pctTxt = Math.round(enrageThr * 100);
+            const reason = byTime ? '戰鬥已逾 3 分鐘！強制進入狂暴霸體' : `血量低於 ${pctTxt}% 進入狂暴霸體`;
+            showZoneToast(`🔥 首領狂暴！【${e.name}】攻速×2・跑速×4.5・傷害×2！`, `${reason}，免疫控場並全速追擊（拉開距離將閃襲貼近）！`);
+          }
         }
         e.bossSkillTimer -= dt * (e.enraged ? 2.0 : 1.0) * (bloodlustOn ? 1.25 : 1.0);
         if (e.bossSkillTimer <= 0) {
@@ -22641,10 +22676,23 @@
             : ` [${tracked.affixes.map(id => MOJIE_AFFIX_MAP[id] ? `${MOJIE_AFFIX_MAP[id].icon}${MOJIE_AFFIX_MAP[id].name}` : id).join('·')}]`)
         : '';
       document.getElementById('bossName').textContent = boss
-        ? `${boss.enraged ? '🔥暴走・' : ''}${boss.isHuman ? '⚔️' : '👹'} ${boss.name}${afTag}`
+        ? `${boss.enraged ? '🔥狂暴・' : ''}${boss.isHuman ? '⚔️' : '👹'} ${boss.name}${afTag}`
         : `🩸 伏殺強敵・${nem.name}${afTag}`;
       document.getElementById('bossHpText').textContent = `${fmtHp(tracked.hp)} / ${fmtHp(tracked.maxHp)}`;
       document.getElementById('bossHpBar').style.width = `${Math.max(0,(tracked.hp/tracked.maxHp)*100)}%`;
+      const enTag = document.getElementById('bossEnrageTag');
+      if (enTag) {
+        const showWarn = !!(boss && !boss.enraged && typeof boss.enrageTimer === 'number' && boss.enrageTimer <= BOSS_ENRAGE_WARN_SEC && boss.enrageTimer > 0 && !state.stageCleared);
+        if (showWarn) {
+          const sec = Math.ceil(boss.enrageTimer);
+          enTag.classList.remove('hidden');
+          enTag.textContent = `⏳ 狂暴倒數：${sec} 秒`;
+          enTag.style.background = sec <= 10 ? 'rgba(185,28,28,0.96)' : 'rgba(127,29,29,0.90)';
+          enTag.style.color = sec <= 10 ? '#ffffff' : '#fef08a';
+        } else {
+          enTag.classList.add('hidden');
+        }
+      }
     } else bh.classList.add('hidden');
     document.getElementById('btnDashAction').style.opacity = pObj.dashCd <= 0 ? '1' : '0.5';
   }
