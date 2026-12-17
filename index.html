@@ -1300,6 +1300,7 @@
           </div>
           <div class="bar-track boss-bar-track h-3 w-full"><div id="bossHpBar" class="bar-boss h-full" style="width:100%"></div></div>
           <div id="bossEnrageTag" class="hidden mt-0.5 text-center font-mono text-[10px] sm:text-[11px] font-black rounded px-1.5 py-0.5" style="background:rgba(127,29,29,0.92);color:#fef08a;border:1px solid #ef4444;text-shadow:0 1px 2px rgba(0,0,0,0.9);">⏳ 狂暴倒數：30 秒</div>
+          <div id="bossSkillTag" class="hidden mt-0.5 text-center font-brush text-[10px] sm:text-[11px] font-black tracking-wide rounded px-1.5 py-0.5 leading-none border truncate" style="background:rgba(15,23,42,0.88);text-shadow:0 1px 2px rgba(0,0,0,0.95);transition:opacity 0.18s linear;"></div>
         </div>
         <div id="hudEventStrip" class="hidden mt-1 xian-hud px-2.5 py-0.5 text-[10.5px] sm:text-xs font-black text-[#fde047] border-[#eab308] flex items-center justify-center gap-1.5 max-w-[94vw] sm:max-w-[440px]"></div>
         <div id="postBossActionBar" class="hidden mt-1.5 xian-hud px-2.5 py-1.5 border-[#facc15] pointer-events-auto flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap max-w-[94vw]">
@@ -6321,7 +6322,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.26';
+  const CLIENT_BUILD = '1.0.27';
   const MAX_CHAR_SLOTS = 4;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆'];
   const DEFAULT_CHAR_NAMES_MALE = ['韓立', '厲飛雨', '曲魂', '張鐵', '向之禮', '青易居士', '齊雲霄', '玄骨', '凌嘯風', '陳巧天'];
@@ -6491,6 +6492,11 @@
   let selectedSlotIdx = 0;
   let charRoster = { version: 1, resetEpoch: SAVE_EPOCH, activeSlot: 0, slots: [null, null, null, null] };
   let fbSlotsRuleDenied = false;
+  let fbLbMultiRuleDenied = false;
+  function getLbDocId(uid, slotIdx) {
+    const i = Math.max(0, Math.min(MAX_CHAR_SLOTS - 1, Math.round(Number(slotIdx) || 0)));
+    return `${uid || '__local_self__'}__slot_${i}`;
+  }
   let runtimeReady = false;
   let rosterMutatedByUser = false;
   let charPendingAction = null; // { mode: 'create' | 'delete', slotIdx: number, gender?: 'male'|'female', previewSect?: string|null }
@@ -7080,8 +7086,13 @@
       const prevSd = saveData;
       try { saveData = sd; cp = computeCombatPower(ch); } catch (_) {} finally { saveData = prevSd; }
     }
+    const createdTs = Number(sd.createdAt) || (prevMeta && Number(prevMeta.createdAt)) || Number(sd.lastSavedAt) || Date.now();
+    const charId = (prevMeta && typeof prevMeta.charId === 'string' && prevMeta.charId)
+      ? prevMeta.charId
+      : `c_${createdTs}_${slotIdx}`;
     return {
       slot: slotIdx,
+      charId,
       name: sanitizeCharName(ch.name) || (prevMeta && sanitizeCharName(prevMeta.name)) || getCharDisplayName(ch, slotIdx),
       gender: normalizeGender(ch.gender),
       appearance: normalizeAppearance(ch.appearance, ch.gender),
@@ -7102,7 +7113,7 @@
       codexCores: cdx.coreCnt || 0,
       codexTotal: cdx.totalUnlocked || 0,
       stones: Number(sd.stones) || 0,
-      createdAt: Number(sd.createdAt) || (prevMeta && Number(prevMeta.createdAt)) || Number(sd.lastSavedAt) || Date.now(),
+      createdAt: createdTs,
       lastSavedAt: Number(sd.lastSavedAt) || Date.now(),
     };
   }
@@ -7113,8 +7124,10 @@
     for (let i = 0; i < MAX_CHAR_SLOTS; i++) {
       const m = arr[i];
       if (!m || typeof m !== 'object') { out.slots[i] = null; continue; }
+      const mCreated = Number(m.createdAt) || Number(m.lastSavedAt) || Date.now();
       out.slots[i] = {
         slot: i,
+        charId: (typeof m.charId === 'string' && m.charId) ? m.charId : `c_${mCreated}_${i}`,
         name: sanitizeCharName(m.name) || getCharDisplayName({ name: '' }, i),
         gender: normalizeGender(m.gender),
         appearance: normalizeAppearance(m.appearance, m.gender),
@@ -7579,29 +7592,75 @@
       // Full overwrite (no merge) so stale pre-1.0 fields can never co-exist with 1.0+ saves!
       await fbDb.collection('players').doc(fbUser.uid).set(payload);
       fbCloudDocConfirmed = true;
-      // Public Leaderboard summary doc (best across all 4 slots so rolling a Lv.1 alt never overwrites your main!)
-      try {
-        await fbDb.collection('leaderboard').doc(fbUser.uid).set({
-          uid: fbUser.uid,
-          displayName: fbUser.displayName || 'Google 道友',
-          charName: best.name || '',
-          level: best.level,
-          paragon: best.paragon,
-          realmTier: best.realmTier,
-          sectId: best.sectId,
-          unlockedStage: best.unlockedStage,
-          mojieCleared: best.mojieCleared,
-          shuraCleared: best.shuraCleared,
-          bestEndlessWave: best.bestEndlessWave,
-          combatPower: best.combatPower,
-          codexTreasures: best.codexTreasures,
-          codexPets: best.codexPets,
-          codexCores: best.codexCores,
-          codexTotal: best.codexTotal,
-          resetEpoch: SAVE_EPOCH,
-          updatedAt: srvTs,
-        }, { merge: true });
-      } catch (_) {}
+      // Public Leaderboard: per-character doc (`${uid}__slot_${0..3}`) so each created character ranks independently!
+      const acctName = fbUser.displayName || 'Google 道友';
+      const buildLbDoc = (meta, slotI) => ({
+        uid: fbUser.uid,
+        slot: slotI,
+        charId: meta.charId || `c_${meta.createdAt || Date.now()}_${slotI}`,
+        displayName: acctName,
+        charName: meta.name || getCharDisplayName({ name: '' }, slotI),
+        level: Number(meta.level) || 1,
+        paragon: Number(meta.paragon) || 0,
+        realmTier: Number(meta.realmTier) || 0,
+        sectId: meta.sectId || null,
+        unlockedStage: Number(meta.unlockedStage) || 1,
+        mojieCleared: Number(meta.mojieCleared) || 0,
+        shuraCleared: Number(meta.shuraCleared) || 0,
+        bestEndlessWave: Math.max(0, Math.min(ENDLESS_MAX_FLOOR, Number(meta.bestEndlessWave) || 0)),
+        combatPower: Number(meta.combatPower) || 100,
+        codexTreasures: Number(meta.codexTreasures) || 0,
+        codexPets: Number(meta.codexPets) || 0,
+        codexCores: Number(meta.codexCores) || 0,
+        codexTotal: Number(meta.codexTotal) || 0,
+        resetEpoch: SAVE_EPOCH,
+        updatedAt: srvTs,
+      });
+      let wroteAnySlotLb = false;
+      if (!fbLbMultiRuleDenied) {
+        const occSlots = [];
+        for (let si = 0; si < MAX_CHAR_SLOTS; si++) if (charRoster.slots[si]) occSlots.push(si);
+        for (const si of occSlots) {
+          try {
+            await fbDb.collection('leaderboard').doc(getLbDocId(fbUser.uid, si)).set(buildLbDoc(charRoster.slots[si], si));
+            wroteAnySlotLb = true;
+          } catch (lbErr) {
+            if (lbErr && lbErr.code === 'permission-denied') { fbLbMultiRuleDenied = true; break; }
+          }
+        }
+        // Clean up legacy single-account leaderboard doc once per-slot write succeeds (or when all slots are gone)
+        if (!fbLbMultiRuleDenied && (wroteAnySlotLb || occSlots.length === 0)) {
+          try { await fbDb.collection('leaderboard').doc(fbUser.uid).delete(); } catch (_) {}
+        }
+      }
+      if (fbLbMultiRuleDenied) {
+        try {
+          if (getOccupiedSlotCount() > 0) {
+            await fbDb.collection('leaderboard').doc(fbUser.uid).set({
+              uid: fbUser.uid,
+              displayName: acctName,
+              charName: best.name || '',
+              level: best.level,
+              paragon: best.paragon,
+              realmTier: best.realmTier,
+              sectId: best.sectId,
+              unlockedStage: best.unlockedStage,
+              mojieCleared: best.mojieCleared,
+              shuraCleared: best.shuraCleared,
+              bestEndlessWave: best.bestEndlessWave,
+              combatPower: best.combatPower,
+              codexTreasures: best.codexTreasures,
+              codexPets: best.codexPets,
+              codexCores: best.codexCores,
+              codexTotal: best.codexTotal,
+              resetEpoch: SAVE_EPOCH,
+              updatedAt: srvTs,
+            });
+          } else {
+            await fbDb.collection('leaderboard').doc(fbUser.uid).delete();
+          }
+        } catch (_) {}
+      }
       fbLastCloudAt = Date.now();
       fbSyncState = 'synced'; fbSyncError = '';
       updateAccountSyncUI();
@@ -7630,6 +7689,16 @@
       } catch (e) {
         if (e && e.code === 'permission-denied') fbSlotsRuleDenied = true;
       }
+    }
+    if (!fbLbMultiRuleDenied) {
+      try {
+        await fbDb.collection('leaderboard').doc(getLbDocId(fbUser.uid, slotIdx)).delete();
+      } catch (e) {
+        if (e && e.code === 'permission-denied') fbLbMultiRuleDenied = true;
+      }
+    }
+    if (getOccupiedSlotCount() === 0) {
+      try { await fbDb.collection('leaderboard').doc(fbUser.uid).delete(); } catch (_) {}
     }
     await fbPushCloudSave();
   }
@@ -7687,6 +7756,7 @@
     fbUser = user;
     rosterMutatedByUser = true;
     fbSlotsRuleDenied = false;
+    fbLbMultiRuleDenied = false;
     fbSyncState = 'syncing'; updateAccountSyncUI();
     setAuthGateStatus(`☁️ 已登入 ${user.displayName || user.email || 'Google 帳號'}，正在讀取雲端仙籍...`, 'info');
     try {
@@ -7924,7 +7994,7 @@
       }
     }
     try { if (fbAuth) await fbAuth.signOut(); } catch (_) {}
-    fbUser = null; fbSyncState = 'local'; fbLastCloudAt = 0; fbDirty = false; fbSlotsRuleDenied = false;
+    fbUser = null; fbSyncState = 'local'; fbLastCloudAt = 0; fbDirty = false; fbSlotsRuleDenied = false; fbLbMultiRuleDenied = false;
     closeAllModals();
     scene = 'title'; state = null; activeModal = saveLockedByRemoteEpoch ? 'forceReload' : null;
     ['hudLayer','endOverlay','levelUpOverlay','breakthroughOverlay','charSelectOverlay','charActionOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
@@ -15259,6 +15329,56 @@
   // =========================================================================
   // 13. SPAWNING, LEVELING, BREAKTHROUGHS (10 / 30 / 60 / 100) & SKILL CARDS
   // =========================================================================
+  // 《凡人修仙傳》全 35 位首領專屬劇情技能組（主線 20＋破境試煉 6＋虛天殿 9）
+  // patterns: [patternId(0..9), 招式名稱, icon, isUlt(大招才顯示於首領血條下方精簡標籤)]
+  // 0:扇形齊射+預警 1:環形+狙擊 2:突襲斬 3:四象陣 4:橫掃扇斬 5:交叉光束 6:中空震盪環 7:迴旋寶輪 8:毒霧/冰火領域 9:追蹤鎖魂彈
+  const BOSS_SKILL_KITS = {
+    // --- 主線 20 關（普通／魔劫／修羅／鎮魔塔共用）---
+    '野狼幫幫主・賈天龍':   { col:'#dc2626', style:'dart',    elem:'flame', patterns:[[2,'狂狼奔襲','🪓',false],[0,'淬毒飛鏢','🗡️',false],[4,'斷嶽開山刀','⚔️',true],[1,'亂刃飛舞','💢',false],[6,'霸刀震地','💥',true]] },
+    '墨居仁・奪舍傀儡':     { col:'#14b8a6', style:'skull',   elem:'venom', patterns:[[0,'眨眼劍氣','🗡️',false],[8,'屍狼毒瘴','☠️',true],[2,'鐵傀鎖喉','⛓️',false],[9,'七鬼噬魂・奪舍','👻',true],[3,'玄陰困陣','🕯️',false]] },
+    '黑煞墨蛟':             { col:'#22c55e', style:'orb',     elem:'venom', patterns:[[0,'墨蛟毒彈','🟢',false],[2,'蛟龍擺尾','🐉',false],[8,'碧磷毒霧','☠️',true],[4,'裂空蛟爪','⚔️',true],[5,'寒潭毒息','🌊',true]] },
+    '赤目妖狼王':           { col:'#f87171', style:'dart',    elem:'flame', patterns:[[2,'嗜血飛撲','🐺',false],[0,'赤目火球','🔥',false],[4,'裂爪狂撕','🩸',true],[6,'嘯月震波','🌕',true],[1,'烈焰散射','🔥',false]] },
+    '血玉蜘蛛王':           { col:'#ef4444', style:'orb',     elem:'venom', patterns:[[0,'血玉毒針','🕷️',false],[8,'腐骨蛛瘴','☠️',true],[3,'血絲天羅網','🕸️',true],[2,'蛛王突刺','💢',false],[1,'萬絲齊發','🔴',false]] },
+    '天闕堡・封岳':         { col:'#f97316', style:'sword',   elem:'flame', patterns:[[0,'烈火符雨','🔥',false],[2,'天闕裂空斬','⚔️',true],[4,'狂刃橫掃','🪓',true],[6,'玄鐵盾震','🛡️',true],[1,'金刃連射','✨',false]] },
+    '黑煞教主・血魔化身':   { col:'#b91c1c', style:'flame',   elem:'flame', patterns:[[0,'血煞妖焰','🩸',false],[8,'血海魔潭','☠️',true],[2,'血魔爪襲','👹',false],[6,'血凝五行陣','🔴',true],[4,'煞妖滅世斬','⚔️',true]] },
+    '王蟬・血靈少主':       { col:'#e11d48', style:'skull',   elem:'flame', patterns:[[9,'血靈噬魂','🩸',true],[2,'血影鬼遁','💨',false],[0,'血煞魔箭','🏹',false],[3,'鬼靈鎖魂陣','⛓️',true],[5,'血靈大法・貫日','⚡',true]] },
+    '紫電毒蟒皇':           { col:'#a855f7', style:'bolt',    elem:'venom', patterns:[[0,'紫電毒牙','⚡',false],[8,'妖瘴雷池','☠️',true],[5,'九霄紫電槍','🌩️',true],[2,'電蟒神尾','🐍',false],[1,'雷弧亂閃','⚡',false]] },
+    '金背妖螂皇':           { col:'#facc15', style:'sword',   elem:'flame', patterns:[[2,'殘影閃殺','⚡',false],[4,'金背雙鐮斬','⚔️',true],[7,'螳臂旋風刃','🌙',true],[0,'金芒刃雨','✨',false],[5,'碎星金光','💫',true]] },
+    '烏醜・極陰魔徒':       { col:'#8b5cf6', style:'skull',   elem:'venom', patterns:[[9,'萬魂鬼影','👻',true],[8,'玄陰煞霧','☠️',true],[0,'銀屍毒爪','🟣',false],[3,'極陰迷魂陣','🌀',true],[1,'鬼頭幡嘯','🏴',false]] },
+    '血玉魔蛛后':           { col:'#38bdf8', style:'orb',     elem:'frost', patterns:[[8,'極寒蛛霧','❄️',true],[0,'冰血毒絲','🕷️',false],[3,'冰火困天網','🕸️',true],[6,'玄冰爆裂環','💎',true],[9,'嗜血母蛛','🩸',true]] },
+    '極陰祖師・玄骨魔影':   { col:'#6366f1', style:'skull',   elem:'flame', patterns:[[8,'天都屍火','🔥',true],[9,'玄骨陰魂','👻',true],[4,'玄陰魔爪','☠️',true],[5,'陰陽煞光','⚡',true],[3,'九幽煉屍陣','🕯️',true]] },
+    '慕蘭神師・法相':       { col:'#14b8a6', style:'bolt',    elem:'flame', patterns:[[0,'五色靈光','✨',false],[3,'慕蘭法士陣','⭕',true],[6,'鎮魂古鐘','🔔',true],[5,'梵聖聖光','🌟',true],[1,'靈羽齊飛','🪶',false]] },
+    '靈燭古魔將':           { col:'#ea580c', style:'flame',   elem:'flame', patterns:[[0,'靈燭魔彈','🔥',false],[8,'焚天魔焰','🌋',true],[2,'古魔重踏','👹',false],[6,'赤焰震盪環','💥',true],[4,'魔斧裂空','🪓',true]] },
+    '古魔・血焰魔尊':       { col:'#f97316', style:'flame',   elem:'flame', patterns:[[8,'血焰火海','🔥',true],[1,'魔界聖火環','🌋',false],[5,'血焰焚天柱','⚡',true],[6,'滅世血焰環','💥',true],[7,'炎魔戰輪','🌙',true]] },
+    '銀翅夜叉王':           { col:'#c084fc', style:'bolt',    elem:'frost', patterns:[[2,'銀翅雷遁','⚡',false],[7,'夜叉天刃輪','🌙',true],[5,'黑風陰雷','🌩️',true],[4,'銀翼裂空斬','⚔️',true],[0,'陰風雷羽','🪶',false]] },
+    '六極魔聖・溫天仁':     { col:'#e11d48', style:'sword',   elem:'flame', patterns:[[9,'六極魔影','👹',true],[4,'六極真魔斬','⚔️',true],[5,'逆星滅魂光','⚡',true],[7,'紫羅魔刃','🌙',true],[3,'六極絕殺陣','🔺',true]] },
+    '呼老魔・天煞魔軀':     { col:'#dc2626', style:'chakram', elem:'flame', patterns:[[4,'三頭六臂斬','⚔️',true],[7,'古魔寶輪','🌙',true],[8,'煞血魔域','🩸',true],[6,'天煞震嶽環','💥',true],[5,'紫羅極火','🔥',true]] },
+    '真魔始祖・涅槃':       { col:'#f59e0b', style:'chakram', elem:'flame', patterns:[[5,'始祖滅界光','🌟',true],[7,'太古涅槃輪','🌙',true],[8,'涅槃真魔焰','🔥',true],[6,'萬魔歸宗環','👑',true],[9,'真魔蝕魂','☠️',true],[3,'血天終末陣','⚡',true]] },
+    // --- 破境試煉 6 大首領 ---
+    '寒潭千年墨蛟祖':       { col:'#0ea5e9', style:'bolt',    elem:'frost', patterns:[[8,'寒潭玄冰域','❄️',true],[5,'極冰蛟龍息','🌊',true],[2,'冰蛟怒衝','🐉',false],[4,'玄冰裂尾斬','⚔️',true],[1,'冰晶暴雨','💎',false]] },
+    '六級妖尊・裂風青鵬皇': { col:'#818cf8', style:'bolt',    elem:'frost', patterns:[[2,'萬里風遁','💨',false],[7,'青鵬裂風刃','🌙',true],[0,'九天青羽雨','🪶',false],[6,'罡風颶浪環','🌀',true],[5,'破空風雷槍','⚡',true]] },
+    '虛天殿・蠻胡子血魔投影':{ col:'#e11d48', style:'flame',  elem:'flame', patterns:[[4,'托天魔功・巨拳','👊',true],[6,'蠻荒血震','💥',true],[2,'霸體衝撞','👹',false],[5,'托天裂空印','⚡',true],[3,'五煞托天陣','🔴',true]] },
+    '古魔分魂・血焰六臂魔尊':{ col:'#f97316', style:'flame',  elem:'flame', patterns:[[4,'六臂裂空斬','⚔️',true],[8,'魔火焚壇','🌋',true],[7,'血焰魔輪','🌙',true],[6,'血海滅世環','💥',true],[5,'古魔破界柱','🔥',true]] },
+    '慕蘭大上師・聖禽法相': { col:'#a855f7', style:'bolt',    elem:'flame', patterns:[[5,'聖禽降世光','🌟',true],[3,'草原鎮天陣','⭕',true],[7,'焚天靈羽輪','🪶',true],[6,'聖火法相鐘','🔔',true],[9,'大上師神念','✨',true]] },
+    '上古魔祖・元剎聖祖分身':{ col:'#eab308', style:'chakram',elem:'flame', patterns:[[9,'萬魔噬天','☠️',true],[4,'聖祖分身斬','⚔️',true],[5,'封天絕地光','🌟',true],[7,'天魔降臨輪','🌙',true],[8,'玄陰魔火海','🔥',true],[6,'元剎滅道環','👑',true]] },
+    // --- 虛天殿 9 層首領 ---
+    '虛天靈霧古獸':         { col:'#5eead4', style:'orb',     elem:'frost', patterns:[[8,'靈霧迷瘴','🌫️',true],[0,'古獸靈彈','💠',false],[2,'霧影撲擊','🐾',false],[6,'靈霧震波','🌀',true]] },
+    '冰火雙煞魔將':         { col:'#38bdf8', style:'flame',   elem:'frost', patterns:[[8,'冰火交融域','❄️',true],[0,'雙煞靈珠','🔥',false],[5,'寒焰交叉光','⚡',true],[4,'雙煞橫掃','⚔️',true]] },
+    '玄骨殘魂妖王':         { col:'#a855f7', style:'skull',   elem:'flame', patterns:[[9,'玄骨奪魂','👻',true],[8,'修羅聖火','🔥',true],[3,'枯骨鎮邪陣','💀',true],[5,'殘魂冥光','⚡',true]] },
+    '上古金剛魔傀':         { col:'#f59e0b', style:'dart',    elem:'flame', patterns:[[2,'金剛鐵衝','🤖',false],[6,'震地金剛波','💥',true],[4,'傀儡巨臂斬','⚔️',true],[3,'八卦傀儡陣','⭕',true]] },
+    '血玉蜘蛛古魔':         { col:'#f43f5e', style:'orb',     elem:'venom', patterns:[[8,'古魔蛛毒海','☠️',true],[3,'血玉絕天網','🕸️',true],[0,'萬毒蛛刺','🕷️',false],[6,'毒煞爆裂環','💥',true]] },
+    '天都屍王魔尊':         { col:'#6366f1', style:'skull',   elem:'flame', patterns:[[8,'天都魔屍火','🔥',true],[9,'百鬼夜行','👻',true],[4,'屍王裂魂爪','☠️',true],[6,'極陰鎮屍環','💥',true]] },
+    '乾藍冰焰古魔':         { col:'#38bdf8', style:'flame',   elem:'frost', patterns:[[8,'乾藍冰焰域','❄️',true],[5,'極寒藍焰槍','⚡',true],[7,'冰晶寒焰輪','🌙',true],[6,'冰封千里環','💎',true],[9,'藍焰追蹤魂','🔥',true]] },
+    '蠻胡托天魔影':         { col:'#fb7185', style:'flame',   elem:'flame', patterns:[[4,'托天魔拳','👊',true],[6,'撼世托天震','💥',true],[2,'魔影蠻衝','👹',false],[5,'托天破罡柱','⚡',true],[7,'赤金魔環','🌙',true]] },
+    '虛天古魔・鼎靈':       { col:'#2dd4bf', style:'chakram', elem:'frost', patterns:[[6,'虛天鎮鼎環','🏛️',true],[5,'乾藍滅世光','🌟',true],[8,'鼎中乾藍海','❄️',true],[7,'虛天太古輪','🌙',true],[9,'古魔鼎靈念','👑',true],[3,'九層奪鼎陣','⚡',true]] },
+  };
+  const DEFAULT_BOSS_SKILL_KIT = {
+    col:'#f43f5e', style:'orb', elem:'flame',
+    patterns:[[0,'靈煞齊射','🔥',false],[1,'魔環連發','💥',false],[2,'破空突襲斬','⚔️',false],[3,'四象十字陣','⭕',true],[4,'滅世橫掃','⚔️',true],[5,'天罰雷射','⚡',true],[6,'乾坤震盪環','🌀',true],[7,'迴旋裂星潮','🌙',true]],
+  };
+  function getBossSkillKit(e) {
+    return (e && e.name && BOSS_SKILL_KITS[e.name]) ? BOSS_SKILL_KITS[e.name] : DEFAULT_BOSS_SKILL_KIT;
+  }
   const BOSS_ENRAGE_TIME = 180;     // 首領登場後 3 分鐘（180 秒）進入第一階段暴走
   const BOSS_ENRAGE_WARN_SEC = 30;  // 每個暴走階段前 30 秒顯示警告與倒數
   // 首領三階段分階暴走（依《凡人修仙傳》修仙意象命名：3分 30% / 4分 70% / 5分 100%）
@@ -15359,23 +15479,26 @@
     const maxW = state ? (state.maxWaves || WAVES_PER_STAGE) : WAVES_PER_STAGE;
     const isTr = !!(state && state.isTrial && state.trial);
     const trDef = isTr ? state.trial : null;
-    // Intra-stage wave ramp (20 waves normal; 10 waves pinnacle trials; Endless 50F compressed 4-tier climb!)
+    // Intra-stage wave ramp:
+    // - Main 20-wave stages (Normal/Mojie/Shura): 3-tier ramp W1–5 (50%) -> W6–10 (75%) -> W11–20 (100%), anchored to existing W11–20 avg (1.60 HP / 1.20 DMG) so early run-Lv.1 feels smoother without softening endgame!
+    // - 10-wave trials, Endless 50F, and Xutian Boss Rush preserve their dedicated curves.
     const waveProg = Math.min(1, Math.max(0, (w - 1) / Math.max(1, maxW - 1)));
     const endSubW = w <= 15 ? ((w - 1) % 2) : 2;
+    const mainWaveTier = w <= 5 ? 0.50 : w <= 10 ? 0.75 : 1.00;
     const waveMult = isXt
       ? 1.15
       : isEnd
         ? (1.00 + endSubW * 0.14)
         : isTr
           ? (0.95 + waveProg * 0.75)
-          : (0.78 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.056 + Math.max(0, w - WAVES_PER_STAGE) * 0.11);
+          : (1.60 * mainWaveTier + Math.max(0, w - WAVES_PER_STAGE) * 0.11);
     const dmgWaveMult = isXt
       ? 1.05
       : isEnd
         ? (1.00 + endSubW * 0.05)
         : isTr
           ? (1.00 + waveProg * 0.28)
-          : (0.92 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.020 + Math.max(0, w - WAVES_PER_STAGE) * 0.05);
+          : (1.20 * mainWaveTier + Math.max(0, w - WAVES_PER_STAGE) * 0.05);
     const endlessBossMult = (!isEnd && !isXt && w > maxW) ? (1 + (w - maxW) * 0.14) : 1;
     // Calibrated 20-stage x 20-wave difficulty curve + 6 Pinnacle Trial Dungeons:
     // Eliminates post-築基 one-shots by matching realm step-ups (Lv.30 / Lv.60 / Lv.100) to player multi-layer power spikes!
@@ -17340,6 +17463,10 @@
     if (!state || activeModal) return;
     const p = state.player; state.time += dt;
     if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 28);
+    if (state.bossCastBanner) {
+      state.bossCastBanner.timer -= dt;
+      if (state.bossCastBanner.timer <= 0) state.bossCastBanner = null;
+    }
     if (p.invuln > 0) p.invuln -= dt; if (p.hitFlash > 0) p.hitFlash -= dt;
     if (p.dashCd > 0) p.dashCd = Math.max(0, p.dashCd - dt);
     if (p.autoThinkCd > 0) p.autoThinkCd = Math.max(0, p.autoThinkCd - dt);
@@ -18486,103 +18613,133 @@
         if (e.bossSkillTimer <= 0) {
           const baseCd = Math.max(1.90, 2.85 - state.stage.id * 0.055);
           e.bossSkillTimer = baseCd;
-          // 依關卡進度解鎖 5 → 6 → 8 招首領招式池，隨機不連出同一招避免單調！
+          const kit = getBossSkillKit(e);
           const isNormalStory = !state.isEndless && !state.isXutian && !state.isTrial && (state.difficulty || 'normal') === 'normal';
-          const poolSize = isNormalStory ? (state.stage.id <= 3 ? 5 : state.stage.id <= 6 ? 6 : 8) : 8;
-          const prevPat = typeof e.bossPattern === 'number' ? e.bossPattern : -1;
-          let nextPat = Math.floor(Math.random() * poolSize);
-          if (poolSize > 1 && nextPat === prevPat) nextPat = (nextPat + 1) % poolSize;
-          e.bossPattern = nextPat;
+          const kitPool = (isNormalStory && state.stage.id <= 3) ? kit.patterns.slice(0, Math.min(4, kit.patterns.length)) : kit.patterns;
+          const prevIdx = typeof e.bossKitIdx === 'number' ? e.bossKitIdx : -1;
+          let nextIdx = Math.floor(Math.random() * kitPool.length);
+          if (kitPool.length > 1 && nextIdx === prevIdx) nextIdx = (nextIdx + 1) % kitPool.length;
+          e.bossKitIdx = nextIdx;
+          const [patId, skName, skIcon, isUlt] = kitPool[nextIdx];
+          e.bossPattern = patId;
+          const kCol = kit.col || e.color || '#f43f5e';
+          const kStyle = kit.style || 'orb';
+          if (isUlt) {
+            state.bossCastBanner = { text: `${skIcon} 【${skName}】`, color: kCol, timer: 1.5, maxTimer: 1.5 };
+            e.castGlow = 0.65;
+            e.castGlowCol = kCol;
+          }
           const bossProjCap = heavyRage ? 84 : 62;
-          if (e.bossPattern === 0) {
-            // Pattern 0: Aimed fan barrage (5/7 bolts) + 2 (enraged 3) crisp warning zones
+          if (patId === 0) {
+            // Pattern 0: Aimed fan barrage (5/7) + 2 (enraged 3) warning zones
             const half = heavyRage ? 3 : 2;
             if (state.enemyProjs.length < bossProjCap) {
               for (let k = -half; k <= half; k++) {
                 const pa = a + k * 0.20;
-                state.enemyProjs.push({ style:'orb', x: e.x, y: e.y, vx: Math.cos(pa) * 250, vy: Math.sin(pa) * 250, r: 8.5, dmg: e.dmg, color: e.color, life: 3.0, isMajor: true });
+                state.enemyProjs.push({ style: kStyle, x: e.x, y: e.y, vx: Math.cos(pa) * 250, vy: Math.sin(pa) * 250, r: 8.5, dmg: e.dmg, color: kCol, life: 3.0, isMajor: true });
               }
             }
             const zCnt = heavyRage ? 3 : 2;
             for (let k = 0; k < zCnt; k++) {
               const ox = k === 0 ? 0 : (Math.random() - 0.5) * 210, oy = k === 0 ? 0 : (Math.random() - 0.5) * 210;
-              state.zones.push({ kind: 'boss_telegraph', x: p.x + ox, y: p.y + oy, r: 78, dmg: Math.round(e.dmg * 1.65), life: 1.0, maxLife: 1.0 });
+              state.zones.push({ kind: 'boss_telegraph', x: p.x + ox, y: p.y + oy, r: 78, dmg: Math.round(e.dmg * 1.65), life: 1.0, maxLife: 1.0, color: kCol });
             }
-          } else if (e.bossPattern === 1) {
-            // Pattern 1: Compact radial ring (10/14) + 2 golden snipe lances
+          } else if (patId === 1) {
+            // Pattern 1: Compact radial ring (10/14) + 2 golden snipe bolts
             if (state.enemyProjs.length < bossProjCap) {
               const ringCnt = heavyRage ? 14 : 10;
               const rotOff = state.time * 0.7;
               for (let k = 0; k < ringCnt; k++) {
                 const pa = rotOff + (k / ringCnt) * Math.PI * 2;
-                state.enemyProjs.push({ style:'flame', x: e.x, y: e.y, vx: Math.cos(pa) * 210, vy: Math.sin(pa) * 210, r: 7.8, dmg: Math.round(e.dmg * 0.90), color: e.color, life: 3.0, isMajor: true });
+                state.enemyProjs.push({ style: kStyle === 'skull' ? 'skull' : 'flame', x: e.x, y: e.y, vx: Math.cos(pa) * 210, vy: Math.sin(pa) * 210, r: 7.8, dmg: Math.round(e.dmg * 0.90), color: kCol, life: 3.0, isMajor: true });
               }
               for (let k = -1; k <= 1; k += 2) {
                 const pa = a + k * 0.09;
-                state.enemyProjs.push({ style:'bolt', x: e.x, y: e.y, vx: Math.cos(pa) * 310, vy: Math.sin(pa) * 310, r: 7.8, dmg: Math.round(e.dmg * 1.15), color: '#fde047', life: 2.5, isMajor: true });
+                state.enemyProjs.push({ style: 'bolt', x: e.x, y: e.y, vx: Math.cos(pa) * 310, vy: Math.sin(pa) * 310, r: 7.8, dmg: Math.round(e.dmg * 1.15), color: '#fde047', life: 2.5, isMajor: true });
               }
             }
-          } else if (e.bossPattern === 2) {
-            // Pattern 2: Telegraphed Boss Dash-Slash (破空突襲斬)
+          } else if (patId === 2) {
+            // Pattern 2: Telegraphed Boss Dash-Slash
             e.windupTimer = heavyRage ? 0.45 : curRageCfg ? 0.58 : 0.68;
             e.dashAng = a;
             e.dashDist = Math.min(310, Math.max(150, d + 45));
-          } else if (e.bossPattern === 3) {
-            // Pattern 3: Four/Five-Direction Cross Formation (四象十字陣)
+          } else if (patId === 3) {
+            // Pattern 3: Four/Five-Direction Cross Formation
             const baseRot = (Math.floor(state.time) % 2 === 0) ? 0 : Math.PI / 4;
             for (let k = 0; k < 4; k++) {
               const ca = baseRot + (k * Math.PI) / 2;
-              state.zones.push({ kind: 'boss_telegraph', x: p.x + Math.cos(ca) * 92, y: p.y + Math.sin(ca) * 92, r: 56, dmg: Math.round(e.dmg * 1.65), life: 1.05, maxLife: 1.05 });
+              state.zones.push({ kind: 'boss_telegraph', x: p.x + Math.cos(ca) * 92, y: p.y + Math.sin(ca) * 92, r: 56, dmg: Math.round(e.dmg * 1.65), life: 1.05, maxLife: 1.05, color: kCol });
             }
             if (heavyRage) {
-              state.zones.push({ kind: 'boss_telegraph', x: p.x, y: p.y, r: 62, dmg: Math.round(e.dmg * 1.70), life: 0.90, maxLife: 0.90 });
+              state.zones.push({ kind: 'boss_telegraph', x: p.x, y: p.y, r: 62, dmg: Math.round(e.dmg * 1.70), life: 0.90, maxLife: 0.90, color: kCol });
             }
-          } else if (e.bossPattern === 4) {
-            // Pattern 4: 滅世橫掃扇斬 (125° 巨幅扇形預警斬擊 + 狂暴追加兩側分裂裂星彈)
+          } else if (patId === 4) {
+            // Pattern 4: Giant 125° Sweeping Cone Slash (+ heavyRage split orbs)
             const dur = heavyRage ? 0.68 : 0.90;
-            state.zones.push({ kind: 'boss_cone', x: e.x, y: e.y, ang: a, spread: 2.18, r: 255, dmg: Math.round(e.dmg * 1.75), life: dur, maxLife: dur, color: e.color || '#ef4444', isMajor: true });
-            addFloatText(e.x, e.y - e.r - 22, '⚔️ 滅世橫掃！', '#fca5a5', 13, true);
+            state.zones.push({ kind: 'boss_cone', x: e.x, y: e.y, ang: a, spread: 2.18, r: 255, dmg: Math.round(e.dmg * 1.75), life: dur, maxLife: dur, color: kCol, isMajor: true });
             if (heavyRage && state.enemyProjs.length < bossProjCap) {
               for (const off of [-0.55, 0.55]) {
                 const pa = a + off;
-                state.enemyProjs.push({ style:'orb', x: e.x, y: e.y, vx: Math.cos(pa) * 205, vy: Math.sin(pa) * 205, r: 10, dmg: Math.round(e.dmg * 1.15), color: '#fde047', life: 1.15, maxLife: 1.15, splitCnt: 4, splitColor: e.color || '#f43f5e', isMajor: true });
+                state.enemyProjs.push({ style: 'orb', x: e.x, y: e.y, vx: Math.cos(pa) * 205, vy: Math.sin(pa) * 205, r: 10, dmg: Math.round(e.dmg * 1.15), color: '#fde047', life: 1.15, maxLife: 1.15, splitCnt: 4, splitColor: kCol, isMajor: true });
               }
             }
-          } else if (e.bossPattern === 5) {
-            // Pattern 5: 天罰交叉雷射 (2~3 道長距直線預警光束)
+          } else if (patId === 5) {
+            // Pattern 5: Twin/Triple Piercing Beams
             const dur = heavyRage ? 0.72 : 0.95;
             const offs = heavyRage ? [-0.36, 0, 0.36] : [-0.24, 0.24];
             for (const off of offs) {
-              state.zones.push({ kind: 'boss_beam', x: e.x, y: e.y, ang: a + off, len: 520, r: 520, halfW: 20, dmg: Math.round(e.dmg * 1.80), life: dur, maxLife: dur, color: '#f43f5e', isMajor: true });
+              state.zones.push({ kind: 'boss_beam', x: e.x, y: e.y, ang: a + off, len: 520, r: 520, halfW: 20, dmg: Math.round(e.dmg * 1.80), life: dur, maxLife: dur, color: kCol, isMajor: true });
             }
-            addFloatText(e.x, e.y - e.r - 22, '⚡ 天罰雷射！', '#fde047', 13, true);
-          } else if (e.bossPattern === 6) {
-            // Pattern 6: 乾坤震盪環 (內安外危中空環 — 逼迫衝進安全眼或瞬移出圈!)
+          } else if (patId === 6) {
+            // Pattern 6: Hollow Shockwave Donut (safe center eye)
             const dur = heavyRage ? 0.78 : 1.02;
             const cx = d < 280 ? e.x : p.x, cy = d < 280 ? e.y : p.y;
-            state.zones.push({ kind: 'boss_donut', x: cx, y: cy, innerR: 88, outerR: 238, r: 238, dmg: Math.round(e.dmg * 1.70), life: dur, maxLife: dur, color: '#fb923c', isMajor: true });
-            addFloatText(e.x, e.y - e.r - 22, '🌀 乾坤震盪環！', '#fdba74', 13, true);
+            state.zones.push({ kind: 'boss_donut', x: cx, y: cy, innerR: 88, outerR: 238, r: 238, dmg: Math.round(e.dmg * 1.70), life: dur, maxLife: dur, color: kCol, isMajor: true });
             if (heavyRage && state.enemyProjs.length < bossProjCap) {
               for (let k = 0; k < 4; k++) {
                 const pa = a + (k * Math.PI) / 2;
-                state.enemyProjs.push({ style:'chakram', x: e.x, y: e.y, originX: e.x, originY: e.y, vx: Math.cos(pa) * 265, vy: Math.sin(pa) * 265, baseSpd: 265, r: 9.0, dmg: Math.round(e.dmg * 1.0), color: '#fde047', life: 2.5, maxLife: 2.5, boomerang: true, isMajor: true });
+                state.enemyProjs.push({ style: 'chakram', x: e.x, y: e.y, originX: e.x, originY: e.y, vx: Math.cos(pa) * 265, vy: Math.sin(pa) * 265, baseSpd: 265, r: 9.0, dmg: Math.round(e.dmg * 1.0), color: '#fde047', life: 2.5, maxLife: 2.5, boomerang: true, isMajor: true });
               }
             }
-          } else {
-            // Pattern 7: 雙螺旋迴旋星刃＋分裂裂星彈
-            addFloatText(e.x, e.y - e.r - 22, '🌙 迴旋裂星潮！', '#e879f9', 13, true);
+          } else if (patId === 7) {
+            // Pattern 7: Boomerang Chakrams + Split Orbs
             if (state.enemyProjs.length < bossProjCap) {
               const bCnt = heavyRage ? 6 : 4;
               for (let k = 0; k < bCnt; k++) {
                 const pa = a + (k / bCnt) * Math.PI * 2;
-                state.enemyProjs.push({ style:'chakram', x: e.x, y: e.y, originX: e.x, originY: e.y, vx: Math.cos(pa) * 255, vy: Math.sin(pa) * 255, baseSpd: 255, r: 9.0, dmg: Math.round(e.dmg * 1.0), color: e.color || '#c084fc', life: 2.4, maxLife: 2.4, boomerang: true, isMajor: true });
+                state.enemyProjs.push({ style: 'chakram', x: e.x, y: e.y, originX: e.x, originY: e.y, vx: Math.cos(pa) * 255, vy: Math.sin(pa) * 255, baseSpd: 255, r: 9.0, dmg: Math.round(e.dmg * 1.0), color: kCol, life: 2.4, maxLife: 2.4, boomerang: true, isMajor: true });
               }
               const sCnt = heavyRage ? 3 : 2;
               for (let k = 0; k < sCnt; k++) {
                 const pa = a + (k - (sCnt - 1) / 2) * 0.42;
-                state.enemyProjs.push({ style:'orb', x: e.x, y: e.y, vx: Math.cos(pa) * 195, vy: Math.sin(pa) * 195, r: 10.5, dmg: Math.round(e.dmg * 1.15), color: '#fde047', life: 1.25, maxLife: 1.25, homing: 0.45, waveAmp: 58, waveFreq: 7.5, age: k * 1.3, splitCnt: 5, splitColor: e.color || '#f43f5e', isMajor: true });
+                state.enemyProjs.push({ style: 'orb', x: e.x, y: e.y, vx: Math.cos(pa) * 195, vy: Math.sin(pa) * 195, r: 10.5, dmg: Math.round(e.dmg * 1.15), color: '#fde047', life: 1.25, maxLife: 1.25, homing: 0.45, waveAmp: 58, waveFreq: 7.5, age: k * 1.3, splitCnt: 5, splitColor: kCol, isMajor: true });
               }
             }
+          } else if (patId === 8) {
+            // Pattern 8: Lingering Elemental Hazard Domain (毒霧／冰焰／火海領域 + 慢速 6 彈)
+            const hCnt = heavyRage ? 4 : 3;
+            const elem = kit.elem || 'venom';
+            for (let k = 0; k < hCnt; k++) {
+              const ha = a + (k / hCnt) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+              const hd = k === 0 ? 18 : 105;
+              state.zones.push({ kind: 'enemy_hazard', elem, x: p.x + Math.cos(ha) * hd, y: p.y + Math.sin(ha) * hd, r: 54, dmg: Math.max(10, Math.round(e.dmg * 0.56)), tick: 0.40, tickRate: 0.65, life: 3.4, maxLife: 3.4 });
+            }
+            if (state.enemyProjs.length < bossProjCap) {
+              for (let k = 0; k < 6; k++) {
+                const pa = a + (k / 6) * Math.PI * 2;
+                state.enemyProjs.push({ style: kStyle, x: e.x, y: e.y, vx: Math.cos(pa) * 190, vy: Math.sin(pa) * 190, r: 7.8, dmg: Math.round(e.dmg * 0.85), color: kCol, life: 2.5, isMajor: true });
+              }
+            }
+          } else {
+            // Pattern 9: Curving Homing Soul/Shadow Orbs (追蹤鬼影／鎖魂彈 + 單點預警)
+            if (state.enemyProjs.length < bossProjCap) {
+              const cCnt = heavyRage ? 5 : 3;
+              for (let k = 0; k < cCnt; k++) {
+                const pa = a + (k - (cCnt - 1) / 2) * 0.48;
+                state.enemyProjs.push({ style: kStyle, x: e.x, y: e.y, vx: Math.cos(pa) * 185, vy: Math.sin(pa) * 185, r: 9.0, dmg: Math.round(e.dmg * 0.95), color: kCol, life: 2.7, maxLife: 2.7, homing: 0.72, isMajor: true });
+              }
+            }
+            state.zones.push({ kind: 'boss_telegraph', x: p.x, y: p.y, r: 68, dmg: Math.round(e.dmg * 1.60), life: 1.0, maxLife: 1.0, color: kCol });
           }
         }
       }
@@ -18628,56 +18785,98 @@
     }
 
     // Shared Pickup Collector (used by BOTH Player AND Active Spirit Pet!)
-    const collectPickup = (pk, byPet = false) => {
+    // batchMode = true suppresses per-item writeSave/updateHud/sfx spam when 控物術 sweeps the entire map in 1 tick.
+    const collectPickup = (pk, byPet = false, batchMode = false) => {
       const fx = byPet && state.petUnit ? state.petUnit.x : p.x;
       const fy = byPet && state.petUnit ? state.petUnit.y : p.y;
       if (pk.kind === 'exp') {
-        sfx.gem(); gainPermExp(pk.val); gainRunExp(pk.runVal || 14);
-        if (byPet) spawnParticles(fx, fy, 2, '#5eead4', { spd: 55, size: 2.2, life: 0.25 });
+        if (!batchMode) sfx.gem();
+        gainPermExp(pk.val); gainRunExp(pk.runVal || 14);
+        if (byPet && !batchMode) spawnParticles(fx, fy, 2, '#5eead4', { spd: 55, size: 2.2, life: 0.25 });
       } else if (pk.kind === 'magnet') {
-        let pulled = 0;
+        // 🌀 控物術：拾取磁鐵後立即發動，瞬間收取全圖掉落物（滿血時保留血瓶在原地以免浪費）
+        const grabbed = [], kept = [];
         for (const other of state.pickups) {
-          if (other.kind !== 'magnet') { other.mag = true; other.fromMagnet = true; pulled++; }
+          if (other.kind === 'magnet' || (other.kind === 'potion' && p.hp >= p.maxHp)) kept.push(other);
+          else grabbed.push(other);
         }
-        state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 240, color: '#38bdf8', life: 0.45, maxLife: 0.45 });
-        spawnParticles(p.x, p.y, 18, '#38bdf8', { spd: 185, size: 3.4, life: 0.48 });
+        state.pickups = kept;
+        let totPermExp = 0, totRunExp = 0, totHeal = 0, lootCnt = 0, matCnt = 0, coreCnt = 0, dirtySave = false;
+        const streakStep = Math.max(1, Math.floor(grabbed.length / 16));
+        for (let gi = 0; gi < grabbed.length; gi++) {
+          const g = grabbed[gi];
+          if (gi % streakStep === 0 && state.particles.length < 180) {
+            const dx = g.x - p.x, dy = g.y - p.y, dd = Math.hypot(dx, dy) || 1;
+            const clampD = Math.min(280, Math.max(48, dd));
+            const sx = p.x + (dx / dd) * clampD, sy = p.y + (dy / dd) * clampD;
+            const spd = clampD * 3.8;
+            state.particles.push({ x: sx, y: sy, vx: -(dx / dd) * spd, vy: -(dy / dd) * spd, color: g.kind === 'exp' ? '#38bdf8' : '#fde047', size: g.kind === 'exp' ? 2.8 : 4.0, life: 0.30, maxLife: 0.30 });
+          }
+          if (g.kind === 'exp') {
+            totPermExp += (g.val || 0); totRunExp += (g.runVal || 14);
+          } else if (g.kind === 'potion') {
+            totHeal += (g.val || 0);
+          } else {
+            if (g.kind === 'loot') lootCnt++;
+            else if (g.kind === 'core') coreCnt++;
+            else matCnt++;
+            if (g.kind !== 'potion') dirtySave = true;
+            collectPickup(g, false, true);
+          }
+        }
+        if (totPermExp > 0) gainPermExp(totPermExp);
+        if (totRunExp > 0) gainRunExp(totRunExp);
+        if (totHeal > 0) healPlayer(totHeal, true);
+        if (dirtySave) writeSave();
+        if (grabbed.length > 0) updateHud(1);
+        state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 220, color: '#38bdf8', life: 0.42, maxLife: 0.42 });
+        state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 120, color: '#fde047', life: 0.30, maxLife: 0.30 });
+        spawnParticles(p.x, p.y, 14, '#38bdf8', { spd: 165, size: 3.2, life: 0.40 });
         sfx.breakthrough();
-        addFloatText(p.x, p.y - 36, pulled > 0 ? `🧲 聚靈吸寶！全圖收取 ${pulled} 件` : '🧲 聚靈吸寶！', '#38bdf8', 16, true);
+        const tags = [];
+        if (lootCnt > 0) tags.push(`裝×${lootCnt}`);
+        if (coreCnt > 0) tags.push(`核×${coreCnt}`);
+        if (matCnt > 0) tags.push(`材×${matCnt}`);
+        const extra = tags.length ? `（${tags.join('·')}）` : '';
+        addFloatText(p.x, p.y - 38, grabbed.length > 0 ? `🌀 控物術！瞬收 ${grabbed.length} 件${extra}` : '🌀 控物術！', '#38bdf8', 15, true);
       } else if (pk.kind === 'potion') {
-        healPlayer(pk.val, true); sfx.gem();
+        healPlayer(pk.val, true); if (!batchMode) sfx.gem();
       } else if (pk.kind === 'trial_token') {
         const tok = TRIAL_TOKEN_MAP[pk.tokenId];
         if (tok) {
           if (!saveData.tokens) saveData.tokens = {};
           saveData.tokens[tok.id] = true;
-          writeSave(); sfx.breakthrough();
+          if (!batchMode) { writeSave(); sfx.breakthrough(); updateHud(1); }
           addFloatText(fx, fy - 40, `🏅 永久信物【${tok.icon} ${tok.name}】！`, '#fde047', 16, true);
-          updateHud(1);
         }
       } else if (pk.kind === 'pet_ticket') {
         saveData.petTickets = (saveData.petTickets || 0) + 1;
         state.ticketsThisRun = (state.ticketsThisRun || 0) + 1;
-        writeSave(); sfx.loot(true);
-        addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}🎟️ 靈寵召靈券 +1`, '#f472b6', 15, true);
-        updateHud(1);
+        if (!batchMode) {
+          writeSave(); sfx.loot(true); updateHud(1);
+          addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}🎟️ 靈寵召靈券 +1`, '#f472b6', 15, true);
+        }
       } else if (pk.kind === 'dispell_pill') {
         saveData.dispellPills = (saveData.dispellPills || 0) + 1;
         state.dispellPillsThisRun = (state.dispellPillsThisRun || 0) + 1;
-        writeSave(); sfx.loot(true);
-        addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}🧪 散藥丹 +1`, '#2dd4bf', 15, true);
-        updateHud(1);
+        if (!batchMode) {
+          writeSave(); sfx.loot(true); updateHud(1);
+          addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}🧪 散藥丹 +1`, '#2dd4bf', 15, true);
+        }
       } else if (pk.kind === 'marrow_pill') {
         saveData.marrowPills = (saveData.marrowPills || 0) + 1;
         state.marrowPillsThisRun = (state.marrowPillsThisRun || 0) + 1;
-        writeSave(); sfx.loot(true);
-        addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}💊 洗髓丹 +1`, '#38bdf8', 15, true);
-        updateHud(1);
+        if (!batchMode) {
+          writeSave(); sfx.loot(true); updateHud(1);
+          addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}💊 洗髓丹 +1`, '#38bdf8', 15, true);
+        }
       } else if (pk.kind === 'meteor_iron') {
         saveData.meteorIron = (saveData.meteorIron || 0) + 1;
         state.ironThisRun = (state.ironThisRun || 0) + 1;
-        writeSave(); sfx.loot(true);
-        addFloatText(fx, fy - 36, `${byPet ? '🐾' : ''}☄️ 天外隕鐵 +1`, '#fb923c', 15, true);
-        updateHud(1);
+        if (!batchMode) {
+          writeSave(); sfx.loot(true); updateHud(1);
+          addFloatText(fx, fy - 36, `${byPet ? '🐾' : ''}☄️ 天外隕鐵 +1`, '#fb923c', 15, true);
+        }
       } else if (pk.kind === 'treasure') {
         const tid = pk.treasureId, tr = TREASURE_MAP[tid];
         if (tr) {
@@ -18694,7 +18893,8 @@
             saveData.treasures[tid] = 1;
             addFloatText(fx, fy - 38, `🏺 ${tr.name}（唯一已持有）`, '#5eead4', 15, true);
           }
-          writeSave(); sfx.breakthrough(); updateHotbarUI(); updateHud(1);
+          if (!batchMode) { writeSave(); sfx.breakthrough(); updateHud(1); }
+          updateHotbarUI();
         }
       } else if (pk.kind === 'mount') {
         const mid = pk.mountId, mObj = MOUNT_MAP[mid];
@@ -18702,7 +18902,8 @@
           const isNew = unlockMount(mid, false);
           if (!isNew) addFloatText(fx, fy - 38, `🐎 ${mObj.name}（已解鎖）`, '#fde047', 15, true);
           else addFloatText(fx, fy - 42, `🐎 稀有騎寵！【${mObj.icon} ${mObj.name}】`, mObj.rarityColor || '#fde047', 16, true);
-          writeSave(); updateHotbarUI(); updateHud(1);
+          if (!batchMode) { writeSave(); updateHud(1); }
+          updateHotbarUI();
         }
       } else if (pk.kind === 'core') {
         const cid = pk.coreId, cDef = CORE_MAP[cid];
@@ -18711,9 +18912,10 @@
           addCoreToVault(cid, cTier, 1);
           if (!state.coresThisRun) state.coresThisRun = [];
           state.coresThisRun.push(cid);
-          writeSave(); sfx.loot(cDef.isBoss || cTier >= 2);
-          addFloatText(fx, fy - 36, `${byPet ? '🐾' : ''}${cDef.isBoss ? '👑' : '💠'} ${cDef.name} (${cTier}階)`, cDef.isBoss ? '#fde047' : cTier >= 2 ? '#e879f9' : '#38bdf8', 15, true);
-          updateHud(1);
+          if (!batchMode) {
+            writeSave(); sfx.loot(cDef.isBoss || cTier >= 2); updateHud(1);
+            addFloatText(fx, fy - 36, `${byPet ? '🐾' : ''}${cDef.isBoss ? '👑' : '💠'} ${cDef.name} (${cTier}階)`, cDef.isBoss ? '#fde047' : cTier >= 2 ? '#e879f9' : '#38bdf8', 15, true);
+          }
         }
       } else if (pk.kind === 'loot') {
         const it = pk.item, rd = RARITIES[it.rarity];
@@ -18723,14 +18925,20 @@
           state.stonesEarned += sv;
           state.autoSoldLowCnt = (state.autoSoldLowCnt || 0) + 1;
           state.autoSoldLowStones = (state.autoSoldLowStones || 0) + sv;
-          sfx.gem();
-          addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}💰 ${rd.name}換錢 +${sv}💎`, '#fde047', 13);
+          if (!batchMode) {
+            sfx.gem();
+            addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}💰 ${rd.name}換錢 +${sv}💎`, '#fde047', 13);
+          }
         } else if (saveData.bag.length < MAX_BAG_SLOTS) {
-          saveData.bag.push(it); state.lootedThisRun.push(it); writeSave(); sfx.loot(it.rarity === 'ancient' || it.rarity === 'set' || it.rarity === 'legendary');
-          addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}${it.icon} ${it.identified ? it.name : `未鑑定${getItemRarityLabel(it)}`}`, getItemRarityColor(it), 15, true);
+          saveData.bag.push(it); state.lootedThisRun.push(it);
+          const isHi = (it.rarity === 'ancient' || it.rarity === 'set' || it.rarity === 'legendary');
+          if (!batchMode) {
+            writeSave(); sfx.loot(isHi);
+            addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}${it.icon} ${it.identified ? it.name : `未鑑定${getItemRarityLabel(it)}`}`, getItemRarityColor(it), 15, true);
+          }
         } else {
           const sv = getSellValue(it); state.stonesEarned += sv;
-          addFloatText(fx, fy - 34, `儲物袋滿！自動轉化 +${sv} 靈石`, '#5eead4', 13);
+          if (!batchMode) addFloatText(fx, fy - 34, `儲物袋滿！自動轉化 +${sv} 靈石`, '#5eead4', 13);
         }
       }
     };
@@ -18776,7 +18984,8 @@
 
     // Pickups (EXP Crystals, Potions, Magnet, Pet Tickets, Cores, Treasures, & Diablo Unidentified Loot!)
     for (let i = state.pickups.length - 1; i >= 0; i--) {
-      const pk = state.pickups[i], d = Math.hypot(p.x - pk.x, p.y - pk.y);
+      const pk = state.pickups[i]; if (!pk) continue;
+      const d = Math.hypot(p.x - pk.x, p.y - pk.y);
       if (pk.kind === 'exp') {
         if (pk.mag || d <= p.pickupRadius * (state.stageCleared ? 2.4 : 1)) {
           pk.mag = true;
@@ -18791,8 +19000,10 @@
           pk.x += Math.cos(a) * spd * dt; pk.y += Math.sin(a) * spd * dt;
         }
         if (d <= 28) {
+          const isMag = pk.kind === 'magnet';
           state.pickups.splice(i, 1);
           collectPickup(pk, false);
+          if (isMag) i = Math.min(i, state.pickups.length);
         }
       }
     }
@@ -19309,7 +19520,7 @@
         og.addColorStop(0, '#e0f2fe'); og.addColorStop(0.55, '#0284c7'); og.addColorStop(1, 'rgba(2,132,199,0)');
         ctx.fillStyle = og; ctx.beginPath(); ctx.arc(pk.x, pk.y + bob, 14, 0, Math.PI * 2); ctx.fill();
         ctx.font = '19px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🧲', pk.x, pk.y + 6 + bob);
-        const lbl = '🧲 聚靈磁鐵';
+        const lbl = '🧲 控物術';
         ctx.font = `900 10.5px ${CALLIG_FONT}`;
         const lw = ctx.measureText(lbl).width + 12;
         ctx.fillStyle = 'rgba(8,25,40,0.92)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.4;
@@ -19581,7 +19792,7 @@
               ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 9, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
             }
             if (e.castGlow > 0) {
-              ctx.save(); ctx.strokeStyle = (e.projCfg && e.projCfg.color) || '#fde047'; ctx.lineWidth = 2.2; ctx.globalAlpha = 0.75;
+              ctx.save(); ctx.strokeStyle = e.castGlowCol || (e.projCfg && e.projCfg.color) || '#fde047'; ctx.lineWidth = e.isBoss ? 3.2 : 2.2; ctx.globalAlpha = 0.80;
               ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 7, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
             }
             const _bCfg = getBossEnrageCfg(e);
@@ -20999,12 +21210,13 @@
         const clrCnt = getClearedStagesForDiff(dk).length;
         const active = curDiff === dk;
         const b = document.createElement('button');
-        b.className = `rounded-xl border-2 px-2 py-1.5 text-center transition cursor-pointer flex items-center justify-center gap-1 sm:gap-1.5 font-black text-[11px] sm:text-xs ${active ? 'shadow-lg' : 'opacity-75 hover:opacity-100'}`;
+        b.className = `rounded-xl border-2 px-1.5 sm:px-2 py-1.5 text-center transition cursor-pointer flex flex-wrap items-center justify-center gap-0.5 sm:gap-1.5 font-black text-[10.5px] sm:text-xs ${active ? 'shadow-lg' : 'opacity-75 hover:opacity-100'}`;
         b.style.borderColor = active ? dc.color : (unl ? '#475569' : '#334155');
         b.style.background = active ? dc.bg : 'rgba(15,23,42,0.75)';
         b.style.color = active ? dc.color : (unl ? '#e2e8f0' : '#64748b');
         const sub = !unl ? (dk === 'mojie' ? '🔒破普通20' : '🔒破魔劫20') : `${clrCnt}/20`;
-        b.innerHTML = `<span>${dc.badge}</span><span class="font-mono text-[9.5px] sm:text-[10.5px] px-1 rounded bg-black/35">${sub}</span>`;
+        const endTag = dk === 'shura' ? '<span class="text-[8.5px] sm:text-[9.5px] px-1 py-0.5 rounded bg-[#be123c] text-[#fff1f2] leading-none">終局</span>' : '';
+        b.innerHTML = `<span class="whitespace-nowrap">${dc.badge}</span>${endTag}<span class="font-mono text-[9px] sm:text-[10.5px] px-1 rounded bg-black/35 whitespace-nowrap">${sub}</span>`;
         b.onclick = () => {
           stageSelectedDiff = dk;
           if (unl) { saveData.selectedDifficulty = dk; writeSave(false); }
@@ -21049,9 +21261,9 @@
         diffBanner.style.color = '#fecdd3';
         diffBanner.innerHTML = unl
           ? (mob
-            ? '☠️ <b>修羅（Lv.150-200）</b>：強化破甲提速＋分階暴走（3/4/5分） · 13關起三詞綴 · 修羅煞壓(-12%~-20%)！'
-            : '☠️ <b>修羅難度（推薦化神期 Lv.150-200）</b>：強化血攻＋高破甲提速 · <b>2～3 項詞綴（13 關起三詞綴）＋首領登場 3/4/5 分分階暴走</b> · 全程附帶<b>修羅煞壓（治療／護盾 -12%~-20%）</b> · 必帶孔洞神裝（上限 <b>Lv.210</b>）與修羅限定乾坤玉帶！')
-          : '🔒 <b>修羅難度尚未解鎖</b>：須先通關【🔥 魔劫・第 20 秘境】方可開啟☠️ 修羅！';
+            ? '☠️ <b>修羅【終局模式】</b>：S1–15 刷裝練等（~S10–15 滿等）· <b>S16–20 終極挑戰</b>（鎮魔塔／虛天殿提供補給）· 分階暴走（3/4/5分）· 煞壓(-12%~-20%)！'
+            : '☠️ <b>修羅難度【終局模式・化神期 Lv.150–200】</b>：<b>S1–S15 為主力刷裝與練等區（約 S10–15 滿等），S16–S20 為滿裝終極挑戰（S20 非人人必破，可藉鎮魔塔／虛天殿固定補給推進）</b> · 強化血攻＋高破甲提速 · 2～3 詞綴（13 關起三詞綴）＋首領登場 3/4/5 分分階暴走 · 修羅煞壓（治療／護盾 -12%~-20%）· 必帶孔洞神裝（上限 <b>Lv.210</b>）與修羅限定乾坤玉帶！')
+          : '🔒 <b>修羅【終局模式】尚未解鎖</b>：須先通關【🔥 魔劫・第 20 秘境】方可開啟☠️ 修羅！';
       }
     }
 
@@ -24340,28 +24552,42 @@
     }
   }
 
-  function buildSelfLeaderboardEntry() {
-    const best = computeBestAccountSummary(saveData);
-    return {
-      uid: (fbUser && fbUser.uid) ? fbUser.uid : '__local_self__',
-      displayName: (fbUser && (fbUser.displayName || fbUser.email)) ? (fbUser.displayName || fbUser.email.split('@')[0]) : '本機道友（我）',
-      charName: best.name || '',
-      level: best.level,
-      paragon: best.paragon,
-      realmTier: best.realmTier,
-      sectId: best.sectId,
-      unlockedStage: best.unlockedStage,
-      mojieCleared: best.mojieCleared,
-      shuraCleared: best.shuraCleared,
-      bestEndlessWave: best.bestEndlessWave,
-      combatPower: best.combatPower,
-      codexTreasures: best.codexTreasures,
-      codexPets: best.codexPets,
-      codexCores: best.codexCores,
-      codexTotal: best.codexTotal,
-      resetEpoch: SAVE_EPOCH,
-      isSelf: true,
-    };
+  function buildSelfLeaderboardEntries() {
+    const myUid = (fbUser && fbUser.uid) ? fbUser.uid : '__local_self__';
+    const acctName = (fbUser && (fbUser.displayName || fbUser.email)) ? (fbUser.displayName || fbUser.email.split('@')[0]) : '';
+    const out = [];
+    for (let i = 0; i < MAX_CHAR_SLOTS; i++) {
+      let meta = (charRoster && Array.isArray(charRoster.slots)) ? charRoster.slots[i] : null;
+      if (i === activeSlotIdx && meta && saveData && saveData.char) {
+        meta = buildSlotMeta(i, saveData, true) || meta;
+      }
+      if (!meta) continue;
+      out.push({
+        docId: getLbDocId(myUid, i),
+        uid: myUid,
+        slot: i,
+        charId: meta.charId || `c_${meta.createdAt || Date.now()}_${i}`,
+        displayName: acctName,
+        charName: meta.name || getCharDisplayName({ name: '' }, i),
+        level: Number(meta.level) || 1,
+        paragon: Number(meta.paragon) || 0,
+        realmTier: Number(meta.realmTier) || 0,
+        sectId: meta.sectId || null,
+        unlockedStage: Number(meta.unlockedStage) || 1,
+        mojieCleared: Number(meta.mojieCleared) || 0,
+        shuraCleared: Number(meta.shuraCleared) || 0,
+        bestEndlessWave: Math.max(0, Math.min(ENDLESS_MAX_FLOOR, Number(meta.bestEndlessWave) || 0)),
+        combatPower: Number(meta.combatPower) || 100,
+        codexTreasures: Number(meta.codexTreasures) || 0,
+        codexPets: Number(meta.codexPets) || 0,
+        codexCores: Number(meta.codexCores) || 0,
+        codexTotal: Number(meta.codexTotal) || 0,
+        resetEpoch: SAVE_EPOCH,
+        isSelf: true,
+        isActiveSelf: (i === activeSlotIdx),
+      });
+    }
+    return out;
   }
   function openLeaderboardModal(tab = 'endless') {
     if (scene !== 'town' && scene !== 'combat') return;
@@ -24378,11 +24604,11 @@
       renderLeaderboardModal();
       return;
     }
-    const selfRow = buildSelfLeaderboardEntry();
+    const selfRows = buildSelfLeaderboardEntries();
     if (!fbDb || !fbUser) {
-      lbEntries = [selfRow];
+      lbEntries = selfRows;
       lbLoading = false;
-      lbErrMsg = '💾 目前為本機離線模式，僅顯示您自己的修煉成績；登入 Google 帳號後即可與全服道友同榜競逐！';
+      lbErrMsg = '💾 目前為本機離線模式，僅顯示您自己的角色修煉成績；登入 Google 帳號後即可與全服道友同榜競逐！';
       renderLeaderboardModal();
       return;
     }
@@ -24391,13 +24617,22 @@
     try {
       await fbPushCloudSave();
       const snap = await fbDb.collection('leaderboard').get();
-      const rows = [];
+      const rawRows = [];
+      const uidsWithSlotDocs = new Set();
       snap.forEach(doc => {
         const d = doc.data();
         if (!d || (Number(d.resetEpoch) || 1) < SAVE_EPOCH) return;
-        rows.push({
-          uid: d.uid || doc.id,
+        const uid = d.uid || doc.id.split('__slot_')[0];
+        const isSlotDoc = doc.id.includes('__slot_') || typeof d.slot === 'number';
+        if (isSlotDoc) uidsWithSlotDocs.add(uid);
+        rawRows.push({
+          docId: doc.id,
+          isSlotDoc,
+          uid,
+          slot: typeof d.slot === 'number' ? d.slot : 0,
+          charId: d.charId || doc.id,
           displayName: d.displayName || '無名道友',
+          charName: (typeof d.charName === 'string' && d.charName.trim()) ? d.charName.trim() : '',
           level: Number(d.level) || 1,
           paragon: Number(d.paragon) || 0,
           realmTier: Number(d.realmTier) || 0,
@@ -24409,18 +24644,22 @@
           combatPower: Number(d.combatPower) || 0,
           codexTotal: Number(d.codexTotal) || 0,
           resetEpoch: Number(d.resetEpoch) || SAVE_EPOCH,
-          isSelf: (d.uid || doc.id) === fbUser.uid,
+          isSelf: uid === fbUser.uid,
+          isActiveSelf: false,
         });
       });
-      const idx = rows.findIndex(r => r.uid === selfRow.uid);
-      if (idx >= 0) rows[idx] = selfRow; else rows.push(selfRow);
+      // Drop legacy single-account doc once that account has migrated to per-slot docs; replace own rows with fresh local/synced slot rows
+      const rows = rawRows.filter(r => r.uid !== fbUser.uid && (r.isSlotDoc || !uidsWithSlotDocs.has(r.uid)));
+      for (const sr of selfRows) rows.push(sr);
       lbEntries = rows;
       lbLastFetchAt = Date.now();
-      lbErrMsg = '';
+      lbErrMsg = fbLbMultiRuleDenied
+        ? '⚠️ Firestore 尚未開放多角色仙榜規則：目前全服僅能同步 1 筆代表紀錄（本機已預覽您全部角色）。請更新 `match /leaderboard/{entryId}` 規則以啟用多角色同榜與刪角同步移除。'
+        : '';
     } catch (err) {
-      lbEntries = [selfRow];
+      lbEntries = selfRows;
       lbErrMsg = (err && err.code === 'permission-denied')
-        ? '⚠️ 尚未開啟 Firestore `leaderboard` 集合公開讀取規則，目前先顯示個人紀錄！請於 Firebase Firestore Rules 新增 `match /leaderboard/{userId}` 規則即可啟用全服排行榜。'
+        ? '⚠️ 尚未開啟 Firestore `leaderboard` 集合公開讀取規則，目前先顯示個人紀錄！請於 Firebase Firestore Rules 更新 `match /leaderboard/{entryId}` 規則即可啟用全服排行榜。'
         : `⚠️ 暫時無法連線天南仙榜（${(err && err.message) || '網路異常'}），目前顯示個人最新紀錄。`;
     } finally {
       lbLoading = false;
@@ -24442,8 +24681,8 @@
     if (tab === 'power') return `<span class="font-mono font-black text-[#fde047]">⚔️ ${(row.combatPower || 0).toLocaleString()}</span>`;
     if (tab === 'realm') {
       const r = REALMS[row.realmTier || 0] || REALMS[0];
-      const pg = (row.paragon || 0) > 0 ? `+${row.paragon}` : '';
-      return `<span class="font-mono font-black text-[#5eead4]">${r.short} Lv.${row.level || 1}${pg}</span>`;
+      const pg = (row.paragon || 0) > 0 ? `<span class="text-[#fde047]">+${row.paragon}悟</span>` : '';
+      return `<span class="font-mono font-black text-[#5eead4]" title="悟道次數：Lv.200 滿等後每滿一條悟道條 +1（永久 +1 仙資點）">${r.short} Lv.${row.level || 1}${pg}</span>`;
     }
     return `<span class="font-mono font-black text-[#f472b6]">📖 ${row.codexTotal || 0} / ${TREASURES.length + PETS.length + MONSTER_CORES.length}</span>`;
   }
@@ -24451,25 +24690,35 @@
     document.querySelectorAll('#lbTabsBar .lb-tab-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.lbtab === lbActiveTab);
     });
-    const selfRow = buildSelfLeaderboardEntry();
-    const baseList = lbEntries.length ? lbEntries.map(r => (r.uid === selfRow.uid ? selfRow : r)) : [selfRow];
-    if (!baseList.some(r => r.uid === selfRow.uid)) baseList.push(selfRow);
+    const myUid = (fbUser && fbUser.uid) ? fbUser.uid : '__local_self__';
+    const selfRows = buildSelfLeaderboardEntries();
+    const activeSelf = selfRows.find(r => r.isActiveSelf) || selfRows[0] || null;
+    const baseList = lbEntries.length
+      ? lbEntries.filter(r => r.uid !== myUid).concat(selfRows)
+      : selfRows.slice();
     const sorted = sortLeaderboardEntries(baseList, lbActiveTab);
-    const myRank = sorted.findIndex(r => r.uid === selfRow.uid) + 1;
+    const myRank = activeSelf ? (sorted.findIndex(r => r.docId === activeSelf.docId) + 1) : 0;
 
     const myCard = document.getElementById('lbMyCard');
     if (myCard) {
-      const r = REALMS[selfRow.realmTier || 0] || REALMS[0];
-      const sec = selfRow.sectId && SECTS[selfRow.sectId] ? SECTS[selfRow.sectId].name : '散修／未入宗';
-      myCard.innerHTML = `
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="px-2 py-0.5 rounded bg-[#854d0e] text-[#fef08a] font-mono font-black shrink-0">我的名次 #${myRank}</span>
-            <span class="font-black text-[#fef3c7] truncate">${escHtml(selfRow.displayName)}</span>
-            <span class="text-[10px] text-[#94a3b8] shrink-0">${sec} · ${r.short} Lv.${selfRow.level}</span>
-          </div>
-          <div class="shrink-0">${formatLbMetric(selfRow, lbActiveTab)}</div>
-        </div>`;
+      if (activeSelf) {
+        const r = REALMS[activeSelf.realmTier || 0] || REALMS[0];
+        const sec = activeSelf.sectId && SECTS[activeSelf.sectId] ? SECTS[activeSelf.sectId].name : '散修／未入宗';
+        const pgTxt = (activeSelf.paragon || 0) > 0 ? ` (+${activeSelf.paragon}悟道)` : '';
+        const cntNote = selfRows.length > 1 ? `<span class="text-[10px] text-[#fde047] shrink-0">（共 ${selfRows.length} 角色上榜）</span>` : '';
+        myCard.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
+              <span class="px-2 py-0.5 rounded bg-[#854d0e] text-[#fef08a] font-mono font-black shrink-0">目前角色 #${myRank}</span>
+              <span class="font-black text-[#fef3c7] truncate">${escHtml(activeSelf.charName || activeSelf.displayName)}</span>
+              <span class="text-[10px] text-[#94a3b8] shrink-0">${sec} · ${r.short} Lv.${activeSelf.level}${pgTxt}</span>
+              ${cntNote}
+            </div>
+            <div class="shrink-0">${formatLbMetric(activeSelf, lbActiveTab)}</div>
+          </div>`;
+      } else {
+        myCard.innerHTML = '<div class="text-center text-[#94a3b8] font-bold">目前尚無已建立的角色。</div>';
+      }
     }
 
     const stBox = document.getElementById('lbStatusBox');
@@ -24488,14 +24737,19 @@
     const cont = document.getElementById('lbListContainer');
     if (cont) {
       cont.innerHTML = '';
-      const top20 = sorted.slice(0, 20);
-      top20.forEach((row, idx) => {
+      const topRows = sorted.slice(0, 50);
+      topRows.forEach((row, idx) => {
         const rank = idx + 1;
         const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
         const r = REALMS[row.realmTier || 0] || REALMS[0];
         const sec = row.sectId && SECTS[row.sectId] ? `${SECTS[row.sectId].icon}${SECTS[row.sectId].name.replace('黃楓・','')}` : '凡途修士';
+        const isAct = !!(activeSelf && row.docId === activeSelf.docId);
+        const isOwnAlt = !!(row.isSelf && !isAct);
+        const primaryName = row.charName || row.displayName || '無名道友';
+        const acctSub = (row.charName && row.displayName && row.charName !== row.displayName && !row.displayName.startsWith('本機'))
+          ? `<span class="text-[9.5px] text-[#94a3b8] font-bold truncate">(${escHtml(row.displayName)})</span>` : '';
         const el = document.createElement('div');
-        el.className = `lb-row${row.uid === selfRow.uid ? ' lb-me' : ''}${rank === 1 ? ' lb-top1' : rank === 2 ? ' lb-top2' : rank === 3 ? ' lb-top3' : ''}`;
+        el.className = `lb-row${isAct ? ' lb-me' : ''}${rank === 1 ? ' lb-top1' : rank === 2 ? ' lb-top2' : rank === 3 ? ' lb-top3' : ''}`;
         const diffTag = (row.shuraCleared || 0) >= 20
           ? '<span class="text-[9px] font-black px-1 py-0.5 rounded bg-[#881337] text-[#fecdd3] border border-[#f43f5e] shrink-0">☠️修羅制霸</span>'
           : (row.shuraCleared || 0) > 0
@@ -24505,15 +24759,17 @@
               : (row.mojieCleared || 0) > 0
                 ? `<span class="text-[9px] font-black px-1 py-0.5 rounded bg-[#431407] text-[#fed7aa] border border-[#ea580c] shrink-0">🔥魔劫${row.mojieCleared}</span>`
                 : '';
+        const pgSub = (row.paragon || 0) > 0 ? `+${row.paragon}悟` : '';
         el.innerHTML = `
           <div class="text-center font-mono font-black ${rank <= 3 ? 'text-base' : 'text-xs text-[#94a3b8]'}">${medal}</div>
           <div class="min-w-0">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="font-black text-xs sm:text-sm text-[#fef3c7] truncate">${escHtml(row.displayName)}</span>
-              ${row.uid === selfRow.uid ? '<span class="text-[9px] font-black px-1 py-0.5 rounded bg-[#ca8a04] text-[#fffbeb] shrink-0">我</span>' : ''}
+            <div class="flex items-center gap-1 flex-wrap">
+              <span class="font-black text-xs sm:text-sm text-[#fef3c7] truncate">${escHtml(primaryName)}</span>
+              ${acctSub}
+              ${isAct ? '<span class="text-[9px] font-black px-1 py-0.5 rounded bg-[#ca8a04] text-[#fffbeb] shrink-0">我</span>' : isOwnAlt ? '<span class="text-[9px] font-black px-1 py-0.5 rounded bg-[#334155] text-[#cbd5e1] border border-[#64748b] shrink-0">分身</span>' : ''}
               ${diffTag}
             </div>
-            <div class="text-[10px] text-[#94a3b8] truncate">${sec} · ${r.short} Lv.${row.level || 1} · 戰力 ${(row.combatPower || 0).toLocaleString()}</div>
+            <div class="text-[10px] text-[#94a3b8] truncate">${sec} · ${r.short} Lv.${row.level || 1}${pgSub} · 戰力 ${(row.combatPower || 0).toLocaleString()}</div>
           </div>
           <div class="text-right text-xs sm:text-sm shrink-0">${formatLbMetric(row, lbActiveTab)}</div>`;
         cont.appendChild(el);
@@ -24960,7 +25216,7 @@
         <div class="text-[11px] font-mono text-[#fda4af]">⚔️ 戰力 ${(meta.combatPower || 100).toLocaleString()} · 🗼 鎮魔塔 ${Math.min(ENDLESS_MAX_FLOOR, meta.bestEndlessWave || 0)}/${ENDLESS_MAX_FLOOR} 層 · 💎 ${(meta.stones || 0).toLocaleString()}</div>
       </div>
       <div class="text-[#fecaca] font-bold leading-relaxed">
-        ⚠️ 此操作將<b class="text-[#ffffff]">永久刪除</b>該角色格的所有等級、裝備、倉庫、靈石與法寶，無法復原！（其他角色格不受影響）
+        ⚠️ 此操作將<b class="text-[#ffffff]">永久刪除</b>該角色格的所有等級、裝備、倉庫、靈石與法寶，並<b class="text-[#fde047]">同步移除該角色的天南仙榜紀錄</b>，無法復原！（其他角色格不受影響）
       </div>
       ${needPhrase ? `
         <div class="space-y-1">
@@ -25068,6 +25324,10 @@
     }
     charRoster.slots[slotIdx] = null;
     deleteSlotLocal(slotIdx);
+    const _delUid = (fbUser && fbUser.uid) ? fbUser.uid : '__local_self__';
+    const _delDocId = getLbDocId(_delUid, slotIdx);
+    lbEntries = lbEntries.filter(r => r.docId !== _delDocId && !(r.uid === _delUid && !r.isSlotDoc && getOccupiedSlotCount() === 0));
+    lbLastFetchAt = 0;
     if (wasActive) {
       const nxt = charRoster.slots.findIndex(Boolean);
       if (nxt >= 0) {
@@ -26392,6 +26652,19 @@
           enTag.classList.add('hidden');
         }
       }
+      const skTag = document.getElementById('bossSkillTag');
+      if (skTag) {
+        const cb = boss && !state.stageCleared ? state.bossCastBanner : null;
+        if (cb && cb.timer > 0) {
+          skTag.classList.remove('hidden');
+          skTag.textContent = cb.text;
+          skTag.style.borderColor = cb.color;
+          skTag.style.color = '#fef3c7';
+          skTag.style.opacity = cb.timer < 0.40 ? String(Math.max(0, cb.timer / 0.40).toFixed(2)) : '1';
+        } else {
+          skTag.classList.add('hidden');
+        }
+      }
     } else bh.classList.add('hidden');
     document.getElementById('btnDashAction').style.opacity = pObj.dashCd <= 0 ? '1' : '0.5';
   }
@@ -26715,6 +26988,7 @@
     saveData.char.name = keepName;
     saveData.createdAt = saveData.lastSavedAt = Date.now();
     charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
+    lbLastFetchAt = 0;
     writeSave(true); refreshTitleSummary();
     const csOv = document.getElementById('charSelectOverlay');
     if (csOv && !csOv.classList.contains('hidden')) renderCharSelectOverlay();
