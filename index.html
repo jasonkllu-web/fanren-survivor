@@ -105,8 +105,13 @@
   }
   .char-slot-card.empty:hover { border-color: #5eead4; background: linear-gradient(165deg, rgba(15,44,44,0.85) 0%, rgba(10,20,24,0.92) 100%); }
   .desktop-inline-flex { display: none !important; }
-  @media (min-width: 640px) { .desktop-inline-flex { display: inline-flex !important; } }
-  @media (min-width: 900px) { #charSlotsGrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+  @media (min-width: 640px) { .desktop-inline-flex { display: inline-flex !important; } .char-slot-card { min-height: 224px; } }
+  @media (min-width: 768px) {
+    #charSelectOverlay .xian-scroll { padding: 10px 14px !important; }
+    #charSlotsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 7px !important; }
+    #charSlotsGrid .char-slot-card { min-height: 204px; padding: 6px 9px !important; gap: 4px !important; }
+    #charSlotsGrid canvas[data-slot-canvas] { width: 52px !important; height: 52px !important; }
+  }
   @keyframes rootOrbPulse {
     0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(45,212,191,0.45), inset 0 0 18px rgba(250,204,21,0.2); }
     50% { transform: scale(1.06); box-shadow: 0 0 34px rgba(250,204,21,0.75), inset 0 0 24px rgba(45,212,191,0.45); }
@@ -1009,6 +1014,16 @@
   .max-w-3xl { max-width: 48rem; }
   .h-1\.5 { height: 0.375rem; }
   .lb-tabs-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .lb-season-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .lb-season-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    padding: 5px 8px; border-radius: 9px; border: 1.5px solid #334155; background: rgba(15,23,42,0.78);
+    color: #94a3b8; font-size: 11.5px; font-weight: 900; cursor: pointer; text-align: center;
+    transition: border-color 0.14s, background 0.14s, color 0.14s;
+  }
+  .lb-season-btn.active-season { border-color: #f472b6; background: linear-gradient(180deg,rgba(88,28,135,0.9),rgba(131,24,67,0.88)); color: #fce7f3; box-shadow: 0 0 10px rgba(244,114,182,0.28); }
+  .lb-season-btn.active-eternal { border-color: #38bdf8; background: linear-gradient(180deg,rgba(12,74,110,0.9),rgba(15,23,42,0.92)); color: #e0f2fe; box-shadow: 0 0 10px rgba(56,189,248,0.24); }
+  .lb-season-sub { font-size: 9px; font-weight: 700; opacity: 0.82; line-height: 1.15; }
   .lb-tab-btn {
     border-radius: 8px; padding: 6px 4px; font-weight: 900; font-size: 11px; line-height: 1.1;
     border: 1px solid #475569; background: #141c28; color: #cbd5e1; cursor: pointer;
@@ -1366,7 +1381,7 @@
         <div class="hud-ctrl-group">
           <button id="btnToggleMute" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="音效">🔊</button>
           <button id="btnTogglePerf" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="省電降溫模式（手機建議開啟：鎖 30FPS＋1.75×高清解析度＋貼圖快取＋關閉濾鏡大幅降低發燙）">🔋<span class="hud-desktop-only"> 省電</span></button>
-          <button id="btnHudChars" class="hidden desktop-inline-flex hud-ctrl-btn xian-btn px-2 py-1 text-xs items-center gap-1 border-[#eab308]/80 text-[#fde68a]" title="切換／管理 4 個角色格">👥<span class="hud-desktop-only"> 角色</span></button>
+          <button id="btnHudChars" class="hidden desktop-inline-flex hud-ctrl-btn xian-btn px-2 py-1 text-xs items-center gap-1 border-[#eab308]/80 text-[#fde68a]" title="切換／管理 6 個角色格">👥<span class="hud-desktop-only"> 角色</span></button>
           <button id="btnHudSave" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="存檔與 Google 雲端同步">💾<span class="hud-desktop-only"> 存檔</span><span id="hudCloudDot" class="hidden inline-block w-2 h-2 rounded-full ml-0.5 align-middle"></span></button>
           <button id="btnToggleAuto" class="hidden hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="自動巡獵（熟練玩家級走位閃避、避開紅圈與蓄力衝刺、殘血優先回血，傷害100%；極限高難王手操仍更穩）＋自動選取推薦功法 [G]">🤖<span class="hud-desktop-only"> 巡獵</span></button>
           <button id="btnReturnTown" class="hidden hud-ctrl-btn xian-btn xian-btn-jade px-2 py-1 text-xs" title="回坊市">🌀<span class="hud-desktop-only"> 回坊市</span></button>
@@ -1504,7 +1519,7 @@
           ⛰️ 踏入黃楓谷仙坊
         </button>
         <button id="btnTitleCharSelect" class="xian-btn xian-btn-jade px-4 py-2.5 sm:py-3 text-xs sm:text-sm shrink-0">
-          👥 選擇角色 <span id="titleSlotCount" class="font-mono text-[#fef08a]">(1/4)</span>
+          👥 選擇角色 <span id="titleSlotCount" class="font-mono text-[#fef08a]">(1/6)</span>
         </button>
         <button id="btnTitleSave" class="xian-btn px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm shrink-0">
           💾 存檔
@@ -1514,14 +1529,14 @@
   </div>
 </div>
 
-<!-- ==================== CHARACTER SELECT OVERLAY (4 SLOTS) ==================== -->
+<!-- ==================== CHARACTER SELECT OVERLAY (6 SLOTS) ==================== -->
 <div id="charSelectOverlay" style="z-index:45" class="fixed inset-0 hidden flex items-center justify-center p-2 sm:p-4 bg-gradient-to-b from-[#070c14]/94 via-[#0d1624]/92 to-[#070b12]/96 backdrop-blur-sm">
   <div class="xian-window w-full max-w-5xl overflow-hidden flex flex-col max-h-[94vh] border-[#eab308]">
     <div class="xian-header-gold px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <span class="text-base sm:text-lg">👥</span>
         <span class="font-brush font-black tracking-widest text-sm sm:text-lg truncate">選擇修仙角色</span>
-        <span id="charSelectCountBadge" class="text-[10px] sm:text-xs font-mono font-black bg-black/35 px-2 py-0.5 rounded text-[#fef08a] shrink-0">1 / 4</span>
+        <span id="charSelectCountBadge" class="text-[10px] sm:text-xs font-mono font-black bg-black/35 px-2 py-0.5 rounded text-[#fef08a] shrink-0">1 / 6</span>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
         <span id="charSelectAcctPill" class="desktop-inline-flex cloud-pill">💾 本機模式</span>
@@ -1529,12 +1544,13 @@
       </div>
     </div>
     <div class="p-2.5 sm:p-4 xian-scroll space-y-2.5 sm:space-y-3">
+      <div id="charSelectSeasonBanner" class="hidden rounded-lg border border-[#f472b6]/80 px-2.5 py-1.5 text-[10.5px] sm:text-xs font-bold text-[#fce7f3] leading-snug text-center" style="background:linear-gradient(90deg,rgba(88,28,135,0.65),rgba(131,24,67,0.65))"></div>
       <div id="charSelectRuleNotice" class="hidden rounded-lg border border-[#f59e0b]/80 bg-[#2b1d07]/90 px-2.5 py-1.5 text-[10.5px] sm:text-xs font-bold text-[#fde68a] leading-snug"></div>
       <div id="charSlotsGrid" class="grid grid-cols-2 gap-2 sm:gap-3"></div>
     </div>
     <div class="px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 border-t border-[#334155] bg-[#0d1521]/95 shrink-0">
       <div id="charSelectHint" class="text-[10.5px] sm:text-xs text-[#94a3b8] font-bold text-center sm:text-left">
-        4 個角色格彼此獨立（各自保存境界、裝備、倉庫、靈石與法寶）。
+        6 個角色格彼此獨立（各自保存境界、裝備、倉庫、靈石與法寶）。
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <button id="btnCharSelectSave" class="xian-btn px-3 py-2 text-xs shrink-0">💾 存檔</button>
@@ -2317,13 +2333,15 @@
 <div id="leaderboardOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
   <div class="xian-window w-full max-w-3xl overflow-hidden flex flex-col max-h-[92vh] border-[#eab308]">
     <div class="xian-header-gold px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2">
-      <div class="font-brush font-black text-sm sm:text-base whitespace-nowrap">🏆 天南仙榜・正式版 1.0</div>
+      <div id="lbHeaderTitle" class="font-brush font-black text-sm sm:text-base whitespace-nowrap truncate min-w-0">🏆 天南仙榜・永恆界</div>
       <div class="flex items-center gap-1.5 shrink-0">
         <button id="btnRefreshLb" class="xian-btn px-2 py-0.5 text-[11px]">🔄 刷新</button>
         <button id="btnCloseLb" class="xian-btn px-2.5 py-1 text-xs">✕</button>
       </div>
     </div>
     <div class="p-2.5 sm:p-4 xian-scroll space-y-2">
+      <!-- Season vs Eternal Scope Switcher (auto-shown while a season is active in config/game) -->
+      <div id="lbSeasonBar" class="hidden lb-season-bar"></div>
       <!-- 4 Ranking Tabs -->
       <div id="lbTabsBar" class="lb-tabs-4">
         <button data-lbtab="endless" class="lb-tab-btn active">🗼 鎮魔塔</button>
@@ -6529,9 +6547,50 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.30';
-  const MAX_CHAR_SLOTS = 4;
-  const SLOT_CN_NUMS = ['壹', '貳', '參', '肆'];
+  const CLIENT_BUILD = '1.0.31';
+  const MAX_CHAR_SLOTS = 6;
+  const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
+  const ETERNAL_SEASON_ID = 'eternal';
+  let serverSeason = { id: '', name: '', endAt: '' }; // 預設休賽期；於 Firestore config/game 設定 activeSeasonId 即可開季
+  let serverConfigLoaded = false;
+  function sanitizeSeasonId(raw) {
+    if (typeof raw !== 'string') return ETERNAL_SEASON_ID;
+    const s = raw.trim().toLowerCase();
+    if (!s || s === ETERNAL_SEASON_ID) return ETERNAL_SEASON_ID;
+    return /^[a-z0-9_-]{1,16}$/.test(s) ? s : ETERNAL_SEASON_ID;
+  }
+  function sanitizeOriginSeason(raw) {
+    const s = sanitizeSeasonId(raw);
+    return s === ETERNAL_SEASON_ID ? null : s;
+  }
+  function isSeasonOpen() { return !!(serverSeason && serverSeason.id && serverSeason.id !== ETERNAL_SEASON_ID); }
+  function getEffectiveSeasonId(raw) {
+    const s = sanitizeSeasonId(raw);
+    if (s === ETERNAL_SEASON_ID) return ETERNAL_SEASON_ID;
+    if (isSeasonOpen() && s === serverSeason.id) return serverSeason.id;
+    return serverConfigLoaded ? ETERNAL_SEASON_ID : s;
+  }
+  function getCharEffectiveSeason(sdOrMeta) {
+    return getEffectiveSeasonId(sdOrMeta && sdOrMeta.seasonId);
+  }
+  function getSeasonDisplayName(sid) {
+    const s = sanitizeSeasonId(sid);
+    if (s === ETERNAL_SEASON_ID) return '永恆界（非賽季）';
+    if (isSeasonOpen() && s === serverSeason.id && serverSeason.name) return serverSeason.name;
+    return `${s.toUpperCase()} 賽季`;
+  }
+  function getSeasonShortBadgeHtml(seasonId, originSeason = null, compact = false) {
+    const eff = getEffectiveSeasonId(seasonId);
+    const pad = compact ? 'px-1 py-0 text-[8.5px]' : 'px-1.5 py-0.5 text-[9px] sm:text-[9.5px]';
+    if (eff !== ETERNAL_SEASON_ID) {
+      return `<span class="${pad} font-black rounded shrink-0 whitespace-nowrap" style="background:linear-gradient(90deg,rgba(131,24,67,0.92),rgba(88,28,135,0.92));border:1px solid #f472b6;color:#fce7f3">🌸 ${escHtml(eff.toUpperCase())}賽季</span>`;
+    }
+    const orig = sanitizeOriginSeason(originSeason);
+    if (orig) {
+      return `<span class="${pad} font-black rounded shrink-0 whitespace-nowrap" style="background:rgba(15,32,54,0.9);border:1px solid #38bdf8;color:#bae6fd" title="原 ${escHtml(orig.toUpperCase())} 賽季角色（季末已轉入永恆界）">🏛️ 永恆·${escHtml(orig.toUpperCase())}</span>`;
+    }
+    return `<span class="${pad} font-bold rounded shrink-0 whitespace-nowrap" style="background:rgba(30,41,59,0.85);border:1px solid #475569;color:#cbd5e1">🏛️ 永恆</span>`;
+  }
   const DEFAULT_CHAR_NAMES_MALE = ['韓立', '厲飛雨', '曲魂', '張鐵', '向之禮', '青易居士', '齊雲霄', '玄骨', '凌嘯風', '陳巧天'];
   const DEFAULT_CHAR_NAMES_FEMALE = ['南宮婉', '紫靈', '銀月', '元瑤', '墨彩環', '文思月', '陳巧倩', '董萱兒', '辛如音', '凌玉靈', '菡雲芝', '梅凝'];
   const DEFAULT_CHAR_NAMES = [...DEFAULT_CHAR_NAMES_MALE, ...DEFAULT_CHAR_NAMES_FEMALE];
@@ -6694,24 +6753,73 @@
     }
     return out;
   }
+  function normalizeAccountCosmetics(raw) {
+    const out = {};
+    if (raw && typeof raw === 'object') {
+      for (const [k, v] of Object.entries(raw)) {
+        if (!v || !COSMETIC_MAP[k]) continue;
+        out[k] = (v === true) ? ETERNAL_SEASON_ID : sanitizeSeasonId(String(v));
+      }
+    }
+    return out;
+  }
+  function mergeAccountCosmetics(a, b) {
+    const na = normalizeAccountCosmetics(a), nb = normalizeAccountCosmetics(b);
+    const out = { ...na };
+    for (const [k, vb] of Object.entries(nb)) {
+      const va = out[k];
+      if (!va) { out[k] = vb; continue; }
+      const ea = getEffectiveSeasonId(va), eb = getEffectiveSeasonId(vb);
+      out[k] = (ea === ETERNAL_SEASON_ID || eb === ETERNAL_SEASON_ID) ? ETERNAL_SEASON_ID : va;
+    }
+    return out;
+  }
+  function getEffectiveOwnedCosmetics(sd = null) {
+    const target = sd || (typeof saveData !== 'undefined' ? saveData : null);
+    const out = normalizeOwnedCosmetics(target && target.ownedCosmetics);
+    const acct = normalizeAccountCosmetics((typeof charRoster !== 'undefined' && charRoster && charRoster.accountCosmetics) || null);
+    const charS = getCharEffectiveSeason(target);
+    for (const [cid, src] of Object.entries(acct)) {
+      const effSrc = getEffectiveSeasonId(src);
+      // 永恆（含已結束賽季自動納入）全帳號皆可穿；進行中賽季限定該季角色，季末結束後自動納入永恆！
+      if (effSrc === ETERNAL_SEASON_ID || effSrc === charS) out[cid] = true;
+    }
+    return out;
+  }
+  function getPendingSeasonCosmeticSource(cid, sd = null) {
+    if (!COSMETIC_MAP[cid]) return null;
+    const effOwned = getEffectiveOwnedCosmetics(sd);
+    if (effOwned[cid]) return null;
+    const acct = (typeof charRoster !== 'undefined' && charRoster && charRoster.accountCosmetics) || null;
+    const src = acct && acct[cid] ? getEffectiveSeasonId(acct[cid]) : null;
+    return (src && src !== ETERNAL_SEASON_ID) ? src : null;
+  }
   function unlockCosmetic(id, silent = false) {
     const def = COSMETIC_MAP[id];
     if (!def || !saveData) return false;
     if (!saveData.ownedCosmetics || typeof saveData.ownedCosmetics !== 'object') saveData.ownedCosmetics = {};
-    if (saveData.ownedCosmetics[id]) return false;
+    const charS = getCharEffectiveSeason(saveData);
+    if (!charRoster.accountCosmetics || typeof charRoster.accountCosmetics !== 'object') charRoster.accountCosmetics = {};
+    const prevAcct = charRoster.accountCosmetics[id];
+    const alreadyOnChar = !!saveData.ownedCosmetics[id];
     saveData.ownedCosmetics[id] = true;
+    charRoster.accountCosmetics[id] = (prevAcct === ETERNAL_SEASON_ID) ? ETERNAL_SEASON_ID : charS;
+    if (alreadyOnChar && prevAcct) return false;
+    if (typeof saveRosterLocal === 'function') saveRosterLocal();
     if (!silent) {
       try { sfx.breakthrough(); } catch (_) {}
-      showZoneToast(`✨ 解鎖賽季外觀【${def.icon} ${def.name}】！`, '可於「🪞 霓裳・更衣櫃 → 賽季外觀」隨時穿戴！', 3200, { theme: 'success' });
+      const extraNote = (charS !== ETERNAL_SEASON_ID) ? `（本季可穿，${charS.toUpperCase()} 結束後自動納入永恆界全帳號共用！）` : '（可於「🪞 霓裳・更衣櫃 → 賽季外觀」隨時穿戴！）';
+      showZoneToast(`✨ 解鎖賽季外觀【${def.icon} ${def.name}】！`, extraNote, 3400, { theme: 'success' });
       writeSave(true);
     }
     return true;
   }
   let activeSlotIdx = 0;
   let selectedSlotIdx = 0;
-  let charRoster = { version: 1, resetEpoch: SAVE_EPOCH, activeSlot: 0, slots: [null, null, null, null] };
+  let charRoster = { version: 1, resetEpoch: SAVE_EPOCH, activeSlot: 0, slots: Array(MAX_CHAR_SLOTS).fill(null), accountCosmetics: {} };
   let fbSlotsRuleDenied = false;
   let fbLbMultiRuleDenied = false;
+  const pendingCloudDeletes = {};
   function getLbDocId(uid, slotIdx) {
     const i = Math.max(0, Math.min(MAX_CHAR_SLOTS - 1, Math.round(Number(slotIdx) || 0)));
     return `${uid || '__local_self__'}__slot_${i}`;
@@ -6828,13 +6936,21 @@
       if (runtimeReady && activeModal === 'forceReload') activeModal = null;
       if (typeof showZoneToast === 'function') showZoneToast('✅ 維護完成！', '伺服器已重新開放，歡迎繼續修仙！');
     }
+    const rawSid = (typeof cfg.activeSeasonId === 'string') ? cfg.activeSeasonId.trim().toLowerCase() : '';
+    const nextSid = (rawSid && rawSid !== ETERNAL_SEASON_ID && /^[a-z0-9_-]{1,16}$/.test(rawSid)) ? rawSid : '';
+    const nextName = (typeof cfg.activeSeasonName === 'string' && cfg.activeSeasonName.trim()) ? cfg.activeSeasonName.trim().slice(0, 28) : (nextSid ? `${nextSid.toUpperCase()} 賽季` : '');
+    const nextEnd = (typeof cfg.activeSeasonEnd === 'string' && cfg.activeSeasonEnd.trim()) ? cfg.activeSeasonEnd.trim().slice(0, 24) : '';
+    const changed = (!serverConfigLoaded) || serverSeason.id !== nextSid || serverSeason.name !== nextName || serverSeason.endAt !== nextEnd;
+    serverSeason = { id: nextSid, name: nextName, endAt: nextEnd };
+    serverConfigLoaded = true;
+    if (changed && typeof reconcileSeasonRollover === 'function') reconcileSeasonRollover();
   }
   function attachServerConfigListener() {
     if (!fbDb || fbConfigUnsub) return;
     try {
       fbConfigUnsub = fbDb.collection('config').doc('game').onSnapshot((snap) => {
         if (!snap || !snap.exists) {
-          if (lockedByMaintenance) applyRemoteServerConfig({ maintenance: false });
+          applyRemoteServerConfig({ maintenance: false });
           return;
         }
         applyRemoteServerConfig(snap.data() || {});
@@ -6998,6 +7114,8 @@
   function normalizeSaveObject(p) {
     const def = {
       resetEpoch: SAVE_EPOCH,
+      seasonId: ETERNAL_SEASON_ID,
+      originSeason: null,
       stones: 120,
       unlockedStage: 1,
       unlockedStageMojie: 1,
@@ -7171,6 +7289,8 @@
     const normEndlessWeekly = { weekKey, clearedFloor: rawEw ? Math.max(0, Math.min(ENDLESS_MAX_FLOOR, Math.round(Number(rawEw.clearedFloor) || 0))) : 0 };
     return {
       resetEpoch: SAVE_EPOCH,
+      seasonId: sanitizeSeasonId(p.seasonId),
+      originSeason: sanitizeOriginSeason(p.originSeason),
       stones: Math.max(0, Math.round(Number(p.stones) || 0)),
       unlockedStage: Math.max(1, Math.min(STAGES.length, Math.round(Number(p.unlockedStage) || 1))),
       unlockedStageMojie: Math.max(1, Math.min(STAGES.length, Math.round(Number(p.unlockedStageMojie) || 1))),
@@ -7292,7 +7412,17 @@
     });
   }
   function createEmptyRoster() {
-    return { version: 1, resetEpoch: SAVE_EPOCH, activeSlot: -1, slots: [null, null, null, null] };
+    return { version: 1, resetEpoch: SAVE_EPOCH, activeSlot: -1, slots: Array(MAX_CHAR_SLOTS).fill(null), accountCosmetics: {} };
+  }
+  function applyRolloverToSave(sd) {
+    if (!serverConfigLoaded || !sd || typeof sd !== 'object') return false;
+    const curS = sanitizeSeasonId(sd.seasonId);
+    if (curS !== ETERNAL_SEASON_ID && (!isSeasonOpen() || curS !== serverSeason.id)) {
+      sd.originSeason = sanitizeOriginSeason(sd.originSeason) || curS;
+      sd.seasonId = ETERNAL_SEASON_ID;
+      return true;
+    }
+    return false;
   }
   function buildSlotMeta(slotIdx, sd, withCp = true) {
     if (!sd || !sd.char) return null;
@@ -7309,13 +7439,17 @@
     const charId = (prevMeta && typeof prevMeta.charId === 'string' && prevMeta.charId)
       ? prevMeta.charId
       : `c_${createdTs}_${slotIdx}`;
+    const effSeason = getCharEffectiveSeason(sd);
+    const origSeason = sanitizeOriginSeason(sd.originSeason) || (effSeason !== ETERNAL_SEASON_ID ? effSeason : null);
     return {
       slot: slotIdx,
       charId,
+      seasonId: effSeason,
+      originSeason: origSeason,
       name: sanitizeCharName(ch.name) || (prevMeta && sanitizeCharName(prevMeta.name)) || getCharDisplayName(ch, slotIdx),
       gender: normalizeGender(ch.gender),
       appearance: normalizeAppearance(ch.appearance, ch.gender),
-      equippedCosmetics: normalizeEquippedCosmetics(sd.equippedCosmetics, normalizeOwnedCosmetics(sd.ownedCosmetics)),
+      equippedCosmetics: normalizeEquippedCosmetics(sd.equippedCosmetics, getEffectiveOwnedCosmetics(sd)),
       level: Number(ch.level) || 1,
       paragon: Number(ch.paragon) || 0,
       realmTier: Number(ch.realmTier) || 0,
@@ -7347,6 +7481,8 @@
       out.slots[i] = {
         slot: i,
         charId: (typeof m.charId === 'string' && m.charId) ? m.charId : `c_${mCreated}_${i}`,
+        seasonId: sanitizeSeasonId(m.seasonId),
+        originSeason: sanitizeOriginSeason(m.originSeason),
         name: sanitizeCharName(m.name) || getCharDisplayName({ name: '' }, i),
         gender: normalizeGender(m.gender),
         appearance: normalizeAppearance(m.appearance, m.gender),
@@ -7373,7 +7509,69 @@
     }
     const a = Number(raw.activeSlot);
     out.activeSlot = (Number.isInteger(a) && a >= 0 && a < MAX_CHAR_SLOTS && out.slots[a]) ? a : out.slots.findIndex(Boolean);
+    out.accountCosmetics = normalizeAccountCosmetics(raw.accountCosmetics);
     return out;
+  }
+  function reconcileSeasonRollover(uidOverride = null) {
+    if (!serverConfigLoaded || !charRoster || !Array.isArray(charRoster.slots)) return false;
+    let mutated = false;
+    const acct = normalizeAccountCosmetics(charRoster.accountCosmetics);
+    for (const [cid, src] of Object.entries(acct)) {
+      if (src !== ETERNAL_SEASON_ID && getEffectiveSeasonId(src) === ETERNAL_SEASON_ID) {
+        acct[cid] = ETERNAL_SEASON_ID;
+        mutated = true;
+      }
+    }
+    charRoster.accountCosmetics = acct;
+    const hasSave = (typeof saveData !== 'undefined' && saveData && typeof saveData === 'object');
+    const rolledSlots = [];
+    for (let i = 0; i < MAX_CHAR_SLOTS; i++) {
+      const m = charRoster.slots[i];
+      if (!m) continue;
+      const ms = sanitizeSeasonId(m.seasonId);
+      let slotRolled = false;
+      if (ms !== ETERNAL_SEASON_ID && (!isSeasonOpen() || ms !== serverSeason.id)) {
+        m.originSeason = sanitizeOriginSeason(m.originSeason) || ms;
+        m.seasonId = ETERNAL_SEASON_ID;
+        mutated = true;
+        slotRolled = true;
+      }
+      if (i === activeSlotIdx && hasSave) {
+        if (applyRolloverToSave(saveData)) {
+          m.originSeason = sanitizeOriginSeason(saveData.originSeason) || m.originSeason || null;
+          m.seasonId = ETERNAL_SEASON_ID;
+          mutated = true;
+          slotRolled = true;
+          writeSlotLocal(i, saveData, uidOverride);
+        }
+      } else if (slotRolled) {
+        try {
+          if (localStorage.getItem(getSlotStorageKey(i, uidOverride))) {
+            const lsd = loadSlotLocalSync(i, uidOverride);
+            if (lsd && applyRolloverToSave(lsd)) writeSlotLocal(i, lsd, uidOverride);
+          }
+        } catch (_) {}
+      }
+      if (slotRolled) rolledSlots.push(i);
+    }
+    if (mutated) saveRosterLocal(uidOverride);
+    if (typeof lbLastFetchAt !== 'undefined') lbLastFetchAt = 0;
+    if (typeof runtimeReady !== 'undefined' && runtimeReady) {
+      if (typeof refreshTitleSummary === 'function') refreshTitleSummary();
+      const csOv = document.getElementById('charSelectOverlay');
+      if (csOv && !csOv.classList.contains('hidden') && typeof renderCharSelectOverlay === 'function') renderCharSelectOverlay();
+      const lbOv = document.getElementById('leaderboardOverlay');
+      if (lbOv && !lbOv.classList.contains('hidden') && typeof renderLeaderboardModal === 'function') renderLeaderboardModal();
+      const wdOv = document.getElementById('wardrobeOverlay');
+      if (wdOv && !wdOv.classList.contains('hidden') && typeof renderWardrobeModal === 'function') renderWardrobeModal();
+      if (rolledSlots.length > 0 && typeof showZoneToast === 'function') {
+        showZoneToast('🏛️ 賽季角色已轉入永恆界', `共 ${rolledSlots.length} 位往季角色與賽季外觀已自動納入永恆界！`, 3600, { theme: 'info' });
+      }
+    }
+    if (mutated && fbUser && fbDb && fbCloudDocConfirmed && !saveLockedByRemoteEpoch) {
+      fbPushCloudSave();
+    }
+    return mutated;
   }
   function saveRosterLocal(uidOverride = null) {
     charRoster.version = 1;
@@ -7764,9 +7962,11 @@
         charRoster.activeSlot = activeSlotIdx;
         slotJson = serializeSaveData(targetSd);
         if (!fbSlotsRuleDenied) {
+          if (pendingCloudDeletes[idx]) { try { await pendingCloudDeletes[idx]; } catch (_) {} }
           try {
             await fbDb.collection('players').doc(fbUser.uid).collection('slots').doc(`slot_${idx}`).set({
               slotIndex: idx,
+              seasonId: getCharEffectiveSeason(charRoster.slots[idx]),
               resetEpoch: SAVE_EPOCH,
               meta: charRoster.slots[idx],
               saveJson: slotJson,
@@ -7801,6 +8001,7 @@
         stones: best.stones,
         activeSlot: activeSlotIdx,
         slotsMeta: charRoster.slots.map(m => m || null),
+        accountCosmetics: normalizeAccountCosmetics(charRoster.accountCosmetics),
         lastSavedAt: Date.now(),
         resetEpoch: SAVE_EPOCH,
         schemaVersion: fbSlotsRuleDenied ? 3 : 4,
@@ -7811,12 +8012,14 @@
       // Full overwrite (no merge) so stale pre-1.0 fields can never co-exist with 1.0+ saves!
       await fbDb.collection('players').doc(fbUser.uid).set(payload);
       fbCloudDocConfirmed = true;
-      // Public Leaderboard: per-character doc (`${uid}__slot_${0..3}`) so each created character ranks independently!
+      // Public Leaderboard: per-character doc (`${uid}__slot_${0..5}`) so each created character ranks independently!
       const acctName = fbUser.displayName || 'Google 道友';
       const buildLbDoc = (meta, slotI) => ({
         uid: fbUser.uid,
         slot: slotI,
         charId: meta.charId || `c_${meta.createdAt || Date.now()}_${slotI}`,
+        seasonId: getCharEffectiveSeason(meta),
+        originSeason: sanitizeOriginSeason(meta.originSeason) || '',
         displayName: acctName,
         charName: meta.name || getCharDisplayName({ name: '' }, slotI),
         level: Number(meta.level) || 1,
@@ -7840,6 +8043,7 @@
         const occSlots = [];
         for (let si = 0; si < MAX_CHAR_SLOTS; si++) if (charRoster.slots[si]) occSlots.push(si);
         for (const si of occSlots) {
+          if (pendingCloudDeletes[si]) { try { await pendingCloudDeletes[si]; } catch (_) {} }
           try {
             await fbDb.collection('leaderboard').doc(getLbDocId(fbUser.uid, si)).set(buildLbDoc(charRoster.slots[si], si));
             wroteAnySlotLb = true;
@@ -7857,6 +8061,7 @@
           if (getOccupiedSlotCount() > 0) {
             await fbDb.collection('leaderboard').doc(fbUser.uid).set({
               uid: fbUser.uid,
+              seasonId: ETERNAL_SEASON_ID,
               displayName: acctName,
               charName: best.name || '',
               level: best.level,
@@ -7902,23 +8107,28 @@
   }
   async function fbDeleteCloudSlot(slotIdx) {
     if (!fbUser || !fbDb || saveLockedByRemoteEpoch) return;
-    if (!fbSlotsRuleDenied) {
-      try {
-        await fbDb.collection('players').doc(fbUser.uid).collection('slots').doc(`slot_${slotIdx}`).delete();
-      } catch (e) {
-        if (e && e.code === 'permission-denied') fbSlotsRuleDenied = true;
+    const uid = fbUser.uid;
+    const delTask = (async () => {
+      if (!fbSlotsRuleDenied) {
+        try {
+          await fbDb.collection('players').doc(uid).collection('slots').doc(`slot_${slotIdx}`).delete();
+        } catch (e) {
+          if (e && e.code === 'permission-denied') fbSlotsRuleDenied = true;
+        }
       }
-    }
-    if (!fbLbMultiRuleDenied) {
-      try {
-        await fbDb.collection('leaderboard').doc(getLbDocId(fbUser.uid, slotIdx)).delete();
-      } catch (e) {
-        if (e && e.code === 'permission-denied') fbLbMultiRuleDenied = true;
+      if (!fbLbMultiRuleDenied) {
+        try {
+          await fbDb.collection('leaderboard').doc(getLbDocId(uid, slotIdx)).delete();
+        } catch (e) {
+          if (e && e.code === 'permission-denied') fbLbMultiRuleDenied = true;
+        }
       }
-    }
-    if (getOccupiedSlotCount() === 0) {
-      try { await fbDb.collection('leaderboard').doc(fbUser.uid).delete(); } catch (_) {}
-    }
+      if (getOccupiedSlotCount() === 0) {
+        try { await fbDb.collection('leaderboard').doc(uid).delete(); } catch (_) {}
+      }
+    })().finally(() => { if (pendingCloudDeletes[slotIdx] === delTask) delete pendingCloudDeletes[slotIdx]; });
+    pendingCloudDeletes[slotIdx] = delTask;
+    await delTask;
     await fbPushCloudSave();
   }
   async function fbPullSlotCloud(uid, slotIdx) {
@@ -7981,10 +8191,21 @@
     try {
       fbLastPullHadDupTreasures = false;
       fbPullForceWiped = false;
+      if (!serverConfigLoaded && fbDb) {
+        try {
+          const cSnap = await fbDb.collection('config').doc('game').get();
+          applyRemoteServerConfig((cSnap && cSnap.exists) ? (cSnap.data() || {}) : { maintenance: false });
+        } catch (_) {}
+        if (saveLockedByRemoteEpoch || forceReloadShouldPurge) {
+          closeAuthGate();
+          return;
+        }
+      }
       const rootSnap = await fbDb.collection('players').doc(user.uid).get();
       const rootData = (rootSnap && rootSnap.exists) ? rootSnap.data() : null;
       let needsPush = false, migratedLegacy = false;
-      const mergedSlotsData = [null, null, null, null];
+      const rolledExtraSlots = [];
+      const mergedSlotsData = Array(MAX_CHAR_SLOTS).fill(null);
       const mergedRoster = createEmptyRoster();
 
       if (rootData && rootData.forceWipe === true) {
@@ -7999,7 +8220,7 @@
 
         // 1. Load local roster & per-slot caches for this UID
         const localRoster = await readRosterLocalAsync(user.uid);
-        const localSlots = [null, null, null, null];
+        const localSlots = Array(MAX_CHAR_SLOTS).fill(null);
         for (let i = 0; i < MAX_CHAR_SLOTS; i++) {
           if (localRoster && localRoster.slots[i]) {
             const lf = await readLatestSlotLocal(i, user.uid);
@@ -8008,7 +8229,7 @@
         }
 
         // 2. Load cloud subcollection slots if available
-        const cloudSlots = [null, null, null, null];
+        const cloudSlots = Array(MAX_CHAR_SLOTS).fill(null);
         if (cloudValid) {
           try {
             const sSnap = await fbDb.collection('players').doc(user.uid).collection('slots').get();
@@ -8062,7 +8283,7 @@
           }
         }
 
-        // 4. If still empty across all 4 slots, migrate legacy single-key UID or offline local save into Slot 0
+        // 4. If still empty across all 6 slots, migrate legacy single-key UID or offline local save into Slot 0
         if (!mergedSlotsData.some(Boolean)) {
           const legUid = await readLatestLocalSave(`${STORAGE_KEY}_uid_${user.uid}`, `${WIN_SAVE_PREFIX}${user.uid}:`);
           const legOff = await readLatestLocalSave(STORAGE_KEY, WIN_SAVE_PREFIX);
@@ -8084,7 +8305,41 @@
           }
         }
 
-        // 5. Build roster metadata
+        // 5. Merge account cosmetics, apply ended-season rollover & build roster metadata
+        mergedRoster.accountCosmetics = mergeAccountCosmetics(
+          cloudValid ? rootData.accountCosmetics : null,
+          localRoster && localRoster.accountCosmetics
+        );
+        for (const [cid, src] of Object.entries(mergedRoster.accountCosmetics)) {
+          if (src !== ETERNAL_SEASON_ID && getEffectiveSeasonId(src) === ETERNAL_SEASON_ID) {
+            mergedRoster.accountCosmetics[cid] = ETERNAL_SEASON_ID;
+            needsPush = true;
+          }
+        }
+        for (let i = 0; i < MAX_CHAR_SLOTS; i++) {
+          const sd = mergedSlotsData[i];
+          if (!sd) continue;
+          if (applyRolloverToSave(sd)) {
+            needsPush = true;
+            rolledExtraSlots.push(i);
+          }
+          const effS = getCharEffectiveSeason(sd);
+          if (sd.ownedCosmetics && typeof sd.ownedCosmetics === 'object') {
+            for (const [cid, v] of Object.entries(sd.ownedCosmetics)) {
+              if (!v || !COSMETIC_MAP[cid]) continue;
+              const prev = mergedRoster.accountCosmetics[cid];
+              if (!prev) {
+                mergedRoster.accountCosmetics[cid] = effS;
+                needsPush = true;
+              } else if (prev !== ETERNAL_SEASON_ID && (effS === ETERNAL_SEASON_ID || getEffectiveSeasonId(prev) === ETERNAL_SEASON_ID)) {
+                mergedRoster.accountCosmetics[cid] = ETERNAL_SEASON_ID;
+                needsPush = true;
+              }
+            }
+          }
+        }
+        const prevAcctCos = charRoster.accountCosmetics;
+        charRoster.accountCosmetics = mergedRoster.accountCosmetics;
         for (let i = 0; i < MAX_CHAR_SLOTS; i++) {
           if (mergedSlotsData[i]) {
             mergedSlotsData[i].resetEpoch = SAVE_EPOCH;
@@ -8094,6 +8349,7 @@
             writeSlotLocal(i, mergedSlotsData[i], user.uid);
           }
         }
+        charRoster.accountCosmetics = prevAcctCos;
         const prefA = (cloudValid && Number.isInteger(rootData.activeSlot)) ? rootData.activeSlot : (localRoster ? localRoster.activeSlot : 0);
         mergedRoster.activeSlot = (prefA >= 0 && prefA < MAX_CHAR_SLOTS && mergedRoster.slots[prefA]) ? prefA : mergedRoster.slots.findIndex(Boolean);
       }
@@ -8122,6 +8378,11 @@
       saveRosterLocal(user.uid);
       if (needsPush || !rootData || saveEpochWipedNotice || fbLastPullHadDupTreasures) {
         await fbPushCloudSave(activeSlotIdx, saveData);
+        for (const ri of rolledExtraSlots) {
+          if (ri !== activeSlotIdx && mergedSlotsData[ri] && !fbSlotsRuleDenied) {
+            await fbPushCloudSave(ri, mergedSlotsData[ri]);
+          }
+        }
       } else {
         fbCloudDocConfirmed = true;
         fbLastCloudAt = Date.now(); fbSyncState = 'synced';
@@ -8214,6 +8475,7 @@
     }
     try { if (fbAuth) await fbAuth.signOut(); } catch (_) {}
     fbUser = null; fbSyncState = 'local'; fbLastCloudAt = 0; fbDirty = false; fbSlotsRuleDenied = false; fbLbMultiRuleDenied = false;
+    Object.keys(pendingCloudDeletes).forEach(k => delete pendingCloudDeletes[k]);
     closeAllModals();
     scene = 'title'; state = null; activeModal = saveLockedByRemoteEpoch ? 'forceReload' : null;
     ['hudLayer','endOverlay','levelUpOverlay','breakthroughOverlay','charSelectOverlay','charActionOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
@@ -8253,7 +8515,7 @@
       saveRosterLocal();
       return leg;
     }
-    // Fresh offline player: initialize Slot 0 ready to play (can delete/create up to 4 slots freely!)
+    // Fresh offline player: initialize Slot 0 ready to play (can delete/create up to 6 slots freely!)
     const fresh = normalizeSaveObject(null);
     fresh.char.name = '韓立';
     fresh.createdAt = fresh.lastSavedAt = Date.now();
@@ -21264,7 +21526,9 @@
     }
     const ch = saveData.char, r = REALMS[ch.realmTier || 0], s = ch.sectId ? SECTS[ch.sectId] : null;
     const nm = sanitizeCharName(ch.name);
-    document.getElementById('titleCurChar').textContent = `${nm ? nm + '・' : ''}${s ? s.name + '・' : ''}${r.short} Lv.${ch.level}`;
+    const effS = getCharEffectiveSeason(saveData);
+    const sPref = (effS !== ETERNAL_SEASON_ID) ? `🌸${effS.toUpperCase()}・` : '';
+    document.getElementById('titleCurChar').textContent = `${sPref}${nm ? nm + '・' : ''}${s ? s.name + '・' : ''}${r.short} Lv.${ch.level}`;
     document.getElementById('titleStageProg').textContent = `${saveData.unlockedStage} / ${STAGES.length}`;
     const trOwned = Object.keys(saveData.treasures || {}).filter(id => saveData.treasures[id] > 0 && TREASURE_MAP[id]).length;
     document.getElementById('titleEqProg').textContent = `${Object.values(saveData.equipped).filter(Boolean).length}/${EQUIP_SLOTS.length} · ${trOwned}/${TREASURES.length}`;
@@ -21350,7 +21614,7 @@
   let petModalSection = 'pet', mountTrackFilter = 'all', selectedMountId = 'wind_boat';
   let codexActiveTab = 'treasure', codexStatusFilter = 'all', codexPage = 0;
   let socketPickerCtx = null, socketPickerPage = 0, compareBagUid = null, compareTargetSlot = null;
-  let dailyMobTab = 'quests', lbActiveTab = 'endless', lbEntries = [], lbLoading = false, lbErrMsg = '', lbLastFetchAt = 0;
+  let dailyMobTab = 'quests', lbActiveTab = 'endless', lbSeasonScope = ETERNAL_SEASON_ID, lbEntries = [], lbLoading = false, lbErrMsg = '', lbLastFetchAt = 0;
 
   function closeCompareModal() {
     compareBagUid = null;
@@ -21493,9 +21757,20 @@
     if (activeSlotIdx < 0) activeSlotIdx = 0;
     selectedSlotIdx = activeSlotIdx;
     if (!newObj.char.name) newObj.char.name = getCharDisplayName(newObj.char, activeSlotIdx);
+    const isExternalImport = (sourceLabel === '存檔碼' || /\.json$/i.test(String(sourceLabel || '')));
+    if (isExternalImport) {
+      const curS = sanitizeSeasonId(newObj.seasonId);
+      if (curS !== ETERNAL_SEASON_ID) {
+        newObj.originSeason = sanitizeOriginSeason(newObj.originSeason) || curS;
+        newObj.seasonId = ETERNAL_SEASON_ID;
+      }
+    } else {
+      applyRolloverToSave(newObj);
+    }
     saveData = newObj;
     charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
     charRoster.activeSlot = activeSlotIdx;
+    lbLastFetchAt = 0;
     writeSave(true);
     refreshTitleSummary();
     updateAccountSyncUI();
@@ -25495,6 +25770,8 @@
         uid: myUid,
         slot: i,
         charId: meta.charId || `c_${meta.createdAt || Date.now()}_${i}`,
+        seasonId: getCharEffectiveSeason(meta),
+        originSeason: sanitizeOriginSeason(meta.originSeason) || '',
         displayName: acctName,
         charName: meta.name || getCharDisplayName({ name: '' }, i),
         level: Number(meta.level) || 1,
@@ -25522,6 +25799,7 @@
     closeAllModals(false);
     activeModal = 'leaderboard';
     lbActiveTab = ['endless', 'power', 'realm', 'codex'].includes(tab) ? tab : 'endless';
+    lbSeasonScope = (isSeasonOpen() && saveData) ? getCharEffectiveSeason(saveData) : ETERNAL_SEASON_ID;
     document.getElementById('leaderboardOverlay').classList.remove('hidden');
     renderLeaderboardModal();
     fetchGlobalLeaderboard(false);
@@ -25559,6 +25837,8 @@
           uid,
           slot: typeof d.slot === 'number' ? d.slot : 0,
           charId: d.charId || doc.id,
+          seasonId: getEffectiveSeasonId(d.seasonId),
+          originSeason: sanitizeOriginSeason(d.originSeason) || '',
           displayName: d.displayName || '無名道友',
           charName: (typeof d.charName === 'string' && d.charName.trim()) ? d.charName.trim() : '',
           level: Number(d.level) || 1,
@@ -25618,22 +25898,52 @@
     document.querySelectorAll('#lbTabsBar .lb-tab-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.lbtab === lbActiveTab);
     });
+    const seasonOpen = isSeasonOpen();
+    const scope = (seasonOpen && lbSeasonScope === serverSeason.id) ? serverSeason.id : ETERNAL_SEASON_ID;
+    const hdrTitle = document.getElementById('lbHeaderTitle');
+    if (hdrTitle) hdrTitle.textContent = scope !== ETERNAL_SEASON_ID ? `🏆 天南仙榜・${getSeasonDisplayName(scope)}` : '🏆 天南仙榜・永恆界';
+    const sBar = document.getElementById('lbSeasonBar');
+    if (sBar) {
+      if (seasonOpen) {
+        const sName = getSeasonDisplayName(serverSeason.id);
+        const sSub = serverSeason.endAt ? `至 ${serverSeason.endAt} · 季末轉永恆` : '獨立競逐 · 季末轉永恆';
+        sBar.classList.remove('hidden');
+        sBar.innerHTML = `
+          <button type="button" data-lbscope="${escHtml(serverSeason.id)}" class="lb-season-btn${scope === serverSeason.id ? ' active-season' : ''}">
+            <span class="truncate max-w-full">🌸 ${escHtml(sName)}</span>
+            <span class="lb-season-sub truncate max-w-full">${escHtml(sSub)}</span>
+          </button>
+          <button type="button" data-lbscope="${ETERNAL_SEASON_ID}" class="lb-season-btn${scope === ETERNAL_SEASON_ID ? ' active-eternal' : ''}">
+            <span class="truncate max-w-full">🏛️ 永恆仙榜</span>
+            <span class="lb-season-sub truncate max-w-full">非賽季 · 含往季轉入角色</span>
+          </button>`;
+        sBar.querySelectorAll('[data-lbscope]').forEach(btn => {
+          btn.onclick = () => { sfx.gem(); lbSeasonScope = btn.dataset.lbscope || ETERNAL_SEASON_ID; renderLeaderboardModal(); };
+        });
+      } else {
+        sBar.classList.add('hidden');
+        sBar.innerHTML = '';
+      }
+    }
     const myUid = (fbUser && fbUser.uid) ? fbUser.uid : '__local_self__';
     const selfRows = buildSelfLeaderboardEntries();
     const activeSelf = selfRows.find(r => r.isActiveSelf) || selfRows[0] || null;
     const baseList = lbEntries.length
       ? lbEntries.filter(r => r.uid !== myUid).concat(selfRows)
       : selfRows.slice();
-    const sorted = sortLeaderboardEntries(baseList, lbActiveTab);
-    const myRank = activeSelf ? (sorted.findIndex(r => r.docId === activeSelf.docId) + 1) : 0;
+    const scopedList = baseList.filter(r => getEffectiveSeasonId(r.seasonId) === scope);
+    const selfInScope = selfRows.filter(r => getEffectiveSeasonId(r.seasonId) === scope);
+    const activeInScope = !!(activeSelf && getEffectiveSeasonId(activeSelf.seasonId) === scope);
+    const sorted = sortLeaderboardEntries(scopedList, lbActiveTab);
+    const myRank = activeInScope ? (sorted.findIndex(r => r.docId === activeSelf.docId) + 1) : 0;
 
     const myCard = document.getElementById('lbMyCard');
     if (myCard) {
-      if (activeSelf) {
+      if (activeSelf && activeInScope) {
         const r = REALMS[activeSelf.realmTier || 0] || REALMS[0];
         const sec = activeSelf.sectId && SECTS[activeSelf.sectId] ? SECTS[activeSelf.sectId].name : '散修／未入宗';
         const pgTxt = (activeSelf.paragon || 0) > 0 ? ` (+${activeSelf.paragon}悟道)` : '';
-        const cntNote = selfRows.length > 1 ? `<span class="text-[10px] text-[#fde047] shrink-0">（共 ${selfRows.length} 角色上榜）</span>` : '';
+        const cntNote = selfInScope.length > 1 ? `<span class="text-[10px] text-[#fde047] shrink-0">（本榜共 ${selfInScope.length} 角色上榜）</span>` : '';
         myCard.innerHTML = `
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
@@ -25644,6 +25954,9 @@
             </div>
             <div class="shrink-0">${formatLbMetric(activeSelf, lbActiveTab)}</div>
           </div>`;
+      } else if (activeSelf) {
+        const otherNote = selfInScope.length > 0 ? `（本榜您另有 <b class="text-[#fde047]">${selfInScope.length}</b> 角色上榜）` : '';
+        myCard.innerHTML = `<div class="text-center text-[11px] text-[#cbd5e1] font-bold flex items-center justify-center gap-1 flex-wrap">目前角色【<span class="text-[#fef3c7]">${escHtml(activeSelf.charName || activeSelf.displayName)}</span>】屬 ${getSeasonShortBadgeHtml(activeSelf.seasonId, activeSelf.originSeason, true)}，未列入${scope !== ETERNAL_SEASON_ID ? '本季仙榜' : '永恆仙榜'}${otherNote}</div>`;
       } else {
         myCard.innerHTML = '<div class="text-center text-[#94a3b8] font-bold">目前尚無已建立的角色。</div>';
       }
@@ -25665,6 +25978,9 @@
     const cont = document.getElementById('lbListContainer');
     if (cont) {
       cont.innerHTML = '';
+      if (sorted.length === 0) {
+        cont.innerHTML = `<div class="rounded-lg border border-dashed border-[#475569] bg-black/25 px-3 py-6 text-center text-xs font-bold text-[#94a3b8]">${scope !== ETERNAL_SEASON_ID ? '🌸 本賽季尚無上榜紀錄，搶先建立賽季角色奪下榜首！' : '🏛️ 永恆榜尚無紀錄。'}</div>`;
+      }
       const topRows = sorted.slice(0, 50);
       topRows.forEach((row, idx) => {
         const rank = idx + 1;
@@ -25688,6 +26004,10 @@
                 ? `<span class="text-[9px] font-black px-1 py-0.5 rounded bg-[#431407] text-[#fed7aa] border border-[#ea580c] shrink-0">🔥魔劫${row.mojieCleared}</span>`
                 : '';
         const pgSub = (row.paragon || 0) > 0 ? `+${row.paragon}悟` : '';
+        const rowOrig = (scope === ETERNAL_SEASON_ID) ? sanitizeOriginSeason(row.originSeason) : null;
+        const vetTag = rowOrig
+          ? `<span class="text-[8.5px] font-mono font-black px-1 py-0 rounded shrink-0" style="background:rgba(15,32,54,0.9);border:1px solid #38bdf8;color:#bae6fd" title="原 ${escHtml(rowOrig.toUpperCase())} 賽季角色（已轉入永恆界）">${escHtml(rowOrig.toUpperCase())}</span>`
+          : '';
         el.innerHTML = `
           <div class="text-center font-mono font-black ${rank <= 3 ? 'text-base' : 'text-xs text-[#94a3b8]'}">${medal}</div>
           <div class="min-w-0">
@@ -25695,6 +26015,7 @@
               <span class="font-black text-xs sm:text-sm text-[#fef3c7] truncate">${escHtml(primaryName)}</span>
               ${acctSub}
               ${isAct ? '<span class="text-[9px] font-black px-1 py-0.5 rounded bg-[#ca8a04] text-[#fffbeb] shrink-0">我</span>' : isOwnAlt ? '<span class="text-[9px] font-black px-1 py-0.5 rounded bg-[#334155] text-[#cbd5e1] border border-[#64748b] shrink-0">分身</span>' : ''}
+              ${vetTag}
               ${diffTag}
             </div>
             <div class="text-[10px] text-[#94a3b8] truncate">${sec} · ${r.short} Lv.${row.level || 1}${pgSub} · 戰力 ${(row.combatPower || 0).toLocaleString()}</div>
@@ -25706,7 +26027,7 @@
   }
 
   // =========================================================================
-  // 15Z. 4-SLOT CHARACTER SELECT / CREATE / SWITCH / DELETE
+  // 15Z. 6-SLOT CHARACTER SELECT / CREATE / SWITCH / DELETE
   // =========================================================================
   function fmtSlotTime(ts) {
     if (!ts) return '剛建立';
@@ -25725,7 +26046,7 @@
   // ==================== WARDROBE / PAPER-DOLL MODAL (霓裳易容閣) ====================
   let wdState = { tab: 'base', app: null, cos: null, slotFilter: 'all', dir: 1, showMount: false };
   function getWdUnownedPreviewNames() {
-    const owned = (saveData && saveData.ownedCosmetics) || {};
+    const owned = getEffectiveOwnedCosmetics(saveData);
     const names = [];
     if (!wdState.cos) return names;
     for (const sl of COSMETIC_SLOTS) {
@@ -25789,7 +26110,7 @@
   function openWardrobeModal(tab = 'base') {
     if (!saveData || !saveData.char) return;
     const g = normalizeGender(saveData.char.gender);
-    const owned = normalizeOwnedCosmetics(saveData.ownedCosmetics);
+    const owned = getEffectiveOwnedCosmetics(saveData);
     wdState = {
       tab: tab === 'season' ? 'season' : 'base',
       app: normalizeAppearance(saveData.char.appearance, g),
@@ -25806,12 +26127,17 @@
   function saveWardrobeChanges() {
     if (!saveData || !saveData.char || !wdState.app) { closeAllModals(); return; }
     const g = normalizeGender(saveData.char.gender);
-    const owned = normalizeOwnedCosmetics(saveData.ownedCosmetics);
+    const owned = getEffectiveOwnedCosmetics(saveData);
     const skipped = getWdUnownedPreviewNames();
     const cleanApp = normalizeAppearance(wdState.app, g);
     const cleanCos = normalizeEquippedCosmetics(wdState.cos, owned);
     saveData.char.appearance = cleanApp;
     saveData.equippedCosmetics = cleanCos;
+    if (!saveData.ownedCosmetics || typeof saveData.ownedCosmetics !== 'object') saveData.ownedCosmetics = {};
+    for (const sl of COSMETIC_SLOTS) {
+      const id = cleanCos[sl.id];
+      if (id && owned[id]) saveData.ownedCosmetics[id] = true;
+    }
     if (state && state.player) state.player.appearance = { ...cleanApp };
     if (activeSlotIdx >= 0 && charRoster && charRoster.slots && charRoster.slots[activeSlotIdx]) {
       charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, false);
@@ -25834,7 +26160,7 @@
     const g = normalizeGender(ch.gender);
     const isF = g === 'female';
     const app = wdState.app;
-    const owned = normalizeOwnedCosmetics(saveData.ownedCosmetics);
+    const owned = getEffectiveOwnedCosmetics(saveData);
     const unownedPrev = getWdUnownedPreviewNames();
     const hasMount = !!(saveData.equippedMount && saveData.mounts && saveData.mounts[saveData.equippedMount]);
 
@@ -25926,9 +26252,14 @@
         const isOwned = !!owned[c.id];
         const isOn = !!(wdState.cos && wdState.cos[c.slot] === c.id);
         const cls = isOn ? (isOwned ? 'wd-cos-card equipped' : 'wd-cos-card preview') : 'wd-cos-card';
+        const pendS = !isOwned ? getPendingSeasonCosmeticSource(c.id, saveData) : null;
         const badge = isOwned
           ? (isOn ? '<span style="color:#4ade80;font-weight:900">✓ 已穿戴</span>' : '<span style="color:#5eead4;font-weight:900">點擊穿戴</span>')
-          : (isOn ? '<span style="color:#fde047;font-weight:900">👁️ 預覽中（點卸除）</span>' : '<span style="color:#94a3b8">🔒 尚未開放 · 點預覽</span>');
+          : (isOn
+              ? '<span style="color:#fde047;font-weight:900">👁️ 預覽中（點卸除）</span>'
+              : (pendS
+                  ? `<span style="color:#f9a8d4;font-weight:800">🌸 ${escHtml(pendS.toUpperCase())} 已解鎖（季末納入永恆）</span>`
+                  : '<span style="color:#94a3b8">🔒 尚未開放 · 點預覽</span>'));
         return `<div class="${cls}" data-wd-cos="${c.id}">
           <div class="rounded-lg border flex items-center justify-center text-lg shrink-0" style="width:36px;height:36px;border-color:${c.color};background:rgba(15,23,42,0.85)">${c.icon}</div>
           <div class="min-w-0 flex-1">
@@ -25937,7 +26268,7 @@
               <span class="text-[9px] px-1 rounded font-mono font-black shrink-0" style="background:#2e1065;color:#e9d5ff;border:1px solid #a855f7">${c.season}</span>
             </div>
             <div class="text-[9.5px] text-[#cbd5e1] truncate">${c.desc}</div>
-            <div class="text-[9.5px] mt-0.5 flex items-center justify-between gap-1">
+            <div class="text-[9.5px] mt-0.5 flex items-center justify-between gap-1 flex-wrap">
               <span style="color:#94a3b8">${c.source}</span>${badge}
             </div>
           </div>
@@ -25946,7 +26277,7 @@
       rightHtml = `
         <div class="wd-panel-scroll">
           <div class="rounded-lg border px-2.5 py-1.5 text-[10.5px] text-[#e9d5ff] leading-snug" style="border-color:#a855f7;background:rgba(46,16,101,0.45)">
-            🏆 <b>賽季獎勵預留系統</b>：已預留 4 個獨立外觀欄位（羽翼、背部光環、腳底法陣、仙袂飄帶）。下列示範外觀目前皆為鎖定狀態，可點擊直接<b>試穿預覽</b>效果，日後賽季開放發放後即可永久解鎖裝備！
+            🏆 <b>賽季獎勵外觀系統</b>：已預留 4 個獨立外觀欄位（羽翼、背部光環、腳底法陣、仙袂飄帶）。進行中賽季解鎖的外觀限當季角色穿戴，<b>賽季結束後自動納入永恆界全帳號共用</b>！未解鎖外觀可點擊直接<b>試穿預覽</b>。
           </div>
           <div class="wd-slot-strip">${slotCards}</div>
           <div class="flex items-center justify-between gap-1.5 flex-wrap">
@@ -26031,8 +26362,10 @@
   }
   function openCharCreateModal(slotIdx) {
     if (slotIdx < 0 || slotIdx >= MAX_CHAR_SLOTS || charRoster.slots[slotIdx]) return;
+    const seasonOpen = isSeasonOpen();
     charPendingAction = {
       mode: 'create', slotIdx, gender: 'male', previewPreset: 'mortal',
+      seasonId: seasonOpen ? serverSeason.id : ETERNAL_SEASON_ID,
       appByGender: { male: createDefaultAppearance('male'), female: createDefaultAppearance('female') },
     };
     const hdr = document.getElementById('charActionHeader');
@@ -26040,11 +26373,29 @@
     document.getElementById('charActionTitle').textContent = `✨ 建立新角色（格位 ${SLOT_CN_NUMS[slotIdx]}）`;
     const suggested = pickRandomCharName(true, 'male');
     let lastAutoName = suggested;
+    const seasonBlockHtml = seasonOpen
+      ? `<div class="space-y-1">
+          <div class="font-black text-[#fde047] text-[11px] sm:text-xs">選擇所屬界域（建立後不可更改）</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btnCreateSeason" class="rounded-lg border px-2.5 py-2 text-left transition" style="border-color:#f472b6;background:linear-gradient(180deg,rgba(88,28,135,0.82),rgba(131,24,67,0.78));opacity:1">
+              <div class="font-black text-xs text-[#fce7f3] flex items-center justify-between gap-1"><span class="truncate">🌸 ${escHtml(getSeasonDisplayName(serverSeason.id))}</span><span data-scheck="season" style="color:#fde047">✓</span></div>
+              <div class="text-[9.5px] font-bold text-[#fbcfe8] mt-0.5 leading-tight">獨立賽季榜 · 季末自動轉永恆${serverSeason.endAt ? `（至 ${escHtml(serverSeason.endAt)}）` : ''}</div>
+            </button>
+            <button type="button" id="btnCreateEternal" class="rounded-lg border px-2.5 py-2 text-left transition" style="border-color:#334155;background:#121622;opacity:0.78">
+              <div class="font-black text-xs text-[#e0f2fe] flex items-center justify-between gap-1"><span class="truncate">🏛️ 永恆界（非賽季）</span><span data-scheck="eternal" class="hidden" style="color:#38bdf8">✓</span></div>
+              <div class="text-[9.5px] font-bold text-[#94a3b8] mt-0.5 leading-tight">永久服 · 獨立永恆榜</div>
+            </button>
+          </div>
+        </div>`
+      : `<div class="rounded-lg border border-[#334155] bg-[#0c1119]/85 px-2.5 py-1.5 text-[10.5px] font-bold text-[#cbd5e1]">
+          🏛️ 目前為休賽期，新角色將建立於【<span style="color:#bae6fd">永恆界（非賽季）</span>】（開季後可於此建立賽季角色）。
+        </div>`;
     const body = document.getElementById('charActionBody');
     body.innerHTML = `
       <div class="text-[#cbd5e1] leading-snug text-[11px] sm:text-xs">
         將於 <b class="text-[#fde047]">第 ${SLOT_CN_NUMS[slotIdx]} 人物格</b> 建立全新的 <b class="text-[#5eead4]">凡人境 Lv.1</b> 修士（獨立保存裝備、倉庫、靈石與法寶）。
       </div>
+      ${seasonBlockHtml}
       <div class="space-y-1.5">
         <div class="flex items-center justify-between gap-1.5 flex-wrap">
           <span class="font-black text-[#fde047]">選擇性別與外觀</span>
@@ -26138,6 +26489,23 @@
     };
     body.querySelector('#btnGenderMale').onclick = () => { sfx.gem(); applyGenderUI('male'); };
     body.querySelector('#btnGenderFemale').onclick = () => { sfx.gem(); applyGenderUI('female'); };
+    if (seasonOpen) {
+      const bs = body.querySelector('#btnCreateSeason'), be = body.querySelector('#btnCreateEternal');
+      const applySeasonUI = (sid) => {
+        const pickS = (sid === serverSeason.id);
+        charPendingAction.seasonId = pickS ? serverSeason.id : ETERNAL_SEASON_ID;
+        bs.style.borderColor = pickS ? '#f472b6' : '#334155';
+        bs.style.background = pickS ? 'linear-gradient(180deg,rgba(88,28,135,0.82),rgba(131,24,67,0.78))' : '#121622';
+        bs.style.opacity = pickS ? '1' : '0.78';
+        be.style.borderColor = pickS ? '#334155' : '#38bdf8';
+        be.style.background = pickS ? '#121622' : 'linear-gradient(180deg,rgba(12,74,110,0.85),rgba(15,23,42,0.92))';
+        be.style.opacity = pickS ? '0.78' : '1';
+        body.querySelector('[data-scheck="season"]').classList.toggle('hidden', !pickS);
+        body.querySelector('[data-scheck="eternal"]').classList.toggle('hidden', pickS);
+      };
+      bs.onclick = () => { sfx.gem(); applySeasonUI(serverSeason.id); };
+      be.onclick = () => { sfx.gem(); applySeasonUI(ETERNAL_SEASON_ID); };
+    }
     body.querySelectorAll('button[data-cprev]').forEach(btn => {
       btn.onclick = () => {
         sfx.gem();
@@ -26158,7 +26526,7 @@
       inp.focus();
     };
     body.querySelector('#btnCharCreateCancel').onclick = closeCharActionOverlay;
-    const submitCreate = (enter) => createCharacterInSlot(slotIdx, inp.value, enter, charPendingAction.gender, charPendingAction.appByGender[charPendingAction.gender]);
+    const submitCreate = (enter) => createCharacterInSlot(slotIdx, inp.value, enter, charPendingAction.gender, charPendingAction.appByGender[charPendingAction.gender], charPendingAction.seasonId);
     body.querySelector('#btnCharCreateOnly').onclick = () => submitCreate(false);
     body.querySelector('#btnCharCreateEnter').onclick = () => submitCreate(true);
     inp.onkeydown = (ev) => { if (ev.key === 'Enter') submitCreate(true); };
@@ -26180,7 +26548,7 @@
     const body = document.getElementById('charActionBody');
     body.innerHTML = `
       <div class="rounded-lg border border-[#ef4444]/80 bg-[#2b0a12]/90 p-3 space-y-1">
-        <div class="font-black text-sm text-[#fecdd3]">${escHtml(meta.name)}</div>
+        <div class="font-black text-sm text-[#fecdd3] flex items-center gap-1.5 flex-wrap"><span>${escHtml(meta.name)}</span>${getSeasonShortBadgeHtml(meta.seasonId, meta.originSeason, false)}</div>
         <div class="text-[#fca5a5] font-bold">${s ? `${s.icon} ${s.name} · ` : ''}${r.name} Lv.${meta.level}${meta.paragon ? ` (+${meta.paragon}悟道)` : ''}</div>
         <div class="text-[11px] font-mono text-[#fda4af]">⚔️ 戰力 ${(meta.combatPower || 100).toLocaleString()} · 🗼 鎮魔塔 ${Math.min(ENDLESS_MAX_FLOOR, meta.bestEndlessWave || 0)}/${ENDLESS_MAX_FLOOR} 層 · 💎 ${(meta.stones || 0).toLocaleString()}</div>
       </div>
@@ -26210,7 +26578,7 @@
     btnOk.onclick = () => deleteCharacterInSlot(slotIdx);
     document.getElementById('charActionOverlay').classList.remove('hidden');
   }
-  async function createCharacterInSlot(slotIdx, rawName, enterAfter = true, gender = 'male', appearance = null) {
+  async function createCharacterInSlot(slotIdx, rawName, enterAfter = true, gender = 'male', appearance = null, seasonId = ETERNAL_SEASON_ID) {
     if (slotIdx < 0 || slotIdx >= MAX_CHAR_SLOTS || charRoster.slots[slotIdx]) return false;
     rosterMutatedByUser = true;
     if (activeSlotIdx >= 0 && charRoster.slots[activeSlotIdx]) {
@@ -26218,7 +26586,10 @@
       charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
     }
     const g = normalizeGender(gender);
+    const effS = (isSeasonOpen() && sanitizeSeasonId(seasonId) === serverSeason.id) ? serverSeason.id : ETERNAL_SEASON_ID;
     const fresh = normalizeSaveObject(null);
+    fresh.seasonId = effS;
+    fresh.originSeason = (effS !== ETERNAL_SEASON_ID) ? effS : null;
     fresh.char.gender = g;
     fresh.char.appearance = normalizeAppearance(appearance, g);
     fresh.char.name = sanitizeCharName(rawName) || pickRandomCharName(true, g);
@@ -26236,11 +26607,12 @@
     refreshTitleSummary();
     sfx.breakthrough();
     writeSave(true);
+    const realmLabel = getSeasonDisplayName(effS);
     if (enterAfter) {
-      enterTown(`✨ 道號【${fresh.char.name}】降世！`, `已於格位 ${SLOT_CN_NUMS[slotIdx]} 開啟凡人 Lv.1 修仙之路！`);
+      enterTown(`✨ 道號【${fresh.char.name}】降世！`, `已於【${realmLabel}】格位 ${SLOT_CN_NUMS[slotIdx]} 開啟凡人 Lv.1 修仙之路！`);
     } else {
       renderCharSelectOverlay();
-      showZoneToast(`✨ 已建立角色【${fresh.char.name}】`, `位於格位 ${SLOT_CN_NUMS[slotIdx]}（凡人 Lv.1）`);
+      showZoneToast(`✨ 已建立角色【${fresh.char.name}】`, `位於【${realmLabel}】格位 ${SLOT_CN_NUMS[slotIdx]}（凡人 Lv.1）`);
     }
     return true;
   }
@@ -26263,6 +26635,10 @@
         }
       }
       if (!loaded.char.name && charRoster.slots[slotIdx].name) loaded.char.name = charRoster.slots[slotIdx].name;
+      if (applyRolloverToSave(loaded)) {
+        loaded.lastSavedAt = Date.now();
+        writeSlotLocal(slotIdx, loaded);
+      }
       activeSlotIdx = slotIdx;
       charRoster.activeSlot = slotIdx;
       saveData = loaded;
@@ -26298,14 +26674,21 @@
     lbEntries = lbEntries.filter(r => r.docId !== _delDocId && !(r.uid === _delUid && !r.isSlotDoc && getOccupiedSlotCount() === 0));
     lbLastFetchAt = 0;
     if (wasActive) {
+      clearTimeout(fbPushTimer);
+      activeSlotIdx = -1;
       const nxt = charRoster.slots.findIndex(Boolean);
       if (nxt >= 0) {
-        activeSlotIdx = nxt;
         selectedSlotIdx = nxt;
         const lf = await readLatestSlotLocal(nxt);
-        saveData = (lf && lf.obj) ? lf.obj : loadSlotLocalSync(nxt);
+        let nextSd = (lf && lf.obj) ? lf.obj : null;
+        if (!nextSd && fbUser && fbDb && !fbSlotsRuleDenied) {
+          nextSd = await fbPullSlotCloud(fbUser.uid, nxt);
+        }
+        if (!nextSd) nextSd = loadSlotLocalSync(nxt);
+        if (applyRolloverToSave(nextSd)) writeSlotLocal(nxt, nextSd);
+        saveData = nextSd;
+        activeSlotIdx = nxt;
       } else {
-        activeSlotIdx = -1;
         selectedSlotIdx = slotIdx;
         saveData = normalizeSaveObject(null);
       }
@@ -26328,11 +26711,21 @@
     const occ = getOccupiedSlotCount();
     const badge = document.getElementById('charSelectCountBadge');
     if (badge) badge.textContent = `${occ} / ${MAX_CHAR_SLOTS}`;
+    const sBanner = document.getElementById('charSelectSeasonBanner');
+    if (sBanner) {
+      if (isSeasonOpen()) {
+        sBanner.classList.remove('hidden');
+        sBanner.innerHTML = `🌸 進行中賽季：<span style="color:#fde047">${escHtml(getSeasonDisplayName(serverSeason.id))}</span>${serverSeason.endAt ? ` · 預計結束：${escHtml(serverSeason.endAt)}` : ''} — 季末角色與賽季外觀自動轉入永恆界`;
+      } else {
+        sBanner.classList.add('hidden');
+        sBanner.innerHTML = '';
+      }
+    }
     const ruleNotice = document.getElementById('charSelectRuleNotice');
     if (ruleNotice) {
       if (fbUser && fbSlotsRuleDenied) {
         ruleNotice.classList.remove('hidden');
-        ruleNotice.textContent = '⚠️ Firestore 尚未開啟 players/{userId}/slots 子集合規則：目前「使用中角色」已正常雲端同步，其餘角色格暫存於本機；請於 Firebase Console 補上 slots 子集合規則以啟用 4 格跨裝置雲端同步。';
+        ruleNotice.textContent = '⚠️ Firestore 尚未開啟 players/{userId}/slots 子集合規則：目前「使用中角色」已正常雲端同步，其餘角色格暫存於本機；請於 Firebase Console 補上 slots 子集合規則以啟用 6 格跨裝置雲端同步。';
       } else {
         ruleNotice.classList.add('hidden');
       }
@@ -26346,7 +26739,7 @@
       const card = document.createElement('div');
       card.dataset.slot = String(i);
       if (!meta) {
-        card.className = `char-slot-card empty p-2.5 sm:p-3.5 flex flex-col items-center justify-center text-center min-h-[188px] sm:min-h-[268px] gap-1.5 sm:gap-2`;
+        card.className = `char-slot-card empty p-2.5 sm:p-3.5 flex flex-col items-center justify-center text-center min-h-[188px] gap-1.5 sm:gap-2`;
         card.innerHTML = `
           <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-dashed border-[#5eead4]/70 bg-[#0c2420]/70 flex items-center justify-center text-2xl sm:text-3xl text-[#5eead4]">＋</div>
           <div class="font-brush font-black text-sm sm:text-base text-[#fef3c7]">建立新角色</div>
@@ -26357,12 +26750,15 @@
         const isSel = (i === selectedSlotIdx);
         const r = REALMS[meta.realmTier || 0] || REALMS[0];
         const s = meta.sectId ? SECTS[meta.sectId] : null;
-        card.className = `char-slot-card${isSel ? ' selected' : ''} p-2 sm:p-3 flex flex-col justify-between min-h-[188px] sm:min-h-[268px] gap-1.5`;
+        card.className = `char-slot-card${isSel ? ' selected' : ''} p-2 sm:p-3 flex flex-col justify-between min-h-[188px] gap-1.5`;
         card.innerHTML = `
           <div class="space-y-1">
             <div class="flex items-center justify-between gap-1">
-              <span class="text-[9.5px] sm:text-[10px] font-mono font-black px-1.5 py-0.5 rounded bg-black/45 border border-white/15 text-[#cbd5e1]">格位 ${SLOT_CN_NUMS[i]}</span>
-              ${isSel ? '<span class="text-[9.5px] sm:text-[10px] font-black px-1.5 py-0.5 rounded bg-[#14532d] border border-[#22c55e] text-[#86efac]">✓ 已選</span>' : `<span class="text-[9px] text-[#94a3b8] truncate">${fmtSlotTime(meta.lastSavedAt)}</span>`}
+              <div class="flex items-center gap-1 min-w-0 flex-wrap">
+                <span class="text-[9.5px] sm:text-[10px] font-mono font-black px-1.5 py-0.5 rounded bg-black/45 border border-white/15 text-[#cbd5e1] shrink-0">格位 ${SLOT_CN_NUMS[i]}</span>
+                ${getSeasonShortBadgeHtml(meta.seasonId, meta.originSeason, true)}
+              </div>
+              ${isSel ? '<span class="text-[9.5px] sm:text-[10px] font-black px-1.5 py-0.5 rounded bg-[#14532d] border border-[#22c55e] text-[#86efac] shrink-0">✓ 已選</span>' : `<span class="text-[9px] text-[#94a3b8] truncate">${fmtSlotTime(meta.lastSavedAt)}</span>`}
             </div>
             <div class="flex flex-col items-center">
               <canvas data-slot-canvas="${i}" width="96" height="96" class="${mob ? 'w-14 h-14' : 'w-20 h-20'} drop-shadow"></canvas>
@@ -27965,8 +28361,12 @@
     }
     if (activeSlotIdx < 0) { setSaveStatus('⚠️ 目前沒有選中的角色格。', true); return; }
     const keepName = (charRoster.slots[activeSlotIdx] && charRoster.slots[activeSlotIdx].name) || getCharDisplayName(saveData.char, activeSlotIdx);
+    const keepSeason = (isSeasonOpen() && getCharEffectiveSeason(saveData) === serverSeason.id) ? serverSeason.id : ETERNAL_SEASON_ID;
+    const keepOrigin = (keepSeason !== ETERNAL_SEASON_ID) ? keepSeason : null;
     deleteSlotLocal(activeSlotIdx);
     saveData = normalizeSaveObject(null);
+    saveData.seasonId = keepSeason;
+    saveData.originSeason = keepOrigin;
     saveData.char.name = keepName;
     saveData.createdAt = saveData.lastSavedAt = Date.now();
     charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
