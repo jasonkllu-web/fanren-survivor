@@ -2517,6 +2517,140 @@
   // =========================================================================
   const SPIRIT_ROOT_BASE_ELEMS = ['gold', 'wood', 'water', 'fire', 'earth'];
   const SPIRIT_ROOT_VAR_ELEMS  = ['lightning', 'wind', 'ice', 'dark'];
+  const SPIRIT_ROOT_CHAOS_CYCLE = ['gold', 'water', 'wood', 'fire', 'earth'];
+  const SPIRIT_ROOT_ALL_ELEMS = ['gold', 'wood', 'water', 'fire', 'earth', 'lightning', 'wind', 'ice', 'dark'];
+  // 異靈根與相近五行半效相容（避免特定門派抽不到同屬神通）；純水天靈根亦相容寒冰半效
+  const SPIRIT_ROOT_AFFINITY = {
+    lightning: ['gold', 'fire'],
+    wind:      ['wood', 'gold'],
+    ice:       ['water'],
+    dark:      ['fire', 'wood'],
+    water:     ['ice'],
+  };
+  const SPIRIT_ROOT_RES_FX_META = {
+    gold:      { fxName:'庚金破虛斬', bg:'rgba(66,42,8,0.82)',  bd:'#fbbf24', fg:'#fef08a', accent:'#fffbeb', short:'破甲斬傷' },
+    wood:      { fxName:'青元綻靈藤', bg:'rgba(14,52,28,0.82)', bd:'#4ade80', fg:'#bbf7d0', accent:'#86efac', short:'緩速微回血' },
+    water:     { fxName:'碧濤漩瀾爆', bg:'rgba(12,48,74,0.82)', bd:'#38bdf8', fg:'#bae6fd', accent:'#7dd3fc', short:'水浪緩速' },
+    fire:      { fxName:'紫羅熾焰蓮', bg:'rgba(76,20,16,0.82)', bd:'#fb923c', fg:'#fed7aa', accent:'#f43f5e', short:'火蓮灼燒' },
+    earth:     { fxName:'厚土鎮嶽印', bg:'rgba(62,45,22,0.82)', bd:'#d6b47a', fg:'#fde68a', accent:'#f59e0b', short:'震印護盾' },
+    lightning: { fxName:'辟邪連鎖雷', bg:'rgba(64,52,10,0.82)', bd:'#fde047', fg:'#fef9c3', accent:'#c084fc', short:'落雷連鎖麻痺' },
+    wind:      { fxName:'九天罡風斬', bg:'rgba(12,56,54,0.82)', bd:'#5eead4', fg:'#ccfbf1', accent:'#99f6e4', short:'風刃提速' },
+    ice:       { fxName:'乾藍寒晶花', bg:'rgba(14,52,82,0.82)', bd:'#7dd3fc', fg:'#e0f2fe', accent:'#bae6fd', short:'寒晶冰緩凍' },
+    dark:      { fxName:'太陰噬魂裂', bg:'rgba(52,16,78,0.82)', bd:'#c084fc', fg:'#f3e8ff', accent:'#e879f9', short:'疊毒蝕魂傷' },
+  };
+  const SKILL_ELEM_OVERRIDES = {
+    spirit_pulse:'wood', spirit_array:'water', core_nova:'fire',
+    qingyuan_shield:'wood', spirit_shock:'wind', tiangang_strike:'lightning',
+    thunder_swords:'lightning', heaven_wrath_talisman:'lightning', ta_t5_myriad_trib:'lightning',
+    ta_t5_celestial_arrow:'lightning', blink_sword:'wind',
+    gold_beetles:'gold', beetle_swarm:'wood', huashen_golden_emperor:'gold',
+    puppet_guardian:'earth', sp_t2_puppet_bolt:'gold', sp_t3_puppet_swarm:'gold',
+    sp_t4_sky_puppet_ray:'lightning', sp_t5_emperor_puppets:'lightning',
+    silver_wolf_pack:'ice', sp_t4_soul_wolf_pack:'dark',
+    sp_t2_venom_bee_swarm:'wood', blood_jade_spider_summon:'dark', sp_t3_gold_spider_net:'wood',
+    sp_t4_ink_dragon_wave:'water', sp_t5_celestial_dragon:'water',
+    sp_t5_myriad_beast_zm:'wood', sp_t4_beast_roar_seal:'earth', ice_phoenix_wing:'ice',
+    flying_ring_throw:'fire', ar_t2_gold_mirror:'fire', ar_t3_sun_moon_wheel:'gold',
+    ar_t4_mirror_beam:'fire', ar_t3_bell_aegis_wave:'earth', ar_t5_celestial_bell:'earth',
+    ar_t5_myriad_array:'gold', ar_t4_chaos_wheels:'wind', mountain_mirror_ray:'gold',
+    purple_gourd_beam:'gold', ar_t5_gourd_heavenray:'gold',
+    blood_cleave:'fire', blood_chain_chop:'fire', bl_t2_blood_thrust:'gold',
+    bl_t2_dual_saber_arc:'gold', bl_t2_blood_chop_seal:'earth', bl_t3_throat_cutter:'wind',
+    bl_t3_crimson_wheel:'fire', bl_t3_execution_beam:'gold', bl_t4_hell_saber_rain:'fire',
+    bl_t4_blood_pierce_wv:'fire', bl_t5_crimson_apoc:'fire', crimson_meteor:'earth',
+    shura_stomp:'earth', earth_splitter:'earth', crimson_rush:'wind', whirlwind_blade:'wind',
+  };
+  const SKILL_ELEM_RULES = [
+    ['lightning', /雷|電|霆|辟邪|紫霄|天罡|閃電/],
+    ['ice',       /冰|寒|霜|雪|凍|乾藍|玄冰|極寒|玄冥/],
+    ['fire',      /血焰|火|焰|炎|焚|陽|灼|煉|丹火|真火|太陽|熔|赤焰|赤帝|赤煞|爆炎|火鴉|鳳|朱雀|熾|煌|炙|烈日|貫日/],
+    ['wind',      /風|颶|嵐|扶搖|瞬|羽|流光|縮地|殘影|幻影|旋風|龍捲|追風|禦風|裂風|飛影|飛鵬|鵬/],
+    ['dark',      /鬼|魂|冥|魔|陰|幽|屍|骨|毒|蠱|噬|暗|夜|蝕|怨|瘟|瘴|腐|羅剎|骷|血海|血獄|血魔|修羅|血煞|煞/],
+    ['water',     /水|海|濤|瀾|潮|浪|雨|泉|露|淵|溟|淨瓶|潤|霧|滄|江|河|靈泉|墨蛟/],
+    ['wood',      /木|青竹|青元|青蓮|藤|花|生機|春|蟲|蜂|蝶|芝|藥|草|綠|森|林|靈木|竹|葉|柳|枝|青蜂/],
+    ['earth',     /土|山|嶽|石|岩|地|鎮|印|塔|鼎|盾|重|泰|玄武|磐|坤|鐘|翻天|碑|隕|崩|金剛|巨嶽|荒|沙|塵|熊|猿|踏/],
+    ['gold',      /金|庚|劍|刀|鋒|刃|斬|劈|針|鏢|箭|矢|槍|鐵|鋼|銅|破甲|穿心|裂空|乾坤|星|戈|斧|錘|弩|刺|銳|芒|斬靈|尺|鏡|葫蘆|寶輪/],
+  ];
+  function getSkillElem(skillOrId) {
+    const sk = (typeof skillOrId === 'string') ? (typeof SKILLS !== 'undefined' && SKILLS[skillOrId]) : skillOrId;
+    if (!sk || sk.type !== 'active') return null;
+    if (sk.elem && SPIRIT_ROOT_RES_FX_META[sk.elem]) return sk.elem;
+    let el = SKILL_ELEM_OVERRIDES[sk.id] || null;
+    if (!el) {
+      const nm = sk.name || '';
+      for (const [k, re] of SKILL_ELEM_RULES) if (re.test(nm)) { el = k; break; }
+    }
+    if (!el) {
+      const ds = sk.desc || '';
+      for (const [k, re] of SKILL_ELEM_RULES) if (re.test(ds)) { el = k; break; }
+    }
+    sk.elem = el || 'gold';
+    return sk.elem;
+  }
+  function getSkillResonance(skillOrId, chOrRoot, realmTierOverride = null) {
+    const elem = getSkillElem(skillOrId);
+    if (!elem || !chOrRoot) return null;
+    const sr = ('spiritRoot' in chOrRoot) ? chOrRoot.spiritRoot : chOrRoot;
+    if (!sr || !SPIRIT_ROOT_GRADES[sr.grade]) return null;
+    const rt = realmTierOverride != null ? realmTierOverride : (chOrRoot.realmTier || 0);
+    const elems = Array.isArray(sr.elems) ? sr.elems : [];
+    const prim = elems[0];
+    if (sr.grade === 'chaos') {
+      if (isChaosAwakened(sr, rt)) {
+        return { elem, kind:'chaos_awakened', dmgPct:0.12, cdrPct:0.06, vfxTier:'high', icd:1.15, dmgFrac:0.62, scale:1.18, chaosRim:true };
+      }
+      if (SPIRIT_ROOT_BASE_ELEMS.includes(elem)) {
+        return { elem, kind:'secondary', dmgPct:0.05, cdrPct:0.02, vfxTier:'light', icd:2.40, dmgFrac:0.24, scale:0.66, chaosRim:false };
+      }
+      return null;
+    }
+    if (sr.grade === 'false') {
+      if (elems.includes(elem)) {
+        return { elem, kind: elem === prim ? 'primary' : 'secondary', dmgPct:0.05, cdrPct:0.03, vfxTier:'none', icd:0, dmgFrac:0, scale:0, chaosRim:false };
+      }
+      return null;
+    }
+    if (sr.grade === 'true') {
+      if (elems.includes(elem)) {
+        const isP = (elem === prim);
+        return { elem, kind: isP ? 'primary' : 'secondary', dmgPct: isP ? 0.11 : 0.08, cdrPct:0.04, vfxTier:'light', icd:2.30, dmgFrac:0.26, scale:0.68, chaosRim:false };
+      }
+      return null;
+    }
+    if (sr.grade === 'variant') {
+      if (elem === prim) return { elem, kind:'primary', dmgPct:0.12, cdrPct:0.06, vfxTier:'std', icd:1.65, dmgFrac:0.45, scale:0.95, chaosRim:false };
+      if ((SPIRIT_ROOT_AFFINITY[prim] || []).includes(elem)) return { elem, kind:'affinity', dmgPct:0.06, cdrPct:0.03, vfxTier:'light', icd:2.20, dmgFrac:0.26, scale:0.68, chaosRim:false };
+      return null;
+    }
+    if (sr.grade === 'heaven' || sr.grade === 'heaven_variant') {
+      if (elem === prim) return { elem, kind:'primary', dmgPct:0.16, cdrPct:0.08, vfxTier:'high', icd:1.20, dmgFrac:0.65, scale:1.22, chaosRim:false };
+      if ((SPIRIT_ROOT_AFFINITY[prim] || []).includes(elem)) return { elem, kind:'affinity', dmgPct:0.08, cdrPct:0.04, vfxTier:'std', icd:1.65, dmgFrac:0.42, scale:0.95, chaosRim:false };
+      return null;
+    }
+    return null;
+  }
+  function getSpiritRootResonanceSummary(sr, realmTier = 0) {
+    if (!sr || !SPIRIT_ROOT_GRADES[sr.grade]) return '';
+    const elems = Array.isArray(sr.elems) ? sr.elems : [];
+    const eLbl = (id) => (SPIRIT_ROOT_ELEMS[id] ? `${SPIRIT_ROOT_ELEMS[id].icon}${SPIRIT_ROOT_ELEMS[id].name}` : '');
+    const fxLbl = (id) => (SPIRIT_ROOT_RES_FX_META[id] ? SPIRIT_ROOT_RES_FX_META[id].fxName : '');
+    if (sr.grade === 'chaos') {
+      return isChaosAwakened(sr, realmTier)
+        ? '全 9 屬神通共鳴（傷 +12% · CD -6%）· 虹彩強化特效 · 每 5 次引爆【🌈五行歸元劫】'
+        : '五行神通共鳴（傷 +5% · CD -2%）· 輕量特效 · 化神覺醒後通吃全 9 屬';
+    }
+    if (sr.grade === 'false') {
+      return `${elems.map(eLbl).join('')}神通共鳴（傷 +5% · CD -3%，提純至真靈根解鎖特效）`;
+    }
+    if (sr.grade === 'true') {
+      const p = elems[0];
+      return `${elems.map(eLbl).join('')}神通共鳴（主屬傷 +11%／其餘 +8% · CD -4%）· 輕量特效【${fxLbl(p)}】等`;
+    }
+    const p = elems[0], aff = SPIRIT_ROOT_AFFINITY[p] || [];
+    const isH = (sr.grade === 'heaven' || sr.grade === 'heaven_variant');
+    const affTxt = aff.length ? `；相容 ${aff.map(eLbl).join('')} 半效` : '';
+    return `${eLbl(p)}神通共鳴（傷 +${isH ? 16 : 12}% · CD -${isH ? 8 : 6}%）· ${isH ? '強化' : '標準'}特效【${fxLbl(p)}】${affTxt}`;
+  }
   const SPIRIT_ROOT_ELEMS = {
     gold:      { id:'gold',      name:'金', icon:'🪙', color:'#fbbf24', recSects:['sword','artifact'],  stats:{ critRate:0.06, critMult:0.18 },                   heavenProc:'無視敵人 10% 防禦' },
     wood:      { id:'wood',      name:'木', icon:'🌿', color:'#4ade80', recSects:['spirit','rogue'],    stats:{ hpPct:0.14, regenPct:0.008 },                     heavenProc:'每 10 秒回復 4% 最大氣血' },
@@ -2764,6 +2898,7 @@
       ? `<div class="text-[10.5px] text-[#fde68a] pt-1 border-t border-white/10">✨ 契合宗門參考：<b>${b.recSects.map(id => SECTS[id] ? `${SECTS[id].icon}${SECTS[id].name}` : '').filter(Boolean).join('、')}</b><span class="text-[#94a3b8]">（Lv.30 仍可自由選派）</span></div>`
       : '';
     const hanLiTag = d.hanLi ? `<span class="text-[9.5px] font-black px-1.5 py-0.5 rounded bg-[#14532d] border border-[#4ade80] text-[#bbf7d0]">韓立同款</span>` : '';
+    const resSum = getSpiritRootResonanceSummary(sr, realmTier);
     const chaosCls = d.isChaos ? ' spirit-root-card-chaos' : '';
     return `
       <div class="rounded-xl border-2 p-2.5 sm:p-3 text-left space-y-1.5${chaosCls}" style="background:${d.grade.bg};border-color:${d.grade.border}">
@@ -2779,6 +2914,7 @@
         ${opts.showStory ? `<p class="text-[11px] text-[#cbd5e1] leading-snug">${d.story}</p>` : ''}
         <div class="flex flex-wrap gap-1">${tags}</div>
         ${b.procDesc ? `<div class="text-[10.5px] sm:text-[11px] font-bold rounded px-2 py-1 bg-black/35 border border-white/10" style="color:${d.grade.color}">✦ ${b.procDesc}</div>` : ''}
+        ${resSum ? `<div class="text-[10px] sm:text-[10.5px] font-bold rounded px-2 py-1 bg-black/30 border border-white/10 text-[#e0f2fe]">✨ 神通共鳴：${resSum}</div>` : ''}
         ${recHtml}
         ${opts.footerHtml || ''}
       </div>`;
@@ -3586,6 +3722,30 @@
   function renderSkillDmgBadge(sk, compact = false) {
     const info = getSkillDmgInfo(sk);
     return `<span class="font-black rounded shrink-0" style="background:${info.bg};border:1px solid ${info.bd};color:${info.fg};padding:${compact ? '0 4px' : '1px 5px'};font-size:${compact ? '9.5px' : '10px'};line-height:1.25;display:inline-flex;align-items:center;gap:2px">${compact ? info.label : `${info.ico}${info.label}`}</span>`;
+  }
+  function renderSkillElemBadge(sk, p = null, compact = false) {
+    const el = getSkillElem(sk);
+    if (!el) return '';
+    const em = SPIRIT_ROOT_ELEMS[el], fm = SPIRIT_ROOT_RES_FX_META[el];
+    if (!em || !fm) return '';
+    const res = p ? getSkillResonance(sk, p) : null;
+    if (res) {
+      const isChaos = res.kind === 'chaos_awakened';
+      const bd = isChaos ? '#f472b6' : fm.bd;
+      const bg = isChaos ? 'linear-gradient(90deg,rgba(88,28,135,0.88),rgba(131,24,67,0.88))' : fm.bg;
+      return `<span class="font-black rounded shrink-0" style="background:${bg};border:1px solid ${bd};color:${fm.fg};box-shadow:0 0 6px ${bd}55;padding:${compact ? '0 4px' : '1px 5px'};font-size:${compact ? '9.5px' : '10px'};line-height:1.25;display:inline-flex;align-items:center;gap:2px">${isChaos ? '🌈' : '✨'}${em.icon}${em.name}共鳴</span>`;
+    }
+    return `<span class="font-bold rounded shrink-0" style="background:rgba(15,23,42,0.75);border:1px solid ${fm.bd}77;color:${fm.fg};padding:${compact ? '0 4px' : '1px 4px'};font-size:${compact ? '9px' : '9.5px'};line-height:1.25;display:inline-flex;align-items:center;gap:1px">${em.icon}${em.name}</span>`;
+  }
+  function renderSkillResonanceLine(sk, p = null) {
+    const res = p ? getSkillResonance(sk, p) : null;
+    if (!res) return '';
+    const fm = SPIRIT_ROOT_RES_FX_META[res.elem];
+    const isChaos = res.kind === 'chaos_awakened';
+    const tierLbl = res.vfxTier === 'high' ? (isChaos ? '虹彩強化' : '強化') : res.vfxTier === 'std' ? '標準' : res.vfxTier === 'light' ? '輕量' : '';
+    const fxPart = (tierLbl && fm) ? ` · ${tierLbl}【${fm.fxName}】${isChaos ? '（5次歸元劫）' : ''}` : '';
+    const bd = isChaos ? '#f472b6' : (fm ? fm.bd : '#5eead4');
+    return `<div class="mt-1 rounded px-1.5 py-0.5 text-[9.5px] sm:text-[10px] font-black truncate" style="background:${fm ? fm.bg : 'rgba(15,23,42,0.8)'};border:1px solid ${bd};color:${fm ? fm.fg : '#fef08a'}">${isChaos ? '🌈' : '✨'} 靈根共鳴：傷 +${Math.round(res.dmgPct * 100)}% · 冷卻 -${Math.round(res.cdrPct * 100)}%${fxPart}</div>`;
   }
 
   function isSkillAllowed(skillId, ch) {
@@ -6369,7 +6529,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.29';
+  const CLIENT_BUILD = '1.0.30';
   const MAX_CHAR_SLOTS = 4;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆'];
   const DEFAULT_CHAR_NAMES_MALE = ['韓立', '厲飛雨', '曲魂', '張鐵', '向之禮', '青易居士', '齊雲霄', '玄骨', '凌嘯風', '陳巧天'];
@@ -13457,7 +13617,7 @@
       ancLuohouStacks: 0, ancKunpengMoveT: 0, ancKunpengTimer: 0, ancQiankunStacks: 0, ancQiankunMoveAcc: 0, ancQiankunStopCd: 0,
       ancTongtianCd: 3.0, ancQinglianCd: 2.0,
       trDashDmgTimer: 0, trClearProjCd: 3.5, trCdTrimCd: 4.0, trShieldCd: 2.0, trPoisonPulseCd: 3.0, trTalEchoStacks: 0, trTalEchoTimer: 0, trCritThunderCd: 0,
-      rootDashDmgTimer: 0, rootHealCd: 5.0, rootShieldCd: 4.0, rootLightningCd: 3.5, rootFrostCd: 4.0, rootChaosCd: 4.0,
+      rootDashDmgTimer: 0, rootHealCd: 5.0, rootShieldCd: 4.0, rootLightningCd: 3.5, rootFrostCd: 4.0, rootChaosCd: 4.0, rootResCd: 0, rootChaosCharges: 0, rootChaosHealCd: 0,
       // 5 Realm-Tier Signature Mechanics (煉氣靈光 / 築基御風 / 結丹靈壓 / 元嬰法相 / 化神天地元氣領域!)
       qiVeilReady: (ch.realmTier || 0) >= 1, qiVeilCd: 0,
       jindanPulseCd: 5.0, nascentFireCd: 2.2, nascentCheatReady: (ch.realmTier || 0) >= 4,
@@ -13674,6 +13834,159 @@
     }
   }
 
+  function spawnChaosOriginBurst(x, y, p, rawDmg, fromTimer = false, labelTxt = null) {
+    if (!state || !p) return;
+    const sc = (p.aoeMult || 1);
+    const r = Math.round((fromTimer ? 185 : 165) * sc);
+    const dmg = fromTimer
+      ? Math.max(80, Math.round(rawDmg || 120))
+      : Math.max(90 + (p.level || 1) * 3.8, (rawDmg || 60) * 1.15);
+    const cols = ['#fbbf24', '#38bdf8', '#4ade80', '#fb923c', '#d6b47a'];
+    state.effects.push({
+      kind: 'root_chaos_burst', isRootFx: true, vfxAlpha: 0.94,
+      x, y, r, scale: 1.0, color: '#f472b6', life: 0.62, maxLife: 0.62,
+    });
+    state.effects.push({ kind: 'ring', isRootFx: true, vfxAlpha: 0.78, x, y, r: r * 1.05, color: '#fde047', life: 0.44, maxLife: 0.44 });
+    state.effects.push({ kind: 'ring', isRootFx: true, vfxAlpha: 0.72, x, y, r: r * 0.74, color: '#38bdf8', life: 0.36, maxLife: 0.36 });
+    const pCnt = lowPowerMode ? 2 : 4;
+    for (let k = 0; k < 5; k++) spawnParticles(x, y, pCnt, cols[k], { spd: 165, size: 3.6, life: 0.42 });
+    state.shake = Math.max(state.shake || 0, lowPowerMode ? 2.0 : 4.2);
+    for (const ce of state.enemies) {
+      if (!ce.dead && !ce.isEventObj && Math.hypot(ce.x - x, ce.y - y) <= r + (ce.r || 15)) {
+        dealDamage(ce, dmg, 'core_nova', { isProc: true, slow: 2.2, color: '#f5d0fe' });
+      }
+    }
+    if (fromTimer || (p.rootChaosHealCd || 0) <= 0) {
+      const pct = fromTimer ? ((p.rootMods && p.rootMods.chaosWaveHealPct) || 0.03) : 0.03;
+      if (pct > 0) healPlayer(Math.max(4, Math.round(p.maxHp * pct)), false);
+      if (!fromTimer) p.rootChaosHealCd = 3.0;
+    }
+    addFloatText(x, y - 38, labelTxt || (fromTimer ? '🌈 五行歸一！' : '🌈 五行歸元劫！'), '#f472b6', 13, true);
+  }
+  function triggerRootResonanceProc(res, enemy, p, rawDmg, skillId) {
+    if (!state || !res || !enemy || !p) return;
+    p.rootResCd = res.icd || 1.6;
+    const elem = res.elem;
+    const tier = res.vfxTier; // 'light' | 'std' | 'high'
+    const tierIdx = tier === 'high' ? 2 : tier === 'std' ? 1 : 0;
+    const sc = (res.scale || 1.0) * (0.92 + Math.min(0.35, ((p.aoeMult || 1) - 1) * 0.45));
+    const ex = enemy.x, ey = enemy.y;
+    const em = SPIRIT_ROOT_ELEMS[elem] || SPIRIT_ROOT_ELEMS.gold;
+    const fm = SPIRIT_ROOT_RES_FX_META[elem] || SPIRIT_ROOT_RES_FX_META.gold;
+    const baseDmg = Math.max(12 + (p.level || 1) * (0.65 + tierIdx * 0.55), (rawDmg || 30) * (res.dmgFrac || 0.35));
+    const vfxAlpha = tier === 'high' ? 0.92 : tier === 'std' ? 0.84 : 0.72;
+    const chaosRim = !!res.chaosRim;
+    const lp = lowPowerMode ? 0.5 : 1.0;
+    const nPart = (n) => Math.max(2, Math.round(n * (tierIdx === 2 ? 1.0 : tierIdx === 1 ? 0.78 : 0.55) * lp));
+    const hitAoE = (rad, dmgVal, opts) => {
+      for (const o of state.enemies) {
+        if (!o.dead && !o.isEventObj && Math.hypot(o.x - ex, o.y - ey) <= rad + (o.r || 14)) {
+          dealDamage(o, dmgVal, skillId || 'spirit_shock', { isProc: true, color: em.color, ...opts });
+        }
+      }
+    };
+    if (elem === 'gold') {
+      const r = 56 * sc;
+      state.effects.push({ kind:'root_gold', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.36, maxLife:0.36 });
+      spawnParticles(ex, ey, nPart(9), '#fef08a', { spd: 145 * sc, size: 2.8, life: 0.28 });
+      hitAoE(r, baseDmg, { ignoreDef: true });
+    } else if (elem === 'wood') {
+      const r = 62 * sc;
+      state.effects.push({ kind:'root_wood', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.46, maxLife:0.46 });
+      spawnParticles(ex, ey, nPart(8), '#86efac', { spd: 95 * sc, size: 3.1, life: 0.36 });
+      hitAoE(r, baseDmg * 0.88, { slow: 1.4 + tierIdx * 0.5 });
+      const healPct = [0.008, 0.014, 0.020][tierIdx];
+      healPlayer(Math.max(3, Math.round(p.maxHp * healPct)), false);
+    } else if (elem === 'water') {
+      const r = 68 * sc;
+      state.effects.push({ kind:'root_water', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.46, maxLife:0.46 });
+      spawnParticles(ex, ey, nPart(9), '#7dd3fc', { spd: 120 * sc, size: 3.0, life: 0.32 });
+      hitAoE(r, baseDmg * 0.92, { slow: 1.6 + tierIdx * 0.6 });
+    } else if (elem === 'fire') {
+      const r = 66 * sc;
+      state.effects.push({ kind:'root_fire', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.44, maxLife:0.44 });
+      spawnParticles(ex, ey, nPart(10), '#fb923c', { spd: 135 * sc, size: 3.2, life: 0.32 });
+      for (const o of state.enemies) {
+        if (!o.dead && !o.isEventObj && Math.hypot(o.x - ex, o.y - ey) <= r + (o.r || 14)) {
+          dealDamage(o, baseDmg * 0.96, skillId || 'fire_orb', { isProc: true, color: '#fb923c' });
+          o.legBurnTimer = Math.max(o.legBurnTimer || 0, 3.0);
+          o.legBurnDps = Math.max(o.legBurnDps || 0, Math.max(14, baseDmg * (0.28 + tierIdx * 0.08)));
+          o.legBurnSid = skillId || 'fire_orb';
+          if (o.legBurnTick == null) o.legBurnTick = 0.5;
+        }
+      }
+    } else if (elem === 'earth') {
+      const r = 68 * sc;
+      state.effects.push({ kind:'root_earth', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.48, maxLife:0.48 });
+      spawnParticles(ex, ey, nPart(9), '#fde68a', { spd: 120 * sc, size: 3.4, life: 0.32 });
+      const stDur = [0, 0.55, 0.85][tierIdx];
+      hitAoE(r, baseDmg * 0.95, stDur > 0 ? { stun: stDur } : {});
+      const shPct = [0.025, 0.04, 0.055][tierIdx];
+      const shCap = p.maxHp * 0.20;
+      const curSh = p.legShieldHp || 0;
+      if (curSh < shCap) grantPlayerShield(Math.min(shCap, curSh + p.maxHp * shPct), 10);
+    } else if (elem === 'lightning') {
+      const r = 54 * sc;
+      const bounces = [1, 2, 3][tierIdx];
+      state.effects.push({ kind:'pillar', isRootFx:true, vfxAlpha, x:ex, y:ey, r: r * 1.15, color:'#fde047', life:0.32, maxLife:0.32 });
+      state.effects.push({ kind:'root_lightning', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.38, maxLife:0.38 });
+      const stDur = [0.25, 0.45, 0.65][tierIdx];
+      const hitSet = new Set([enemy]);
+      dealDamage(enemy, baseDmg * 1.05, skillId || 'chain_thunder', { isProc: true, color: '#fde047', stun: stDur });
+      const pts = [{ x: ex, y: ey }];
+      let curX = ex, curY = ey;
+      for (let b = 0; b < bounces; b++) {
+        let nxt = null, bestD = 195 * sc;
+        for (const o of state.enemies) {
+          if (o.dead || o.isEventObj || hitSet.has(o)) continue;
+          const d = Math.hypot(o.x - curX, o.y - curY);
+          if (d < bestD) { bestD = d; nxt = o; }
+        }
+        if (!nxt) break;
+        hitSet.add(nxt);
+        pts.push({ x: nxt.x, y: nxt.y });
+        curX = nxt.x; curY = nxt.y;
+        dealDamage(nxt, baseDmg * 0.78, skillId || 'chain_thunder', { isProc: true, color: '#fde047', stun: stDur * 0.7 });
+      }
+      if (pts.length >= 2) {
+        state.effects.push({ kind:'lightning', isRootFx:true, vfxAlpha, pts, color:'#c084fc', life:0.28, maxLife:0.28 });
+      }
+      spawnParticles(ex, ey, nPart(8), '#fef08a', { spd: 155 * sc, size: 2.8, life: 0.26 });
+    } else if (elem === 'wind') {
+      const r = 70 * sc;
+      state.effects.push({ kind:'root_wind', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.42, maxLife:0.42 });
+      spawnParticles(ex, ey, nPart(9), '#99f6e4', { spd: 150 * sc, size: 2.6, life: 0.28 });
+      hitAoE(r, baseDmg * 0.94, {});
+      p.spiritHaste = Math.max(p.spiritHaste || 0, [1.2, 1.8, 2.4][tierIdx]);
+    } else if (elem === 'ice') {
+      const r = 68 * sc;
+      state.effects.push({ kind:'root_ice', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.48, maxLife:0.48 });
+      spawnParticles(ex, ey, nPart(10), '#bae6fd', { spd: 115 * sc, size: 3.1, life: 0.34 });
+      const frDur = [0, 0.45, 0.75][tierIdx];
+      hitAoE(r, baseDmg * 0.92, frDur > 0 ? { slow: 2.4, freeze: frDur } : { slow: 2.0 });
+    } else if (elem === 'dark') {
+      const r = 60 * sc;
+      state.effects.push({ kind:'root_dark', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.44, maxLife:0.44 });
+      spawnParticles(ex, ey, nPart(9), '#e879f9', { spd: 110 * sc, size: 3.1, life: 0.32 });
+      const pSt = tierIdx === 2 ? 2 : 1;
+      for (const o of state.enemies) {
+        if (!o.dead && !o.isEventObj && Math.hypot(o.x - ex, o.y - ey) <= r + (o.r || 14)) {
+          const hasNeg = (o.slowTimer || 0) > 0 || (o.freezeTimer || 0) > 0 || (o.stunTimer || 0) > 0 || (o.poisonStacks || 0) > 0 || (o.legBurnTimer || 0) > 0 || (o.setBladeBurnTimer || 0) > 0;
+          dealDamage(o, baseDmg * (hasNeg ? 1.24 : 0.92), skillId || 'soul_banner', { isProc: true, color: '#c084fc' });
+          applyGhostPoison(o, pSt, baseDmg * 0.7, skillId || 'soul_banner', p);
+        }
+      }
+    }
+    // 覺醒混沌聖靈根：每次共鳴充能 +1（金→水→木→火→土），滿 5 層引爆【🌈 五行歸元劫】！
+    if (res.kind === 'chaos_awakened') {
+      p.rootChaosCharges = (p.rootChaosCharges || 0) + 1;
+      if (p.rootChaosCharges >= 5) {
+        p.rootChaosCharges = 0;
+        spawnChaosOriginBurst(ex, ey, p, rawDmg, false, '🌈 五行歸元劫！');
+      }
+    }
+  }
+
   function dealDamage(enemy, rawDmg, skillId, opts = {}) {
     if (!enemy || enemy.dead) return 0;
     const p = state.player, sk = SKILLS[skillId];
@@ -13714,6 +14027,8 @@
     // 修羅上古＊綠套（乾坤玉帶）＋ 虛天殿補天丹 ＋ 天生靈根 獨立終傷乘區！
     const rm = p.rootMods || {};
     dynMult *= (p.ancientSetFinalMult || 1.0) * (p.butianFinalMult || 1.0) * (p.rootFinalMult || 1.0);
+    const skillRes = (!opts.isProc && sk && sk.type === 'active') ? getSkillResonance(sk, p) : null;
+    if (skillRes && skillRes.dmgPct > 0) dynMult *= (1 + skillRes.dmgPct);
     if ((p.rootDashDmgTimer || 0) > 0 && (rm.dashDmgPct || 0) > 0) dynMult *= (1 + rm.dashDmgPct);
     if (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) dynMult *= (p.ancientSetBossFinalMult || 1.0);
     // 2 件修羅上古＊暗金玉帶獨立終傷特效（玄天乾坤百納帶／太初混沌縛龍帶）
@@ -13851,6 +14166,10 @@
       for (const sidKey of Object.keys(p.skillTimers || {})) {
         if ((p.skillTimers[sidKey] || 0) > 0.15) p.skillTimers[sidKey] = Math.max(0.05, p.skillTimers[sidKey] - 0.25);
       }
+    }
+    // 靈根共鳴特效觸發（方案 D：真靈根輕量版／異靈根標準版／天靈根強化版／覺醒混沌全 9 屬虹彩＋5 次五行歸元劫）
+    if (skillRes && skillRes.vfxTier !== 'none' && !enemy.isEventObj && (p.rootResCd || 0) <= 0) {
+      triggerRootResonanceProc(skillRes, enemy, p, rawDmg, skillId);
     }
     if (opts.knockback && !enemy.isBoss) {
       const highRealm = state.isTrial || (state.stage && state.stage.id >= 7) || (state.difficulty && state.difficulty !== 'normal');
@@ -16532,7 +16851,7 @@
                 <span class="lvl-card-ico text-xl shrink-0">${sk.icon}</span>
                 <div class="min-w-0">
                   <div class="lvl-card-title font-brush font-black text-sm sm:text-base text-[#fef3c7] truncate">${sk.name}</div>
-                  <div class="flex items-center gap-1 flex-wrap mt-0.5"><span class="text-[10px] font-bold text-[#5eead4] leading-none">${reqLabel}${sk.type === 'active' ? '神通' : '心法'}</span>${renderSkillScopeBadge(sk, false)}${renderSkillDmgBadge(sk, false)}</div>
+                  <div class="flex items-center gap-1 flex-wrap mt-0.5"><span class="text-[10px] font-bold text-[#5eead4] leading-none">${reqLabel}${sk.type === 'active' ? '神通' : '心法'}</span>${renderSkillElemBadge(sk, p, false)}${renderSkillScopeBadge(sk, false)}${renderSkillDmgBadge(sk, false)}</div>
                 </div>
               </div>
               <div class="flex flex-col items-end gap-0.5 shrink-0">
@@ -16541,6 +16860,7 @@
               </div>
             </div>
             <p class="lvl-card-desc text-xs text-[#cbd5e1] mt-1.5">${sk.desc}</p>
+            ${renderSkillResonanceLine(sk, p)}
             ${renderSkillScalingRow(sk, p)}
             ${showDelta ? `<div class="lvl-card-delta mt-1.5 rounded bg-[#0f1622] border border-[#475569] px-2 py-1 text-[11px] text-[#93c5fd]">${deltaTxt}</div>` : ''}
             ${transmuteHintHtml}
@@ -17900,6 +18220,8 @@
     if (p.ancQiankunStopCd > 0) p.ancQiankunStopCd = Math.max(0, p.ancQiankunStopCd - dt);
     if (p.trDashDmgTimer > 0) p.trDashDmgTimer = Math.max(0, p.trDashDmgTimer - dt);
     if (p.rootDashDmgTimer > 0) p.rootDashDmgTimer = Math.max(0, p.rootDashDmgTimer - dt);
+    if (p.rootResCd > 0) p.rootResCd = Math.max(0, p.rootResCd - dt);
+    if (p.rootChaosHealCd > 0) p.rootChaosHealCd = Math.max(0, p.rootChaosHealCd - dt);
     if (p.trCritThunderCd > 0) p.trCritThunderCd = Math.max(0, p.trCritThunderCd - dt);
     if (p.trTalEchoTimer > 0) { p.trTalEchoTimer = Math.max(0, p.trTalEchoTimer - dt); if (p.trTalEchoTimer <= 0) p.trTalEchoStacks = 0; }
     // 66-Treasure Periodic Mechanics (玄天仙藤道樹 / 護體靈盾 / 震散彈幕 / 九幽萬毒共振)
@@ -18010,8 +18332,9 @@
           if (tgt) {
             p.rootLightningCd = rmTick.lightningCd;
             dealDamage(tgt, Math.round((rmTick.lightningBase || 42) + p.level * (rmTick.lightningLv || 2.0)), 'palm_thunder', { isProc: true, color: '#fde047', stun: 0.35 });
-            state.effects.push({ kind: 'ring', x: tgt.x, y: tgt.y, r: 44, color: '#fde047', life: 0.24, maxLife: 0.24 });
-            spawnParticles(tgt.x, tgt.y, 7, '#fef08a', { spd: 120, size: 3.0, life: 0.28 });
+            state.effects.push({ kind: 'pillar', isRootFx: true, vfxAlpha: 0.90, x: tgt.x, y: tgt.y, r: 62, color: '#fde047', life: 0.34, maxLife: 0.34 });
+            state.effects.push({ kind: 'root_lightning', isRootFx: true, vfxAlpha: 0.88, tierIdx: 2, x: tgt.x, y: tgt.y, r: 54, scale: 1.0, color: '#fde047', accent: '#c084fc', life: 0.38, maxLife: 0.38 });
+            spawnParticles(tgt.x, tgt.y, lowPowerMode ? 5 : 10, '#fef08a', { spd: 145, size: 3.0, life: 0.30 });
           } else p.rootLightningCd = 0.8;
         }
       }
@@ -18022,7 +18345,9 @@
           const near = state.enemies.filter(e => !e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= fr + (e.r || 15));
           if (near.length > 0) {
             p.rootFrostCd = rmTick.frostCd;
-            state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: fr, color: '#7dd3fc', life: 0.34, maxLife: 0.34 });
+            state.effects.push({ kind: 'root_ice', isRootFx: true, vfxAlpha: 0.86, tierIdx: 2, x: p.x, y: p.y, r: fr * 0.72, scale: 1.35, color: '#7dd3fc', accent: '#bae6fd', life: 0.48, maxLife: 0.48 });
+            state.effects.push({ kind: 'ring', isRootFx: true, vfxAlpha: 0.74, x: p.x, y: p.y, r: fr, color: '#7dd3fc', life: 0.38, maxLife: 0.38 });
+            spawnParticles(p.x, p.y, lowPowerMode ? 6 : 12, '#bae6fd', { spd: 150, size: 3.2, life: 0.36 });
             const fd = Math.round(24 + p.level * 1.1);
             for (const fe of near) dealDamage(fe, fd, 'spirit_shock', { isProc: true, slow: 2.5, freeze: rmTick.frostFreezeDur || 0.6, color: '#7dd3fc' });
           } else p.rootFrostCd = 0.8;
@@ -18035,12 +18360,8 @@
           const near = state.enemies.filter(e => !e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= cr + (e.r || 15));
           if (near.length > 0) {
             p.rootChaosCd = rmTick.chaosWaveCd;
-            state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: cr, color: '#f472b6', life: 0.38, maxLife: 0.38 });
-            state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: cr * 0.72, color: '#38bdf8', life: 0.32, maxLife: 0.32 });
             const cdmg = Math.round((rmTick.chaosWaveBase || 70) + p.level * (rmTick.chaosWaveLv || 3.0));
-            for (const ce of near) dealDamage(ce, cdmg, 'core_nova', { isProc: true, slow: 1.8, color: '#f5d0fe' });
-            if (rmTick.chaosWaveHealPct) healPlayer(Math.max(4, Math.round(p.maxHp * rmTick.chaosWaveHealPct)), false);
-            addFloatText(p.x, p.y - 36, '🌈 五行歸一！', '#f472b6', 12, true);
+            spawnChaosOriginBurst(p.x, p.y, p, cdmg, true, '🌈 五行歸一！');
           } else p.rootChaosCd = 0.8;
         }
       }
@@ -18281,7 +18602,9 @@
       p.skillTimers[sid] = (p.skillTimers[sid] || 0) - dt;
       if (p.skillTimers[sid] <= 0) {
         const trCdMult = isSkillTransmuted(sid) ? 0.78 : 1.0;
-        p.skillTimers[sid] = Math.max(0.20, sk.cd * trCdMult * (1 - effCdrNow));
+        const _sRes = getSkillResonance(sk, p);
+        const resCdMult = (_sRes && _sRes.cdrPct > 0) ? (1 - _sRes.cdrPct) : 1.0;
+        p.skillTimers[sid] = Math.max(0.18, sk.cd * trCdMult * resCdMult * (1 - effCdrNow));
         castSkill(sid, lv);
       }
     }
@@ -20126,6 +20449,20 @@
       ctx.strokeStyle = 'rgba(52,211,153,0.78)'; ctx.lineWidth = 2.4; ctx.setLineDash([7, 5]);
       ctx.beginPath(); ctx.arc(0, 0, 27, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
     }
+    if (isChaosAwakened(p.spiritRoot, p.realmTier) && (p.rootChaosCharges || 0) > 0) {
+      const chCols = ['#fbbf24', '#38bdf8', '#4ade80', '#fb923c', '#d6b47a'];
+      const chCnt = Math.min(5, p.rootChaosCharges);
+      const pulse = chCnt >= 4 ? (1 + Math.sin(state.time * 12) * 0.22) : 1;
+      ctx.save();
+      for (let k = 0; k < chCnt; k++) {
+        const ang = state.time * 2.8 + (k / 5) * Math.PI * 2;
+        const ox = p.x + Math.cos(ang) * 38, oy = p.y - 4 + Math.sin(ang) * 18;
+        ctx.fillStyle = chCols[k] + '44'; ctx.beginPath(); ctx.arc(ox, oy, 6.2 * pulse, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = chCols[k]; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.0;
+        ctx.beginPath(); ctx.arc(ox, oy, 3.6 * pulse, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    }
     for (const sid of ['dageng_array', 'iron_shields']) {
       const lv = p.skills[sid]; if (!lv) continue;
       const isSw = sid === 'dageng_array', isTr = isSkillTransmuted(sid), cfg = getOrbitConfig(sid, lv, p);
@@ -20444,7 +20781,8 @@
     const fxScaleA = state.effects.length > 16 ? 0.44 : 0.62;
     for (const fx of state.effects) {
       const a = Math.max(0, fx.life / fx.maxLife), inv = 1 - a;
-      ctx.save(); ctx.globalAlpha = a * fxScaleA;
+      const effA = fx.isRootFx ? Math.max(fxScaleA, fx.vfxAlpha || 0.86) : fxScaleA;
+      ctx.save(); ctx.globalAlpha = a * effA;
       if (fx.kind === 'arc') {
         ctx.translate(fx.x, fx.y); ctx.rotate(fx.ang);
         const h = fx.spread * 0.5, oR = fx.r * (0.90 + inv * 0.14), iR = oR * 0.62;
@@ -20509,11 +20847,207 @@
         for (const pt of fx.pts) {
           ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2); ctx.fill();
         }
+      } else if (fx.kind === 'root_gold') {
+        const rr = fx.r * (0.45 + inv * 0.65), blades = (fx.tierIdx || 0) >= 1 && !lowPowerMode ? 4 : 2;
+        ctx.translate(fx.x, fx.y);
+        ctx.strokeStyle = '#fbbf2444'; ctx.lineWidth = 4.2; ctx.beginPath(); ctx.arc(0, 0, rr * 0.68, 0, Math.PI * 2); ctx.stroke();
+        for (let k = 0; k < blades; k++) {
+          ctx.save(); ctx.rotate(k * (Math.PI / blades) + 0.28 + inv * 0.12);
+          const len = rr * (k < 2 ? 1.18 : 0.88), w = Math.max(2.2, (k < 2 ? 7.5 : 4.8) * a);
+          ctx.fillStyle = k < 2 ? '#fbbf24cc' : '#fde047aa';
+          ctx.beginPath(); ctx.moveTo(-len, 0); ctx.quadraticCurveTo(0, -w, len, 0); ctx.quadraticCurveTo(0, w, -len, 0); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.moveTo(-len * 0.78, 0); ctx.quadraticCurveTo(0, -w * 0.36, len * 0.78, 0); ctx.quadraticCurveTo(0, w * 0.36, -len * 0.78, 0); ctx.fill();
+          ctx.restore();
+        }
+      } else if (fx.kind === 'root_wood') {
+        const rr = fx.r * (0.38 + inv * 0.68), arms = (fx.tierIdx || 0) >= 1 ? 4 : 3;
+        ctx.translate(fx.x, fx.y);
+        ctx.save(); ctx.scale(1, 0.64);
+        ctx.strokeStyle = '#4ade8099'; ctx.lineWidth = 3.0; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#bbf7d0'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, rr * 0.72, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+        ctx.rotate(inv * 2.1);
+        for (let k = 0; k < arms; k++) {
+          ctx.save(); ctx.rotate((k / arms) * Math.PI * 2);
+          ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 3.0; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(rr * 0.16, 0); ctx.quadraticCurveTo(rr * 0.56, -rr * 0.34, rr * 0.92, -rr * 0.08); ctx.stroke();
+          ctx.fillStyle = '#86efac'; ctx.strokeStyle = '#14532d'; ctx.lineWidth = 0.9;
+          ctx.beginPath(); ctx.ellipse(rr * 0.88, -rr * 0.10, 6.2 * (fx.scale || 1), 2.9 * (fx.scale || 1), -0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.restore();
+        }
+      } else if (fx.kind === 'root_water') {
+        const rr = fx.r * (0.35 + inv * 0.72);
+        ctx.translate(fx.x, fx.y);
+        ctx.save(); ctx.scale(1, 0.58);
+        ctx.fillStyle = '#0ea5e922'; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#38bdf8cc'; ctx.lineWidth = 4.2; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, rr * 0.66, 0, Math.PI * 2); ctx.stroke();
+        if ((fx.tierIdx || 0) >= 1) { ctx.strokeStyle = '#7dd3fc99'; ctx.lineWidth = 2.0; ctx.beginPath(); ctx.arc(0, 0, rr * 0.36, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.restore();
+        const drops = lowPowerMode ? 4 : 6;
+        for (let k = 0; k < drops; k++) {
+          const da = (k / drops) * Math.PI * 2 + 0.3;
+          const dx = Math.cos(da) * rr * 0.62, dy = Math.sin(da) * rr * 0.34 - Math.sin(inv * Math.PI) * rr * 0.42;
+          ctx.fillStyle = '#bae6fd'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 0.9;
+          ctx.beginPath(); ctx.ellipse(dx, dy, 2.8, 5.2, Math.cos(da) * 0.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+      } else if (fx.kind === 'root_fire') {
+        const rr = fx.r * (0.36 + inv * 0.70), petals = (fx.tierIdx || 0) >= 2 && !lowPowerMode ? 8 : 6;
+        ctx.translate(fx.x, fx.y);
+        ctx.fillStyle = '#f9731626'; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.fill();
+        ctx.rotate(inv * 1.4);
+        for (let k = 0; k < petals; k++) {
+          ctx.save(); ctx.rotate((k / petals) * Math.PI * 2);
+          ctx.fillStyle = k % 2 === 0 ? '#f43f5ecc' : '#fb923ccc';
+          ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(0, -rr * 0.12);
+          ctx.quadraticCurveTo(rr * 0.34, -rr * 0.56, 0, -rr * 1.02);
+          ctx.quadraticCurveTo(-rr * 0.34, -rr * 0.56, 0, -rr * 0.12);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath(); ctx.moveTo(0, -rr * 0.16);
+          ctx.quadraticCurveTo(rr * 0.15, -rr * 0.44, 0, -rr * 0.68);
+          ctx.quadraticCurveTo(-rr * 0.15, -rr * 0.44, 0, -rr * 0.16);
+          ctx.fill();
+          ctx.restore();
+        }
+      } else if (fx.kind === 'root_earth') {
+        const rr = fx.r * (0.42 + inv * 0.62), fall = Math.pow(a, 2.0) * 56 * (fx.scale || 1);
+        const hw = fx.r * 0.38;
+        ctx.save(); ctx.translate(fx.x, fx.y); ctx.scale(1, 0.56);
+        ctx.strokeStyle = '#f59e0bcc'; ctx.lineWidth = 4.0; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, 0, rr * 0.68, 0, Math.PI * 2); ctx.stroke();
+        const cracks = lowPowerMode ? 4 : 6;
+        ctx.strokeStyle = '#d6b47a'; ctx.lineWidth = 2.0;
+        for (let k = 0; k < cracks; k++) {
+          const ca = (k / cracks) * Math.PI * 2 + 0.2;
+          ctx.beginPath(); ctx.moveTo(Math.cos(ca) * rr * 0.25, Math.sin(ca) * rr * 0.25);
+          ctx.lineTo(Math.cos(ca + 0.14) * rr * 0.64, Math.sin(ca + 0.14) * rr * 0.64);
+          ctx.lineTo(Math.cos(ca - 0.08) * rr * 0.98, Math.sin(ca - 0.08) * rr * 0.98);
+          ctx.stroke();
+        }
+        ctx.restore();
+        ctx.save(); ctx.translate(fx.x, fx.y - fall);
+        ctx.fillStyle = 'rgba(180,83,9,0.42)'; ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.roundRect(-hw, -hw * 0.78, hw * 2, hw * 1.56, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fffbeb'; ctx.font = `900 ${Math.max(14, Math.round(hw * 0.88))}px ${BRUSH_FONT}`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('鎮', 0, 1);
+        ctx.restore();
+      } else if (fx.kind === 'root_lightning') {
+        const rr = fx.r * (0.40 + inv * 0.68), rays = lowPowerMode ? 6 : 8;
+        ctx.translate(fx.x, fx.y);
+        ctx.save(); ctx.scale(1, 0.58);
+        ctx.strokeStyle = '#c084fccc'; ctx.lineWidth = 4.6; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2.0; ctx.beginPath(); ctx.arc(0, 0, rr * 0.74, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+        for (let k = 0; k < rays; k++) {
+          const ra = (k / rays) * Math.PI * 2 + inv * 0.8;
+          ctx.strokeStyle = k % 2 === 0 ? '#fde047' : '#e879f9'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(ra + 0.18) * rr * 0.52, Math.sin(ra + 0.18) * rr * 0.36);
+          ctx.lineTo(Math.cos(ra) * rr * 0.96, Math.sin(ra) * rr * 0.62);
+          ctx.stroke();
+        }
+      } else if (fx.kind === 'root_wind') {
+        const rr = fx.r * (0.40 + inv * 0.68), arcs = (fx.tierIdx || 0) >= 1 ? 4 : 3;
+        ctx.translate(fx.x, fx.y); ctx.rotate(inv * Math.PI * 3.4);
+        for (let k = 0; k < arcs; k++) {
+          const sa = (k / arcs) * Math.PI * 2;
+          ctx.strokeStyle = '#14b8a688'; ctx.lineWidth = 7.2; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.arc(0, 0, rr * 0.86, sa, sa + 1.05); ctx.stroke();
+          ctx.strokeStyle = '#5eead4'; ctx.lineWidth = 3.0;
+          ctx.beginPath(); ctx.arc(0, 0, rr * 0.84, sa + 0.06, sa + 0.98); ctx.stroke();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.arc(0, 0, rr * 0.56, sa + 0.2, sa + 0.85); ctx.stroke();
+        }
+      } else if (fx.kind === 'root_ice') {
+        const rr = fx.r * (0.42 + inv * 0.64);
+        ctx.translate(fx.x, fx.y); ctx.rotate(inv * 0.65);
+        ctx.fillStyle = '#38bdf822'; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#7dd3fccc'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const ca = (k / 6) * Math.PI * 2;
+          if (k === 0) ctx.moveTo(Math.cos(ca) * rr, Math.sin(ca) * rr);
+          else ctx.lineTo(Math.cos(ca) * rr, Math.sin(ca) * rr);
+        }
+        ctx.closePath(); ctx.stroke();
+        for (let k = 0; k < 6; k++) {
+          ctx.save(); ctx.rotate((k / 6) * Math.PI * 2);
+          ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(rr * 0.96, 0); ctx.stroke();
+          if (!lowPowerMode) {
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(rr * 0.55, 0); ctx.lineTo(rr * 0.74, -rr * 0.18);
+            ctx.moveTo(rr * 0.55, 0); ctx.lineTo(rr * 0.74, rr * 0.18);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      } else if (fx.kind === 'root_dark') {
+        const rr = fx.r * (0.44 + inv * 0.62), w = Math.max(3, rr * 0.24 * a);
+        ctx.translate(fx.x, fx.y); ctx.rotate(-0.48);
+        ctx.fillStyle = '#a855f744';
+        ctx.beginPath(); ctx.moveTo(-rr * 1.15, 0); ctx.quadraticCurveTo(0, -w * 1.9, rr * 1.15, 0); ctx.quadraticCurveTo(0, w * 1.9, -rr * 1.15, 0); ctx.fill();
+        ctx.fillStyle = '#140424ee'; ctx.strokeStyle = '#e879f9'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(-rr, 0); ctx.quadraticCurveTo(0, -w, rr, 0); ctx.quadraticCurveTo(0, w, -rr, 0); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#ffffffcc'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(-rr * 0.65, 0); ctx.lineTo(rr * 0.65, 0); ctx.stroke();
+        ctx.strokeStyle = '#c084fc88'; ctx.lineWidth = 2.0; ctx.beginPath(); ctx.arc(0, 0, rr * 0.68, 0, Math.PI * 2); ctx.stroke();
+      } else if (fx.kind === 'root_chaos_burst') {
+        const rr = fx.r * (0.40 + inv * 0.66), c5 = ['#fbbf24', '#38bdf8', '#4ade80', '#fb923c', '#d6b47a'];
+        // Ground 5-color Bagua iridescent array
+        ctx.save(); ctx.translate(fx.x, fx.y); ctx.scale(1, 0.60); ctx.rotate(inv * 1.25);
+        ctx.fillStyle = 'rgba(244,114,182,0.16)'; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#f472b6dd'; ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        for (let k = 0; k < 8; k++) {
+          const oa = (k / 8) * Math.PI * 2;
+          if (k === 0) ctx.moveTo(Math.cos(oa) * rr, Math.sin(oa) * rr);
+          else ctx.lineTo(Math.cos(oa) * rr, Math.sin(oa) * rr);
+        }
+        ctx.closePath(); ctx.stroke();
+        for (let k = 0; k < 5; k++) {
+          const a0 = (k / 5) * Math.PI * 2, a1 = a0 + (Math.PI * 2) / 5 - 0.14;
+          ctx.strokeStyle = c5[k]; ctx.lineWidth = 5.4;
+          ctx.beginPath(); ctx.arc(0, 0, rr * 0.84, a0, a1); ctx.stroke();
+          ctx.strokeStyle = '#ffffffcc'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a0) * rr * 0.78, Math.sin(a0) * rr * 0.78); ctx.stroke();
+        }
+        ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(0, 0, rr * 0.44, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+        // Towering iridescent sky pillar
+        const bw = Math.max(4, fx.r * 0.24 * a), bh = 235;
+        const pg = ctx.createLinearGradient(fx.x, fx.y + 8, fx.x, fx.y - bh);
+        pg.addColorStop(0, 'rgba(244,114,182,0.72)'); pg.addColorStop(0.5, 'rgba(250,204,21,0.38)'); pg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = pg; ctx.fillRect(fx.x - bw, fx.y - bh, bw * 2, bh + 8);
+        const cg = ctx.createLinearGradient(fx.x, fx.y + 4, fx.x, fx.y - bh * 0.94);
+        cg.addColorStop(0, 'rgba(255,255,255,0.82)'); cg.addColorStop(0.65, 'rgba(255,255,255,0.28)'); cg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = cg; ctx.fillRect(fx.x - bw * 0.30, fx.y - bh * 0.94, bw * 0.60, bh * 0.96);
+        // 5 radiating elemental orbs
+        for (let k = 0; k < 5; k++) {
+          const oa = (k / 5) * Math.PI * 2 + inv * 2.2;
+          const ox = fx.x + Math.cos(oa) * rr * 0.92, oy = fx.y + Math.sin(oa) * rr * 0.54 - 8;
+          ctx.fillStyle = c5[k]; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(ox, oy, 5.4 * a + 1.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
       } else {
         const rr = fx.r * (0.30 + inv * 0.72);
         ctx.fillStyle = fx.color + '14'; ctx.beginPath(); ctx.arc(fx.x, fx.y, rr, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = fx.color + '66'; ctx.lineWidth = 3.8; ctx.beginPath(); ctx.arc(fx.x, fx.y, rr, 0, Math.PI * 2); ctx.stroke();
         ctx.strokeStyle = fx.color; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(fx.x, fx.y, rr, 0, Math.PI * 2); ctx.stroke();
+      }
+      if (fx.chaosRim) {
+        const cr = (fx.r || 60) * (0.76 + inv * 0.38), c5 = ['#f472b6', '#fde047', '#38bdf8', '#4ade80', '#c084fc'];
+        ctx.restore(); ctx.save(); ctx.globalAlpha = a * 0.88;
+        ctx.translate(fx.x, fx.y); ctx.rotate(-inv * 2.4);
+        for (let k = 0; k < 5; k++) {
+          const a0 = (k / 5) * Math.PI * 2;
+          ctx.strokeStyle = c5[k]; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.arc(0, 0, cr, a0, a0 + 0.82); ctx.stroke();
+        }
       }
       ctx.restore();
     }
@@ -26745,11 +27279,24 @@
       const trMeta = isTr ? ((state.transmutedInfos && state.transmutedInfos[sid]) || getSkillTransmuteMeta(sid)) : null;
       const s = document.createElement('div'); s.className = `hotbar-slot${isTr ? ' transmuted' : ''}`;
       const scInfo = getSkillScalingInfo(sk, p);
+      const sElem = getSkillElem(sk), sEm = sElem ? SPIRIT_ROOT_ELEMS[sElem] : null, sFm = sElem ? SPIRIT_ROOT_RES_FX_META[sElem] : null;
+      const sRes = getSkillResonance(sk, p);
+      const resTip = sRes ? ` · ${sRes.kind === 'chaos_awakened' ? '🌈' : '✨'}靈根共鳴 +${Math.round(sRes.dmgPct * 100)}%傷/-${Math.round(sRes.cdrPct * 100)}%CD${sRes.vfxTier !== 'none' && sFm ? ` [${sFm.fxName}]` : ''}` : '';
+      const elemTip = sEm ? `${sEm.icon}${sEm.name}·` : '';
       s.title = isTr
-        ? `🌈【質變覺醒】${trMeta.evoName} Lv.${lv}（${scInfo.prefix}：${scInfo.plain}）— ${trMeta.summary}`
-        : `[${dInfo.label}] ${sk.name} Lv.${lv}/${MAX_SKILL_LEVEL}（${scInfo.prefix}：${scInfo.plain}）— ${sk.desc}`;
-      s.style.borderColor = '#eab308';
-      s.innerHTML = `<span class="absolute top-0 left-0 font-black px-1 rounded-br leading-none" style="background:${isTr ? '#7e22ce' : dInfo.bg};color:${isTr ? '#fef08a' : dInfo.fg};font-size:8.5px;border-right:1px solid ${isTr ? '#fde047' : dInfo.bd};border-bottom:1px solid ${isTr ? '#fde047' : dInfo.bd}">${isTr ? '🌈' : dInfo.short}</span><span class="text-lg leading-none">${sk.icon}</span><div class="cd-mask absolute inset-x-0 bottom-0 bg-black/55 pointer-events-none" data-skill="${sid}" style="height:0%"></div><span class="absolute bottom-0 right-0 text-[9px] font-mono font-black px-1 ${isTr ? 'bg-[#7e22ce]/95 text-[#fef08a]' : 'bg-black/80 text-[#fde047]'} rounded-tl">${isTr ? '✦7' : `Lv${lv}`}</span>`;
+        ? `🌈【質變覺醒】${trMeta.evoName} Lv.${lv}（${elemTip}${scInfo.prefix}：${scInfo.plain}${resTip}）— ${trMeta.summary}`
+        : `[${elemTip}${dInfo.label}] ${sk.name} Lv.${lv}/${MAX_SKILL_LEVEL}（${scInfo.prefix}：${scInfo.plain}${resTip}）— ${sk.desc}`;
+      if (!isTr) {
+        if (sRes && sFm) {
+          const rCol = sRes.kind === 'chaos_awakened' ? '#f472b6' : sFm.bd;
+          s.style.borderColor = rCol;
+          s.style.boxShadow = `0 0 7px ${rCol}88, inset 0 0 6px ${rCol}33`;
+        } else {
+          s.style.borderColor = '#eab308';
+        }
+      }
+      const elemCorner = sEm ? `<span class="absolute top-0 right-0 leading-none pointer-events-none" style="font-size:8px;padding:1px 1.5px;border-bottom-left-radius:4px;background:${sRes ? (sRes.kind === 'chaos_awakened' ? '#831843e6' : sFm.bg) : 'rgba(15,23,42,0.72)'}">${sEm.icon}</span>` : '';
+      s.innerHTML = `<span class="absolute top-0 left-0 font-black px-1 rounded-br leading-none" style="background:${isTr ? '#7e22ce' : dInfo.bg};color:${isTr ? '#fef08a' : dInfo.fg};font-size:8.5px;border-right:1px solid ${isTr ? '#fde047' : dInfo.bd};border-bottom:1px solid ${isTr ? '#fde047' : dInfo.bd}">${isTr ? '🌈' : dInfo.short}</span>${elemCorner}<span class="text-lg leading-none">${sk.icon}</span><div class="cd-mask absolute inset-x-0 bottom-0 bg-black/55 pointer-events-none" data-skill="${sid}" style="height:0%"></div><span class="absolute bottom-0 right-0 text-[9px] font-mono font-black px-1 ${isTr ? 'bg-[#7e22ce]/95 text-[#fef08a]' : 'bg-black/80 text-[#fde047]'} rounded-tl">${isTr ? '✦7' : `Lv${lv}`}</span>`;
       bar.appendChild(s);
     });
     for (let ei = actives.length; ei < maxAct; ei++) {
