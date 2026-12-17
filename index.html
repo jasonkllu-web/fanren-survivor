@@ -24,6 +24,7 @@
   input, textarea { user-select: text; -webkit-user-select: text; touch-action: auto; }
   .xian-scroll, .xian-scroll *, .wd-panel-scroll, .wd-panel-scroll * { touch-action: pan-y; }
   .xian-scroll input, .xian-scroll textarea, .wd-panel-scroll input, .wd-panel-scroll textarea { touch-action: auto; }
+  #hudHotbar, #hudHotbar * { touch-action: pan-x; }
   .xian-scroll, .wd-panel-scroll { overscroll-behavior: contain; }
   html, body {
     margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
@@ -148,7 +149,7 @@
   @media (min-width: 640px) { .spirit-root-pill { font-size: 10px; padding: 1.5px 8px; } }
   .bar-dash { background: linear-gradient(180deg, #fde047 0%, #ca8a04 100%); }
 
-  .xian-scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: #8a703e #121822; -webkit-overflow-scrolling: touch; }
+  .xian-scroll { overflow-y: auto; overflow-x: hidden; min-height: 0; scrollbar-width: thin; scrollbar-color: #8a703e #121822; -webkit-overflow-scrolling: touch; }
   .xian-scroll::-webkit-scrollbar { width: 7px; }
   .xian-scroll::-webkit-scrollbar-track { background: #121822; }
   .xian-scroll::-webkit-scrollbar-thumb { background: #8a703e; border-radius: 4px; }
@@ -562,24 +563,39 @@
       border-color: #eab308; color: #fde047;
     }
     .mob-pane-hidden { display: none !important; }
-    /* Global Zero-Scrollbar Mobile Modal Rules across ALL 12 Modals! */
-    #authGateOverlay .xian-window, #titleOverlay .xian-window, #stageOverlay .xian-window, #bagOverlay .xian-window,
-    #treasureOverlay .xian-window, #alchemyOverlay .xian-window, #breakthroughOverlay .xian-window,
-    #pauseOverlay .xian-window, #saveOverlay .xian-window, #endOverlay .xian-window,
-    #equipConfirmOverlay .xian-window, #coreOverlay .xian-window, #socketPickerOverlay .xian-window, #petOverlay .xian-window, #compareOverlay .xian-window, #eventChoiceOverlay .xian-window, #dailyOverlay .xian-window, #leaderboardOverlay .xian-window, #vaultOverlay .xian-window, #xutianOverlay .xian-window, #xutianChoiceOverlay .xian-window, #charSelectOverlay .xian-window, #charActionOverlay .xian-window, #wardrobeOverlay .xian-window {
-      max-height: 95dvh !important;
-    }
-    #authGateOverlay .xian-scroll, #titleOverlay .xian-scroll, #bagOverlay .xian-scroll,
-    #treasureOverlay .xian-scroll, #alchemyOverlay .xian-scroll,
-    #pauseOverlay .xian-scroll, #saveOverlay .xian-scroll, #endOverlay .xian-scroll,
-    #equipConfirmOverlay .xian-scroll, #coreOverlay .xian-scroll, #socketPickerOverlay .xian-scroll, #petOverlay .xian-scroll, #compareOverlay .xian-scroll, #eventChoiceOverlay .xian-scroll, #dailyOverlay .xian-scroll, #leaderboardOverlay .xian-scroll {
-      overflow: hidden !important; padding: 7px 9px !important;
-    }
-    #stageOverlay .xian-scroll, #vaultOverlay .xian-scroll, #xutianOverlay .xian-scroll, #xutianChoiceOverlay .xian-scroll, #charSelectOverlay .xian-scroll, #charActionOverlay .xian-scroll, #breakthroughOverlay .xian-scroll, #wardrobeOverlay .xian-scroll {
-      overflow-y: auto !important; -webkit-overflow-scrolling: touch; padding: 7px 9px !important;
-    }
+    /* Global Mobile Modal & Zero-Scrollbar Rules across ALL Overlays */
+    .xian-window { max-height: 95dvh !important; max-width: calc(100vw - 12px) !important; }
+    .xian-header, .xian-header-gold { flex-shrink: 0 !important; }
+    .xian-scroll { overflow-y: auto !important; overflow-x: hidden !important; -webkit-overflow-scrolling: touch; padding: 7px 9px !important; min-height: 0 !important; }
     .vault-icon-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 4px !important; }
     #townSocialBar { flex-wrap: wrap !important; gap: 4px !important; }
+    /* Fit all 11 town dock buttons cleanly on 1 row down to 320px width (zero horizontal overflow) */
+    .town-side-dock { max-width: calc(100vw - 6px) !important; width: calc(100vw - 6px) !important; }
+    .town-dock-rail {
+      display: grid !important; grid-template-columns: repeat(11, minmax(0, 1fr)) !important;
+      width: 100% !important; max-width: 420px !important; gap: 1.5px !important; padding: 2.5px !important;
+      overflow: visible !important;
+    }
+    .town-dock-btn { width: auto !important; min-width: 0 !important; padding: 3px 0 !important; font-size: 7.5px !important; gap: 1px !important; }
+    .town-dock-ico { font-size: 13px !important; }
+    .town-dock-sub { font-size: 7px !important; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* Compact 2x3 character select grid on mobile */
+    #charSelectOverlay .xian-header-gold { padding: 6px 10px !important; }
+    #charSelectOverlay .xian-scroll { padding: 6px 8px !important; }
+    #charSelectSeasonBanner { padding: 3px 7px !important; font-size: 9.5px !important; }
+    #charSlotsGrid { gap: 5px !important; }
+    #charSlotsGrid .char-slot-card { min-height: 150px !important; padding: 5px 6px !important; gap: 3px !important; }
+    #charSlotsGrid canvas[data-slot-canvas] { width: 42px !important; height: 42px !important; }
+    #charSelectHint { font-size: 9.5px !important; }
+    #charSelectOverlay > .xian-window > div:last-child { padding: 6px 8px !important; gap: 4px !important; }
+    #btnCharSelectEnter { padding-top: 6px !important; padding-bottom: 6px !important; font-size: 0.88rem !important; }
+    /* Wrap endless tower filter pills & remove nested double scroll */
+    .endless-rew-filters { flex-wrap: wrap !important; overflow-x: visible !important; }
+    .endless-rew-grid { max-height: none !important; overflow: visible !important; padding-right: 0 !important; }
+    /* Bag header stays compact & never pushes close button off-screen */
+    #bagOverlay .xian-header-gold { padding: 5px 7px !important; gap: 4px !important; }
+    #bagOverlay .bag-hdr-tools { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; justify-content: flex-end; gap: 3px !important; }
+    #bagOverlay .bag-hdr-tools button, #bagOverlay .bag-hdr-tools > span { font-size: 9.5px !important; padding: 2px 4px !important; }
     .backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-\[2px\] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
     #authGateOverlay .xian-scroll > * + *, #titleOverlay .xian-scroll > * + *, #saveOverlay .xian-scroll > * + *, #endOverlay .xian-scroll > * + *,
     #bagOverlay .xian-scroll > * + *, #treasureOverlay .xian-scroll > * + *, #alchemyOverlay .xian-scroll > * + *,
@@ -700,6 +716,56 @@
     #activeSetBonusBox .set-desc-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     #endHeader { padding: 5px 10px !important; }
     #endSummaryGrid > div { padding: 3px 4px !important; }
+    /* Title fits cleanly in 360x640 with zero vertical scroll */
+    #titleOverlay .xian-header-gold { padding: 5px 10px !important; }
+    #titleOverlay .xian-scroll { padding: 6px 8px !important; }
+    #titleOverlay .xian-scroll > div:first-child { padding: 7px 9px !important; }
+    #titleOverlay .xian-scroll > div:first-child .gap-3 { gap: 4px !important; }
+    #titleOverlay h1 { font-size: 1.15rem !important; line-height: 1.2 !important; }
+    #titleOverlay .grid > div { padding: 4px 5px !important; }
+    #btnEnterTown { padding-top: 7px !important; padding-bottom: 7px !important; font-size: 0.98rem !important; }
+    #btnTitleCharSelect, #btnTitleSave { padding-top: 5px !important; padding-bottom: 5px !important; }
+    /* Stats fits cleanly in 360x640 with zero vertical scroll */
+    #statsOverlay .stats-body { padding: 4px 6px !important; }
+    #statsOverlay .stats-body > * + * { margin-top: 2.5px !important; }
+    #statsOverlay #statsRowsList > * + * { margin-top: 2px !important; }
+    #statsOverlay .stat-row { padding: 2px 6px !important; }
+    #statsOverlay .stat-btn { padding: 2px 6px !important; font-size: 10px !important; }
+    #statsSpiritRootPanel > div { padding: 4px 7px !important; }
+    #statsSpiritRootPanel .text-xs { font-size: 10.5px !important; line-height: 1.2 !important; }
+    #statsSpiritRootPanel .text-\[10px\], #statsSpiritRootPanel .text-\[10\.5px\] { font-size: 9px !important; line-height: 1.18 !important; }
+    /* Stage main tab fits cleanly in 360x640 with zero vertical scroll */
+    #stageOverlay .xian-header { padding: 5px 8px !important; }
+    #stageOverlay .xian-scroll { padding: 5px 7px !important; }
+    #stageMainSection { gap: 4px !important; }
+    #stageMainSection > * + * { margin-top: 4px !important; }
+    #stageDiffBanner { padding: 3px 6px !important; font-size: 9.5px !important; line-height: 1.2 !important; }
+    #stageListContainer { gap: 4px !important; }
+    #stageListContainer > * { padding: 5px 7px !important; }
+    /* Xutian treasury & choice slightly tighter on short phones */
+    #xutianOverlay .xian-header, #xutianChoiceOverlay .xian-header-gold { padding: 5px 8px !important; }
+    #xtChoiceTitle { font-size: 0.92rem !important; }
+    #xtChoiceSub { font-size: 9.5px !important; line-height: 1.2 !important; }
+    #xtChoiceBody { padding: 6px 8px !important; }
+  }
+  /* Hide all visual scrollbars ("拉霸") on mobile & touch screens while preserving smooth swipe scrolling */
+  @media (max-width: 639px), (max-width: 900px) and (pointer: coarse) {
+    * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+    *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+  }
+  /* Single-scroll mobile wardrobe: pin compact preview on top, scroll only options/wings below */
+  @media (max-width: 767px) {
+    #wardrobeBody { overflow: hidden !important; display: flex !important; flex-direction: column !important; flex: 1 !important; min-height: 0 !important; padding: 6px 8px !important; }
+    .wd-layout { display: flex !important; flex-direction: column !important; flex: 1 !important; min-height: 0 !important; gap: 6px !important; }
+    .wd-stage { flex-shrink: 0 !important; padding: 5px 8px !important; gap: 3px !important; }
+    .wd-stage-cv { width: 118px !important; height: 118px !important; }
+    .wd-layout > div:last-child { flex: 1 !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; }
+    .wd-panel-scroll { flex: 1 !important; min-height: 0 !important; max-height: none !important; overflow-y: auto !important; padding-right: 0 !important; gap: 6px !important; }
+    .wd-tabs-bar { padding: 4px 8px !important; gap: 5px !important; }
+    .wd-tab-btn { padding: 4px 6px !important; }
+  }
+  @media (max-width: 767px) and (max-height: 700px) {
+    .wd-stage-cv { width: 92px !important; height: 92px !important; }
   }
   @media (min-width: 640px) {
     .hud-top-row { padding: 0.65rem 0.75rem 0 0.75rem; }
@@ -1659,15 +1725,15 @@
 <div id="bagOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/80 backdrop-blur-sm">
   <div class="xian-window w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh]">
     <div class="xian-header-gold px-2.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-1">
-      <div class="font-brush font-black text-sm sm:text-base whitespace-nowrap">🎒<span class="hud-desktop-only"> 儲物袋與鑑定</span></div>
-      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+      <div class="font-brush font-black text-sm sm:text-base whitespace-nowrap shrink-0">🎒<span class="hud-desktop-only"> 儲物袋與鑑定</span></div>
+      <div class="bag-hdr-tools flex items-center gap-1 sm:gap-2">
         <button id="btnAutoEquip" class="xian-btn xian-btn-jade px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] whitespace-nowrap" title="一鍵穿上最高品階（同階比最高素質）裝備">⚡<span class="hud-desktop-only"> 一鍵</span>穿裝</button>
         <button id="btnBagOpenVault" class="xian-btn px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] whitespace-nowrap" style="border-color:#a855f7;color:#e9d5ff;" title="仙府靈倉（可存放 2,000 件裝備，依部位分類）">🏛️<span class="hud-desktop-only"> 倉庫</span><span id="bagVaultBadge" class="font-mono text-[9.5px] text-[#fde047] ml-0.5">0</span></button>
         <button id="btnBagOpenCores" class="xian-btn px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] border-[#38bdf8] text-[#bae6fd] whitespace-nowrap" title="魔核煉化">💠<span class="hud-desktop-only"> 魔核煉化</span></button>
         <span class="font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#fb923c] text-[#fdba74] px-1.5 sm:px-2 py-0.5 rounded whitespace-nowrap" title="天外隕鐵（強化裝備，最高 +8）">☄️<span id="bagIronVal">0</span></span>
         <span class="font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#5eead4]/50 text-[#5eead4] px-1.5 sm:px-2 py-0.5 rounded whitespace-nowrap">💎<span id="bagStonesVal">0</span></span>
-        <button id="btnCloseBag" class="xian-btn px-2 sm:px-2.5 py-1 text-xs">✕</button>
       </div>
+      <button id="btnCloseBag" class="xian-btn px-2 sm:px-2.5 py-1 text-xs shrink-0">✕</button>
     </div>
 
     <div class="p-2.5 sm:p-4 xian-scroll space-y-2.5">
@@ -2314,11 +2380,11 @@
 <!-- ==================== DAILY QUESTS & 7-DAY CHECK-IN MODAL ==================== -->
 <div id="dailyOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
   <div class="xian-window w-full max-w-3xl overflow-hidden flex flex-col max-h-[92vh] border-[#eab308]">
-    <div class="xian-header-gold px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2">
-      <div class="font-brush font-black text-sm sm:text-base whitespace-nowrap">📅 每日仙途懸賞・七日簽到</div>
-      <div class="flex items-center gap-2 shrink-0">
-        <span id="dailyDateTag" class="font-mono font-black text-[10.5px] sm:text-xs bg-black/40 border border-[#fde047]/60 text-[#fde047] px-2 py-0.5 rounded">今日</span>
-        <button id="btnCloseDaily" class="xian-btn px-2.5 py-1 text-xs">✕</button>
+    <div class="xian-header-gold px-2.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-1.5">
+      <div class="font-brush font-black text-xs sm:text-base whitespace-nowrap truncate min-w-0">📅 每日仙途懸賞・七日簽到</div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span id="dailyDateTag" class="font-mono font-black text-[10px] sm:text-xs bg-black/40 border border-[#fde047]/60 text-[#fde047] px-1.5 sm:px-2 py-0.5 rounded whitespace-nowrap">今日</span>
+        <button id="btnCloseDaily" class="xian-btn px-2 sm:px-2.5 py-1 text-xs shrink-0">✕</button>
       </div>
     </div>
     <div class="p-2.5 sm:p-4 xian-scroll space-y-2.5">
@@ -6562,7 +6628,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.32';
+  const CLIENT_BUILD = '1.0.33';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -25223,7 +25289,12 @@
     const ch = (scene === 'combat' && state) ? state.player : saveData.char;
     const mob = isMobUI();
     if (state) syncPlayerToSave();
-    document.getElementById('bagStonesVal').textContent = saveData.stones.toLocaleString();
+    const bsv = document.getElementById('bagStonesVal');
+    if (bsv) {
+      const sv = Number(saveData.stones) || 0;
+      bsv.textContent = (isMobUI() && sv >= 100000) ? (sv >= 1e8 ? `${(sv / 1e8).toFixed(2).replace(/\.?0+$/, '')}億` : `${(sv / 1e4).toFixed(1).replace(/\.0$/, '')}萬`) : sv.toLocaleString();
+      if (bsv.parentElement) bsv.parentElement.title = `靈石：${sv.toLocaleString()}`;
+    }
     const biv = document.getElementById('bagIronVal'); if (biv) biv.textContent = (saveData.meteorIron || 0).toLocaleString();
     const bvb = document.getElementById('bagVaultBadge'); if (bvb) bvb.textContent = (saveData.vault || []).length;
     const btnAutoEq = document.getElementById('btnAutoEquip');
