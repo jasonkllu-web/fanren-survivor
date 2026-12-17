@@ -4165,10 +4165,9 @@
     if (pLv < 20 && rolled === 'set') return 'rare';
     return rolled;
   }
-  // Drop item level: 滿等 Lv.200 必掉 Lv.210！未滿 200 等依當前等級 ±10（上限 Lv.210，首領／小王下限更高）
+  // Drop item level: 依當前等級 ±10（上限 Lv.210，首領 -2／小王 -6 下限更高；滿等 Lv.200 同樣隨機，不再必掉 Lv.210）
   function rollDropItemLevel(playerLv, source = 'mob', diff = 'normal', stageId = 1) {
-    const lv = Math.max(1, Math.round(playerLv || 1));
-    if (lv >= MAX_LEVEL) return MAX_ITEM_LEVEL;
+    const lv = Math.max(1, Math.min(MAX_LEVEL, Math.round(playerLv || 1)));
     const minLv = Math.max(1, lv - (source === 'boss' ? 2 : source === 'mini' ? 6 : 10));
     const maxLv = Math.min(MAX_ITEM_LEVEL, lv + 10);
     return minLv + Math.floor(Math.random() * (maxLv - minLv + 1));
@@ -6301,7 +6300,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.21';
+  const CLIENT_BUILD = '1.0.22';
   const MAX_CHAR_SLOTS = 4;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆'];
   const DEFAULT_CHAR_NAMES_MALE = ['韓立', '厲飛雨', '曲魂', '張鐵', '向之禮', '青易居士', '齊雲霄', '玄骨', '凌嘯風', '陳巧天'];
@@ -21012,7 +21011,7 @@
         diffBanner.innerHTML = mob
           ? (mojieUnl ? '🌿 <b>普通秘境</b> · 已破第 20 關，可點上方【🔥 魔劫】挑戰！' : '🌿 <b>普通秘境</b> · 通關第 20 關解鎖【🔥 魔劫】！')
           : (mojieUnl
-            ? '🌿 <b>普通秘境</b>：凡人至元嬰 20 大主線秘境 · 裝備依等級 ±10 掉落（滿等必掉 Lv.210）· 已通關第 20 關可挑戰【🔥 魔劫】！'
+            ? '🌿 <b>普通秘境</b>：凡人至元嬰 20 大主線秘境 · 裝備依等級 ±10 掉落（上限 Lv.210）· 已通關第 20 關可挑戰【🔥 魔劫】！'
             : '🌿 <b>普通秘境</b>：依序挑戰 20 大主線秘境（裝備依等級 ±10 掉落）；通關第 20 關後解鎖【🔥 魔劫】！');
       } else if (curDiff === 'mojie') {
         const unl = isDifficultyUnlocked('mojie');
@@ -21034,7 +21033,7 @@
         diffBanner.innerHTML = unl
           ? (mob
             ? '☠️ <b>修羅（Lv.150-200）</b>：強化破甲提速＋半血觸發煞湧・分階暴走 · 13關起三詞綴 · 修羅煞壓(-12%~-20%)！'
-            : '☠️ <b>修羅難度（推薦化神期 Lv.150-200）</b>：強化血攻＋高破甲提速 · <b>2～3 項詞綴（13 關起三詞綴）＋半血觸發煞湧・分階暴走</b> · 全程附帶<b>修羅煞壓（治療／護盾 -12%~-20%）</b> · 必帶孔洞神裝（滿等必掉 <b>Lv.210</b>）與修羅限定乾坤玉帶！')
+            : '☠️ <b>修羅難度（推薦化神期 Lv.150-200）</b>：強化血攻＋高破甲提速 · <b>2～3 項詞綴（13 關起三詞綴）＋半血觸發煞湧・分階暴走</b> · 全程附帶<b>修羅煞壓（治療／護盾 -12%~-20%）</b> · 必帶孔洞神裝（上限 <b>Lv.210</b>）與修羅限定乾坤玉帶！')
           : '🔒 <b>修羅難度尚未解鎖</b>：須先通關【🔥 魔劫・第 20 秘境】方可開啟☠️ 修羅！';
       }
     }
