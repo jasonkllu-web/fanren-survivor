@@ -525,9 +525,11 @@
     display: flex; align-items: flex-start; justify-content: space-between;
     padding: calc(0.5rem + env(safe-area-inset-top, 0px)) 0.5rem 0 0.5rem; gap: 0.5rem;
   }
+  .hud-left-panel { overflow: hidden; }
+  .hud-center-panel { min-width: 0; flex: 0 1 auto; }
   .hud-right-panel { min-width: 0; }
   .hud-right-row { justify-content: flex-end; max-width: 100%; }
-  .hud-stone-pill { white-space: nowrap; max-width: 100%; }
+  .hud-stone-pill { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .hud-ctrl-group { display: inline-flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 0.375rem; max-width: 100%; }
   .hud-mobile-only { display: none; }
   .mob-only-bar { display: none; }
@@ -590,8 +592,8 @@
       gap: 4px; padding: calc(5px + env(safe-area-inset-top, 0px)) 6px 0 6px;
     }
     .hud-left-panel {
-      width: auto !important; flex: 1 1 0; min-width: 0; max-width: 66%;
-      padding: 4px 6px !important; order: 1; border-radius: 8px !important;
+      width: auto !important; flex: 1 1 0; min-width: 0; max-width: 240px;
+      padding: 4px 6px !important; order: 1; border-radius: 8px !important; overflow: hidden;
     }
     .hud-avatar-box { width: 32px !important; height: 32px !important; border-radius: 6px !important; }
     .hud-avatar-box canvas { width: 32px !important; height: 32px !important; }
@@ -603,10 +605,10 @@
     .hud-run-track { height: 5px !important; }
     .hud-run-track span { display: none !important; }
     .hud-right-panel {
-      width: auto !important; flex: 0 1 auto; min-width: 0; max-width: 46%;
+      width: auto !important; flex: 0 0 auto; min-width: 0; max-width: 44%;
       flex-direction: column !important; align-items: flex-end !important; gap: 3px !important; order: 2;
     }
-    .hud-right-row { gap: 2px 3px !important; flex-wrap: wrap !important; justify-content: flex-end !important; max-width: 100%; }
+    .hud-right-row { gap: 3px !important; flex-direction: column !important; flex-wrap: nowrap !important; align-items: flex-end !important; justify-content: flex-start !important; max-width: 100%; }
     .hud-ctrl-group { gap: 3px !important; flex-wrap: nowrap !important; }
     .hud-stone-pill { padding: 2px 6px !important; font-size: 10.5px !important; line-height: 1.25; }
     .hud-ctrl-btn { padding: 2px 6px !important; font-size: 11px !important; min-height: 24px; }
@@ -693,6 +695,12 @@
   }
   @media (min-width: 640px) {
     .hud-top-row { padding: 0.65rem 0.75rem 0 0.75rem; }
+  }
+  @media (min-width: 640px) and (max-width: 959px) {
+    .hud-left-panel { width: 220px !important; flex: 0 1 220px; min-width: 168px; }
+    .hud-center-panel { flex: 1 1 0; min-width: 0; }
+    .hud-right-panel { flex: 0 1 auto; max-width: 34%; }
+    .hud-right-row { flex-direction: column; align-items: flex-end; flex-wrap: nowrap; gap: 4px; }
   }
   #zoneToastContainer { top: 7.0rem; max-width: 86vw; }
   @media (max-width: 639px) { #zoneToastContainer { top: calc(164px + env(safe-area-inset-top, 0px)); max-width: 84vw; } }
@@ -1102,9 +1110,14 @@
     display: flex; flex-wrap: wrap; column-gap: 6px; row-gap: 2px; margin-top: 2px;
   }
   .endless-rew-done { text-decoration: line-through; }
-  .char-gender-cv { width: 84px; height: 84px; display: block; }
+  .char-gender-cv {
+    width: 88px; height: 88px; display: block;
+    background: #ffffff; border-radius: 10px; border: 2px solid #cbd5e1;
+    box-shadow: inset 0 0 8px rgba(15,23,42,0.08);
+    transition: border-color 0.15s;
+  }
   @media (min-width: 640px) {
-    .char-gender-cv { width: 100px; height: 100px; }
+    .char-gender-cv { width: 108px; height: 108px; }
   }
   .char-gender-card {
     border-radius: 12px; border-width: 2px; border-style: solid; padding: 8px;
@@ -1124,10 +1137,14 @@
     background: radial-gradient(circle at 50% 42%, rgba(56,189,248,0.16), rgba(15,23,42,0.92) 72%);
     display: flex; flex-direction: column; align-items: center; padding: 7px 10px; gap: 5px;
   }
-  .wd-stage-cv { width: 138px; height: 138px; display: block; }
+  .wd-stage-cv { width: 152px; height: 152px; display: block; border-radius: 12px; transition: background 0.15s, border-color 0.15s; }
+  .wd-stage-cv.is-light {
+    background: #ffffff; border: 2px solid #cbd5e1;
+    box-shadow: inset 0 0 10px rgba(15,23,42,0.08), 0 2px 8px rgba(0,0,0,0.28);
+  }
   @media (min-width: 768px) {
     .wd-stage { padding: 10px; gap: 8px; }
-    .wd-stage-cv { width: 210px; height: 210px; }
+    .wd-stage-cv { width: 218px; height: 218px; }
   }
   .wd-swatch-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .wd-swatch {
@@ -1179,6 +1196,35 @@
   .cc-mini-row { display: flex; align-items: flex-start; gap: 6px; flex-wrap: nowrap; }
   .cc-mini-lbl { font-size: 10px; font-weight: 900; color: #cbd5e1; min-width: 28px; flex-shrink: 0; padding-top: 3px; }
   .cc-mini-row .wd-pill-row, .cc-mini-row .wd-swatch-row { flex: 1; min-width: 0; }
+  /* RO-Style Left/Right Arrow Hairstyle Picker */
+  .ro-hair-picker {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: linear-gradient(180deg, #111c2d 0%, #0b121e 100%);
+    border: 1.5px solid #8a703e; border-radius: 9px; padding: 3px 4px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .ro-hair-arrow {
+    width: 34px; height: 30px; flex-shrink: 0; border-radius: 7px;
+    border: 1.5px solid #b5924c;
+    background: linear-gradient(180deg, #27374d 0%, #152030 100%);
+    color: #fde047; font-size: 13px; font-weight: 900; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; user-select: none;
+    transition: transform 0.08s, border-color 0.12s, background 0.12s, color 0.12s;
+  }
+  .ro-hair-arrow:hover { border-color: #fde047; background: linear-gradient(180deg, #354c6b 0%, #1c2c42 100%); color: #fffbeb; }
+  .ro-hair-arrow:active { transform: scale(0.92); }
+  .ro-hair-readout {
+    flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    line-height: 1.15; padding: 0 4px; user-select: none;
+  }
+  .ro-hair-name { font-size: 13px; font-weight: 900; color: #5eead4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .ro-hair-idx { font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; color: #94a3b8; }
+  .ro-hair-picker.sm { flex: 1; min-width: 0; padding: 2px 3px; gap: 4px; border-radius: 8px; }
+  .ro-hair-picker.sm .ro-hair-arrow { width: 28px; height: 24px; font-size: 11px; border-radius: 6px; }
+  .ro-hair-picker.sm .ro-hair-readout { flex-direction: row; gap: 6px; }
+  .ro-hair-picker.sm .ro-hair-name { font-size: 11.5px; }
+  .ro-hair-picker.sm .ro-hair-idx { font-size: 10px; }
 </style>
 </head>
 <body>
@@ -1260,7 +1306,7 @@
           <span>⛰️</span><span>黃楓谷仙坊</span>
         </div>
       </div>
-      <div id="townSocialBar" class="hidden mt-1 pointer-events-auto flex items-center justify-center gap-1.5">
+      <div id="townSocialBar" class="hidden mt-1 pointer-events-auto flex items-center justify-center flex-wrap gap-1.5">
         <button id="btnTownDaily" class="xian-btn xian-btn-gold px-2.5 py-1 text-[11px] sm:text-xs flex items-center gap-1 relative whitespace-nowrap">
           <span>📅 每日懸賞</span>
           <span id="hudDailyBadge" class="hidden badge-pulse px-1 rounded-full bg-[#ef4444] text-white font-mono text-[9px] leading-tight">1</span>
@@ -3598,8 +3644,9 @@
   function setHudStonesText(n) {
     const v = Math.max(0, Math.floor(Number(n) || 0));
     const exact = v.toLocaleString();
+    const cw = (typeof viewW === 'number' && viewW > 0) ? viewW : window.innerWidth;
     const el = document.getElementById('hudStones');
-    if (el) el.textContent = (v >= 100000000 && typeof viewW === 'number' && viewW < 640) ? formatCompactStones(v) : exact;
+    if (el) el.textContent = (v >= 100000000 && cw < 640) ? formatCompactStones(v) : exact;
     const pill = document.getElementById('hudStonePill');
     if (pill) pill.title = `靈石：${exact}`;
   }
@@ -6322,7 +6369,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.27';
+  const CLIENT_BUILD = '1.0.28';
   const MAX_CHAR_SLOTS = 4;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆'];
   const DEFAULT_CHAR_NAMES_MALE = ['韓立', '厲飛雨', '曲魂', '張鐵', '向之禮', '青易居士', '齊雲霄', '玄骨', '凌嘯風', '陳巧天'];
@@ -6332,20 +6379,32 @@
 
   // ==================== PAPER-DOLL APPEARANCE & RESERVED SEASON COSMETICS (紙娃娃系統) ====================
   const PAPERDOLL_HAIR_MALE = [
-    { id: 'm_bun',   name: '束髮玉簪' },
-    { id: 'm_pony',  name: '高馬尾' },
-    { id: 'm_short', name: '碎短髮' },
-    { id: 'm_long',  name: '垂肩長髮' },
-    { id: 'm_spiky', name: '傲氣烈鋒' },
-    { id: 'm_half',  name: '半束儒雅' },
+    { id: 'm_bun',    name: '束髮玉簪' },
+    { id: 'm_pony',   name: '高馬尾' },
+    { id: 'm_half',   name: '半束儒雅' },
+    { id: 'm_long',   name: '垂肩長髮' },
+    { id: 'm_part',   name: '中分飄逸' },
+    { id: 'm_side',   name: '魅影斜瀏海' },
+    { id: 'm_wolf',   name: '狼尾不羈' },
+    { id: 'm_braid',  name: '後束長辮' },
+    { id: 'm_fluffy', name: '蓬鬆微捲' },
+    { id: 'm_slick',  name: '俐落背頭' },
+    { id: 'm_short',  name: '碎短髮' },
+    { id: 'm_spiky',  name: '傲氣烈鋒' },
   ];
   const PAPERDOLL_HAIR_FEMALE = [
-    { id: 'f_twin',  name: '雙丫仙髻' },
-    { id: 'f_pony',  name: '飄逸馬尾' },
-    { id: 'f_braid', name: '單側麻花' },
-    { id: 'f_long',  name: '及腰長直' },
-    { id: 'f_bob',   name: '靈動齊肩' },
-    { id: 'f_updo',  name: '華貴盤髮' },
+    { id: 'f_twin',      name: '雙丫仙髻' },
+    { id: 'f_twintail',  name: '雙馬尾' },
+    { id: 'f_pony',      name: '飄逸馬尾' },
+    { id: 'f_long',      name: '及腰長直' },
+    { id: 'f_wavy',      name: '波浪長捲' },
+    { id: 'f_hime',      name: '姬髮公主切' },
+    { id: 'f_braid',     name: '單側麻花' },
+    { id: 'f_twinbraid', name: '雙股麻花' },
+    { id: 'f_bob',       name: '靈動齊肩' },
+    { id: 'f_short',     name: '俏麗短髮' },
+    { id: 'f_bun',       name: '俏皮丸子頭' },
+    { id: 'f_updo',      name: '華貴盤髮' },
   ];
   const PAPERDOLL_HAIR_COLORS = [
     { id: 'default',  name: '經典墨色', swatch: '#2c364a', hi: null, mid: null, dark: null, bHi: null, bMid: null, bDark: null, halo: null, brow: null },
@@ -9153,7 +9212,7 @@
     ctx.fillStyle = 'rgba(240,255,248,0.85)'; ctx.beginPath(); ctx.ellipse(-1.1, 0.4, 0.8, 1.5, -0.25, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
 
-    // ---- Voluminous Layered RO Back Hair + Flowing Hair-Ribbon Streamers (12 Paper-Doll Hairstyles!) ----
+    // ---- Voluminous Layered RO Back Hair + Flowing Hair-Ribbon Streamers (24 Paper-Doll Hairstyles!) ----
     if (cos && cos.ribbon) {
       drawCosmeticRibbon(ctx, cos.ribbon, wind, isHit);
     } else if (isFemale && !isHit && pal.ribbon) {
@@ -9204,6 +9263,88 @@
         ctx.moveTo(-8.2, -20.2); ctx.bezierCurveTo(-11.8, -12.8, -11.8, -5.8, -8.0, -4.4);
         ctx.quadraticCurveTo(0, -3.2, 8.0, -4.4); ctx.bezierCurveTo(11.8, -5.8, 11.8, -12.8, 8.2, -20.2);
         ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (hs === 'f_twintail') {
+        // Clean tucked nape + iconic sweeping high symmetrical twin tails (雙馬尾!)
+        ctx.beginPath();
+        ctx.moveTo(-7.2, -20.6); ctx.quadraticCurveTo(-8.8, -13.8, -7.0, -7.8);
+        ctx.lineTo(7.0, -7.8); ctx.quadraticCurveTo(8.8, -13.8, 7.2, -20.6);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        for (const [sd, wf] of [[-1, 1.0], [1, 0.72]]) {
+          const sw = wind * wf;
+          ctx.beginPath();
+          ctx.moveTo(sd * 7.6, -23.4);
+          ctx.bezierCurveTo(sd * 17.6 - sw * 0.35, -24.6, sd * 22.8 - sw * 0.85, -10.8, sd * 21.4 - sw * 1.15, 7.6);
+          ctx.quadraticCurveTo(sd * 20.6 - sw * 1.05, 11.4, sd * 18.8 - sw * 1.0, 14.0);
+          ctx.quadraticCurveTo(sd * 17.2 - sw * 0.85, 11.0, sd * 16.4 - sw * 0.8, 9.6);
+          ctx.quadraticCurveTo(sd * 15.2 - sw * 0.75, 12.2, sd * 13.6 - sw * 0.65, 10.4);
+          ctx.bezierCurveTo(sd * 13.0 - sw * 0.35, -5.8, sd * 13.4 - sw * 0.15, -16.0, sd * 7.4, -19.0);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          if (!isHit) {
+            ctx.strokeStyle = hHalo; ctx.lineWidth = 1.1; ctx.globalAlpha = 0.45;
+            ctx.beginPath();
+            ctx.moveTo(sd * 12.4 - sw * 0.15, -20.0);
+            ctx.quadraticCurveTo(sd * 17.6 - sw * 0.55, -10.0, sd * 16.8 - sw * 0.8, 4.0);
+            ctx.stroke();
+            ctx.globalAlpha = 1; ctx.strokeStyle = INK; ctx.lineWidth = 1.32;
+          }
+        }
+      } else if (hs === 'f_wavy') {
+        // Voluminous scalloped wavy waist-length hair
+        ctx.beginPath();
+        ctx.moveTo(-7.8, -20.5);
+        ctx.bezierCurveTo(-13.8, -14.8, -10.8 - wind * 0.2, -7.8, -14.6 - wind * 0.45, -1.2);
+        ctx.bezierCurveTo(-17.0 - wind * 0.65, 4.6, -12.6 - wind * 0.8, 10.2, -13.2 - wind * 0.95, 14.4);
+        ctx.quadraticCurveTo(-8.8 - wind * 0.75, 16.6, -5.8 - wind * 0.6, 13.4);
+        ctx.quadraticCurveTo(-1.8 - wind * 0.4, 16.8, 1.8 - wind * 0.35, 13.8);
+        ctx.quadraticCurveTo(5.8 - wind * 0.35, 16.8, 8.8 - wind * 0.45, 13.4);
+        ctx.quadraticCurveTo(12.2 - wind * 0.6, 15.8, 13.2 - wind * 0.7, 13.8);
+        ctx.bezierCurveTo(13.6 - wind * 0.55, 9.6, 16.8 - wind * 0.4, 4.4, 14.6 - wind * 0.25, -1.2);
+        ctx.bezierCurveTo(11.0 - wind * 0.1, -7.8, 13.8, -14.8, 7.8, -20.5);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        if (!isHit) {
+          ctx.strokeStyle = hHalo; ctx.lineWidth = 1.0; ctx.globalAlpha = 0.28;
+          ctx.beginPath();
+          ctx.moveTo(-11.2, -6.5); ctx.quadraticCurveTo(-13.6 - wind * 0.4, 1.5, -10.6 - wind * 0.7, 9.5);
+          ctx.moveTo(11.2, -6.5); ctx.quadraticCurveTo(13.6 - wind * 0.25, 1.5, 10.6 - wind * 0.45, 9.5);
+          ctx.stroke();
+          ctx.globalAlpha = 1; ctx.strokeStyle = INK; ctx.lineWidth = 1.32;
+        }
+      } else if (hs === 'f_hime') {
+        // Extra-sleek straight waist-length curtain with crisp flat hem (姬髮公主切)
+        ctx.beginPath();
+        ctx.moveTo(-8.0, -20.5);
+        ctx.bezierCurveTo(-11.6, -9.5, -12.0 - wind * 0.3, 4.0, -11.4 - wind * 0.65, 15.6);
+        ctx.quadraticCurveTo(-wind * 0.4, 16.4, 11.4 - wind * 0.45, 15.6);
+        ctx.bezierCurveTo(12.0 - wind * 0.15, 4.0, 11.6, -9.5, 8.0, -20.5);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (hs === 'f_twinbraid') {
+        // Neat rounded back so symmetrical foreground twin braids pop
+        ctx.beginPath();
+        ctx.moveTo(-7.8, -20.4); ctx.bezierCurveTo(-10.8, -13.0, -10.2, -6.4, -7.8, -3.4);
+        ctx.quadraticCurveTo(0, -1.8, 7.8, -3.4); ctx.bezierCurveTo(10.2, -6.4, 10.8, -13.0, 7.8, -20.4);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (hs === 'f_short') {
+        // Airy cropped ear-length nape with playful flicked tips
+        ctx.beginPath();
+        ctx.moveTo(-8.0, -20.4);
+        ctx.quadraticCurveTo(-11.0, -14.8, -10.6, -11.2);
+        ctx.quadraticCurveTo(-8.8, -9.8, -7.2, -8.8);
+        ctx.quadraticCurveTo(0, -7.8, 7.2, -8.8);
+        ctx.quadraticCurveTo(8.8, -9.8, 10.6, -11.2);
+        ctx.quadraticCurveTo(11.0, -14.8, 8.0, -20.4);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (hs === 'f_bun') {
+        // Clean pinned-up nape + two tiny stray neck wisps for playful top bun
+        ctx.beginPath();
+        ctx.moveTo(-7.6, -20.5); ctx.quadraticCurveTo(-9.2, -13.8, -6.6, -8.4);
+        ctx.lineTo(6.6, -8.4); ctx.quadraticCurveTo(9.2, -13.8, 7.6, -20.5);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        for (const sd of [-1, 1]) {
+          ctx.beginPath();
+          ctx.moveTo(sd * 5.2, -9.6); ctx.quadraticCurveTo(sd * 9.0, -7.6, sd * 8.4 - wind * 0.25, -4.6);
+          ctx.quadraticCurveTo(sd * 6.0, -6.2, sd * 4.2, -8.8);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
       } else if (hs === 'f_updo') {
         // Elegant pinned-up high nape showing clean neckline
         ctx.beginPath();
@@ -9245,6 +9386,72 @@
         ctx.quadraticCurveTo(0.8, 11.2, 4.6 - wind * 0.35, 13.4);
         ctx.quadraticCurveTo(8.0 - wind * 0.3, 9.8, 10.4 - wind * 0.45, 12.0);
         ctx.bezierCurveTo(12.4, 2.0, 12.0, -10.8, 7.8, -20.5);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (hs === 'm_part') {
+        // Flowing mid-long layered back for center-parted style
+        ctx.beginPath();
+        ctx.moveTo(-7.8, -20.5);
+        ctx.bezierCurveTo(-12.4, -11.2, -13.2 - wind * 0.4, -1.2, -11.4 - wind * 0.75, 7.4);
+        ctx.quadraticCurveTo(-6.2 - wind * 0.5, 4.4, -3.0 - wind * 0.45, 8.2);
+        ctx.quadraticCurveTo(0.4, 5.2, 3.6 - wind * 0.35, 7.8);
+        ctx.quadraticCurveTo(7.0 - wind * 0.25, 4.4, 10.8 - wind * 0.45, 6.4);
+        ctx.bezierCurveTo(12.2, -1.8, 11.8, -11.4, 7.8, -20.5);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (hs === 'm_side') {
+        // Sharp pointed layered nape
+        ctx.beginPath();
+        ctx.moveTo(-8.0, -20.4);
+        ctx.lineTo(-10.8, -11.2); ctx.lineTo(-8.6 - wind * 0.35, -2.6);
+        ctx.lineTo(-4.4 - wind * 0.25, -5.8); ctx.lineTo(-1.0 - wind * 0.2, -1.8);
+        ctx.lineTo(3.2 - wind * 0.15, -5.6); ctx.lineTo(7.8 - wind * 0.2, -3.2);
+        ctx.lineTo(10.6, -11.2); ctx.lineTo(8.0, -20.4);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (hs === 'm_wolf') {
+        // Shaggy flared wolf-cut mullet back (狼尾不羈)
+        ctx.beginPath();
+        ctx.moveTo(-8.0, -20.4);
+        ctx.lineTo(-10.8, -12.6); ctx.lineTo(-13.8, -8.8); ctx.lineTo(-11.0, -6.6);
+        ctx.lineTo(-17.0 - wind * 0.55, 5.4); ctx.lineTo(-11.4 - wind * 0.45, 2.8);
+        ctx.lineTo(-9.0 - wind * 0.5, 9.6); ctx.lineTo(-3.0 - wind * 0.35, 4.8);
+        ctx.lineTo(0.4 - wind * 0.25, 8.8); ctx.lineTo(3.8 - wind * 0.25, 4.8);
+        ctx.lineTo(9.2 - wind * 0.35, 9.4); ctx.lineTo(11.4 - wind * 0.3, 2.6);
+        ctx.lineTo(16.8 - wind * 0.4, 5.2); ctx.lineTo(11.0, -6.6);
+        ctx.lineTo(13.8, -8.8); ctx.lineTo(10.8, -12.6); ctx.lineTo(8.0, -20.4);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (hs === 'm_braid') {
+        // Tidy tied-back nape + thick swinging segmented martial-arts braid (後束長辮)
+        ctx.beginPath();
+        ctx.moveTo(-7.2, -20.8); ctx.quadraticCurveTo(-9.0, -14.0, -7.2, -8.4); ctx.lineTo(7.2, -8.4); ctx.quadraticCurveTo(9.0, -14.0, 7.2, -20.8); ctx.closePath(); ctx.fill(); ctx.stroke();
+        const pts = [
+          [-5.6, -21.8], [-10.0 - wind * 0.2, -18.8], [-13.4 - wind * 0.4, -14.0],
+          [-15.6 - wind * 0.6, -8.4], [-16.8 - wind * 0.8, -2.4], [-17.4 - wind * 0.95, 3.4],
+        ];
+        for (let k = 0; k < pts.length; k++) {
+          const [px, py] = pts[k];
+          ctx.beginPath(); ctx.ellipse(px, py, 2.9 - k * 0.22, 2.7 - k * 0.12, 0.38 - k * 0.06, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+        const [tx, ty] = pts[pts.length - 1];
+        ctx.beginPath();
+        ctx.moveTo(tx - 1.4, ty + 1.8); ctx.quadraticCurveTo(tx - 2.6 - wind * 0.25, ty + 6.4, tx - 0.6 - wind * 0.3, ty + 9.2);
+        ctx.quadraticCurveTo(tx + 1.8 - wind * 0.2, ty + 5.8, tx + 1.4, ty + 1.8);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        if (!isHit) {
+          ctx.fillStyle = pal.gold; ctx.strokeStyle = INK; ctx.lineWidth = 0.85;
+          ctx.beginPath(); ctx.roundRect(tx - 2.0, ty + 0.9, 4.0, 1.8, 0.8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = bhg; ctx.lineWidth = 1.32;
+        }
+      } else if (hs === 'm_fluffy') {
+        // Soft puffy rounded curly volume around sides & nape (two-pass seamless cloud outline)
+        const puffs = [[-8.6, -16.8, 4.1], [-10.0, -11.4, 4.0], [-6.4, -8.2, 3.5], [0, -7.4, 3.8], [6.4, -8.2, 3.5], [10.0, -11.4, 4.0], [8.6, -16.8, 4.1]];
+        ctx.strokeStyle = INK; ctx.lineWidth = 2.65;
+        for (const [px, py, pr] of puffs) { ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.fillStyle = bhg;
+        for (const [px, py, pr] of puffs) { ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill(); }
+        ctx.lineWidth = 1.32;
+      } else if (hs === 'm_slick') {
+        // Clean ultra-tapered short nape
+        ctx.beginPath();
+        ctx.moveTo(-7.6, -20.2); ctx.lineTo(-8.8, -12.8); ctx.lineTo(-6.4, -9.2); ctx.lineTo(0, -8.6); ctx.lineTo(6.4, -9.2); ctx.lineTo(8.8, -12.8); ctx.lineTo(7.6, -20.2);
         ctx.closePath(); ctx.fill(); ctx.stroke();
       } else if (hs === 'm_short' || hs === 'm_spiky') {
         // Crisp short nape (no long trailing hair)
@@ -9560,6 +9767,30 @@
           ctx.strokeStyle = pal.gold; ctx.lineWidth = 1.4;
           ctx.beginPath(); ctx.arc(0, headY - 8.6, 3.8, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
         }
+      } else if (hs === 'f_twintail') {
+        // Cute paired twin ribbon bows at the high twin-tail mounts
+        for (const sd of [-1, 1]) {
+          ctx.fillStyle = hg; ctx.strokeStyle = INK; ctx.lineWidth = 1.25;
+          ctx.beginPath(); ctx.ellipse(sd * 7.8, headY - 6.4, 2.5, 2.2, sd * 0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          if (!isHit) {
+            ctx.fillStyle = pal.trim || '#f9a8d4'; ctx.strokeStyle = INK; ctx.lineWidth = 0.85;
+            ctx.beginPath(); ctx.ellipse(sd * 9.3, headY - 7.4, 2.3, 1.35, sd * 0.55, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.ellipse(sd * 6.5, headY - 5.1, 2.1, 1.25, sd * -0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = pal.flower || '#f43f5e';
+            ctx.beginPath(); ctx.arc(sd * 8.0, headY - 6.2, 1.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+        }
+      } else if (hs === 'f_bun') {
+        // Plump playful high single round bun (丸子頭) + ribbon scrunchie
+        ctx.fillStyle = hg; ctx.strokeStyle = INK; ctx.lineWidth = 1.32;
+        ctx.beginPath(); ctx.arc(0, headY - 10.6, 4.9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (!isHit) {
+          ctx.strokeStyle = hHalo; ctx.lineWidth = 1.25; ctx.globalAlpha = 0.72;
+          ctx.beginPath(); ctx.arc(0, headY - 10.8, 3.0, Math.PI * 1.15, Math.PI * 1.68); ctx.stroke();
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = pal.trim || '#f9a8d4'; ctx.strokeStyle = INK; ctx.lineWidth = 0.85;
+          ctx.beginPath(); ctx.roundRect(-4.6, headY - 8.1, 9.2, 2.2, 1.0); ctx.fill(); ctx.stroke();
+        }
       } else if (hs === 'f_pony') {
         // High ponytail knot bow at upper-back crown
         ctx.beginPath(); ctx.ellipse(-2.8, headY - 8.8, 2.8, 2.4, -0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -9571,40 +9802,87 @@
       }
       // Front bangs & side locks per hairstyle
       ctx.fillStyle = hg; ctx.strokeStyle = INK; ctx.lineWidth = 1.32;
-      const lockLen = hs === 'f_bob' ? 7.8 : (hs === 'f_updo' ? 8.6 : 11.4);
-      ctx.beginPath();
-      ctx.arc(0, headY - 1.4, 8.9, Math.PI * 0.94, Math.PI * 2.06);
-      if (hs === 'f_bob') {
-        ctx.bezierCurveTo(10.4, headY + 2.6, 10.2, headY + 7.2, 7.6, headY + 8.6);
-        ctx.quadraticCurveTo(6.8, headY + 4.8, 6.0, headY + 1.0);
+      if (hs === 'f_hime') {
+        // Iconic straight blunt forehead fringe + sharply squared cheek-level hime side blocks
+        ctx.beginPath();
+        ctx.arc(0, headY - 1.4, 9.2, Math.PI * 0.94, Math.PI * 2.06);
+        ctx.lineTo(10.6, headY + 6.4);
+        ctx.lineTo(6.1, headY + 6.4);
+        ctx.lineTo(5.9, headY - 0.9);
+        ctx.lineTo(2.4, headY - 0.9); ctx.lineTo(2.0, headY - 2.3); ctx.lineTo(1.6, headY - 0.9);
+        ctx.lineTo(-1.8, headY - 0.9); ctx.lineTo(-2.2, headY - 2.3); ctx.lineTo(-2.6, headY - 0.9);
+        ctx.lineTo(-5.9, headY - 0.9);
+        ctx.lineTo(-6.1, headY + 6.4);
+        ctx.lineTo(-10.6, headY + 6.4);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (hs === 'f_short') {
+        // Airy feathered short bob with cute upturned ear-level flicks
+        ctx.beginPath();
+        ctx.arc(0, headY - 1.4, 9.1, Math.PI * 0.94, Math.PI * 2.06);
+        ctx.quadraticCurveTo(10.8, headY + 1.8, 10.6, headY + 4.0);
+        ctx.quadraticCurveTo(8.2, headY + 3.6, 6.2, headY + 1.2);
+        ctx.quadraticCurveTo(4.8, headY - 1.8, 3.6, headY - 3.2);
+        ctx.quadraticCurveTo(2.4, headY - 0.4, 1.0, headY + 0.6);
+        ctx.quadraticCurveTo(0.2, headY - 2.0, -0.8, headY - 3.6);
+        ctx.quadraticCurveTo(-2.0, headY - 0.8, -3.0, headY + 0.5);
+        ctx.quadraticCurveTo(-4.4, headY - 1.8, -5.8, headY + 0.8);
+        ctx.quadraticCurveTo(-7.8, headY + 3.6, -10.6, headY + 4.0);
+        ctx.quadraticCurveTo(-10.8, headY + 1.8, -9.1, headY - 1.4);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
       } else {
-        ctx.bezierCurveTo(10.0, headY + 3.2, 9.4, headY + lockLen - 2.4, 6.8, headY + lockLen);
-        ctx.quadraticCurveTo(6.6, headY + 5.2, 5.9, headY + 1.0);
-      }
-      ctx.quadraticCurveTo(4.6, headY - 1.6, 3.4, headY - 3.0);
-      ctx.quadraticCurveTo(2.7, headY - 0.5, 1.5, headY + 0.5);
-      ctx.quadraticCurveTo(0.8, headY - 1.8, 0.1, headY - 3.8);
-      ctx.quadraticCurveTo(-0.9, headY - 1.6, -1.6, headY + 0.4);
-      ctx.quadraticCurveTo(-2.9, headY - 0.8, -3.7, headY - 3.0);
-      ctx.quadraticCurveTo(-5.0, headY - 1.4, -5.9, headY + 1.2);
-      if (hs === 'f_bob') {
-        ctx.quadraticCurveTo(-6.8, headY + 4.8, -7.6, headY + 8.6);
-        ctx.bezierCurveTo(-10.2, headY + 7.2, -10.4, headY + 2.6, -8.9, headY - 1.4);
-      } else {
-        ctx.quadraticCurveTo(-6.6, headY + 5.2, -6.9, headY + lockLen);
-        ctx.bezierCurveTo(-9.4, headY + lockLen - 2.4, -10.0, headY + 3.2, -8.9, headY - 1.4);
-      }
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-      // Foreground braided plait draped over right shoulder for f_braid
-      if (hs === 'f_braid') {
-        ctx.fillStyle = hg; ctx.strokeStyle = INK; ctx.lineWidth = 1.05;
-        for (let k = 0; k < 4; k++) {
-          const bx = -7.0 + Math.sin(k * 1.1) * 0.65 - wind * (k * 0.08);
-          const by = headY + 9.2 + k * 3.1;
-          ctx.beginPath(); ctx.ellipse(bx, by, 2.2 - k * 0.18, 2.0, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        const lockLen = hs === 'f_bob' ? 7.8 : (hs === 'f_twinbraid' ? 7.4 : (hs === 'f_updo' || hs === 'f_bun' ? 8.6 : (hs === 'f_twintail' ? 9.6 : (hs === 'f_wavy' ? 12.2 : 11.4))));
+        ctx.beginPath();
+        ctx.arc(0, headY - 1.4, 8.9, Math.PI * 0.94, Math.PI * 2.06);
+        if (hs === 'f_bob') {
+          ctx.bezierCurveTo(10.4, headY + 2.6, 10.2, headY + 7.2, 7.6, headY + 8.6);
+          ctx.quadraticCurveTo(6.8, headY + 4.8, 6.0, headY + 1.0);
+        } else if (hs === 'f_wavy') {
+          ctx.bezierCurveTo(10.8, headY + 2.4, 8.8, headY + 6.4, 10.6, headY + 9.4);
+          ctx.quadraticCurveTo(9.4, headY + lockLen, 7.0, headY + lockLen - 0.4);
+          ctx.quadraticCurveTo(6.8, headY + 5.2, 5.9, headY + 1.0);
+        } else {
+          ctx.bezierCurveTo(10.0, headY + 3.2, 9.4, headY + lockLen - 2.4, 6.8, headY + lockLen);
+          ctx.quadraticCurveTo(6.6, headY + 5.2, 5.9, headY + 1.0);
         }
-        if (!isHit) {
-          ctx.fillStyle = pal.flower || '#f472b6'; ctx.beginPath(); ctx.arc(-6.9 - wind * 0.3, headY + 20.4, 1.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.quadraticCurveTo(4.6, headY - 1.6, 3.4, headY - 3.0);
+        ctx.quadraticCurveTo(2.7, headY - 0.5, 1.5, headY + 0.5);
+        ctx.quadraticCurveTo(0.8, headY - 1.8, 0.1, headY - 3.8);
+        ctx.quadraticCurveTo(-0.9, headY - 1.6, -1.6, headY + 0.4);
+        ctx.quadraticCurveTo(-2.9, headY - 0.8, -3.7, headY - 3.0);
+        ctx.quadraticCurveTo(-5.0, headY - 1.4, -5.9, headY + 1.2);
+        if (hs === 'f_bob') {
+          ctx.quadraticCurveTo(-6.8, headY + 4.8, -7.6, headY + 8.6);
+          ctx.bezierCurveTo(-10.2, headY + 7.2, -10.4, headY + 2.6, -8.9, headY - 1.4);
+        } else if (hs === 'f_wavy') {
+          ctx.quadraticCurveTo(-6.8, headY + 5.2, -7.0, headY + lockLen - 0.4);
+          ctx.quadraticCurveTo(-9.4, headY + lockLen, -10.6, headY + 9.4);
+          ctx.bezierCurveTo(-8.8, headY + 6.4, -10.8, headY + 2.4, -8.9, headY - 1.4);
+        } else {
+          ctx.quadraticCurveTo(-6.6, headY + 5.2, -6.9, headY + lockLen);
+          ctx.bezierCurveTo(-9.4, headY + lockLen - 2.4, -10.0, headY + 3.2, -8.9, headY - 1.4);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+      // Foreground braided plait(s) for f_braid & f_twinbraid
+      if (hs === 'f_braid' || hs === 'f_twinbraid') {
+        const sides = hs === 'f_twinbraid' ? [-1, 1] : [-1];
+        for (const sd of sides) {
+          ctx.fillStyle = hg; ctx.strokeStyle = INK; ctx.lineWidth = 1.05;
+          const cnt = hs === 'f_twinbraid' ? 5 : 4;
+          const baseY = hs === 'f_twinbraid' ? headY + 7.6 : headY + 9.2;
+          for (let k = 0; k < cnt; k++) {
+            const bx = sd * (7.3 + Math.sin(k * 1.1) * 0.55) - wind * (k * 0.07);
+            const by = baseY + k * 2.85;
+            ctx.beginPath(); ctx.ellipse(bx, by, 2.2 - k * 0.16, 1.95, sd * -0.16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+          if (!isHit) {
+            if (hs === 'f_twinbraid') {
+              ctx.fillStyle = pal.trim || '#f9a8d4'; ctx.strokeStyle = INK; ctx.lineWidth = 0.8;
+              ctx.beginPath(); ctx.ellipse(sd * 7.6, baseY - 1.0, 2.3, 1.15, sd * 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            }
+            const endY = baseY + cnt * 2.85 - 0.8;
+            ctx.fillStyle = pal.flower || '#f472b6'; ctx.beginPath(); ctx.arc(sd * 7.2 - wind * 0.3, endY, 1.55, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
         }
       }
       if (!isHit) {
@@ -9614,12 +9892,14 @@
         ctx.beginPath(); ctx.arc(0, headY - 2.2, 5.8, Math.PI * 1.55, Math.PI * 1.84); ctx.stroke();
         ctx.globalAlpha = 1;
         drawPaperDollFaceMark(ctx, app.faceMark, headY, tier, pal);
-        // Signature flower clip / crown blossom
-        const flX = hs === 'f_bob' ? 5.6 : 0;
-        const flY = hs === 'f_bob' ? headY - 5.2 : (hs === 'f_updo' ? headY - 8.8 : headY - 8.2);
-        ctx.fillStyle = pal.flower || '#f472b6'; ctx.strokeStyle = INK; ctx.lineWidth = 0.85;
-        ctx.beginPath(); ctx.arc(flX, flY, 2.0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(flX, flY, 0.78, 0, Math.PI * 2); ctx.fill();
+        // Signature flower clip / crown blossom (skipped on f_twintail which has paired bows)
+        if (hs !== 'f_twintail') {
+          const flX = (hs === 'f_bob' || hs === 'f_short' || hs === 'f_hime') ? 5.6 : (hs === 'f_wavy' ? -5.4 : 0);
+          const flY = (hs === 'f_bob' || hs === 'f_short') ? headY - 5.2 : (hs === 'f_hime' || hs === 'f_wavy' ? headY - 6.0 : (hs === 'f_updo' ? headY - 8.8 : headY - 8.0));
+          ctx.fillStyle = pal.flower || '#f472b6'; ctx.strokeStyle = INK; ctx.lineWidth = 0.85;
+          ctx.beginPath(); ctx.arc(flX, flY, 2.0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(flX, flY, 0.78, 0, Math.PI * 2); ctx.fill();
+        }
       }
       // ---- Feminine RO-Style Sect Tiaras & Hair Ornaments ----
       if (sect && !app.hideHeadgear) {
@@ -9674,6 +9954,25 @@
       } else if (hs === 'm_pony') {
         ctx.beginPath(); ctx.ellipse(-2.0, headY - 8.6, 3.0, 2.5, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         if (!isHit) { ctx.strokeStyle = pal.trim; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(-4.0, headY - 7.8); ctx.lineTo(0.2, headY - 8.6); ctx.stroke(); }
+      } else if (hs === 'm_braid') {
+        ctx.beginPath(); ctx.ellipse(-2.2, headY - 8.4, 2.8, 2.3, -0.22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (!isHit) { ctx.strokeStyle = pal.gold; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(-4.0, headY - 7.6); ctx.lineTo(0.0, headY - 8.6); ctx.stroke(); }
+      } else if (hs === 'm_wolf') {
+        // Textured choppy crown tufts (shorter/wilder than m_spiky)
+        ctx.beginPath();
+        ctx.moveTo(-8.8, headY - 4.0); ctx.lineTo(-10.4, headY - 8.2); ctx.lineTo(-6.2, headY - 7.6);
+        ctx.lineTo(-4.2, headY - 11.4); ctx.lineTo(-0.8, headY - 9.2);
+        ctx.lineTo(2.4, headY - 12.0); ctx.lineTo(4.6, headY - 8.6);
+        ctx.lineTo(9.2, headY - 10.2); ctx.lineTo(8.8, headY - 4.0);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (hs === 'm_fluffy') {
+        // Soft bouncy wavy crown puffs (two-pass seamless cloud outline)
+        const cpuffs = [[-5.8, headY - 6.8, 3.8], [0, headY - 8.4, 4.4], [5.8, headY - 6.8, 3.8]];
+        ctx.strokeStyle = INK; ctx.lineWidth = 2.7;
+        for (const [px, py, pr] of cpuffs) { ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.fillStyle = hg;
+        for (const [px, py, pr] of cpuffs) { ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill(); }
+        ctx.lineWidth = 1.35;
       } else if (hs === 'm_spiky') {
         // Bold upturned anime spikes across crown
         ctx.beginPath();
@@ -9686,20 +9985,81 @@
       }
       // Swept RO anime hair dome + multi-tapered layered bangs & wispy side cheek-locks
       ctx.fillStyle = hg; ctx.strokeStyle = INK; ctx.lineWidth = 1.35;
-      const mLock = (hs === 'm_short' || hs === 'm_spiky') ? 6.2 : (hs === 'm_long' || hs === 'm_half' ? 10.8 : 9.4);
-      ctx.beginPath();
-      ctx.arc(0, headY - 1.5, 9.1, Math.PI * 0.94, Math.PI * 2.06);
-      ctx.bezierCurveTo(10.0, headY + 2.6, 9.5, headY + mLock - 1.8, 7.2, headY + mLock);
-      ctx.quadraticCurveTo(6.9, headY + 4.0, 6.2, headY + 1.2);
-      ctx.quadraticCurveTo(5.0, headY - 1.4, 3.8, headY - 3.0);
-      ctx.quadraticCurveTo(3.2, headY - 0.6, 2.0, headY + 1.0);
-      ctx.quadraticCurveTo(1.2, headY - 1.6, -0.2, headY - 3.6);
-      ctx.quadraticCurveTo(-1.4, headY - 0.8, -2.5, headY + 0.9);
-      ctx.quadraticCurveTo(-3.8, headY - 1.4, -4.8, headY - 2.9);
-      ctx.quadraticCurveTo(-6.0, headY - 0.5, -6.2, headY + 1.4);
-      ctx.quadraticCurveTo(-6.9, headY + 4.2, -7.4, headY + mLock);
-      ctx.bezierCurveTo(-9.5, headY + mLock - 1.8, -10.0, headY + 2.6, -9.1, headY - 1.5);
-      ctx.closePath(); ctx.fill(); ctx.stroke();
+      if (hs === 'm_part') {
+        // Classic center-parted flowing curtain bangs (中分飄逸)
+        ctx.beginPath();
+        ctx.arc(0, headY - 1.5, 9.2, Math.PI * 0.94, Math.PI * 2.06);
+        ctx.bezierCurveTo(10.2, headY + 2.8, 9.8, headY + 8.6, 7.6, headY + 10.4);
+        ctx.quadraticCurveTo(7.2, headY + 4.2, 6.2, headY + 0.8);
+        ctx.quadraticCurveTo(5.0, headY - 0.4, 4.0, headY + 1.6);
+        ctx.quadraticCurveTo(2.8, headY - 3.0, 0, headY - 5.8);
+        ctx.quadraticCurveTo(-2.8, headY - 3.0, -4.0, headY + 1.6);
+        ctx.quadraticCurveTo(-5.0, headY - 0.4, -6.2, headY + 0.8);
+        ctx.quadraticCurveTo(-7.2, headY + 4.2, -7.6, headY + 10.4);
+        ctx.bezierCurveTo(-9.8, headY + 8.6, -10.2, headY + 2.8, -9.2, headY - 1.5);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (hs === 'm_side') {
+        // Dramatic asymmetric sweeping bangs across rear eye (魅影斜瀏海)
+        ctx.beginPath();
+        ctx.arc(0, headY - 1.5, 9.2, Math.PI * 0.94, Math.PI * 2.06);
+        ctx.bezierCurveTo(10.0, headY + 2.2, 9.2, headY + 6.4, 7.2, headY + 7.8);
+        ctx.quadraticCurveTo(6.8, headY + 2.8, 6.0, headY - 0.6);
+        ctx.quadraticCurveTo(4.4, headY - 2.8, 2.8, headY - 4.2);
+        ctx.quadraticCurveTo(1.2, headY - 1.0, -0.4, headY + 3.4);
+        ctx.quadraticCurveTo(-1.4, headY + 0.8, -2.6, headY + 4.8);
+        ctx.quadraticCurveTo(-4.0, headY + 2.2, -5.6, headY + 5.6);
+        ctx.quadraticCurveTo(-6.8, headY + 3.6, -7.8, headY + 9.2);
+        ctx.bezierCurveTo(-9.8, headY + 6.6, -10.2, headY + 2.4, -9.2, headY - 1.5);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (hs === 'm_slick') {
+        // Raised swept-back forehead with subtle widow's peak & tight sideburns (俐落背頭)
+        ctx.beginPath();
+        ctx.moveTo(-8.8, headY - 1.6);
+        ctx.bezierCurveTo(-9.2, headY - 8.8, -3.6, headY - 12.2, 1.0, headY - 11.4);
+        ctx.bezierCurveTo(6.2, headY - 10.6, 9.4, headY - 6.8, 8.8, headY - 1.6);
+        ctx.lineTo(8.4, headY + 3.0); ctx.lineTo(6.8, headY + 2.4);
+        ctx.quadraticCurveTo(6.2, headY - 2.2, 4.4, headY - 4.4);
+        ctx.quadraticCurveTo(2.0, headY - 4.9, 0, headY - 3.6);
+        ctx.quadraticCurveTo(-2.0, headY - 4.9, -4.4, headY - 4.4);
+        ctx.quadraticCurveTo(-6.2, headY - 2.2, -6.8, headY + 2.4);
+        ctx.lineTo(-8.4, headY + 3.0);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        if (!isHit) {
+          ctx.strokeStyle = hHalo; ctx.lineWidth = 1.05; ctx.globalAlpha = 0.55;
+          ctx.beginPath();
+          ctx.moveTo(-3.4, headY - 6.2); ctx.quadraticCurveTo(-1.6, headY - 9.2, 2.2, headY - 9.4);
+          ctx.moveTo(0.8, headY - 5.4); ctx.quadraticCurveTo(2.8, headY - 8.2, 5.4, headY - 7.8);
+          ctx.stroke();
+          ctx.globalAlpha = 1; ctx.strokeStyle = INK; ctx.lineWidth = 1.35;
+        }
+      } else if (hs === 'm_fluffy') {
+        // Soft rounded wavy bangs
+        ctx.beginPath();
+        ctx.arc(0, headY - 1.7, 9.3, Math.PI * 0.94, Math.PI * 2.06);
+        ctx.quadraticCurveTo(10.6, headY + 2.2, 8.6, headY + 5.8);
+        ctx.quadraticCurveTo(6.8, headY + 3.2, 5.8, headY + 0.6);
+        ctx.quadraticCurveTo(4.0, headY + 1.8, 2.4, headY - 1.0);
+        ctx.quadraticCurveTo(0.6, headY + 2.0, -1.2, headY - 0.8);
+        ctx.quadraticCurveTo(-3.2, headY + 1.8, -5.0, headY - 0.6);
+        ctx.quadraticCurveTo(-6.6, headY + 3.0, -8.6, headY + 5.8);
+        ctx.quadraticCurveTo(-10.6, headY + 2.2, -9.3, headY - 1.7);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else {
+        const mLock = (hs === 'm_short' || hs === 'm_spiky') ? 6.2 : (hs === 'm_braid' ? 7.4 : (hs === 'm_wolf' ? 8.8 : (hs === 'm_long' || hs === 'm_half' ? 10.8 : 9.4)));
+        ctx.beginPath();
+        ctx.arc(0, headY - 1.5, 9.1, Math.PI * 0.94, Math.PI * 2.06);
+        ctx.bezierCurveTo(10.0, headY + 2.6, 9.5, headY + mLock - 1.8, 7.2, headY + mLock);
+        ctx.quadraticCurveTo(6.9, headY + 4.0, 6.2, headY + 1.2);
+        ctx.quadraticCurveTo(5.0, headY - 1.4, 3.8, headY - 3.0);
+        ctx.quadraticCurveTo(3.2, headY - 0.6, 2.0, headY + 1.0);
+        ctx.quadraticCurveTo(1.2, headY - 1.6, -0.2, headY - 3.6);
+        ctx.quadraticCurveTo(-1.4, headY - 0.8, -2.5, headY + 0.9);
+        ctx.quadraticCurveTo(-3.8, headY - 1.4, -4.8, headY - 2.9);
+        ctx.quadraticCurveTo(-6.0, headY - 0.5, -6.2, headY + 1.4);
+        ctx.quadraticCurveTo(-6.9, headY + 4.2, -7.4, headY + mLock);
+        ctx.bezierCurveTo(-9.5, headY + mLock - 1.8, -10.0, headY + 2.6, -9.1, headY - 1.5);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
       if (!isHit) {
         ctx.strokeStyle = hHalo; ctx.lineWidth = 1.85;
         ctx.beginPath(); ctx.arc(0, headY - 2.2, 6.0, Math.PI * 1.15, Math.PI * 1.64); ctx.stroke();
@@ -24806,19 +25166,56 @@
     }
     return names;
   }
+  function renderRoHairPickerHtml(prefix, hList, curId, compact = false) {
+    const idx = Math.max(0, hList.findIndex(x => x.id === curId));
+    const cur = hList[idx] || hList[0];
+    return `<div id="${prefix}HairPicker" class="ro-hair-picker${compact ? ' sm' : ''}" tabindex="0" aria-label="切換髮型（左右箭頭）">
+      <button type="button" id="${prefix}HairPrev" class="ro-hair-arrow" title="上一個髮型" aria-label="上一個髮型">◀</button>
+      <div class="ro-hair-readout">
+        <span id="${prefix}HairName" class="ro-hair-name">${escHtml(cur.name)}</span>
+        <span id="${prefix}HairIdx" class="ro-hair-idx">${idx + 1} / ${hList.length}</span>
+      </div>
+      <button type="button" id="${prefix}HairNext" class="ro-hair-arrow" title="下一個髮型" aria-label="下一個髮型">▶</button>
+    </div>`;
+  }
+  function bindRoHairPicker(root, prefix, getList, getId, setId, onChanged) {
+    const box = root.querySelector(`#${prefix}HairPicker`);
+    const prev = root.querySelector(`#${prefix}HairPrev`);
+    const next = root.querySelector(`#${prefix}HairNext`);
+    const nmEl = root.querySelector(`#${prefix}HairName`);
+    const idxEl = root.querySelector(`#${prefix}HairIdx`);
+    if (!box || !prev || !next) return;
+    const step = (delta) => {
+      const list = getList();
+      if (!list.length) return;
+      const curIdx = Math.max(0, list.findIndex(x => x.id === getId()));
+      const nIdx = (curIdx + delta + list.length) % list.length;
+      setId(list[nIdx].id);
+      if (nmEl) nmEl.textContent = list[nIdx].name;
+      if (idxEl) idxEl.textContent = `${nIdx + 1} / ${list.length}`;
+      sfx.gem();
+      if (onChanged) onChanged(list[nIdx], nIdx, list.length);
+    };
+    prev.onclick = () => step(-1);
+    next.onclick = () => step(1);
+    box.onkeydown = (ev) => {
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); step(-1); }
+      else if (ev.key === 'ArrowRight') { ev.preventDefault(); step(1); }
+    };
+  }
   function renderWardrobePreview(t = 1.0) {
     const cv = document.getElementById('wardrobePreviewCanvas');
     if (!cv || !wdState.app || !saveData || !saveData.char) return;
     const ch = (scene === 'combat' && state && state.player) ? state.player : saveData.char;
-    const c2 = cv.getContext('2d');
-    const w = cv.width, h = cv.height;
+    const w = 240, h = 240;
+    const c2 = ensureHiDpiCanvas(cv, w, h);
     c2.clearRect(0, 0, w, h);
     const hasMount = !!(wdState.showMount && saveData.equippedMount && saveData.mounts && saveData.mounts[saveData.equippedMount]);
     drawCultivator(
       c2, w * 0.5, hasMount ? h * 0.65 : h * 0.64,
       { realmTier: ch.realmTier || 0, sectId: ch.sectId || null, gender: normalizeGender(ch.gender), appearance: wdState.app },
       wdState.dir, t * 4.5, t,
-      { scale: hasMount ? 1.62 : 2.02, mountId: hasMount ? saveData.equippedMount : null, noLev: !hasMount, cosmetics: wdState.cos }
+      { scale: hasMount ? 1.62 : 2.10, mountId: hasMount ? saveData.equippedMount : null, noLev: !hasMount, cosmetics: wdState.cos }
     );
   }
   function openWardrobeModal(tab = 'base') {
@@ -24911,8 +25308,8 @@
       rightHtml = `
         <div class="wd-panel-scroll">
           <div>
-            <div class="wd-sec-lbl"><span>💇 髮型（${isF ? '女修' : '男修'} ${hList.length} 款）</span><span style="color:#5eead4;font-weight:700">${(hList.find(x => x.id === app.hairStyle) || hList[0]).name}</span></div>
-            <div class="wd-pill-row">${mkPills(hList, app.hairStyle, 'wd-hair')}</div>
+            <div class="wd-sec-lbl"><span>💇 髮型（${isF ? '女修' : '男修'} ${hList.length} 款）</span><span style="color:#94a3b8;font-weight:700;font-size:10px">◀ ▶ 切換</span></div>
+            ${renderRoHairPickerHtml('wd', hList, app.hairStyle, false)}
           </div>
           <div>
             <div class="wd-sec-lbl"><span>🎨 髮色</span><span style="color:#cbd5e1;font-weight:700">${curHc}</span></div>
@@ -25002,7 +25399,7 @@
             <span>${escHtml(getCharDisplayName(ch))}</span>
             <span class="text-[9.5px] px-1 rounded text-white" style="background:${r.color}">${r.short}</span>
           </div>
-          <canvas id="wardrobePreviewCanvas" width="240" height="240" class="wd-stage-cv drop-shadow"></canvas>
+          <canvas id="wardrobePreviewCanvas" width="240" height="240" class="wd-stage-cv${wdState.tab === 'base' ? ' is-light' : ' drop-shadow'}"></canvas>
           ${unownedPrev.length ? '<div class="text-[9.5px] px-2 py-0.5 rounded font-black" style="background:rgba(113,63,18,0.85);color:#fef08a;border:1px solid #facc15">👁️ 含未解鎖賽季預覽</div>' : `<div class="text-[10px] text-[#94a3b8]">${sec ? `${sec.icon} ${sec.name}` : '散野凡修'} · ${isF ? '女修' : '男修'}</div>`}
           <div class="flex items-center justify-center gap-1.5 flex-wrap w-full">
             <button type="button" id="btnWdFlip" class="wd-pill wd-pill-sm">⇄ 轉身</button>
@@ -25020,7 +25417,7 @@
     body.querySelector('#btnWdRand').onclick = () => { sfx.gem(); wdState.app = randomizeAppearance(g); renderWardrobeModal(); };
     body.querySelector('#btnWdReset').onclick = () => { sfx.gem(); wdState.app = createDefaultAppearance(g); renderWardrobeModal(); };
 
-    body.querySelectorAll('[data-wd-hair]').forEach(b => b.onclick = () => { sfx.gem(); wdState.app.hairStyle = b.dataset.wdHair; renderWardrobeModal(); });
+    bindRoHairPicker(body, 'wd', () => getHairListForGender(g), () => wdState.app.hairStyle, (id) => { wdState.app.hairStyle = id; }, () => { renderWardrobePreview(showT || 1.0); });
     body.querySelectorAll('[data-wd-hcol]').forEach(b => b.onclick = () => { sfx.gem(); wdState.app.hairColor = b.dataset.wdHcol; renderWardrobeModal(); });
     body.querySelectorAll('[data-wd-skin]').forEach(b => b.onclick = () => { sfx.gem(); wdState.app.skinTone = b.dataset.wdSkin; renderWardrobeModal(); });
     body.querySelectorAll('[data-wd-eye]').forEach(b => b.onclick = () => { sfx.gem(); wdState.app.eyeColor = b.dataset.wdEye; renderWardrobeModal(); });
@@ -25056,11 +25453,12 @@
     for (const g of ['male', 'female']) {
       const cv = document.getElementById(`charCreateCanvas_${g}`);
       if (!cv) continue;
-      const c2 = cv.getContext('2d');
-      c2.clearRect(0, 0, cv.width, cv.height);
+      const w = 128, h = 128;
+      const c2 = ensureHiDpiCanvas(cv, w, h);
+      c2.clearRect(0, 0, w, h);
       const isSel = (charPendingAction.gender === g);
       const app = (charPendingAction.appByGender && charPendingAction.appByGender[g]) || createDefaultAppearance(g);
-      drawCultivator(c2, cv.width * 0.5, cv.height * 0.64, { ...pCfg, gender: g, appearance: app }, 1, isSel ? t * 4.8 : 0, isSel ? t : 1.0, { scale: 1.36, noMount: true, noLev: true, noCosmetics: true });
+      drawCultivator(c2, w * 0.5, h * 0.64, { ...pCfg, gender: g, appearance: app }, 1, isSel ? t * 4.8 : 0, isSel ? t : 1.0, { scale: 1.42, noMount: true, noLev: true, noCosmetics: true });
     }
   }
   function openCharCreateModal(slotIdx) {
@@ -25090,12 +25488,12 @@
         </div>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" id="btnGenderMale" data-gender="male" class="char-gender-card" style="border-color:#facc15;background:#162334;opacity:1">
-            <canvas id="charCreateCanvas_male" width="128" height="128" class="char-gender-cv drop-shadow"></canvas>
+            <canvas id="charCreateCanvas_male" width="128" height="128" class="char-gender-cv" style="border-color:#facc15"></canvas>
             <div class="font-brush font-black text-xs sm:text-sm" style="color:#fef3c7"><span style="color:#60a5fa;font-weight:900">♂</span> 男修 <span class="text-[10px]" style="color:#4ade80" data-gcheck="male">✓</span></div>
             <div class="text-[9.5px] sm:text-[10px] font-bold" style="color:#93c5fd">青衫道袍 · 束髮玉簪</div>
           </button>
           <button type="button" id="btnGenderFemale" data-gender="female" class="char-gender-card" style="border-color:#334155;background:#121622;opacity:0.78">
-            <canvas id="charCreateCanvas_female" width="128" height="128" class="char-gender-cv drop-shadow"></canvas>
+            <canvas id="charCreateCanvas_female" width="128" height="128" class="char-gender-cv"></canvas>
             <div class="font-brush font-black text-xs sm:text-sm" style="color:#fce7f3"><span style="color:#f472b6;font-weight:900">♀</span> 女修 <span class="text-[10px] hidden" style="color:#f472b6" data-gcheck="female">✓</span></div>
             <div class="text-[9.5px] sm:text-[10px] font-bold" style="color:#f9a8d4">霓裳仙裙 · 飛仙步搖</div>
           </button>
@@ -25133,14 +25531,14 @@
           <span class="text-[10.5px] font-black" style="color:#fde68a">🎨 自訂紙娃娃（${g === 'female' ? '女修' : '男修'}）</span>
           <button type="button" id="btnCcRandApp" class="wd-pill wd-pill-sm">🎲 隨機造型</button>
         </div>
-        <div class="cc-mini-row"><span class="cc-mini-lbl">髮型</span><div class="wd-pill-row">${pl(hList, app.hairStyle, 'cc-hair')}</div></div>
+        <div class="cc-mini-row" style="align-items:center"><span class="cc-mini-lbl" style="padding-top:0">髮型</span>${renderRoHairPickerHtml('cc', hList, app.hairStyle, true)}</div>
         <div class="cc-mini-row"><span class="cc-mini-lbl">髮色</span><div class="wd-swatch-row">${sw(PAPERDOLL_HAIR_COLORS, app.hairColor, 'cc-hcol')}</div></div>
         <div class="cc-mini-row"><span class="cc-mini-lbl">膚色</span><div class="wd-swatch-row">${sw(PAPERDOLL_SKIN_TONES, app.skinTone, 'cc-skin')}</div></div>
         <div class="cc-mini-row"><span class="cc-mini-lbl">瞳色</span><div class="wd-swatch-row">${sw(PAPERDOLL_EYE_COLORS, app.eyeColor, 'cc-eye')}</div></div>
         <div class="cc-mini-row"><span class="cc-mini-lbl">額飾</span><div class="wd-pill-row">${pl(PAPERDOLL_FACE_MARKS, app.faceMark, 'cc-mark')}</div></div>
         <div class="cc-mini-row"><span class="cc-mini-lbl">服色</span><div class="wd-swatch-row">${sw(PAPERDOLL_OUTFIT_TONES, app.outfitTone, 'cc-outfit')}</div></div>`;
       cbox.querySelector('#btnCcRandApp').onclick = () => { sfx.gem(); charPendingAction.appByGender[g] = randomizeAppearance(g); renderCustomBox(); renderCharCreatePreviews(showT || 1.0); };
-      cbox.querySelectorAll('[data-cc-hair]').forEach(b => b.onclick = () => { sfx.gem(); app.hairStyle = b.dataset.ccHair; renderCustomBox(); renderCharCreatePreviews(showT || 1.0); });
+      bindRoHairPicker(cbox, 'cc', () => getHairListForGender(g), () => app.hairStyle, (id) => { app.hairStyle = id; }, () => { renderCharCreatePreviews(showT || 1.0); });
       cbox.querySelectorAll('[data-cc-hcol]').forEach(b => b.onclick = () => { sfx.gem(); app.hairColor = b.dataset.ccHcol; renderCustomBox(); renderCharCreatePreviews(showT || 1.0); });
       cbox.querySelectorAll('[data-cc-skin]').forEach(b => b.onclick = () => { sfx.gem(); app.skinTone = b.dataset.ccSkin; renderCustomBox(); renderCharCreatePreviews(showT || 1.0); });
       cbox.querySelectorAll('[data-cc-eye]').forEach(b => b.onclick = () => { sfx.gem(); app.eyeColor = b.dataset.ccEye; renderCustomBox(); renderCharCreatePreviews(showT || 1.0); });
@@ -25157,6 +25555,9 @@
       bf.style.borderColor = isF ? '#f472b6' : '#334155';
       bf.style.background = isF ? '#281427' : '#121622';
       bf.style.opacity = isF ? '1' : '0.78';
+      const cm = body.querySelector('#charCreateCanvas_male'), cf = body.querySelector('#charCreateCanvas_female');
+      if (cm) cm.style.borderColor = isF ? '#cbd5e1' : '#facc15';
+      if (cf) cf.style.borderColor = isF ? '#f472b6' : '#cbd5e1';
       body.querySelector('[data-gcheck="male"]').classList.toggle('hidden', isF);
       body.querySelector('[data-gcheck="female"]').classList.toggle('hidden', !isF);
       if (inp.value.trim() === lastAutoName || inp.value.trim() === '') {
