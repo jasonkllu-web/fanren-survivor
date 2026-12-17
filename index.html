@@ -6321,7 +6321,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.25';
+  const CLIENT_BUILD = '1.0.26';
   const MAX_CHAR_SLOTS = 4;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆'];
   const DEFAULT_CHAR_NAMES_MALE = ['韓立', '厲飛雨', '曲魂', '張鐵', '向之禮', '青易居士', '齊雲霄', '玄骨', '凌嘯風', '陳巧天'];
@@ -17838,7 +17838,7 @@
             showZoneToast(`⚜️ 鎮魔塔第 ${state.wave}/${ENDLESS_MAX_FLOOR} 層（${etInfo.short}）・鎮塔護法【${mb.name}】現身！`, `${prevRewTxt}${state.stage.name}${etInfo.affixCnt > 0 ? ` · ${etInfo.affixCnt} 詞綴` : ''}`);
           } else if (state.wave === 16 || state.wave === 31 || state.wave === 43) {
             sfx.breakthrough(); state.shake = 8;
-            showZoneToast(`⚡ 踏入鎮魔新域・第 ${state.wave}/${ENDLESS_MAX_FLOOR} 層【${etInfo.label}】！`, prevRewTxt + (state.wave === 16 ? '強化魔劫 · 1～2詞綴＋煞壓！' : state.wave === 31 ? '強化修羅（S1～S12）· 2 詞綴＋半血煞湧＋修羅煞壓！' : '靈界進階補給啟動！修羅 S13→S17 強度 · 三詞綴＋靈界威壓！'));
+            showZoneToast(`⚡ 踏入鎮魔新域・第 ${state.wave}/${ENDLESS_MAX_FLOOR} 層【${etInfo.label}】！`, prevRewTxt + (state.wave === 16 ? '強化魔劫 · 1～2詞綴＋煞壓！' : state.wave === 31 ? '強化修羅（S1～S12）· 2 詞綴＋分階暴走（3/4/5分）＋修羅煞壓！' : '靈界進階補給啟動！修羅 S13→S17 強度 · 三詞綴＋靈界威壓！'));
           } else {
             const nextBossF = Math.min(ENDLESS_MAX_FLOOR, Math.ceil(state.wave / 5) * 5);
             showZoneToast(`🗼 鎮魔塔・第 ${state.wave}/${ENDLESS_MAX_FLOOR} 層 (${etInfo.short})`, `${prevRewTxt}${state.stage.name} · 距鎮塔首領還有 ${nextBossF - state.wave} 層`);
@@ -18209,6 +18209,37 @@
       if (e.kbIcd > 0) e.kbIcd = Math.max(0, e.kbIcd - dt);
       if (e.orbImm) for (const k in e.orbImm) e.orbImm[k] -= dt;
       if (e.eventRole === 'chest' || e.eventRole === 'pillar') { e.vx = 0; e.vy = 0; e.kbVx = 0; e.kbVy = 0; continue; }
+      // 首領三階段分階暴走計時（置於 windupTimer／dashTimer continue 之前，確保蓄力與衝刺期間不凍結，且嚴格依「首領登場後經過時間」3/4/5 分觸發！）
+      if (e.isBoss && !state.stageCleared && (e.enrageStage || 0) < BOSS_ENRAGE_STAGES.length) {
+        e.enrageElapsed = (e.enrageElapsed || 0) + dt;
+        let byTimeStage = 0;
+        for (const stDef of BOSS_ENRAGE_STAGES) if (e.enrageElapsed >= stDef.time) byTimeStage = stDef.stage;
+        if (byTimeStage > (e.enrageStage || 0)) {
+          e.enrageStage = byTimeStage;
+          e.enraged = true;
+          const cfg = getBossEnrageCfg(e);
+          const baseD = (typeof e.baseDmg === 'number' && e.baseDmg > 0) ? e.baseDmg : e.dmg;
+          e.baseDmg = baseD;
+          e.dmg = Math.round(baseD * cfg.dmgMult);
+          if (byTimeStage >= 3) { e.stunTimer = 0; e.freezeTimer = 0; e.slowTimer = 0; }
+          else if (byTimeStage === 2) { e.stunTimer *= 0.5; e.freezeTimer *= 0.5; e.slowTimer *= 0.5; }
+          if (cfg.blinkDist > 0) e.rageBlinkCd = Math.min(e.rageBlinkCd || 2.0, byTimeStage >= 3 ? 1.5 : 2.5);
+          sfx.boom(); state.shake = Math.max(state.shake, byTimeStage >= 3 ? 15 : byTimeStage === 2 ? 12 : 9);
+          state.effects.push({ kind: 'ring', x: e.x, y: e.y, r: e.r + 120, color: cfg.color, life: 0.55, maxLife: 0.55 });
+          const minTxt = Math.round(cfg.time / 60);
+          const extraNote = byTimeStage >= 3 ? '免疫控場並全速閃襲追擊！' : byTimeStage === 2 ? '大幅抗控，拉開距離將閃襲貼近並強化彈幕（5 分鐘完全暴走）！' : '攻勢加劇，後續將於 4 分／5 分繼續攀升！';
+          showZoneToast(`${cfg.icon} 暴走 ${cfg.pct}%・【${cfg.name}】！`, `【${e.name}】登場已逾 ${minTxt} 分鐘：傷害×${cfg.dmgMult.toFixed(1)}・攻速×${cfg.atkMult.toFixed(1)}・移速×${cfg.spdMult.toFixed(2)}；${extraNote}`);
+        } else {
+          const nxt = getBossEnrageNextInfo(e);
+          if (nxt && nxt.rem > 0 && nxt.rem <= BOSS_ENRAGE_WARN_SEC && (e.enrageWarnedStage || 0) < nxt.next.stage) {
+            e.enrageWarnedStage = nxt.next.stage;
+            sfx.boom();
+            showZoneToast(`⏳ 暴走倒數！【${e.name}】${Math.ceil(nxt.rem)} 秒後進入【${nxt.next.icon} ${nxt.next.name} ${nxt.next.pct}%】！`, nxt.next.stage >= 3 ? '完全暴走將免控極速追擊，請儘速斬殺首領！' : '首領煞氣急遽攀升，請把握時間集火！');
+          }
+        }
+        const nxtSync = getBossEnrageNextInfo(e);
+        e.enrageTimer = nxtSync ? nxtSync.rem : 0;
+      }
       const sm = e.stunTimer > 0 ? 0 : e.freezeTimer > 0 ? 0.25 : e.slowTimer > 0 ? 0.52 : 1;
       const bossRageCfg = getBossEnrageCfg(e);
       const effSm = bossRageCfg
@@ -18449,43 +18480,6 @@
       }
 
       if (e.isBoss) {
-        const enrageThr = (state.difficulty === 'shura' || (state.isEndless && state.wave >= 45) || (state.isXutian && (state.xutianFloor || 1) >= 7)) ? 0.50 : 0.25;
-        if (!state.stageCleared && (e.enrageStage || 0) < BOSS_ENRAGE_STAGES.length) {
-          e.enrageElapsed = (e.enrageElapsed || 0) + dt;
-          let byTimeStage = 0;
-          for (const stDef of BOSS_ENRAGE_STAGES) if (e.enrageElapsed >= stDef.time) byTimeStage = stDef.stage;
-          const byHpStage = (e.hp <= e.maxHp * enrageThr) ? 1 : 0;
-          const targetStage = Math.max(e.enrageStage || 0, byTimeStage, byHpStage);
-          if (targetStage > (e.enrageStage || 0)) {
-            e.enrageStage = targetStage;
-            e.enraged = true;
-            const cfg = getBossEnrageCfg(e);
-            const baseD = (typeof e.baseDmg === 'number' && e.baseDmg > 0) ? e.baseDmg : e.dmg;
-            e.baseDmg = baseD;
-            e.dmg = Math.round(baseD * cfg.dmgMult);
-            if (targetStage >= 3) { e.stunTimer = 0; e.freezeTimer = 0; e.slowTimer = 0; }
-            else if (targetStage === 2) { e.stunTimer *= 0.5; e.freezeTimer *= 0.5; e.slowTimer *= 0.5; }
-            if (cfg.blinkDist > 0) e.rageBlinkCd = Math.min(e.rageBlinkCd || 2.0, targetStage >= 3 ? 1.5 : 2.5);
-            sfx.boom(); state.shake = Math.max(state.shake, targetStage >= 3 ? 15 : targetStage === 2 ? 12 : 9);
-            state.effects.push({ kind: 'ring', x: e.x, y: e.y, r: e.r + 120, color: cfg.color, life: 0.55, maxLife: 0.55 });
-            const minTxt = Math.round(cfg.time / 60);
-            const triggeredByTime = byTimeStage >= targetStage;
-            const reason = triggeredByTime
-              ? `戰鬥已逾 ${minTxt} 分鐘`
-              : `血量低於 ${Math.round(enrageThr * 100)}%`;
-            const extraNote = targetStage >= 3 ? '免疫控場並全速閃襲追擊！' : targetStage === 2 ? '大幅抗控，拉開距離將閃襲貼近並強化彈幕！' : '攻勢加劇，後續將於 4 分／5 分繼續攀升！';
-            showZoneToast(`${cfg.icon} 暴走 ${cfg.pct}%・【${cfg.name}】！`, `【${e.name}】${reason}：傷害×${cfg.dmgMult.toFixed(1)}・攻速×${cfg.atkMult.toFixed(1)}・移速×${cfg.spdMult.toFixed(2)}；${extraNote}`);
-          } else {
-            const nxt = getBossEnrageNextInfo(e);
-            if (nxt && nxt.rem > 0 && nxt.rem <= BOSS_ENRAGE_WARN_SEC && (e.enrageWarnedStage || 0) < nxt.next.stage) {
-              e.enrageWarnedStage = nxt.next.stage;
-              sfx.boom();
-              showZoneToast(`⏳ 暴走倒數！【${e.name}】${Math.ceil(nxt.rem)} 秒後進入【${nxt.next.icon} ${nxt.next.name} ${nxt.next.pct}%】！`, nxt.next.stage >= 3 ? '完全暴走將免控極速追擊，請儘速斬殺首領！' : '首領煞氣急遽攀升，請把握時間集火！');
-            }
-          }
-          const nxtSync = getBossEnrageNextInfo(e);
-          e.enrageTimer = nxtSync ? nxtSync.rem : 0;
-        }
         const curRageCfg = getBossEnrageCfg(e);
         const heavyRage = !!(curRageCfg && curRageCfg.extraPatterns);
         e.bossSkillTimer -= dt * (curRageCfg ? curRageCfg.atkMult : 1.0) * (bloodlustOn ? 1.25 : 1.0);
@@ -21055,8 +21049,8 @@
         diffBanner.style.color = '#fecdd3';
         diffBanner.innerHTML = unl
           ? (mob
-            ? '☠️ <b>修羅（Lv.150-200）</b>：強化破甲提速＋半血觸發煞湧・分階暴走 · 13關起三詞綴 · 修羅煞壓(-12%~-20%)！'
-            : '☠️ <b>修羅難度（推薦化神期 Lv.150-200）</b>：強化血攻＋高破甲提速 · <b>2～3 項詞綴（13 關起三詞綴）＋半血觸發煞湧・分階暴走</b> · 全程附帶<b>修羅煞壓（治療／護盾 -12%~-20%）</b> · 必帶孔洞神裝（上限 <b>Lv.210</b>）與修羅限定乾坤玉帶！')
+            ? '☠️ <b>修羅（Lv.150-200）</b>：強化破甲提速＋分階暴走（3/4/5分） · 13關起三詞綴 · 修羅煞壓(-12%~-20%)！'
+            : '☠️ <b>修羅難度（推薦化神期 Lv.150-200）</b>：強化血攻＋高破甲提速 · <b>2～3 項詞綴（13 關起三詞綴）＋首領登場 3/4/5 分分階暴走</b> · 全程附帶<b>修羅煞壓（治療／護盾 -12%~-20%）</b> · 必帶孔洞神裝（上限 <b>Lv.210</b>）與修羅限定乾坤玉帶！')
           : '🔒 <b>修羅難度尚未解鎖</b>：須先通關【🔥 魔劫・第 20 秘境】方可開啟☠️ 修羅！';
       }
     }
@@ -26386,6 +26380,14 @@
           enTag.style.background = bRage.bg;
           enTag.style.borderColor = bRage.border;
           enTag.style.color = bRage.stage >= 3 ? '#fdf4ff' : '#fef08a';
+        } else if (boss && bNxt && !state.stageCleared) {
+          const remS = Math.ceil(bNxt.rem);
+          const mm = String(Math.floor(remS / 60)).padStart(2, '0'), ss = String(remS % 60).padStart(2, '0');
+          enTag.classList.remove('hidden');
+          enTag.textContent = `⏱ ${bNxt.next.short} ${bNxt.next.pct}% · ${mm}:${ss}`;
+          enTag.style.background = 'rgba(15,23,42,0.84)';
+          enTag.style.borderColor = '#475569';
+          enTag.style.color = '#cbd5e1';
         } else {
           enTag.classList.add('hidden');
         }
