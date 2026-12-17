@@ -22,6 +22,9 @@
   }
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; touch-action: none; }
   input, textarea { user-select: text; -webkit-user-select: text; touch-action: auto; }
+  .xian-scroll, .xian-scroll *, .wd-panel-scroll, .wd-panel-scroll * { touch-action: pan-y; }
+  .xian-scroll input, .xian-scroll textarea, .wd-panel-scroll input, .wd-panel-scroll textarea { touch-action: auto; }
+  .xian-scroll, .wd-panel-scroll { overscroll-behavior: contain; }
   html, body {
     margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
     background: #0d131a;
@@ -563,16 +566,16 @@
     #authGateOverlay .xian-window, #titleOverlay .xian-window, #stageOverlay .xian-window, #bagOverlay .xian-window,
     #treasureOverlay .xian-window, #alchemyOverlay .xian-window, #breakthroughOverlay .xian-window,
     #pauseOverlay .xian-window, #saveOverlay .xian-window, #endOverlay .xian-window,
-    #equipConfirmOverlay .xian-window, #coreOverlay .xian-window, #socketPickerOverlay .xian-window, #petOverlay .xian-window, #compareOverlay .xian-window, #eventChoiceOverlay .xian-window, #dailyOverlay .xian-window, #leaderboardOverlay .xian-window, #vaultOverlay .xian-window, #xutianOverlay .xian-window, #xutianChoiceOverlay .xian-window, #charSelectOverlay .xian-window, #charActionOverlay .xian-window {
+    #equipConfirmOverlay .xian-window, #coreOverlay .xian-window, #socketPickerOverlay .xian-window, #petOverlay .xian-window, #compareOverlay .xian-window, #eventChoiceOverlay .xian-window, #dailyOverlay .xian-window, #leaderboardOverlay .xian-window, #vaultOverlay .xian-window, #xutianOverlay .xian-window, #xutianChoiceOverlay .xian-window, #charSelectOverlay .xian-window, #charActionOverlay .xian-window, #wardrobeOverlay .xian-window {
       max-height: 95dvh !important;
     }
     #authGateOverlay .xian-scroll, #titleOverlay .xian-scroll, #bagOverlay .xian-scroll,
-    #treasureOverlay .xian-scroll, #alchemyOverlay .xian-scroll, #breakthroughOverlay .xian-scroll,
+    #treasureOverlay .xian-scroll, #alchemyOverlay .xian-scroll,
     #pauseOverlay .xian-scroll, #saveOverlay .xian-scroll, #endOverlay .xian-scroll,
     #equipConfirmOverlay .xian-scroll, #coreOverlay .xian-scroll, #socketPickerOverlay .xian-scroll, #petOverlay .xian-scroll, #compareOverlay .xian-scroll, #eventChoiceOverlay .xian-scroll, #dailyOverlay .xian-scroll, #leaderboardOverlay .xian-scroll {
       overflow: hidden !important; padding: 7px 9px !important;
     }
-    #stageOverlay .xian-scroll, #vaultOverlay .xian-scroll, #xutianOverlay .xian-scroll, #xutianChoiceOverlay .xian-scroll, #charSelectOverlay .xian-scroll, #charActionOverlay .xian-scroll {
+    #stageOverlay .xian-scroll, #vaultOverlay .xian-scroll, #xutianOverlay .xian-scroll, #xutianChoiceOverlay .xian-scroll, #charSelectOverlay .xian-scroll, #charActionOverlay .xian-scroll, #breakthroughOverlay .xian-scroll, #wardrobeOverlay .xian-scroll {
       overflow-y: auto !important; -webkit-overflow-scrolling: touch; padding: 7px 9px !important;
     }
     .vault-icon-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 4px !important; }
@@ -1189,7 +1192,7 @@
   }
   .wd-tab-btn .wd-tab-title { font-size: 12px; font-weight: 900; line-height: 1.2; display: flex; align-items: center; gap: 4px; }
   .wd-tab-btn .wd-tab-sub { font-size: 9.5px; opacity: 0.78; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-  .wd-panel-scroll { max-height: 44vh; overflow-y: auto; padding-right: 8px; display: flex; flex-direction: column; gap: 8px; }
+  .wd-panel-scroll { max-height: 44vh; overflow-y: auto; padding-right: 6px; display: flex; flex-direction: column; gap: 8px; }
   @media (min-width: 768px) { .wd-panel-scroll { max-height: 54vh; gap: 10px; } }
   .wd-slot-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   @media (min-width: 640px) { .wd-slot-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -1563,44 +1566,56 @@
 </div>
 
 <!-- ==================== CHARACTER CREATE / DELETE CONFIRM OVERLAY ==================== -->
-<div id="charActionOverlay" style="z-index:62" class="fixed inset-0 hidden flex items-center justify-center p-3 bg-black/82 backdrop-blur-sm">
-  <div id="charActionWindow" class="xian-window w-full max-w-lg overflow-hidden flex flex-col max-h-[92vh] border-[#eab308]">
-    <div id="charActionHeader" class="xian-header-gold px-4 py-2 flex items-center justify-between gap-2">
-      <span id="charActionTitle" class="font-brush font-black text-sm sm:text-base">✨ 建立新角色</span>
-      <button id="btnCloseCharAction" class="xian-btn px-2 py-0.5 text-xs">✕</button>
+<div id="charActionOverlay" style="z-index:62" class="fixed inset-0 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
+  <div id="charActionWindow" style="max-height:92dvh" class="xian-window w-full max-w-lg overflow-hidden flex flex-col border-[#eab308]">
+    <div id="charActionHeader" class="xian-header-gold px-4 py-2 flex items-center justify-between gap-2 shrink-0">
+      <span id="charActionTitle" class="font-brush font-black text-sm sm:text-base truncate">✨ 建立新角色</span>
+      <button id="btnCloseCharAction" class="xian-btn px-2 py-0.5 text-xs shrink-0">✕</button>
     </div>
-    <div id="charActionBody" class="p-3.5 sm:p-4 xian-scroll space-y-3 text-xs"></div>
+    <div id="charActionBody" style="min-height:0" class="flex-1 p-3 sm:p-4 xian-scroll space-y-2.5 sm:space-y-3 text-xs"></div>
+    <div id="charActionFooter" class="hidden shrink-0 px-3 sm:px-4 py-2.5 border-t border-[#334155] bg-[#0b121e]/96 flex items-center justify-end gap-2"></div>
   </div>
 </div>
 
 <!-- ==================== WARDROBE / PAPER-DOLL & SEASON COSMETICS OVERLAY ==================== -->
 <div id="wardrobeOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
-  <div class="xian-window w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]" style="border-color:#f472b6">
-    <div class="xian-header px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2" style="background:linear-gradient(90deg,#3b1236 0%,#1f1433 60%,#132030 100%);border-bottom:1px solid #f472b6">
+  <div class="xian-window w-full max-w-4xl overflow-hidden flex flex-col" style="border-color:#f472b6;max-height:92dvh">
+    <div class="xian-header px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2 shrink-0" style="background:linear-gradient(90deg,#3b1236 0%,#1f1433 60%,#132030 100%);border-bottom:1px solid #f472b6">
       <div class="flex items-center gap-2 min-w-0">
         <span class="font-brush font-black text-sm sm:text-base shrink-0" style="color:#fce7f3">🪞 霓裳・更衣櫃</span>
-        <span class="text-[10px] text-[#f9a8d4] hidden sm:inline truncate">純造型外觀・不影響戰力</span>
+        <span class="text-[10px] text-[#f9a8d4] hidden sm:inline truncate">外觀造型・不影響攻防戰力</span>
       </div>
       <button type="button" id="btnCloseWardrobe" class="xian-btn px-2.5 py-1 text-xs shrink-0">✕</button>
     </div>
-    <div class="wd-tabs-bar">
+    <div class="wd-tabs-bar shrink-0">
       <button type="button" id="btnWdTabBase" class="wd-tab-btn">
         <span class="wd-tab-title">✨ 易容換裝</span>
         <span class="wd-tab-sub">髮型・髮色・膚色・瞳色・額飾・服色</span>
       </button>
       <button type="button" id="btnWdTabSeason" class="wd-tab-btn">
-        <span class="wd-tab-title">🏆 賽季外觀 <span id="wdSeasonCnt" class="font-mono text-[10px] px-1 rounded" style="background:rgba(88,28,135,0.65);border:1px solid #a855f7;color:#e9d5ff">0/8</span></span>
-        <span class="wd-tab-sub">羽翼・光環・法陣・飄帶（預留）</span>
+        <span class="wd-tab-title">🏆 賽季外觀 <span id="wdSeasonCnt" class="font-mono text-[10px] px-1 rounded" style="background:rgba(88,28,135,0.65);border:1px solid #a855f7;color:#e9d5ff">0/15</span></span>
+        <span class="wd-tab-sub">本季限定：15 款羽翼</span>
       </button>
     </div>
-    <div id="wardrobeBody" class="p-3 sm:p-4 xian-scroll space-y-2.5"></div>
-    <div class="px-3.5 sm:px-5 py-2 border-t border-white/10 bg-black/40 flex items-center justify-between gap-2 flex-wrap">
-      <div id="wardrobeFooterNote" class="text-[10px] sm:text-[11px] text-[#94a3b8]">純造型外觀，不影響任何戰鬥數值（基礎易容免費隨時更換）。</div>
+    <div id="wardrobeBody" style="min-height:0" class="flex-1 p-3 sm:p-4 xian-scroll space-y-2.5"></div>
+    <div class="px-3.5 sm:px-5 py-2 border-t border-white/10 bg-black/40 flex items-center justify-between gap-2 flex-wrap shrink-0">
+      <div id="wardrobeFooterNote" class="text-[10px] sm:text-[11px] text-[#94a3b8]">基礎易容免費隨時更換；部分賽季寶箱羽翼附帶特殊流光與掉寶加成（不影響戰鬥攻防數值）。</div>
       <div class="flex items-center gap-2 shrink-0" style="margin-left:auto">
         <button type="button" id="btnWdCancel" class="xian-btn px-3 py-1.5 text-xs">取消</button>
         <button type="button" id="btnWdSave" class="xian-btn xian-btn-gold px-4 py-1.5 text-xs">✅ 套用儲存</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ==================== SEASON CHEST REVEAL OVERLAY ==================== -->
+<div id="seasonChestRevealOverlay" style="z-index:66" class="fixed inset-0 hidden flex items-center justify-center p-3 bg-black/84 backdrop-blur-sm">
+  <div id="seasonChestRevealWin" class="xian-window w-full max-w-sm overflow-hidden flex flex-col border-[#facc15]" style="max-height:90dvh">
+    <div id="seasonChestRevealHdr" class="xian-header-gold px-4 py-2 flex items-center justify-between gap-2 shrink-0">
+      <span id="seasonChestRevealTitle" class="font-brush font-black text-sm sm:text-base">🎁 開啟賽季寶箱</span>
+      <button type="button" id="btnCloseChestReveal" class="xian-btn px-2 py-0.5 text-xs">✕</button>
+    </div>
+    <div id="seasonChestRevealBody" style="min-height:0" class="flex-1 p-4 xian-scroll text-center space-y-2.5 text-xs"></div>
   </div>
 </div>
 
@@ -1886,8 +1901,8 @@
 
 <!-- ==================== REALM BREAKTHROUGH & 6-SECT SELECTION MODAL ==================== -->
 <div id="breakthroughOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-[#070b12]/88 backdrop-blur-sm">
-  <div class="xian-window w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh] border-[#eab308]">
-    <div class="xian-header-gold px-4 py-2.5 flex items-center justify-between gap-2">
+  <div class="xian-window w-full max-w-5xl overflow-hidden flex flex-col border-[#eab308]" style="max-height:92dvh">
+    <div class="xian-header-gold px-4 py-2.5 flex items-center justify-between gap-2 shrink-0">
       <div class="flex items-center gap-2">
         <span class="text-lg">⚡</span>
         <div>
@@ -1895,9 +1910,9 @@
           <div id="btSubtitle" class="text-[11px] opacity-90">雷劫已渡</div>
         </div>
       </div>
-      <span id="btTag" class="font-brush font-black text-xs bg-black/35 px-2 py-0.5 rounded text-[#fde047]">破境</span>
+      <span id="btTag" class="font-brush font-black text-[10.5px] sm:text-xs bg-black/35 px-2 py-0.5 rounded text-[#fde047] shrink-0 whitespace-nowrap">破境</span>
     </div>
-    <div class="p-3 sm:p-5 xian-scroll"><div id="btContent"></div></div>
+    <div style="min-height:0" class="flex-1 p-3 sm:p-5 xian-scroll"><div id="btContent"></div></div>
   </div>
 </div>
 
@@ -6547,11 +6562,12 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.31';
+  const CLIENT_BUILD = '1.0.32';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
   let serverSeason = { id: '', name: '', endAt: '' }; // 預設休賽期；於 Firestore config/game 設定 activeSeasonId 即可開季
+  let serverSeasonRewards = {}; // config/game.seasonRewards: { s1: { [uid]: 'gold'|'silver'|'bronze' } }
   let serverConfigLoaded = false;
   function sanitizeSeasonId(raw) {
     if (typeof raw !== 'string') return ETERNAL_SEASON_ID;
@@ -6672,21 +6688,64 @@
     { id: 'sakura',    name: '落櫻粉霞', swatch: '#f472b6', pal: { hi:'#f9a8d4', mid:'#db2777', dark:'#831843', inner:'#fff5f7', trim:'#fbcfe8', gold:'#fde047', sash:'#9d174d', flower:'#fff1f2', ribbon:'rgba(251,207,232,0.88)' } },
   ];
   const COSMETIC_SLOTS = [
-    { id: 'wings',    icon: '🪶', name: '羽翼',     desc: '背後動態雙翼（預留）' },
-    { id: 'backAura', icon: '☀️', name: '背部光環', desc: '身後旋轉仙輪（預留）' },
-    { id: 'footAura', icon: '🌀', name: '腳底法陣', desc: '足下特效陣紋（預留）' },
-    { id: 'ribbon',   icon: '🎀', name: '仙袂飄帶', desc: '肩背流光仙帛（預留）' },
+    { id: 'wings',    icon: '🪶', name: '羽翼',     desc: '背後動態雙翼',       hidden: false },
+    { id: 'backAura', icon: '☀️', name: '背部光環', desc: '身後旋轉仙輪（預留）', hidden: true },
+    { id: 'footAura', icon: '🌀', name: '腳底法陣', desc: '足下特效陣紋（預留）', hidden: true },
+    { id: 'weapon',   icon: '🗡️', name: '武器',     desc: '本命武器外觀（預留）', hidden: true },
   ];
-  // 預留賽季獎勵外觀目錄（目前全數未開放，僅供衣櫃試穿預覽；日後發放時呼叫 unlockCosmetic(id) 即可解鎖裝備）
+  const COSMETIC_SLOT_MAP = Object.fromEntries(COSMETIC_SLOTS.map(s => [s.id, s]));
+  function getVisibleCosmeticSlots() { return COSMETIC_SLOTS.filter(s => !s.hidden); }
+  function getVisibleSeasonCosmetics() { return SEASON_COSMETICS.filter(c => COSMETIC_SLOT_MAP[c.slot] && !COSMETIC_SLOT_MAP[c.slot].hidden); }
+  const COSMETIC_TIER_RANK = { bronze: 1, silver: 2, gold: 3 };
+  const SEASON_CHEST_DEFS = {
+    gold:   { tier: 'gold',   rankLabel: '第 1 名',   name: '賽季金寶箱', icon: '👑', color: '#fde047', border: '#facc15', bg: 'linear-gradient(135deg,rgba(113,63,18,0.9),rgba(66,32,6,0.94))', dropBonus: 0.05, fxDesc: '附帶金色星芒流光特效' },
+    silver: { tier: 'silver', rankLabel: '第 2 名',   name: '賽季銀寶箱', icon: '🥈', color: '#e2e8f0', border: '#cbd5e1', bg: 'linear-gradient(135deg,rgba(51,65,85,0.92),rgba(15,23,42,0.95))', dropBonus: 0.03, fxDesc: '附帶銀白微光星塵特效' },
+    bronze: { tier: 'bronze', rankLabel: '第 3 名後', name: '賽季銅寶箱', icon: '📦', color: '#fdba74', border: '#d97706', bg: 'linear-gradient(135deg,rgba(67,20,7,0.9),rgba(28,25,23,0.94))', dropBonus: 0,    fxDesc: '經典原色外觀' },
+  };
+  function normalizeCosmeticTier(t) { return (t === 'gold' || t === 'silver' || t === 'bronze') ? t : 'bronze'; }
+  function maxCosmeticTier(a, b) {
+    const ta = normalizeCosmeticTier(a), tb = normalizeCosmeticTier(b);
+    return COSMETIC_TIER_RANK[tb] > COSMETIC_TIER_RANK[ta] ? tb : ta;
+  }
+  function normalizeSeasonChests(raw) {
+    const r = (raw && typeof raw === 'object') ? raw : {};
+    return {
+      gold: Math.max(0, Math.min(999, Math.round(Number(r.gold) || 0))),
+      silver: Math.max(0, Math.min(999, Math.round(Number(r.silver) || 0))),
+      bronze: Math.max(0, Math.min(999, Math.round(Number(r.bronze) || 0))),
+    };
+  }
+  function normalizeClaimedSeasonRewards(raw) {
+    const out = {};
+    if (raw && typeof raw === 'object') {
+      for (const [k, v] of Object.entries(raw)) {
+        const sid = sanitizeOriginSeason(k);
+        if (sid && v) out[sid] = normalizeCosmeticTier(typeof v === 'string' ? v : 'bronze');
+      }
+    }
+    return out;
+  }
+  function getTotalSeasonChests() {
+    const c = normalizeSeasonChests(charRoster && charRoster.seasonChests);
+    return c.gold + c.silver + c.bronze;
+  }
+  // S1 賽季獎勵外觀目錄（本季開放 15 款差異化羽翼；其餘部位暫時隱藏預留）
   const SEASON_COSMETICS = [
-    { id: 'wing_qingluan', slot: 'wings',    name: '青鸞仙翼',   season: 'S1', icon: '🪶', color: '#2dd4bf', source: 'S1 賽季獎勵（預留）', desc: '翡翠金羽雙翼，隨風輕盈振翅。' },
-    { id: 'wing_shura',    slot: 'wings',    name: '修羅焚天翼', season: 'S1', icon: '🔥', color: '#f43f5e', source: 'S1 賽季榜單（預留）', desc: '赤焰暗紫魔翼，散發凜冽修羅煞氣。' },
-    { id: 'aura_taiji',    slot: 'backAura', name: '太極金輪',   season: 'S1', icon: '☯️', color: '#fde047', source: 'S1 賽季獎勵（預留）', desc: '金碧八卦太極光輪於身後緩緩流轉。' },
-    { id: 'aura_lotus',    slot: 'backAura', name: '九品蓮華輪', season: 'S1', icon: '🪷', color: '#f472b6', source: 'S1 賽季獎勵（預留）', desc: '粉金綻放蓮瓣聖光，清雅脫俗。' },
-    { id: 'foot_star',     slot: 'footAura', name: '星河劍陣',   season: 'S1', icon: '✦',  color: '#38bdf8', source: 'S1 賽季獎勵（預留）', desc: '足下展開旋轉星藍六芒劍紋法陣。' },
-    { id: 'foot_sakura',   slot: 'footAura', name: '落櫻靈陣',   season: 'S1', icon: '🌸', color: '#f9a8d4', source: 'S1 賽季獎勵（預留）', desc: '柔和粉金靈環伴隨飄落櫻瓣。' },
-    { id: 'ribbon_cloud',  slot: 'ribbon',   name: '九霄祥雲帛', season: 'S1', icon: '☁️', color: '#bae6fd', source: 'S1 賽季獎勵（預留）', desc: '金白流光雙弧仙帛，男女皆可配戴。' },
-    { id: 'ribbon_phoenix',slot: 'ribbon',   name: '焚鳳霓虹帔', season: 'S1', icon: '🌈', color: '#fb923c', source: 'S1 賽季榜單（預留）', desc: '赤金紫霞流焰仙帔，映照九天霞光。' },
+    { id: 'wing_butterfly', slot: 'wings', name: '幻彩蝶翼',   season: 'S1', icon: '🦋', color: '#e879f9', source: 'S1 賽季寶箱', desc: '【部位：羽翼】紫藍漸層鳳尾蝶雙翼，翅緣點綴金色眼紋與鱗粉。' },
+    { id: 'wing_angel',     slot: 'wings', name: '熾羽聖翼',   season: 'S1', icon: '🕊️', color: '#fef3c7', source: 'S1 賽季寶箱', desc: '【部位：羽翼】純白鎏金三層聖潔羽翼，舒展時散發柔和微光。' },
+    { id: 'wing_demon',     slot: 'wings', name: '煉獄魔翼',   season: 'S1', icon: '🦇', color: '#f43f5e', source: 'S1 賽季寶箱', desc: '【部位：羽翼】黑曜緋紅蝠翼，翼尖帶有銳利骨刺與暗紅翼膜。' },
+    { id: 'wing_bow',       slot: 'wings', name: '緋櫻巨蝶結', season: 'S1', icon: '🎀', color: '#f472b6', source: 'S1 賽季寶箱', desc: '【部位：羽翼】超澎湃緞面粉紅巨型蝴蝶結，搭配金鈴與飄揚緞帶尾。' },
+    { id: 'wing_pterosaur', slot: 'wings', name: '遠古翼龍翼', season: 'S1', icon: '🦖', color: '#d97706', source: 'S1 賽季寶箱', desc: '【部位：羽翼】棱角分明的史前翼龍革膜巨翼，前緣帶有鉤爪骨脊。' },
+    { id: 'wing_fly',       slot: 'wings', name: '嗡嗡蒼蠅翼', season: 'S1', icon: '🪰', color: '#a3e635', source: 'S1 賽季寶箱', desc: '【部位：羽翼】半透明油彩灰綠小圓翅，細密翅脈並高速嗡嗡顫動。' },
+    { id: 'wing_dragonfly', slot: 'wings', name: '碧玉蜻蜓翼', season: 'S1', icon: '🪲', color: '#2dd4bf', source: 'S1 賽季寶箱', desc: '【部位：羽翼】四片修長輕盈的翠綠網格雙翅，折射清透水藍光澤。' },
+    { id: 'wing_xmas',      slot: 'wings', name: '聖夜冬青翼', season: 'S1', icon: '🎄', color: '#22c55e', source: 'S1 賽季寶箱', desc: '【部位：羽翼】松針冬青葉拼綴雪白絨邊，掛滿紅絲帶、金鈴鐺與彩球。' },
+    { id: 'wing_phoenix',   slot: 'wings', name: '焚天鳳焰翼', season: 'S1', icon: '🔥', color: '#fb923c', source: 'S1 賽季寶箱', desc: '【部位：羽翼】躍動燃燒的赤金烈焰羽翼，隨振翅飄散點點火星。' },
+    { id: 'wing_ice',       slot: 'wings', name: '玄冰稜晶翼', season: 'S1', icon: '❄️', color: '#38bdf8', source: 'S1 賽季寶箱', desc: '【部位：羽翼】懸浮排列的剔透寒冰菱晶，折射冷冽冰藍棱光。' },
+    { id: 'wing_mecha',     slot: 'wings', name: '機關玄鋼翼', season: 'S1', icon: '⚙️', color: '#60a5fa', source: 'S1 賽季寶箱', desc: '【部位：羽翼】精鋼裝甲羽片結合旋轉黃銅齒輪與青藍靈能噴焰。' },
+    { id: 'wing_bone',      slot: 'wings', name: '幽冥白骨翼', season: 'S1', icon: '🦴', color: '#e2e8f0', source: 'S1 賽季寶箱', desc: '【部位：羽翼】鏤空象牙白骨爪節構成的冥翼，纏繞幽綠鬼火。' },
+    { id: 'wing_sword',     slot: 'wings', name: '萬劍青翎翼', season: 'S1', icon: '⚔️', color: '#34d399', source: 'S1 賽季寶箱', desc: '【部位：羽翼】六柄懸浮飛劍扇形展開如羽翼，劍身泛青金流光。' },
+    { id: 'wing_peacock',   slot: 'wings', name: '孔雀開屏翼', season: 'S1', icon: '🦚', color: '#06b6d4', source: 'S1 賽季寶箱', desc: '【部位：羽翼】華麗寬展的翠藍孔雀尾羽扇，綴滿金碧孔雀翎眼。' },
+    { id: 'wing_galaxy',    slot: 'wings', name: '星穹銀河翼', season: 'S1', icon: '🌌', color: '#a855f7', source: 'S1 賽季寶箱', desc: '【部位：羽翼】深紫星雲化作的虛空雙翼，翼間閃爍點點星辰與銀月。' },
   ];
   const COSMETIC_MAP = Object.fromEntries(SEASON_COSMETICS.map(c => [c.id, c]));
   const _hairColorMap = Object.fromEntries(PAPERDOLL_HAIR_COLORS.map(x => [x.id, x]));
@@ -6735,11 +6794,14 @@
       hideHeadgear: false,
     };
   }
-  function createEmptyCosmetics() { return { wings: null, backAura: null, footAura: null, ribbon: null }; }
+  function createEmptyCosmetics() { return { wings: null, backAura: null, footAura: null, weapon: null }; }
   function normalizeOwnedCosmetics(raw) {
     const out = {};
     if (raw && typeof raw === 'object') {
-      for (const [k, v] of Object.entries(raw)) if (v && COSMETIC_MAP[k]) out[k] = true;
+      for (const [k, v] of Object.entries(raw)) {
+        if (!v || !COSMETIC_MAP[k]) continue;
+        out[k] = (typeof v === 'string') ? normalizeCosmeticTier(v) : (typeof v === 'object' ? normalizeCosmeticTier(v.tier) : 'bronze');
+      }
     }
     return out;
   }
@@ -6758,19 +6820,27 @@
     if (raw && typeof raw === 'object') {
       for (const [k, v] of Object.entries(raw)) {
         if (!v || !COSMETIC_MAP[k]) continue;
-        out[k] = (v === true) ? ETERNAL_SEASON_ID : sanitizeSeasonId(String(v));
+        if (typeof v === 'object') {
+          out[k] = { season: sanitizeSeasonId(v.season), tier: normalizeCosmeticTier(v.tier) };
+        } else {
+          out[k] = { season: (v === true) ? ETERNAL_SEASON_ID : sanitizeSeasonId(String(v)), tier: 'bronze' };
+        }
       }
     }
     return out;
   }
   function mergeAccountCosmetics(a, b) {
     const na = normalizeAccountCosmetics(a), nb = normalizeAccountCosmetics(b);
-    const out = { ...na };
+    const out = {};
+    for (const [k, va] of Object.entries(na)) out[k] = { ...va };
     for (const [k, vb] of Object.entries(nb)) {
       const va = out[k];
-      if (!va) { out[k] = vb; continue; }
-      const ea = getEffectiveSeasonId(va), eb = getEffectiveSeasonId(vb);
-      out[k] = (ea === ETERNAL_SEASON_ID || eb === ETERNAL_SEASON_ID) ? ETERNAL_SEASON_ID : va;
+      if (!va) { out[k] = { ...vb }; continue; }
+      const ea = getEffectiveSeasonId(va.season), eb = getEffectiveSeasonId(vb.season);
+      out[k] = {
+        season: (ea === ETERNAL_SEASON_ID || eb === ETERNAL_SEASON_ID) ? ETERNAL_SEASON_ID : va.season,
+        tier: maxCosmeticTier(va.tier, vb.tier),
+      };
     }
     return out;
   }
@@ -6779,44 +6849,110 @@
     const out = normalizeOwnedCosmetics(target && target.ownedCosmetics);
     const acct = normalizeAccountCosmetics((typeof charRoster !== 'undefined' && charRoster && charRoster.accountCosmetics) || null);
     const charS = getCharEffectiveSeason(target);
-    for (const [cid, src] of Object.entries(acct)) {
-      const effSrc = getEffectiveSeasonId(src);
+    for (const [cid, entry] of Object.entries(acct)) {
+      const effSrc = getEffectiveSeasonId(entry.season);
       // 永恆（含已結束賽季自動納入）全帳號皆可穿；進行中賽季限定該季角色，季末結束後自動納入永恆！
-      if (effSrc === ETERNAL_SEASON_ID || effSrc === charS) out[cid] = true;
+      if (effSrc === ETERNAL_SEASON_ID || effSrc === charS) {
+        out[cid] = out[cid] ? maxCosmeticTier(out[cid], entry.tier) : entry.tier;
+      }
     }
     return out;
+  }
+  function getOwnedCosmeticTier(cid, sd = null) {
+    if (!cid || !COSMETIC_MAP[cid]) return null;
+    const eff = getEffectiveOwnedCosmetics(sd);
+    return eff[cid] || null;
+  }
+  function getEquippedWingTier(sd = null) {
+    const target = sd || (typeof saveData !== 'undefined' ? saveData : null);
+    const wid = target && target.equippedCosmetics && target.equippedCosmetics.wings;
+    return wid ? getOwnedCosmeticTier(wid, target) : null;
+  }
+  function getEquippedWingDropBonus(sd = null) {
+    const t = getEquippedWingTier(sd);
+    return t === 'gold' ? 0.05 : t === 'silver' ? 0.03 : 0;
   }
   function getPendingSeasonCosmeticSource(cid, sd = null) {
     if (!COSMETIC_MAP[cid]) return null;
     const effOwned = getEffectiveOwnedCosmetics(sd);
     if (effOwned[cid]) return null;
-    const acct = (typeof charRoster !== 'undefined' && charRoster && charRoster.accountCosmetics) || null;
-    const src = acct && acct[cid] ? getEffectiveSeasonId(acct[cid]) : null;
+    const acct = normalizeAccountCosmetics((typeof charRoster !== 'undefined' && charRoster && charRoster.accountCosmetics) || null);
+    const entry = acct[cid];
+    const src = entry ? getEffectiveSeasonId(entry.season) : null;
     return (src && src !== ETERNAL_SEASON_ID) ? src : null;
   }
-  function unlockCosmetic(id, silent = false) {
+  function unlockCosmetic(id, silent = false, tier = 'bronze', seasonOverride = null) {
     const def = COSMETIC_MAP[id];
     if (!def || !saveData) return false;
     if (!saveData.ownedCosmetics || typeof saveData.ownedCosmetics !== 'object') saveData.ownedCosmetics = {};
-    const charS = getCharEffectiveSeason(saveData);
-    if (!charRoster.accountCosmetics || typeof charRoster.accountCosmetics !== 'object') charRoster.accountCosmetics = {};
-    const prevAcct = charRoster.accountCosmetics[id];
-    const alreadyOnChar = !!saveData.ownedCosmetics[id];
-    saveData.ownedCosmetics[id] = true;
-    charRoster.accountCosmetics[id] = (prevAcct === ETERNAL_SEASON_ID) ? ETERNAL_SEASON_ID : charS;
-    if (alreadyOnChar && prevAcct) return false;
+    const cleanTier = normalizeCosmeticTier(tier);
+    const charS = seasonOverride ? sanitizeSeasonId(seasonOverride) : getCharEffectiveSeason(saveData);
+    charRoster.accountCosmetics = normalizeAccountCosmetics(charRoster.accountCosmetics);
+    const prev = charRoster.accountCosmetics[id] || null;
+    const nextSeason = (prev && prev.season === ETERNAL_SEASON_ID) || charS === ETERNAL_SEASON_ID ? ETERNAL_SEASON_ID : charS;
+    const nextTier = prev ? maxCosmeticTier(prev.tier, cleanTier) : cleanTier;
+    const prevCharTier = saveData.ownedCosmetics[id] ? normalizeCosmeticTier(saveData.ownedCosmetics[id]) : null;
+    const improved = !prev || prev.season !== nextSeason || COSMETIC_TIER_RANK[nextTier] > COSMETIC_TIER_RANK[prev.tier];
+    charRoster.accountCosmetics[id] = { season: nextSeason, tier: nextTier };
+    const effNext = getEffectiveSeasonId(nextSeason);
+    const curCharS = getCharEffectiveSeason(saveData);
+    if (effNext === ETERNAL_SEASON_ID || effNext === curCharS) {
+      saveData.ownedCosmetics[id] = prevCharTier ? maxCosmeticTier(prevCharTier, nextTier) : nextTier;
+    }
+    if (!improved && prevCharTier && COSMETIC_TIER_RANK[prevCharTier] >= COSMETIC_TIER_RANK[nextTier]) return false;
     if (typeof saveRosterLocal === 'function') saveRosterLocal();
     if (!silent) {
       try { sfx.breakthrough(); } catch (_) {}
-      const extraNote = (charS !== ETERNAL_SEASON_ID) ? `（本季可穿，${charS.toUpperCase()} 結束後自動納入永恆界全帳號共用！）` : '（可於「🪞 霓裳・更衣櫃 → 賽季外觀」隨時穿戴！）';
+      const extraNote = (nextSeason !== ETERNAL_SEASON_ID) ? `（本季可穿，${nextSeason.toUpperCase()} 結束後自動納入永恆界全帳號共用！）` : '（可於「🪞 霓裳・更衣櫃 → 賽季外觀」隨時穿戴！）';
       showZoneToast(`✨ 解鎖賽季外觀【${def.icon} ${def.name}】！`, extraNote, 3400, { theme: 'success' });
       writeSave(true);
     }
     return true;
   }
+  function grantSeasonChest(tier, count = 1, saveNow = true) {
+    const t = normalizeCosmeticTier(tier);
+    const n = Math.max(0, Math.round(Number(count) || 0));
+    if (!n) return false;
+    charRoster.seasonChests = normalizeSeasonChests(charRoster.seasonChests);
+    charRoster.seasonChests[t] = Math.min(999, charRoster.seasonChests[t] + n);
+    if (typeof saveRosterLocal === 'function') saveRosterLocal();
+    if (saveNow && typeof writeSave === 'function' && saveData) writeSave(true);
+    return true;
+  }
+  function claimEndedSeasonRewards(uidOverride = null, rosterOverride = null) {
+    const roster = rosterOverride || charRoster;
+    if (!serverConfigLoaded || !roster || !serverSeasonRewards || typeof serverSeasonRewards !== 'object') return 0;
+    const uid = uidOverride || ((typeof fbUser !== 'undefined' && fbUser && fbUser.uid) ? fbUser.uid : null);
+    roster.claimedSeasonRewards = normalizeClaimedSeasonRewards(roster.claimedSeasonRewards);
+    roster.seasonChests = normalizeSeasonChests(roster.seasonChests);
+    const participated = new Set();
+    for (const m of (roster.slots || [])) {
+      if (!m) continue;
+      const os = sanitizeOriginSeason(m.originSeason);
+      if (os) participated.add(os);
+      const ms = sanitizeOriginSeason(m.seasonId);
+      if (ms) participated.add(ms);
+    }
+    let granted = 0;
+    for (const [rawSid, map] of Object.entries(serverSeasonRewards)) {
+      const sid = sanitizeOriginSeason(rawSid);
+      if (!sid || !map || typeof map !== 'object') continue;
+      if (isSeasonOpen() && sid === serverSeason.id) continue; // 進行中賽季尚未結算
+      if (roster.claimedSeasonRewards[sid]) continue;
+      let earned = null;
+      if (uid && typeof map[uid] === 'string') earned = normalizeCosmeticTier(map[uid]);
+      else if (participated.has(sid)) earned = 'bronze';
+      if (earned) {
+        roster.claimedSeasonRewards[sid] = earned;
+        roster.seasonChests[earned] = Math.min(999, roster.seasonChests[earned] + 1);
+        granted++;
+      }
+    }
+    return granted;
+  }
   let activeSlotIdx = 0;
   let selectedSlotIdx = 0;
-  let charRoster = { version: 1, resetEpoch: SAVE_EPOCH, activeSlot: 0, slots: Array(MAX_CHAR_SLOTS).fill(null), accountCosmetics: {} };
+  let charRoster = { version: 1, resetEpoch: SAVE_EPOCH, activeSlot: 0, slots: Array(MAX_CHAR_SLOTS).fill(null), accountCosmetics: {}, seasonChests: { gold: 0, silver: 0, bronze: 0 }, claimedSeasonRewards: {} };
   let fbSlotsRuleDenied = false;
   let fbLbMultiRuleDenied = false;
   const pendingCloudDeletes = {};
@@ -6940,8 +7076,11 @@
     const nextSid = (rawSid && rawSid !== ETERNAL_SEASON_ID && /^[a-z0-9_-]{1,16}$/.test(rawSid)) ? rawSid : '';
     const nextName = (typeof cfg.activeSeasonName === 'string' && cfg.activeSeasonName.trim()) ? cfg.activeSeasonName.trim().slice(0, 28) : (nextSid ? `${nextSid.toUpperCase()} 賽季` : '');
     const nextEnd = (typeof cfg.activeSeasonEnd === 'string' && cfg.activeSeasonEnd.trim()) ? cfg.activeSeasonEnd.trim().slice(0, 24) : '';
-    const changed = (!serverConfigLoaded) || serverSeason.id !== nextSid || serverSeason.name !== nextName || serverSeason.endAt !== nextEnd;
+    const nextRewards = (cfg.seasonRewards && typeof cfg.seasonRewards === 'object') ? cfg.seasonRewards : {};
+    const rewardsChanged = JSON.stringify(nextRewards) !== JSON.stringify(serverSeasonRewards);
+    const changed = (!serverConfigLoaded) || serverSeason.id !== nextSid || serverSeason.name !== nextName || serverSeason.endAt !== nextEnd || rewardsChanged;
     serverSeason = { id: nextSid, name: nextName, endAt: nextEnd };
+    serverSeasonRewards = nextRewards;
     serverConfigLoaded = true;
     if (changed && typeof reconcileSeasonRollover === 'function') reconcileSeasonRollover();
   }
@@ -7150,8 +7289,8 @@
       equippedPet: null,      // active petId (auto-loots & grants % buffs!)
       mounts: {},             // 永久解鎖騎寵 { [mountId]: true }
       equippedMount: null,    // active mountId (RO 2.5D ride + town/combat buffs + dash FX!)
-      ownedCosmetics: {},     // 永久解鎖賽季／限定外觀 { [cosmeticId]: true }
-      equippedCosmetics: createEmptyCosmetics(), // 預留外觀欄位（wings / backAura / footAura / ribbon）
+      ownedCosmetics: {},     // 永久解鎖賽季／限定外觀 { [cosmeticId]: 'bronze'|'silver'|'gold' }
+      equippedCosmetics: createEmptyCosmetics(), // 外觀欄位（wings / backAura / footAura / weapon）
       treasures: {},          // { [treasureId]: 1 } (唯一法寶，不再疊加精煉)
       equippedTreasures: [],  // up to 2 + realmTier active attuned treasure IDs (2..6)
       daily: createDefaultDaily(),
@@ -7412,7 +7551,7 @@
     });
   }
   function createEmptyRoster() {
-    return { version: 1, resetEpoch: SAVE_EPOCH, activeSlot: -1, slots: Array(MAX_CHAR_SLOTS).fill(null), accountCosmetics: {} };
+    return { version: 1, resetEpoch: SAVE_EPOCH, activeSlot: -1, slots: Array(MAX_CHAR_SLOTS).fill(null), accountCosmetics: {}, seasonChests: { gold: 0, silver: 0, bronze: 0 }, claimedSeasonRewards: {} };
   }
   function applyRolloverToSave(sd) {
     if (!serverConfigLoaded || !sd || typeof sd !== 'object') return false;
@@ -7450,6 +7589,7 @@
       gender: normalizeGender(ch.gender),
       appearance: normalizeAppearance(ch.appearance, ch.gender),
       equippedCosmetics: normalizeEquippedCosmetics(sd.equippedCosmetics, getEffectiveOwnedCosmetics(sd)),
+      wingTier: getEquippedWingTier(sd),
       level: Number(ch.level) || 1,
       paragon: Number(ch.paragon) || 0,
       realmTier: Number(ch.realmTier) || 0,
@@ -7487,6 +7627,7 @@
         gender: normalizeGender(m.gender),
         appearance: normalizeAppearance(m.appearance, m.gender),
         equippedCosmetics: normalizeEquippedCosmetics(m.equippedCosmetics),
+        wingTier: (m.wingTier === 'gold' || m.wingTier === 'silver' || m.wingTier === 'bronze') ? m.wingTier : null,
         level: Math.max(1, Math.min(MAX_LEVEL, Math.round(Number(m.level) || 1))),
         paragon: Math.max(0, Math.round(Number(m.paragon) || 0)),
         realmTier: Math.max(0, Math.min(MAX_REALM_TIER, Math.round(Number(m.realmTier) || 0))),
@@ -7510,15 +7651,17 @@
     const a = Number(raw.activeSlot);
     out.activeSlot = (Number.isInteger(a) && a >= 0 && a < MAX_CHAR_SLOTS && out.slots[a]) ? a : out.slots.findIndex(Boolean);
     out.accountCosmetics = normalizeAccountCosmetics(raw.accountCosmetics);
+    out.seasonChests = normalizeSeasonChests(raw.seasonChests);
+    out.claimedSeasonRewards = normalizeClaimedSeasonRewards(raw.claimedSeasonRewards);
     return out;
   }
   function reconcileSeasonRollover(uidOverride = null) {
     if (!serverConfigLoaded || !charRoster || !Array.isArray(charRoster.slots)) return false;
     let mutated = false;
     const acct = normalizeAccountCosmetics(charRoster.accountCosmetics);
-    for (const [cid, src] of Object.entries(acct)) {
-      if (src !== ETERNAL_SEASON_ID && getEffectiveSeasonId(src) === ETERNAL_SEASON_ID) {
-        acct[cid] = ETERNAL_SEASON_ID;
+    for (const [cid, entry] of Object.entries(acct)) {
+      if (entry.season !== ETERNAL_SEASON_ID && getEffectiveSeasonId(entry.season) === ETERNAL_SEASON_ID) {
+        acct[cid] = { season: ETERNAL_SEASON_ID, tier: entry.tier };
         mutated = true;
       }
     }
@@ -7554,6 +7697,8 @@
       }
       if (slotRolled) rolledSlots.push(i);
     }
+    const grantedChests = (typeof fbCloudDocConfirmed === 'undefined' || fbCloudDocConfirmed || !fbUser) ? claimEndedSeasonRewards(uidOverride, charRoster) : 0;
+    if (grantedChests > 0) mutated = true;
     if (mutated) saveRosterLocal(uidOverride);
     if (typeof lbLastFetchAt !== 'undefined') lbLastFetchAt = 0;
     if (typeof runtimeReady !== 'undefined' && runtimeReady) {
@@ -7564,7 +7709,9 @@
       if (lbOv && !lbOv.classList.contains('hidden') && typeof renderLeaderboardModal === 'function') renderLeaderboardModal();
       const wdOv = document.getElementById('wardrobeOverlay');
       if (wdOv && !wdOv.classList.contains('hidden') && typeof renderWardrobeModal === 'function') renderWardrobeModal();
-      if (rolledSlots.length > 0 && typeof showZoneToast === 'function') {
+      if (grantedChests > 0 && typeof showZoneToast === 'function') {
+        showZoneToast('🎁 獲得賽季結算寶箱！', `已發放 ${grantedChests} 份賽季羽翼寶箱，請至「🪞 霓裳・更衣櫃 → 賽季外觀」開啟！`, 4200, { theme: 'success' });
+      } else if (rolledSlots.length > 0 && typeof showZoneToast === 'function') {
         showZoneToast('🏛️ 賽季角色已轉入永恆界', `共 ${rolledSlots.length} 位往季角色與賽季外觀已自動納入永恆界！`, 3600, { theme: 'info' });
       }
     }
@@ -8002,6 +8149,8 @@
         activeSlot: activeSlotIdx,
         slotsMeta: charRoster.slots.map(m => m || null),
         accountCosmetics: normalizeAccountCosmetics(charRoster.accountCosmetics),
+        seasonChests: normalizeSeasonChests(charRoster.seasonChests),
+        claimedSeasonRewards: normalizeClaimedSeasonRewards(charRoster.claimedSeasonRewards),
         lastSavedAt: Date.now(),
         resetEpoch: SAVE_EPOCH,
         schemaVersion: fbSlotsRuleDenied ? 3 : 4,
@@ -8305,14 +8454,21 @@
           }
         }
 
-        // 5. Merge account cosmetics, apply ended-season rollover & build roster metadata
+        // 5. Merge account cosmetics, chests, apply ended-season rollover & build roster metadata
         mergedRoster.accountCosmetics = mergeAccountCosmetics(
           cloudValid ? rootData.accountCosmetics : null,
           localRoster && localRoster.accountCosmetics
         );
-        for (const [cid, src] of Object.entries(mergedRoster.accountCosmetics)) {
-          if (src !== ETERNAL_SEASON_ID && getEffectiveSeasonId(src) === ETERNAL_SEASON_ID) {
-            mergedRoster.accountCosmetics[cid] = ETERNAL_SEASON_ID;
+        mergedRoster.seasonChests = (cloudValid && rootData && rootData.seasonChests && typeof rootData.seasonChests === 'object')
+          ? normalizeSeasonChests(rootData.seasonChests)
+          : normalizeSeasonChests(localRoster && localRoster.seasonChests);
+        mergedRoster.claimedSeasonRewards = {
+          ...normalizeClaimedSeasonRewards(localRoster && localRoster.claimedSeasonRewards),
+          ...normalizeClaimedSeasonRewards(cloudValid ? rootData.claimedSeasonRewards : null),
+        };
+        for (const [cid, entry] of Object.entries(mergedRoster.accountCosmetics)) {
+          if (entry.season !== ETERNAL_SEASON_ID && getEffectiveSeasonId(entry.season) === ETERNAL_SEASON_ID) {
+            mergedRoster.accountCosmetics[cid] = { season: ETERNAL_SEASON_ID, tier: entry.tier };
             needsPush = true;
           }
         }
@@ -8327,13 +8483,18 @@
           if (sd.ownedCosmetics && typeof sd.ownedCosmetics === 'object') {
             for (const [cid, v] of Object.entries(sd.ownedCosmetics)) {
               if (!v || !COSMETIC_MAP[cid]) continue;
+              const vTier = normalizeCosmeticTier(typeof v === 'string' ? v : (v && typeof v === 'object' ? v.tier : 'bronze'));
               const prev = mergedRoster.accountCosmetics[cid];
               if (!prev) {
-                mergedRoster.accountCosmetics[cid] = effS;
+                mergedRoster.accountCosmetics[cid] = { season: effS, tier: vTier };
                 needsPush = true;
-              } else if (prev !== ETERNAL_SEASON_ID && (effS === ETERNAL_SEASON_ID || getEffectiveSeasonId(prev) === ETERNAL_SEASON_ID)) {
-                mergedRoster.accountCosmetics[cid] = ETERNAL_SEASON_ID;
-                needsPush = true;
+              } else {
+                const nSeason = (prev.season === ETERNAL_SEASON_ID || effS === ETERNAL_SEASON_ID || getEffectiveSeasonId(prev.season) === ETERNAL_SEASON_ID) ? ETERNAL_SEASON_ID : prev.season;
+                const nTier = maxCosmeticTier(prev.tier, vTier);
+                if (nSeason !== prev.season || nTier !== prev.tier) {
+                  mergedRoster.accountCosmetics[cid] = { season: nSeason, tier: nTier };
+                  needsPush = true;
+                }
               }
             }
           }
@@ -8350,6 +8511,7 @@
           }
         }
         charRoster.accountCosmetics = prevAcctCos;
+        if (claimEndedSeasonRewards(user.uid, mergedRoster) > 0) needsPush = true;
         const prefA = (cloudValid && Number.isInteger(rootData.activeSlot)) ? rootData.activeSlot : (localRoster ? localRoster.activeSlot : 0);
         mergedRoster.activeSlot = (prefA >= 0 && prefA < MAX_CHAR_SLOTS && mergedRoster.slots[prefA]) ? prefA : mergedRoster.slots.findIndex(Boolean);
       }
@@ -9197,7 +9359,7 @@
     ctx.restore();
   }
 
-  // ---- Reserved Season Cosmetic Layer Renderers (預留賽季外觀：羽翼／背部光環／腳底法陣／仙袂飄帶) ----
+  // ---- Season Cosmetic Layer Renderers (賽季外觀：羽翼／背部光環／腳底法陣／武器預留) ----
   function drawCosmeticFootAura(ctx, id, time, isHit) {
     if (!id || isHit) return;
     ctx.save(); ctx.translate(0, 16.5); ctx.scale(1, 0.44);
@@ -9282,66 +9444,586 @@
     }
     ctx.restore();
   }
-  function drawCosmeticWings(ctx, id, time, isHit) {
+  function drawStar4(ctx, x, y, r, color, alpha = 1) {
+    if (r <= 0.15 || alpha <= 0.02) return;
+    ctx.save(); ctx.globalAlpha *= alpha; ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x, y - r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.quadraticCurveTo(x, y, x, y + r);
+    ctx.quadraticCurveTo(x, y, x - r, y);
+    ctx.quadraticCurveTo(x, y, x, y - r);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  function drawWingTierFx(ctx, tier, time, phase = 'front') {
+    if (tier !== 'gold' && tier !== 'silver') return;
+    const isG = tier === 'gold';
+    ctx.save();
+    if (phase === 'back') {
+      // Soft ambient shimmer behind wings (no shadowBlur for crisp 60fps mobile)
+      const aura = ctx.createRadialGradient(0, -6, 8, 0, -6, 40);
+      aura.addColorStop(0, isG ? 'rgba(253,224,71,0.34)' : 'rgba(226,232,240,0.32)');
+      aura.addColorStop(0.58, isG ? 'rgba(245,158,11,0.14)' : 'rgba(148,163,184,0.12)');
+      aura.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath(); ctx.ellipse(0, -6, 42, 30, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      return;
+    }
+    // Crisp twinkling 4-point sparkles & drifting shimmer motes around/over wing edges
+    const pts = isG
+      ? [[-34,-21,0.2,4.8],[-22,-27,1.4,4.0],[-37,-4,2.5,4.4],[-26,13,3.6,3.6],[-14,-19,0.9,3.2],
+         [ 34,-21,0.8,4.8],[ 22,-27,2.0,4.0],[ 37,-4,3.1,4.4],[ 26,13,4.2,3.6],[ 14,-19,1.5,3.2]]
+      : [[-33,-20,0.3,4.0],[-21,-26,1.8,3.4],[-36,-3,3.2,3.6],[-24,12,4.6,3.0],
+         [ 33,-20,1.0,4.0],[ 21,-26,2.5,3.4],[ 36,-3,3.9,3.6],[ 24,12,5.3,3.0]];
+    for (let i = 0; i < pts.length; i++) {
+      const [bx, by, ph, sz] = pts[i];
+      const wave = 0.5 + 0.5 * Math.sin(time * (isG ? 3.2 : 2.6) + ph);
+      const tw = 0.42 + 0.58 * wave;
+      const dy = Math.sin(time * 2.3 + ph) * 2.4;
+      const dx = Math.cos(time * 1.8 + ph) * 1.3;
+      const px = bx + dx, py = by + dy;
+      const outer = isG ? '#f59e0b' : '#38bdf8';
+      const mid = isG ? '#fef08a' : '#e2e8f0';
+      drawStar4(ctx, px, py, sz * tw, outer, 0.78);
+      drawStar4(ctx, px, py, sz * tw * 0.72, mid, 0.96);
+      drawStar4(ctx, px, py, sz * tw * 0.38, '#ffffff', 0.98);
+    }
+    // Delicate rising glitter dots
+    const dotCnt = isG ? 6 : 4;
+    for (let k = 0; k < dotCnt; k++) {
+      const p = (time * 0.65 + k / dotCnt) % 1;
+      const side = (k % 2 === 0) ? -1 : 1;
+      const x = side * (22 + ((k * 7) % 14)) + Math.sin(time * 2.5 + k) * 2.0;
+      const y = 10 - p * 36;
+      const a = Math.sin(p * Math.PI) * 0.88;
+      ctx.fillStyle = isG ? '#fef08a' : '#e0f2fe';
+      ctx.globalAlpha = a;
+      ctx.beginPath(); ctx.arc(x, y, isG ? 1.35 : 1.15, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+  function drawCosmeticWings(ctx, id, time, isHit, tier = null) {
     if (!id) return;
-    const flap = Math.sin(time * 4.4) * 0.16;
     const INK = RO_INK;
+    if (!isHit && (tier === 'gold' || tier === 'silver')) drawWingTierFx(ctx, tier, time, 'back');
+    const hitF = (c) => isHit ? '#ffffff' : c;
+    const flap = id === 'wing_fly'       ? Math.sin(time * 28.0) * 0.28
+               : id === 'wing_dragonfly' ? Math.sin(time * 18.0) * 0.13
+               : id === 'wing_butterfly' ? Math.sin(time * 3.8)  * 0.24
+               : id === 'wing_bow'       ? Math.sin(time * 2.8)  * 0.07
+               : id === 'wing_mecha'     ? Math.sin(time * 2.4)  * 0.06
+               : id === 'wing_peacock'   ? Math.sin(time * 2.2)  * 0.06
+               : Math.sin(time * 4.2) * 0.15;
+
     for (const sd of [-1, 1]) {
       ctx.save();
-      ctx.translate(sd * 5.2, -5.5);
+      ctx.translate(sd * 5.0, -5.5);
       ctx.scale(sd, 1);
-      ctx.rotate(-0.18 + flap);
-      if (id === 'wing_qingluan') {
-        const wg = ctx.createLinearGradient(0, -14, 28, 12);
-        wg.addColorStop(0, isHit ? '#fff' : '#ecfdf5'); wg.addColorStop(0.45, isHit ? '#fff' : '#2dd4bf'); wg.addColorStop(1, isHit ? '#fff' : '#0f766e');
-        ctx.fillStyle = wg; ctx.strokeStyle = INK; ctx.lineWidth = 1.25;
+      ctx.rotate(-0.14 + flap);
+
+      if (id === 'wing_butterfly') {
+        // Upper scalloped forewing
+        const g1 = ctx.createLinearGradient(0, -20, 31, 4);
+        g1.addColorStop(0, hitF('#312e81')); g1.addColorStop(0.42, hitF('#c026d3')); g1.addColorStop(0.78, hitF('#38bdf8')); g1.addColorStop(1, hitF('#1e1b4b'));
+        ctx.fillStyle = g1; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.quadraticCurveTo(13, -18, 29, -12);
-        ctx.quadraticCurveTo(24, -4, 28, -1);
-        ctx.quadraticCurveTo(21, 3, 24, 7);
-        ctx.quadraticCurveTo(14, 9, 15, 13);
-        ctx.quadraticCurveTo(7, 10, 0, 5);
+        ctx.moveTo(0, -1);
+        ctx.bezierCurveTo(10, -24, 30, -25, 32, -10);
+        ctx.quadraticCurveTo(32, 0, 21, 3);
+        ctx.quadraticCurveTo(10, 4, 0, 2);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Lower hindwing with swallowtail
+        const g2 = ctx.createLinearGradient(0, 1, 22, 17);
+        g2.addColorStop(0, hitF('#4c1d95')); g2.addColorStop(0.6, hitF('#e879f9')); g2.addColorStop(1, hitF('#0284c7'));
+        ctx.fillStyle = g2;
+        ctx.beginPath();
+        ctx.moveTo(0, 2);
+        ctx.quadraticCurveTo(22, 0, 23, 9);
+        ctx.quadraticCurveTo(21, 14, 15, 13);
+        ctx.lineTo(17, 18); ctx.lineTo(11, 14);
+        ctx.quadraticCurveTo(4, 14, 0, 6);
         ctx.closePath(); ctx.fill(); ctx.stroke();
         if (!isHit) {
-          ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.05;
-          ctx.beginPath(); ctx.moveTo(2, -1); ctx.quadraticCurveTo(13, -11, 24, -9); ctx.moveTo(3, 1.5); ctx.quadraticCurveTo(12, -2, 22, 0); ctx.stroke();
+          ctx.strokeStyle = 'rgba(15,23,42,0.72)'; ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          ctx.moveTo(2, -1); ctx.quadraticCurveTo(14, -14, 27, -13);
+          ctx.moveTo(2, 0); ctx.quadraticCurveTo(15, -6, 28, -5);
+          ctx.moveTo(2, 2); ctx.quadraticCurveTo(11, 6, 17, 10);
+          ctx.stroke();
+          // Golden & cyan eyespots + cream edge pearls
+          ctx.fillStyle = '#1e1b4b'; ctx.beginPath(); ctx.arc(21, -10, 3.6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(21, -10, 2.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(20.2, -10.8, 0.85, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(14, 7.5, 2.0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fef9c3';
+          for (const [dx, dy] of [[28,-14],[29.5,-9],[28,-4],[19,10]]) {
+            ctx.beginPath(); ctx.arc(dx, dy, 0.9, 0, Math.PI * 2); ctx.fill();
+          }
         }
-      } else if (id === 'wing_shura') {
-        const wg = ctx.createLinearGradient(0, -16, 30, 14);
-        wg.addColorStop(0, isHit ? '#fff' : '#3b0764'); wg.addColorStop(0.55, isHit ? '#fff' : '#be123c'); wg.addColorStop(1, isHit ? '#fff' : '#fb923c');
-        ctx.fillStyle = wg; ctx.strokeStyle = INK; ctx.lineWidth = 1.3;
+      } else if (id === 'wing_angel') {
+        // 3-tier seraphim pure white-gold feathered arch
+        const g = ctx.createLinearGradient(0, -21, 30, 14);
+        g.addColorStop(0, hitF('#ffffff')); g.addColorStop(0.55, hitF('#f8fafc')); g.addColorStop(1, hitF('#bae6fd'));
+        ctx.fillStyle = g; ctx.strokeStyle = INK; ctx.lineWidth = 1.25;
         ctx.beginPath();
         ctx.moveTo(0, 0);
-        ctx.lineTo(12, -17); ctx.lineTo(30, -19);
-        ctx.quadraticCurveTo(22, -7, 27, 2);
-        ctx.quadraticCurveTo(18, 1, 19, 11);
-        ctx.quadraticCurveTo(11, 6, 8, 13);
-        ctx.quadraticCurveTo(3, 8, 0, 5);
+        ctx.bezierCurveTo(10, -22, 24, -24, 33, -15);
+        ctx.quadraticCurveTo(27, -10, 31, -7);
+        ctx.quadraticCurveTo(25, -3, 28, 0);
+        ctx.quadraticCurveTo(22, 3, 24, 7);
+        ctx.quadraticCurveTo(18, 8, 19, 12);
+        ctx.quadraticCurveTo(12, 11, 11, 15);
+        ctx.quadraticCurveTo(5, 11, 0, 5);
         ctx.closePath(); ctx.fill(); ctx.stroke();
         if (!isHit) {
-          ctx.strokeStyle = '#fda4af'; ctx.lineWidth = 0.95;
-          ctx.beginPath(); ctx.moveTo(1, 0); ctx.lineTo(26, -16); ctx.moveTo(1, 1); ctx.lineTo(22, 0); ctx.stroke();
+          // Inner soft ivory covert layer
+          ctx.fillStyle = '#fefce8'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          ctx.moveTo(1, 0); ctx.quadraticCurveTo(11, -15, 22, -11);
+          ctx.quadraticCurveTo(17, -6, 20, -3); ctx.quadraticCurveTo(14, 0, 15, 4);
+          ctx.quadraticCurveTo(8, 5, 1, 3); ctx.closePath(); ctx.fill(); ctx.stroke();
+          // Golden leading arch trim & feather lines
+          ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(0.5, -0.5); ctx.bezierCurveTo(9, -18, 20, -21, 29, -15); ctx.stroke();
+          ctx.strokeStyle = 'rgba(148,163,184,0.55)'; ctx.lineWidth = 0.75;
+          ctx.beginPath();
+          ctx.moveTo(10, -8); ctx.quadraticCurveTo(19, -10, 27, -7);
+          ctx.moveTo(9, -3); ctx.quadraticCurveTo(17, -3, 24, 0);
+          ctx.moveTo(7, 2); ctx.quadraticCurveTo(14, 3, 20, 6);
+          ctx.stroke();
+        }
+      } else if (id === 'wing_demon') {
+        // Jagged obsidian-crimson leathery bat-demon wing with bone horn
+        const g = ctx.createLinearGradient(0, -18, 30, 14);
+        g.addColorStop(0, hitF('#450a0a')); g.addColorStop(0.5, hitF('#be123c')); g.addColorStop(1, hitF('#18181b'));
+        ctx.fillStyle = g; ctx.strokeStyle = INK; ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(0, 1);
+        ctx.lineTo(13, -18);
+        ctx.lineTo(32, -17);
+        ctx.quadraticCurveTo(24, -7, 28, 3);
+        ctx.quadraticCurveTo(19, 1, 20, 12);
+        ctx.quadraticCurveTo(12, 6, 8, 14);
+        ctx.quadraticCurveTo(4, 8, 0, 5);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Thick charcoal bone struts + top curved horn
+        ctx.strokeStyle = hitF('#27272a'); ctx.lineWidth = 2.0; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, 1); ctx.lineTo(13, -18); ctx.lineTo(32, -17);
+        ctx.stroke();
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(13, -18); ctx.lineTo(27, 2);
+        ctx.moveTo(13, -18); ctx.lineTo(19, 11);
+        ctx.moveTo(13, -18); ctx.lineTo(8, 13);
+        ctx.stroke();
+        // Horn claw
+        ctx.fillStyle = hitF('#fca5a5'); ctx.strokeStyle = INK; ctx.lineWidth = 0.9;
+        ctx.beginPath(); ctx.moveTo(11, -16); ctx.lineTo(13, -24); ctx.lineTo(15.5, -17.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+        if (!isHit) {
+          ctx.strokeStyle = 'rgba(251,113,133,0.65)'; ctx.lineWidth = 0.8;
+          ctx.beginPath(); ctx.moveTo(2, 0.5); ctx.lineTo(12.5, -16); ctx.lineTo(29, -15.5); ctx.stroke();
+        }
+      } else if (id === 'wing_bow') {
+        // Giant puffy satin ribbon bow + fluttering swallowtail streamer
+        const tailSway = Math.sin(time * 3.4 + sd) * 2.2;
+        const gt = ctx.createLinearGradient(0, 2, 20, 20);
+        gt.addColorStop(0, hitF('#be185d')); gt.addColorStop(0.6, hitF('#f472b6')); gt.addColorStop(1, hitF('#fbcfe8'));
+        ctx.fillStyle = gt; ctx.strokeStyle = INK; ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(0, 3);
+        ctx.quadraticCurveTo(10, 8, 19 + tailSway, 17);
+        ctx.lineTo(12 + tailSway * 0.7, 15.5);
+        ctx.lineTo(9 + tailSway * 0.5, 21);
+        ctx.quadraticCurveTo(4, 12, -1, 6);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Main plump bow loop
+        const gl = ctx.createLinearGradient(0, -16, 26, 6);
+        gl.addColorStop(0, hitF('#db2777')); gl.addColorStop(0.45, hitF('#f472b6')); gl.addColorStop(1, hitF('#fce7f3'));
+        ctx.fillStyle = gl;
+        ctx.beginPath();
+        ctx.moveTo(-1, -1);
+        ctx.bezierCurveTo(10, -19, 28, -17, 27, -4);
+        ctx.bezierCurveTo(26, 8, 10, 9, -1, 3);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        if (!isHit) {
+          // Gold ribbon trim
+          ctx.strokeStyle = '#fde047'; ctx.lineWidth = 0.95;
+          ctx.beginPath(); ctx.bezierCurveTo(9, -15.5, 24, -14, 23.5, -4); ctx.stroke();
+          // Inner satin pleat & glossy sheen
+          ctx.fillStyle = 'rgba(157,23,77,0.45)';
+          ctx.beginPath(); ctx.ellipse(10, 0.5, 7.5, 2.2, -0.05, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.58)';
+          ctx.beginPath(); ctx.ellipse(16, -7.5, 5.2, 2.0, -0.25, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (id === 'wing_pterosaur') {
+        // Sharp angular prehistoric pterosaur swept triangular leather wing + 2 hooked claws
+        const g = ctx.createLinearGradient(0, -20, 32, 12);
+        g.addColorStop(0, hitF('#78350f')); g.addColorStop(0.5, hitF('#d97706')); g.addColorStop(1, hitF('#65a30d'));
+        ctx.fillStyle = g; ctx.strokeStyle = INK; ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(0, 1);
+        ctx.lineTo(14, -11);
+        ctx.lineTo(34, -22);
+        ctx.lineTo(25, -4);
+        ctx.lineTo(27, -1);
+        ctx.lineTo(16, 4);
+        ctx.lineTo(14, 8);
+        ctx.lineTo(4, 10);
+        ctx.lineTo(0, 6);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Thick muscular leading wing-finger beam
+        ctx.strokeStyle = hitF('#451a03'); ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(0, 1); ctx.lineTo(14, -11); ctx.lineTo(33.5, -21.5); ctx.stroke();
+        ctx.strokeStyle = hitF('#b45309'); ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(0.5, 0.5); ctx.lineTo(14, -11); ctx.lineTo(32, -20.5); ctx.stroke();
+        // 2 hooked ivory wrist claws at joint
+        ctx.fillStyle = hitF('#fef3c7'); ctx.strokeStyle = INK; ctx.lineWidth = 0.85;
+        ctx.beginPath(); ctx.moveTo(12, -10); ctx.quadraticCurveTo(10, -17, 13.5, -19.5); ctx.lineTo(14.5, -12); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(14.5, -12); ctx.quadraticCurveTo(14.5, -18, 18, -19.5); ctx.lineTo(17, -13); ctx.closePath(); ctx.fill(); ctx.stroke();
+        if (!isHit) {
+          ctx.strokeStyle = 'rgba(69,26,3,0.48)'; ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          ctx.moveTo(6, -1); ctx.lineTo(20, -10);
+          ctx.moveTo(4, 3); ctx.lineTo(23, -4);
+          ctx.moveTo(3, 6); ctx.lineTo(14, 3);
+          ctx.stroke();
+        }
+      } else if (id === 'wing_fly') {
+        // Hilarious stubby translucent iridescent buzzing housefly wing + motion ghost
+        if (!isHit) {
+          ctx.save(); ctx.rotate(-flap * 0.65); ctx.globalAlpha *= 0.28;
+          ctx.fillStyle = '#d9f99d';
+          ctx.beginPath(); ctx.ellipse(11, -3, 11.5, 7.2, -0.32, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+        const g = ctx.createLinearGradient(0, -10, 22, 6);
+        g.addColorStop(0, hitF('rgba(203,213,225,0.78)'));
+        g.addColorStop(0.5, hitF('rgba(190,242,100,0.52)'));
+        g.addColorStop(0.8, hitF('rgba(216,180,254,0.48)'));
+        g.addColorStop(1, hitF('rgba(148,163,184,0.58)'));
+        ctx.fillStyle = g; ctx.strokeStyle = hitF('#334155'); ctx.lineWidth = 1.25;
+        ctx.beginPath(); ctx.ellipse(11.5, -2.5, 11.8, 7.2, -0.28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (!isHit) {
+          ctx.strokeStyle = 'rgba(30,41,59,0.68)'; ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(0.5, 0); ctx.quadraticCurveTo(10, -5, 21.5, -5.5);
+          ctx.moveTo(2, 0.5); ctx.quadraticCurveTo(11, -1.5, 21, -0.5);
+          ctx.moveTo(4, 1); ctx.quadraticCurveTo(10, 2, 16, 3.2);
+          ctx.moveTo(9, -3.5); ctx.lineTo(14, -7.2);
+          ctx.moveTo(12, -2); ctx.lineTo(15, 1.5);
+          ctx.stroke();
+        }
+      } else if (id === 'wing_dragonfly') {
+        // 4 ultra-slender outstretched translucent emerald mesh wings (2 per side)
+        const blades = [{ ang: -0.24, len: 33, w: 3.9, ph: 0 }, { ang: 0.22, len: 28, w: 3.6, ph: 1.3 }];
+        for (const bl of blades) {
+          ctx.save();
+          ctx.rotate(bl.ang + Math.sin(time * 20 + bl.ph) * 0.06);
+          const g = ctx.createLinearGradient(0, 0, bl.len, 0);
+          g.addColorStop(0, hitF('rgba(13,148,136,0.72)'));
+          g.addColorStop(0.55, hitF('rgba(94,234,212,0.48)'));
+          g.addColorStop(1, hitF('rgba(186,230,253,0.62)'));
+          ctx.fillStyle = g; ctx.strokeStyle = hitF('#0f766e'); ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(bl.len * 0.28, -bl.w * 1.15, bl.len * 0.86, -bl.w * 0.95, bl.len, 0);
+          ctx.bezierCurveTo(bl.len * 0.86, bl.w * 0.95, bl.len * 0.28, bl.w * 1.15, 0, 0);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          if (!isHit) {
+            ctx.strokeStyle = 'rgba(204,251,241,0.72)'; ctx.lineWidth = 0.65;
+            ctx.beginPath();
+            ctx.moveTo(1, 0); ctx.lineTo(bl.len - 1.5, 0);
+            for (let x = 7; x < bl.len - 4; x += 5.5) {
+              ctx.moveTo(x, -bl.w * 0.65); ctx.lineTo(x + 1.2, bl.w * 0.65);
+            }
+            ctx.stroke();
+            // Dark amber wingtip pterostigma
+            ctx.fillStyle = '#0e7490';
+            ctx.fillRect(bl.len - 7.5, -bl.w * 0.58, 3.8, 1.5);
+          }
+          ctx.restore();
+        }
+      } else if (id === 'wing_xmas') {
+        // Festive pine/holly-leaf wing + snowy white top fur + red ribbon + ornaments & gold bell
+        const g = ctx.createLinearGradient(0, -18, 30, 12);
+        g.addColorStop(0, hitF('#14532d')); g.addColorStop(0.5, hitF('#16a34a')); g.addColorStop(1, hitF('#4ade80'));
+        ctx.fillStyle = g; ctx.strokeStyle = INK; ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(9, -12, 12, -19);
+        ctx.quadraticCurveTo(18, -14, 24, -18);
+        ctx.quadraticCurveTo(26, -10, 32, -10);
+        ctx.quadraticCurveTo(24, -3, 29, 2);
+        ctx.quadraticCurveTo(20, 4, 22, 10);
+        ctx.quadraticCurveTo(13, 8, 11, 13);
+        ctx.quadraticCurveTo(5, 9, 0, 5);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        if (!isHit) {
+          // Fluffy snow-white top trim
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.8; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(2, -2); ctx.quadraticCurveTo(14, -17, 29, -11); ctx.stroke();
+          // Red velvet crisscross ribbon
+          ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.9;
+          ctx.beginPath();
+          ctx.moveTo(3, 1); ctx.quadraticCurveTo(15, -7, 26, -1);
+          ctx.moveTo(8, -10); ctx.lineTo(17, 7);
+          ctx.stroke();
+          // Shiny ornament baubles (red, gold, cyan)
+          for (const [ox, oy, oc] of [[15,-10,'#ef4444'],[23,-6,'#facc15'],[11,4,'#38bdf8'],[20,5,'#ef4444']]) {
+            ctx.fillStyle = oc; ctx.strokeStyle = INK; ctx.lineWidth = 0.8;
+            ctx.beginPath(); ctx.arc(ox, oy, 2.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ox - 0.7, oy - 0.7, 0.7, 0, Math.PI * 2); ctx.fill();
+          }
+          // Gold jingle bell dangling at tip
+          ctx.fillStyle = '#fde047'; ctx.strokeStyle = INK; ctx.lineWidth = 0.9;
+          ctx.beginPath(); ctx.arc(29, -5.5, 2.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+      } else if (id === 'wing_phoenix') {
+        // Wild curling blazing flame-tongue wing + rising embers
+        const flk = Math.sin(time * 9.5 + sd) * 2.2;
+        const g = ctx.createLinearGradient(0, 6, 30, -18);
+        g.addColorStop(0, hitF('#991b1b')); g.addColorStop(0.42, hitF('#ef4444')); g.addColorStop(0.75, hitF('#f97316')); g.addColorStop(1, hitF('#fef08a'));
+        ctx.fillStyle = g; ctx.strokeStyle = INK; ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(0, 2);
+        ctx.bezierCurveTo(6, -16, 15, -26 + flk, 21, -20);
+        ctx.quadraticCurveTo(25, -24 - flk, 33, -15 + flk * 0.6);
+        ctx.quadraticCurveTo(24, -8, 31, -2 - flk * 0.5);
+        ctx.quadraticCurveTo(21, 1, 25, 9 + flk * 0.4);
+        ctx.quadraticCurveTo(14, 7, 13, 15);
+        ctx.quadraticCurveTo(6, 10, 0, 6);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        if (!isHit) {
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.moveTo(2, 2); ctx.quadraticCurveTo(12, -13, 25, -12 + flk * 0.4);
+          ctx.quadraticCurveTo(16, -4, 21, 2); ctx.quadraticCurveTo(10, 3, 2, 4.5);
+          ctx.closePath(); ctx.fill();
+          for (let k = 0; k < 3; k++) {
+            const p = (time * 1.4 + k * 0.37) % 1;
+            ctx.fillStyle = k % 2 === 0 ? '#fef08a' : '#fb923c';
+            ctx.beginPath(); ctx.arc(14 + k * 7, -14 - p * 11, (1 - p) * 2.1, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      } else if (id === 'wing_ice') {
+        // 5 detached floating faceted diamond ice shards with air gaps
+        const shards = [
+          [7, -12, 16, 3.8, -0.75, 0],
+          [16, -10, 20, 4.2, -0.45, 0.9],
+          [18, -2, 18, 3.8, -0.08, 1.8],
+          [14, 5, 14, 3.2, 0.30, 2.7],
+          [8, 10, 11, 2.8, 0.65, 3.6],
+        ];
+        for (const [cx, cy, len, w, ang, ph] of shards) {
+          const bob = Math.sin(time * 3.6 + ph) * 1.4;
+          ctx.save(); ctx.translate(cx, cy + bob); ctx.rotate(ang);
+          const hl = len * 0.5;
+          ctx.fillStyle = hitF('#bae6fd'); ctx.strokeStyle = hitF('#0369a1'); ctx.lineWidth = 1.1;
+          ctx.beginPath(); ctx.moveTo(-hl, 0); ctx.lineTo(0, -w); ctx.lineTo(hl, 0); ctx.lineTo(0, w); ctx.closePath(); ctx.fill(); ctx.stroke();
+          if (!isHit) {
+            ctx.fillStyle = '#f0f9ff';
+            ctx.beginPath(); ctx.moveTo(-hl, 0); ctx.lineTo(0, -w); ctx.lineTo(hl * 0.6, 0); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = 'rgba(56,189,248,0.65)';
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(hl, 0); ctx.lineTo(0, w); ctx.closePath(); ctx.fill();
+          }
+          ctx.restore();
+        }
+      } else if (id === 'wing_mecha') {
+        // Segmented steel armor blades + glowing cyan plasma fins + spinning brass gear
+        const fins = [
+          { ang: -0.52, len: 31, h: 5.4, y: -6 },
+          { ang: -0.14, len: 28, h: 5.0, y: -1 },
+          { ang: 0.28,  len: 22, h: 4.5, y: 4 },
+        ];
+        for (const f of fins) {
+          ctx.save(); ctx.translate(4, f.y); ctx.rotate(f.ang);
+          // Cyan plasma energy edge underneath
+          if (!isHit) {
+            const pulse = 0.72 + Math.sin(time * 10 + f.y) * 0.25;
+            ctx.fillStyle = `rgba(34,211,238,${pulse})`;
+            ctx.beginPath(); ctx.moveTo(5, f.h * 0.4); ctx.lineTo(f.len - 2, f.h * 0.2); ctx.lineTo(f.len - 8, f.h * 1.15); ctx.lineTo(7, f.h * 0.95); ctx.closePath(); ctx.fill();
+          }
+          const g = ctx.createLinearGradient(0, -f.h, 0, f.h);
+          g.addColorStop(0, hitF('#cbd5e1')); g.addColorStop(0.5, hitF('#475569')); g.addColorStop(1, hitF('#1e293b'));
+          ctx.fillStyle = g; ctx.strokeStyle = INK; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(0, -f.h * 0.5); ctx.lineTo(f.len - 5, -f.h * 0.65); ctx.lineTo(f.len, 0); ctx.lineTo(f.len - 4, f.h * 0.55); ctx.lineTo(0, f.h * 0.45); ctx.closePath(); ctx.fill(); ctx.stroke();
+          if (!isHit) {
+            ctx.fillStyle = '#facc15'; ctx.fillRect(6, -1.2, 5, 2.2);
+          }
+          ctx.restore();
+        }
+        // Spinning brass gear at shoulder pivot
+        ctx.save(); ctx.translate(6.5, -2.5); ctx.rotate(time * 2.6 * sd);
+        ctx.fillStyle = hitF('#d97706'); ctx.strokeStyle = INK; ctx.lineWidth = 1.0;
+        const gr = 5.4;
+        ctx.beginPath();
+        for (let k = 0; k < 8; k++) {
+          const a0 = (k / 8) * Math.PI * 2, a1 = a0 + 0.24, a2 = a0 + 0.40, a3 = a0 + 0.64;
+          const rOut = gr + 1.8, rIn = gr - 0.6;
+          k === 0 ? ctx.moveTo(Math.cos(a0) * rIn, Math.sin(a0) * rIn) : ctx.lineTo(Math.cos(a0) * rIn, Math.sin(a0) * rIn);
+          ctx.lineTo(Math.cos(a1) * rOut, Math.sin(a1) * rOut);
+          ctx.lineTo(Math.cos(a2) * rOut, Math.sin(a2) * rOut);
+          ctx.lineTo(Math.cos(a3) * rIn, Math.sin(a3) * rIn);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = hitF('#38bdf8'); ctx.beginPath(); ctx.arc(0, 0, 2.0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      } else if (id === 'wing_bone') {
+        // Hollow articulated ivory skeletal wing (zero solid membrane!) + ghostly wisps
+        if (!isHit) {
+          for (const [wx, wy, ph] of [[19,-7,0],[15,4,1.9]]) {
+            const dy = Math.sin(time * 3.8 + ph) * 2.0;
+            ctx.fillStyle = 'rgba(74,222,128,0.52)';
+            ctx.beginPath(); ctx.arc(wx, wy + dy, 3.0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#dcfce7';
+            ctx.beginPath(); ctx.arc(wx, wy + dy, 1.3, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        const ribs = [
+          [13, -15, 24, -19, 33, -15],
+          [13, -15, 23, -8,  30, -2],
+          [13, -15, 19, -1,  23, 9],
+          [11, -12, 13, 2,   14, 14],
+        ];
+        // Ink outline pass
+        ctx.strokeStyle = INK; ctx.lineWidth = 4.4;
+        ctx.beginPath(); ctx.moveTo(0, 1); ctx.quadraticCurveTo(6, -9, 13, -15); ctx.stroke();
+        ctx.lineWidth = 2.9;
+        for (const [x0,y0,cx,cy,x1,y1] of ribs) {
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke();
+        }
+        // Ivory bone fill pass
+        ctx.strokeStyle = hitF('#f1f5f9'); ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(0, 1); ctx.quadraticCurveTo(6, -9, 13, -15); ctx.stroke();
+        ctx.lineWidth = 1.45;
+        for (const [x0,y0,cx,cy,x1,y1] of ribs) {
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke();
+        }
+        // Knuckle & spike
+        ctx.fillStyle = hitF('#e2e8f0'); ctx.strokeStyle = INK; ctx.lineWidth = 0.9;
+        ctx.beginPath(); ctx.arc(13, -15, 2.7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(11.5, -16.5); ctx.lineTo(13.5, -23); ctx.lineTo(15, -16.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (id === 'wing_sword') {
+        // 3 hovering flying spirit swords per side (6 total!) fanned like wings
+        const swords = [
+          { ang: -0.62, len: 30, y: -7, ph: 0 },
+          { ang: -0.15, len: 26, y: -1, ph: 1.1 },
+          { ang: 0.34,  len: 21, y: 5,  ph: 2.2 },
+        ];
+        for (const sw of swords) {
+          const shift = Math.sin(time * 4.0 + sw.ph) * 1.6;
+          ctx.save(); ctx.translate(3 + shift * 0.5, sw.y + shift); ctx.rotate(sw.ang);
+          const bg = ctx.createLinearGradient(4, -2, sw.len, 2);
+          bg.addColorStop(0, hitF('#059669')); bg.addColorStop(0.5, hitF('#6ee7b7')); bg.addColorStop(1, hitF('#ecfdf5'));
+          ctx.fillStyle = bg; ctx.strokeStyle = INK; ctx.lineWidth = 1.05;
+          ctx.beginPath(); ctx.moveTo(5, -2.0); ctx.lineTo(sw.len - 4.5, -1.7); ctx.lineTo(sw.len, 0); ctx.lineTo(sw.len - 4.5, 1.7); ctx.lineTo(5, 2.0); ctx.closePath(); ctx.fill(); ctx.stroke();
+          if (!isHit) {
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 0.7;
+            ctx.beginPath(); ctx.moveTo(6, 0); ctx.lineTo(sw.len - 3, 0); ctx.stroke();
+          }
+          // Golden crossguard & hilt + crimson tassel
+          ctx.fillStyle = hitF('#facc15'); ctx.fillRect(3.2, -3.9, 2.4, 7.8); ctx.strokeRect(3.2, -3.9, 2.4, 7.8);
+          ctx.fillStyle = hitF('#92400e'); ctx.fillRect(-0.6, -1.1, 3.8, 2.2); ctx.strokeRect(-0.6, -1.1, 3.8, 2.2);
+          if (!isHit) {
+            ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(-1.4, 0, 1.1, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+      } else if (id === 'wing_peacock') {
+        // Lush radiating fan of 5 peacock plumes with metallic gold-turquoise-sapphire eyespots
+        const plumes = [
+          { ang: -0.92, len: 29 }, { ang: -0.50, len: 31 }, { ang: -0.06, len: 30 },
+          { ang: 0.36,  len: 26 }, { ang: 0.78,  len: 21 },
+        ];
+        for (const pl of plumes) {
+          ctx.save(); ctx.rotate(pl.ang);
+          const g = ctx.createLinearGradient(0, 0, pl.len, 0);
+          g.addColorStop(0, hitF('#064e3b')); g.addColorStop(0.55, hitF('#0d9488')); g.addColorStop(1, hitF('#22d3ee'));
+          ctx.fillStyle = g; ctx.strokeStyle = INK; ctx.lineWidth = 1.05;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(pl.len * 0.45, -3.0, pl.len * 0.85, -5.6, pl.len, 0);
+          ctx.bezierCurveTo(pl.len * 0.85, 5.6, pl.len * 0.45, 3.0, 0, 0);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          if (!isHit) {
+            // Eyespot (ocellus)
+            const ex = pl.len - 4.6;
+            ctx.fillStyle = '#eab308'; ctx.beginPath(); ctx.ellipse(ex, 0, 3.4, 2.7, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#06b6d4'; ctx.beginPath(); ctx.ellipse(ex + 0.3, 0, 2.2, 1.8, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#1e1b4b'; ctx.beginPath(); ctx.ellipse(ex + 0.6, 0, 1.1, 1.0, 0, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+      } else if (id === 'wing_galaxy') {
+        // Ethereal deep-violet nebula void wings with twinkling stars & crescent moon
+        const g = ctx.createLinearGradient(0, -18, 32, 14);
+        g.addColorStop(0, hitF('#0f172a')); g.addColorStop(0.38, hitF('#4c1d95')); g.addColorStop(0.72, hitF('#a21caf')); g.addColorStop(1, hitF('#1e1b4b'));
+        ctx.fillStyle = g; ctx.strokeStyle = hitF('#e9d5ff'); ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(8, -22, 24, -24, 32, -13);
+        ctx.quadraticCurveTo(26, -3, 29, 4);
+        ctx.quadraticCurveTo(20, 7, 17, 14);
+        ctx.quadraticCurveTo(8, 12, 0, 5);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        if (!isHit) {
+          // Nebula swirl & constellation
+          ctx.strokeStyle = 'rgba(56,189,248,0.48)'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(4, -2); ctx.quadraticCurveTo(15, -13, 25, -9); ctx.stroke();
+          ctx.strokeStyle = 'rgba(244,114,182,0.45)'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(6, 3); ctx.quadraticCurveTo(16, -2, 22, 4); ctx.stroke();
+          ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 0.65;
+          ctx.beginPath(); ctx.moveTo(9, -6); ctx.lineTo(15, -11); ctx.lineTo(22, -7); ctx.lineTo(16, 2); ctx.stroke();
+          for (const [sx, sy, ph] of [[9,-6,0],[15,-11,1.2],[22,-7,2.4],[16,2,3.1],[12,7,4.2]]) {
+            const tw = 0.45 + 0.55 * Math.sin(time * 4.5 + ph);
+            drawStar4(ctx, sx, sy, 2.0 * tw, '#ffffff', 0.95);
+          }
+          // Tiny floating golden crescent near tip
+          ctx.save(); ctx.translate(25, -15 + Math.sin(time * 2.5) * 1.2);
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath(); ctx.arc(0, 0, 3.0, 0.4, Math.PI * 1.75); ctx.quadraticCurveTo(-0.5, 0, Math.cos(0.4) * 3.0, Math.sin(0.4) * 3.0); ctx.fill();
+          ctx.restore();
         }
       }
       ctx.restore();
     }
+
+    // Center accent for bow (knot + gold bell) & Christmas (gold star + holly berries)
+    if (id === 'wing_bow') {
+      ctx.save(); ctx.translate(0, -5.5);
+      ctx.fillStyle = hitF('#db2777'); ctx.strokeStyle = INK; ctx.lineWidth = 1.25;
+      ctx.beginPath(); ctx.ellipse(0, 0, 5.2, 4.4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      if (!isHit) {
+        ctx.fillStyle = '#fde047'; ctx.strokeStyle = INK; ctx.lineWidth = 0.85;
+        ctx.beginPath(); ctx.arc(0, 4.6, 2.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    } else if (id === 'wing_xmas' && !isHit) {
+      ctx.save(); ctx.translate(0, -6.5);
+      drawStar4(ctx, 0, -2.5, 5.2, '#fde047', 1);
+      drawStar4(ctx, 0, -2.5, 2.8, '#ffffff', 0.9);
+      for (const [bx, by] of [[-2.2,2.2],[2.2,2.2],[0,0.4]]) {
+        ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(bx, by, 1.55, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+    if (!isHit && (tier === 'gold' || tier === 'silver')) drawWingTierFx(ctx, tier, time, 'front');
   }
-  function drawCosmeticRibbon(ctx, id, wind, isHit) {
-    if (!id || isHit) return;
-    ctx.save();
-    const isPh = (id === 'ribbon_phoenix');
-    ctx.strokeStyle = isPh ? 'rgba(251,146,60,0.88)' : 'rgba(186,230,253,0.90)';
-    ctx.lineWidth = 3.2;
-    ctx.beginPath();
-    ctx.moveTo(-12.5, 4.5); ctx.quadraticCurveTo(-24.5 - wind * 0.55, -13.0 + wind * 0.8, -11.0, -25.5);
-    ctx.quadraticCurveTo(0, -31.0 - wind * 0.35, 11.0, -25.5);
-    ctx.quadraticCurveTo(24.0 - wind * 0.3, -12.5 - wind * 0.5, 12.2, 4.5);
-    ctx.stroke();
-    ctx.strokeStyle = isPh ? 'rgba(240,171,252,0.82)' : 'rgba(254,249,195,0.85)';
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
-    ctx.restore();
+  function drawMiniWingIcon(cv, wingId) {
+    if (!cv || !wingId) return;
+    const w = 44, h = 44;
+    const c2 = ensureHiDpiCanvas(cv, w, h);
+    c2.clearRect(0, 0, w, h);
+    c2.save();
+    c2.translate(w * 0.5, h * 0.56);
+    const sc = wingId === 'wing_fly' ? 0.68 : 0.54;
+    c2.scale(sc, sc);
+    drawCosmeticWings(c2, wingId, 0.9, false, null);
+    c2.restore();
   }
   function drawPaperDollFaceMark(ctx, mark, headY, tier, pal) {
     if (!mark || mark === 'none') return;
@@ -9557,8 +10239,13 @@
     // Layer 2 (Middle): Cultivator Rider shifted onto Saddle / Deck / Lotus / Sword!
     ctx.save(); ctx.scale(dir < 0 ? -1 : 1, 1); ctx.translate(0, bob);
 
-    // Reserved Season Cosmetic Layer: Wings (behind sect back gear & hair)
-    if (cos && cos.wings) drawCosmeticWings(ctx, cos.wings, time, isHit);
+    // Season Cosmetic Layer: Wings (behind sect back gear & hair)
+    if (cos && cos.wings) {
+      const wTier = opts.wingTier !== undefined
+        ? opts.wingTier
+        : (typeof getOwnedCosmeticTier === 'function' ? getOwnedCosmeticTier(cos.wings) : null);
+      drawCosmeticWings(ctx, cos.wings, time, isHit, wTier);
+    }
 
     // ---- Sect Back Artifacts / Capes (Bold RO Ink Outlined!) ----
     if (sect && sect.id === 'sword') {
@@ -9635,9 +10322,8 @@
     ctx.restore();
 
     // ---- Voluminous Layered RO Back Hair + Flowing Hair-Ribbon Streamers (24 Paper-Doll Hairstyles!) ----
-    if (cos && cos.ribbon) {
-      drawCosmeticRibbon(ctx, cos.ribbon, wind, isHit);
-    } else if (isFemale && !isHit && pal.ribbon) {
+    // Note: Former ribbon cosmetic slot is now reserved for weapon cosmetics (cos.weapon).
+    if (isFemale && !isHit && pal.ribbon) {
       // Default Sweeping Celestial Silk Ribbon (霓裳仙袂飄帶) arched behind shoulders
       ctx.strokeStyle = pal.ribbon; ctx.lineWidth = 2.6;
       ctx.beginPath();
@@ -13662,7 +14348,7 @@
     const codexB = getCodexBonuses(saveData);
     gSum.atkPct += codexB.atkPct;
     gSum.hpPct += codexB.hpPct;
-    gSum.dropPct += codexB.dropPct;
+    gSum.dropPct += codexB.dropPct + getEquippedWingDropBonus(saveData);
     gSum.stonePct += codexB.stonePct;
     // 💊 虛天殿【補天丹】永久加成（每顆：獨立終傷 +1.5%、最大氣血 +2.0%、總防禦 +1.0%！）
     const btB = getButianBonuses(saveData);
@@ -17201,6 +17887,43 @@
         </div>`;
     };
 
+    const showSectConfirm = (s) => {
+      if (!s) return;
+      sfx.gem();
+      const sk1 = SKILLS[s.skills.zhuji], sk2 = SKILLS[s.skills.jiedan], sk3 = SKILLS[s.skills.yuanying];
+      const isRootFit = !isRespec && curSr && isSectMatchedByRoot(curSr, s.id);
+      const fitBadge = isRootFit ? ' <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#3b2f0b] border border-[#facc15] text-[#fde047]">✨靈根契合</span>' : '';
+      const warnTxt = isRespec
+        ? `♻️ 確定要轉宗至【<b style="color:#fde047">${s.name}</b>】嗎？將退還全部仙資點並立即切換宗門路線。`
+        : `⚠️ 確定要拜入【<b style="color:#fde047">${s.name}</b>】嗎？拜入後將決定本角色的門派神通與專屬綠裝路線，<b>請確認後再踏入宗門</b>！`;
+      cont.innerHTML = `
+        <div class="max-w-lg mx-auto rounded-xl border-2 p-3.5 sm:p-5 space-y-3 text-center" style="border-color:${s.color};background:linear-gradient(165deg,rgba(24,32,48,0.96),rgba(11,16,26,0.98))">
+          <div class="text-4xl">${s.icon}</div>
+          <div class="space-y-1">
+            <div class="text-xs font-black tracking-widest text-[#fde047]">${isRespec ? '轉宗確認' : '拜入宗門・二次確認'}</div>
+            <div class="font-brush font-black text-xl sm:text-2xl text-[#fef3c7] flex items-center justify-center gap-1.5 flex-wrap">${s.name}${fitBadge}</div>
+            <div class="text-xs font-bold" style="color:${s.color}">${s.styleTag} · ${s.weaponLabel}</div>
+          </div>
+          <div class="rounded-lg px-3 py-2 border border-[#eab308] bg-[#292110] text-xs text-left text-[#fef3c7] leading-relaxed">
+            <b class="text-[#fde047]">${s.traitIcon} ${s.traitName}：</b>${s.traitDesc}
+          </div>
+          <div class="rounded-lg px-3 py-2 border border-[#334155] bg-[#0f1622] text-[11px] text-left space-y-1">
+            ${s.id === 'rogue'
+              ? `<div><b class="text-[#5eead4]">神通路線：</b>🎲 全流派隨機抽取（<b>加成 +30%</b>）</div>`
+              : `<div><b class="text-[#5eead4]">築基：</b>${sk1.icon}${sk1.name} ｜ <b class="text-[#fde047]">結丹：</b>${sk2.icon}${sk2.name} ｜ <b class="text-[#e879f9]">元嬰：</b>${sk3.icon}${sk3.name}</div>`}
+            <div class="text-[#86efac]"><b>🟢 門派綠裝：</b>${s.set4Desc}</div>
+          </div>
+          <div class="rounded-lg px-3 py-2 border text-xs font-bold leading-relaxed" style="border-color:rgba(239,68,68,0.68);background:rgba(69,10,10,0.48);color:#fecaca">${warnTxt}</div>
+          <div class="flex items-center justify-center gap-2.5 pt-1">
+            <button type="button" id="btnSectBack" class="xian-btn px-4 py-2 text-xs">← 返回重選</button>
+            <button type="button" id="btnSectFinalConfirm" class="xian-btn xian-btn-gold px-5 py-2 text-xs sm:text-sm">✓ ${isRespec ? `確定轉宗【${s.name}】` : `確定拜入【${s.name}】`}</button>
+          </div>
+        </div>`;
+      const scroller = cont.parentElement;
+      if (scroller) scroller.scrollTop = 0;
+      cont.querySelector('#btnSectBack').onclick = () => { sfx.gem(); renderSectSelectionUI(cont, onPick, { ...opts, initFromCur: false }); };
+      cont.querySelector('#btnSectFinalConfirm').onclick = () => onPick(s.id);
+    };
     const rootHintBarHtml = (!isRespec && curSr) ? (() => {
       const d = getSpiritRootDisplay(curSr, 2);
       const b = getSpiritRootBonuses(curSr, 2);
@@ -17236,8 +17959,8 @@
       const card = document.createElement('div');
       card.className = 'xian-card p-2.5 text-left flex flex-col justify-between gap-2';
       card.style.borderColor = s.color;
-      card.innerHTML = buildCardHtml(s, true) + `<button id="btnConfirmMobSect" class="xian-btn xian-btn-gold w-full py-2 text-xs">${isRespec ? `♻️ 確定轉宗【${s.name}】（退還全部仙資點）` : `⚡ 踏入【${s.name}】`}</button>`;
-      card.querySelector('#btnConfirmMobSect').onclick = () => onPick(s.id);
+      card.innerHTML = buildCardHtml(s, true) + `<button id="btnConfirmMobSect" class="xian-btn xian-btn-gold w-full py-2 text-xs">${isRespec ? `♻️ 轉宗【${s.name}】…` : `⚡ 選擇【${s.name}】`}</button>`;
+      card.querySelector('#btnConfirmMobSect').onclick = () => showSectConfirm(s);
       wrap.appendChild(card);
       cont.appendChild(wrap);
       return;
@@ -17251,8 +17974,8 @@
       const card = document.createElement('button');
       card.className = 'xian-card p-3 text-left flex flex-col justify-between gap-2';
       card.style.borderColor = s.color;
-      card.innerHTML = buildCardHtml(s, false) + `<div class="xian-btn xian-btn-gold text-center py-1.5 text-xs">${isRespec ? `♻️ 轉宗【${s.name}】` : `踏入【${s.name}】`}</div>`;
-      card.onclick = () => onPick(s.id);
+      card.innerHTML = buildCardHtml(s, false) + `<div class="xian-btn xian-btn-gold text-center py-1.5 text-xs">${isRespec ? `♻️ 轉宗【${s.name}】` : `選擇【${s.name}】`}</div>`;
+      card.onclick = () => showSectConfirm(s);
       grid.appendChild(card);
     });
     wrap.appendChild(grid);
@@ -21501,7 +22224,7 @@
   let xutianTab = 'dungeon';
 
   function closeAllModals(runPending = true) {
-    ['stageOverlay','bagOverlay','vaultOverlay','xutianOverlay','xutianChoiceOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','mountOverlay','codexOverlay','compareOverlay','dailyOverlay','leaderboardOverlay','wardrobeOverlay','charActionOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    ['stageOverlay','bagOverlay','vaultOverlay','xutianOverlay','xutianChoiceOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','mountOverlay','codexOverlay','compareOverlay','dailyOverlay','leaderboardOverlay','wardrobeOverlay','charActionOverlay','seasonChestRevealOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     pendingDowngradeUid = null;
     pendingDowngradeSlot = null;
     socketPickerCtx = null;
@@ -26042,6 +26765,8 @@
     charPendingAction = null;
     const ov = document.getElementById('charActionOverlay');
     if (ov) ov.classList.add('hidden');
+    const ft = document.getElementById('charActionFooter');
+    if (ft) { ft.classList.add('hidden'); ft.innerHTML = ''; }
   }
   // ==================== WARDROBE / PAPER-DOLL MODAL (霓裳易容閣) ====================
   let wdState = { tab: 'base', app: null, cos: null, slotFilter: 'all', dir: 1, showMount: false };
@@ -26100,11 +26825,14 @@
     const c2 = ensureHiDpiCanvas(cv, w, h);
     c2.clearRect(0, 0, w, h);
     const hasMount = !!(wdState.showMount && saveData.equippedMount && saveData.mounts && saveData.mounts[saveData.equippedMount]);
+    const effOwned = getEffectiveOwnedCosmetics(saveData);
+    const prevWid = wdState.cos && wdState.cos.wings;
+    const prevTier = (prevWid && effOwned[prevWid]) ? effOwned[prevWid] : null;
     drawCultivator(
       c2, w * 0.5, hasMount ? h * 0.65 : h * 0.64,
       { realmTier: ch.realmTier || 0, sectId: ch.sectId || null, gender: normalizeGender(ch.gender), appearance: wdState.app },
       wdState.dir, t * 4.5, t,
-      { scale: hasMount ? 1.62 : 2.10, mountId: hasMount ? saveData.equippedMount : null, noLev: !hasMount, cosmetics: wdState.cos }
+      { scale: hasMount ? 1.62 : 2.10, mountId: hasMount ? saveData.equippedMount : null, noLev: !hasMount, cosmetics: wdState.cos, wingTier: prevTier }
     );
   }
   function openWardrobeModal(tab = 'base') {
@@ -26136,9 +26864,16 @@
     if (!saveData.ownedCosmetics || typeof saveData.ownedCosmetics !== 'object') saveData.ownedCosmetics = {};
     for (const sl of COSMETIC_SLOTS) {
       const id = cleanCos[sl.id];
-      if (id && owned[id]) saveData.ownedCosmetics[id] = true;
+      if (id && owned[id]) {
+        const curT = saveData.ownedCosmetics[id] ? normalizeCosmeticTier(saveData.ownedCosmetics[id]) : 'bronze';
+        saveData.ownedCosmetics[id] = maxCosmeticTier(curT, owned[id]);
+      }
     }
-    if (state && state.player) state.player.appearance = { ...cleanApp };
+    if (state && state.player) {
+      state.player.appearance = { ...cleanApp };
+      recalcStats(state.player);
+      updateHud(1);
+    }
     if (activeSlotIdx >= 0 && charRoster && charRoster.slots && charRoster.slots[activeSlotIdx]) {
       charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, false);
       saveRosterLocal();
@@ -26176,13 +26911,17 @@
       bSea.style.color = !onB ? '#e9d5ff' : '#94a3b8';
       bSea.style.boxShadow = !onB ? '0 0 12px rgba(192,132,252,0.24)' : 'none';
     }
+    const visSlots = getVisibleCosmeticSlots();
+    const visCos = getVisibleSeasonCosmetics();
+    const ownedVisCnt = visCos.filter(c => !!owned[c.id]).length;
+    const totalChests = getTotalSeasonChests();
     const scEl = document.getElementById('wdSeasonCnt');
-    if (scEl) scEl.textContent = `${Object.keys(owned).length}/${SEASON_COSMETICS.length}`;
+    if (scEl) scEl.textContent = totalChests > 0 ? `${ownedVisCnt}/${visCos.length} · 🎁${totalChests}` : `${ownedVisCnt}/${visCos.length}`;
     const fNote = document.getElementById('wardrobeFooterNote');
     if (fNote) {
       fNote.innerHTML = unownedPrev.length
         ? `<span style="color:#fde047;font-weight:800">👁️ 預覽中（尚未解鎖）：${escHtml(unownedPrev.join('、'))}</span> — 儲存時不會套用未解鎖項目。`
-        : '純造型外觀，不影響任何戰鬥數值（基礎易容免費隨時更換）。';
+        : '基礎易容免費隨時更換；部分賽季寶箱羽翼附帶特殊流光與掉寶加成（不影響戰鬥攻防數值）。';
     }
 
     const mkSwatches = (list, curId, attr) => list.map(it =>
@@ -26234,56 +26973,81 @@
           </div>
         </div>`;
     } else {
-      const slotCards = COSMETIC_SLOTS.map(sl => {
+      const chests = normalizeSeasonChests(charRoster && charRoster.seasonChests);
+      const chestBtns = ['gold', 'silver', 'bronze'].filter(t => chests[t] > 0).map(t => {
+        const cd = SEASON_CHEST_DEFS[t];
+        return `<button type="button" data-open-chest="${t}" class="rounded-lg border px-2.5 py-1.5 text-left flex items-center gap-1.5 transition" style="border-color:${cd.border};background:${cd.bg}">
+          <span class="text-base leading-none">${cd.icon}</span>
+          <span class="leading-tight">
+            <span class="block text-[11px] font-black" style="color:${cd.color}">${cd.name} ×${chests[t]}</span>
+            <span class="block text-[9px] text-[#e2e8f0] opacity-85">點擊隨機開啟羽翼</span>
+          </span>
+        </button>`;
+      }).join('');
+      const chestBarHtml = chestBtns
+        ? `<div class="rounded-lg border px-2.5 py-2 space-y-1.5" style="border-color:#facc15;background:rgba(66,32,6,0.42)">
+            <div class="text-[10.5px] font-black text-[#fde047]">🎁 待開啟賽季寶箱（帳號共用）</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px">${chestBtns}</div>
+          </div>`
+        : '';
+      const slotCards = visSlots.map(sl => {
         const eqId = wdState.cos && wdState.cos[sl.id];
         const def = eqId ? COSMETIC_MAP[eqId] : null;
         const isOwned = !!(eqId && owned[eqId]);
         const bd = def ? (isOwned ? '#4ade80' : '#fde047') : '#334155';
-        return `<div class="rounded-lg border px-2 py-1.5 text-center bg-black/40" style="border-color:${bd}">
-          <div class="text-[11px] font-black text-[#e9d5ff]">${sl.icon} ${sl.name}</div>
-          <div class="text-[9.5px] font-bold truncate mt-0.5" style="color:${def ? (isOwned ? '#4ade80' : '#fde047') : '#64748b'}">${def ? (isOwned ? `✓ ${def.name}` : `👁 ${def.name}`) : '空置（預留）'}</div>
+        return `<div class="rounded-lg border px-2.5 py-1.5 flex items-center justify-between gap-2 bg-black/40" style="border-color:${bd}">
+          <div class="text-[11px] font-black text-[#e9d5ff]">${sl.icon} 部位：${sl.name}</div>
+          <div class="text-[10px] font-bold truncate" style="color:${def ? (isOwned ? '#4ade80' : '#fde047') : '#64748b'}">${def ? (isOwned ? `✓ ${def.name}` : `👁 ${def.name}`) : '尚未配戴'}</div>
         </div>`;
       }).join('');
-      const fBtns = [{ id: 'all', label: '全部' }, ...COSMETIC_SLOTS.map(s => ({ id: s.id, label: `${s.icon} ${s.name}` }))].map(x =>
-        `<button type="button" data-wd-sfilt="${x.id}" class="wd-pill wd-pill-sm${wdState.slotFilter === x.id ? ' on' : ''}">${x.label}</button>`
-      ).join('');
-      const list = SEASON_COSMETICS.filter(c => wdState.slotFilter === 'all' || c.slot === wdState.slotFilter);
+      const fBtns = visSlots.length > 1
+        ? [{ id: 'all', label: '全部' }, ...visSlots.map(s => ({ id: s.id, label: `${s.icon} ${s.name}` }))].map(x =>
+            `<button type="button" data-wd-sfilt="${x.id}" class="wd-pill wd-pill-sm${wdState.slotFilter === x.id ? ' on' : ''}">${x.label}</button>`
+          ).join('')
+        : '';
+      const list = visCos.filter(c => visSlots.length <= 1 || wdState.slotFilter === 'all' || c.slot === wdState.slotFilter);
       const cosCards = list.map(c => {
         const isOwned = !!owned[c.id];
         const isOn = !!(wdState.cos && wdState.cos[c.slot] === c.id);
         const cls = isOn ? (isOwned ? 'wd-cos-card equipped' : 'wd-cos-card preview') : 'wd-cos-card';
         const pendS = !isOwned ? getPendingSeasonCosmeticSource(c.id, saveData) : null;
+        // 依需求：賽季外觀清單不顯示金／銀／銅階級標籤
         const badge = isOwned
           ? (isOn ? '<span style="color:#4ade80;font-weight:900">✓ 已穿戴</span>' : '<span style="color:#5eead4;font-weight:900">點擊穿戴</span>')
           : (isOn
               ? '<span style="color:#fde047;font-weight:900">👁️ 預覽中（點卸除）</span>'
               : (pendS
                   ? `<span style="color:#f9a8d4;font-weight:800">🌸 ${escHtml(pendS.toUpperCase())} 已解鎖（季末納入永恆）</span>`
-                  : '<span style="color:#94a3b8">🔒 尚未開放 · 點預覽</span>'));
+                  : '<span style="color:#94a3b8">🔒 尚未解鎖 · 點預覽</span>'));
         return `<div class="${cls}" data-wd-cos="${c.id}">
-          <div class="rounded-lg border flex items-center justify-center text-lg shrink-0" style="width:36px;height:36px;border-color:${c.color};background:rgba(15,23,42,0.85)">${c.icon}</div>
+          <canvas data-mini-wing="${c.id}" width="44" height="44" class="rounded-lg border shrink-0" style="width:44px;height:44px;border-color:${c.color};background:radial-gradient(circle at 50% 45%,rgba(30,41,59,0.92),rgba(9,13,22,0.96))"></canvas>
           <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-1">
               <span class="text-xs font-black truncate" style="color:${c.color}">${c.name}</span>
               <span class="text-[9px] px-1 rounded font-mono font-black shrink-0" style="background:#2e1065;color:#e9d5ff;border:1px solid #a855f7">${c.season}</span>
             </div>
-            <div class="text-[9.5px] text-[#cbd5e1] truncate">${c.desc}</div>
-            <div class="text-[9.5px] mt-0.5 flex items-center justify-between gap-1 flex-wrap">
+            <div class="text-[9.5px] text-[#cbd5e1] leading-snug mt-0.5">${c.desc}</div>
+            <div class="text-[9.5px] mt-1 flex items-center justify-between gap-1 flex-wrap">
               <span style="color:#94a3b8">${c.source}</span>${badge}
             </div>
           </div>
         </div>`;
       }).join('');
+      const stripStyle = visSlots.length === 1 ? ' style="grid-template-columns:1fr"' : '';
+      const filterRowHtml = (fBtns || unownedPrev.length)
+        ? `<div class="flex items-center justify-between gap-1.5 flex-wrap">
+            <div class="wd-pill-row">${fBtns}</div>
+            ${unownedPrev.length ? '<button type="button" id="btnWdClearPreview" class="wd-pill wd-pill-sm" style="border-color:#f87171;color:#fca5a5;margin-left:auto">✕ 清除預覽</button>' : ''}
+          </div>`
+        : '';
       rightHtml = `
         <div class="wd-panel-scroll">
           <div class="rounded-lg border px-2.5 py-1.5 text-[10.5px] text-[#e9d5ff] leading-snug" style="border-color:#a855f7;background:rgba(46,16,101,0.45)">
-            🏆 <b>賽季獎勵外觀系統</b>：已預留 4 個獨立外觀欄位（羽翼、背部光環、腳底法陣、仙袂飄帶）。進行中賽季解鎖的外觀限當季角色穿戴，<b>賽季結束後自動納入永恆界全帳號共用</b>！未解鎖外觀可點擊直接<b>試穿預覽</b>。
+            🏆 <b>S1 賽季限定獎勵</b>：本季推出 <b>${visCos.length} 款【部位：羽翼】</b>外觀，由賽季寶箱隨機開出！賽季解鎖的外觀於季末自動納入永恆界全帳號共用（其餘部位將於後續賽季陸續開放）。未解鎖羽翼可點擊直接<b>試穿預覽</b>。
           </div>
-          <div class="wd-slot-strip">${slotCards}</div>
-          <div class="flex items-center justify-between gap-1.5 flex-wrap">
-            <div class="wd-pill-row">${fBtns}</div>
-            ${unownedPrev.length ? '<button type="button" id="btnWdClearPreview" class="wd-pill wd-pill-sm" style="border-color:#f87171;color:#fca5a5">✕ 清除預覽</button>' : ''}
-          </div>
+          ${chestBarHtml}
+          <div class="wd-slot-strip"${stripStyle}>${slotCards}</div>
+          ${filterRowHtml}
           <div class="wd-cos-grid">${cosCards}</div>
         </div>`;
     }
@@ -26332,6 +27096,10 @@
       wdState.cos = normalizeEquippedCosmetics(wdState.cos, owned);
       renderWardrobeModal();
     };
+    body.querySelectorAll('[data-open-chest]').forEach(btn => {
+      btn.onclick = () => { sfx.init(); openSeasonChest(btn.dataset.openChest); };
+    });
+    body.querySelectorAll('canvas[data-mini-wing]').forEach(cv => drawMiniWingIcon(cv, cv.dataset.miniWing));
     body.querySelectorAll('[data-wd-cos]').forEach(card => card.onclick = () => {
       const id = card.dataset.wdCos;
       const def = COSMETIC_MAP[id];
@@ -26341,6 +27109,94 @@
       renderWardrobeModal();
     });
     renderWardrobePreview(showT || 1.0);
+  }
+  let chestRevealState = null; // { wingId, tier }
+  function closeSeasonChestReveal() {
+    chestRevealState = null;
+    const ov = document.getElementById('seasonChestRevealOverlay');
+    if (ov) ov.classList.add('hidden');
+  }
+  function renderChestRevealPreview(t = 1.0) {
+    if (!chestRevealState || !saveData || !saveData.char) return;
+    const cv = document.getElementById('chestRevealCanvas');
+    if (!cv) return;
+    const w = 196, h = 196;
+    const c2 = ensureHiDpiCanvas(cv, w, h);
+    c2.clearRect(0, 0, w, h);
+    const ch = saveData.char;
+    const cos = { ...createEmptyCosmetics(), wings: chestRevealState.wingId };
+    drawCultivator(c2, w * 0.5, h * 0.64, { realmTier: ch.realmTier || 0, sectId: ch.sectId || null, gender: normalizeGender(ch.gender), appearance: normalizeAppearance(ch.appearance, ch.gender) }, 1, t * 4.0, t, { scale: 2.05, noMount: true, noLev: true, cosmetics: cos, wingTier: chestRevealState.tier });
+  }
+  function openSeasonChest(tier) {
+    const t = normalizeCosmeticTier(tier);
+    const cd = SEASON_CHEST_DEFS[t];
+    charRoster.seasonChests = normalizeSeasonChests(charRoster.seasonChests);
+    if ((charRoster.seasonChests[t] || 0) <= 0) return null;
+    const pool = SEASON_COSMETICS.filter(c => c.slot === 'wings');
+    if (!pool.length) return null;
+    charRoster.seasonChests[t] -= 1;
+    const wing = pool[Math.floor(Math.random() * pool.length)];
+    charRoster.accountCosmetics = normalizeAccountCosmetics(charRoster.accountCosmetics);
+    const prev = charRoster.accountCosmetics[wing.id] || null;
+    const wasNew = !prev;
+    const wasUpgraded = !!(prev && COSMETIC_TIER_RANK[t] > COSMETIC_TIER_RANK[prev.tier]);
+    const finalTier = prev ? maxCosmeticTier(prev.tier, t) : t;
+    unlockCosmetic(wing.id, true, t, ETERNAL_SEASON_ID);
+    if (typeof saveRosterLocal === 'function') saveRosterLocal();
+    if (typeof writeSave === 'function' && saveData) writeSave(true);
+    try { sfx.breakthrough(); } catch (_) {}
+    chestRevealState = { wingId: wing.id, tier: finalTier };
+    const win = document.getElementById('seasonChestRevealWin');
+    const ti = document.getElementById('seasonChestRevealTitle');
+    const bd = document.getElementById('seasonChestRevealBody');
+    const ov = document.getElementById('seasonChestRevealOverlay');
+    if (win) win.style.borderColor = cd.border;
+    if (ti) ti.textContent = `${cd.icon} 開啟【${cd.name}】`;
+    const statusLine = wasNew
+      ? '<span class="px-2 py-0.5 rounded font-black text-[10.5px]" style="background:#14532d;border:1px solid #4ade80;color:#bbf7d0">✨ 新解鎖外觀！</span>'
+      : wasUpgraded
+        ? '<span class="px-2 py-0.5 rounded font-black text-[10.5px]" style="background:#713f12;border:1px solid #facc15;color:#fef08a">⬆️ 已升級特效與掉寶加成！</span>'
+        : '<span class="px-2 py-0.5 rounded font-black text-[10.5px]" style="background:#1e293b;border:1px solid #64748b;color:#cbd5e1">已持有此羽翼（保留最高效果）</span>';
+    const perkLines = [];
+    if (cd.dropBonus > 0) perkLines.push(`🎁 掉寶 +${Math.round(cd.dropBonus * 100)}%`);
+    if (t === 'gold' || t === 'silver') perkLines.push(`✨ ${cd.fxDesc}`);
+    if (bd) {
+      bd.innerHTML = `
+        <div class="flex justify-center">${statusLine}</div>
+        <canvas id="chestRevealCanvas" width="196" height="196" class="mx-auto rounded-xl border block" style="width:196px;height:196px;border-color:${cd.border};background:radial-gradient(circle at 50% 44%,rgba(56,189,248,0.18),rgba(9,13,22,0.96) 72%)"></canvas>
+        <div class="font-brush font-black text-lg" style="color:${wing.color}">${wing.name}</div>
+        <div class="text-[11px] text-[#cbd5e1] leading-snug">${wing.desc}</div>
+        ${perkLines.length ? `<div class="rounded-lg border px-2.5 py-1.5 text-[11px] font-black" style="border-color:${cd.border};background:rgba(15,23,42,0.8);color:${cd.color}">${perkLines.join(' ｜ ')}</div>` : ''}
+        <div class="text-[10px] text-[#94a3b8]">已納入永恆界全帳號共用，所有角色皆可於衣櫃穿戴。</div>
+        <div class="flex items-center justify-center gap-2 pt-1">
+          <button type="button" id="btnChestEquipNow" class="xian-btn xian-btn-gold px-4 py-2 text-xs">✨ 立即穿戴</button>
+          <button type="button" id="btnChestOk" class="xian-btn px-4 py-2 text-xs">收下</button>
+        </div>`;
+      bd.querySelector('#btnChestOk').onclick = () => { sfx.gem(); closeSeasonChestReveal(); };
+      bd.querySelector('#btnChestEquipNow').onclick = () => {
+        sfx.gem();
+        if (wdState && wdState.cos) wdState.cos.wings = wing.id;
+        if (saveData) {
+          saveData.equippedCosmetics = { ...normalizeEquippedCosmetics(saveData.equippedCosmetics, getEffectiveOwnedCosmetics(saveData)), wings: wing.id };
+          if (state && state.player) { recalcStats(state.player); updateHud(1); }
+          if (activeSlotIdx >= 0 && charRoster.slots[activeSlotIdx]) {
+            charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, false);
+            saveRosterLocal();
+          }
+          renderHudAvatar();
+          writeSave(true);
+        }
+        closeSeasonChestReveal();
+        const wdOv = document.getElementById('wardrobeOverlay');
+        if (wdOv && !wdOv.classList.contains('hidden')) renderWardrobeModal();
+        showZoneToast(`🪶 已穿戴【${wing.name}】！`, '已同步至角色外觀。', 2200, { theme: 'success' });
+      };
+    }
+    if (ov) ov.classList.remove('hidden');
+    renderChestRevealPreview(showT || 1.0);
+    const wdOv = document.getElementById('wardrobeOverlay');
+    if (wdOv && !wdOv.classList.contains('hidden')) renderWardrobeModal();
+    return { wing, tier: t, wasNew, wasUpgraded, finalTier };
   }
 
   function renderCharCreatePreviews(t = 1.0) {
@@ -26369,7 +27225,7 @@
       appByGender: { male: createDefaultAppearance('male'), female: createDefaultAppearance('female') },
     };
     const hdr = document.getElementById('charActionHeader');
-    if (hdr) hdr.className = 'xian-header-gold px-4 py-2 flex items-center justify-between gap-2';
+    if (hdr) hdr.className = 'xian-header-gold px-4 py-2 flex items-center justify-between gap-2 shrink-0';
     document.getElementById('charActionTitle').textContent = `✨ 建立新角色（格位 ${SLOT_CN_NUMS[slotIdx]}）`;
     const suggested = pickRandomCharName(true, 'male');
     let lastAutoName = suggested;
@@ -26427,12 +27283,13 @@
             class="flex-1 rounded-lg bg-[#0c1119] border border-[#64748b] px-3 py-2 text-sm font-bold text-[#fef3c7] focus:outline-none focus:border-[#facc15]" />
           <button type="button" id="btnCharRandName" class="xian-btn px-3 py-2 text-xs shrink-0" title="隨機道號">🎲 隨機</button>
         </div>
-      </div>
-      <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#334155]">
-        <button type="button" id="btnCharCreateCancel" class="xian-btn px-3 py-2 text-xs">取消</button>
-        <button type="button" id="btnCharCreateOnly" class="xian-btn xian-btn-jade px-3.5 py-2 text-xs">僅建立</button>
-        <button type="button" id="btnCharCreateEnter" class="xian-btn xian-btn-gold px-4 py-2 text-xs">✨ 建立並進入</button>
       </div>`;
+    const footer = document.getElementById('charActionFooter');
+    footer.className = 'shrink-0 px-3 sm:px-4 py-2.5 border-t border-[#334155] bg-[#0b121e]/96 flex items-center justify-end gap-2';
+    footer.innerHTML = `
+      <button type="button" id="btnCharCreateCancel" class="xian-btn px-3 py-2 text-xs">取消</button>
+      <button type="button" id="btnCharCreateOnly" class="xian-btn xian-btn-jade px-3.5 py-2 text-xs">僅建立</button>
+      <button type="button" id="btnCharCreateEnter" class="xian-btn xian-btn-gold px-4 py-2 text-xs">✨ 建立並進入</button>`;
     const inp = body.querySelector('#charCreateNameInput');
     const cbox = body.querySelector('#charCreateCustomBox');
     const renderCustomBox = () => {
@@ -26483,7 +27340,7 @@
         lastAutoName = pickRandomCharName(true, charPendingAction.gender);
         inp.value = lastAutoName;
       }
-      try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) {}
+      if (!isMobUI()) { try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) {} }
       renderCustomBox();
       renderCharCreatePreviews(showT || 1.0);
     };
@@ -26523,17 +27380,18 @@
       sfx.gem();
       lastAutoName = pickRandomCharName(true, charPendingAction.gender);
       inp.value = lastAutoName;
-      inp.focus();
+      if (!isMobUI()) inp.focus();
     };
-    body.querySelector('#btnCharCreateCancel').onclick = closeCharActionOverlay;
+    footer.querySelector('#btnCharCreateCancel').onclick = closeCharActionOverlay;
     const submitCreate = (enter) => createCharacterInSlot(slotIdx, inp.value, enter, charPendingAction.gender, charPendingAction.appByGender[charPendingAction.gender], charPendingAction.seasonId);
-    body.querySelector('#btnCharCreateOnly').onclick = () => submitCreate(false);
-    body.querySelector('#btnCharCreateEnter').onclick = () => submitCreate(true);
+    footer.querySelector('#btnCharCreateOnly').onclick = () => submitCreate(false);
+    footer.querySelector('#btnCharCreateEnter').onclick = () => submitCreate(true);
     inp.onkeydown = (ev) => { if (ev.key === 'Enter') submitCreate(true); };
     renderCustomBox();
+    body.scrollTop = 0;
     document.getElementById('charActionOverlay').classList.remove('hidden');
     renderCharCreatePreviews(showT || 1.0);
-    setTimeout(() => { try { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) {} }, 30);
+    if (!isMobUI()) setTimeout(() => { try { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) {} }, 30);
   }
   function openCharDeleteModal(slotIdx) {
     const meta = charRoster.slots[slotIdx];
@@ -26543,7 +27401,7 @@
     const s = meta.sectId ? SECTS[meta.sectId] : null;
     const needPhrase = (meta.level >= 30 || meta.realmTier >= 2);
     const hdr = document.getElementById('charActionHeader');
-    if (hdr) hdr.className = 'px-4 py-2 flex items-center justify-between gap-2 bg-gradient-to-r from-[#7f1d1d] to-[#450a0a] border-b border-[#ef4444] text-[#fef2f2]';
+    if (hdr) hdr.className = 'px-4 py-2 flex items-center justify-between gap-2 shrink-0 bg-gradient-to-r from-[#7f1d1d] to-[#450a0a] border-b border-[#ef4444] text-[#fef2f2]';
     document.getElementById('charActionTitle').textContent = `🗑️ 刪除角色（格位 ${SLOT_CN_NUMS[slotIdx]}）`;
     const body = document.getElementById('charActionBody');
     body.innerHTML = `
@@ -26560,12 +27418,13 @@
           <label for="charDeletePhraseInput" class="block font-black text-[#fde047]">高階角色保護：請輸入「<span class="text-[#fb7185]">刪除</span>」以啟用按鈕</label>
           <input id="charDeletePhraseInput" type="text" maxlength="6" placeholder="請輸入：刪除"
             class="w-full rounded-lg bg-[#0c1119] border border-[#ef4444]/70 px-3 py-1.5 text-sm font-bold text-[#fef2f2] focus:outline-none focus:border-[#f43f5e]" />
-        </div>` : ''}
-      <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#334155]">
-        <button type="button" id="btnCharDelCancel" class="xian-btn px-3.5 py-2 text-xs">取消保留</button>
-        <button type="button" id="btnCharDelConfirm" class="xian-btn xian-btn-crimson px-4 py-2 text-xs${needPhrase ? ' opacity-50' : ''}" ${needPhrase ? 'disabled' : ''}>⚠️ 確認永久刪除</button>
-      </div>`;
-    const btnOk = body.querySelector('#btnCharDelConfirm');
+        </div>` : ''}`;
+    const footer = document.getElementById('charActionFooter');
+    footer.className = 'shrink-0 px-3 sm:px-4 py-2.5 border-t border-[#334155] bg-[#0b121e]/96 flex items-center justify-end gap-2';
+    footer.innerHTML = `
+      <button type="button" id="btnCharDelCancel" class="xian-btn px-3.5 py-2 text-xs">取消保留</button>
+      <button type="button" id="btnCharDelConfirm" class="xian-btn xian-btn-crimson px-4 py-2 text-xs${needPhrase ? ' opacity-50' : ''}" ${needPhrase ? 'disabled' : ''}>⚠️ 確認永久刪除</button>`;
+    const btnOk = footer.querySelector('#btnCharDelConfirm');
     if (needPhrase) {
       const pInp = body.querySelector('#charDeletePhraseInput');
       pInp.oninput = () => {
@@ -26574,8 +27433,9 @@
         btnOk.classList.toggle('opacity-50', !ok);
       };
     }
-    body.querySelector('#btnCharDelCancel').onclick = closeCharActionOverlay;
+    footer.querySelector('#btnCharDelCancel').onclick = closeCharActionOverlay;
     btnOk.onclick = () => deleteCharacterInSlot(slotIdx);
+    body.scrollTop = 0;
     document.getElementById('charActionOverlay').classList.remove('hidden');
   }
   async function createCharacterInSlot(slotIdx, rawName, enterAfter = true, gender = 'male', appearance = null, seasonId = ETERNAL_SEASON_ID) {
@@ -26805,7 +27665,7 @@
       if (cv) {
         const c2 = cv.getContext('2d');
         c2.clearRect(0, 0, 96, 96);
-        drawCultivator(c2, 48, 70, { realmTier: meta.realmTier || 0, sectId: meta.sectId || null, gender: meta.gender || 'male', appearance: meta.appearance || null }, 1, 0, 1.2 + i * 0.7, { scale: 1.12, noMount: true, noLev: true, cosmetics: meta.equippedCosmetics || null });
+        drawCultivator(c2, 48, 70, { realmTier: meta.realmTier || 0, sectId: meta.sectId || null, gender: meta.gender || 'male', appearance: meta.appearance || null }, 1, 0, 1.2 + i * 0.7, { scale: 1.12, noMount: true, noLev: true, cosmetics: meta.equippedCosmetics || null, wingTier: meta.wingTier || null });
       }
     }
     const enterBtn = document.getElementById('btnCharSelectEnter');
@@ -28179,6 +29039,8 @@
   ['btnCloseStages','btnCloseBag','btnCloseVault','btnCloseXutian','btnCloseTreasure','btnCloseStats','btnCloseAlchemy','btnCloseSave','btnCloseCore','btnClosePet','btnCloseMount','btnCloseCodex','btnCloseDaily','btnCloseLb','btnCloseWardrobe','btnWdCancel','btnResume'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = closeAllModals; });
   const _btnWdSave = document.getElementById('btnWdSave');
   if (_btnWdSave) _btnWdSave.onclick = () => { sfx.init(); saveWardrobeChanges(); };
+  const _btnCloseChestRev = document.getElementById('btnCloseChestReveal');
+  if (_btnCloseChestRev) _btnCloseChestRev.onclick = () => { sfx.gem(); closeSeasonChestReveal(); };
   const _btnWdTabB = document.getElementById('btnWdTabBase'), _btnWdTabS = document.getElementById('btnWdTabSeason');
   if (_btnWdTabB) _btnWdTabB.onclick = () => { sfx.gem(); wdState.tab = 'base'; renderWardrobeModal(); };
   if (_btnWdTabS) _btnWdTabS.onclick = () => { sfx.gem(); wdState.tab = 'season'; renderWardrobeModal(); };
@@ -28718,7 +29580,10 @@
         lastMountPreviewTs = ts;
         showT += dt;
         if (activeModal === 'mounts') renderMountPreviewCanvas(showT);
-        else renderWardrobePreview(showT);
+        else {
+        renderWardrobePreview(showT);
+        if (chestRevealState) renderChestRevealPreview(showT);
+      }
       }
       return;
     }
