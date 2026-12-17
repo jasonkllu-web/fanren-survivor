@@ -525,6 +525,10 @@
     display: flex; align-items: flex-start; justify-content: space-between;
     padding: calc(0.5rem + env(safe-area-inset-top, 0px)) 0.5rem 0 0.5rem; gap: 0.5rem;
   }
+  .hud-right-panel { min-width: 0; }
+  .hud-right-row { justify-content: flex-end; max-width: 100%; }
+  .hud-stone-pill { white-space: nowrap; max-width: 100%; }
+  .hud-ctrl-group { display: inline-flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 0.375rem; max-width: 100%; }
   .hud-mobile-only { display: none; }
   .mob-only-bar { display: none; }
   .is-hidden-force { display: none !important; }
@@ -586,7 +590,7 @@
       gap: 4px; padding: calc(5px + env(safe-area-inset-top, 0px)) 6px 0 6px;
     }
     .hud-left-panel {
-      width: auto !important; flex: 1 1 50%; min-width: 0; max-width: 58%;
+      width: auto !important; flex: 1 1 0; min-width: 0; max-width: 66%;
       padding: 4px 6px !important; order: 1; border-radius: 8px !important;
     }
     .hud-avatar-box { width: 32px !important; height: 32px !important; border-radius: 6px !important; }
@@ -599,12 +603,13 @@
     .hud-run-track { height: 5px !important; }
     .hud-run-track span { display: none !important; }
     .hud-right-panel {
-      width: auto !important; flex: 0 0 auto; max-width: 44%;
+      width: auto !important; flex: 0 1 auto; min-width: 0; max-width: 46%;
       flex-direction: column !important; align-items: flex-end !important; gap: 3px !important; order: 2;
     }
-    .hud-right-row { gap: 3px !important; flex-wrap: nowrap !important; }
-    .hud-stone-pill { padding: 3px 6px !important; font-size: 11px !important; }
-    .hud-ctrl-btn { padding: 3px 6px !important; font-size: 11px !important; min-height: 26px; }
+    .hud-right-row { gap: 2px 3px !important; flex-wrap: wrap !important; justify-content: flex-end !important; max-width: 100%; }
+    .hud-ctrl-group { gap: 3px !important; flex-wrap: nowrap !important; }
+    .hud-stone-pill { padding: 2px 6px !important; font-size: 10.5px !important; line-height: 1.25; }
+    .hud-ctrl-btn { padding: 2px 6px !important; font-size: 11px !important; min-height: 24px; }
     .hud-combat-hide-mob { display: none !important; }
     .hud-center-panel { width: 100% !important; order: 3; margin-top: 1px; }
     #townTopBanner { display: none !important; }
@@ -1308,19 +1313,21 @@
     <!-- Right: Spirit Stones & Controls -->
     <div class="hud-right-panel flex flex-col items-end gap-1 pointer-events-auto">
       <div class="hud-right-row flex items-center flex-wrap gap-1.5">
-        <div class="hud-stone-pill xian-hud px-2 py-1 text-xs font-mono font-black text-[#5eead4] flex items-center gap-1">
+        <div id="hudStonePill" class="hud-stone-pill xian-hud px-2 py-1 text-xs font-mono font-black text-[#5eead4] flex items-center gap-1">
           <span>💎</span><span id="hudStones">0</span>
         </div>
-        <button id="btnToggleMute" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="音效">🔊</button>
-        <button id="btnTogglePerf" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="省電降溫模式（手機建議開啟：鎖 30FPS＋1.75×高清解析度＋貼圖快取＋關閉濾鏡大幅降低發燙）">🔋<span class="hud-desktop-only"> 省電</span></button>
-        <button id="btnHudChars" class="hidden desktop-inline-flex hud-ctrl-btn xian-btn px-2 py-1 text-xs items-center gap-1 border-[#eab308]/80 text-[#fde68a]" title="切換／管理 4 個角色格">👥<span class="hud-desktop-only"> 角色</span></button>
-        <button id="btnHudSave" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="存檔與 Google 雲端同步">💾<span class="hud-desktop-only"> 存檔</span><span id="hudCloudDot" class="hidden inline-block w-2 h-2 rounded-full ml-0.5 align-middle"></span></button>
-        <button id="btnToggleAuto" class="hidden hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="自動巡獵（基礎閃避，傷害100%，高難建議手操）＋自動選取推薦功法 [G]">🤖<span class="hud-desktop-only"> 巡獵</span></button>
-        <button id="btnReturnTown" class="hidden hud-ctrl-btn xian-btn xian-btn-jade px-2 py-1 text-xs" title="回坊市">🌀<span class="hud-desktop-only"> 回坊市</span></button>
-        <button id="btnPause" class="hidden hud-ctrl-btn xian-btn px-2 py-1 text-xs relative" title="暫停／選單">
-          <span class="hud-desktop-only">暫停</span><span class="hud-mobile-only">⏸</span>
-          <span id="hudPauseDot" class="hidden hud-pause-dot"></span>
-        </button>
+        <div class="hud-ctrl-group">
+          <button id="btnToggleMute" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="音效">🔊</button>
+          <button id="btnTogglePerf" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="省電降溫模式（手機建議開啟：鎖 30FPS＋1.75×高清解析度＋貼圖快取＋關閉濾鏡大幅降低發燙）">🔋<span class="hud-desktop-only"> 省電</span></button>
+          <button id="btnHudChars" class="hidden desktop-inline-flex hud-ctrl-btn xian-btn px-2 py-1 text-xs items-center gap-1 border-[#eab308]/80 text-[#fde68a]" title="切換／管理 4 個角色格">👥<span class="hud-desktop-only"> 角色</span></button>
+          <button id="btnHudSave" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="存檔與 Google 雲端同步">💾<span class="hud-desktop-only"> 存檔</span><span id="hudCloudDot" class="hidden inline-block w-2 h-2 rounded-full ml-0.5 align-middle"></span></button>
+          <button id="btnToggleAuto" class="hidden hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="自動巡獵（一般玩家級走位閃避，傷害100%，高難王手操更穩）＋自動選取推薦功法 [G]">🤖<span class="hud-desktop-only"> 巡獵</span></button>
+          <button id="btnReturnTown" class="hidden hud-ctrl-btn xian-btn xian-btn-jade px-2 py-1 text-xs" title="回坊市">🌀<span class="hud-desktop-only"> 回坊市</span></button>
+          <button id="btnPause" class="hidden hud-ctrl-btn xian-btn px-2 py-1 text-xs relative" title="暫停／選單">
+            <span class="hud-desktop-only">暫停</span><span class="hud-mobile-only">⏸</span>
+            <span id="hudPauseDot" class="hidden hud-pause-dot"></span>
+          </button>
+        </div>
       </div>
       <div id="hudLvPenalty" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-[#991b1b]/92 border border-[#fca5a5] text-[#fef2f2]">⚠️ 境界壓制</div>
     </div>
@@ -3558,8 +3565,10 @@
   function getItemMaxEnhanceLv(item) {
     return isShuraForgedItem(item) ? SHURA_MAX_ENHANCE_LV : BASE_MAX_ENHANCE_LV;
   }
+  const ENHANCE_IRON_BASE = [1, 2, 4, 6, 10, 18, 30, 50]; // +1~+5 累計 23 隕鐵；修羅裝 +6~+8 累計 121 隕鐵（8 件全滿 968 顆）
   function getEnhanceIronCost(curEnh = 0) {
-    return (curEnh || 0) >= 5 ? 2 : 1; // +1~+5 每次 1 隕鐵；修羅裝 +6~+8 每次 2 隕鐵
+    const step = Math.max(0, Math.min(ENHANCE_IRON_BASE.length - 1, Math.round(curEnh || 0)));
+    return ENHANCE_IRON_BASE[step];
   }
   const ENHANCE_STONE_BASE = [3000, 8000, 18000, 35000, 65000, 140000, 280000, 520000];
   function getEnhanceStoneCost(item) {
@@ -3575,11 +3584,23 @@
   }
   function formatCompactStones(n) {
     const v = Math.max(0, Math.round(Number(n) || 0));
+    if (v >= 100000000) {
+      const y = v / 100000000;
+      return `${Number.isInteger(y) ? y : Number(y.toFixed(2))}億`;
+    }
     if (v >= 10000) {
       const w = v / 10000;
       return `${Number.isInteger(w) ? w : Number(w.toFixed(1))}萬`;
     }
     return v.toLocaleString();
+  }
+  function setHudStonesText(n) {
+    const v = Math.max(0, Math.floor(Number(n) || 0));
+    const exact = v.toLocaleString();
+    const el = document.getElementById('hudStones');
+    if (el) el.textContent = (v >= 100000000 && typeof viewW === 'number' && viewW < 640) ? formatCompactStones(v) : exact;
+    const pill = document.getElementById('hudStonePill');
+    if (pill) pill.title = `靈石：${exact}`;
   }
   function applyOneEnhanceBoost(item) {
     if (!item) return null;
@@ -6300,7 +6321,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.22';
+  const CLIENT_BUILD = '1.0.25';
   const MAX_CHAR_SLOTS = 4;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆'];
   const DEFAULT_CHAR_NAMES_MALE = ['韓立', '厲飛雨', '曲魂', '張鐵', '向之禮', '青易居士', '齊雲霄', '玄骨', '凌嘯風', '陳巧天'];
@@ -17030,25 +17051,26 @@
   // =========================================================================
   // 14. UPDATE & RENDER COMBAT LOOP (+ AUTO-HUNT AI FOR LOOT BEAMS!)
   // =========================================================================
-  const AUTO_DIRS_8 = Array.from({ length: 8 }, (_, i) => {
-    const a = (i / 8) * Math.PI * 2;
+  const AUTO_DIRS_12 = Array.from({ length: 12 }, (_, i) => {
+    const a = (i / 12) * Math.PI * 2;
     return { x: Math.cos(a), y: Math.sin(a), a };
   });
-  // 自動巡獵 AI 參數（基礎掛機水準：約為原超人級走位／閃避的一半，傷害與移速維持 100%）
+  // 自動巡獵 AI 參數（一般玩家水準：會正常走位、躲紅圈與慢中速彈幕、不盲衝撿裝；但反應與縮地頻率仍遜於手操，高難王／密集彈幕仍建議手操）
   const AUTO_HUNT_CFG = {
-    thinkInterval: 0.44,       // 決策反應間隔（原每幀 0 延遲）
-    lookahead: 0.10,           // 單時域短預判（原 0.14s + 0.30s 雙時域）
-    threatDetectR: 145,        // 敵人偵測半徑（原 300）
-    projDetectR: 120,          // 彈幕偵測半徑（原 250）
-    projLeadExtra: 0.04,       // 彈幕短前瞻（原 +0.14s 且保底 0.18s）
-    zoneDetectPad: 34,         // 危險區偵測額外距離（原 160）
-    zoneReactRatio: 0.25,      // 紅圈接近引爆（剩餘時間 ≤25%）才開始反應（原 100% 即刻反應）
-    velPredictMult: 0.25,      // 敵人速度外推係數（原 1.0）
-    projPad: 10,               // 彈幕避讓緩衝（原 24）
-    telegraphUrgentLife: 0.16, // 紅圈緊急閃避門檻（原 0.52s）
-    turnInertia: 8.5,          // 轉向慣性（原 2.8，減少瞬間折返）
-    dashMinCd: 8.5,            // AI 自動縮地最低冷卻（不影響手動縮地）
-    dashCdMult: 4.0,           // AI 自動縮地倍率（原 1.0× 即好即放）
+    thinkInterval: 0.27,       // 一般玩家反應間隔（原超人 0s／初版過強 0.18s／v1.0.24 過慢 0.44s）
+    lookahead: 0.12,           // 近距預判時域
+    lookaheadFar: 0.17,        // 遠距預判時域（適度短於反應間隔，避免像腳本一樣完美零傷鑽彈）
+    threatDetectR: 185,        // 敵人偵測半徑（原超人 300／v1.0.24 145）
+    projDetectR: 155,          // 彈幕偵測半徑（原超人 250／v1.0.24 120）
+    projLeadExtra: 0.06,       // 彈幕落點前瞻
+    zoneDetectPad: 68,         // 危險區偵測額外距離（原超人 160／v1.0.24 34）
+    zoneReactRatio: 0.56,      // 紅圈充能約 44%（剩餘 ≤56%）開始避讓，像正常玩家看到紅圈即走位
+    velPredictMult: 0.40,      // 敵人速度外推係數（對高速／狂暴王保留失誤空間）
+    projPad: 13,               // 彈幕避讓緩衝（原超人 24／v1.0.24 10）
+    telegraphUrgentLife: 0.28, // 紅圈緊急縮地門檻（v1.0.24 為 0.16s 幾乎啞火）
+    turnInertia: 6.0,          // 轉向慣性（平順不抖動，仍保留真實轉向延遲）
+    dashMinCd: 5.8,            // AI 自動縮地最低冷卻（不影響手動縮地）
+    dashCdMult: 2.6,           // AI 自動縮地倍率（約為手操上限的四成頻率）
   };
 
   function computeAutoVector(p) {
@@ -17080,8 +17102,8 @@
         if (pri > majorPri || (pri === majorPri && d < majorD)) { majorPri = pri; majorE = e; majorD = d; }
       }
       if (e.isEventObj) continue;
-      if (d < e.r + 22) closeCnt++;
-      if (d < e.r + 10) imminentBody = true;
+      if (d < e.r + 28) closeCnt++;
+      if (d < e.r + 16) imminentBody = true;
       if (d > AUTO_HUNT_CFG.threatDetectR) continue;
       // Modest enemy velocity estimate (does not pre-dodge windups or enraged boss speed floors)
       let evx = (e.vx || 0) * AUTO_HUNT_CFG.velPredictMult, evy = (e.vy || 0) * AUTO_HUNT_CFG.velPredictMult;
@@ -17095,15 +17117,15 @@
         const est = (e.spd || 75) * AUTO_HUNT_CFG.velPredictMult;
         evx = (dx / d) * est; evy = (dy / d) * est;
       }
-      const hardR = e.r + (e.isBoss ? 12 : 10);
+      const hardR = e.r + (e.isBoss ? 16 : 12);
       const safeR = e.isBoss
-        ? (isMeleeFocus ? e.r + 26 : e.r + 52)
+        ? (isMeleeFocus ? e.r + 38 : e.r + 66)
         : (e.isMiniBoss || e.isNemesis)
-          ? (isMeleeFocus ? e.r + 22 : e.r + 42)
-          : (isMeleeFocus ? e.r + 20 : e.r + 36);
+          ? (isMeleeFocus ? e.r + 34 : e.r + 52)
+          : (isMeleeFocus ? e.r + 32 : e.r + 44);
       threats.push({
         e, evx, evy, hardR, safeR, isLunging,
-        lungeLen: e.isBoss ? 120 : Math.round((e.dashDist || 175) * 0.55),
+        lungeLen: e.isBoss ? 155 : Math.round((e.dashDist || 175) * 0.65),
       });
     }
 
@@ -17149,10 +17171,10 @@
         const ex1 = e.x + th.evx * dtAhead, ey1 = e.y + th.evy * dtAhead;
         const d = Math.hypot(qx - ex1, qy - ey1);
         if (d < th.hardR) {
-          pen += (e.isBoss ? 180 : 140) + (th.hardR - d) * 10;
+          pen += (e.isBoss ? 340 : 240) + (th.hardR - d) * 14;
         } else if (d < th.safeR) {
           const ratio = (th.safeR - d) / Math.max(1, th.safeR - th.hardR);
-          pen += ratio * ratio * (e.isBoss ? 20 : (e.isMiniBoss || e.isNemesis) ? 15 : 12);
+          pen += ratio * ratio * (e.isBoss ? 60 : (e.isMiniBoss || e.isNemesis) ? 44 : 34);
         }
         // Basic lunge / Boss dash corridor avoidance (halved width & weight)
         if (th.isLunging) {
@@ -17171,43 +17193,43 @@
         const py1 = ep.y + ep.vy * pLead;
         const pd = ptSegDist(qx, qy, ep.x, ep.y, px1, py1);
         const pRad = (ep.r || 6.5) + AUTO_HUNT_CFG.projPad;
-        if (pd < pRad) pen += 140 + (pRad - pd) * 6;
+        if (pd < pRad) pen += 220 + (pRad - pd) * 9;
       }
-      // Boss warning telegraphs & enemy hazard pools (halved margins & weights)
+      // Boss warning telegraphs & enemy hazard pools (clear priority above pickup desire)
       for (let i = 0; i < dangerZones.length; i++) {
         const z = dangerZones[i];
-        const urg = z.life < 0.45 ? 1.4 : 0.9;
+        const urg = z.life < 0.45 ? 1.5 : 1.0;
         if (z.kind === 'boss_beam') {
           const bx2 = z.x + Math.cos(z.ang) * (z.len || 300), by2 = z.y + Math.sin(z.ang) * (z.len || 300);
           const bd = ptSegDist(qx, qy, z.x, z.y, bx2, by2);
-          const bRad = (z.halfW || 16) + 12;
-          if (bd < bRad) pen += (280 + (bRad - bd) * 9) * urg;
+          const bRad = (z.halfW || 16) + 18;
+          if (bd < bRad) pen += (440 + (bRad - bd) * 12) * urg;
           continue;
         }
         const zd = Math.hypot(qx - z.x, qy - z.y);
         if (z.kind === 'boss_donut') {
-          const inR = (z.innerR || 80) - 8, outR = (z.outerR || z.r || 220) + 12;
+          const inR = (z.innerR || 80) - 12, outR = (z.outerR || z.r || 220) + 18;
           if (zd >= inR && zd <= outR) {
             const distEdge = Math.min(zd - inR, outR - zd);
-            pen += (270 + distEdge * 7) * urg;
+            pen += (430 + distEdge * 10) * urg;
           }
           continue;
         }
         if (z.kind === 'boss_cone') {
-          const cR = (z.r || 160) + 12;
+          const cR = (z.r || 160) + 18;
           if (zd < cR) {
             const da = Math.abs(Math.atan2(Math.sin(Math.atan2(qy - z.y, qx - z.x) - z.ang), Math.cos(Math.atan2(qy - z.y, qx - z.x) - z.ang)));
             const halfSp = (z.spread || 1.2) * 0.50;
-            if (da <= halfSp) pen += (270 + (cR - zd) * 6) * urg;
+            if (da <= halfSp) pen += (430 + (cR - zd) * 9) * urg;
           }
           continue;
         }
-        const margin = z.kind === 'enemy_hazard' ? 10 : 14;
+        const margin = z.kind === 'enemy_hazard' ? 14 : 20;
         if (zd < z.r + margin) {
           if (z.kind === 'enemy_hazard') {
-            pen += 105 + (z.r + margin - zd) * 4;
+            pen += 180 + (z.r + margin - zd) * 6;
           } else {
-            pen += (270 + (z.r + margin - zd) * 8) * urg;
+            pen += (440 + (z.r + margin - zd) * 11) * urg;
           }
         }
       }
@@ -17223,14 +17245,15 @@
       if (pk.kind === 'treasure' || pk.kind === 'mount') sc = 25000 - d;
       else if (pk.kind === 'magnet') sc = 15000 - d;
       else if (pk.kind === 'loot' || pk.kind === 'core' || pk.kind === 'meteor_iron' || pk.kind === 'ticket' || pk.kind === 'pet_ticket' || pk.kind === 'dispell_pill' || pk.kind === 'marrow_pill' || pk.kind === 'trial_token') sc = 13000 - d;
-      else if (pk.kind === 'potion' && p.hp < p.maxHp * 0.68 && d < 460) sc = 4500 - d;
+      else if (pk.kind === 'potion' && p.hp < p.maxHp * 0.74 && d < 460) sc = 4500 - d;
       else if (pk.kind === 'exp' && !majorE && d < 280 && closeCnt === 0) sc = 600 - d;
       if (sc > bestSc) { bestSc = sc; bestPk = pk; }
     }
     if (bestPk) {
       const dx = bestPk.x - p.x, dy = bestPk.y - p.y, d = Math.hypot(dx, dy) || 1;
       gx = dx / d; gy = dy / d;
-      goalWeight = (bestPk.kind === 'exp') ? 9 : 22;
+      const baseGw = (bestPk.kind === 'exp') ? 9 : (bestPk.kind === 'potion') ? 24 : 20;
+      goalWeight = (bestPk.kind !== 'potion' && (closeCnt >= 2 || urgentTelegraph)) ? baseGw * 0.45 : baseGw;
     } else if (state.activeEvent && (state.activeEvent.kind === 'spring' || ((state.activeEvent.kind === 'chest' || state.activeEvent.kind === 'altar' || state.activeEvent.kind === 'merchant') && !state.activeEvent.opened))) {
       const ev = state.activeEvent;
       const dx = ev.x - p.x, dy = ev.y - p.y, d = Math.hypot(dx, dy) || 1;
@@ -17238,8 +17261,8 @@
       if (d > holdR) { gx = dx / d; gy = dy / d; goalWeight = 18; }
     } else if (majorE) {
       const dx = majorE.x - p.x, dy = majorE.y - p.y, d = majorD || 1;
-      const engageR = majorE.r + (majorE.isBoss ? (isMeleeFocus ? 60 : 102) : (isMeleeFocus ? 48 : 88));
-      const minOrbitR = majorE.r + (isMeleeFocus ? 38 : 54);
+      const engageR = majorE.r + (majorE.isBoss ? (isMeleeFocus ? 64 : 112) : (isMeleeFocus ? 52 : 94));
+      const minOrbitR = majorE.r + (isMeleeFocus ? 40 : 62);
       if (d > engageR) {
         gx = dx / d; gy = dy / d; goalWeight = 16;
       } else if (d > minOrbitR) {
@@ -17264,24 +17287,24 @@
       }
     }
 
-    // 4. Context-Steering: Score 8 directions over a single short lookahead horizon (+ stay put)
+    // 4. Context-Steering: Score 12 directions over dual lookahead horizons (+ stay put)
     const hasPrev = typeof p.autoLastAng === 'number';
     const prevX = hasPrev ? Math.cos(p.autoLastAng) : 0;
     const prevY = hasPrev ? Math.sin(p.autoLastAng) : 0;
-    const t1 = AUTO_HUNT_CFG.lookahead;
-    const step1 = pSpd * t1;
+    const t1 = AUTO_HUNT_CFG.lookahead, t2 = AUTO_HUNT_CFG.lookaheadFar;
+    const step1 = pSpd * t1, step2 = pSpd * t2;
 
     let bestScore = -1e9, bestX = 0, bestY = 0, bestAng = p.autoLastAng, bestDanger = 1e9;
-    const stayDanger = evalDanger(p.x, p.y, t1);
+    const stayDanger = evalDanger(p.x, p.y, t1) + evalDanger(p.x, p.y, t2) * 0.45;
     if (stayDanger < 1 && goalWeight <= 1) {
       bestScore = 2.0; bestDanger = stayDanger;
     } else {
       bestScore = -stayDanger - 3.0; bestDanger = stayDanger;
     }
 
-    for (let i = 0; i < 8; i++) {
-      const dir = AUTO_DIRS_8[i];
-      const danger = evalDanger(p.x + dir.x * step1, p.y + dir.y * step1, t1);
+    for (let i = 0; i < AUTO_DIRS_12.length; i++) {
+      const dir = AUTO_DIRS_12[i];
+      const danger = evalDanger(p.x + dir.x * step1, p.y + dir.y * step1, t1) + evalDanger(p.x + dir.x * step2, p.y + dir.y * step2, t2) * 0.45;
       const desire = (dir.x * gx + dir.y * gy) * goalWeight + (hasPrev ? (dir.x * prevX + dir.y * prevY) * AUTO_HUNT_CFG.turnInertia : 0);
       const score = desire - danger;
       if (score > bestScore) {
@@ -17290,19 +17313,19 @@
     }
     if (Math.hypot(bestX, bestY) > 0.1) p.autoLastAng = bestAng;
 
-    // 5. Conservative Escape Auto-Dash (separate AI cooldown & stricter trigger; manual dash unaffected)
-    const curImminent = urgentTelegraph || imminentBody || (closeCnt >= 4 && stayDanger > 300);
+    // 5. Balanced Escape Auto-Dash (separate AI cooldown; roughly half the max cadence of manual play)
+    const curImminent = urgentTelegraph || imminentBody || (closeCnt >= 3 && stayDanger > 280);
     if (curImminent && p.dashCd <= 0 && (p.autoDashCd || 0) <= 0 && p.dashTimer <= 0) {
       const dashDist = pSpd * 2.9 * 0.20;
       let dashBest = -1e9, dxBest = bestX, dyBest = bestY, dashDanger = 1e9;
-      for (let i = 0; i < 8; i++) {
-        const dir = AUTO_DIRS_8[i];
+      for (let i = 0; i < AUTO_DIRS_12.length; i++) {
+        const dir = AUTO_DIRS_12[i];
         const landX = p.x + dir.x * dashDist, landY = p.y + dir.y * dashDist;
-        const ld = evalDanger(landX, landY, 0.16);
+        const ld = evalDanger(landX, landY, 0.20);
         const sc = (dir.x * gx + dir.y * gy) * 6 - ld;
         if (sc > dashBest) { dashBest = sc; dxBest = dir.x; dyBest = dir.y; dashDanger = ld; }
       }
-      if (dashDanger < stayDanger * 0.80 || urgentTelegraph) {
+      if (dashDanger < stayDanger * 0.72 || urgentTelegraph) {
         const dl = Math.hypot(dxBest, dyBest) || 1;
         p.vx = (dxBest / dl) * pSpd; p.vy = (dyBest / dl) * pSpd;
         p.autoLastAng = Math.atan2(dyBest, dxBest);
@@ -26196,7 +26219,7 @@
     }
 
     if (scene === 'town') {
-      document.getElementById('hudStones').textContent = saveData.stones.toLocaleString();
+      setHudStonesText(saveData.stones);
       return;
     }
     if (scene !== 'combat' || !state) return;
@@ -26312,7 +26335,7 @@
     }
     document.getElementById('hudKills').textContent = state.kills;
     const dropsEl = document.getElementById('hudDrops'); if (dropsEl) dropsEl.textContent = state.lootedThisRun.length;
-    document.getElementById('hudStones').textContent = (saveData.stones + (state.stonesEarned - state.stonesCommitted)).toLocaleString();
+    setHudStonesText(saveData.stones + (state.stonesEarned - state.stonesCommitted));
     const sup = getLevelSuppression(pObj.level, state.stage.recLv), pe = document.getElementById('hudLvPenalty');
     if (sup.active) { pe.classList.remove('hidden'); pe.textContent = `⚠️ 壓制 -${Math.round((1-sup.outMult)*100)}%`; } else pe.classList.add('hidden');
     const boss = state.enemies.find(e => e.isBoss && !e.dead);
@@ -26753,7 +26776,7 @@
       state.player.autoThinkCd = 0; state.player.autoVec = null;
     }
     if (autoHunt) {
-      showZoneToast('🤖 自動巡獵開啟！', '已啟用基礎閃避走位＋自動選取功法（傷害 100%，高難王建議手操）');
+      showZoneToast('🤖 自動巡獵開啟！', '已啟用正常走位閃避＋自動選取功法（傷害 100%，高難王仍建議手操）');
       if (scene === 'combat' && state && activeModal === 'levelup') {
         autoPickRecommendedSkill(lastLevelUpChoices);
         lastLevelUpChoices = null;
