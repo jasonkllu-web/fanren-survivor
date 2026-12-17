@@ -1368,7 +1368,7 @@
           <button id="btnTogglePerf" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="省電降溫模式（手機建議開啟：鎖 30FPS＋1.75×高清解析度＋貼圖快取＋關閉濾鏡大幅降低發燙）">🔋<span class="hud-desktop-only"> 省電</span></button>
           <button id="btnHudChars" class="hidden desktop-inline-flex hud-ctrl-btn xian-btn px-2 py-1 text-xs items-center gap-1 border-[#eab308]/80 text-[#fde68a]" title="切換／管理 4 個角色格">👥<span class="hud-desktop-only"> 角色</span></button>
           <button id="btnHudSave" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="存檔與 Google 雲端同步">💾<span class="hud-desktop-only"> 存檔</span><span id="hudCloudDot" class="hidden inline-block w-2 h-2 rounded-full ml-0.5 align-middle"></span></button>
-          <button id="btnToggleAuto" class="hidden hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="自動巡獵（一般玩家級走位閃避，傷害100%，高難王手操更穩）＋自動選取推薦功法 [G]">🤖<span class="hud-desktop-only"> 巡獵</span></button>
+          <button id="btnToggleAuto" class="hidden hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="自動巡獵（熟練玩家級走位閃避、避開紅圈與蓄力衝刺、殘血優先回血，傷害100%；極限高難王手操仍更穩）＋自動選取推薦功法 [G]">🤖<span class="hud-desktop-only"> 巡獵</span></button>
           <button id="btnReturnTown" class="hidden hud-ctrl-btn xian-btn xian-btn-jade px-2 py-1 text-xs" title="回坊市">🌀<span class="hud-desktop-only"> 回坊市</span></button>
           <button id="btnPause" class="hidden hud-ctrl-btn xian-btn px-2 py-1 text-xs relative" title="暫停／選單">
             <span class="hud-desktop-only">暫停</span><span class="hud-mobile-only">⏸</span>
@@ -6369,7 +6369,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.28';
+  const CLIENT_BUILD = '1.0.29';
   const MAX_CHAR_SLOTS = 4;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆'];
   const DEFAULT_CHAR_NAMES_MALE = ['韓立', '厲飛雨', '曲魂', '張鐵', '向之禮', '青易居士', '齊雲霄', '玄骨', '凌嘯風', '陳巧天'];
@@ -17534,31 +17534,32 @@
   // =========================================================================
   // 14. UPDATE & RENDER COMBAT LOOP (+ AUTO-HUNT AI FOR LOOT BEAMS!)
   // =========================================================================
-  const AUTO_DIRS_12 = Array.from({ length: 12 }, (_, i) => {
-    const a = (i / 12) * Math.PI * 2;
+  const AUTO_DIRS_16 = Array.from({ length: 16 }, (_, i) => {
+    const a = (i / 16) * Math.PI * 2;
     return { x: Math.cos(a), y: Math.sin(a), a };
   });
-  // 自動巡獵 AI 參數（一般玩家水準：會正常走位、躲紅圈與慢中速彈幕、不盲衝撿裝；但反應與縮地頻率仍遜於手操，高難王／密集彈幕仍建議手操）
+  // 自動巡獵 AI 參數（熟練玩家水準：反應靈敏、16向走位、會躲紅圈／蓄力衝刺／領域／追蹤與分裂彈、不衝進危險區撿白裝；但仍保留真實人類反應延遲與縮地節制，極限高難王手操仍具優勢）
   const AUTO_HUNT_CFG = {
-    thinkInterval: 0.27,       // 一般玩家反應間隔（原超人 0s／初版過強 0.18s／v1.0.24 過慢 0.44s）
-    lookahead: 0.12,           // 近距預判時域
-    lookaheadFar: 0.17,        // 遠距預判時域（適度短於反應間隔，避免像腳本一樣完美零傷鑽彈）
-    threatDetectR: 185,        // 敵人偵測半徑（原超人 300／v1.0.24 145）
-    projDetectR: 155,          // 彈幕偵測半徑（原超人 250／v1.0.24 120）
-    projLeadExtra: 0.06,       // 彈幕落點前瞻
-    zoneDetectPad: 68,         // 危險區偵測額外距離（原超人 160／v1.0.24 34）
-    zoneReactRatio: 0.56,      // 紅圈充能約 44%（剩餘 ≤56%）開始避讓，像正常玩家看到紅圈即走位
-    velPredictMult: 0.40,      // 敵人速度外推係數（對高速／狂暴王保留失誤空間）
-    projPad: 13,               // 彈幕避讓緩衝（原超人 24／v1.0.24 10）
-    telegraphUrgentLife: 0.28, // 紅圈緊急縮地門檻（v1.0.24 為 0.16s 幾乎啞火）
-    turnInertia: 6.0,          // 轉向慣性（平順不抖動，仍保留真實轉向延遲）
-    dashMinCd: 5.8,            // AI 自動縮地最低冷卻（不影響手動縮地）
-    dashCdMult: 2.6,           // AI 自動縮地倍率（約為手操上限的四成頻率）
+    thinkInterval: 0.25,       // 熟練玩家反應間隔（原超人 0s／v1.0.28 0.27s／v1.0.24 0.44s）
+    lookahead: 0.13,           // 近距預判時域
+    lookaheadFar: 0.21,        // 遠距預判時域（貼近思考間隔，減少切角誤入危險又不過度像腳本）
+    threatDetectR: 200,        // 敵人偵測半徑（v1.0.28 185／原超人 300）
+    projDetectR: 170,          // 彈幕偵測半徑（v1.0.28 155／原超人 250）
+    projLeadExtra: 0.075,      // 彈幕落點前瞻
+    zoneDetectPad: 78,         // 危險區偵測額外距離（v1.0.28 68）
+    zoneReactRatio: 0.61,      // 紅圈充能約 39%（剩餘 ≤61%）開始避讓（v1.0.28 0.56）
+    velPredictMult: 0.45,      // 敵人速度外推係數（v1.0.28 0.40）
+    windupReactMax: 0.30,      // 敵人衝刺蓄力剩餘 ≤0.30s 時側移避開紅線
+    projPad: 14,               // 彈幕避讓緩衝（v1.0.28 13）
+    telegraphUrgentLife: 0.30, // 紅圈緊急縮地門檻（v1.0.28 0.28s）
+    turnInertia: 5.4,          // 轉向慣性（平順不抖動，轉向略比 v1.0.28 俐落）
+    dashMinCd: 5.0,            // AI 自動縮地最低冷卻（v1.0.28 5.8s；不影響手動縮地）
+    dashCdMult: 2.25,          // AI 自動縮地倍率（略低於手操上限的一半頻率）
   };
 
   function computeAutoVector(p) {
-    const legMoveBonus = ((p.legFrenzyStacks > 0 && p.legFrenzyTimer > 0) ? (1 + p.legFrenzyStacks * 0.01) : 1) * ((p.legPowers && p.legPowers.has('leg_greed') && state.pickups.some(pk => pk.kind !== 'exp' && pk.kind !== 'stone')) ? 1.12 : 1);
-    const pSpd = Math.max(90, p.speed * (p.spiritHaste > 0 ? 1.18 : 1) * legMoveBonus);
+    const legMoveBonus = ((p.legFrenzyStacks > 0 && p.legFrenzyTimer > 0) ? (1 + p.legFrenzyStacks * 0.008) : 1) * ((p.legPowers && p.legPowers.has('leg_greed') && state.pickups.some(pk => pk.kind !== 'exp' && pk.kind !== 'stone')) ? 1.10 : 1);
+    const pSpd = Math.max(90, (p.lastEffSpd > 0) ? p.lastEffSpd : (p.speed * (p.spiritHaste > 0 ? 1.18 : 1) * legMoveBonus));
 
     // 1. Determine optimal engagement style from player's ACTUAL active skills
     let closeSkillCnt = 0, longSkillCnt = 0;
@@ -17571,7 +17572,7 @@
     }
     const isMeleeFocus = p.sectId === 'blade' || (closeSkillCnt >= longSkillCnt);
 
-    // 2. Collect nearby physical threats with modest velocity prediction & lunge awareness
+    // 2. Collect nearby physical threats with velocity prediction & lunge/windup awareness
     const threats = [];
     let nearE = null, nearD = Infinity;
     let majorE = null, majorPri = -1, majorD = Infinity;
@@ -17585,14 +17586,14 @@
         if (pri > majorPri || (pri === majorPri && d < majorD)) { majorPri = pri; majorE = e; majorD = d; }
       }
       if (e.isEventObj) continue;
-      if (d < e.r + 28) closeCnt++;
-      if (d < e.r + 16) imminentBody = true;
+      if (d < e.r + 32) closeCnt++;
+      if (d < e.r + 18) imminentBody = true;
       if (d > AUTO_HUNT_CFG.threatDetectR) continue;
-      // Modest enemy velocity estimate (does not pre-dodge windups or enraged boss speed floors)
       let evx = (e.vx || 0) * AUTO_HUNT_CFG.velPredictMult, evy = (e.vy || 0) * AUTO_HUNT_CFG.velPredictMult;
       const isLunging = (e.dashTimer > 0);
-      if (e.dashTimer > 0) {
-        const ds = (e.spd || 120) * 1.2 * AUTO_HUNT_CFG.velPredictMult;
+      const isWindup = (!isLunging && e.windupTimer > 0 && e.windupTimer <= AUTO_HUNT_CFG.windupReactMax);
+      if (isLunging) {
+        const ds = (e.spd || 120) * 1.45 * AUTO_HUNT_CFG.velPredictMult;
         evx = Math.cos(e.dashAng) * ds; evy = Math.sin(e.dashAng) * ds;
       } else if (e.windupTimer > 0) {
         evx = 0; evy = 0;
@@ -17600,28 +17601,38 @@
         const est = (e.spd || 75) * AUTO_HUNT_CFG.velPredictMult;
         evx = (dx / d) * est; evy = (dy / d) * est;
       }
-      const hardR = e.r + (e.isBoss ? 16 : 12);
+      const lungeLen = e.isBoss ? Math.max(175, Math.round((e.dashDist || 195) * 0.85)) : Math.round((e.dashDist || 175) * 0.75);
+      if ((isLunging || (isWindup && e.windupTimer < 0.18)) && typeof e.dashAng === 'number') {
+        const ld0 = ptSegDist2D(p.x, p.y, e.x, e.y, e.x + Math.cos(e.dashAng) * lungeLen, e.y + Math.sin(e.dashAng) * lungeLen);
+        if (ld0 < e.r + (e.isBoss ? 22 : 14)) imminentBody = true;
+      }
+      const hardR = e.r + (e.isBoss ? 20 : 14);
       const safeR = e.isBoss
-        ? (isMeleeFocus ? e.r + 38 : e.r + 66)
+        ? (isMeleeFocus ? e.r + 50 : e.r + 82)
         : (e.isMiniBoss || e.isNemesis)
-          ? (isMeleeFocus ? e.r + 34 : e.r + 52)
-          : (isMeleeFocus ? e.r + 32 : e.r + 44);
-      threats.push({
-        e, evx, evy, hardR, safeR, isLunging,
-        lungeLen: e.isBoss ? 155 : Math.round((e.dashDist || 175) * 0.65),
-      });
+          ? (isMeleeFocus ? e.r + 44 : e.r + 64)
+          : (isMeleeFocus ? e.r + 38 : e.r + 52);
+      threats.push({ e, evx, evy, hardR, safeR, isLunging, isWindup, lungeLen });
     }
 
-    // Collect nearby enemy projectiles & danger zones (shorter reaction radius)
+    // Collect nearby enemy projectiles & danger zones
     const nearProjs = [];
+    let urgentProj = false;
+    const hpRatio = p.hp / Math.max(1, p.maxHp);
     for (const ep of state.enemyProjs) {
-      if (Math.hypot(p.x - ep.x, p.y - ep.y) < AUTO_HUNT_CFG.projDetectR) nearProjs.push(ep);
+      const pd0 = Math.hypot(p.x - ep.x, p.y - ep.y);
+      if (pd0 < AUTO_HUNT_CFG.projDetectR) {
+        nearProjs.push(ep);
+        if (ep.isMajor && hpRatio < 0.70 && pd0 < 95) {
+          const id = ptSegDist2D(p.x, p.y, ep.x, ep.y, ep.x + ep.vx * 0.14, ep.y + ep.vy * 0.14);
+          if (id < (ep.r || 7) + 9) urgentProj = true;
+        }
+      }
     }
     const dangerZones = [];
     let urgentTelegraph = false;
     for (const z of state.zones) {
       if (!HOSTILE_ZONE_KINDS.has(z.kind)) continue;
-      // Delayed telegraph awareness: only notice telegraphs once halfway charged (ground hazards always visible)
       if (z.kind !== 'enemy_hazard' && z.maxLife > 0 && z.life > z.maxLife * AUTO_HUNT_CFG.zoneReactRatio) continue;
       const effR = z.r || z.outerR || z.len || 80;
       const zd = Math.hypot(p.x - z.x, p.y - z.y);
@@ -17629,14 +17640,14 @@
         dangerZones.push(z);
         if (z.kind !== 'enemy_hazard' && z.life < AUTO_HUNT_CFG.telegraphUrgentLife) {
           if (z.kind === 'boss_donut') {
-            if (zd >= (z.innerR || 0) - 4 && zd <= (z.outerR || effR) + 6) urgentTelegraph = true;
+            if (zd >= (z.innerR || 0) - 6 && zd <= (z.outerR || effR) + 8) urgentTelegraph = true;
           } else if (z.kind === 'boss_beam') {
             const bd = ptSegDist2D(p.x, p.y, z.x, z.y, z.x + Math.cos(z.ang) * (z.len || 300), z.y + Math.sin(z.ang) * (z.len || 300));
-            if (bd < (z.halfW || 16) + 6) urgentTelegraph = true;
+            if (bd < (z.halfW || 16) + 8) urgentTelegraph = true;
           } else if (z.kind === 'boss_cone') {
             const da = Math.abs(Math.atan2(Math.sin(Math.atan2(p.y - z.y, p.x - z.x) - z.ang), Math.cos(Math.atan2(p.y - z.y, p.x - z.x) - z.ang)));
-            if (zd < effR + 6 && da <= (z.spread || 1.2) * 0.50) urgentTelegraph = true;
-          } else if (zd < effR + 6) {
+            if (zd < effR + 8 && da <= (z.spread || 1.2) * 0.50) urgentTelegraph = true;
+          } else if (zd < effR + 8) {
             urgentTelegraph = true;
           }
         }
@@ -17646,7 +17657,7 @@
     // Distance from point (qx, qy) to segment (ax, ay)-(bx, by)
     const ptSegDist = ptSegDist2D;
 
-    // Relaxed danger evaluator at world coordinate (qx, qy) after dtAhead seconds
+    // Danger evaluator at world coordinate (qx, qy) after dtAhead seconds
     const evalDanger = (qx, qy, dtAhead) => {
       let pen = 0;
       for (let i = 0; i < threats.length; i++) {
@@ -17654,89 +17665,118 @@
         const ex1 = e.x + th.evx * dtAhead, ey1 = e.y + th.evy * dtAhead;
         const d = Math.hypot(qx - ex1, qy - ey1);
         if (d < th.hardR) {
-          pen += (e.isBoss ? 340 : 240) + (th.hardR - d) * 14;
+          pen += (e.isBoss ? 390 : 275) + (th.hardR - d) * 16;
         } else if (d < th.safeR) {
           const ratio = (th.safeR - d) / Math.max(1, th.safeR - th.hardR);
-          pen += ratio * ratio * (e.isBoss ? 60 : (e.isMiniBoss || e.isNemesis) ? 44 : 34);
+          pen += ratio * ratio * (e.isBoss ? 86 : (e.isMiniBoss || e.isNemesis) ? 60 : 46);
         }
-        // Basic lunge / Boss dash corridor avoidance (halved width & weight)
-        if (th.isLunging) {
+        // Active lunge & late-windup dash corridor avoidance
+        if ((th.isLunging || th.isWindup) && typeof e.dashAng === 'number') {
           const lx2 = e.x + Math.cos(e.dashAng) * th.lungeLen;
           const ly2 = e.y + Math.sin(e.dashAng) * th.lungeLen;
           const ld = ptSegDist(qx, qy, e.x, e.y, lx2, ly2);
-          const lRad = e.r + (e.isBoss ? 24 : 16);
-          if (ld < lRad) pen += 230 + (lRad - ld) * 7;
+          const lRad = e.r + (e.isBoss ? 28 : 18);
+          if (ld < lRad) pen += (290 + (lRad - ld) * 9) * (th.isLunging ? 1.0 : 0.72);
         }
       }
-      // Incoming enemy projectiles (short swept path — dodges some, slips on fast bursts)
+      // Incoming enemy projectiles (with homing-curve, major-orb, and split-burst awareness)
       const pLead = dtAhead + AUTO_HUNT_CFG.projLeadExtra;
       for (let i = 0; i < nearProjs.length; i++) {
         const ep = nearProjs[i];
-        const px1 = ep.x + ep.vx * pLead;
-        const py1 = ep.y + ep.vy * pLead;
+        let pvx = ep.vx, pvy = ep.vy;
+        if (ep.homing && ep.homing > 0) {
+          const spd = Math.hypot(pvx, pvy) || 1;
+          const toP = Math.atan2(p.y - ep.y, p.x - ep.x);
+          const curA = Math.atan2(pvy, pvx);
+          const maxT = 1.8 * Math.min(ep.homing, pLead) * 0.42;
+          const da = Math.max(-maxT, Math.min(maxT, Math.atan2(Math.sin(toP - curA), Math.cos(toP - curA))));
+          pvx = Math.cos(curA + da) * spd; pvy = Math.sin(curA + da) * spd;
+        }
+        const px1 = ep.x + pvx * pLead;
+        const py1 = ep.y + pvy * pLead;
         const pd = ptSegDist(qx, qy, ep.x, ep.y, px1, py1);
-        const pRad = (ep.r || 6.5) + AUTO_HUNT_CFG.projPad;
-        if (pd < pRad) pen += 220 + (pRad - pd) * 9;
+        const isBig = !!(ep.isMajor || (ep.homing && ep.homing > 0));
+        const pRad = (ep.r || 6.5) + AUTO_HUNT_CFG.projPad + (isBig ? 4 : 0);
+        if (pd < pRad) pen += (265 + (pRad - pd) * 11) * (isBig ? 1.28 : 1.0);
+        if (ep.splitCnt > 0 && ep.life < 0.55) {
+          const sd = Math.hypot(qx - px1, qy - py1);
+          if (sd < 54) pen += (54 - sd) * 4.5;
+        }
       }
-      // Boss warning telegraphs & enemy hazard pools (clear priority above pickup desire)
+      // Boss warning telegraphs & enemy hazard pools (Pattern 8)
       for (let i = 0; i < dangerZones.length; i++) {
         const z = dangerZones[i];
-        const urg = z.life < 0.45 ? 1.5 : 1.0;
+        const urg = z.life < 0.48 ? 1.6 : 1.05;
         if (z.kind === 'boss_beam') {
           const bx2 = z.x + Math.cos(z.ang) * (z.len || 300), by2 = z.y + Math.sin(z.ang) * (z.len || 300);
           const bd = ptSegDist(qx, qy, z.x, z.y, bx2, by2);
-          const bRad = (z.halfW || 16) + 18;
-          if (bd < bRad) pen += (440 + (bRad - bd) * 12) * urg;
+          const bRad = (z.halfW || 16) + 20;
+          if (bd < bRad) pen += (490 + (bRad - bd) * 14) * urg;
           continue;
         }
         const zd = Math.hypot(qx - z.x, qy - z.y);
         if (z.kind === 'boss_donut') {
-          const inR = (z.innerR || 80) - 12, outR = (z.outerR || z.r || 220) + 18;
+          const inR = (z.innerR || 80) - 14, outR = (z.outerR || z.r || 220) + 20;
           if (zd >= inR && zd <= outR) {
             const distEdge = Math.min(zd - inR, outR - zd);
-            pen += (430 + distEdge * 10) * urg;
+            pen += (480 + distEdge * 12) * urg;
           }
           continue;
         }
         if (z.kind === 'boss_cone') {
-          const cR = (z.r || 160) + 18;
+          const cR = (z.r || 160) + 20;
           if (zd < cR) {
             const da = Math.abs(Math.atan2(Math.sin(Math.atan2(qy - z.y, qx - z.x) - z.ang), Math.cos(Math.atan2(qy - z.y, qx - z.x) - z.ang)));
-            const halfSp = (z.spread || 1.2) * 0.50;
-            if (da <= halfSp) pen += (430 + (cR - zd) * 9) * urg;
+            const halfSp = (z.spread || 1.2) * 0.52;
+            if (da <= halfSp) pen += (480 + (cR - zd) * 11) * urg;
           }
           continue;
         }
-        const margin = z.kind === 'enemy_hazard' ? 14 : 20;
+        const margin = z.kind === 'enemy_hazard' ? 16 : 22;
         if (zd < z.r + margin) {
           if (z.kind === 'enemy_hazard') {
-            pen += 180 + (z.r + margin - zd) * 6;
+            const hUrg = (z.tick < 0.25) ? 1.25 : 1.0;
+            pen += (265 + (z.r + margin - zd) * 9) * hUrg;
           } else {
-            pen += (440 + (z.r + margin - zd) * 11) * urg;
+            pen += (490 + (z.r + margin - zd) * 13) * urg;
           }
         }
       }
       return pen;
     };
 
-    // 3. Determine high-level desire goal vector (Loot / Event / Boss Orbit / Mob Engagement)
+    // 3. Determine high-level desire goal vector (Safe Loot / Low-HP Potion / Magnet / Event / Boss Orbit)
     let gx = 0, gy = 0, goalWeight = 0;
     let bestPk = null, bestSc = -1;
+    const pkCount = state.pickups.length;
     for (const pk of state.pickups) {
       const d = Math.hypot(pk.x - p.x, pk.y - p.y);
       let sc = -1;
       if (pk.kind === 'treasure' || pk.kind === 'mount') sc = 25000 - d;
-      else if (pk.kind === 'magnet') sc = 15000 - d;
+      else if (pk.kind === 'potion' && hpRatio < 0.52 && d < 620) sc = 19000 - d;
+      else if (pk.kind === 'magnet') sc = (pkCount >= 4 ? 17000 : 15000) - d;
       else if (pk.kind === 'loot' || pk.kind === 'core' || pk.kind === 'meteor_iron' || pk.kind === 'ticket' || pk.kind === 'pet_ticket' || pk.kind === 'dispell_pill' || pk.kind === 'marrow_pill' || pk.kind === 'trial_token') sc = 13000 - d;
-      else if (pk.kind === 'potion' && p.hp < p.maxHp * 0.74 && d < 460) sc = 4500 - d;
+      else if (pk.kind === 'potion' && hpRatio < 0.78 && d < 520) sc = 6000 - d;
       else if (pk.kind === 'exp' && !majorE && d < 280 && closeCnt === 0) sc = 600 - d;
+      if (sc <= bestSc) continue;
+      // Avoid locking onto a pickup trapped inside active red telegraphs, hazards, or mob clusters
+      if (d < 360 && pk.kind !== 'treasure' && pk.kind !== 'mount') {
+        const pkD = evalDanger(pk.x, pk.y, 0.16);
+        if (pk.kind === 'exp' && pkD > 60) continue;
+        if (pk.kind === 'potion') {
+          if (pkD > 420 && hpRatio > 0.35) sc -= 12000;
+        } else if (pkD > 220) {
+          sc -= 10500 + pkD * 4;
+        }
+      }
       if (sc > bestSc) { bestSc = sc; bestPk = pk; }
     }
     if (bestPk) {
       const dx = bestPk.x - p.x, dy = bestPk.y - p.y, d = Math.hypot(dx, dy) || 1;
       gx = dx / d; gy = dy / d;
-      const baseGw = (bestPk.kind === 'exp') ? 9 : (bestPk.kind === 'potion') ? 24 : 20;
-      goalWeight = (bestPk.kind !== 'potion' && (closeCnt >= 2 || urgentTelegraph)) ? baseGw * 0.45 : baseGw;
+      const isUrgPot = (bestPk.kind === 'potion' && hpRatio < 0.52);
+      const baseGw = (bestPk.kind === 'exp') ? 9 : isUrgPot ? 32 : (bestPk.kind === 'potion') ? 24 : 20;
+      goalWeight = (!isUrgPot && (closeCnt >= 2 || urgentTelegraph)) ? baseGw * 0.35 : baseGw;
     } else if (state.activeEvent && (state.activeEvent.kind === 'spring' || ((state.activeEvent.kind === 'chest' || state.activeEvent.kind === 'altar' || state.activeEvent.kind === 'merchant') && !state.activeEvent.opened))) {
       const ev = state.activeEvent;
       const dx = ev.x - p.x, dy = ev.y - p.y, d = Math.hypot(dx, dy) || 1;
@@ -17744,71 +17784,65 @@
       if (d > holdR) { gx = dx / d; gy = dy / d; goalWeight = 18; }
     } else if (majorE) {
       const dx = majorE.x - p.x, dy = majorE.y - p.y, d = majorD || 1;
-      const engageR = majorE.r + (majorE.isBoss ? (isMeleeFocus ? 64 : 112) : (isMeleeFocus ? 52 : 94));
-      const minOrbitR = majorE.r + (isMeleeFocus ? 40 : 62);
+      const engageR = majorE.r + (majorE.isBoss ? (isMeleeFocus ? 82 : 148) : (isMeleeFocus ? 68 : 118));
+      const minOrbitR = majorE.r + (isMeleeFocus ? 56 : 92);
+      const orbDir = ((Math.floor(state.time / 5.5) % 2) === 0) ? 1 : -1;
       if (d > engageR) {
         gx = dx / d; gy = dy / d; goalWeight = 16;
       } else if (d > minOrbitR) {
-        const orbDir = ((Math.floor(state.time / 5.5) % 2) === 0) ? 1 : -1;
-        const tx = (-dy / d) * orbDir + (dx / d) * 0.18;
-        const ty = (dx / d) * orbDir + (dy / d) * 0.18;
+        const tx = (-dy / d) * orbDir + (dx / d) * 0.14;
+        const ty = (dx / d) * orbDir + (dy / d) * 0.14;
         const tl = Math.hypot(tx, ty) || 1;
         gx = tx / tl; gy = ty / tl; goalWeight = 13;
       } else {
-        // Inside minOrbitR: back off modestly while circling
-        const orbDir = ((Math.floor(state.time / 5.5) % 2) === 0) ? 1 : -1;
-        const tx = (-dx / d) * 0.62 + (-dy / d) * 0.78 * orbDir;
-        const ty = (-dy / d) * 0.62 + (dx / d) * 0.78 * orbDir;
+        const tx = (-dx / d) * 0.72 + (-dy / d) * 0.69 * orbDir;
+        const ty = (-dy / d) * 0.72 + (dx / d) * 0.69 * orbDir;
         const tl = Math.hypot(tx, ty) || 1;
-        gx = tx / tl; gy = ty / tl; goalWeight = 15;
+        gx = tx / tl; gy = ty / tl; goalWeight = 17;
       }
     } else if (nearE) {
-      const chaseR = nearE.r + (isMeleeFocus ? 64 : 130);
+      const chaseR = nearE.r + (isMeleeFocus ? 76 : 155);
       if (nearD > chaseR) {
         const dx = nearE.x - p.x, dy = nearE.y - p.y, d = nearD || 1;
         gx = dx / d; gy = dy / d; goalWeight = 11;
       }
     }
 
-    // 4. Context-Steering: Score 12 directions over dual lookahead horizons (+ stay put)
+    // 4. Context-Steering: Score 16 directions over dual lookahead horizons (+ stay put)
     const hasPrev = typeof p.autoLastAng === 'number';
     const prevX = hasPrev ? Math.cos(p.autoLastAng) : 0;
     const prevY = hasPrev ? Math.sin(p.autoLastAng) : 0;
     const t1 = AUTO_HUNT_CFG.lookahead, t2 = AUTO_HUNT_CFG.lookaheadFar;
     const step1 = pSpd * t1, step2 = pSpd * t2;
 
-    let bestScore = -1e9, bestX = 0, bestY = 0, bestAng = p.autoLastAng, bestDanger = 1e9;
-    const stayDanger = evalDanger(p.x, p.y, t1) + evalDanger(p.x, p.y, t2) * 0.45;
-    if (stayDanger < 1 && goalWeight <= 1) {
-      bestScore = 2.0; bestDanger = stayDanger;
-    } else {
-      bestScore = -stayDanger - 3.0; bestDanger = stayDanger;
-    }
+    let bestScore = -1e9, bestX = 0, bestY = 0, bestAng = p.autoLastAng;
+    const stayDanger = evalDanger(p.x, p.y, t1) + evalDanger(p.x, p.y, t2) * 0.55;
+    bestScore = (stayDanger < 1 && goalWeight <= 1) ? 2.0 : (-stayDanger - 3.0);
 
-    for (let i = 0; i < AUTO_DIRS_12.length; i++) {
-      const dir = AUTO_DIRS_12[i];
-      const danger = evalDanger(p.x + dir.x * step1, p.y + dir.y * step1, t1) + evalDanger(p.x + dir.x * step2, p.y + dir.y * step2, t2) * 0.45;
+    for (let i = 0; i < AUTO_DIRS_16.length; i++) {
+      const dir = AUTO_DIRS_16[i];
+      const danger = evalDanger(p.x + dir.x * step1, p.y + dir.y * step1, t1) + evalDanger(p.x + dir.x * step2, p.y + dir.y * step2, t2) * 0.55;
       const desire = (dir.x * gx + dir.y * gy) * goalWeight + (hasPrev ? (dir.x * prevX + dir.y * prevY) * AUTO_HUNT_CFG.turnInertia : 0);
       const score = desire - danger;
       if (score > bestScore) {
-        bestScore = score; bestX = dir.x; bestY = dir.y; bestAng = dir.a; bestDanger = danger;
+        bestScore = score; bestX = dir.x; bestY = dir.y; bestAng = dir.a;
       }
     }
     if (Math.hypot(bestX, bestY) > 0.1) p.autoLastAng = bestAng;
 
-    // 5. Balanced Escape Auto-Dash (separate AI cooldown; roughly half the max cadence of manual play)
-    const curImminent = urgentTelegraph || imminentBody || (closeCnt >= 3 && stayDanger > 280);
+    // 5. Smart Escape Auto-Dash (separate AI cooldown; evaluates landing + follow-up safety)
+    const curImminent = urgentTelegraph || urgentProj || imminentBody || (closeCnt >= 3 && stayDanger > 280);
     if (curImminent && p.dashCd <= 0 && (p.autoDashCd || 0) <= 0 && p.dashTimer <= 0) {
       const dashDist = pSpd * 2.9 * 0.20;
       let dashBest = -1e9, dxBest = bestX, dyBest = bestY, dashDanger = 1e9;
-      for (let i = 0; i < AUTO_DIRS_12.length; i++) {
-        const dir = AUTO_DIRS_12[i];
+      for (let i = 0; i < AUTO_DIRS_16.length; i++) {
+        const dir = AUTO_DIRS_16[i];
         const landX = p.x + dir.x * dashDist, landY = p.y + dir.y * dashDist;
-        const ld = evalDanger(landX, landY, 0.20);
+        const ld = evalDanger(landX, landY, 0.20) + evalDanger(landX, landY, 0.32) * 0.4;
         const sc = (dir.x * gx + dir.y * gy) * 6 - ld;
         if (sc > dashBest) { dashBest = sc; dxBest = dir.x; dyBest = dir.y; dashDanger = ld; }
       }
-      if (dashDanger < stayDanger * 0.72 || urgentTelegraph) {
+      if (dashDanger < stayDanger * 0.72 || ((urgentTelegraph || urgentProj) && dashDanger < stayDanger * 0.88)) {
         const dl = Math.hypot(dxBest, dyBest) || 1;
         p.vx = (dxBest / dl) * pSpd; p.vy = (dyBest / dl) * pSpd;
         p.autoLastAng = Math.atan2(dyBest, dxBest);
