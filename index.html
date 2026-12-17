@@ -2566,8 +2566,8 @@
     return Math.round(35 + rlv * 38 + Math.pow(rlv, 2.15) * 8.5);
   }
 
-  // 獨立本命起手技（方案 B）：固定 Lv.7、不可強化／不質變、不佔 3 格主動神通，結丹以上依境界自動縮放威能！
-  const INNATE_SKILL_LEVEL = MAX_SKILL_LEVEL;
+  // 獨立本命起手技（方案 B）：固定最高 Lv.5、不可強化／不質變、不佔 3 格主動神通，結丹以上依境界自動縮放威能！
+  const INNATE_SKILL_LEVEL = 5;
   const INNATE_REALM_DMG_MULT = { 0: 1.0, 1: 1.0, 2: 1.0, 3: 1.6, 4: 2.3, 5: 4.5 };
   function getInnateSkillForChar(ch) {
     if (!ch) return 'mortal_slash';
@@ -6669,7 +6669,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.35';
+  const CLIENT_BUILD = '1.0.36';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -17294,26 +17294,23 @@
     const maxW = state ? (state.maxWaves || WAVES_PER_STAGE) : WAVES_PER_STAGE;
     const isTr = !!(state && state.isTrial && state.trial);
     const trDef = isTr ? state.trial : null;
-    // Intra-stage wave ramp:
-    // - Main 20-wave stages (Normal/Mojie/Shura): 3-tier ramp W1–5 (50%) -> W6–10 (75%) -> W11–20 (100%), anchored to existing W11–20 avg (1.60 HP / 1.20 DMG) so early run-Lv.1 feels smoother without softening endgame!
-    // - 10-wave trials, Endless 50F, and Xutian Boss Rush preserve their dedicated curves.
+    // Intra-stage wave ramp (20 waves normal; 10 waves pinnacle trials; Endless 50F compressed 4-tier climb!)
     const waveProg = Math.min(1, Math.max(0, (w - 1) / Math.max(1, maxW - 1)));
     const endSubW = w <= 15 ? ((w - 1) % 2) : 2;
-    const mainWaveTier = w <= 5 ? 0.50 : w <= 10 ? 0.75 : 1.00;
     const waveMult = isXt
       ? 1.15
       : isEnd
         ? (1.00 + endSubW * 0.14)
         : isTr
           ? (0.95 + waveProg * 0.75)
-          : (1.60 * mainWaveTier + Math.max(0, w - WAVES_PER_STAGE) * 0.11);
+          : (0.78 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.056 + Math.max(0, w - WAVES_PER_STAGE) * 0.11);
     const dmgWaveMult = isXt
       ? 1.05
       : isEnd
         ? (1.00 + endSubW * 0.05)
         : isTr
           ? (1.00 + waveProg * 0.28)
-          : (1.20 * mainWaveTier + Math.max(0, w - WAVES_PER_STAGE) * 0.05);
+          : (0.92 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.020 + Math.max(0, w - WAVES_PER_STAGE) * 0.05);
     const endlessBossMult = (!isEnd && !isXt && w > maxW) ? (1 + (w - maxW) * 0.14) : 1;
     // Calibrated 20-stage x 20-wave difficulty curve + 6 Pinnacle Trial Dungeons:
     // Eliminates post-築基 one-shots by matching realm step-ups (Lv.30 / Lv.60 / Lv.100) to player multi-layer power spikes!
@@ -28022,7 +28019,7 @@
     if (effStart >= 6) {
       const sect = p.sectId ? SECTS[p.sectId] : null;
       const tier = effStart >= 43 ? 3 : effStart >= 31 ? 2 : effStart >= 16 ? 1 : 0;
-      // 本命起手技固定維持 Lv.7，跳層獎勵改配給可抽取的主力主動神通與心法
+      // 本命起手技固定維持 Lv.5，跳層獎勵改配給可抽取的主力主動神通與心法
       if (sect && tier >= 1) {
         const mainAct = tier >= 3 ? (sect.skills.huashen || sect.skills.yuanying) : tier >= 2 ? sect.skills.yuanying : sect.skills.jiedan;
         if (mainAct && !isInnateSkill(mainAct, p) && !p.skills[mainAct] && isSkillAllowed(mainAct, p)) p.skills[mainAct] = [0, 4, 6, 7][tier];
@@ -28109,7 +28106,7 @@
     const p = state.player;
     // Grant realm-scaled baseline run skills + quick customization picks so players jump straight into F1-9 action!
     const sect = p.sectId ? SECTS[p.sectId] : null;
-    // 本命起手技固定維持 Lv.7，虛天殿起始獎勵配給可抽取的主力招牌神通與心法
+    // 本命起手技固定維持 Lv.5，虛天殿起始獎勵配給可抽取的主力招牌神通與心法
     if (sect) {
       const mainAct = rt >= 5 ? (sect.skills.huashen || sect.skills.yuanying) : rt >= 4 ? sect.skills.yuanying : sect.skills.jiedan;
       if (mainAct && !isInnateSkill(mainAct, p) && !p.skills[mainAct] && isSkillAllowed(mainAct, p)) p.skills[mainAct] = rt >= 5 ? 6 : rt >= 4 ? 5 : 4;
