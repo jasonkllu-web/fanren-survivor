@@ -1692,7 +1692,7 @@
     <div class="wd-tabs-bar shrink-0">
       <button type="button" id="btnWdTabBase" class="wd-tab-btn">
         <span class="wd-tab-title">✨ 易容換裝</span>
-        <span class="wd-tab-sub">髮型・髮色・膚色・瞳色・額飾・服色</span>
+        <span class="wd-tab-sub">整身門派造型・智慧衣飾染色</span>
       </button>
       <button type="button" id="btnWdTabSeason" class="wd-tab-btn">
         <span class="wd-tab-title">🏆 賽季外觀 <span id="wdSeasonCnt" class="font-mono text-[10px] px-1 rounded" style="background:rgba(88,28,135,0.65);border:1px solid #a855f7;color:#e9d5ff">0/15</span></span>
@@ -2491,6 +2491,7 @@
   </div>
 </div>
 
+<script src="sprites.js?v=1.0.42"></script>
 <script>
 (() => {
   'use strict';
@@ -6759,7 +6760,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.41';
+  const CLIENT_BUILD = '1.0.42';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -7270,6 +7271,7 @@
       eyeColor: 'default',
       faceMark: isF ? 'petal' : 'none',
       outfitTone: 'default',
+      outfitStyle: 'auto',
       hideHeadgear: false,
     };
   }
@@ -7285,6 +7287,7 @@
       eyeColor: _eyeColorMap[raw.eyeColor] ? raw.eyeColor : 'default',
       faceMark: _faceMarkSet.has(raw.faceMark) ? raw.faceMark : def.faceMark,
       outfitTone: _outfitToneMap[raw.outfitTone] ? raw.outfitTone : 'default',
+      outfitStyle: ['auto','mortal','sword','blade','artifact','talisman','spirit','ghost','rogue'].includes(raw.outfitStyle) ? raw.outfitStyle : 'auto',
       hideHeadgear: !!raw.hideHeadgear,
     };
   }
@@ -7298,6 +7301,7 @@
       eyeColor: pick(PAPERDOLL_EYE_COLORS),
       faceMark: Math.random() < 0.45 ? 'none' : pick(PAPERDOLL_FACE_MARKS.slice(1)),
       outfitTone: pick(PAPERDOLL_OUTFIT_TONES),
+      outfitStyle: pick(['auto','mortal','sword','blade','artifact','talisman','spirit','ghost','rogue'].map(id => ({ id }))),
       hideHeadgear: false,
     };
   }
@@ -9412,6 +9416,284 @@
   // =========================================================================
   // 9. 《凡人修仙傳》× RO 仙境傳說 2.5D 賽璐璐精靈風格渲染器 (RO CHIBI CEL-SHADED SPRITES)
   // =========================================================================
+
+  // =========================================================================
+  // 8Z. GONGBI INK-WASH SPRITE ENGINE (sprites.js — 工筆水墨手繪精靈渲染核心)
+  // =========================================================================
+  const INK_OUTFIT_STYLES = [
+    { id: 'auto',     name: '依目前門派', icon: '✨' },
+    { id: 'mortal',   name: '凡人布衣',   icon: '🌿' },
+    { id: 'sword',    name: '青元劍袍',   icon: '⚔️' },
+    { id: 'blade',    name: '血焰刀鎧',   icon: '🔪' },
+    { id: 'artifact', name: '法寶道袍',   icon: '🏮' },
+    { id: 'talisman', name: '天符仙衣',   icon: '📜' },
+    { id: 'spirit',   name: '靈獸翠衫',   icon: '🐾' },
+    { id: 'ghost',    name: '鬼靈玄裳',   icon: '☠️' },
+    { id: 'rogue',    name: '散修旅袍',   icon: '☯️' },
+  ];
+  const _inkOutfitSet = new Set(INK_OUTFIT_STYLES.map(x => x.id));
+
+  const _inkBankRaw = (typeof window !== 'undefined' && window.INK_SPRITES && window.INK_SPRITES.s) ? window.INK_SPRITES.s : null;
+  const _inkImgs = Object.create(null);
+  const _inkTintCache = new Map();
+  const _inkFxCache = new Map();
+  const _inkFloorCache = new Map();
+  const _inkReadyWaiters = [];
+  let _inkLoadedCnt = 0, _inkTotalCnt = 0;
+
+  if (_inkBankRaw) {
+    const keys = Object.keys(_inkBankRaw);
+    _inkTotalCnt = keys.length;
+    for (const k of keys) {
+      const rec = _inkBankRaw[k];
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => {
+        _inkLoadedCnt++;
+        if (_inkLoadedCnt === _inkTotalCnt || _inkLoadedCnt === 16) {
+          while (_inkReadyWaiters.length) {
+            try { (_inkReadyWaiters.shift())(); } catch (_) {}
+          }
+          try { if (typeof renderHudAvatar === 'function') renderHudAvatar(); } catch (_) {}
+        }
+      };
+      im.src = rec.u;
+      _inkImgs[k] = { im, w: rec.w, h: rec.h, x: rec.x != null ? rec.x : 0.5, y: rec.y != null ? rec.y : 0.98, f: !!rec.f };
+    }
+  }
+  function hasInkSprite(key) {
+    const e = _inkImgs[key];
+    return !!(e && e.im.complete && e.im.naturalWidth > 0);
+  }
+  function getInkSprite(key) {
+    const e = _inkImgs[key];
+    return (e && e.im.complete && e.im.naturalWidth > 0) ? e : null;
+  }
+  function onInkSpriteLoad(key, fn) {
+    const e = _inkImgs[key];
+    if (!e || !fn) return;
+    if (e.im.complete && e.im.naturalWidth > 0) { fn(); return; }
+    e.im.addEventListener('load', fn, { once: true });
+  }
+  function resolveHeroSpriteKey(ch) {
+    const isF = !!(ch && ch.gender === 'female');
+    const g = isF ? 'f' : 'm';
+    const app = ch && ch.appearance;
+    const sty = (app && app.outfitStyle && app.outfitStyle !== 'auto' && _inkOutfitSet.has(app.outfitStyle))
+      ? app.outfitStyle
+      : ((ch && ch.sectId && _inkOutfitSet.has(ch.sectId)) ? ch.sectId : 'mortal');
+    return `hero_${sty}_${g}`;
+  }
+
+  function _rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) * 0.5;
+    if (mx === mn) return [0, 0, l];
+    const d = mx - mn, s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+    let h = mx === r ? ((g - b) / d + (g < b ? 6 : 0)) : mx === g ? ((b - r) / d + 2) : ((r - g) / d + 4);
+    return [h * 60, s, l];
+  }
+  function _hslToRgb(h, s, l) {
+    h = ((h % 360) + 360) % 360;
+    const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c * 0.5;
+    let r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; }
+    else if (h < 180) { g = c; b = x; } else if (h < 240) { g = x; b = c; }
+    else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+    return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+  }
+  // Skin-safe selective Gongbi robe dye (preserves peach skin, charcoal hair, and ink outlines!)
+  const INK_DYE_MAP = {
+    crimson:   { h: 352, sMin: 0.34, sMax: 0.68, sMul: 1.28, lMul: 0.90, ivory: false },
+    jade:      { h: 170, sMin: 0.24, sMax: 0.54, sMul: 1.15, lMul: 0.97, ivory: false },
+    violet:    { h: 274, sMin: 0.26, sMax: 0.58, sMul: 1.18, lMul: 0.93, ivory: false },
+    sakura:    { h: 338, sMin: 0.22, sMax: 0.48, sMul: 1.12, lMul: 1.07, ivory: true  },
+    moonwhite: { h: 212, sMin: 0.04, sMax: 0.16, sMul: 0.22, lMul: 1.14, ivory: false },
+    inkblack:  { h: 218, sMin: 0.05, sMax: 0.22, sMul: 0.30, lMul: 0.56, ivory: true  },
+  };
+  function getInkDyedSource(key, toneId) {
+    const sp = getInkSprite(key);
+    if (!sp) return null;
+    if (!toneId || toneId === 'default' || !INK_DYE_MAP[toneId]) return sp.im;
+    const ck = `${key}|${toneId}`;
+    let cv = _inkTintCache.get(ck);
+    if (cv) return cv;
+    try {
+      const cfg = INK_DYE_MAP[toneId];
+      cv = document.createElement('canvas'); cv.width = sp.w; cv.height = sp.h;
+      const oc = cv.getContext('2d', { willReadFrequently: true });
+      oc.drawImage(sp.im, 0, 0, sp.w, sp.h);
+      const id = oc.getImageData(0, 0, sp.w, sp.h);
+      const d = id.data;
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] < 24) continue;
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const [h, s, l] = _rgbToHsl(r, g, b);
+        if (l < 0.20) continue; // preserve dark ink outlines & black hair
+        // Protect warm peach/tan skin (works for both fair female & slightly tanner male heroes)
+        const px = (i >> 2) % sp.w, py = ((i >> 2) / sp.w) | 0;
+        const inFaceZone = (py > sp.h * 0.04 && py < sp.h * 0.23 && Math.abs(px - sp.w * 0.50) < sp.h * 0.095);
+        const isSkin = (h >= 12 && h <= 46 && s >= 0.08 && s <= 0.72 && l >= 0.36 && l <= 0.94 && r >= g - 2 && r > b + 8)
+                    || (inFaceZone && l >= 0.28 && ((h >= 0 && h <= 48) || h >= 340) && r > b);
+        if (isSkin) continue;
+        let w = 0;
+        if (s >= 0.12 && l <= 0.86) {
+          w = Math.min(1, (s - 0.10) / 0.12);
+        } else if (cfg.ivory && s >= 0.04 && l >= 0.56 && l <= 0.88) {
+          // Subtle soft tint on cream/ivory lower robes for inkblack & sakura
+          w = toneId === 'inkblack' ? 0.52 : 0.30;
+        }
+        if (w > 0.01) {
+          const ns = Math.max(cfg.sMin, Math.min(cfg.sMax, s * cfg.sMul));
+          const nl = Math.max(0.18, Math.min(0.92, l * cfg.lMul));
+          const [nr, ng, nb] = _hslToRgb(cfg.h, ns, nl);
+          d[i]     = Math.round(r + (nr - r) * w);
+          d[i + 1] = Math.round(g + (ng - g) * w);
+          d[i + 2] = Math.round(b + (nb - b) * w);
+        }
+      }
+      oc.putImageData(id, 0, 0);
+      if (_inkTintCache.size > 64) _inkTintCache.delete(_inkTintCache.keys().next().value);
+      _inkTintCache.set(ck, cv);
+      return cv;
+    } catch (_) {
+      return sp.im;
+    }
+  }
+  function getInkFxSource(key, fx) {
+    const sp = getInkSprite(key);
+    if (!sp) return null;
+    if (!fx) return sp.im;
+    const ck = `${key}|${fx}`;
+    let cv = _inkFxCache.get(ck);
+    if (cv) return cv;
+    cv = document.createElement('canvas'); cv.width = sp.w; cv.height = sp.h;
+    const oc = cv.getContext('2d');
+    oc.drawImage(sp.im, 0, 0, sp.w, sp.h);
+    oc.globalCompositeOperation = 'source-atop';
+    oc.fillStyle = fx === 'hit' ? 'rgba(255,255,255,0.78)' : 'rgba(125,211,252,0.58)';
+    oc.fillRect(0, 0, sp.w, sp.h);
+    if (_inkFxCache.size > 96) _inkFxCache.delete(_inkFxCache.keys().next().value);
+    _inkFxCache.set(ck, cv);
+    return cv;
+  }
+  function drawInkSpriteSway(ctx, src, sp, dx, dy, dw, dh, time, amp, phase) {
+    if (!amp || lowPowerMode) {
+      ctx.drawImage(src, dx, dy, dw, dh);
+      return;
+    }
+    const split = 0.46, sw = sp.w, sh = sp.h;
+    const syTop = Math.round(sh * split), dyTop = dh * split;
+    ctx.drawImage(src, 0, 0, sw, syTop, dx, dy, dw, dyTop + 0.5);
+    const slices = 12;
+    const sRem = sh - syTop, dRem = dh - dyTop;
+    for (let i = 0; i < slices; i++) {
+      const f0 = i / slices, f1 = (i + 1) / slices;
+      const off = Math.sin(time * 3.1 + phase - f0 * 3.4) * amp * f0 * f0;
+      ctx.drawImage(src, 0, syTop + f0 * sRem, sw, (f1 - f0) * sRem + 0.6, dx + off, dy + dyTop + f0 * dRem, dw, (f1 - f0) * dRem + 0.6);
+    }
+  }
+
+  const INK_NEMESIS_MAP = {
+    blood_master: 'boss_s07',
+    ghost_cultivator: 'mob_ghost_sect_disciple',
+    hehuan: 'mob_he_huan_assassin',
+    feng_yue: 'boss_s06',
+    tianque: 'mob_tianque_disciple',
+    mulan: 'mob_mulan_shaman',
+    jiyin_master: 'boss_s13',
+    corpse_puppet: 'mob_mo_iron_puppet',
+    wentianren: 'boss_s18',
+    assassin: 'mob_jingjiao_assassin',
+  };
+  const INK_BOSS_STYLE_MAP = {
+    bandit_lord: 'boss_s01', elder_mo: 'boss_s02', ink_dragon: 'boss_s03',
+    wolf_king: 'boss_s04', spider_king: 'boss_s05', feng_yue: 'boss_s06',
+    blood_master: 'boss_s07', storm_serpent: 'boss_s09', beetle_king: 'boss_s10',
+    jiyin_master: 'boss_s11', spider_queen: 'boss_s12', flame_demon: 'boss_s16',
+    yaksha: 'boss_s17', wentianren: 'boss_s18', primordial: 'boss_s20',
+  };
+  function resolveEnemySpriteKey(m) {
+    if (m.isEventObj) return `evt_${m.eventRole || m.kind}`;
+    if (m.isNemesis) return INK_NEMESIS_MAP[m.bossStyle] || 'mob_jingjiao_assassin';
+    if (m.isBoss) {
+      if (typeof state !== 'undefined' && state && state.stage && state.stage.isTrial) {
+        const tid = state.stage.trialId;
+        if (tid === 'trial_zj_1') return 'boss_s03';
+        if (tid === 'trial_zj_2') return 'mob_wind_roc';
+        if (tid === 'trial_zj_3') return 'boss_s07';
+        if (tid === 'trial_jd_1') return 'boss_s16';
+        if (tid === 'trial_jd_2') return 'boss_s14';
+        if (tid === 'trial_yy_1') return 'boss_s20';
+        if (m.bossStyle && INK_BOSS_STYLE_MAP[m.bossStyle]) return INK_BOSS_STYLE_MAP[m.bossStyle];
+      }
+      if (m.coreId && m.coreId.startsWith('boss_')) {
+        const n = parseInt(m.coreId.slice(5), 10);
+        if (n >= 1 && n <= 20) return `boss_s${String(n).padStart(2, '0')}`;
+      }
+      if (m.bossStyle && INK_BOSS_STYLE_MAP[m.bossStyle]) return INK_BOSS_STYLE_MAP[m.bossStyle];
+      return 'boss_s01';
+    }
+    return `mob_${m.kind}`;
+  }
+
+  // Per-mount target display width, anchor y offset (at scale=1), and extra rider lift
+  const INK_MOUNT_CFG = {
+    wind_boat:         { w: 78, footY: 22, riderY: -3 },
+    spirit_fox:        { w: 76, footY: 22, riderY: -10 },
+    flame_lion:        { w: 78, footY: 22, riderY: -11 },
+    ancient_dragon:    { w: 90, footY: 23, riderY: -10 },
+    giant_sword:       { w: 86, footY: 22, riderY: -1 },
+    golden_roc:        { w: 86, footY: 24, riderY: -12 },
+    celestial_phoenix: { w: 86, footY: 24, riderY: -14 },
+    golden_lotus:      { w: 70, footY: 22, riderY: -4 },
+    bone_dragon:       { w: 88, footY: 23, riderY: -10 },
+  };
+
+  // 20 biomes + town -> 9 cached 512x512 seamless Gongbi floor patterns (zero per-frame filter cost!)
+  const INK_BIOME_FLOORS = {
+    town:                   { k: 'floor_stone_teal',       flt: 'brightness(0.92) saturate(0.94)', tint: 'rgba(18,34,38,0.18)', sc: 0.64 },
+    bamboo_valley:          { k: 'floor_bamboo_earth',     flt: 'brightness(0.92) saturate(0.95)', tint: 'rgba(14,28,20,0.14)', sc: 0.68 },
+    mo_manor_night:         { k: 'floor_bamboo_earth',     flt: 'brightness(0.62) saturate(0.75) hue-rotate(48deg)', tint: 'rgba(10,18,32,0.34)', sc: 0.68 },
+    tainan_market_trail:    { k: 'floor_stone_teal',       flt: 'brightness(0.90) saturate(0.82) sepia(0.28)', tint: 'rgba(42,34,20,0.18)', sc: 0.66 },
+    maple_herb_garden:      { k: 'floor_maple_courtyard',  flt: 'brightness(0.90) saturate(1.02)', tint: 'rgba(38,20,10,0.14)', sc: 0.66 },
+    scarlet_marsh:          { k: 'floor_scarlet_marsh',    flt: 'brightness(0.90) saturate(0.96)', tint: 'rgba(36,16,18,0.18)', sc: 0.66 },
+    scarlet_ruins:          { k: 'floor_scarlet_marsh',    flt: 'brightness(0.76) saturate(0.85)', tint: 'rgba(26,12,18,0.28)', sc: 0.66 },
+    blood_altar_palace:     { k: 'floor_scarlet_marsh',    flt: 'brightness(0.68) saturate(1.10) hue-rotate(-14deg)', tint: 'rgba(48,10,16,0.32)', sc: 0.66 },
+    sect_war_ruins:         { k: 'floor_maple_courtyard',  flt: 'brightness(0.70) saturate(0.68)', tint: 'rgba(28,18,16,0.28)', sc: 0.66 },
+    star_sea_coast:         { k: 'floor_star_sea',         flt: 'brightness(0.92) saturate(0.98)', tint: 'rgba(10,30,42,0.16)', sc: 0.68 },
+    outer_sea_atoll:        { k: 'floor_star_sea',         flt: 'brightness(0.72) saturate(0.92) hue-rotate(16deg)', tint: 'rgba(8,20,38,0.30)', sc: 0.68 },
+    jiyin_ghost_cavern:     { k: 'floor_ice_cavern',       flt: 'brightness(0.68) saturate(0.88) hue-rotate(38deg)', tint: 'rgba(18,10,34,0.34)', sc: 0.66 },
+    ice_fire_corridor:      { k: 'floor_ice_cavern',       flt: 'brightness(0.84) saturate(1.00)', tint: 'rgba(14,24,42,0.22)', sc: 0.66 },
+    xutian_inner_hall:      { k: 'floor_stone_teal',       flt: 'brightness(0.78) saturate(0.90) hue-rotate(-12deg)', tint: 'rgba(16,28,36,0.28)', sc: 0.66 },
+    steppe_ancient_array:   { k: 'floor_steppe_array',     flt: 'brightness(0.90) saturate(0.94)', tint: 'rgba(34,28,16,0.16)', sc: 0.68 },
+    devilfall_canyon:       { k: 'floor_demon_basalt',     flt: 'brightness(0.82) saturate(0.95)', tint: 'rgba(20,12,26,0.26)', sc: 0.68 },
+    devilfall_rift:         { k: 'floor_demon_basalt',     flt: 'brightness(0.74) saturate(1.05) hue-rotate(-18deg)', tint: 'rgba(34,12,18,0.30)', sc: 0.68 },
+    kunwu_seal_hall:        { k: 'floor_celestial_palace', flt: 'brightness(0.86) saturate(0.85) hue-rotate(140deg)', tint: 'rgba(14,28,32,0.24)', sc: 0.66 },
+    demon_gold_peaks:       { k: 'floor_celestial_palace', flt: 'brightness(0.78) saturate(0.95) hue-rotate(-20deg)', tint: 'rgba(34,12,22,0.28)', sc: 0.66 },
+    ancient_demon_realm:    { k: 'floor_demon_basalt',     flt: 'brightness(0.64) saturate(1.08) hue-rotate(-26deg)', tint: 'rgba(40,8,14,0.36)', sc: 0.68 },
+    celestial_blood_domain: { k: 'floor_celestial_palace', flt: 'brightness(0.76) saturate(1.05)', tint: 'rgba(32,10,20,0.30)', sc: 0.66 },
+  };
+  function getInkFloorPattern(ctx, biome) {
+    const cfg = INK_BIOME_FLOORS[biome] || INK_BIOME_FLOORS.bamboo_valley;
+    let sp = getInkSprite(cfg.k);
+    if (!sp) sp = getInkSprite('floor_stone_teal');
+    if (!sp) return null;
+    const ck = `${biome}|${cfg.k}`;
+    let entry = _inkFloorCache.get(ck);
+    if (!entry) {
+      const S = 512, c = document.createElement('canvas'); c.width = S; c.height = S;
+      const oc = c.getContext('2d');
+      try { if (cfg.flt) oc.filter = cfg.flt; } catch (_) {}
+      oc.drawImage(sp.im, 0, 0, S, S);
+      oc.filter = 'none';
+      if (cfg.tint) { oc.fillStyle = cfg.tint; oc.fillRect(0, 0, S, S); }
+      entry = { cv: c, sc: cfg.sc || 0.66 };
+      _inkFloorCache.set(ck, entry);
+    }
+    return { pat: ctx.createPattern(entry.cv, 'repeat'), sc: entry.sc };
+  }
+
   const RO_INK = '#1b131d';
   const _roShadeCache = {};
   function roShade(hex, amt) {
@@ -9561,6 +9843,20 @@
   }
 
   function drawMountBack(ctx, m, walkPhase, time, isHit) {
+    const _msp = m ? getInkSprite('mount_' + m.id) : null;
+    if (_msp) {
+      const cfg = INK_MOUNT_CFG[m.id] || { w: 80, footY: 22, riderY: -6 };
+      const dw = cfg.w, dh = dw * (_msp.h / _msp.w);
+      const src = isHit ? getInkFxSource('mount_' + m.id, 'hit') : _msp.im;
+      const tilt = m.kind === 'beast' ? Math.sin(walkPhase * 0.9) * 0.045 : Math.sin(time * 2.6) * 0.025;
+      ctx.save();
+      ctx.translate(0, cfg.footY);
+      ctx.rotate(tilt);
+      if (_msp.f) ctx.scale(-1, 1);
+      ctx.drawImage(src, -dw * _msp.x, -dh * _msp.y, dw, dh);
+      ctx.restore();
+      return;
+    }
     const INK = RO_INK;
     const id = m.id;
     const fl = (c) => (isHit ? '#ffffff' : c);
@@ -9860,6 +10156,7 @@
   }
 
   function drawMountFront(ctx, m, walkPhase, time, isHit) {
+    if (m && hasInkSprite('mount_' + m.id)) return;
     const INK = RO_INK;
     const id = m.id;
     const fl = (c) => (isHit ? '#ffffff' : c);
@@ -10121,6 +10418,26 @@
                : id === 'wing_mecha'     ? Math.sin(time * 2.4)  * 0.06
                : id === 'wing_peacock'   ? Math.sin(time * 2.2)  * 0.06
                : Math.sin(time * 4.2) * 0.15;
+
+    const _wsp = getInkSprite(id);
+    if (_wsp) {
+      const src = isHit ? getInkFxSource(id, 'hit') : _wsp.im;
+      const tw = id === 'wing_bow' ? 62 : id === 'wing_fly' ? 58 : id === 'wing_dragonfly' ? 76 : 74;
+      const th = tw * (_wsp.h / _wsp.w);
+      const hw = _wsp.w * 0.5, dhw = tw * 0.5;
+      const flapAng = id === 'wing_bow' ? flap * 0.28 : flap * 0.58;
+      // Left half & right half flap independently around center spine for lively motion!
+      ctx.save(); ctx.translate(0, -5.5);
+      ctx.save(); ctx.rotate(-flapAng);
+      ctx.drawImage(src, 0, 0, hw, _wsp.h, -dhw, -th * 0.52, dhw + 0.5, th);
+      ctx.restore();
+      ctx.save(); ctx.rotate(flapAng);
+      ctx.drawImage(src, hw, 0, hw, _wsp.h, -0.5, -th * 0.52, dhw + 0.5, th);
+      ctx.restore();
+      ctx.restore();
+      if (!isHit && (tier === 'gold' || tier === 'silver')) drawWingTierFx(ctx, tier, time, 'front');
+      return;
+    }
 
     for (const sd of [-1, 1]) {
       ctx.save();
@@ -10623,6 +10940,14 @@
     const w = 44, h = 44;
     const c2 = ensureHiDpiCanvas(cv, w, h);
     c2.clearRect(0, 0, w, h);
+    const wsp = getInkSprite(wingId);
+    if (wsp) {
+      const sc = Math.min((w - 4) / wsp.w, (h - 4) / wsp.h);
+      const dw = wsp.w * sc, dh = wsp.h * sc;
+      c2.drawImage(wsp.im, (w - dw) * 0.5, (h - dh) * 0.5, dw, dh);
+      return;
+    }
+    onInkSpriteLoad(wingId, () => drawMiniWingIcon(cv, wingId));
     c2.save();
     c2.translate(w * 0.5, h * 0.56);
     const sc = wingId === 'wing_fly' ? 0.68 : 0.54;
@@ -10655,6 +10980,23 @@
   }
 
   function drawCultivator(ctx, x, y, ch, dir, walkPhase, time, opts = {}) {
+    const _hKey = resolveHeroSpriteKey(ch);
+    const _hSp = getInkSprite(_hKey);
+    if (opts.isAvatar && _hSp) {
+      const app = normalizeAppearance(ch && ch.appearance, (ch && ch.gender === 'female') ? 'female' : 'male');
+      const src = getInkDyedSource(_hKey, app.outfitTone) || _hSp.im;
+      const sz = opts.avatarSize || 48;
+      // Crop upper-body/portrait centered around head X for crisp RPG HUD bust!
+      const cropH = _hSp.h * 0.44;
+      const cropW = Math.min(_hSp.w, cropH);
+      const sx = Math.max(0, Math.min(_hSp.w - cropW, _hSp.w * _hSp.x - cropW * 0.5));
+      const sy = _hKey === 'hero_sword_f' ? _hSp.h * 0.04 : _hSp.h * 0.01;
+      ctx.save();
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(src, sx, sy, cropW, cropH, 0, 0, sz, sz);
+      ctx.restore();
+      return;
+    }
     const scale = opts.scale || 1, isHit = opts.hitFlash > 0;
     const sect = ch.sectId ? SECTS[ch.sectId] : null;
     const tier = ch.realmTier || 0;
@@ -10715,8 +11057,9 @@
           ? (Math.sin(time * 3.0) * 2.1 - 3.0)
           : (-Math.abs(Math.sin(walkPhase * 0.9)) * 2.4 + Math.sin(time * 2.8) * 0.4))
       : 0;
+    const _inkMCfg = (mountObj && hasInkSprite('mount_' + mountObj.id)) ? INK_MOUNT_CFG[mountObj.id] : null;
     const levY = mountObj
-      ? (mountObj.seatY + mountBob)
+      ? ((_inkMCfg ? _inkMCfg.riderY : mountObj.seatY) + mountBob)
       : (opts.noLev ? 0 : (tier >= 4 ? (-8.0 + Math.sin(time * 2.4) * 1.8) : tier === 3 ? (-6.0 + Math.sin(time * 2.8) * 1.6) : tier === 2 ? (-4.2 + Math.sin(time * 3.2) * 1.4) : 0));
     const bob = mountObj
       ? levY
@@ -10741,8 +11084,10 @@
       g.addColorStop(0, 'rgba(45,212,191,0.38)'); g.addColorStop(0.6, 'rgba(16,185,129,0.14)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rad * 1.35, 0, Math.PI * 2); ctx.fill();
       ctx.rotate(time * 0.65);
-      ctx.strokeStyle = 'rgba(94,234,212,0.72)'; ctx.lineWidth = 1.25; ctx.setLineDash([6, 4]);
-      ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(94,234,212,0.68)'; ctx.lineWidth = 1.35;
+      ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(153,246,228,0.34)'; ctx.lineWidth = 0.85;
+      ctx.beginPath(); ctx.arc(0, 0, rad * 0.82, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     } else if (tier === 2) {
       ctx.save(); ctx.translate(0, 16.5); ctx.scale(1, 0.42);
@@ -10788,8 +11133,8 @@
       }
       ctx.restore();
       ctx.save(); ctx.rotate(-time * 1.35);
-      ctx.strokeStyle = '#f97316'; ctx.lineWidth = 1.15; ctx.setLineDash([5, 4]);
-      ctx.beginPath(); ctx.arc(0, 0, rad * 0.62, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(249,115,22,0.72)'; ctx.lineWidth = 1.15;
+      ctx.beginPath(); ctx.arc(0, 0, rad * 0.62, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
       ctx.restore();
     } else if (tier >= 4) {
@@ -10844,14 +11189,32 @@
     // Layer 2 (Middle): Cultivator Rider shifted onto Saddle / Deck / Lotus / Sword!
     ctx.save(); ctx.scale(dir < 0 ? -1 : 1, 1); ctx.translate(0, bob);
 
-    // Season Cosmetic Layer: Wings (behind sect back gear & hair)
+    // Season Cosmetic Layer: Wings (behind hero / sect back gear)
     if (cos && cos.wings) {
       const wTier = opts.wingTier !== undefined
         ? opts.wingTier
         : (typeof getOwnedCosmeticTier === 'function' ? getOwnedCosmeticTier(cos.wings) : null);
+      ctx.save();
+      if (_hSp) ctx.translate(0, -16);
       drawCosmeticWings(ctx, cos.wings, time, isHit, wTier);
+      ctx.restore();
     }
 
+    if (_hSp) {
+      const drawH = _hKey === 'hero_sword_f' ? 62 : 60;
+      const drawW = drawH * (_hSp.w / _hSp.h);
+      const src = isHit ? getInkFxSource(_hKey, 'hit') : (getInkDyedSource(_hKey, app.outfitTone) || _hSp.im);
+      const breath = 1 + Math.sin(time * 2.5) * 0.012;
+      const lean = Math.sin(walkPhase) * (mountObj ? 0.012 : 0.028);
+      const swayAmp = (mountObj || Math.abs(Math.sin(walkPhase)) > 0.12) ? 2.5 : 1.3;
+      ctx.save();
+      ctx.translate(0, 17);
+      ctx.rotate(lean);
+      ctx.scale(1 / breath, breath);
+      if (_hSp.f) ctx.scale(-1, 1);
+      drawInkSpriteSway(ctx, src, _hSp, -drawW * _hSp.x, -drawH * _hSp.y, drawW, drawH, time, swayAmp, 0.3);
+      ctx.restore();
+    } else {
     // ---- Sect Back Artifacts / Capes (Bold RO Ink Outlined!) ----
     if (sect && sect.id === 'sword') {
       for (let k = -1; k <= 1; k++) {
@@ -11815,6 +12178,8 @@
       }
     }
 
+    }
+
     ctx.restore();
 
     // Layer 3 (Front): RO 2.5D Mount Front Wing / Hull Gunwale / Front Lotus Petals / Stirrup!
@@ -11853,8 +12218,9 @@
       // 【結丹期】：丹田「無瑕金丹虛影」＋三朵環繞赤金丹火（三昧真火，腰腹軌道絕不遮臉）！
       ctx.save(); ctx.translate(0, 1 + levY);
       const coreP = 0.78 + Math.sin(time * 5.2) * 0.22;
-      const cg = ctx.createRadialGradient(0, -2, 0.5, 0, -2, 7.2 * coreP);
-      cg.addColorStop(0, '#ffffff'); cg.addColorStop(0.38, '#fde047'); cg.addColorStop(0.7, 'rgba(245,158,11,0.55)'); cg.addColorStop(1, 'rgba(245,158,11,0)');
+      const _cA = _hSp ? 0.34 : 1.0;
+      const cg = ctx.createRadialGradient(0, _hSp ? -8 : -2, 0.5, 0, _hSp ? -8 : -2, (_hSp ? 5.6 : 7.2) * coreP);
+      cg.addColorStop(0, `rgba(255,255,255,${_cA})`); cg.addColorStop(0.38, `rgba(253,224,71,${_cA * 0.9})`); cg.addColorStop(0.7, `rgba(245,158,11,${_cA * 0.55})`); cg.addColorStop(1, 'rgba(245,158,11,0)');
       ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, -2, 7.2 * coreP, 0, Math.PI * 2); ctx.fill();
       for (let k = 0; k < 3; k++) {
         const a = time * 3.1 + (k * Math.PI * 2) / 3;
@@ -12204,7 +12570,9 @@
     const r = m.r, bounce = Math.abs(Math.sin(time * 6.0 + (m.seed || 0))) * 2.0;
     const hit = m.hitFlash > 0, frozen = m.freezeTimer > 0;
     // Mobile / High-Density Offscreen Sprite Cache for Normal Mobs (preserves exact RO 2.5D art while cutting GPU/CPU by ~90%!)
-    if (!m._noCache && !m.isBoss && !m.isMiniBoss && !m.isNemesis && !m.isEventObj && (lowPowerMode || (typeof state !== 'undefined' && state && state.enemies && state.enemies.length > 40))) {
+    const _eKey = resolveEnemySpriteKey(m);
+    const _eSp = getInkSprite(_eKey);
+    if (!_eSp && !m._noCache && !m.isBoss && !m.isMiniBoss && !m.isNemesis && !m.isEventObj && (lowPowerMode || (typeof state !== 'undefined' && state && state.enemies && state.enemies.length > 40))) {
       const fTag = hit ? 'h' : frozen ? 'f' : (Math.floor(time * 5 + (m.seed || 0)) & 1 ? 'a' : 'b');
       const rKey = Math.round(r);
       const sprScale = Math.min(2, Math.max(1.5, Math.ceil((typeof dpr === 'number' ? dpr : 1) * 2) / 2));
@@ -12284,9 +12652,35 @@
       ctx.restore();
     }
 
+    let _inkTopY = null;
     ctx.save(); ctx.scale(m.vx < -2 ? -1 : 1, 1); ctx.translate(0, -bounce * 0.45);
 
-    if (isHuman) {
+    if (_eSp) {
+      let dw, dh;
+      if (_eSp.w > _eSp.h * 1.16) {
+        dw = r * (m.isBoss ? 3.55 : m.isMiniBoss ? 3.45 : 3.30);
+        dh = dw * (_eSp.h / _eSp.w);
+      } else {
+        dh = r * (m.isHuman ? (m.isBoss ? 3.25 : 3.15) : (m.isBoss ? 3.10 : 2.95));
+        dw = dh * (_eSp.w / _eSp.h);
+      }
+      const footY = r * 0.86;
+      const eSrc = hit ? getInkFxSource(_eKey, 'hit') : frozen ? getInkFxSource(_eKey, 'frozen') : _eSp.im;
+      const br = 1 + Math.sin(time * 4.2 + (m.seed || 0)) * (m.isBoss ? 0.018 : 0.014);
+      const tilt = frozen ? 0 : Math.sin(time * 5.8 + (m.seed || 0)) * 0.035;
+      ctx.save();
+      ctx.translate(0, footY);
+      ctx.rotate(tilt);
+      ctx.scale(1 / br, br);
+      if (_eSp.f) ctx.scale(-1, 1);
+      if ((m.isBoss || m.isNemesis) && !frozen && !hit) {
+        drawInkSpriteSway(ctx, eSrc, _eSp, -dw * _eSp.x, -dh * _eSp.y, dw, dh, time, 2.0, m.seed || 0);
+      } else {
+        ctx.drawImage(eSrc, -dw * _eSp.x, -dh * _eSp.y, dw, dh);
+      }
+      ctx.restore();
+      _inkTopY = footY - dh * _eSp.y - 4;
+    } else if (isHuman) {
       drawChibiHumanEnemy(ctx, m, time, fill, hit, frozen);
     } else if (shape === 'wolf') {
       // RO 沙漠之狼風格「神手谷灰狼／魔道白骨妖犬」 (Plush cel-shaded lupine predator with billowing fur mane, agile paws & fierce anime eye!)
@@ -13287,19 +13681,22 @@
     }
     ctx.restore();
 
+    const _bossLblY = _inkTopY !== null ? Math.min(-r * 2.02, _inkTopY - 6) : -r * 2.02;
+    const _nemLblY = _inkTopY !== null ? Math.min(-r * 1.94, _inkTopY - 6) : -r * 1.94;
+    const _miniLblY = _inkTopY !== null ? Math.min(-r * 1.86, _inkTopY - 6) : -r * 1.86;
     if (m.isBoss) {
       const badge = isHuman ? '⚔️' : '👹';
       if (m.affixes && m.affixes.length) {
         const afTxt = m.affixes.map(id => MOJIE_AFFIX_MAP[id] ? `${MOJIE_AFFIX_MAP[id].icon}${MOJIE_AFFIX_MAP[id].name}` : id).join(' · ');
         ctx.font = `900 10.5px ${CALLIG_FONT}`; ctx.textAlign = 'center';
         ctx.strokeStyle = RO_INK; ctx.lineWidth = 3.0; ctx.lineJoin = 'round';
-        ctx.strokeText(`[${afTxt}]`, 0, -r * 2.02 - 17);
-        ctx.fillStyle = '#fda4af'; ctx.fillText(`[${afTxt}]`, 0, -r * 2.02 - 17);
+        ctx.strokeText(`[${afTxt}]`, 0, _bossLblY - 17);
+        ctx.fillStyle = '#fda4af'; ctx.fillText(`[${afTxt}]`, 0, _bossLblY - 17);
       }
       ctx.font = `900 13.5px ${BRUSH_FONT}`; ctx.textAlign = 'center';
       ctx.strokeStyle = RO_INK; ctx.lineWidth = 3.6; ctx.lineJoin = 'round';
-      ctx.strokeText(`${badge} ${m.name}`, 0, -r * 2.02);
-      ctx.fillStyle = '#fde047'; ctx.fillText(`${badge} ${m.name}`, 0, -r * 2.02);
+      ctx.strokeText(`${badge} ${m.name}`, 0, _bossLblY);
+      ctx.fillStyle = '#fde047'; ctx.fillText(`${badge} ${m.name}`, 0, _bossLblY);
     } else if (m.isNemesis) {
       ctx.save(); ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.0; ctx.globalAlpha = 0.52 + Math.sin(time * 9) * 0.28;
       ctx.beginPath(); ctx.ellipse(0, r * 0.65, r * 1.15, r * 0.45, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
@@ -13307,13 +13704,13 @@
         const afTxt = m.affixes.map(id => MOJIE_AFFIX_MAP[id] ? `${MOJIE_AFFIX_MAP[id].icon}${MOJIE_AFFIX_MAP[id].name}` : id).join(' · ');
         ctx.font = `900 10px ${CALLIG_FONT}`; ctx.textAlign = 'center';
         ctx.strokeStyle = RO_INK; ctx.lineWidth = 2.8; ctx.lineJoin = 'round';
-        ctx.strokeText(`[${afTxt}]`, 0, -r * 1.94 - 15);
-        ctx.fillStyle = '#fda4af'; ctx.fillText(`[${afTxt}]`, 0, -r * 1.94 - 15);
+        ctx.strokeText(`[${afTxt}]`, 0, _nemLblY - 15);
+        ctx.fillStyle = '#fda4af'; ctx.fillText(`[${afTxt}]`, 0, _nemLblY - 15);
       }
       ctx.font = `900 12px ${BRUSH_FONT}`; ctx.textAlign = 'center';
       ctx.strokeStyle = RO_INK; ctx.lineWidth = 3.2; ctx.lineJoin = 'round';
-      ctx.strokeText(`🩸 ${m.name}`, 0, -r * 1.94);
-      ctx.fillStyle = '#fca5a5'; ctx.fillText(`🩸 ${m.name}`, 0, -r * 1.94);
+      ctx.strokeText(`🩸 ${m.name}`, 0, _nemLblY);
+      ctx.fillStyle = '#fca5a5'; ctx.fillText(`🩸 ${m.name}`, 0, _nemLblY);
       const bw = Math.max(56, r * 2.15), bh = 6, pct = Math.max(0, Math.min(1, m.hp / m.maxHp));
       ctx.fillStyle = '#120810'; ctx.fillRect(-bw / 2 - 1, r * 0.95 - 1, bw + 2, bh + 2);
       ctx.fillStyle = '#3b0a15'; ctx.fillRect(-bw / 2, r * 0.95, bw, bh);
@@ -13324,13 +13721,13 @@
         const afTxt = m.affixes.map(id => MOJIE_AFFIX_MAP[id] ? `${MOJIE_AFFIX_MAP[id].icon}${MOJIE_AFFIX_MAP[id].name}` : id).join(' · ');
         ctx.font = `900 9.5px ${CALLIG_FONT}`; ctx.textAlign = 'center';
         ctx.strokeStyle = RO_INK; ctx.lineWidth = 2.6; ctx.lineJoin = 'round';
-        ctx.strokeText(`[${afTxt}]`, 0, -r * 1.86 - 14);
-        ctx.fillStyle = '#fde047'; ctx.fillText(`[${afTxt}]`, 0, -r * 1.86 - 14);
+        ctx.strokeText(`[${afTxt}]`, 0, _miniLblY - 14);
+        ctx.fillStyle = '#fde047'; ctx.fillText(`[${afTxt}]`, 0, _miniLblY - 14);
       }
       ctx.font = `900 11.5px ${CALLIG_FONT}`; ctx.textAlign = 'center';
       ctx.strokeStyle = RO_INK; ctx.lineWidth = 3.0; ctx.lineJoin = 'round';
-      ctx.strokeText(`⚜️ ${m.name}`, 0, -r * 1.86);
-      ctx.fillStyle = '#f0abfc'; ctx.fillText(`⚜️ ${m.name}`, 0, -r * 1.86);
+      ctx.strokeText(`⚜️ ${m.name}`, 0, _miniLblY);
+      ctx.fillStyle = '#f0abfc'; ctx.fillText(`⚜️ ${m.name}`, 0, _miniLblY);
       const bw = Math.max(46, r * 1.95), bh = 5.5, pct = Math.max(0, Math.min(1, m.hp / m.maxHp));
       ctx.fillStyle = '#140b1f'; ctx.fillRect(-bw / 2 - 1, r * 0.95 - 1, bw + 2, bh + 2);
       ctx.fillStyle = '#2e104d'; ctx.fillRect(-bw / 2, r * 0.95, bw, bh);
@@ -13365,20 +13762,34 @@
       ctx.save(); ctx.translate(0, 11.2); ctx.scale(1, 0.42); ctx.rotate(time * (pet.tier >= 4 ? 2.4 : 1.3));
       ctx.strokeStyle = pet.tier >= 9 ? `hsl(${(time * 120) % 360}, 95%, 72%)` : tDef.color;
       ctx.lineWidth = pet.tier >= 5 ? 2.2 : (pet.tier >= 4 ? 1.8 : 1.2);
-      ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.arc(0, 0, (12 + Math.min(pet.tier, 6) * 2) * sc, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 0.78;
+      ctx.beginPath(); ctx.arc(0, 0, (12 + Math.min(pet.tier, 6) * 2) * sc, 0, Math.PI * 2); ctx.stroke();
       if (pet.tier >= 5) {
-        ctx.rotate(-time * 3.2);
+        ctx.rotate(-time * 2.4);
         ctx.strokeStyle = pet.tier >= 9 ? '#f472b6' : '#fde047';
-        ctx.lineWidth = 1.4;
-        ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.arc(0, 0, (16 + Math.min(pet.tier - 4, 5) * 1.4) * sc, 0, Math.PI * 2); ctx.stroke();
+        ctx.lineWidth = 1.25; ctx.globalAlpha = 0.56;
+        const or = (16 + Math.min(pet.tier - 4, 5) * 1.4) * sc;
+        ctx.beginPath(); ctx.arc(0, 0, or, 0.25, Math.PI - 0.25); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, or, Math.PI + 0.25, Math.PI * 2 - 0.25); ctx.stroke();
       }
-      ctx.setLineDash([]); ctx.restore();
+      ctx.restore();
     }
     ctx.translate(0, bob);
     const ag = ctx.createRadialGradient(0, -2, 2, 0, -2, (pet.tier >= 7 ? 21 : 16) * sc);
     ag.addColorStop(0, tDef.color + (pet.tier >= 5 ? '88' : (pet.tier >= 4 ? '68' : '38'))); ag.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(0, -2, (pet.tier >= 7 ? 21 : 16) * sc, 0, Math.PI * 2); ctx.fill();
 
+    const _pSp = getInkSprite('pet_' + (pet.familyId || ''));
+    if (_pSp) {
+      const target = 34 * sc;
+      const ps = Math.min(target / _pSp.w, target / _pSp.h);
+      const dw = _pSp.w * ps, dh = _pSp.h * ps;
+      ctx.save();
+      ctx.scale(dir, 1);
+      if (_pSp.f) ctx.scale(-1, 1);
+      ctx.drawImage(_pSp.im, -dw * _pSp.x, 12 - dh * _pSp.y, dw, dh);
+      ctx.restore();
+    } else {
     ctx.save(); ctx.scale(dir * sc, sc);
     const col = pet.color, acc = pet.accent || '#fde047';
     const cHi = roShade(col, 48), cDk = roShade(col, -44), cDeep = roShade(col, -72);
@@ -13590,6 +14001,7 @@
       drawPetEye(7.8, -4.0, 1.8, '#047857');
     }
     ctx.restore();
+    }
     if (pet.tier >= 7) {
       const orbCnt = pet.tier >= 9 ? 4 : (pet.tier >= 8 ? 3 : 2);
       for (let oi = 0; oi < orbCnt; oi++) {
@@ -13649,6 +14061,11 @@
       ctx.fillStyle = 'rgba(12,16,28,0.42)';
       ctx.beginPath(); ctx.ellipse(4, 17, 30, 8.5, 0, 0, Math.PI * 2); ctx.fill();
 
+      const _nbSp = getInkSprite('npc_noticeboard');
+      if (_nbSp) {
+        const dh = 74, dw = dh * (_nbSp.w / _nbSp.h);
+        ctx.drawImage(_nbSp.im, -dw * _nbSp.x, 20 - dh * _nbSp.y, dw, dh);
+      } else {
       // Carved stone pedestals
       ctx.fillStyle = '#64748b'; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.roundRect(-24, 11, 10, 6.5, 1.5); ctx.fill(); ctx.stroke();
@@ -13714,6 +14131,7 @@
         ctx.beginPath(); ctx.ellipse(lx + sw, -13.5, 2.8, 3.8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(lx + sw, -13.5, 1.1, 0, Math.PI * 2); ctx.fill();
       }
+      }
 
       // Floating RO Emote Bubble when approached
       if (isNear) {
@@ -13754,6 +14172,11 @@
       ctx.fillStyle = 'rgba(12,16,28,0.42)';
       ctx.beginPath(); ctx.ellipse(4, 17, 30, 8.5, 0, 0, Math.PI * 2); ctx.fill();
 
+      const _wdSp = getInkSprite('npc_wardrobe');
+      if (_wdSp) {
+        const dh = 76, dw = dh * (_wdSp.w / _wdSp.h);
+        ctx.drawImage(_wdSp.im, -dw * _wdSp.x, 21 - dh * _wdSp.y, dw, dh);
+      } else {
       // Carved rosewood wardrobe feet
       ctx.fillStyle = '#4c0519'; ctx.strokeStyle = INK; ctx.lineWidth = 1.3;
       for (const fx of [-22, 4]) {
@@ -13829,6 +14252,7 @@
         ctx.beginPath(); ctx.ellipse(lx + sw, -12.5, 2.7, 3.6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#fff1f2'; ctx.beginPath(); ctx.arc(lx + sw, -12.5, 1.0, 0, Math.PI * 2); ctx.fill();
       }
+      }
 
       // Floating RO Emote Bubble when approached
       if (isNear) {
@@ -13889,6 +14313,16 @@
     sh.addColorStop(0, 'rgba(15,10,24,0.48)'); sh.addColorStop(1, 'rgba(15,10,24,0)');
     ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(0, 16.5, 14.2, 4.8, 0, 0, Math.PI * 2); ctx.fill();
 
+    const _nSp = getInkSprite('npc_' + ck);
+    if (_nSp) {
+      const dh = 62, dw = dh * (_nSp.w / _nSp.h);
+      const faceDir = (npc.x > 80) ? -1 : 1; // face inward toward the central plaza!
+      ctx.save();
+      ctx.translate(0, 16.5);
+      ctx.scale(faceDir * (_nSp.f ? -1 : 1), 1);
+      drawInkSpriteSway(ctx, _nSp.im, _nSp, -dw * _nSp.x, -dh * _nSp.y, dw, dh, time, 1.2, npc.x * 0.05);
+      ctx.restore();
+    } else {
     // ---- Sleek RO 2.6-Head Back Hair, Celestial Silk Ribbons & Upgraded Signature Immortal Props ----
     if (ck === 'nangongwan') {
       // 南宮婉（掩月宗仙子）: 飄舞淡粉仙袂飄帶＋流瀑烏黑長髮＋燃焰【朱雀環】
@@ -14178,11 +14612,13 @@
       ctx.beginPath(); ctx.roundRect(-3.8, hy - 12.8, 7.6, 4.6, 1.2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(0, hy - 10.4, 1.5, 0, Math.PI * 2); ctx.fill();
     }
+    }
     ctx.restore();
 
+    const _npcLblShift = _nSp ? -14 : 0;
     // Classic RO NPC Floating Emote Bubble when approached!
     if (isNear) {
-      const ebY = -71 + Math.sin(time * 5.2) * 2.6;
+      const ebY = -71 + _npcLblShift + Math.sin(time * 5.2) * 2.6;
       ctx.fillStyle = '#fffbeb'; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.roundRect(-13, ebY - 12, 26, 16, 7); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(-3, ebY + 4); ctx.lineTo(0, ebY + 8.5); ctx.lineTo(3, ebY + 4); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -14198,8 +14634,8 @@
     const label = `${npc.icon} ${npc.name}`, w = Math.max(104, ctx.measureText(label).width + 16);
     ctx.fillStyle = isNear ? 'rgba(255,251,235,0.96)' : 'rgba(18,28,40,0.86)';
     ctx.strokeStyle = isNear ? '#f59e0b' : 'rgba(226,232,240,0.55)'; ctx.lineWidth = isNear ? 2.0 : 1.2;
-    ctx.beginPath(); ctx.roundRect(-w / 2, -57, w, 20, 6); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = isNear ? '#451a03' : '#f8fafc'; ctx.fillText(label, 0, -43);
+    ctx.beginPath(); ctx.roundRect(-w / 2, -57 + _npcLblShift, w, 20, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = isNear ? '#451a03' : '#f8fafc'; ctx.fillText(label, 0, -43 + _npcLblShift);
     ctx.restore();
   }
 
@@ -14324,6 +14760,16 @@
 
     // 2.5D Isometric Diamond Beveled Stone Tiles + Painted RO Grass/Wildflower Tufts clipped inside expanded cliff terrace!
     ctx.save(); traceCliffPolygon(0, 0, 7); ctx.clip();
+    const _townFl = getInkFloorPattern(ctx, 'town');
+    if (_townFl && _townFl.pat) {
+      ctx.save(); ctx.scale(_townFl.sc, _townFl.sc);
+      ctx.fillStyle = _townFl.pat;
+      ctx.fillRect(-1300, -900, 2600, 1800);
+      ctx.restore();
+      const tv = ctx.createRadialGradient(-20, 0, 180, 0, 20, 780);
+      tv.addColorStop(0, 'rgba(255,248,228,0.06)'); tv.addColorStop(1, 'rgba(10,20,26,0.34)');
+      ctx.fillStyle = tv; ctx.fillRect(-750, -520, 1500, 1040);
+    } else {
     const dw = 88, dh = 44;
     for (let row = -14; row <= 14; row++) {
       for (let col = -11; col <= 11; col++) {
@@ -14362,6 +14808,8 @@
           }
         }
       }
+    }
+
     }
 
     // Carved Central RO Jade-Gold Bagua Courtyard Plaza Medallion under Crossroads (-22, 16)
@@ -14745,6 +15193,7 @@
       fn: () => drawCultivator(ctx, townPlayer.x, townPlayer.y, saveData.char, townPlayer.dir, townPlayer.walkPhase, time, { scale: 1.22 }),
     });
     drawables.sort((a, b) => a.y - b.y);
+    if (_townFl) { ctx.fillStyle = 'rgba(24,36,40,0.16)'; ctx.fillRect(-750, -520, 1500, 1040); }
     for (const d of drawables) d.fn();
 
     // 7. Drifting RO Autumn Maple Petals, Spirit Fireflies & Soft Diagonal Golden Sunbeams!
@@ -21468,6 +21917,21 @@
   // Realistic 《凡人修仙傳》 20-Stage Procedural Donghua Scenery Engine (Every Stage Distinct — Zero Q-Version Blobs!)
   function drawStageBiomeFloor(ctx, stg, camX, camY, visW, visH, time) {
     const th = stg.theme, bm = stg.biome || 'bamboo_valley';
+    const _fl = getInkFloorPattern(ctx, bm);
+    if (_fl && _fl.pat) {
+      ctx.save();
+      ctx.scale(_fl.sc, _fl.sc);
+      ctx.fillStyle = _fl.pat;
+      const inv = 1 / _fl.sc;
+      ctx.fillRect((camX - 64) * inv, (camY - 64) * inv, (visW + 128) * inv, (visH + 128) * inv);
+      ctx.restore();
+      if (bm === 'ice_fire_corridor') {
+        const g = ctx.createLinearGradient(camX, camY, camX + visW, camY + visH);
+        g.addColorStop(0, 'rgba(56,189,248,0.14)'); g.addColorStop(0.5, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(234,88,12,0.16)');
+        ctx.fillStyle = g; ctx.fillRect(camX - 40, camY - 40, visW + 80, visH + 80);
+      }
+      return;
+    }
     const tile = 84;
     const c0 = Math.floor(camX / tile) - 1, c1 = Math.ceil((camX + visW) / tile) + 1;
     const r0 = Math.floor(camY / tile) - 1, r1 = Math.ceil((camY + visH) / tile) + 1;
@@ -22292,7 +22756,7 @@
         // Charge Progress Arc
         ctx.strokeStyle = '#fde047'; ctx.lineWidth = 5.5;
         ctx.beginPath(); ctx.arc(0, 0, ev.r - 5, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2); ctx.stroke();
-        ctx.font = '24px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🌿', 0, 8);
+        const _spS = getInkSprite('evt_spring'); if (_spS) { const dw = 68, dh = dw * (_spS.h / _spS.w); ctx.drawImage(_spS.im, -dw * 0.5, -dh * 0.52, dw, dh); } else { ctx.font = '24px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🌿', 0, 8); }
         ctx.font = `900 11.5px ${CALLIG_FONT}`; ctx.fillStyle = '#fef08a';
         ctx.fillText(`靈脈泉眼 ${Math.round(pct * 100)}% (${Math.ceil(ev.timeLeft)}s)`, 0, -ev.r - 8);
         ctx.restore();
@@ -22304,9 +22768,7 @@
         ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, ev.r, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.4; ctx.setLineDash([8, 5]);
         ctx.beginPath(); ctx.arc(0, 0, ev.r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-        ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.6;
-        ctx.beginPath(); ctx.arc(0, bob, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.font = '26px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('📦', 0, 9 + bob);
+        const _chS = getInkSprite('evt_chest'); if (_chS) { const dh = 54, dw = dh * (_chS.w / _chS.h); ctx.drawImage(_chS.im, -dw * 0.5, -dh * 0.56 + bob, dw, dh); } else { ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(0, bob, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.font = '26px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('📦', 0, 9 + bob); }
         ctx.font = `900 11.5px ${CALLIG_FONT}`; ctx.fillStyle = '#fef08a';
         ctx.fillText(`古修寶箱・3格內自動開啟 (${Math.ceil(ev.timeLeft)}s)`, 0, -ev.r - 6);
         ctx.restore();
@@ -22320,7 +22782,7 @@
         ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(0, 0, ev.r, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]);
         ctx.beginPath(); ctx.arc(0, 0, ev.r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-        ctx.font = '28px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(isAlt ? '🏮' : '🧙', 0, 9 + bob);
+        const _amS = getInkSprite(isAlt ? 'evt_altar' : 'evt_merchant'); if (_amS) { const dh = isAlt ? 62 : 68, dw = dh * (_amS.w / _amS.h); ctx.drawImage(_amS.im, -dw * _amS.x, 18 - dh * _amS.y + bob * 0.5, dw, dh); } else { ctx.font = '28px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(isAlt ? '🏮' : '🧙', 0, 9 + bob); }
         ctx.font = `900 11.5px ${CALLIG_FONT}`; ctx.fillStyle = '#fef08a';
         ctx.fillText(`${isAlt ? '聚靈古碑・靠近抉擇' : '奇淵黑市商隊'} (${Math.ceil(ev.timeLeft)}s)`, 0, -ev.r - 6);
         ctx.restore();
@@ -22442,10 +22904,20 @@
                 ctx.strokeStyle = 'rgba(192,132,252,0.45)'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
                 ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(p.x - e.x, p.y - e.y); ctx.stroke(); ctx.setLineDash([]);
               }
-              ctx.fillStyle = e.hitFlash > 0 ? 'rgba(255,255,255,0.45)' : 'rgba(15,23,42,0.85)';
-              ctx.strokeStyle = col; ctx.lineWidth = 2.6;
-              ctx.beginPath(); ctx.arc(0, 0, e.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-              ctx.font = `${Math.round(e.r * 1.15)}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText(ico, 0, e.r * 0.38);
+              const _eoK = e.eventRole === 'chest' ? 'evt_chest' : e.eventRole === 'goblin' ? 'evt_goblin' : 'evt_pillar';
+              const _eoS = getInkSprite(_eoK);
+              if (_eoS) {
+                const dh = e.r * (e.eventRole === 'pillar' ? 3.2 : 2.7), dw = dh * (_eoS.w / _eoS.h);
+                const src = e.hitFlash > 0 ? getInkFxSource(_eoK, 'hit') : _eoS.im;
+                ctx.save(); if (e.eventRole === 'goblin' && e.vx < -2) ctx.scale(-1, 1);
+                ctx.drawImage(src, -dw * _eoS.x, e.r * 0.8 - dh * _eoS.y, dw, dh);
+                ctx.restore();
+              } else {
+                ctx.fillStyle = e.hitFlash > 0 ? 'rgba(255,255,255,0.45)' : 'rgba(15,23,42,0.85)';
+                ctx.strokeStyle = col; ctx.lineWidth = 2.6;
+                ctx.beginPath(); ctx.arc(0, 0, e.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.font = `${Math.round(e.r * 1.15)}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText(ico, 0, e.r * 0.38);
+              }
               const bw = 54, bh = 6, frac = Math.max(0, e.hp / Math.max(1, e.maxHp));
               ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(-bw / 2, -e.r - 14, bw, bh);
               ctx.fillStyle = col; ctx.fillRect(-bw / 2, -e.r - 14, bw * frac, bh);
@@ -28013,43 +28485,23 @@
 
     let rightHtml = '';
     if (wdState.tab === 'base') {
-      const hList = getHairListForGender(g);
-      const curHc = (_hairColorMap[app.hairColor] || {}).name || '';
-      const curSk = (_skinToneMap[app.skinTone] || {}).name || '';
-      const curEc = (_eyeColorMap[app.eyeColor] || {}).name || '';
       const curOt = (_outfitToneMap[app.outfitTone] || {}).name || '';
+      const curSt = (INK_OUTFIT_STYLES.find(x => x.id === (app.outfitStyle || 'auto')) || INK_OUTFIT_STYLES[0]).name;
+      const styleCards = INK_OUTFIT_STYLES.map(st => {
+        const on = (app.outfitStyle || 'auto') === st.id;
+        return `<button type="button" data-wd-ostyle="${st.id}" class="wd-pill${on ? ' on' : ''}">${st.icon} ${st.name}</button>`;
+      }).join('');
       rightHtml = `
         <div class="wd-panel-scroll">
           <div>
-            <div class="wd-sec-lbl"><span>💇 髮型（${isF ? '女修' : '男修'} ${hList.length} 款）</span><span style="color:#94a3b8;font-weight:700;font-size:10px">◀ ▶ 切換</span></div>
-            ${renderRoHairPickerHtml('wd', hList, app.hairStyle, false)}
+            <div class="wd-sec-lbl"><span>🥋 整身造型（${isF ? '女修' : '男修'} 工筆水墨）</span><span style="color:#5eead4;font-weight:700">${curSt}</span></div>
+            <div class="wd-pill-row">${styleCards}</div>
+            <div class="text-[10px] text-[#94a3b8] mt-1">可自由幻化 8 款門派／凡人水墨立繪（不影響門派技能與數值）。</div>
           </div>
           <div>
-            <div class="wd-sec-lbl"><span>🎨 髮色</span><span style="color:#cbd5e1;font-weight:700">${curHc}</span></div>
-            <div class="wd-swatch-row">${mkSwatches(PAPERDOLL_HAIR_COLORS, app.hairColor, 'wd-hcol')}</div>
-          </div>
-          <div>
-            <div class="wd-sec-lbl"><span>🧑 膚色</span><span style="color:#cbd5e1;font-weight:700">${curSk}</span></div>
-            <div class="wd-swatch-row">${mkSwatches(PAPERDOLL_SKIN_TONES, app.skinTone, 'wd-skin')}</div>
-          </div>
-          <div>
-            <div class="wd-sec-lbl"><span>👁️ 瞳色</span><span style="color:#cbd5e1;font-weight:700">${curEc}</span></div>
-            <div class="wd-swatch-row">${mkSwatches(PAPERDOLL_EYE_COLORS, app.eyeColor, 'wd-eye')}</div>
-          </div>
-          <div>
-            <div class="wd-sec-lbl"><span>🌸 額飾／花鈿</span></div>
-            <div class="wd-pill-row">${mkPills(PAPERDOLL_FACE_MARKS, app.faceMark, 'wd-mark')}</div>
-          </div>
-          <div>
-            <div class="wd-sec-lbl"><span>👘 服飾色調</span><span style="color:#cbd5e1;font-weight:700">${curOt}</span></div>
+            <div class="wd-sec-lbl"><span>🎨 智慧衣飾染色</span><span style="color:#cbd5e1;font-weight:700">${curOt}</span></div>
             <div class="wd-swatch-row">${mkSwatches(PAPERDOLL_OUTFIT_TONES, app.outfitTone, 'wd-outfit')}</div>
-          </div>
-          <div class="flex items-center justify-between gap-2 rounded-lg bg-black/35 border border-white/10 px-2.5 py-2">
-            <div>
-              <div class="text-xs font-black text-[#fef3c7]">👑 隱藏宗門頭飾</div>
-              <div class="text-[10px] text-[#94a3b8]">開啟後隱藏門派仙冠／髮帶，完整呈現自訂髮型</div>
-            </div>
-            <button type="button" id="btnWdToggleHeadgear" class="wd-pill${app.hideHeadgear ? ' on' : ''}">${app.hideHeadgear ? '已隱藏' : '顯示中'}</button>
+            <div class="text-[10px] text-[#94a3b8] mt-1">僅調整袍服與衣飾色調，自動保留膚色、五官與墨髮質感。</div>
           </div>
         </div>`;
     } else {
@@ -28149,7 +28601,7 @@
             <span>${escHtml(getCharDisplayName(ch))}</span>
             <span class="text-[9.5px] px-1 rounded text-white" style="background:${r.color}">${r.short}</span>
           </div>
-          <canvas id="wardrobePreviewCanvas" width="240" height="240" class="wd-stage-cv${wdState.tab === 'base' ? ' is-light' : ' drop-shadow'}"></canvas>
+          <canvas id="wardrobePreviewCanvas" width="240" height="240" class="wd-stage-cv drop-shadow" style="background:${wdState.tab === 'base' ? 'radial-gradient(circle at 50% 42%,#e8e1cf,#c9bfa8)' : 'radial-gradient(circle at 50% 42%,#1e3338,#0f1a1f)'}"></canvas>
           ${unownedPrev.length ? '<div class="text-[9.5px] px-2 py-0.5 rounded font-black" style="background:rgba(113,63,18,0.85);color:#fef08a;border:1px solid #facc15">👁️ 含未解鎖賽季預覽</div>' : `<div class="text-[10px] text-[#94a3b8]">${sec ? `${sec.icon} ${sec.name}` : '散野凡修'} · ${isF ? '女修' : '男修'}</div>`}
           <div class="flex items-center justify-center gap-1.5 flex-wrap w-full">
             <button type="button" id="btnWdFlip" class="wd-pill wd-pill-sm">⇄ 轉身</button>
@@ -28167,11 +28619,12 @@
     body.querySelector('#btnWdRand').onclick = () => { sfx.gem(); wdState.app = randomizeAppearance(g); renderWardrobeModal(); };
     body.querySelector('#btnWdReset').onclick = () => { sfx.gem(); wdState.app = createDefaultAppearance(g); renderWardrobeModal(); };
 
-    bindRoHairPicker(body, 'wd', () => getHairListForGender(g), () => wdState.app.hairStyle, (id) => { wdState.app.hairStyle = id; }, () => { renderWardrobePreview(showT || 1.0); });
+    if (body.querySelector('#wdHairPrev')) bindRoHairPicker(body, 'wd', () => getHairListForGender(g), () => wdState.app.hairStyle, (id) => { wdState.app.hairStyle = id; }, () => { renderWardrobePreview(showT || 1.0); });
     body.querySelectorAll('[data-wd-hcol]').forEach(b => b.onclick = () => { sfx.gem(); wdState.app.hairColor = b.dataset.wdHcol; renderWardrobeModal(); });
     body.querySelectorAll('[data-wd-skin]').forEach(b => b.onclick = () => { sfx.gem(); wdState.app.skinTone = b.dataset.wdSkin; renderWardrobeModal(); });
     body.querySelectorAll('[data-wd-eye]').forEach(b => b.onclick = () => { sfx.gem(); wdState.app.eyeColor = b.dataset.wdEye; renderWardrobeModal(); });
     body.querySelectorAll('[data-wd-mark]').forEach(b => b.onclick = () => { sfx.gem(); wdState.app.faceMark = b.dataset.wdMark; renderWardrobeModal(); });
+    body.querySelectorAll('[data-wd-ostyle]').forEach(b => b.onclick = () => { sfx.gem(); wdState.app.outfitStyle = b.dataset.wdOstyle; renderWardrobeModal(); });
     body.querySelectorAll('[data-wd-outfit]').forEach(b => b.onclick = () => { sfx.gem(); wdState.app.outfitTone = b.dataset.wdOutfit; renderWardrobeModal(); });
     const bhg = body.querySelector('#btnWdToggleHeadgear');
     if (bhg) bhg.onclick = () => { sfx.gem(); wdState.app.hideHeadgear = !wdState.app.hideHeadgear; renderWardrobeModal(); };
@@ -28367,7 +28820,7 @@
           </button>
         </div>
         <div id="charCreateCustomBox" class="cc-custom-box"></div>
-        <div class="text-[9.5px] text-[#94a3b8] text-center">性別建立後不可更改；髮型、髮色、膚色、瞳色、額飾與服飾色調日後皆可於「🪞 霓裳・更衣櫃」免費更換。</div>
+        <div class="text-[9.5px] text-[#94a3b8] text-center">性別建立後不可更改；整身門派造型與智慧衣飾染色日後皆可於「🪞 霓裳・更衣櫃」免費更換。</div>
       </div>
       <div class="space-y-1.5">
         <label for="charCreateNameInput" class="block font-black text-[#fde047]">道號（最多 12 字，留空將隨機取名）</label>
@@ -28395,19 +28848,15 @@
       const pl = (list, cur, attr) => list.map(it =>
         `<button type="button" data-${attr}="${it.id}" class="wd-pill wd-pill-sm${cur === it.id ? ' on' : ''}">${it.name}</button>`
       ).join('');
+      const curOt = (_outfitToneMap[app.outfitTone] || {}).name || '門派原色';
       cbox.innerHTML = `
         <div class="flex items-center justify-between gap-1">
-          <span class="text-[10.5px] font-black" style="color:#fde68a">🎨 自訂紙娃娃（${g === 'female' ? '女修' : '男修'}）</span>
-          <button type="button" id="btnCcRandApp" class="wd-pill wd-pill-sm">🎲 隨機造型</button>
+          <span class="text-[10.5px] font-black" style="color:#fde68a">🎨 智慧衣飾染色（${g === 'female' ? '女修' : '男修'} · ${curOt}）</span>
+          <button type="button" id="btnCcRandApp" class="wd-pill wd-pill-sm">🎲 隨機</button>
         </div>
-        <div class="cc-mini-row" style="align-items:center"><span class="cc-mini-lbl" style="padding-top:0">髮型</span>${renderRoHairPickerHtml('cc', hList, app.hairStyle, true)}</div>
-        <div class="cc-mini-row"><span class="cc-mini-lbl">髮色</span><div class="wd-swatch-row">${sw(PAPERDOLL_HAIR_COLORS, app.hairColor, 'cc-hcol')}</div></div>
-        <div class="cc-mini-row"><span class="cc-mini-lbl">膚色</span><div class="wd-swatch-row">${sw(PAPERDOLL_SKIN_TONES, app.skinTone, 'cc-skin')}</div></div>
-        <div class="cc-mini-row"><span class="cc-mini-lbl">瞳色</span><div class="wd-swatch-row">${sw(PAPERDOLL_EYE_COLORS, app.eyeColor, 'cc-eye')}</div></div>
-        <div class="cc-mini-row"><span class="cc-mini-lbl">額飾</span><div class="wd-pill-row">${pl(PAPERDOLL_FACE_MARKS, app.faceMark, 'cc-mark')}</div></div>
         <div class="cc-mini-row"><span class="cc-mini-lbl">服色</span><div class="wd-swatch-row">${sw(PAPERDOLL_OUTFIT_TONES, app.outfitTone, 'cc-outfit')}</div></div>`;
-      cbox.querySelector('#btnCcRandApp').onclick = () => { sfx.gem(); charPendingAction.appByGender[g] = randomizeAppearance(g); renderCustomBox(); renderCharCreatePreviews(showT || 1.0); };
-      bindRoHairPicker(cbox, 'cc', () => getHairListForGender(g), () => app.hairStyle, (id) => { app.hairStyle = id; }, () => { renderCharCreatePreviews(showT || 1.0); });
+      cbox.querySelector('#btnCcRandApp').onclick = () => { sfx.gem(); app.outfitTone = PAPERDOLL_OUTFIT_TONES[Math.floor(Math.random() * PAPERDOLL_OUTFIT_TONES.length)].id; renderCustomBox(); renderCharCreatePreviews(showT || 1.0); };
+      if (cbox.querySelector('#ccHairPrev')) bindRoHairPicker(cbox, 'cc', () => getHairListForGender(g), () => app.hairStyle, (id) => { app.hairStyle = id; }, () => { renderCharCreatePreviews(showT || 1.0); });
       cbox.querySelectorAll('[data-cc-hcol]').forEach(b => b.onclick = () => { sfx.gem(); app.hairColor = b.dataset.ccHcol; renderCustomBox(); renderCharCreatePreviews(showT || 1.0); });
       cbox.querySelectorAll('[data-cc-skin]').forEach(b => b.onclick = () => { sfx.gem(); app.skinTone = b.dataset.ccSkin; renderCustomBox(); renderCharCreatePreviews(showT || 1.0); });
       cbox.querySelectorAll('[data-cc-eye]').forEach(b => b.onclick = () => { sfx.gem(); app.eyeColor = b.dataset.ccEye; renderCustomBox(); renderCharCreatePreviews(showT || 1.0); });
@@ -28774,7 +29223,9 @@
       if (cv) {
         const c2 = cv.getContext('2d');
         c2.clearRect(0, 0, 96, 96);
-        drawCultivator(c2, 48, 70, { realmTier: meta.realmTier || 0, sectId: meta.sectId || null, gender: meta.gender || 'male', appearance: meta.appearance || null }, 1, 0, 1.2 + i * 0.7, { scale: 1.12, noMount: true, noLev: true, cosmetics: meta.equippedCosmetics || null, wingTier: meta.wingTier || null });
+        const _scCh = { realmTier: meta.realmTier || 0, sectId: meta.sectId || null, gender: meta.gender || 'male', appearance: meta.appearance || null };
+        const _drawSlot = () => { c2.clearRect(0, 0, 96, 96); drawCultivator(c2, 48, 71, _scCh, 1, 0, 1.2 + i * 0.7, { scale: 1.08, noMount: true, noLev: true, cosmetics: meta.equippedCosmetics || null, wingTier: meta.wingTier || null }); };
+        _drawSlot(); onInkSpriteLoad(resolveHeroSpriteKey(_scCh), _drawSlot);
       }
     }
     const enterBtn = document.getElementById('btnCharSelectEnter');
@@ -29638,7 +30089,7 @@
     const ch = state ? state.player : saveData.char, c = document.getElementById('hudAvatarCanvas');
     if (!c) return;
     const c2 = ensureHiDpiCanvas(c, 48, 48);
-    c2.clearRect(0, 0, 48, 48); drawCultivator(c2, 24, 42, ch, 1, 0, 1.0, { scale: 1.24, noLev: true });
+    c2.clearRect(0, 0, 48, 48); drawCultivator(c2, 24, 42, ch, 1, 0, 1.0, { scale: 1.24, noLev: true, isAvatar: true, avatarSize: 48 });
   }
   function updateHotbarUI() {
     if (!state) return; const p = state.player, bar = document.getElementById('hudHotbar'); bar.innerHTML = '';
@@ -30774,7 +31225,7 @@
         const g = (tick % 2 === 1) ? 'female' : 'male';
         document.getElementById('titleHeroLabel').textContent = `${sec.name}・元嬰${g === 'female' ? '女修' : '男修'}`;
         const c = document.getElementById('titleHeroCanvas'), c2 = ensureHiDpiCanvas(c, 128, 128);
-        c2.clearRect(0, 0, 128, 128); drawCultivator(c2, 64, 84, { realmTier: 4, sectId: sec.id, gender: g }, 1, showT * 6, showT, { scale: 1.68, noMount: true, noCosmetics: true });
+        c2.clearRect(0, 0, 128, 128); drawCultivator(c2, 64, 92, { realmTier: 4, sectId: sec.id, gender: g }, 1, showT * 6, showT, { scale: 1.46, noMount: true, noCosmetics: true });
       }
       if (charPendingAction && charPendingAction.mode === 'create' && (ts - lastMountPreviewTs) >= (lowPowerMode ? 65 : 33)) {
         lastMountPreviewTs = ts;
