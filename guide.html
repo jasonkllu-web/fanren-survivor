@@ -661,7 +661,16 @@
   .s1-date-sub { font-size: 11.5px; color: var(--ink-3); margin-top: 1px; }
 
   /* Chest cards */
-  .chest-card { border-top: 3px solid var(--cc, var(--gold)); }
+  .chest-card {
+    background: var(--surface-alt); border: 1px solid var(--border);
+    border-top: 3px solid var(--cc, var(--gold));
+    border-radius: 11px; padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .chest-card .c-ico { width: 34px; height: 34px; font-size: 17px; border-radius: 9px; }
+  .chest-card .c-title { font-size: 15px; }
+  .chest-card .c-desc { font-size: 13px; }
+  .chest-card .chest-perk { margin-top: auto; }
   .chest-perk {
     display: inline-flex; align-items: center; gap: 5px;
     font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
@@ -1239,7 +1248,7 @@
         <div class="sec-bar"><h2>賽季獎勵與寶箱規則</h2></div>
         <p class="sec-note">本季獎勵分為<b>「滿等達標獎」</b>與<b>「修羅 20 通關額外獎」</b>兩項（每帳號各項限領 1 份，可疊加）。三種寶箱皆從下方 15 款 S1 羽翼中隨機開出 1 款；金／銀羽翼附帶流光特效與掉寶加成（不影響戰鬥攻防）。</p>
 
-        <div class="card card-accent" style="--ac:#52d6a8;margin-bottom:14px;">
+        <div class="card card-accent" style="--ac:var(--jade);margin-bottom:14px;">
           <div class="c-head">
             <div class="c-ico">📦</div>
             <div>
@@ -1250,22 +1259,31 @@
           <p class="c-desc">於 S1 期間使用賽季角色達成 <b>Lv.200</b>，即可立即獲得 <b>📦 賽季銅寶箱 ×1</b>（直接寄入帳號，可於主城更衣櫃開啟）。</p>
         </div>
 
-        <div class="ibox-lbl" style="margin:6px 0 10px;font-size:11.5px;">② 修羅 20 通關額外獎（依伺服器首通時間先後順序 · 季末結算發放）</div>
-        <div class="g3">
-          <div class="card chest-card chest-gold" style="--cc:#facc15;">
-            <div class="c-head"><div class="c-ico">👑</div><div><h4 class="c-title" style="color:var(--gold);">賽季金寶箱（額外 ×1）</h4><div class="c-meta">第 1 名通關修羅 20</div></div></div>
-            <p class="c-desc">全服<b>首位</b>打完【修羅・第 20 關】之帳號額外獲得，附帶<b>金色星芒流光特效</b>。</p>
-            <div class="chest-perk">🎁 裝備後掉寶 +5%</div>
+        <div class="card card-accent" style="--ac:var(--gold);">
+          <div class="c-head">
+            <div class="c-ico">☠️</div>
+            <div>
+              <h4 class="c-title">② 修羅 20 通關額外獎：打完修羅・第 20 關</h4>
+              <div class="c-meta" style="color:var(--gold);">依伺服器首通時間先後順序 · 季末結算發放 · 每帳號限領 1 份</div>
+            </div>
           </div>
-          <div class="card chest-card chest-silver" style="--cc:#cbd5e1;">
-            <div class="c-head"><div class="c-ico">🥈</div><div><h4 class="c-title">賽季銀寶箱（額外 ×1）</h4><div class="c-meta">第 2 名通關修羅 20</div></div></div>
-            <p class="c-desc">全服<b>第二位</b>打完【修羅・第 20 關】之帳號額外獲得，附帶<b>銀白微光星塵特效</b>。</p>
-            <div class="chest-perk">🎁 裝備後掉寶 +3%</div>
-          </div>
-          <div class="card chest-card" style="--cc:#d97706;">
-            <div class="c-head"><div class="c-ico">📦</div><div><h4 class="c-title">賽季銅寶箱（額外 ×1）</h4><div class="c-meta">第 3 名及之後通關修羅 20</div></div></div>
-            <p class="c-desc">其餘於 S1 期間打完【修羅・第 20 關】之帳號，皆額外再獲得 1 個銅寶箱。</p>
-            <div class="chest-perk">✨ 經典原色外觀</div>
+          <p class="c-desc">於 S1 期間使用賽季角色通關<b>【修羅・第 20 關】</b>，依全服通關先後順序<b>額外</b>再獲得下列 1 個賽季寶箱（可與 ① 疊加）：</p>
+          <div class="g3" style="margin-top:2px;">
+            <div class="chest-card chest-gold" style="--cc:#facc15;">
+              <div class="c-head"><div class="c-ico">👑</div><div><h4 class="c-title" style="color:var(--gold);">賽季金寶箱（額外 ×1）</h4><div class="c-meta">第 1 名通關修羅 20</div></div></div>
+              <p class="c-desc">全服<b>首位</b>打完【修羅・第 20 關】之帳號額外獲得，附帶<b>金色星芒流光特效</b>。</p>
+              <div class="chest-perk">🎁 裝備後掉寶 +5%</div>
+            </div>
+            <div class="chest-card chest-silver" style="--cc:#cbd5e1;">
+              <div class="c-head"><div class="c-ico">🥈</div><div><h4 class="c-title">賽季銀寶箱（額外 ×1）</h4><div class="c-meta">第 2 名通關修羅 20</div></div></div>
+              <p class="c-desc">全服<b>第二位</b>打完【修羅・第 20 關】之帳號額外獲得，附帶<b>銀白微光星塵特效</b>。</p>
+              <div class="chest-perk">🎁 裝備後掉寶 +3%</div>
+            </div>
+            <div class="chest-card" style="--cc:#d97706;">
+              <div class="c-head"><div class="c-ico">📦</div><div><h4 class="c-title">賽季銅寶箱（額外 ×1）</h4><div class="c-meta">第 3 名及之後通關修羅 20</div></div></div>
+              <p class="c-desc">其餘於 S1 期間打完【修羅・第 20 關】之帳號，皆額外再獲得 1 個銅寶箱。</p>
+              <div class="chest-perk">✨ 經典原色外觀</div>
+            </div>
           </div>
         </div>
         <div class="sp"></div>
