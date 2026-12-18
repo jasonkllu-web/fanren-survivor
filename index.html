@@ -115,7 +115,7 @@
     #charSelectSeasonBanner { padding-top: 4px !important; padding-bottom: 4px !important; }
     #charSlotsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
     #charSlotsGrid .char-slot-card { min-height: 158px; padding: 4px 7px !important; gap: 2px !important; }
-    #charSlotsGrid canvas[data-slot-canvas] { width: 40px !important; height: 40px !important; }
+    #charSlotsGrid canvas[data-slot-canvas] { width: 84px !important; height: 68px !important; }
   }
   @keyframes rootOrbPulse {
     0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(45,212,191,0.45), inset 0 0 18px rgba(250,204,21,0.2); }
@@ -587,7 +587,7 @@
     #charSelectSeasonBanner { padding: 3px 7px !important; font-size: 9.5px !important; }
     #charSlotsGrid { gap: 5px !important; }
     #charSlotsGrid .char-slot-card { min-height: 150px !important; padding: 5px 6px !important; gap: 3px !important; }
-    #charSlotsGrid canvas[data-slot-canvas] { width: 42px !important; height: 42px !important; }
+    #charSlotsGrid canvas[data-slot-canvas] { width: 58px !important; height: 47px !important; }
     #charSelectHint { font-size: 9.5px !important; }
     #charSelectOverlay > .xian-window > div:last-child { padding: 6px 8px !important; gap: 4px !important; }
     #btnCharSelectEnter { padding-top: 6px !important; padding-bottom: 6px !important; font-size: 0.88rem !important; }
@@ -1342,6 +1342,265 @@
   .ro-hair-picker.sm .ro-hair-readout { flex-direction: row; gap: 6px; }
   .ro-hair-picker.sm .ro-hair-name { font-size: 11.5px; }
   .ro-hair-picker.sm .ro-hair-idx { font-size: 10px; }
+
+  /* =====================================================================
+     GONGBI INK-WASH UI THEME (v1.0.43 — 松煙墨韻 × 古卷鎏金 × 朱砂印章)
+     ===================================================================== */
+  :root {
+    --ink-bg: #0c1215;
+    --ink-panel: #131c20;
+    --ink-panel-light: #1c282d;
+    --jade: #4fa393;
+    --gold: #c8a258;
+    --gold-soft: #e6cf98;
+    --crimson: #b23a32;
+    --parchment: #efe7d5;
+  }
+  html, body {
+    background: #0b1114;
+    color: #efe7d5;
+  }
+
+  /* Soft atmospheric ink-mist backdrops for all overlays */
+  [id$="Overlay"] {
+    background-color: rgba(7, 13, 15, 0.78) !important;
+    background-image: radial-gradient(ellipse at 50% 35%, rgba(30, 50, 54, 0.28), rgba(5, 9, 11, 0.88)) !important;
+  }
+
+  /* Antique scroll modal windows with subtle xuan-paper grain & 4-corner brass L-brackets */
+  .xian-window {
+    background-color: #111a1e !important;
+    background-image:
+      linear-gradient(90deg, rgba(212,188,136,0.68) 0 12px, transparent 12px),
+      linear-gradient(180deg, rgba(212,188,136,0.68) 0 12px, transparent 12px),
+      linear-gradient(270deg, rgba(212,188,136,0.68) 0 12px, transparent 12px),
+      linear-gradient(180deg, rgba(212,188,136,0.68) 0 12px, transparent 12px),
+      linear-gradient(90deg, rgba(212,188,136,0.68) 0 12px, transparent 12px),
+      linear-gradient(0deg, rgba(212,188,136,0.68) 0 12px, transparent 12px),
+      linear-gradient(270deg, rgba(212,188,136,0.68) 0 12px, transparent 12px),
+      linear-gradient(0deg, rgba(212,188,136,0.68) 0 12px, transparent 12px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, #162126 0%, #10181c 58%, #0b1114 100%) !important;
+    background-size:
+      12px 2px, 2px 12px, 12px 2px, 2px 12px,
+      12px 2px, 2px 12px, 12px 2px, 2px 12px,
+      160px 160px, 100% 100% !important;
+    background-position:
+      6px 6px, 6px 6px, calc(100% - 6px) 6px, calc(100% - 6px) 6px,
+      6px calc(100% - 6px), 6px calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) calc(100% - 6px),
+      0 0, 0 0 !important;
+    background-repeat:
+      no-repeat, no-repeat, no-repeat, no-repeat,
+      no-repeat, no-repeat, no-repeat, no-repeat,
+      repeat, no-repeat !important;
+    border: 1.5px solid #8a7449 !important;
+    box-shadow:
+      inset 0 0 0 1px rgba(226, 206, 160, 0.16),
+      inset 0 18px 36px rgba(108, 148, 144, 0.05),
+      0 20px 54px rgba(2, 6, 8, 0.84) !important;
+    border-radius: 8px !important;
+  }
+
+  /* Classical ink-wash headers */
+  .xian-header {
+    background: linear-gradient(90deg, #142226 0%, #1e3338 50%, #142226 100%) !important;
+    border-bottom: 1.5px solid #8f794d !important;
+    color: #f3ead4 !important;
+    border-radius: 6px 6px 0 0 !important;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.85);
+    box-shadow: inset 0 -1px 0 rgba(230,207,152,0.16);
+  }
+  .xian-header-gold {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(212,174,98,0.22), transparent 68%),
+      linear-gradient(90deg, #2b2113 0%, #523c1b 35%, #664a20 50%, #523c1b 65%, #2b2113 100%) !important;
+    border-bottom: 1.5px solid #bfa060 !important;
+    color: #f8f0dc !important;
+    border-radius: 6px 6px 0 0 !important;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+    box-shadow: inset 0 -1px 0 rgba(245,224,168,0.24);
+  }
+  /* Harmonize Wardrobe header & border away from neon pink */
+  #wardrobeOverlay > .xian-window { border-color: #9e746e !important; }
+  #wardrobeOverlay .xian-header {
+    background: linear-gradient(90deg, #261a20 0%, #33232c 50%, #1b262a 100%) !important;
+    border-bottom: 1.5px solid #a87b75 !important;
+  }
+  #wardrobeOverlay .wd-tabs-bar { background: rgba(12,18,21,0.72) !important; border-bottom: 1px solid rgba(138,116,73,0.28); }
+  #wardrobeOverlay .wd-tab-btn { border-color: rgba(138,116,73,0.36) !important; border-radius: 6px !important; }
+
+  /* HUD floating scroll panels */
+  .xian-hud {
+    background-color: rgba(14, 22, 26, 0.88) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E"), linear-gradient(180deg, rgba(24,36,41,0.92) 0%, rgba(13,20,24,0.94) 100%) !important;
+    border: 1.5px solid #8a7449 !important;
+    box-shadow: inset 0 0 0 1px rgba(226,206,160,0.14), 0 8px 22px rgba(2,6,8,0.62) !important;
+    border-radius: 7px !important;
+  }
+  #hudAvatarBox {
+    border-color: #b5975a !important;
+    background: radial-gradient(circle at 50% 32%, #24353a, #10181b) !important;
+    box-shadow: inset 0 0 0 1px rgba(238,220,175,0.22);
+  }
+  #hudRealmBadge {
+    background: linear-gradient(180deg, #2d6a5f, #1b453e) !important;
+    border-top: 1px solid rgba(214,191,138,0.45);
+    border-left: 1px solid rgba(214,191,138,0.45);
+    color: #f4edd9 !important;
+  }
+
+  /* Brushed-ink mineral buttons (muted, refined, tactile) */
+  .xian-btn {
+    background: linear-gradient(180deg, #213036 0%, #152025 100%) !important;
+    border: 1px solid #7d6a45 !important;
+    color: #efe7d5 !important;
+    border-radius: 5px !important;
+    box-shadow: inset 0 1px 0 rgba(240,228,198,0.12), inset 0 -1px 0 rgba(0,0,0,0.35), 0 2px 6px rgba(0,0,0,0.42) !important;
+  }
+  .xian-btn:hover:not(:disabled) {
+    filter: brightness(1.13);
+    border-color: #cfb172 !important;
+    box-shadow: inset 0 1px 0 rgba(248,236,204,0.22), 0 3px 10px rgba(180,148,84,0.22) !important;
+  }
+  .xian-btn-jade {
+    background: linear-gradient(180deg, #215950 0%, #153c36 100%) !important;
+    border-color: #6ea99d !important;
+    color: #eaf5f1 !important;
+  }
+  .xian-btn-gold {
+    background: linear-gradient(180deg, #8f6722 0%, #5c3f11 100%) !important;
+    border-color: #d6b672 !important;
+    color: #fbf4e2 !important;
+  }
+  .xian-btn-crimson {
+    background: linear-gradient(180deg, #8c2c26 0%, #591814 100%) !important;
+    border-color: #c87b74 !important;
+    color: #faeae8 !important;
+  }
+
+  /* Soften neon borders on right-side dock & HUD quick chips into mineral pigments */
+  .town-dock-rail {
+    background: rgba(13, 21, 24, 0.86) !important;
+    border: 1.5px solid #806c45 !important;
+    border-radius: 7px !important;
+    box-shadow: inset 0 0 0 1px rgba(226,206,160,0.12), 0 8px 24px rgba(0,0,0,0.58) !important;
+  }
+  #dockCores, #btnHudCores { border-color: #5b8fa6 !important; color: #d4e8f0 !important; }
+  #dockPets, #btnHudPets { border-color: #4f8f76 !important; color: #d0eadf !important; }
+  #dockMounts, #btnHudMounts { border-color: #b58d46 !important; color: #f2e2be !important; }
+  #dockTreasure, #btnHudTreasure { border-color: #8a70a6 !important; color: #e2d8ee !important; }
+  #dockCodex, #btnHudCodex { border-color: #9e748e !important; color: #ebd9e4 !important; }
+  #dockXutianTreasury { border-color: #4c8c84 !important; color: #cfe8e4 !important; }
+  #dockWardrobe, #btnHudWardrobe { border-color: #a8767e !important; color: #f0dade !important; }
+
+  /* Cards, slot frames, gender cards & wardrobe tiles */
+  .xian-card {
+    background: linear-gradient(180deg, rgba(28,40,45,0.92) 0%, rgba(17,25,29,0.95) 100%) !important;
+    border: 1px solid #6b5a3a !important;
+    border-radius: 7px !important;
+    box-shadow: inset 0 0 0 1px rgba(226,206,160,0.08);
+  }
+  .xian-card:hover {
+    border-color: #cfb172 !important;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.45), 0 0 0 1px rgba(214,190,136,0.28) !important;
+  }
+  .char-slot-card {
+    background: linear-gradient(168deg, rgba(23,34,39,0.96) 0%, rgba(13,20,24,0.98) 100%) !important;
+    border: 1.5px solid #59696b !important;
+    border-radius: 8px !important;
+  }
+  .char-slot-card:hover { border-color: #cfb172 !important; }
+  .char-gender-card {
+    background: linear-gradient(180deg, rgba(20,30,34,0.92), rgba(12,18,21,0.96)) !important;
+    border-color: rgba(120,104,74,0.46) !important;
+    border-radius: 8px !important;
+  }
+  .char-gender-card[style*="250, 204, 21"],
+  .char-gender-card[style*="#facc15"] {
+    background: linear-gradient(180deg, rgba(34,48,52,0.96), rgba(18,27,31,0.98)) !important;
+    border-color: #d4b26a !important;
+    box-shadow: inset 0 0 0 1px rgba(236,216,166,0.22), 0 6px 18px rgba(0,0,0,0.45) !important;
+  }
+  .char-gender-cv {
+    background: radial-gradient(circle at 50% 42%, #e6dfd0, #c8bea7) !important;
+    border-color: #8a7449 !important;
+    border-radius: 7px !important;
+  }
+  .wd-stage {
+    background: linear-gradient(180deg, rgba(18,27,31,0.92), rgba(11,17,20,0.96)) !important;
+    border-color: rgba(138,116,73,0.45) !important;
+    border-radius: 8px !important;
+  }
+  .wd-pill {
+    background: rgba(20, 30, 35, 0.90) !important;
+    border-color: rgba(132, 114, 78, 0.50) !important;
+    color: #e6ddc9 !important;
+    border-radius: 5px !important;
+  }
+  .wd-pill.on {
+    background: linear-gradient(180deg, rgba(33,89,80,0.92), rgba(20,58,52,0.95)) !important;
+    border-color: #7ab8aa !important;
+    color: #f3faf7 !important;
+  }
+  .wd-cos-card {
+    background: linear-gradient(180deg, rgba(22,32,37,0.88), rgba(13,20,24,0.94)) !important;
+    border-color: rgba(120,104,74,0.42) !important;
+    border-radius: 7px !important;
+  }
+  .wd-cos-card:hover { border-color: #cfb172 !important; }
+  .wd-cos-card.equipped { border-color: #5ca689 !important; background: rgba(22,52,44,0.58) !important; }
+  .wd-cos-card.preview { border-color: #d4b26a !important; background: rgba(62,46,20,0.52) !important; }
+  .cc-custom-box {
+    background: rgba(12, 19, 22, 0.84) !important;
+    border-color: rgba(132, 114, 78, 0.42) !important;
+    border-radius: 7px !important;
+  }
+
+  /* Recolor harsh cold-blue utility surfaces inside overlays to warm pine-ink */
+  [id$="Overlay"] .bg-\[\#0f172a\],
+  [id$="Overlay"] .bg-\[\#0c1119\],
+  [id$="Overlay"] .bg-\[\#0b121e\],
+  [id$="Overlay"] .bg-\[\#121622\],
+  [id$="Overlay"] .bg-\[\#111827\],
+  [id$="Overlay"] .bg-\[\#1e293b\] {
+    background-color: #131d21 !important;
+  }
+  [id$="Overlay"] .border-\[\#334155\],
+  [id$="Overlay"] .border-\[\#475569\] {
+    border-color: rgba(132, 114, 78, 0.42) !important;
+  }
+  [id$="Overlay"] input[type="text"],
+  [id$="Overlay"] textarea,
+  [id$="Overlay"] select {
+    background-color: #0e1619 !important;
+    border-color: #7d6a45 !important;
+    color: #f3ead5 !important;
+  }
+
+  /* Progress bars in mineral lacquer pigments */
+  .bar-track {
+    background: #0a1013 !important;
+    border: 1px solid #4d412c !important;
+    border-radius: 3px !important;
+  }
+  .bar-hp { background: linear-gradient(180deg, #b83b33 0%, #7d221c 100%) !important; }
+  .bar-exp { background: linear-gradient(180deg, #3c8e7f 0%, #225c52 100%) !important; }
+  .bar-exp.bar-exp-locked { background: linear-gradient(180deg, #c29138 0%, #805b1b 100%) !important; }
+  .bar-run { background: linear-gradient(180deg, #c9a148 0%, #856623 100%) !important; }
+  .bar-boss { background: linear-gradient(180deg, #b8442a 0%, #6e1c16 100%) !important; }
+
+  /* Hotbar & scrollbars */
+  .hotbar-slot {
+    background: linear-gradient(180deg, rgba(20,30,34,0.92), rgba(11,17,20,0.96)) !important;
+    border-color: #7d6a45 !important;
+    border-radius: 6px !important;
+  }
+  .hotbar-slot.innate { border-color: #6ea99d !important; }
+  .xian-scroll, .wd-panel-scroll { scrollbar-color: #7d6a45 #0e1518; }
+  .xian-scroll::-webkit-scrollbar-track, .wd-panel-scroll::-webkit-scrollbar-track { background: #0e1518; }
+  .xian-scroll::-webkit-scrollbar-thumb, .wd-panel-scroll::-webkit-scrollbar-thumb { background: #7d6a45; border-radius: 3px; }
+  .xian-scroll::-webkit-scrollbar-thumb:hover, .wd-panel-scroll::-webkit-scrollbar-thumb:hover { background: #a88d57; }
+
 </style>
 </head>
 <body>
@@ -2491,7 +2750,7 @@
   </div>
 </div>
 
-<script src="sprites.js?v=1.0.42"></script>
+<script src="sprites.js?v=1.0.43"></script>
 <script>
 (() => {
   'use strict';
@@ -6760,7 +7019,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.42';
+  const CLIENT_BUILD = '1.0.43';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -9511,6 +9770,33 @@
     moonwhite: { h: 212, sMin: 0.04, sMax: 0.16, sMul: 0.22, lMul: 1.14, ivory: false },
     inkblack:  { h: 218, sMin: 0.05, sMax: 0.22, sMul: 0.30, lMul: 0.56, ivory: true  },
   };
+  function getInkHeadX(sp) {
+    if (!sp) return 0.5;
+    if (typeof sp._hx === 'number') return sp._hx;
+    try {
+      const c = document.createElement('canvas'); c.width = sp.w; c.height = Math.max(12, Math.round(sp.h * 0.20));
+      const oc = c.getContext('2d', { willReadFrequently: true });
+      oc.drawImage(sp.im, 0, 0, sp.w, c.height, 0, 0, sp.w, c.height);
+      const d = oc.getImageData(0, 0, sp.w, c.height).data;
+      // Bias slightly toward sp.x so raised sword tips at corners don't drag the head X off-center
+      let sx = 0, wsum = 0;
+      const band = sp.h * 0.26;
+      const y0 = Math.floor(sp.h * 0.03), y1 = c.height;
+      for (let y = y0; y < y1; y++) {
+        for (let x = 0; x < sp.w; x++) {
+          const a = d[(y * sp.w + x) * 4 + 3];
+          if (a < 100) continue;
+          const dist = Math.abs(x - sp.w * sp.x);
+          const wt = dist < band ? 1.0 : 0.08;
+          sx += x * wt; wsum += wt;
+        }
+      }
+      sp._hx = wsum > 10 ? Math.max(0.25, Math.min(0.75, (sx / wsum) / sp.w)) : sp.x;
+    } catch (_) {
+      sp._hx = sp.x;
+    }
+    return sp._hx;
+  }
   function getInkDyedSource(key, toneId) {
     const sp = getInkSprite(key);
     if (!sp) return null;
@@ -9532,7 +9818,8 @@
         if (l < 0.20) continue; // preserve dark ink outlines & black hair
         // Protect warm peach/tan skin (works for both fair female & slightly tanner male heroes)
         const px = (i >> 2) % sp.w, py = ((i >> 2) / sp.w) | 0;
-        const inFaceZone = (py > sp.h * 0.04 && py < sp.h * 0.23 && Math.abs(px - sp.w * 0.50) < sp.h * 0.095);
+        const hxPx = sp.w * (typeof sp._hx === 'number' ? sp._hx : (sp._hx = getInkHeadX(sp)));
+        const inFaceZone = (py > sp.h * 0.03 && py < sp.h * 0.24 && Math.abs(px - hxPx) < sp.h * 0.105);
         const isSkin = (h >= 12 && h <= 46 && s >= 0.08 && s <= 0.72 && l >= 0.36 && l <= 0.94 && r >= g - 2 && r > b + 8)
                     || (inFaceZone && l >= 0.28 && ((h >= 0 && h <= 48) || h >= 340) && r > b);
         if (isSkin) continue;
@@ -10406,7 +10693,7 @@
     }
     ctx.restore();
   }
-  function drawCosmeticWings(ctx, id, time, isHit, tier = null) {
+  function drawCosmeticWings(ctx, id, time, isHit, tier = null, isStill = false) {
     if (!id) return;
     const INK = RO_INK;
     if (!isHit && (tier === 'gold' || tier === 'silver')) drawWingTierFx(ctx, tier, time, 'back');
@@ -10425,7 +10712,7 @@
       const tw = id === 'wing_bow' ? 62 : id === 'wing_fly' ? 58 : id === 'wing_dragonfly' ? 76 : 74;
       const th = tw * (_wsp.h / _wsp.w);
       const hw = _wsp.w * 0.5, dhw = tw * 0.5;
-      const flapAng = id === 'wing_bow' ? flap * 0.28 : flap * 0.58;
+      const flapAng = isStill ? 0 : (id === 'wing_bow' ? flap * 0.28 : flap * 0.58);
       // Left half & right half flap independently around center spine for lively motion!
       ctx.save(); ctx.translate(0, -5.5);
       ctx.save(); ctx.rotate(-flapAng);
@@ -10989,15 +11276,16 @@
       // Crop upper-body/portrait centered around head X for crisp RPG HUD bust!
       const cropH = _hSp.h * 0.44;
       const cropW = Math.min(_hSp.w, cropH);
-      const sx = Math.max(0, Math.min(_hSp.w - cropW, _hSp.w * _hSp.x - cropW * 0.5));
-      const sy = _hKey === 'hero_sword_f' ? _hSp.h * 0.04 : _hSp.h * 0.01;
+      const hx = getInkHeadX(_hSp);
+      const sx = Math.max(0, Math.min(_hSp.w - cropW, _hSp.w * hx - cropW * 0.5));
+      const sy = _hSp.h * 0.015;
       ctx.save();
       ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(src, sx, sy, cropW, cropH, 0, 0, sz, sz);
       ctx.restore();
       return;
     }
-    const scale = opts.scale || 1, isHit = opts.hitFlash > 0;
+    const scale = opts.scale || 1, isHit = opts.hitFlash > 0, isStill = !!opts.still;
     const sect = ch.sectId ? SECTS[ch.sectId] : null;
     const tier = ch.realmTier || 0;
     const isFemale = !!(ch && ch.gender === 'female');
@@ -11061,9 +11349,11 @@
     const levY = mountObj
       ? ((_inkMCfg ? _inkMCfg.riderY : mountObj.seatY) + mountBob)
       : (opts.noLev ? 0 : (tier >= 4 ? (-8.0 + Math.sin(time * 2.4) * 1.8) : tier === 3 ? (-6.0 + Math.sin(time * 2.8) * 1.6) : tier === 2 ? (-4.2 + Math.sin(time * 3.2) * 1.4) : 0));
-    const bob = mountObj
-      ? levY
-      : (levY + (tier >= 2 ? 0 : Math.abs(Math.sin(walkPhase)) * -1.9) + Math.sin(time * 2.6) * 0.45);
+    const bob = isStill
+      ? (mountObj ? levY : 0)
+      : (mountObj
+          ? levY
+          : (levY + (tier >= 2 ? 0 : Math.abs(Math.sin(walkPhase)) * -1.9) + Math.sin(time * 2.6) * 0.45));
     const step = (mountObj || tier >= 2) ? 0 : Math.sin(walkPhase) * 2.6;
     const wind = Math.sin(time * 3.1 + walkPhase * 0.4) * 2.2;
 
@@ -11196,19 +11486,21 @@
         : (typeof getOwnedCosmeticTier === 'function' ? getOwnedCosmeticTier(cos.wings) : null);
       ctx.save();
       if (_hSp) ctx.translate(0, -16);
-      drawCosmeticWings(ctx, cos.wings, time, isHit, wTier);
+      drawCosmeticWings(ctx, cos.wings, isStill ? 0 : time, isHit, wTier, isStill);
       ctx.restore();
     }
 
     if (_hSp) {
-      const drawH = _hKey === 'hero_sword_f' ? 62 : 60;
+      const drawH = 64;
       const drawW = drawH * (_hSp.w / _hSp.h);
       const src = isHit ? getInkFxSource(_hKey, 'hit') : (getInkDyedSource(_hKey, app.outfitTone) || _hSp.im);
-      const breath = 1 + Math.sin(time * 2.5) * 0.012;
-      const lean = Math.sin(walkPhase) * (mountObj ? 0.012 : 0.028);
-      const swayAmp = (mountObj || Math.abs(Math.sin(walkPhase)) > 0.12) ? 2.5 : 1.3;
+      const cf = (!isStill && ch && ch.castFlash > 0) ? Math.min(1, ch.castFlash / 0.22) : 0;
+      const breath = isStill ? 1 : (1 + Math.sin(time * 2.5) * 0.012 + cf * 0.025);
+      const lean = isStill ? 0 : (Math.sin(walkPhase) * (mountObj ? 0.012 : 0.028) + cf * 0.11);
+      const lungeX = cf * 3.8;
+      const swayAmp = isStill ? 0 : ((mountObj || Math.abs(Math.sin(walkPhase)) > 0.12 || cf > 0.1) ? 2.4 : 1.2);
       ctx.save();
-      ctx.translate(0, 17);
+      ctx.translate(lungeX, 17);
       ctx.rotate(lean);
       ctx.scale(1 / breath, breath);
       if (_hSp.f) ctx.scale(-1, 1);
@@ -14745,9 +15037,9 @@
     // Draped RO Emerald Cliff Vines along the expanded rim
     for (const [vx, vy, vl] of [[-565, 350, 40], [-320, 424, 46], [-115, 420, 38], [135, 432, 48], [365, 412, 42], [558, 332, 36]]) {
       const sway = Math.sin(time * 1.9 + vx * 0.05) * 2.5;
-      ctx.strokeStyle = '#15803d'; ctx.lineWidth = 2.6;
+      ctx.strokeStyle = '#254a3a'; ctx.lineWidth = 2.4;
       ctx.beginPath(); ctx.moveTo(vx, vy); ctx.quadraticCurveTo(vx + sway * 0.5, vy + vl * 0.5, vx + sway, vy + vl); ctx.stroke();
-      ctx.fillStyle = '#4ade80'; ctx.strokeStyle = RO_INK; ctx.lineWidth = 0.8;
+      ctx.fillStyle = '#487a62'; ctx.strokeStyle = 'rgba(18,24,26,0.72)'; ctx.lineWidth = 0.75;
       for (let k = 1; k <= 3; k++) {
         ctx.beginPath(); ctx.ellipse(vx + sway * (k / 3) + (k % 2 ? 3 : -3), vy + vl * (k / 3.4), 3.6, 2.0, k % 2 ? 0.4 : -0.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
@@ -14821,8 +15113,10 @@
     ctx.beginPath(); ctx.arc(0, 0, 68, 0, Math.PI * 2); ctx.stroke();
     ctx.strokeStyle = 'rgba(15,24,30,0.45)'; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.arc(0, 0, 72, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = 'rgba(245,216,138,0.34)'; ctx.lineWidth = 1.25; ctx.setLineDash([7, 5]);
-    ctx.beginPath(); ctx.arc(0, 0, 48, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(218,194,136,0.34)'; ctx.lineWidth = 1.15;
+    ctx.beginPath(); ctx.arc(0, 0, 48, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(18,28,30,0.38)'; ctx.lineWidth = 0.9;
+    ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.stroke();
     for (let k = 0; k < 8; k++) {
       const a = (k * Math.PI) / 4;
       ctx.beginPath(); ctx.moveTo(Math.cos(a) * 48, Math.sin(a) * 48); ctx.lineTo(Math.cos(a) * 68, Math.sin(a) * 68); ctx.stroke();
@@ -14837,20 +15131,26 @@
       ctx.bezierCurveTo(88, 80, 16, 154, -132, 214);
       ctx.bezierCurveTo(-254, 264, -392, 310, -508, 445);
     };
-    ctx.strokeStyle = '#7c8a8c'; ctx.lineWidth = 50; drawBrookPath(); ctx.stroke();
-    ctx.strokeStyle = RO_INK; ctx.lineWidth = 42; drawBrookPath(); ctx.stroke();
-    ctx.strokeStyle = '#126470'; ctx.lineWidth = 38; drawBrookPath(); ctx.stroke();
-    ctx.strokeStyle = '#2498a6'; ctx.lineWidth = 25; drawBrookPath(); ctx.stroke();
-    ctx.strokeStyle = 'rgba(204,251,241,0.56)'; ctx.lineWidth = 2.1; ctx.setLineDash([14, 18]);
-    ctx.lineDashOffset = -time * 26;
-    drawBrookPath(); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(42,60,54,0.52)'; ctx.lineWidth = 56; drawBrookPath(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(92,108,104,0.68)'; ctx.lineWidth = 48; drawBrookPath(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(18,28,30,0.78)'; ctx.lineWidth = 41; drawBrookPath(); ctx.stroke();
+    ctx.strokeStyle = '#1b3c42'; ctx.lineWidth = 36; drawBrookPath(); ctx.stroke();
+    ctx.strokeStyle = '#2b5860'; ctx.lineWidth = 22; drawBrookPath(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(168,208,204,0.22)'; ctx.lineWidth = 9; drawBrookPath(); ctx.stroke();
+    // Gentle flowing ink-wash silk current strokes (no dashed harsh line)
+    ctx.save();
+    ctx.strokeStyle = 'rgba(218,238,234,0.26)'; ctx.lineWidth = 1.4;
+    ctx.globalAlpha = 0.55 + Math.sin(time * 1.8) * 0.18;
+    ctx.translate(Math.sin(time * 0.9) * 1.5, Math.cos(time * 0.9) * 1.2);
+    drawBrookPath(); ctx.stroke();
+    ctx.restore();
 
     // SW Moonlit Spirit Pond with Animated Swimming Koi Fish, Emerald Lotus Pads & Multi-Petal Pink Blossoms!
     ctx.save(); ctx.translate(-175, 240);
-    ctx.fillStyle = '#6c7a7e'; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.6;
+    ctx.fillStyle = 'rgba(54,68,66,0.78)'; ctx.strokeStyle = 'rgba(18,26,28,0.76)'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.ellipse(0, 0, 92, 52, -0.14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     const pondG = ctx.createRadialGradient(-14, -8, 6, 0, 0, 84);
-    pondG.addColorStop(0, '#38bcc4'); pondG.addColorStop(0.55, '#176e7a'); pondG.addColorStop(1, '#0e3c47');
+    pondG.addColorStop(0, '#3a6f75'); pondG.addColorStop(0.55, '#1d444b'); pondG.addColorStop(1, '#10262b');
     ctx.fillStyle = pondG; ctx.beginPath(); ctx.ellipse(0, 0, 84, 45, -0.14, 0, Math.PI * 2); ctx.fill();
     // 2 Animated Swimming Orange-White Koi Fish (錦鯉)!
     for (let ki = 0; ki < 2; ki++) {
@@ -14877,13 +15177,13 @@
       ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.ellipse(rx - 2, ry - 1.5, rw * 0.5, rh * 0.42, 0.15, 0, Math.PI * 2); ctx.fill();
     }
     for (const [lx, ly, lr, hasFl] of [[-48, 12, 9.5, true], [36, -15, 8.2, false], [-30, -20, 7.6, false], [46, 11, 9.0, true]]) {
-      ctx.fillStyle = '#16a34a'; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.05;
+      ctx.fillStyle = '#2d5e49'; ctx.strokeStyle = 'rgba(18,26,24,0.78)'; ctx.lineWidth = 0.95;
       ctx.beginPath(); ctx.moveTo(lx, ly); ctx.ellipse(lx, ly, lr, lr * 0.60, 0.3, 0.32, Math.PI * 2); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx - lr * 0.65, ly); ctx.stroke();
+      ctx.strokeStyle = '#62947b'; ctx.lineWidth = 0.65; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx - lr * 0.65, ly); ctx.stroke();
       if (hasFl) {
         for (let p = 0; p < 5; p++) {
           const pa = (p / 5) * Math.PI * 2;
-          ctx.fillStyle = p % 2 ? '#f472b6' : '#fbcfe8'; ctx.strokeStyle = RO_INK; ctx.lineWidth = 0.6;
+          ctx.fillStyle = p % 2 ? '#d49aa6' : '#f2dce0'; ctx.strokeStyle = RO_INK; ctx.lineWidth = 0.6;
           ctx.beginPath(); ctx.ellipse(lx + 1 + Math.cos(pa) * 2.8, ly - 1.5 + Math.sin(pa) * 1.9, 2.4, 1.3, pa, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         }
         ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(lx + 1, ly - 1.5, 1.4, 0, Math.PI * 2); ctx.fill();
@@ -14900,10 +15200,9 @@
         for (let s = 0; s <= steps; s++) {
           const t = s / steps, sx = x0 + (x1 - x0) * t, sy = y0 + (y1 - y0) * t;
           ctx.save(); ctx.translate(sx, sy); ctx.rotate(ang + ((s % 2) ? 0.07 : -0.06));
-          ctx.fillStyle = 'rgba(232,220,192,0.32)'; ctx.strokeStyle = 'rgba(27,19,29,0.56)'; ctx.lineWidth = 1.15;
-          ctx.beginPath(); ctx.roundRect(-12, -16, 24, 32, 5); ctx.fill(); ctx.stroke();
-          ctx.strokeStyle = 'rgba(255,250,232,0.28)'; ctx.lineWidth = 0.9;
-          ctx.beginPath(); ctx.moveTo(-9, -13); ctx.lineTo(9, -13); ctx.stroke();
+          ctx.fillStyle = (s % 2) ? 'rgba(210,202,182,0.16)' : 'rgba(196,190,172,0.13)';
+          ctx.strokeStyle = 'rgba(16,24,26,0.34)'; ctx.lineWidth = 0.9;
+          ctx.beginPath(); ctx.roundRect(-11.5, -15, 23, 30, 6); ctx.fill(); ctx.stroke();
           ctx.restore();
         }
       }
@@ -14919,7 +15218,16 @@
     drawSteppingCurve([[-22, 58], [8, 168], [18, 256]]);
     drawSteppingCurve([[-42, 46], [-208, 128], [-358, 198]]);
 
-    // 3D RO Payon Timber-Stone Arched Footbridge over Jade Brook (青石朱欄曲水拱橋)
+    // 3D Gongbi Timber-Stone Arched Footbridge over Jade Brook (青石朱欄曲水拱橋)
+    const _brSp = getInkSprite('town_bridge');
+    if (_brSp) {
+      ctx.save(); ctx.translate(109, 41);
+      ctx.fillStyle = 'rgba(8,14,18,0.34)'; ctx.beginPath(); ctx.ellipse(2, 16, 52, 20, 0.45, 0, Math.PI * 2); ctx.fill();
+      ctx.scale(-1, 1); // mirror NE-SW angle -> NW-SE to cross brook cleanly!
+      const bw = 126, bh = bw * (_brSp.h / _brSp.w);
+      ctx.drawImage(_brSp.im, -bw * _brSp.x, -bh * _brSp.y, bw, bh);
+      ctx.restore();
+    } else {
     ctx.save(); ctx.translate(106, 40); ctx.rotate(0.656);
     ctx.fillStyle = 'rgba(10,16,24,0.44)'; ctx.beginPath(); ctx.roundRect(-38, -16, 76, 44, 5); ctx.fill();
     const brG = ctx.createLinearGradient(-35, 0, 35, 0);
@@ -14938,6 +15246,7 @@
       ctx.beginPath(); ctx.arc(px, 20.5, 2.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
     ctx.restore();
+    }
     ctx.restore(); // end interior cliff clip
 
     // Cascading Silver Waterfall spilling off the SW Cliff Edge into the Mist Abyss (懸崖飛瀑!)
@@ -14945,9 +15254,11 @@
     const wfG = ctx.createLinearGradient(0, 0, 0, 145);
     wfG.addColorStop(0, 'rgba(204,251,241,0.72)'); wfG.addColorStop(0.5, 'rgba(94,234,212,0.38)'); wfG.addColorStop(1, 'rgba(94,234,212,0)');
     ctx.fillStyle = wfG; ctx.fillRect(-18, 0, 36, 145);
-    ctx.strokeStyle = 'rgba(255,255,255,0.68)'; ctx.lineWidth = 1.8; ctx.setLineDash([10, 10]); ctx.lineDashOffset = -time * 58;
-    for (const wx of [-9, 0, 8]) { ctx.beginPath(); ctx.moveTo(wx, 2); ctx.lineTo(wx - 2, 128); ctx.stroke(); }
-    ctx.setLineDash([]);
+    for (const wx of [-9, 0, 8]) {
+      const ph = ((time * 0.55 + (wx + 12) * 0.04) % 1);
+      ctx.strokeStyle = `rgba(220,242,238,${(1 - ph) * 0.42})`; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(wx, 4 + ph * 45); ctx.lineTo(wx - 2, 58 + ph * 72); ctx.stroke();
+    }
     const mistG = ctx.createRadialGradient(0, 20, 4, 0, 20, 54);
     mistG.addColorStop(0, 'rgba(236,254,255,0.42)'); mistG.addColorStop(1, 'rgba(204,251,241,0)');
     ctx.fillStyle = mistG; ctx.beginPath(); ctx.ellipse(0, 20, 54, 22, 0, 0, Math.PI * 2); ctx.fill();
@@ -14970,6 +15281,19 @@
 
     // ---- 5. 2.5D RO Payon/Kunlun Architectural & Nature Drawables (TRUE Y-SORTING!) ----
     const drawNorthArchway = () => {
+      const _aSp = getInkSprite('town_archway');
+      if (_aSp) {
+        ctx.save(); ctx.translate(0, -294);
+        const aw = 216, ah = aw * (_aSp.h / _aSp.w);
+        const dx = -aw * _aSp.x, dy = 14 - ah * _aSp.y;
+        ctx.drawImage(_aSp.im, dx, dy, aw, ah);
+        ctx.fillStyle = '#f3dfb0'; ctx.strokeStyle = 'rgba(24,14,8,0.85)'; ctx.lineWidth = 2.0;
+        ctx.font = `900 10px ${BRUSH_FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.strokeText('黃楓谷仙坊', 0, dy + ah * 0.365);
+        ctx.fillText('黃楓谷仙坊', 0, dy + ah * 0.365);
+        ctx.restore();
+        return;
+      }
       ctx.save(); ctx.translate(0, -292);
       ctx.fillStyle = '#475569'; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.5;
       ctx.fillRect(-70, -50, 11, 52); ctx.strokeRect(-70, -50, 11, 52);
@@ -14991,6 +15315,18 @@
 
     // True 2.5D Dimensional RO Glazed-Roof Pavilion (3D angled side wall, stone plinth, veranda, warm glowing shoji!)
     const drawRoPavilion = (px, py, sc, roofHi, roofMid, roofDk, glowCol, extra) => {
+      const _pk = extra === 'alchemy' ? 'town_pavilion_gold' : (roofHi === '#b91c1c' ? 'town_pavilion_red' : 'town_pavilion_jade');
+      const _pSp = getInkSprite(_pk);
+      if (_pSp) {
+        ctx.save(); ctx.translate(px, py); ctx.scale(sc, sc);
+        const sh = ctx.createRadialGradient(0, 14, 14, 0, 14, 74);
+        sh.addColorStop(0, 'rgba(8,14,18,0.48)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(0, 14, 72, 26, 0, 0, Math.PI * 2); ctx.fill();
+        const pw = 166, ph = pw * (_pSp.h / _pSp.w);
+        ctx.drawImage(_pSp.im, -pw * _pSp.x, 22 - ph * _pSp.y, pw, ph);
+        ctx.restore();
+        return;
+      }
       ctx.save(); ctx.translate(px, py); ctx.scale(sc, sc);
       // Cast diagonal ground shadow
       ctx.fillStyle = 'rgba(12,16,28,0.38)';
@@ -15060,6 +15396,17 @@
     };
 
     const drawMonolith = () => {
+      const _mSp = getInkSprite('town_stele');
+      if (_mSp) {
+        ctx.save(); ctx.translate(-520, -182);
+        const sh = ctx.createRadialGradient(0, 14, 4, 0, 14, 30);
+        sh.addColorStop(0, 'rgba(8,14,18,0.46)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(0, 14, 28, 10, 0, 0, Math.PI * 2); ctx.fill();
+        const mh = 80, mw = mh * (_mSp.w / _mSp.h);
+        ctx.drawImage(_mSp.im, -mw * _mSp.x, 16 - mh * _mSp.y, mw, mh);
+        ctx.restore();
+        return;
+      }
       ctx.save(); ctx.translate(-520, -182);
       ctx.fillStyle = 'rgba(12,16,26,0.42)'; ctx.beginPath(); ctx.ellipse(0, 14, 26, 9, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#475569'; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.6;
@@ -15071,6 +15418,18 @@
 
     // RO Cel-Shaded Layered Autumn Maple Tree (bold dark outline + sunlit amber-crimson clusters!)
     const drawMapleTree = (tx, ty, sc) => {
+      const _tSp = getInkSprite('town_maple');
+      if (_tSp) {
+        ctx.save(); ctx.translate(tx, ty); ctx.scale(sc, sc);
+        const sh = ctx.createRadialGradient(2, 12, 8, 2, 12, 42);
+        sh.addColorStop(0, 'rgba(8,14,18,0.38)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(2, 12, 40, 13, 0, 0, Math.PI * 2); ctx.fill();
+        const th = 112, tw = th * (_tSp.w / _tSp.h);
+        ctx.translate(0, 14); ctx.rotate(Math.sin(time * 1.1 + tx * 0.03) * 0.014);
+        ctx.drawImage(_tSp.im, -tw * _tSp.x, -th * _tSp.y, tw, th);
+        ctx.restore();
+        return;
+      }
       const sw = Math.sin(time * 1.4 + tx * 0.03) * 1.8;
       ctx.save(); ctx.translate(tx, ty); ctx.scale(sc, sc);
       ctx.fillStyle = 'rgba(12,16,26,0.34)'; ctx.beginPath(); ctx.ellipse(2, 11, 34, 10, 0, 0, Math.PI * 2); ctx.fill();
@@ -15105,6 +15464,18 @@
     };
 
     const drawCliffPine = (px, py, sc) => {
+      const _tSp = getInkSprite('town_pine');
+      if (_tSp) {
+        ctx.save(); ctx.translate(px, py); ctx.scale(sc, sc);
+        const sh = ctx.createRadialGradient(2, 11, 8, 2, 11, 40);
+        sh.addColorStop(0, 'rgba(8,14,18,0.38)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(2, 11, 38, 12, 0, 0, Math.PI * 2); ctx.fill();
+        const th = 104, tw = th * (_tSp.w / _tSp.h);
+        if (px < 0) ctx.scale(-1, 1);
+        ctx.drawImage(_tSp.im, -tw * _tSp.x, 14 - th * _tSp.y, tw, th);
+        ctx.restore();
+        return;
+      }
       ctx.save(); ctx.translate(px, py); ctx.scale(sc, sc);
       ctx.fillStyle = 'rgba(12,16,26,0.34)'; ctx.beginPath(); ctx.ellipse(2, 10, 28, 9, 0, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = RO_INK; ctx.lineWidth = 7.2;
@@ -15123,6 +15494,18 @@
     };
 
     const drawBambooCluster = (bx, by) => {
+      const _tSp = getInkSprite('town_bamboo');
+      if (_tSp) {
+        ctx.save(); ctx.translate(bx, by);
+        const sh = ctx.createRadialGradient(0, 8, 6, 0, 8, 30);
+        sh.addColorStop(0, 'rgba(8,14,18,0.34)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(0, 8, 28, 10, 0, 0, Math.PI * 2); ctx.fill();
+        const th = 96, tw = th * (_tSp.w / _tSp.h);
+        ctx.translate(0, 10); ctx.rotate(Math.sin(time * 1.5 + bx * 0.04) * 0.022);
+        ctx.drawImage(_tSp.im, -tw * _tSp.x, -th * _tSp.y, tw, th);
+        ctx.restore();
+        return;
+      }
       const sw = Math.sin(time * 1.8 + bx * 0.04) * 2.4;
       ctx.save(); ctx.translate(bx, by);
       for (const [ox, h] of [[-10, 48], [-2, 56], [7, 44], [14, 38]]) {
@@ -15147,6 +15530,12 @@
       const g = ctx.createRadialGradient(lx, ly - 16, 2, lx, ly - 16, 38);
       g.addColorStop(0, 'rgba(254,240,138,0.62)'); g.addColorStop(0.55, 'rgba(245,158,11,0.22)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(lx, ly - 16, 38, 0, Math.PI * 2); ctx.fill();
+      const _lSp = getInkSprite('town_lantern');
+      if (_lSp) {
+        const lh = 48, lw = lh * (_lSp.w / _lSp.h);
+        ctx.drawImage(_lSp.im, lx - lw * _lSp.x, ly + 10 - lh * _lSp.y, lw, lh);
+        return;
+      }
       ctx.fillStyle = '#64748b'; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.25;
       ctx.fillRect(lx - 6, ly + 2, 12, 4.5); ctx.strokeRect(lx - 6, ly + 2, 12, 4.5);
       ctx.fillRect(lx - 2.4, ly - 14, 4.8, 16); ctx.strokeRect(lx - 2.4, ly - 14, 4.8, 16);
@@ -22513,8 +22902,8 @@
         ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
         ctx.save(); ctx.rotate(state.time * 1.2);
         ctx.strokeStyle = 'rgba(94,234,212,0.68)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.95, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = 'rgba(153,246,228,0.45)'; ctx.lineWidth = 1.0; ctx.setLineDash([8, 6]);
-        ctx.beginPath(); ctx.arc(0, 0, z.r * 0.68, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = 'rgba(153,246,228,0.42)'; ctx.lineWidth = 1.0;
+        for (let k = 0; k < 4; k++) { const a0 = k * Math.PI * 0.5; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.68, a0 + 0.14, a0 + Math.PI * 0.5 - 0.14); ctx.stroke(); }
         ctx.restore();
       } else if (z.kind === 'void_rift') {
         const vg = ctx.createRadialGradient(0, 0, 4, 0, 0, z.r);
@@ -22533,8 +22922,8 @@
         ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
         ctx.save(); ctx.rotate(state.time * 0.65);
         ctx.strokeStyle = 'rgba(94,234,212,0.75)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, z.r * 0.94, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = 'rgba(253,224,71,0.55)'; ctx.lineWidth = 1.1; ctx.setLineDash([7, 7]);
-        ctx.beginPath(); ctx.arc(0, 0, z.r * 0.66, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = 'rgba(232,206,138,0.48)'; ctx.lineWidth = 1.05;
+        ctx.beginPath(); ctx.arc(0, 0, z.r * 0.66, 0, Math.PI * 2); ctx.stroke();
         for (let k = 0; k < 12; k++) {
           const ca = (k / 12) * Math.PI * 2;
           ctx.beginPath(); ctx.moveTo(Math.cos(ca) * z.r * 0.84, Math.sin(ca) * z.r * 0.84); ctx.lineTo(Math.cos(ca) * z.r * 0.94, Math.sin(ca) * z.r * 0.94); ctx.stroke();
@@ -22568,8 +22957,10 @@
         const tg = ctx.createRadialGradient(0, 0, 4, 0, 0, z.r);
         tg.addColorStop(0, 'rgba(74,222,128,0.20)'); tg.addColorStop(0.7, 'rgba(21,128,61,0.12)'); tg.addColorStop(1, 'rgba(34,197,94,0)');
         ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = 'rgba(134,239,172,0.52)'; ctx.lineWidth = 1.4; ctx.setLineDash([6, 6]);
-        ctx.beginPath(); ctx.arc(0, 0, z.r * 0.9, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = 'rgba(18,34,26,0.42)'; ctx.lineWidth = 3.0;
+        ctx.beginPath(); ctx.arc(0, 0, z.r * 0.92, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(134,218,162,0.52)'; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.arc(0, 0, z.r * 0.90, 0, Math.PI * 2); ctx.stroke();
       } else {
         const fg = ctx.createRadialGradient(0, 0, 4, 0, 0, z.r);
         fg.addColorStop(0, 'rgba(254,240,138,0.20)'); fg.addColorStop(0.6, 'rgba(249,115,22,0.14)'); fg.addColorStop(1, 'rgba(220,38,38,0)');
@@ -22596,8 +22987,11 @@
         gr.addColorStop(0, 'rgba(56,189,248,0.82)'); gr.addColorStop(1, 'rgba(56,189,248,0)');
         ctx.fillStyle = gr; ctx.fillRect(pk.x - 11, pk.y - h, 22, h);
         ctx.save(); ctx.translate(pk.x, pk.y + 4); ctx.scale(1, 0.48); ctx.rotate(state.time * 3.2);
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.0; ctx.setLineDash([6, 4]);
-        ctx.beginPath(); ctx.arc(0, 0, 17 + Math.sin(state.time * 6) * 2, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        const mr = 17 + Math.sin(state.time * 6) * 2;
+        ctx.strokeStyle = 'rgba(125,211,252,0.72)'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(0, 0, mr, 0, Math.PI * 1.4); ctx.stroke();
+        ctx.strokeStyle = 'rgba(224,242,254,0.42)'; ctx.lineWidth = 1.0;
+        ctx.beginPath(); ctx.arc(0, 0, mr * 0.72, Math.PI * 0.6, Math.PI * 2); ctx.stroke();
         ctx.restore();
         const og = ctx.createRadialGradient(pk.x, pk.y + bob, 2, pk.x, pk.y + bob, 14);
         og.addColorStop(0, '#e0f2fe'); og.addColorStop(0.55, '#0284c7'); og.addColorStop(1, 'rgba(2,132,199,0)');
@@ -22751,8 +23145,10 @@
         const sg = ctx.createRadialGradient(0, 0, 8, 0, 0, ev.r);
         sg.addColorStop(0, 'rgba(94,234,212,0.42)'); sg.addColorStop(0.7, 'rgba(16,185,129,0.22)'); sg.addColorStop(1, 'rgba(16,185,129,0)');
         ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, ev.r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#2dd4bf'; ctx.lineWidth = 2.6; ctx.setLineDash([10, 6]);
-        ctx.beginPath(); ctx.arc(0, 0, ev.r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = 'rgba(14,26,28,0.42)'; ctx.lineWidth = 3.8;
+        ctx.beginPath(); ctx.arc(0, 0, ev.r + 1, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(94,214,196,0.78)'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(0, 0, ev.r, 0, Math.PI * 2); ctx.stroke();
         // Charge Progress Arc
         ctx.strokeStyle = '#fde047'; ctx.lineWidth = 5.5;
         ctx.beginPath(); ctx.arc(0, 0, ev.r - 5, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2); ctx.stroke();
@@ -22766,8 +23162,10 @@
         const cg = ctx.createRadialGradient(0, 0, 10, 0, 0, ev.r);
         cg.addColorStop(0, 'rgba(250,204,21,0.36)'); cg.addColorStop(0.72, 'rgba(234,179,8,0.14)'); cg.addColorStop(1, 'rgba(234,179,8,0)');
         ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, ev.r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.4; ctx.setLineDash([8, 5]);
-        ctx.beginPath(); ctx.arc(0, 0, ev.r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = 'rgba(18,22,20,0.42)'; ctx.lineWidth = 3.6;
+        ctx.beginPath(); ctx.arc(0, 0, ev.r + 1, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(226,192,102,0.78)'; ctx.lineWidth = 1.7;
+        ctx.beginPath(); ctx.arc(0, 0, ev.r, 0, Math.PI * 2); ctx.stroke();
         const _chS = getInkSprite('evt_chest'); if (_chS) { const dh = 54, dw = dh * (_chS.w / _chS.h); ctx.drawImage(_chS.im, -dw * 0.5, -dh * 0.56 + bob, dw, dh); } else { ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(0, bob, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.font = '26px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('📦', 0, 9 + bob); }
         ctx.font = `900 11.5px ${CALLIG_FONT}`; ctx.fillStyle = '#fef08a';
         ctx.fillText(`古修寶箱・3格內自動開啟 (${Math.ceil(ev.timeLeft)}s)`, 0, -ev.r - 6);
@@ -22780,8 +23178,10 @@
         const ag = ctx.createRadialGradient(0, 0, 6, 0, 0, ev.r);
         ag.addColorStop(0, isAlt ? 'rgba(244,63,94,0.36)' : 'rgba(250,204,21,0.36)'); ag.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(0, 0, ev.r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]);
-        ctx.beginPath(); ctx.arc(0, 0, ev.r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = 'rgba(18,20,22,0.40)'; ctx.lineWidth = 3.4;
+        ctx.beginPath(); ctx.arc(0, 0, ev.r + 1, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = col; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(0, 0, ev.r, 0, Math.PI * 2); ctx.stroke();
         const _amS = getInkSprite(isAlt ? 'evt_altar' : 'evt_merchant'); if (_amS) { const dh = isAlt ? 62 : 68, dw = dh * (_amS.w / _amS.h); ctx.drawImage(_amS.im, -dw * _amS.x, 18 - dh * _amS.y + bob * 0.5, dw, dh); } else { ctx.font = '28px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(isAlt ? '🏮' : '🧙', 0, 9 + bob); }
         ctx.font = `900 11.5px ${CALLIG_FONT}`; ctx.fillStyle = '#fef08a';
         ctx.fillText(`${isAlt ? '聚靈古碑・靠近抉擇' : '奇淵黑市商隊'} (${Math.ceil(ev.timeLeft)}s)`, 0, -ev.r - 6);
@@ -22799,8 +23199,10 @@
       ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, 195, 0, Math.PI * 2); ctx.fill();
       ctx.rotate(state.time * 0.55);
       ctx.strokeStyle = '#5eead4'; ctx.lineWidth = 2.0; ctx.beginPath(); ctx.arc(0, 0, 195, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.3; ctx.setLineDash([12, 8]);
-      ctx.beginPath(); ctx.arc(0, 0, 174, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(18,26,30,0.42)'; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.arc(0, 0, 197, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(232,206,138,0.62)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(0, 0, 174, 0, Math.PI * 2); ctx.stroke();
       for (let k = 0; k < 8; k++) {
         const ba = (k / 8) * Math.PI * 2;
         ctx.strokeStyle = 'rgba(232,121,249,0.75)'; ctx.lineWidth = 1.4;
@@ -22810,8 +23212,9 @@
     }
     if (autoHunt) {
       ctx.save(); ctx.translate(p.x, p.y + 13); ctx.scale(1, 0.5); ctx.rotate(state.time * 2.4);
-      ctx.strokeStyle = 'rgba(52,211,153,0.78)'; ctx.lineWidth = 2.4; ctx.setLineDash([7, 5]);
-      ctx.beginPath(); ctx.arc(0, 0, 27, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+      ctx.strokeStyle = 'rgba(110,196,170,0.62)'; ctx.lineWidth = 1.6;
+      for (let k = 0; k < 4; k++) { const a0 = k * Math.PI * 0.5; ctx.beginPath(); ctx.arc(0, 0, 27, a0 + 0.18, a0 + Math.PI * 0.5 - 0.18); ctx.stroke(); }
+      ctx.restore();
     }
     if (isChaosAwakened(p.spiritRoot, p.realmTier) && (p.rootChaosCharges || 0) > 0) {
       const chCols = ['#fbbf24', '#38bdf8', '#4ade80', '#fb923c', '#d6b47a'];
@@ -22901,8 +23304,10 @@
               const col = e.eventRole === 'chest' ? '#facc15' : e.eventRole === 'goblin' ? '#fbbf24' : '#c084fc';
               const ico = e.eventRole === 'chest' ? '📦' : e.eventRole === 'goblin' ? '🐭' : '🚩';
               if (e.eventRole === 'pillar') {
-                ctx.strokeStyle = 'rgba(192,132,252,0.45)'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
-                ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(p.x - e.x, p.y - e.y); ctx.stroke(); ctx.setLineDash([]);
+                ctx.strokeStyle = 'rgba(18,16,28,0.34)'; ctx.lineWidth = 3.2;
+                ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(p.x - e.x, p.y - e.y); ctx.stroke();
+                ctx.strokeStyle = 'rgba(196,154,236,0.52)'; ctx.lineWidth = 1.4;
+                ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(p.x - e.x, p.y - e.y); ctx.stroke();
               }
               const _eoK = e.eventRole === 'chest' ? 'evt_chest' : e.eventRole === 'goblin' ? 'evt_goblin' : 'evt_pillar';
               const _eoS = getInkSprite(_eoK);
@@ -22963,12 +23368,13 @@
               ctx.closePath(); ctx.stroke(); ctx.restore();
             }
             if (e.sunderTimer > 0) {
-              ctx.save(); ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.6; ctx.globalAlpha = 0.65; ctx.setLineDash([4, 3]);
-              ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 4.5, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+              ctx.save(); ctx.strokeStyle = '#d99b38'; ctx.lineWidth = 1.4; ctx.globalAlpha = 0.68;
+              for (let k = 0; k < 3; k++) { const a0 = state.time * 2.2 + k * (Math.PI * 2 / 3); ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 4.5, a0, a0 + 1.15); ctx.stroke(); }
+              ctx.restore();
             }
             if ((e.poisonStacks || 0) > 0 && e.poisonTimer > 0) {
-              ctx.save(); ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.40 + e.poisonStacks * 0.09; ctx.setLineDash([3, 3]);
-              ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 2.5, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+              ctx.save(); ctx.strokeStyle = '#4ea874'; ctx.lineWidth = 1.35; ctx.globalAlpha = 0.42 + e.poisonStacks * 0.09;
+              ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 2.5, 0, Math.PI * 2); ctx.stroke();
               if (e.isBoss || e.isMiniBoss) {
                 ctx.globalAlpha = 0.92; ctx.font = `900 10px ${CALLIG_FONT}`; ctx.fillStyle = '#4ade80'; ctx.textAlign = 'center';
                 ctx.fillText(`🧪×${e.poisonStacks}`, e.x, e.y - e.r - 12);
@@ -22991,10 +23397,17 @@
         yEntities.push({
           y: oy + 12,
           fn: () => {
-            ctx.save(); ctx.translate(p.x, p.y);
-            ctx.strokeStyle = isTr ? 'rgba(232,121,249,0.44)' : (isSw ? 'rgba(94,234,212,0.34)' : 'rgba(250,204,21,0.28)');
-            ctx.lineWidth = isTr ? 4.4 : (isSw ? 3.6 : 4.2); ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.arc(0, 0, ringR, a - 0.30, a); ctx.stroke();
+            ctx.save(); ctx.translate(p.x, p.y); ctx.lineCap = 'round';
+            if (!lowPowerMode) {
+              ctx.strokeStyle = 'rgba(12,18,22,0.46)';
+              ctx.lineWidth = isTr ? 6.8 : (isSw ? 5.6 : 6.0);
+              ctx.beginPath(); ctx.arc(0, 0, ringR, a - 0.42, a); ctx.stroke();
+            }
+            ctx.strokeStyle = isTr ? 'rgba(232,172,240,0.52)' : (isSw ? 'rgba(110,208,192,0.46)' : 'rgba(222,190,108,0.42)');
+            ctx.lineWidth = isTr ? 3.8 : (isSw ? 3.0 : 3.4);
+            ctx.beginPath(); ctx.arc(0, 0, ringR, a - 0.36, a); ctx.stroke();
+            ctx.strokeStyle = 'rgba(250,246,232,0.72)'; ctx.lineWidth = 1.1;
+            ctx.beginPath(); ctx.arc(0, 0, ringR, a - 0.22, a); ctx.stroke();
             ctx.restore();
 
             ctx.save(); ctx.translate(ox, oy); ctx.rotate(a + Math.PI / 2); ctx.scale(isTr ? 1.08 : 0.96, isTr ? 1.08 : 0.96);
@@ -23020,6 +23433,17 @@
         fn: () => {
           ctx.save(); ctx.translate(s.x, s.y); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
           if (s.kind === 'puppet') {
+            const _qSp = getInkSprite('mob_mo_iron_puppet');
+            if (_qSp) {
+              const qg = ctx.createRadialGradient(0, 6, 2, 0, 6, 20);
+              qg.addColorStop(0, 'rgba(94,196,168,0.36)'); qg.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = qg; ctx.beginPath(); ctx.ellipse(0, 12, 18, 6, 0, 0, Math.PI * 2); ctx.fill();
+              const dh = 46, dw = dh * (_qSp.w / _qSp.h);
+              ctx.save(); if ((s.vx || 0) < -1) ctx.scale(-1, 1);
+              ctx.drawImage(_qSp.im, -dw * _qSp.x, 12 - dh * _qSp.y, dw, dh);
+              ctx.restore();
+              ctx.restore(); return;
+            }
             const sw = Math.sin(state.time * 5 + s.x * 0.05) * 1.6;
             const qg = ctx.createRadialGradient(0, -2, 2, 0, -2, 22);
             qg.addColorStop(0, 'rgba(52,211,153,0.42)'); qg.addColorStop(1, 'rgba(16,185,129,0)');
@@ -23038,6 +23462,19 @@
             ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.1;
             ctx.beginPath(); ctx.moveTo(8.5, 3); ctx.lineTo(9.5, -13); ctx.quadraticCurveTo(13.5, -8, 10.5, 3); ctx.closePath(); ctx.fill(); ctx.stroke();
           } else {
+            const _bSp = getInkSprite('pet_spirit_bug');
+            if (_bSp) {
+              const gg = ctx.createRadialGradient(0, 0, 1, 0, 0, 13);
+              gg.addColorStop(0, 'rgba(232,202,118,0.42)'); gg.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fill();
+              const bw = 22, bh = bw * (_bSp.h / _bSp.w);
+              ctx.save();
+              ctx.translate(0, Math.sin(state.time * 24 + s.x) * 1.2);
+              if ((s.vx || 0) < -1) ctx.scale(-1, 1);
+              ctx.drawImage(_bSp.im, -bw * 0.5, -bh * 0.5, bw, bh);
+              ctx.restore();
+              ctx.restore(); return;
+            }
             const gg = ctx.createRadialGradient(0, 0, 1, 0, 0, 14);
             gg.addColorStop(0, 'rgba(253,224,71,0.52)'); gg.addColorStop(1, 'rgba(250,204,21,0)');
             ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
@@ -23079,34 +23516,53 @@
       ctx.save(); ctx.globalAlpha = projAlpha; ctx.translate(pr.x, pr.y); ctx.rotate(Math.atan2(pr.vy, pr.vx));
       if (pr.kind === 'sword') {
         if (!lowPowerMode) {
-          const tg = ctx.createLinearGradient(-28, 0, 14, 0);
-          tg.addColorStop(0, 'rgba(45,212,191,0)'); tg.addColorStop(0.55, 'rgba(94,234,212,0.52)'); tg.addColorStop(1, '#ffffff');
+          // Tapered dark-ink under-smear + luminous jade/ivory sword-qi ribbon
+          const ig = ctx.createLinearGradient(-34, 0, 14, 0);
+          ig.addColorStop(0, 'rgba(12,18,22,0)'); ig.addColorStop(0.55, 'rgba(14,22,26,0.52)'); ig.addColorStop(1, 'rgba(14,22,26,0.18)');
+          ctx.fillStyle = ig;
+          ctx.beginPath(); ctx.moveTo(15, 0); ctx.lineTo(-34, -4.8); ctx.lineTo(-24, 0); ctx.lineTo(-34, 4.8); ctx.closePath(); ctx.fill();
+          const tg = ctx.createLinearGradient(-30, 0, 15, 0);
+          tg.addColorStop(0, 'rgba(110,208,192,0)'); tg.addColorStop(0.58, 'rgba(130,224,208,0.62)'); tg.addColorStop(1, '#fbf8ee');
           ctx.fillStyle = tg;
-          ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-28, -3.4); ctx.lineTo(-20, 0); ctx.lineTo(-28, 3.4); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-30, -2.8); ctx.lineTo(-21, 0); ctx.lineTo(-30, 2.8); ctx.closePath(); ctx.fill();
         }
-        ctx.fillStyle = '#10b981'; ctx.strokeStyle = pr.color; ctx.lineWidth = 1.3;
-        ctx.beginPath(); ctx.moveTo(15, 0); ctx.lineTo(-7, -3.2); ctx.lineTo(-4, 0); ctx.lineTo(-7, 3.2); ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Refined Chinese jian silhouette with dark-ink edge & antique-gold guard
+        ctx.fillStyle = '#e8f7f3'; ctx.strokeStyle = '#182428'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-5, -2.6); ctx.lineTo(-3, 0); ctx.lineTo(-5, 2.6); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = pr.color || '#3fa392';
+        ctx.beginPath(); ctx.moveTo(13, 0); ctx.lineTo(-4, -1.2); ctx.lineTo(-4, 1.2); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#d4b26a'; ctx.fillRect(-6.5, -3.4, 2.0, 6.8);
       } else if (pr.kind === 'needle' || pr.kind === 'dart' || pr.kind === 'bone' || pr.kind === 'feather') {
         if (!lowPowerMode) {
-          const tg = ctx.createLinearGradient(-20, 0, 11, 0);
-          tg.addColorStop(0, 'rgba(255,255,255,0)'); tg.addColorStop(0.65, pr.color); tg.addColorStop(1, '#ffffff');
-          ctx.strokeStyle = tg; ctx.lineWidth = pr.kind === 'needle' ? 2.4 : 3.0; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(-20, 0); ctx.lineTo(10, 0); ctx.stroke();
+          ctx.strokeStyle = 'rgba(14,20,24,0.44)'; ctx.lineWidth = pr.kind === 'needle' ? 4.2 : 4.8; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(-22, 0); ctx.lineTo(10, 0); ctx.stroke();
+          const tg = ctx.createLinearGradient(-22, 0, 11, 0);
+          tg.addColorStop(0, 'rgba(255,255,255,0)'); tg.addColorStop(0.65, pr.color); tg.addColorStop(1, '#faf6e8');
+          ctx.strokeStyle = tg; ctx.lineWidth = pr.kind === 'needle' ? 2.0 : 2.5;
+          ctx.beginPath(); ctx.moveTo(-22, 0); ctx.lineTo(10, 0); ctx.stroke();
         }
-        ctx.fillStyle = pr.color;
-        ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-5, -2.6); ctx.lineTo(-2.5, 0); ctx.lineTo(-5, 2.6); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#faf6e8'; ctx.strokeStyle = '#1a2226'; ctx.lineWidth = 0.9;
+        ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-5, -2.4); ctx.lineTo(-2.5, 0); ctx.lineTo(-5, 2.4); ctx.closePath(); ctx.fill(); ctx.stroke();
       } else if (pr.kind === 'wind') {
-        ctx.strokeStyle = pr.color + '55'; ctx.lineWidth = 5.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, 13, -0.95, 0.95); ctx.stroke();
-        ctx.strokeStyle = pr.color; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(0, 0, 13, -0.88, 0.88); ctx.stroke();
-        ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.arc(1.5, 0, 12.5, -0.7, 0.7); ctx.stroke();
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(14,22,26,0.52)'; ctx.lineWidth = 7.4; ctx.beginPath(); ctx.arc(0, 0, 13, -1.0, 1.0); ctx.stroke();
+        ctx.strokeStyle = pr.color; ctx.lineWidth = 3.0; ctx.beginPath(); ctx.arc(0, 0, 13, -0.90, 0.90); ctx.stroke();
+        ctx.strokeStyle = 'rgba(250,246,232,0.88)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(1.5, 0, 12.6, -0.72, 0.72); ctx.stroke();
       } else if (pr.kind === 'talisman' || pr.kind === 'frost_talisman') {
         const isFrost = pr.kind === 'frost_talisman';
-        const tg = ctx.createLinearGradient(-18, 0, 0, 0);
-        tg.addColorStop(0, 'rgba(255,255,255,0)'); tg.addColorStop(1, isFrost ? 'rgba(125,211,252,0.7)' : 'rgba(251,146,60,0.7)');
-        ctx.strokeStyle = tg; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(-18, 0); ctx.lineTo(0, 0); ctx.stroke();
-        ctx.rotate(state.time * 8);
-        ctx.fillStyle = isFrost ? '#e0f2fe' : '#fef08a'; ctx.strokeStyle = isFrost ? '#38bdf8' : '#ef4444'; ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.roundRect(-5, -8, 10, 16, 1.8); ctx.fill(); ctx.stroke();
+        if (!lowPowerMode) {
+          ctx.strokeStyle = 'rgba(16,20,24,0.38)'; ctx.lineWidth = 5.2; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(-22, 0); ctx.lineTo(0, 0); ctx.stroke();
+        }
+        const tg = ctx.createLinearGradient(-22, 0, 0, 0);
+        tg.addColorStop(0, 'rgba(255,255,255,0)'); tg.addColorStop(1, isFrost ? 'rgba(140,206,232,0.72)' : 'rgba(218,136,68,0.72)');
+        ctx.strokeStyle = tg; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(-22, 0); ctx.lineTo(0, 0); ctx.stroke();
+        ctx.rotate(state.time * 7.5);
+        ctx.fillStyle = isFrost ? '#e6f2f6' : '#f3e2b3'; ctx.strokeStyle = isFrost ? '#3a7fa0' : '#a83228'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.roundRect(-5, -8.5, 10, 17, 1.4); ctx.fill(); ctx.stroke();
+        // Tiny calligraphic rune squiggle inside talisman
+        ctx.strokeStyle = isFrost ? '#2b6682' : '#b23228'; ctx.lineWidth = 0.95;
+        ctx.beginPath(); ctx.moveTo(-2.2, -5.2); ctx.lineTo(2.2, -3.5); ctx.lineTo(-2.0, -0.6); ctx.lineTo(2.2, 2.2); ctx.lineTo(0, 5.2); ctx.stroke();
       } else if (pr.kind === 'blade_disc') {
         ctx.rotate(state.time * 15);
         for (let k = 0; k < 3; k++) {
@@ -23205,18 +23661,28 @@
         const h = fx.spread * 0.5, oR = fx.r * (0.90 + inv * 0.14), iR = oR * 0.62;
         if (!Number.isFinite(iR) || !Number.isFinite(oR) || iR < 0 || oR <= iR) { ctx.restore(); continue; }
         ctx.translate(fx.x, fx.y); ctx.rotate(fx.ang);
-        ctx.strokeStyle = fx.color + '55'; ctx.lineWidth = 6.0; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.arc(0, 0, oR * 0.96, -h, h); ctx.stroke();
+        // Calligraphic smoky pine-ink outer brush sweep
+        ctx.strokeStyle = 'rgba(12,18,22,0.58)'; ctx.lineWidth = 8.5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(0, 0, oR * 0.98, -h * 1.03, h * 1.03); ctx.stroke();
         ctx.beginPath(); ctx.arc(0, 0, oR, -h, h); ctx.arc(0, 0, iR, h, -h, true); ctx.closePath();
         const sg = ctx.createRadialGradient(0, 0, iR, 0, 0, oR);
-        sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.6, fx.color + 'aa'); sg.addColorStop(1, 'rgba(255,255,255,0.85)');
+        sg.addColorStop(0, 'rgba(14,20,24,0)'); sg.addColorStop(0.42, 'rgba(18,26,30,0.22)'); sg.addColorStop(0.72, fx.color + 'b0'); sg.addColorStop(1, 'rgba(252,248,236,0.92)');
         ctx.fillStyle = sg; ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, oR * 0.96, -h * 0.90, h * 0.90); ctx.stroke();
+        ctx.strokeStyle = 'rgba(252,248,236,0.92)'; ctx.lineWidth = 2.0; ctx.beginPath(); ctx.arc(0, 0, oR * 0.96, -h * 0.92, h * 0.92); ctx.stroke();
+        if (!lowPowerMode) {
+          ctx.fillStyle = 'rgba(16,24,28,0.62)';
+          for (let d = -1; d <= 1; d++) {
+            const da = d * h * 0.68 + inv * 0.14;
+            const dr = oR + 4 + Math.abs(d) * 3;
+            ctx.beginPath(); ctx.ellipse(Math.cos(da) * dr, Math.sin(da) * dr, 3.0 * a, 1.3 * a, da + Math.PI * 0.5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
       } else if (fx.kind === 'beam') {
         const len = fx.len || 360, hw = (fx.halfW || 18) * (0.4 + a * 0.65);
         ctx.translate(fx.x, fx.y); ctx.rotate(fx.ang);
-        ctx.fillStyle = fx.color + 'aa'; ctx.fillRect(0, -hw, len, hw * 2);
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, -hw * 0.38, len, hw * 0.76);
+        ctx.fillStyle = 'rgba(12,18,22,0.52)'; ctx.fillRect(0, -hw * 1.24, len, hw * 2.48);
+        ctx.fillStyle = fx.color + 'b2'; ctx.fillRect(0, -hw, len, hw * 2);
+        ctx.fillStyle = '#faf6e8'; ctx.fillRect(0, -hw * 0.34, len, hw * 0.68);
       } else if (fx.kind === 'pillar') {
         const gr = ctx.createLinearGradient(fx.x, fx.y + 10, fx.x, fx.y - 180);
         gr.addColorStop(0, fx.color + '88'); gr.addColorStop(0.55, fx.color + '33'); gr.addColorStop(1, 'rgba(255,255,255,0)');
@@ -23235,16 +23701,22 @@
         ctx.strokeStyle = 'rgba(254,240,138,0.8)'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(0, 0, fx.r * (0.48 + inv * 0.55), 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
         ctx.save(); ctx.translate(fx.x, fx.y - fallOffset);
-        ctx.fillStyle = 'rgba(234,179,8,0.32)'; ctx.strokeStyle = 'rgba(254,240,138,0.85)'; ctx.lineWidth = 2.0;
-        ctx.beginPath(); ctx.roundRect(-hw, -hw * 0.74, hw * 2, hw * 1.48, 7); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.font = `900 ${Math.max(18, Math.round(hw * 0.78))}px ${BRUSH_FONT}`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('印', 0, 1);
+        // Traditional cinnabar-and-gold Daoist seal stamp (朱砂鎏金法印)
+        ctx.fillStyle = 'rgba(138,34,28,0.36)'; ctx.strokeStyle = 'rgba(196,62,52,0.92)'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.roundRect(-hw, -hw * 0.76, hw * 2, hw * 1.52, 4); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = 'rgba(232,202,130,0.85)'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.roundRect(-hw + 4, -hw * 0.76 + 4, hw * 2 - 8, hw * 1.52 - 8, 2); ctx.stroke();
+        ctx.fillStyle = 'rgba(248,234,200,0.94)'; ctx.strokeStyle = 'rgba(28,12,10,0.75)'; ctx.lineWidth = 2.2;
+        ctx.font = `900 ${Math.max(18, Math.round(hw * 0.78))}px ${BRUSH_FONT}`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.strokeText('印', 0, 1); ctx.fillText('印', 0, 1);
         ctx.restore();
       } else if (fx.kind === 'spin') {
         ctx.translate(fx.x, fx.y); ctx.rotate(inv * Math.PI * 2.6);
         for (let k = 0; k < 4; k++) {
           const sa = (k * Math.PI * 2) / 4;
-          ctx.strokeStyle = fx.color + '44'; ctx.lineWidth = 7.0; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, fx.r * 0.88, sa, sa + 1.0); ctx.stroke();
+          ctx.strokeStyle = 'rgba(12,18,22,0.48)'; ctx.lineWidth = 9.0; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, fx.r * 0.90, sa, sa + 1.08); ctx.stroke();
+          ctx.strokeStyle = fx.color + '66'; ctx.lineWidth = 5.4; ctx.beginPath(); ctx.arc(0, 0, fx.r * 0.88, sa, sa + 1.0); ctx.stroke();
           ctx.strokeStyle = fx.color; ctx.lineWidth = 3.0; ctx.beginPath(); ctx.arc(0, 0, fx.r * 0.86, sa, sa + 0.95); ctx.stroke();
           ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, fx.r * 0.90, sa + 0.1, sa + 0.8); ctx.stroke();
         }
@@ -23260,7 +23732,8 @@
           }
           ctx.stroke();
         };
-        drawBolt(fx.color ? (fx.color + '77') : 'rgba(165,180,252,0.55)', 4.8);
+        drawBolt('rgba(14,20,30,0.56)', 6.8);
+        drawBolt(fx.color ? (fx.color + '88') : 'rgba(165,180,252,0.62)', 4.2);
         drawBolt(fx.color || '#e0e7ff', 2.2);
         drawBolt('rgba(255,255,255,0.9)', 1.1);
         for (const pt of fx.pts) {
@@ -23473,12 +23946,19 @@
 
     // Subtle Energy Sparks (Capped & Restrained)
     if (state.particles && state.particles.length) {
-      ctx.save(); if (!lowPowerMode) ctx.globalCompositeOperation = 'lighter';
-      for (const pt of state.particles) {
+      ctx.save();
+      for (let i = 0; i < state.particles.length; i++) {
+        const pt = state.particles[i];
         const al = Math.max(0, pt.life / pt.maxLife);
-        ctx.globalAlpha = al * 0.52;
-        ctx.fillStyle = pt.color;
-        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r * (0.4 + al * 0.55), 0, Math.PI * 2); ctx.fill();
+        const rad = pt.r * (0.42 + al * 0.58);
+        ctx.globalAlpha = al * (i % 4 === 0 ? 0.44 : 0.68);
+        ctx.fillStyle = (i % 4 === 0) ? '#152024' : pt.color;
+        if (!lowPowerMode && (pt.vx || pt.vy)) {
+          const ang = Math.atan2(pt.vy || 0, pt.vx || 1);
+          ctx.beginPath(); ctx.ellipse(pt.x, pt.y, rad * 1.55, rad * 0.62, ang, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, rad, 0, Math.PI * 2); ctx.fill();
+        }
       }
       ctx.restore();
     }
@@ -23500,7 +23980,7 @@
           ctx.fillStyle = '#ea580c';
         } else {
           const bg = ctx.createRadialGradient(0, -4, 2, 0, -4, rx);
-          bg.addColorStop(0, '#fff7cc'); bg.addColorStop(0.45, '#f97316'); bg.addColorStop(1, '#dc2626');
+          bg.addColorStop(0, '#fbf2d4'); bg.addColorStop(0.45, '#c97a28'); bg.addColorStop(1, '#8c231c');
           ctx.fillStyle = bg;
         }
         ctx.strokeStyle = RO_INK; ctx.lineWidth = 2.0;
@@ -28753,7 +29233,9 @@
       c2.clearRect(0, 0, w, h);
       const isSel = (charPendingAction.gender === g);
       const app = (charPendingAction.appByGender && charPendingAction.appByGender[g]) || createDefaultAppearance(g);
-      drawCultivator(c2, w * 0.5, h * 0.64, { ...pCfg, gender: g, appearance: app }, 1, isSel ? t * 4.8 : 0, isSel ? t : 1.0, { scale: 1.42, noMount: true, noLev: true, noCosmetics: true });
+      const _ccCh = { ...pCfg, gender: g, appearance: app };
+      const _drawCc = () => { c2.clearRect(0, 0, w, h); drawCultivator(c2, w * 0.5, h * 0.68, _ccCh, 1, 0, 1.0, { scale: 1.38, noMount: true, noLev: true, noCosmetics: true, still: true }); };
+      _drawCc(); onInkSpriteLoad(resolveHeroSpriteKey(_ccCh), _drawCc);
     }
   }
   function openCharCreateModal(slotIdx) {
@@ -29179,7 +29661,7 @@
               ${isSel ? '<span class="text-[9.5px] sm:text-[10px] font-black px-1.5 py-0.5 rounded bg-[#14532d] border border-[#22c55e] text-[#86efac] shrink-0">✓ 已選</span>' : `<span class="text-[9px] text-[#94a3b8] truncate">${fmtSlotTime(meta.lastSavedAt)}</span>`}
             </div>
             <div class="flex flex-col items-center">
-              <canvas data-slot-canvas="${i}" width="96" height="96" class="${mob ? 'w-14 h-14' : 'w-20 h-20'} drop-shadow"></canvas>
+              <canvas data-slot-canvas="${i}" width="128" height="104" style="width:${mob ? 68 : 98}px;height:${mob ? 55 : 80}px" class="drop-shadow"></canvas>
               <div class="font-brush font-black text-sm sm:text-base text-[#fef3c7] truncate max-w-full leading-tight"><span style="color:${meta.gender === 'female' ? '#f472b6' : '#60a5fa'};font-family:sans-serif;font-weight:900;font-size:12px;margin-right:2px">${meta.gender === 'female' ? '♀' : '♂'}</span>${escHtml(meta.name)}</div>
               <div class="flex items-center justify-center gap-1 flex-wrap mt-0.5">
                 <span class="text-[9.5px] sm:text-[10px] font-black px-1.5 py-0.5 rounded text-white" style="background:${r.color}">${r.short}</span>
@@ -29222,9 +29704,9 @@
       const cv = grid.querySelector(`canvas[data-slot-canvas="${i}"]`);
       if (cv) {
         const c2 = cv.getContext('2d');
-        c2.clearRect(0, 0, 96, 96);
+        c2.clearRect(0, 0, 128, 104);
         const _scCh = { realmTier: meta.realmTier || 0, sectId: meta.sectId || null, gender: meta.gender || 'male', appearance: meta.appearance || null };
-        const _drawSlot = () => { c2.clearRect(0, 0, 96, 96); drawCultivator(c2, 48, 71, _scCh, 1, 0, 1.2 + i * 0.7, { scale: 1.08, noMount: true, noLev: true, cosmetics: meta.equippedCosmetics || null, wingTier: meta.wingTier || null }); };
+        const _drawSlot = () => { c2.clearRect(0, 0, 128, 104); drawCultivator(c2, 64, 78, _scCh, 1, 0, 1.2 + i * 0.7, { scale: 1.22, noMount: true, noLev: true, still: true, cosmetics: meta.equippedCosmetics || null, wingTier: meta.wingTier || null }); };
         _drawSlot(); onInkSpriteLoad(resolveHeroSpriteKey(_scCh), _drawSlot);
       }
     }
@@ -31225,12 +31707,9 @@
         const g = (tick % 2 === 1) ? 'female' : 'male';
         document.getElementById('titleHeroLabel').textContent = `${sec.name}・元嬰${g === 'female' ? '女修' : '男修'}`;
         const c = document.getElementById('titleHeroCanvas'), c2 = ensureHiDpiCanvas(c, 128, 128);
-        c2.clearRect(0, 0, 128, 128); drawCultivator(c2, 64, 92, { realmTier: 4, sectId: sec.id, gender: g }, 1, showT * 6, showT, { scale: 1.46, noMount: true, noCosmetics: true });
+        c2.clearRect(0, 0, 128, 128); drawCultivator(c2, 64, 96, { realmTier: 4, sectId: sec.id, gender: g }, 1, showT * 3.0, showT, { scale: 1.36, noMount: true, noCosmetics: true });
       }
-      if (charPendingAction && charPendingAction.mode === 'create' && (ts - lastMountPreviewTs) >= (lowPowerMode ? 65 : 33)) {
-        lastMountPreviewTs = ts;
-        renderCharCreatePreviews(showT);
-      }
+      // v1.0.43: character creation preview stays motionless (redrawn on user selection changes)
     } else if (scene === 'town') { showT += dt; updateTown(dt); const foc = getTownCamFocus(); renderTown(ctx, townTime, foc.x, foc.y); updateHud(dt); }
     else if (scene === 'combat') { showT += dt; updateCombat(dt); renderCombatWorld(); updateHud(dt); }
     if ((scene === 'town' || scene === 'combat') && !activeModal && touchOrigin && touchCur) {
