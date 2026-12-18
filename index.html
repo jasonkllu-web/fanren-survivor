@@ -2677,7 +2677,7 @@
   };
   function formatRootResonanceFxDetail(elem, vfxTier = 'high', dmgFrac = null) {
     const ti = vfxTier === 'high' ? 2 : vfxTier === 'std' ? 1 : 0;
-    const pct = (dmgFrac != null && dmgFrac > 0) ? `（附帶本次傷 ${Math.round(dmgFrac * 100)}%）` : '';
+    const pct = (dmgFrac != null && dmgFrac > 0) ? `（依冷卻期累計同屬傷 ${Math.round(dmgFrac * 100)}%）` : '';
     if (elem === 'gold')      return `範圍斬擊並無視防禦${pct}`;
     if (elem === 'wood')      return `範圍傷＋緩速 ${['1.4','1.9','2.4'][ti]}s，回復 ${['0.8%','1.4%','2%'][ti]} 氣血${pct}`;
     if (elem === 'water')     return `範圍水浪傷＋緩速 ${['1.6','2.2','2.8'][ti]}s${pct}`;
@@ -2706,21 +2706,21 @@
     } else if (sr.grade === 'chaos') {
       if (isChaosAwakened(sr, realmTier)) {
         ownRows.push(`<div class="leading-snug"><b style="color:#fbcfe8">🌈 全 9 屬虹彩強化（1.15s）</b><span style="color:#cbd5e1">：任一屬性主動神通命中皆觸發對應強化特效（詳見下方全覽），並為混沌充能 +1。</span></div>`);
-        ownRows.push(`<div class="leading-snug"><b style="color:#fde047">🌈 五行歸元劫（滿 5 層）</b><span style="color:#cbd5e1">：大範圍爆發傷（附帶本次傷 115%）＋緩速 2.2s ＋回復 3% 最大氣血。</span></div>`);
+        ownRows.push(`<div class="leading-snug"><b style="color:#fde047">🌈 五行歸元劫（滿 5 層）</b><span style="color:#cbd5e1">：大範圍爆發傷（本次共鳴 125% 威力）＋緩速 3s ＋回復 3% 最大氣血。</span></div>`);
       } else {
-        ownRows.push(`<div class="leading-snug" style="color:#cbd5e1">沉睡期：金／木／水／火／土神通命中可觸發對應<b>輕量</b>特效（2.4s 冷卻，附帶傷 24%）；化神 Lv.150 覺醒後升級為全 9 屬<b>強化</b>並解鎖【五行歸元劫】。</div>`);
+        ownRows.push(`<div class="leading-snug" style="color:#cbd5e1">沉睡期：金／木／水／火／土神通命中可觸發對應<b>輕量</b>特效（2.4s 冷卻，累計同屬傷 5%）；化神 Lv.150 覺醒後升級為全 9 屬<b>強化</b>並解鎖【五行歸元劫】。</div>`);
       }
     } else if (sr.grade === 'true') {
       ownRows.push(`<div style="color:#94a3b8">同屬主動神通命中觸發【輕量】特效（冷卻 2.3s，以下皆可觸發）：</div>`);
-      for (const el of elems) ownRows.push(rowHtml(el, 'light', 0, 0.26, ''));
+      for (const el of elems) ownRows.push(rowHtml(el, 'light', 0, 0.06, ''));
     } else {
       const p = elems[0], isH = (sr.grade === 'heaven' || sr.grade === 'heaven_variant');
-      const pTier = isH ? 'high' : 'std', pIcd = isH ? 1.2 : 1.65, pFrac = isH ? 0.65 : 0.45;
+      const pTier = isH ? 'high' : 'std', pIcd = isH ? 1.2 : 1.65, pFrac = isH ? 0.14 : 0.10;
       ownRows.push(`<div style="color:#94a3b8">主動神通命中觸發（主屬【${tierName(pTier)}】）：</div>`);
       ownRows.push(rowHtml(p, pTier, pIcd, pFrac, ''));
       const aff = SPIRIT_ROOT_AFFINITY[p] || [];
       for (const ae of aff) {
-        ownRows.push(rowHtml(ae, isH ? 'std' : 'light', isH ? 1.65 : 2.2, isH ? 0.42 : 0.26, `相容·`));
+        ownRows.push(rowHtml(ae, isH ? 'std' : 'light', isH ? 1.65 : 2.2, isH ? 0.09 : 0.06, `相容·`));
       }
     }
     let catalogHtml = '';
@@ -2733,7 +2733,7 @@
         <details class="pt-1 border-t border-white/10">
           <summary class="cursor-pointer select-none font-black" style="color:#fde68a">📖 查看全 9 屬靈根特效與品階一覽</summary>
           <div class="mt-1.5 space-y-1">
-            <div style="color:#cbd5e1;font-size:9.5px" class="leading-snug">品階強度：偽靈根（無特效）→ 真靈根（輕量 2.3s）→ 異靈根（標準 1.65s）→ 天靈根（強化 1.2s）→ 混沌覺醒（全 9 屬強化 1.15s＋每 5 次引爆【五行歸元劫】）。<span style="color:#94a3b8">※ 下表以強化級數值為例，輕量／標準級數值依階略縮。</span></div>
+            <div style="color:#cbd5e1;font-size:9.5px" class="leading-snug">品階強度：偽靈根（無特效）→ 真靈根（輕量 2.3s · 累計 6%）→ 異靈根（標準 1.65s · 累計 10%）→ 天靈根（強化 1.2s · 累計 14%）→ 混沌覺醒（全 9 屬強化 1.15s · 累計 15%＋每 5 次引爆【五行歸元劫】）。<span style="color:#94a3b8">※ 共鳴傷依冷卻期間累計同屬傷害結算並由範圍內敵人分攤，單段／多段技能均衡受惠；下表以強化級為例。</span></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1" style="font-size:9.5px">${catItems}</div>
           </div>
         </details>`;
@@ -2799,10 +2799,10 @@
     const prim = elems[0];
     if (sr.grade === 'chaos') {
       if (isChaosAwakened(sr, rt)) {
-        return { elem, kind:'chaos_awakened', dmgPct:0.12, cdrPct:0.06, vfxTier:'high', icd:1.15, dmgFrac:0.62, scale:1.18, chaosRim:true };
+        return { elem, kind:'chaos_awakened', dmgPct:0.16, cdrPct:0.08, vfxTier:'high', icd:1.15, dmgFrac:0.15, scale:1.18, chaosRim:true };
       }
       if (SPIRIT_ROOT_BASE_ELEMS.includes(elem)) {
-        return { elem, kind:'secondary', dmgPct:0.05, cdrPct:0.02, vfxTier:'light', icd:2.40, dmgFrac:0.24, scale:0.66, chaosRim:false };
+        return { elem, kind:'secondary', dmgPct:0.05, cdrPct:0.02, vfxTier:'light', icd:2.40, dmgFrac:0.05, scale:0.66, chaosRim:false };
       }
       return null;
     }
@@ -2815,18 +2815,18 @@
     if (sr.grade === 'true') {
       if (elems.includes(elem)) {
         const isP = (elem === prim);
-        return { elem, kind: isP ? 'primary' : 'secondary', dmgPct: isP ? 0.11 : 0.08, cdrPct:0.04, vfxTier:'light', icd:2.30, dmgFrac:0.26, scale:0.68, chaosRim:false };
+        return { elem, kind: isP ? 'primary' : 'secondary', dmgPct: isP ? 0.11 : 0.08, cdrPct:0.04, vfxTier:'light', icd:2.30, dmgFrac:0.06, scale:0.68, chaosRim:false };
       }
       return null;
     }
     if (sr.grade === 'variant') {
-      if (elem === prim) return { elem, kind:'primary', dmgPct:0.12, cdrPct:0.06, vfxTier:'std', icd:1.65, dmgFrac:0.45, scale:0.95, chaosRim:false };
-      if ((SPIRIT_ROOT_AFFINITY[prim] || []).includes(elem)) return { elem, kind:'affinity', dmgPct:0.06, cdrPct:0.03, vfxTier:'light', icd:2.20, dmgFrac:0.26, scale:0.68, chaosRim:false };
+      if (elem === prim) return { elem, kind:'primary', dmgPct:0.12, cdrPct:0.06, vfxTier:'std', icd:1.65, dmgFrac:0.10, scale:0.95, chaosRim:false };
+      if ((SPIRIT_ROOT_AFFINITY[prim] || []).includes(elem)) return { elem, kind:'affinity', dmgPct:0.06, cdrPct:0.03, vfxTier:'light', icd:2.20, dmgFrac:0.06, scale:0.68, chaosRim:false };
       return null;
     }
     if (sr.grade === 'heaven' || sr.grade === 'heaven_variant') {
-      if (elem === prim) return { elem, kind:'primary', dmgPct:0.16, cdrPct:0.08, vfxTier:'high', icd:1.20, dmgFrac:0.65, scale:1.22, chaosRim:false };
-      if ((SPIRIT_ROOT_AFFINITY[prim] || []).includes(elem)) return { elem, kind:'affinity', dmgPct:0.08, cdrPct:0.04, vfxTier:'std', icd:1.65, dmgFrac:0.42, scale:0.95, chaosRim:false };
+      if (elem === prim) return { elem, kind:'primary', dmgPct:0.16, cdrPct:0.08, vfxTier:'high', icd:1.20, dmgFrac:0.14, scale:1.22, chaosRim:false };
+      if ((SPIRIT_ROOT_AFFINITY[prim] || []).includes(elem)) return { elem, kind:'affinity', dmgPct:0.08, cdrPct:0.04, vfxTier:'std', icd:1.65, dmgFrac:0.09, scale:0.95, chaosRim:false };
       return null;
     }
     return null;
@@ -2838,7 +2838,7 @@
     const fxLbl = (id) => (SPIRIT_ROOT_RES_FX_META[id] ? SPIRIT_ROOT_RES_FX_META[id].fxName : '');
     if (sr.grade === 'chaos') {
       return isChaosAwakened(sr, realmTier)
-        ? '全 9 屬神通共鳴（傷 +12% · CD -6%）· 虹彩強化特效 · 每 5 次引爆【🌈五行歸元劫】'
+        ? '全 9 屬神通共鳴（傷 +16% · CD -8%）· 虹彩強化特效 · 每 5 次引爆【🌈五行歸元劫】'
         : '五行神通共鳴（傷 +5% · CD -2%）· 輕量特效 · 化神覺醒後通吃全 9 屬';
     }
     if (sr.grade === 'false') {
@@ -2862,7 +2862,7 @@
     lightning: { id:'lightning', name:'雷', icon:'⚡', color:'#fde047', recSects:['sword','talisman'],  stats:{ bossPct:0.16, critRate:0.06 },                    heavenName:'太乙天雷靈根', varProc:'每 7.5 秒對強敵降下小辟邪落雷', heavenProc:'每 5.5 秒對強敵降下強力辟邪落雷' },
     wind:      { id:'wind',      name:'風', icon:'🌪️', color:'#5eead4', recSects:['sword','ghost','rogue'], stats:{ speedPct:0.10, dodge:0.04, dashCdr:0.10 },    heavenName:'九天罡風靈根', varProc:'縮地後 3 秒獨立終傷 +10%', heavenProc:'縮地後 3 秒獨立終傷 +15%' },
     ice:       { id:'ice',       name:'冰', icon:'❄️', color:'#7dd3fc', recSects:['artifact','talisman'], stats:{ magicPct:0.14, dmgReduce:0.04, aoePct:0.08 },   heavenName:'玄冥天冰靈根', varProc:'每 9 秒綻放寒霜波緩速並短凍小怪', heavenProc:'每 6.5 秒綻放寒霜波緩速並延長冰凍' },
-    dark:      { id:'dark',      name:'暗', icon:'🌑', color:'#c084fc', recSects:['ghost','blade'],     stats:{ critMult:0.22, dodge:0.04 },                      heavenName:'太陰天暗靈根', varProc:'對負面狀態敵人獨立終傷 +8%', heavenProc:'對負面狀態敵人獨立終傷 +12%' },
+    dark:      { id:'dark',      name:'暗', icon:'🌑', color:'#c084fc', recSects:['ghost','blade'],     stats:{ critMult:0.22, dodge:0.04 },                      heavenName:'太陰天暗靈根', varProc:'對負面狀態敵人獨立終傷 +5%', heavenProc:'對負面狀態敵人獨立終傷 +8%' },
     chaos:     { id:'chaos',     name:'混沌', icon:'🌈', color:'#f472b6', recSects:['rogue','sword','talisman'], stats:{} },
   };
   const SPIRIT_ROOT_GRADES = {
@@ -3013,7 +3013,7 @@
         addS('hpPct', 0.10); addS('critRate', 0.05); addS('critMult', 0.15);
         addS('cdr', 0.04); addS('bossPct', 0.12); addS('dmgReduce', 0.03); addS('speedPct', 0.06);
         mods.extraReroll = 1;
-        mods.chaosWaveCd = 8.0; mods.chaosWaveR = 180; mods.chaosWaveBase = 70; mods.chaosWaveLv = 3.0; mods.chaosWaveHealPct = 0.03;
+        mods.chaosWaveCd = 8.0; mods.chaosWaveR = 180; mods.chaosWaveBase = 18; mods.chaosWaveLv = 1.6; mods.chaosWaveFrac = 0.05; mods.chaosWaveHealPct = 0.03;
         procDesc = '五行歸一：每 8 秒綻放靈波震傷並緩速周圍敵人、回復 3% 氣血；六項仙資上限 +5';
       } else {
         finalDmgPct = 0.02;
@@ -3041,10 +3041,10 @@
     if (isH && prim.id === 'water') { mods.slowOnHitChance = 0.18; mods.slowOnHitDur = 2.0; procDesc = prim.heavenProc; }
     if (isH && prim.id === 'fire')  { mods.critBurn = true; procDesc = prim.heavenProc; }
     if (isH && prim.id === 'earth') { mods.periodicShieldCd = 14.0; mods.periodicShieldPct = 0.10; procDesc = prim.heavenProc; }
-    if (isV && prim.id === 'lightning') { mods.lightningCd = isH ? 5.5 : 7.5; mods.lightningBase = isH ? 65 : 42; mods.lightningLv = isH ? 2.8 : 2.0; procDesc = isH ? prim.heavenProc : prim.varProc; }
+    if (isV && prim.id === 'lightning') { mods.lightningCd = isH ? 5.5 : 7.5; mods.lightningBase = isH ? 18 : 12; mods.lightningLv = isH ? 1.6 : 1.1; mods.lightningFrac = isH ? 0.06 : 0.04; procDesc = isH ? prim.heavenProc : prim.varProc; }
     if (isV && prim.id === 'wind')      { mods.dashDmgPct = isH ? 0.15 : 0.10; procDesc = isH ? prim.heavenProc : prim.varProc; }
-    if (isV && prim.id === 'ice')       { mods.frostCd = isH ? 6.5 : 9.0; mods.frostR = 155; mods.frostFreezeDur = isH ? 0.9 : 0.6; procDesc = isH ? prim.heavenProc : prim.varProc; }
-    if (isV && prim.id === 'dark')      { mods.negStatusDmgPct = isH ? 0.12 : 0.08; procDesc = isH ? prim.heavenProc : prim.varProc; }
+    if (isV && prim.id === 'ice')       { mods.frostCd = isH ? 6.5 : 9.0; mods.frostR = 155; mods.frostFreezeDur = isH ? 0.9 : 0.6; mods.frostBase = isH ? 12 : 8; mods.frostLv = isH ? 0.9 : 0.65; mods.frostFrac = isH ? 0.045 : 0.03; procDesc = isH ? prim.heavenProc : prim.varProc; }
+    if (isV && prim.id === 'dark')      { mods.negStatusDmgPct = isH ? 0.08 : 0.05; procDesc = isH ? prim.heavenProc : prim.varProc; }
     return { stats, finalDmgPct, armorPct, attrCapBonus, mods, procDesc, recSects: prim.recSects || [] };
   }
   function formatSpiritRootStatTags(sr, realmTier = 0) {
@@ -3510,7 +3510,7 @@
     huashen_xuantian_blade:   { id:'huashen_xuantian_blade',   name:'玄天斬靈劍',         icon:'🗡️', color:'#34d399', type:'active', cat:'magic',  req:'artifact', minTier:5, maxLv:7, cd:2.05, dmg:390, scale:0.26, learnable:true, desc:'祭出靈界玄天殘寶！斬出橫貫戰場的青翠混沌光束並於最高血量敵軍處降下斬靈寶印重暈（對首領 +45%）' },
     huashen_nine_tribulation: { id:'huashen_nine_tribulation', name:'九霄滅世神雷劫',     icon:'⛈️', color:'#e879f9', type:'active', cat:'magic',  req:'talisman', minTier:5, maxLv:7, cd:2.20, dmg:305, scale:0.26, learnable:true, desc:'引動化神九霄紫金雷劫，精準轟落 5～7 道滅世神雷並於敵群間高壓連鎖彈射（對首領 +35%）' },
     huashen_golden_emperor:   { id:'huashen_golden_emperor',   name:'真靈噬金蟲皇',       icon:'👑', color:'#fde047', type:'active', cat:'ranged', req:'spirit',   minTier:5, maxLv:7, cd:2.05, dmg:74,  scale:0.26, learnable:true, desc:'喚出成熟化神噬金蟲皇成隊出擊！超高速 6 連撕咬並引爆金光蝕靈衝擊波，專剋首領與密集妖潮' },
-    huashen_six_extremes:     { id:'huashen_six_extremes',     name:'六極冥神真身',       icon:'👁️', color:'#c084fc', type:'active', cat:'magic',  req:'ghost',    minTier:5, maxLv:7, cd:2.85, dmg:215, scale:0.26, learnable:true, desc:'喚出六極冥神真影展開跟隨自身的 3.4 秒牽引冥域（對首領 +35%），並齊發 4 道追蹤冥神怨靈索命' },
+    huashen_six_extremes:     { id:'huashen_six_extremes',     name:'六極冥神真身',       icon:'👁️', color:'#c084fc', type:'active', cat:'magic',  req:'ghost',    minTier:5, maxLv:7, cd:2.40, dmg:275, scale:0.26, learnable:true, desc:'喚出六極冥神真影炸開冥爆並掛 2 層劇毒（對首領 +35%），展開跟隨自身的 3.4 秒牽引冥域，並齊發 4 道附毒追蹤冥神怨靈索命' },
     huashen_time_domain:      { id:'huashen_time_domain',      name:'掌天時間領域',       icon:'⏳', color:'#5eead4', type:'active', cat:'magic',  req:'realm',    minTier:5, maxLv:7, cd:2.45, dmg:275, scale:0.26, learnable:true, desc:'引動掌天瓶時間法則！展開 3.4 秒青金時間凝滯領域並齊發 3 道追蹤時間道刃（對首領 +30%・全門派可修・散修本命）' },
 
     // ==================== 門派擴充 168 招（六大宗門 × 築基/結丹/元嬰/化神四階段 × 各 +4 主動 / +3 被動）====================
@@ -6736,7 +6736,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.37';
+  const CLIENT_BUILD = '1.0.38';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -14820,6 +14820,8 @@
       ancTongtianCd: 3.0, ancQinglianCd: 2.0,
       trDashDmgTimer: 0, trClearProjCd: 3.5, trCdTrimCd: 4.0, trShieldCd: 2.0, trPoisonPulseCd: 3.0, trTalEchoStacks: 0, trTalEchoTimer: 0, trCritThunderCd: 0,
       rootDashDmgTimer: 0, rootHealCd: 5.0, rootShieldCd: 4.0, rootLightningCd: 3.5, rootFrostCd: 4.0, rootChaosCd: 4.0, rootResCd: 0, rootChaosCharges: 0, rootChaosHealCd: 0,
+      rootResAccumTotal: 0, rootResAccumMax: 0, rootResTargetMap: new Map(),
+      rootPerAccumTotal: 0, rootPerAccumMax: 0, rootPerTargetMap: new Map(),
       // 5 Realm-Tier Signature Mechanics (煉氣靈光 / 築基御風 / 結丹靈壓 / 元嬰法相 / 化神天地元氣領域!)
       qiVeilReady: (ch.realmTier || 0) >= 1, qiVeilCd: 0,
       jindanPulseCd: 5.0, nascentFireCd: 2.2, nascentCheatReady: (ch.realmTier || 0) >= 4,
@@ -15040,9 +15042,10 @@
     if (!state || !p) return;
     const sc = (p.aoeMult || 1);
     const r = Math.round((fromTimer ? 185 : 165) * sc);
+    const targets = state.enemies.filter(ce => !ce.dead && !ce.isEventObj && Math.hypot(ce.x - x, ce.y - y) <= r + (ce.r || 15));
     const dmg = fromTimer
-      ? Math.max(80, Math.round(rawDmg || 120))
-      : Math.max(90 + (p.level || 1) * 3.8, (rawDmg || 60) * 1.15);
+      ? Math.max(4, rawDmg || 12)
+      : Math.max(6, rawDmg || 16);
     const cols = ['#fbbf24', '#38bdf8', '#4ade80', '#fb923c', '#d6b47a'];
     state.effects.push({
       kind: 'root_chaos_burst', isRootFx: true, vfxAlpha: 0.94,
@@ -15053,10 +15056,8 @@
     const pCnt = lowPowerMode ? 2 : 4;
     for (let k = 0; k < 5; k++) spawnParticles(x, y, pCnt, cols[k], { spd: 165, size: 3.6, life: 0.42 });
     state.shake = Math.max(state.shake || 0, lowPowerMode ? 2.0 : 4.2);
-    for (const ce of state.enemies) {
-      if (!ce.dead && !ce.isEventObj && Math.hypot(ce.x - x, ce.y - y) <= r + (ce.r || 15)) {
-        dealDamage(ce, dmg, 'core_nova', { isProc: true, slow: 2.2, color: '#f5d0fe' });
-      }
+    for (const ce of targets) {
+      dealDamage(ce, dmg, 'core_nova', { isProc: true, slow: 3.0, color: '#f5d0fe' });
     }
     if (fromTimer || (p.rootChaosHealCd || 0) <= 0) {
       const pct = fromTimer ? ((p.rootMods && p.rootMods.chaosWaveHealPct) || 0.03) : 0.03;
@@ -15075,54 +15076,68 @@
     const ex = enemy.x, ey = enemy.y;
     const em = SPIRIT_ROOT_ELEMS[elem] || SPIRIT_ROOT_ELEMS.gold;
     const fm = SPIRIT_ROOT_RES_FX_META[elem] || SPIRIT_ROOT_RES_FX_META.gold;
-    const baseDmg = Math.max(12 + (p.level || 1) * (0.65 + tierIdx * 0.55), (rawDmg || 30) * (res.dmgFrac || 0.35));
+    const accTotal = Math.max(rawDmg || 0, p.rootResAccumTotal || 0);
+    const accMax = Math.max(rawDmg || 0, p.rootResAccumMax || 0);
+    p.rootResAccumTotal = 0;
+    p.rootResAccumMax = 0;
+    if (p.rootResTargetMap && typeof p.rootResTargetMap.clear === 'function') p.rootResTargetMap.clear();
+    const frac = res.dmgFrac || 0.08;
+    const floorDmg = 4 + (p.level || 1) * (0.15 + tierIdx * 0.15);
+    const totalBudget = Math.max(floorDmg, accTotal * frac);
+    const singleCap = Math.max(floorDmg, accMax * frac * 1.35);
+    const perTargetFor = (cnt) => {
+      const n = Math.max(1, cnt || 1);
+      return Math.max(floorDmg / n, Math.min(singleCap, totalBudget / n));
+    };
     const vfxAlpha = tier === 'high' ? 0.92 : tier === 'std' ? 0.84 : 0.72;
     const chaosRim = !!res.chaosRim;
     const lp = lowPowerMode ? 0.5 : 1.0;
     const nPart = (n) => Math.max(2, Math.round(n * (tierIdx === 2 ? 1.0 : tierIdx === 1 ? 0.78 : 0.55) * lp));
-    const hitAoE = (rad, dmgVal, opts) => {
-      for (const o of state.enemies) {
-        if (!o.dead && !o.isEventObj && Math.hypot(o.x - ex, o.y - ey) <= rad + (o.r || 14)) {
-          dealDamage(o, dmgVal, skillId || 'spirit_shock', { isProc: true, color: em.color, ...opts });
-        }
+    const getAoETargets = (rad) => state.enemies.filter(o => !o.dead && !o.isEventObj && Math.hypot(o.x - ex, o.y - ey) <= rad + (o.r || 14));
+    const hitAoE = (rad, mult, opts) => {
+      const targets = getAoETargets(rad);
+      if (!targets.length) return;
+      const dmgVal = perTargetFor(targets.length) * mult;
+      for (const o of targets) {
+        dealDamage(o, dmgVal, skillId || 'spirit_shock', { isProc: true, color: em.color, ...opts });
       }
     };
     if (elem === 'gold') {
       const r = 56 * sc;
       state.effects.push({ kind:'root_gold', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.36, maxLife:0.36 });
       spawnParticles(ex, ey, nPart(9), '#fef08a', { spd: 145 * sc, size: 2.8, life: 0.28 });
-      hitAoE(r, baseDmg, { ignoreDef: true });
+      hitAoE(r, 1.0, { ignoreDef: true });
     } else if (elem === 'wood') {
       const r = 62 * sc;
       state.effects.push({ kind:'root_wood', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.46, maxLife:0.46 });
       spawnParticles(ex, ey, nPart(8), '#86efac', { spd: 95 * sc, size: 3.1, life: 0.36 });
-      hitAoE(r, baseDmg * 0.88, { slow: 1.4 + tierIdx * 0.5 });
+      hitAoE(r, 0.88, { slow: 1.4 + tierIdx * 0.5 });
       const healPct = [0.008, 0.014, 0.020][tierIdx];
       healPlayer(Math.max(3, Math.round(p.maxHp * healPct)), false);
     } else if (elem === 'water') {
       const r = 68 * sc;
       state.effects.push({ kind:'root_water', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.46, maxLife:0.46 });
       spawnParticles(ex, ey, nPart(9), '#7dd3fc', { spd: 120 * sc, size: 3.0, life: 0.32 });
-      hitAoE(r, baseDmg * 0.92, { slow: 1.6 + tierIdx * 0.6 });
+      hitAoE(r, 0.92, { slow: 1.6 + tierIdx * 0.6 });
     } else if (elem === 'fire') {
       const r = 66 * sc;
       state.effects.push({ kind:'root_fire', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.44, maxLife:0.44 });
       spawnParticles(ex, ey, nPart(10), '#fb923c', { spd: 135 * sc, size: 3.2, life: 0.32 });
-      for (const o of state.enemies) {
-        if (!o.dead && !o.isEventObj && Math.hypot(o.x - ex, o.y - ey) <= r + (o.r || 14)) {
-          dealDamage(o, baseDmg * 0.96, skillId || 'fire_orb', { isProc: true, color: '#fb923c' });
-          o.legBurnTimer = Math.max(o.legBurnTimer || 0, 3.0);
-          o.legBurnDps = Math.max(o.legBurnDps || 0, Math.max(14, baseDmg * (0.28 + tierIdx * 0.08)));
-          o.legBurnSid = skillId || 'fire_orb';
-          if (o.legBurnTick == null) o.legBurnTick = 0.5;
-        }
+      const targets = getAoETargets(r);
+      const perDmg = perTargetFor(targets.length);
+      for (const o of targets) {
+        dealDamage(o, perDmg * 0.78, skillId || 'fire_orb', { isProc: true, color: '#fb923c' });
+        o.legBurnTimer = Math.max(o.legBurnTimer || 0, 3.0);
+        o.legBurnDps = Math.max(o.legBurnDps || 0, Math.max(2, perDmg * (0.12 + tierIdx * 0.04)));
+        o.legBurnSid = skillId || 'fire_orb';
+        if (o.legBurnTick == null) o.legBurnTick = 0.5;
       }
     } else if (elem === 'earth') {
       const r = 68 * sc;
       state.effects.push({ kind:'root_earth', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.48, maxLife:0.48 });
       spawnParticles(ex, ey, nPart(9), '#fde68a', { spd: 120 * sc, size: 3.4, life: 0.32 });
       const stDur = [0, 0.55, 0.85][tierIdx];
-      hitAoE(r, baseDmg * 0.95, stDur > 0 ? { stun: stDur } : {});
+      hitAoE(r, 0.95, stDur > 0 ? { stun: stDur } : {});
       const shPct = [0.025, 0.04, 0.055][tierIdx];
       const shCap = p.maxHp * 0.20;
       const curSh = p.legShieldHp || 0;
@@ -15134,7 +15149,7 @@
       state.effects.push({ kind:'root_lightning', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.38, maxLife:0.38 });
       const stDur = [0.25, 0.45, 0.65][tierIdx];
       const hitSet = new Set([enemy]);
-      dealDamage(enemy, baseDmg * 1.05, skillId || 'chain_thunder', { isProc: true, color: '#fde047', stun: stDur });
+      const chain = [enemy];
       const pts = [{ x: ex, y: ey }];
       let curX = ex, curY = ey;
       for (let b = 0; b < bounces; b++) {
@@ -15146,9 +15161,14 @@
         }
         if (!nxt) break;
         hitSet.add(nxt);
+        chain.push(nxt);
         pts.push({ x: nxt.x, y: nxt.y });
         curX = nxt.x; curY = nxt.y;
-        dealDamage(nxt, baseDmg * 0.78, skillId || 'chain_thunder', { isProc: true, color: '#fde047', stun: stDur * 0.7 });
+      }
+      const perDmg = perTargetFor(chain.length);
+      for (let ci = 0; ci < chain.length; ci++) {
+        const tgt = chain[ci];
+        if (!tgt.dead) dealDamage(tgt, perDmg * (ci === 0 ? 1.10 : 0.88), skillId || 'chain_thunder', { isProc: true, color: '#fde047', stun: ci === 0 ? stDur : stDur * 0.7 });
       }
       if (pts.length >= 2) {
         state.effects.push({ kind:'lightning', isRootFx:true, vfxAlpha, pts, color:'#c084fc', life:0.28, maxLife:0.28 });
@@ -15158,25 +15178,25 @@
       const r = 70 * sc;
       state.effects.push({ kind:'root_wind', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.42, maxLife:0.42 });
       spawnParticles(ex, ey, nPart(9), '#99f6e4', { spd: 150 * sc, size: 2.6, life: 0.28 });
-      hitAoE(r, baseDmg * 0.94, {});
+      hitAoE(r, 0.94, {});
       p.spiritHaste = Math.max(p.spiritHaste || 0, [1.2, 1.8, 2.4][tierIdx]);
     } else if (elem === 'ice') {
       const r = 68 * sc;
       state.effects.push({ kind:'root_ice', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.48, maxLife:0.48 });
       spawnParticles(ex, ey, nPart(10), '#bae6fd', { spd: 115 * sc, size: 3.1, life: 0.34 });
       const frDur = [0, 0.45, 0.75][tierIdx];
-      hitAoE(r, baseDmg * 0.92, frDur > 0 ? { slow: 2.4, freeze: frDur } : { slow: 2.0 });
+      hitAoE(r, 0.92, frDur > 0 ? { slow: 2.4, freeze: frDur } : { slow: 2.0 });
     } else if (elem === 'dark') {
       const r = 60 * sc;
       state.effects.push({ kind:'root_dark', isRootFx:true, vfxAlpha, chaosRim, tierIdx, x:ex, y:ey, r, scale:sc, color:em.color, accent:fm.accent, life:0.44, maxLife:0.44 });
       spawnParticles(ex, ey, nPart(9), '#e879f9', { spd: 110 * sc, size: 3.1, life: 0.32 });
       const pSt = tierIdx === 2 ? 2 : 1;
-      for (const o of state.enemies) {
-        if (!o.dead && !o.isEventObj && Math.hypot(o.x - ex, o.y - ey) <= r + (o.r || 14)) {
-          const hasNeg = (o.slowTimer || 0) > 0 || (o.freezeTimer || 0) > 0 || (o.stunTimer || 0) > 0 || (o.poisonStacks || 0) > 0 || (o.legBurnTimer || 0) > 0 || (o.setBladeBurnTimer || 0) > 0;
-          dealDamage(o, baseDmg * (hasNeg ? 1.24 : 0.92), skillId || 'soul_banner', { isProc: true, color: '#c084fc' });
-          applyGhostPoison(o, pSt, baseDmg * 0.7, skillId || 'soul_banner', p);
-        }
+      const targets = getAoETargets(r);
+      const perDmg = perTargetFor(targets.length);
+      for (const o of targets) {
+        const hasNeg = (o.slowTimer || 0) > 0 || (o.freezeTimer || 0) > 0 || (o.stunTimer || 0) > 0 || (o.poisonStacks || 0) > 0 || (o.legBurnTimer || 0) > 0 || (o.setBladeBurnTimer || 0) > 0;
+        dealDamage(o, perDmg * (hasNeg ? 1.12 : 0.88), skillId || 'soul_banner', { isProc: true, color: '#c084fc' });
+        applyGhostPoison(o, pSt, perDmg * 0.65, skillId || 'soul_banner', p);
       }
     }
     // 覺醒混沌聖靈根：每次共鳴充能 +1（金→水→木→火→土），滿 5 層引爆【🌈 五行歸元劫】！
@@ -15184,7 +15204,9 @@
       p.rootChaosCharges = (p.rootChaosCharges || 0) + 1;
       if (p.rootChaosCharges >= 5) {
         p.rootChaosCharges = 0;
-        spawnChaosOriginBurst(ex, ey, p, rawDmg, false, '🌈 五行歸元劫！');
+        const cRad = Math.round(165 * (p.aoeMult || 1));
+        const cCnt = Math.max(1, getAoETargets(cRad).length);
+        spawnChaosOriginBurst(ex, ey, p, perTargetFor(cCnt) * 1.25, false, '🌈 五行歸元劫！');
       }
     }
   }
@@ -15336,7 +15358,7 @@
       const hundunDur = hasAnc(p, 'anc_hundun') ? 2.0 : 0;
       const hundunDmg = hasAnc(p, 'anc_hundun') ? 1.45 : 1.0;
       enemy.legBurnTimer = Math.max(enemy.legBurnTimer || 0, 3.0 + hundunDur);
-      enemy.legBurnDps = Math.max(enemy.legBurnDps || 0, Math.max(16, rawDmg * (tm.burnOnHit ? 0.36 : p.legPowers.has('leg_burn') ? 0.32 : 0.28) * hundunDmg));
+      enemy.legBurnDps = Math.max(enemy.legBurnDps || 0, Math.max(2, rawDmg * (tm.burnOnHit ? 0.36 : p.legPowers.has('leg_burn') ? 0.32 : 0.28) * hundunDmg));
       enemy.legBurnSid = skillId;
       if (enemy.legBurnTick == null) enemy.legBurnTick = 0.5;
     }
@@ -15369,9 +15391,26 @@
         if ((p.skillTimers[sidKey] || 0) > 0.15) p.skillTimers[sidKey] = Math.max(0.05, p.skillTimers[sidKey] - 0.25);
       }
     }
-    // 靈根共鳴特效觸發（方案 D：真靈根輕量版／異靈根標準版／天靈根強化版／覺醒混沌全 9 屬虹彩＋5 次五行歸元劫）
-    if (skillRes && skillRes.vfxTier !== 'none' && !enemy.isEventObj && (p.rootResCd || 0) <= 0) {
-      triggerRootResonanceProc(skillRes, enemy, p, rawDmg, skillId);
+    // 靈根週期特效累計（落雷／寒霜波／混沌五行歸一，v1.0.38 改依累計傷結算以追上境界）
+    if (!opts.isProc && !enemy.isEventObj && (rawDmg || 0) > 0 && ((rm.lightningCd || 0) > 0 || (rm.frostCd || 0) > 0 || (rm.chaosWaveCd || 0) > 0)) {
+      p.rootPerAccumTotal = (p.rootPerAccumTotal || 0) + rawDmg;
+      if (!(p.rootPerTargetMap instanceof Map) || p.rootPerTargetMap.size > 240) p.rootPerTargetMap = new Map();
+      const _pp = (p.rootPerTargetMap.get(enemy) || 0) + rawDmg;
+      p.rootPerTargetMap.set(enemy, _pp);
+      if (_pp > (p.rootPerAccumMax || 0)) p.rootPerAccumMax = _pp;
+    }
+    // 靈根共鳴特效觸發（v1.0.38：累計冷卻期間同屬 rawDmg 並於 AOE 分攤，單段／多段技能均衡受惠）
+    if (skillRes && skillRes.vfxTier !== 'none' && !enemy.isEventObj) {
+      if ((rawDmg || 0) > 0) {
+        p.rootResAccumTotal = (p.rootResAccumTotal || 0) + rawDmg;
+        if (!(p.rootResTargetMap instanceof Map) || p.rootResTargetMap.size > 240) p.rootResTargetMap = new Map();
+        const _rp = (p.rootResTargetMap.get(enemy) || 0) + rawDmg;
+        p.rootResTargetMap.set(enemy, _rp);
+        if (_rp > (p.rootResAccumMax || 0)) p.rootResAccumMax = _rp;
+      }
+      if ((p.rootResCd || 0) <= 0) {
+        triggerRootResonanceProc(skillRes, enemy, p, rawDmg, skillId);
+      }
     }
     if (opts.knockback && !enemy.isBoss) {
       const highRealm = state.isTrial || (state.stage && state.stage.id >= 7) || (state.difficulty && state.difficulty !== 'normal');
@@ -16894,26 +16933,38 @@
         break;
       }
       case 'huashen_six_extremes': {
-        // 鬼靈門・六極冥神真身: following 3.4s Six-Extremes Nether Domain (pull + slow + Boss +35%) + 4 homing soul reapers!
+        // 鬼靈門・六極冥神真身 (v1.0.38 G1): 施放瞬間冥爆＋掛 2 層劇毒，展開／刷新 3.4s 跟隨牽引冥域（對首領 +35%）＋ 4 道附毒追蹤冥神怨靈！
         sfx.magic();
         const maxSame = isTr ? 2 : 1;
         const exist = state.zones.filter(z => z.sid === sid);
-        if (exist.length >= maxSame) state.zones.splice(state.zones.indexOf(exist[0]), 1);
         const trTickMult = isTr ? 0.72 : 1.0;
-        const domR = (142 + lv * 8) * aoe;
+        const domR = (148 + lv * 8) * aoe;
         const ghToxicMult = (p.sectId === 'ghost' && p.specId === 'gh_toxic') ? 1.24 : 1.0;
-        state.zones.push({
-          kind: 'six_extremes', x: p.x, y: p.y, r: domR, dmg: baseDmg * 0.76 * ghToxicMult, sid,
-          life: 3.4, maxLife: 3.4, tick: 0.08, tickRate: Math.max(0.24, 0.44 * zoneCdr * trTickMult),
-          follow: true, pull: true, bossBonus: 1.35,
-        });
+        const zDmg = baseDmg * 0.95 * ghToxicMult;
+        const zTick = Math.max(0.22, 0.40 * zoneCdr * trTickMult);
+        if (exist.length >= maxSame) {
+          const z = exist[0];
+          z.r = domR; z.dmg = zDmg; z.life = 3.4; z.maxLife = 3.4; z.tickRate = zTick;
+        } else {
+          state.zones.push({
+            kind: 'six_extremes', x: p.x, y: p.y, r: domR, dmg: zDmg, sid,
+            life: 3.4, maxLife: 3.4, tick: 0.08, tickRate: zTick,
+            follow: true, pull: true, bossBonus: 1.35,
+          });
+        }
+        state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: domR, color: '#e879f9', life: 0.40, maxLife: 0.40 });
+        for (const e of state.enemies) {
+          if (!e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= domR + e.r) {
+            dealDamage(e, (e.isBoss || e.isMiniBoss) ? baseDmg * 1.15 : baseDmg * 0.90, sid, { slow: 2.2, poisonStacks: 2, color: '#e879f9' });
+          }
+        }
         const sCnt = 4 + (p.specId === 'gh_soul' ? 2 : 0);
         const ts = findNearest(p.x, p.y, 540, sCnt);
         if (ts.length) {
           const castHitMap = new Map();
           for (let i = 0; i < sCnt; i++) {
             const t = ts[i % ts.length], a = Math.atan2(t.y - p.y, t.x - p.x) + (ts.length < sCnt ? (i - (sCnt - 1) / 2) * 0.14 : 0);
-            state.projectiles.push({ kind: 'soul', x: p.x, y: p.y, vx: Math.cos(a) * 520, vy: Math.sin(a) * 520, r: 10.5, dmg: baseDmg * 0.78, sid, pierce: 3 + (p.specId === 'gh_soul' ? 1 : 0), hitSet: new Set(), castHitMap, multiHitMult: 0.45, color: '#e879f9', life: 1.25, homing: true, slowOnHit: 1.8, bossBonus: 1.28 });
+            state.projectiles.push({ kind: 'soul', x: p.x, y: p.y, vx: Math.cos(a) * 540, vy: Math.sin(a) * 540, r: 10.5, dmg: baseDmg * 0.85, sid, pierce: 3 + (p.specId === 'gh_soul' ? 1 : 0), hitSet: new Set(), castHitMap, multiHitMult: 0.48, color: '#e879f9', life: 1.25, homing: true, slowOnHit: 1.8, poisonOnHit: 1, bossBonus: 1.35 });
           }
         }
         break;
@@ -19563,13 +19614,26 @@
           } else p.rootShieldCd = 1.5;
         }
       }
+      const consumeRootPerDmg = (frac, floor, cnt) => {
+        const accT = p.rootPerAccumTotal || 0;
+        const accM = p.rootPerAccumMax || 0;
+        p.rootPerAccumTotal = 0;
+        p.rootPerAccumMax = 0;
+        if (p.rootPerTargetMap && typeof p.rootPerTargetMap.clear === 'function') p.rootPerTargetMap.clear();
+        const n = Math.max(1, cnt || 1);
+        const budget = Math.max(floor, accT * frac);
+        const cap = Math.max(floor, accM * frac * 1.35);
+        return Math.max(floor / n, Math.min(cap, budget / n));
+      };
       if ((rmTick.lightningCd || 0) > 0) {
         p.rootLightningCd = (p.rootLightningCd || 0) - dt;
         if (p.rootLightningCd <= 0) {
           const tgt = state.enemies.filter(e => !e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= 460).sort((a, b) => ((b.isBoss ? 1e9 : 0) + b.hp) - ((a.isBoss ? 1e9 : 0) + a.hp))[0];
           if (tgt) {
             p.rootLightningCd = rmTick.lightningCd;
-            dealDamage(tgt, Math.round((rmTick.lightningBase || 42) + p.level * (rmTick.lightningLv || 2.0)), 'palm_thunder', { isProc: true, color: '#fde047', stun: 0.35 });
+            const lFloor = (rmTick.lightningBase || 12) + p.level * (rmTick.lightningLv || 1.1);
+            const ld = consumeRootPerDmg(rmTick.lightningFrac || 0.04, lFloor, 1);
+            dealDamage(tgt, ld, 'palm_thunder', { isProc: true, color: '#fde047', stun: 0.35 });
             state.effects.push({ kind: 'pillar', isRootFx: true, vfxAlpha: 0.90, x: tgt.x, y: tgt.y, r: 62, color: '#fde047', life: 0.34, maxLife: 0.34 });
             state.effects.push({ kind: 'root_lightning', isRootFx: true, vfxAlpha: 0.88, tierIdx: 2, x: tgt.x, y: tgt.y, r: 54, scale: 1.0, color: '#fde047', accent: '#c084fc', life: 0.38, maxLife: 0.38 });
             spawnParticles(tgt.x, tgt.y, lowPowerMode ? 5 : 10, '#fef08a', { spd: 145, size: 3.0, life: 0.30 });
@@ -19586,7 +19650,8 @@
             state.effects.push({ kind: 'root_ice', isRootFx: true, vfxAlpha: 0.86, tierIdx: 2, x: p.x, y: p.y, r: fr * 0.72, scale: 1.35, color: '#7dd3fc', accent: '#bae6fd', life: 0.48, maxLife: 0.48 });
             state.effects.push({ kind: 'ring', isRootFx: true, vfxAlpha: 0.74, x: p.x, y: p.y, r: fr, color: '#7dd3fc', life: 0.38, maxLife: 0.38 });
             spawnParticles(p.x, p.y, lowPowerMode ? 6 : 12, '#bae6fd', { spd: 150, size: 3.2, life: 0.36 });
-            const fd = Math.round(24 + p.level * 1.1);
+            const fFloor = (rmTick.frostBase || 8) + p.level * (rmTick.frostLv || 0.65);
+            const fd = consumeRootPerDmg(rmTick.frostFrac || 0.03, fFloor, near.length);
             for (const fe of near) dealDamage(fe, fd, 'spirit_shock', { isProc: true, slow: 2.5, freeze: rmTick.frostFreezeDur || 0.6, color: '#7dd3fc' });
           } else p.rootFrostCd = 0.8;
         }
@@ -19598,7 +19663,8 @@
           const near = state.enemies.filter(e => !e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= cr + (e.r || 15));
           if (near.length > 0) {
             p.rootChaosCd = rmTick.chaosWaveCd;
-            const cdmg = Math.round((rmTick.chaosWaveBase || 70) + p.level * (rmTick.chaosWaveLv || 3.0));
+            const cFloor = (rmTick.chaosWaveBase || 18) + p.level * (rmTick.chaosWaveLv || 1.6);
+            const cdmg = consumeRootPerDmg(rmTick.chaosWaveFrac || 0.05, cFloor, near.length);
             spawnChaosOriginBurst(p.x, p.y, p, cdmg, true, '🌈 五行歸一！');
           } else p.rootChaosCd = 0.8;
         }
@@ -20263,7 +20329,7 @@
         e.legBurnTick = (e.legBurnTick || 0.5) - dt;
         if (e.legBurnTick <= 0 && !e.dead) {
           e.legBurnTick += 0.5;
-          dealDamage(e, (e.legBurnDps || 16) * 0.5, e.legBurnSid || 'fireball', { isProc: true, color: '#fb923c' });
+          dealDamage(e, (e.legBurnDps || 2) * 0.5, e.legBurnSid || 'fireball', { isProc: true, color: '#fb923c' });
           if (e.dead) continue;
         }
       }
