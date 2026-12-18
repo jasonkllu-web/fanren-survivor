@@ -114,8 +114,8 @@
     #charSelectOverlay .xian-scroll { padding: 7px 14px !important; }
     #charSelectSeasonBanner { padding-top: 4px !important; padding-bottom: 4px !important; }
     #charSlotsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
-    #charSlotsGrid .char-slot-card { min-height: 194px; padding: 5px 8px !important; gap: 3px !important; }
-    #charSlotsGrid canvas[data-slot-canvas] { width: 46px !important; height: 46px !important; }
+    #charSlotsGrid .char-slot-card { min-height: 158px; padding: 4px 7px !important; gap: 2px !important; }
+    #charSlotsGrid canvas[data-slot-canvas] { width: 40px !important; height: 40px !important; }
   }
   @keyframes rootOrbPulse {
     0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(45,212,191,0.45), inset 0 0 18px rgba(250,204,21,0.2); }
@@ -1598,6 +1598,9 @@
         </div>
       </div>
 
+      <!-- Season Countdown / Active Strip -->
+      <div id="titleSeasonBanner" class="hidden rounded-lg border px-2.5 py-1.5 text-[11px] font-bold text-center leading-snug"></div>
+
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-bold">
         <div class="bg-[#1b2432] border border-[#5c4e33] rounded-lg p-2"><div class="text-[10px] text-[#94a3b8]">境界</div><div id="titleCurChar" class="text-[#fde047] mt-0.5">凡人 Lv.1</div></div>
         <div class="bg-[#1b2432] border border-[#5c4e33] rounded-lg p-2"><div class="text-[10px] text-[#94a3b8]">秘境</div><div id="titleStageProg" class="font-mono text-[#5eead4] mt-0.5">1 / 20</div></div>
@@ -1634,7 +1637,7 @@
         <button id="btnCharSelectBackTitle" class="xian-btn px-2.5 py-1 text-[11px] sm:text-xs">← 標題</button>
       </div>
     </div>
-    <div class="p-2.5 sm:p-4 xian-scroll space-y-2.5 sm:space-y-3">
+    <div class="p-2 sm:p-2.5 xian-scroll space-y-1.5 sm:space-y-2">
       <div id="charSelectSeasonBanner" class="hidden rounded-lg border border-[#f472b6]/80 px-2.5 py-1.5 text-[10.5px] sm:text-xs font-bold text-[#fce7f3] leading-snug text-center" style="background:linear-gradient(90deg,rgba(88,28,135,0.65),rgba(131,24,67,0.65))"></div>
       <div id="charSelectRuleNotice" class="hidden rounded-lg border border-[#f59e0b]/80 bg-[#2b1d07]/90 px-2.5 py-1.5 text-[10.5px] sm:text-xs font-bold text-[#fde68a] leading-snug"></div>
       <div id="charSlotsGrid" class="grid grid-cols-2 gap-2 sm:gap-3"></div>
@@ -2445,6 +2448,7 @@
     <div class="p-2.5 sm:p-4 xian-scroll space-y-2">
       <!-- Season vs Eternal Scope Switcher (auto-shown while a season is active in config/game) -->
       <div id="lbSeasonBar" class="hidden lb-season-bar"></div>
+      <div id="lbShura20Race" class="hidden rounded-lg border border-[#f43f5e]/60 bg-[#230b14]/85 px-2.5 py-1.5 text-[10.5px] sm:text-[11px] font-bold text-[#ffe4e6] leading-snug text-center"></div>
       <!-- 4 Ranking Tabs -->
       <div id="lbTabsBar" class="lb-tabs-4">
         <button data-lbtab="endless" class="lb-tab-btn active">🗼 鎮魔塔</button>
@@ -3164,7 +3168,7 @@
       set4Desc: '3大流派套裝（青元劍訣／大庚劍陣／辟邪雷尊），3件共鳴・5件大道質變！',
       specs: [
         { id: 'sw_rain', name: '萬劍歸宗道果', icon: '🌧️', desc: '飛劍數量 +40%、大庚劍陣 +2 劍、冷卻 -15%，劍氣如暴雨傾瀉' },
-        { id: 'sw_thunder', name: '辟邪神雷道果', icon: '⚡', desc: '飛劍暴擊率 +18%、對妖王增傷 +35% 並附帶麻痺落雷' },
+        { id: 'sw_thunder', name: '辟邪神雷道果', icon: '⚡', desc: '全神通暴擊率 +18%、對妖王增傷 +35%，專精暴擊斬殺首領' },
       ],
     },
     blade: {
@@ -3181,7 +3185,7 @@
       set2Desc: '近戰刀傷 +38%、氣血 +22%、刀門主動技命中回血 4%',
       set4Desc: '3大流派套裝（修羅血煞／焚天刀獄／不滅血魔），3件共鳴・5件大道質變！',
       specs: [
-        { id: 'bl_vamp', name: '不滅血魔體', icon: '🩸', desc: '最大氣血 +30%、減傷 +15%，刀技吸血翻倍' },
+        { id: 'bl_vamp', name: '不滅血魔體', icon: '🩸', desc: '最大氣血 +20%、減傷 +10%，刀技吸血翻倍' },
         { id: 'bl_crit', name: '斬天裂地刀意', icon: '🔥', desc: '暴擊傷害 +60%，血刃範圍擴大 +35%' },
       ],
     },
@@ -6736,13 +6740,194 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.38';
+  const CLIENT_BUILD = '1.0.40';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
-  let serverSeason = { id: '', name: '', endAt: '' }; // 預設休賽期；於 Firestore config/game 設定 activeSeasonId 即可開季
+  // 內建賽季排程（Asia/Taipei UTC+8；Firestore config/game 與安全規則同步鎖定伺服器時間）
+  const BUILT_IN_SEASON_SCHEDULE = [
+    {
+      id: 's1',
+      name: 'S1・啟程',
+      startMs: 1797588000000, // 2026-12-18 18:00:00 (UTC+8)
+      endMs:   1800266400000, // 2027-01-18 18:00:00 (UTC+8)
+      startLabel: '2026/12/18 18:00',
+      endLabel:   '2027/01/18 18:00',
+    },
+  ];
+  let serverSeason = { id: '', name: '', endAt: '', startMs: 0, endMs: 0 };
+  let serverSeasonUpcoming = null; // { id, name, startMs, endMs, startLabel, endLabel }
+  let serverSeasonArchived = null; // 最近已結束之賽季（供結算榜查閱）
   let serverSeasonRewards = {}; // config/game.seasonRewards: { s1: { [uid]: 'gold'|'silver'|'bronze' } }
+  let lastRemoteServerCfg = {};
   let serverConfigLoaded = false;
+  let serverClockOffsetMs = 0;
+  let serverClockSynced = false;
+  function getServerNowMs() { return Date.now() + (serverClockOffsetMs || 0); }
+  function updateServerClockFromResponse(resp) {
+    try {
+      const dh = resp && resp.headers && resp.headers.get && resp.headers.get('date');
+      if (!dh) return;
+      const srv = Date.parse(dh);
+      if (Number.isFinite(srv) && srv > 1700000000000) {
+        serverClockOffsetMs = srv - Date.now();
+        serverClockSynced = true;
+      }
+    } catch (_) {}
+  }
+  function formatCountdownZh(diffMs) {
+    const s = Math.max(0, Math.floor(diffMs / 1000));
+    const d = Math.floor(s / 86400);
+    const h = Math.floor((s % 86400) / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    if (d > 0) return `${d} 天 ${h} 小時 ${m} 分`;
+    if (h > 0) return `${h} 小時 ${m} 分`;
+    if (m > 0) return `${m} 分 ${sec} 秒`;
+    return `${sec} 秒`;
+  }
+  function getScheduledSeasonById(sid) {
+    const clean = sanitizeSeasonId(sid);
+    return BUILT_IN_SEASON_SCHEDULE.find(x => x.id === clean) || null;
+  }
+  function isSeasonExplicitlyEnded(sid) {
+    const clean = sanitizeSeasonId(sid);
+    if (clean === ETERNAL_SEASON_ID) return false;
+    if (isSeasonOpen() && serverSeason.id === clean) return false;
+    const cfg = lastRemoteServerCfg || {};
+    const rawSid = (typeof cfg.activeSeasonId === 'string') ? cfg.activeSeasonId.trim().toLowerCase() : '';
+    const disabled = cfg.activeSeasonDisabled === true || rawSid === 'off' || rawSid === 'eternal';
+    if (disabled) return true;
+    if (serverSeasonRewards && serverSeasonRewards[clean] && typeof serverSeasonRewards[clean] === 'object') return true;
+    if (serverSeasonUpcoming && serverSeasonUpcoming.id === clean) return false;
+    const sched = getScheduledSeasonById(clean);
+    if (sched) {
+      const grace = serverClockSynced ? 60000 : 300000;
+      if (getServerNowMs() < sched.endMs + grace) return false;
+      return true;
+    }
+    return !!serverConfigLoaded;
+  }
+  function resolveSeasonStateFromConfig(cfg) {
+    const c = (cfg && typeof cfg === 'object') ? cfg : {};
+    const now = getServerNowMs();
+    const rawSid = (typeof c.activeSeasonId === 'string') ? c.activeSeasonId.trim().toLowerCase() : '';
+    const disabled = c.activeSeasonDisabled === true || rawSid === 'off' || rawSid === 'eternal';
+    const forceOpen = c.forceSeasonOpen === true;
+    const s1 = BUILT_IN_SEASON_SCHEDULE[0];
+    const inS1 = !!(s1 && now >= s1.startMs && now < s1.endMs);
+    const beforeS1 = !!(s1 && now < s1.startMs);
+    const afterS1 = !!(s1 && now >= s1.endMs);
+    let active = { id: '', name: '', endAt: '', startMs: 0, endMs: 0 };
+    let upcoming = null;
+    let archived = null;
+    if (!disabled) {
+      if (rawSid && rawSid !== 's1' && /^[a-z0-9_-]{1,16}$/.test(rawSid)) {
+        const nm = (typeof c.activeSeasonName === 'string' && c.activeSeasonName.trim()) ? c.activeSeasonName.trim().slice(0, 28) : `${rawSid.toUpperCase()} 賽季`;
+        const en = (typeof c.activeSeasonEnd === 'string' && c.activeSeasonEnd.trim()) ? c.activeSeasonEnd.trim().slice(0, 24) : '';
+        active = { id: rawSid, name: nm, endAt: en, startMs: 0, endMs: 0 };
+      } else if (rawSid === 's1') {
+        const nm = (typeof c.activeSeasonName === 'string' && c.activeSeasonName.trim()) ? c.activeSeasonName.trim().slice(0, 28) : s1.name;
+        const en = (typeof c.activeSeasonEnd === 'string' && c.activeSeasonEnd.trim()) ? c.activeSeasonEnd.trim().slice(0, 24) : s1.endLabel;
+        if (forceOpen || inS1 || afterS1) {
+          active = { id: 's1', name: nm, endAt: en, startMs: s1.startMs, endMs: afterS1 ? 0 : s1.endMs };
+        } else if (beforeS1) {
+          upcoming = { ...s1, name: nm, endLabel: en };
+        }
+      } else if (s1) {
+        if (inS1) {
+          active = { id: s1.id, name: s1.name, endAt: s1.endLabel, startMs: s1.startMs, endMs: s1.endMs };
+        } else if (beforeS1) {
+          upcoming = { ...s1 };
+        } else if (afterS1) {
+          archived = { id: s1.id, name: s1.name, endLabel: s1.endLabel };
+        }
+      }
+    } else if (s1 && (afterS1 || (c.seasonRewards && c.seasonRewards.s1))) {
+      archived = { id: s1.id, name: s1.name, endLabel: s1.endLabel };
+    }
+    return { active, upcoming, archived };
+  }
+  function syncScheduledSeasonState(allowRollover = true) {
+    const prevId = serverSeason.id, prevName = serverSeason.name, prevEnd = serverSeason.endAt;
+    const prevUp = serverSeasonUpcoming ? serverSeasonUpcoming.id : '';
+    const prevArch = serverSeasonArchived ? serverSeasonArchived.id : '';
+    const st = resolveSeasonStateFromConfig(lastRemoteServerCfg);
+    serverSeason = st.active;
+    serverSeasonUpcoming = st.upcoming;
+    serverSeasonArchived = st.archived;
+    const stateChanged = prevId !== serverSeason.id || prevName !== serverSeason.name || prevEnd !== serverSeason.endAt
+      || prevUp !== (serverSeasonUpcoming ? serverSeasonUpcoming.id : '')
+      || prevArch !== (serverSeasonArchived ? serverSeasonArchived.id : '');
+    if (allowRollover && stateChanged && typeof reconcileSeasonRollover === 'function') {
+      reconcileSeasonRollover();
+    }
+    if (typeof runtimeReady !== 'undefined' && runtimeReady) {
+      if (stateChanged && prevId === '' && serverSeason.id === 's1' && typeof showZoneToast === 'function') {
+        showZoneToast(`🌸 【${serverSeason.name}】賽季正式開啟！`, `活動至 ${serverSeason.endAt}，快前往「選擇角色」建立賽季新角！`, 5000, { theme: 'success' });
+      }
+      if (typeof refreshTitleSummary === 'function') refreshTitleSummary();
+      const csOv = document.getElementById('charSelectOverlay');
+      if (csOv && !csOv.classList.contains('hidden')) {
+        if (stateChanged && typeof renderCharSelectOverlay === 'function') renderCharSelectOverlay();
+        else if (typeof updateSeasonBannerTexts === 'function') updateSeasonBannerTexts();
+      } else if (typeof updateSeasonBannerTexts === 'function') {
+        updateSeasonBannerTexts();
+      }
+      const lbOv = document.getElementById('leaderboardOverlay');
+      if (stateChanged && lbOv && !lbOv.classList.contains('hidden') && typeof renderLeaderboardModal === 'function') renderLeaderboardModal();
+    }
+    return stateChanged;
+  }
+  function buildSeasonBannerMarkup(compact = false) {
+    const now = getServerNowMs();
+    if (isSeasonOpen()) {
+      const rem = (serverSeason.endMs && serverSeason.endMs > now) ? ` · 剩餘 <span style="color:#fde047">${formatCountdownZh(serverSeason.endMs - now)}</span>` : '';
+      const endTxt = serverSeason.endAt ? `（至 ${escHtml(serverSeason.endAt)}）` : '';
+      return {
+        kind: 'active',
+        html: compact
+          ? `🌸 <span style="color:#fde047">${escHtml(serverSeason.name || serverSeason.id.toUpperCase())}</span> 進行中${rem} ${endTxt}`
+          : `🌸 進行中賽季：<span style="color:#fde047">${escHtml(getSeasonDisplayName(serverSeason.id))}</span>${rem} · 結束：${escHtml(serverSeason.endAt || '待公布')} — 季末角色與賽季外觀自動轉入永恆界`,
+      };
+    }
+    if (serverSeasonUpcoming) {
+      const rem = formatCountdownZh(serverSeasonUpcoming.startMs - now);
+      return {
+        kind: 'upcoming',
+        html: compact
+          ? `⏳ <span style="color:#fde047">${escHtml(serverSeasonUpcoming.name)}</span> 將於 ${escHtml(serverSeasonUpcoming.startLabel)} 開季 · 倒數 <span style="color:#5eead4">${rem}</span>`
+          : `⏳ 即將開季：<span style="color:#fde047">${escHtml(serverSeasonUpcoming.name)}</span> 將於 <b>${escHtml(serverSeasonUpcoming.startLabel)}</b> 開啟（倒數 <span style="color:#5eead4">${rem}</span> · 至 ${escHtml(serverSeasonUpcoming.endLabel)}）`,
+      };
+    }
+    return null;
+  }
+  function applySeasonBannerStyle(el, kind) {
+    if (!el) return;
+    if (kind === 'active') {
+      el.style.borderColor = 'rgba(244,114,182,0.82)';
+      el.style.background = 'linear-gradient(90deg,rgba(88,28,135,0.68),rgba(131,24,67,0.68))';
+      el.style.color = '#fce7f3';
+    } else {
+      el.style.borderColor = 'rgba(234,179,8,0.72)';
+      el.style.background = 'linear-gradient(90deg,rgba(30,27,75,0.78),rgba(66,32,6,0.68))';
+      el.style.color = '#fef3c7';
+    }
+  }
+  function updateSeasonBannerTexts() {
+    const tb = document.getElementById('titleSeasonBanner');
+    const cb = document.getElementById('charSelectSeasonBanner');
+    if (tb) {
+      const m = buildSeasonBannerMarkup(true);
+      if (m) { tb.classList.remove('hidden'); applySeasonBannerStyle(tb, m.kind); tb.innerHTML = m.html; }
+      else { tb.classList.add('hidden'); tb.innerHTML = ''; }
+    }
+    if (cb) {
+      const m = buildSeasonBannerMarkup(false);
+      if (m) { cb.classList.remove('hidden'); applySeasonBannerStyle(cb, m.kind); cb.innerHTML = m.html; }
+      else { cb.classList.add('hidden'); cb.innerHTML = ''; }
+    }
+  }
   function sanitizeSeasonId(raw) {
     if (typeof raw !== 'string') return ETERNAL_SEASON_ID;
     const s = raw.trim().toLowerCase();
@@ -6758,7 +6943,7 @@
     const s = sanitizeSeasonId(raw);
     if (s === ETERNAL_SEASON_ID) return ETERNAL_SEASON_ID;
     if (isSeasonOpen() && s === serverSeason.id) return serverSeason.id;
-    return serverConfigLoaded ? ETERNAL_SEASON_ID : s;
+    return isSeasonExplicitlyEnded(s) ? ETERNAL_SEASON_ID : s;
   }
   function getCharEffectiveSeason(sdOrMeta) {
     return getEffectiveSeasonId(sdOrMeta && sdOrMeta.seasonId);
@@ -6767,6 +6952,8 @@
     const s = sanitizeSeasonId(sid);
     if (s === ETERNAL_SEASON_ID) return '永恆界（非賽季）';
     if (isSeasonOpen() && s === serverSeason.id && serverSeason.name) return serverSeason.name;
+    const sched = getScheduledSeasonById(s);
+    if (sched && sched.name) return sched.name;
     return `${s.toUpperCase()} 賽季`;
   }
   function getSeasonShortBadgeHtml(seasonId, originSeason = null, compact = false) {
@@ -6872,9 +7059,9 @@
   function getVisibleSeasonCosmetics() { return SEASON_COSMETICS.filter(c => COSMETIC_SLOT_MAP[c.slot] && !COSMETIC_SLOT_MAP[c.slot].hidden); }
   const COSMETIC_TIER_RANK = { bronze: 1, silver: 2, gold: 3 };
   const SEASON_CHEST_DEFS = {
-    gold:   { tier: 'gold',   rankLabel: '第 1 名',   name: '賽季金寶箱', icon: '👑', color: '#fde047', border: '#facc15', bg: 'linear-gradient(135deg,rgba(113,63,18,0.9),rgba(66,32,6,0.94))', dropBonus: 0.05, fxDesc: '附帶金色星芒流光特效' },
-    silver: { tier: 'silver', rankLabel: '第 2 名',   name: '賽季銀寶箱', icon: '🥈', color: '#e2e8f0', border: '#cbd5e1', bg: 'linear-gradient(135deg,rgba(51,65,85,0.92),rgba(15,23,42,0.95))', dropBonus: 0.03, fxDesc: '附帶銀白微光星塵特效' },
-    bronze: { tier: 'bronze', rankLabel: '第 3 名後', name: '賽季銅寶箱', icon: '📦', color: '#fdba74', border: '#d97706', bg: 'linear-gradient(135deg,rgba(67,20,7,0.9),rgba(28,25,23,0.94))', dropBonus: 0,    fxDesc: '經典原色外觀' },
+    gold:   { tier: 'gold',   rankLabel: '修羅 20 首通 #1',      name: '賽季金寶箱', icon: '👑', color: '#fde047', border: '#facc15', bg: 'linear-gradient(135deg,rgba(113,63,18,0.9),rgba(66,32,6,0.94))', dropBonus: 0.05, fxDesc: '附帶金色星芒流光特效' },
+    silver: { tier: 'silver', rankLabel: '修羅 20 首通 #2',      name: '賽季銀寶箱', icon: '🥈', color: '#e2e8f0', border: '#cbd5e1', bg: 'linear-gradient(135deg,rgba(51,65,85,0.92),rgba(15,23,42,0.95))', dropBonus: 0.03, fxDesc: '附帶銀白微光星塵特效' },
+    bronze: { tier: 'bronze', rankLabel: 'Lv.200 ／ 修羅 20 #3+', name: '賽季銅寶箱', icon: '📦', color: '#fdba74', border: '#d97706', bg: 'linear-gradient(135deg,rgba(67,20,7,0.9),rgba(28,25,23,0.94))', dropBonus: 0,    fxDesc: '經典原色外觀' },
   };
   function normalizeCosmeticTier(t) { return (t === 'gold' || t === 'silver' || t === 'bronze') ? t : 'bronze'; }
   function maxCosmeticTier(a, b) {
@@ -6913,6 +7100,118 @@
       }
     }
     return out;
+  }
+  function normalizeSeasonMilestones(raw) {
+    const out = {};
+    if (raw && typeof raw === 'object') {
+      for (const [k, v] of Object.entries(raw)) {
+        const sid = sanitizeOriginSeason(k);
+        if (!sid || !v || typeof v !== 'object') continue;
+        const at = Number(v.shura20At) || 0;
+        out[sid] = {
+          lv200: !!v.lv200,
+          shura20: !!v.shura20,
+          shura20At: (at > 1700000000000) ? Math.round(at) : 0,
+        };
+      }
+    }
+    return out;
+  }
+  function mergeSeasonMilestones(a, b) {
+    const na = normalizeSeasonMilestones(a), nb = normalizeSeasonMilestones(b);
+    const out = {};
+    for (const sid of new Set([...Object.keys(na), ...Object.keys(nb)])) {
+      const va = na[sid] || {}, vb = nb[sid] || {};
+      const times = [va.shura20At || 0, vb.shura20At || 0].filter(t => t > 0);
+      out[sid] = {
+        lv200: !!(va.lv200 || vb.lv200),
+        shura20: !!(va.shura20 || vb.shura20),
+        shura20At: times.length ? Math.min(...times) : 0,
+      };
+    }
+    return out;
+  }
+  const _shura20SyncDone = {};
+  const _shura20SyncInFlight = {};
+  let lbSeasonClears = {}; // { [sid]: [{ uid, charName, displayName, sectId, level, combatPower, clearedAtMs }] }
+  async function fbRecordSeasonShura20Clear(sid, sd) {
+    const clean = sanitizeOriginSeason(sid);
+    if (!clean || !fbDb || !fbUser || !isSeasonOpen() || clean !== serverSeason.id) return false;
+    const key = `${clean}__${fbUser.uid}`;
+    if (_shura20SyncDone[key] || _shura20SyncInFlight[key]) return false;
+    _shura20SyncInFlight[key] = true;
+    try {
+      const ch = (sd && sd.char) ? sd.char : {};
+      const srvTs = firebase.firestore.FieldValue.serverTimestamp();
+      let cp = 100;
+      try { cp = computeCombatPower(ch); } catch (_) {}
+      await fbDb.collection('seasonClears').doc(key).set({
+        uid: fbUser.uid,
+        seasonId: clean,
+        charName: sanitizeCharName(ch.name) || '無名道友',
+        displayName: fbUser.displayName || 'Google 道友',
+        sectId: ch.sectId || null,
+        level: Number(ch.level) || 1,
+        combatPower: Number(cp) || 100,
+        resetEpoch: SAVE_EPOCH,
+        clearedAt: srvTs,
+      });
+      _shura20SyncDone[key] = true;
+      return true;
+    } catch (e) {
+      // 文件已存在且規則禁止 update 時，視為已完成記錄；其餘錯誤下次再重試
+      if (e && e.code === 'permission-denied') {
+        try {
+          const snap = await fbDb.collection('seasonClears').doc(key).get();
+          if (snap && snap.exists) _shura20SyncDone[key] = true;
+        } catch (_) {}
+      }
+      return false;
+    } finally {
+      _shura20SyncInFlight[key] = false;
+    }
+  }
+  function checkAndRecordSeasonMilestones(sd, rosterOverride = null, silent = false, forceAllowGrant = false) {
+    const roster = rosterOverride || charRoster;
+    if (!sd || !sd.char || !roster || !isSeasonOpen()) return false;
+    const effS = getCharEffectiveSeason(sd);
+    if (effS === ETERNAL_SEASON_ID || effS !== serverSeason.id) return false;
+    roster.seasonMilestones = normalizeSeasonMilestones(roster.seasonMilestones);
+    roster.claimedSeasonRewards = normalizeClaimedSeasonRewards(roster.claimedSeasonRewards);
+    roster.seasonChests = normalizeSeasonChests(roster.seasonChests);
+    const cur = roster.seasonMilestones[effS] || { lv200: false, shura20: false, shura20At: 0 };
+    let changed = false;
+    const canGrantNow = !!(forceAllowGrant || typeof fbCloudDocConfirmed === 'undefined' || fbCloudDocConfirmed || !fbUser);
+    const lv = Number(sd.char.level) || 1;
+    if (lv >= MAX_LEVEL) {
+      if (!cur.lv200) { cur.lv200 = true; changed = true; }
+      const ck = `${effS}_lv200`;
+      if (canGrantNow && !roster.claimedSeasonRewards[ck]) {
+        roster.claimedSeasonRewards[ck] = 'bronze';
+        roster.seasonChests.bronze = Math.min(999, roster.seasonChests.bronze + 1);
+        changed = true;
+        if (!silent && typeof showZoneToast === 'function') {
+          showZoneToast(`🎁 達成【${getSeasonDisplayName(effS)}】Lv.${MAX_LEVEL}！`, '獲得【📦 賽季銅寶箱 ×1】，請至「🪞 霓裳・更衣櫃 → 賽季外觀」開啟！', 4800, { theme: 'success' });
+        }
+      }
+    }
+    const hasShura20 = (Array.isArray(sd.clearedStagesShura) && sd.clearedStagesShura.includes(20))
+      || !!(sd.tokens && sd.tokens.token_shura_20);
+    if (hasShura20) {
+      const wasClr = cur.shura20;
+      if (!cur.shura20) {
+        cur.shura20 = true;
+        cur.shura20At = cur.shura20At || getServerNowMs();
+        changed = true;
+        if (!silent && typeof showZoneToast === 'function') {
+          showZoneToast(`☠️ 通關【${getSeasonDisplayName(effS)}】修羅 20！`, '已記錄伺服器首通時間！結算將依通關順序額外頒發金（#1）／銀（#2）／銅（#3+）寶箱。', 5200, { theme: 'success' });
+        }
+      }
+      if (!rosterOverride || !wasClr) fbRecordSeasonShura20Clear(effS, sd);
+    }
+    if (cur.lv200 || cur.shura20) roster.seasonMilestones[effS] = cur;
+    if (changed && !rosterOverride && typeof saveRosterLocal === 'function') saveRosterLocal();
+    return changed;
   }
   function getTotalSeasonChests() {
     const c = normalizeSeasonChests(charRoster && charRoster.seasonChests);
@@ -7110,39 +7409,48 @@
   }
   function claimEndedSeasonRewards(uidOverride = null, rosterOverride = null) {
     const roster = rosterOverride || charRoster;
-    if (!serverConfigLoaded || !roster || !serverSeasonRewards || typeof serverSeasonRewards !== 'object') return 0;
+    if (!serverConfigLoaded || !roster) return 0;
     const uid = uidOverride || ((typeof fbUser !== 'undefined' && fbUser && fbUser.uid) ? fbUser.uid : null);
     roster.claimedSeasonRewards = normalizeClaimedSeasonRewards(roster.claimedSeasonRewards);
     roster.seasonChests = normalizeSeasonChests(roster.seasonChests);
-    roster.participatedSeasons = normalizeParticipatedSeasons(roster.participatedSeasons);
-    const participated = new Set(Object.keys(roster.participatedSeasons));
-    for (const m of (roster.slots || [])) {
-      if (!m) continue;
-      const os = sanitizeOriginSeason(m.originSeason);
-      if (os) participated.add(os);
-      const ms = sanitizeOriginSeason(m.seasonId);
-      if (ms) participated.add(ms);
-    }
+    roster.seasonMilestones = normalizeSeasonMilestones(roster.seasonMilestones);
+    const rewardsObj = (serverSeasonRewards && typeof serverSeasonRewards === 'object') ? serverSeasonRewards : {};
+    const allSids = new Set([
+      ...Object.keys(roster.seasonMilestones),
+      ...Object.keys(rewardsObj).map(sanitizeOriginSeason).filter(Boolean),
+    ]);
     let granted = 0;
-    for (const [rawSid, map] of Object.entries(serverSeasonRewards)) {
-      const sid = sanitizeOriginSeason(rawSid);
-      if (!sid || !map || typeof map !== 'object') continue;
+    for (const sid of allSids) {
       if (isSeasonOpen() && sid === serverSeason.id) continue; // 進行中賽季尚未結算
-      if (roster.claimedSeasonRewards[sid]) continue;
-      let earned = null;
-      if (uid && typeof map[uid] === 'string') earned = normalizeCosmeticTier(map[uid]);
-      else if (participated.has(sid)) earned = 'bronze';
-      if (earned) {
-        roster.claimedSeasonRewards[sid] = earned;
-        roster.seasonChests[earned] = Math.min(999, roster.seasonChests[earned] + 1);
+      if (!isSeasonExplicitlyEnded(sid)) continue;
+      const ms = roster.seasonMilestones[sid] || { lv200: false, shura20: false, shura20At: 0 };
+      // 1) Lv.200 達成獎：銅寶箱 ×1（若季中未及領取則於結算補發）
+      const lvKey = `${sid}_lv200`;
+      if (ms.lv200 && !roster.claimedSeasonRewards[lvKey]) {
+        roster.claimedSeasonRewards[lvKey] = 'bronze';
+        roster.seasonChests.bronze = Math.min(999, roster.seasonChests.bronze + 1);
         granted++;
+      }
+      // 2) 修羅 20 通關額外獎（須待後台發布 config/game.seasonRewards[sid] 確認第 1／2 名）
+      const map = rewardsObj[sid];
+      if (!map || typeof map !== 'object') continue;
+      const shKey = `${sid}_shura20`;
+      if (!roster.claimedSeasonRewards[shKey]) {
+        let earned = null;
+        if (uid && typeof map[uid] === 'string') earned = normalizeCosmeticTier(map[uid]);
+        else if (ms.shura20) earned = 'bronze';
+        if (earned) {
+          roster.claimedSeasonRewards[shKey] = earned;
+          roster.seasonChests[earned] = Math.min(999, roster.seasonChests[earned] + 1);
+          granted++;
+        }
       }
     }
     return granted;
   }
   let activeSlotIdx = 0;
   let selectedSlotIdx = 0;
-  let charRoster = { version: 1, resetEpoch: SAVE_EPOCH, activeSlot: 0, slots: Array(MAX_CHAR_SLOTS).fill(null), accountCosmetics: {}, seasonChests: { gold: 0, silver: 0, bronze: 0 }, claimedSeasonRewards: {}, participatedSeasons: {} };
+  let charRoster = { version: 1, resetEpoch: SAVE_EPOCH, activeSlot: 0, slots: Array(MAX_CHAR_SLOTS).fill(null), accountCosmetics: {}, seasonChests: { gold: 0, silver: 0, bronze: 0 }, claimedSeasonRewards: {}, participatedSeasons: {}, seasonMilestones: {} };
   let fbSlotsRuleDenied = false;
   let fbLbMultiRuleDenied = false;
   let fbLastSlotDenied = null;
@@ -7263,17 +7571,25 @@
       if (runtimeReady && activeModal === 'forceReload') activeModal = null;
       if (typeof showZoneToast === 'function') showZoneToast('✅ 維護完成！', '伺服器已重新開放，歡迎繼續修仙！');
     }
-    const rawSid = (typeof cfg.activeSeasonId === 'string') ? cfg.activeSeasonId.trim().toLowerCase() : '';
-    const nextSid = (rawSid && rawSid !== ETERNAL_SEASON_ID && /^[a-z0-9_-]{1,16}$/.test(rawSid)) ? rawSid : '';
-    const nextName = (typeof cfg.activeSeasonName === 'string' && cfg.activeSeasonName.trim()) ? cfg.activeSeasonName.trim().slice(0, 28) : (nextSid ? `${nextSid.toUpperCase()} 賽季` : '');
-    const nextEnd = (typeof cfg.activeSeasonEnd === 'string' && cfg.activeSeasonEnd.trim()) ? cfg.activeSeasonEnd.trim().slice(0, 24) : '';
+    lastRemoteServerCfg = { ...cfg };
     const nextRewards = (cfg.seasonRewards && typeof cfg.seasonRewards === 'object') ? cfg.seasonRewards : {};
     const rewardsChanged = JSON.stringify(nextRewards) !== JSON.stringify(serverSeasonRewards);
-    const changed = (!serverConfigLoaded) || serverSeason.id !== nextSid || serverSeason.name !== nextName || serverSeason.endAt !== nextEnd || rewardsChanged;
-    serverSeason = { id: nextSid, name: nextName, endAt: nextEnd };
+    const wasLoaded = serverConfigLoaded;
     serverSeasonRewards = nextRewards;
     serverConfigLoaded = true;
+    const st = resolveSeasonStateFromConfig(lastRemoteServerCfg);
+    const changed = (!wasLoaded)
+      || serverSeason.id !== st.active.id
+      || serverSeason.name !== st.active.name
+      || serverSeason.endAt !== st.active.endAt
+      || (serverSeasonUpcoming ? serverSeasonUpcoming.id : '') !== (st.upcoming ? st.upcoming.id : '')
+      || (serverSeasonArchived ? serverSeasonArchived.id : '') !== (st.archived ? st.archived.id : '')
+      || rewardsChanged;
+    serverSeason = st.active;
+    serverSeasonUpcoming = st.upcoming;
+    serverSeasonArchived = st.archived;
     if (changed && typeof reconcileSeasonRollover === 'function') reconcileSeasonRollover();
+    else if (typeof updateSeasonBannerTexts === 'function') updateSeasonBannerTexts();
   }
   function attachServerConfigListener() {
     if (!fbDb || fbConfigUnsub) return;
@@ -7292,6 +7608,8 @@
     try {
       const url = `${location.pathname}?_vchk=${Date.now()}`;
       const resp = await fetch(url, { cache: 'no-store' });
+      updateServerClockFromResponse(resp);
+      if (typeof syncScheduledSeasonState === 'function') syncScheduledSeasonState(serverConfigLoaded);
       if (!resp.ok) return;
       const html = await resp.text();
       const epMatch = html.match(/const\s+SAVE_EPOCH\s*=\s*(\d+)\s*;/);
@@ -7742,12 +8060,12 @@
     });
   }
   function createEmptyRoster() {
-    return { version: 1, resetEpoch: SAVE_EPOCH, activeSlot: -1, slots: Array(MAX_CHAR_SLOTS).fill(null), accountCosmetics: {}, seasonChests: { gold: 0, silver: 0, bronze: 0 }, claimedSeasonRewards: {}, participatedSeasons: {} };
+    return { version: 1, resetEpoch: SAVE_EPOCH, activeSlot: -1, slots: Array(MAX_CHAR_SLOTS).fill(null), accountCosmetics: {}, seasonChests: { gold: 0, silver: 0, bronze: 0 }, claimedSeasonRewards: {}, participatedSeasons: {}, seasonMilestones: {} };
   }
   function applyRolloverToSave(sd) {
     if (!serverConfigLoaded || !sd || typeof sd !== 'object') return false;
     const curS = sanitizeSeasonId(sd.seasonId);
-    if (curS !== ETERNAL_SEASON_ID && (!isSeasonOpen() || curS !== serverSeason.id)) {
+    if (curS !== ETERNAL_SEASON_ID && isSeasonExplicitlyEnded(curS)) {
       sd.originSeason = sanitizeOriginSeason(sd.originSeason) || curS;
       sd.seasonId = ETERNAL_SEASON_ID;
       return true;
@@ -7845,6 +8163,7 @@
     out.seasonChests = normalizeSeasonChests(raw.seasonChests);
     out.claimedSeasonRewards = normalizeClaimedSeasonRewards(raw.claimedSeasonRewards);
     out.participatedSeasons = normalizeParticipatedSeasons(raw.participatedSeasons);
+    out.seasonMilestones = normalizeSeasonMilestones(raw.seasonMilestones);
     return out;
   }
   function reconcileSeasonRollover(uidOverride = null) {
@@ -7859,6 +8178,7 @@
     }
     charRoster.accountCosmetics = acct;
     charRoster.participatedSeasons = normalizeParticipatedSeasons(charRoster.participatedSeasons);
+    charRoster.seasonMilestones = normalizeSeasonMilestones(charRoster.seasonMilestones);
     const hasSave = (typeof saveData !== 'undefined' && saveData && typeof saveData === 'object');
     const rolledSlots = [];
     for (let i = 0; i < MAX_CHAR_SLOTS; i++) {
@@ -7869,7 +8189,7 @@
       if (ms !== ETERNAL_SEASON_ID && !charRoster.participatedSeasons[ms]) { charRoster.participatedSeasons[ms] = true; mutated = true; }
       if (mOrig && !charRoster.participatedSeasons[mOrig]) { charRoster.participatedSeasons[mOrig] = true; mutated = true; }
       let slotRolled = false;
-      if (ms !== ETERNAL_SEASON_ID && (!isSeasonOpen() || ms !== serverSeason.id)) {
+      if (ms !== ETERNAL_SEASON_ID && isSeasonExplicitlyEnded(ms)) {
         m.originSeason = sanitizeOriginSeason(m.originSeason) || ms;
         m.seasonId = ETERNAL_SEASON_ID;
         mutated = true;
@@ -7893,6 +8213,7 @@
       }
       if (slotRolled) rolledSlots.push(i);
     }
+    if (hasSave && isSeasonOpen()) { if (checkAndRecordSeasonMilestones(saveData, charRoster, false)) mutated = true; }
     const grantedChests = (typeof fbCloudDocConfirmed === 'undefined' || fbCloudDocConfirmed || !fbUser) ? claimEndedSeasonRewards(uidOverride, charRoster) : 0;
     if (grantedChests > 0) mutated = true;
     if (mutated) saveRosterLocal(uidOverride);
@@ -8357,6 +8678,7 @@
         seasonChests: normalizeSeasonChests(charRoster.seasonChests),
         claimedSeasonRewards: normalizeClaimedSeasonRewards(charRoster.claimedSeasonRewards),
         participatedSeasons: normalizeParticipatedSeasons(charRoster.participatedSeasons),
+        seasonMilestones: normalizeSeasonMilestones(charRoster.seasonMilestones),
         lastSavedAt: Date.now(),
         resetEpoch: SAVE_EPOCH,
         schemaVersion: 4,
@@ -8700,6 +9022,10 @@
           ...normalizeParticipatedSeasons(localRoster && localRoster.participatedSeasons),
           ...normalizeParticipatedSeasons(cloudValid ? rootData.participatedSeasons : null),
         };
+        mergedRoster.seasonMilestones = mergeSeasonMilestones(
+          localRoster && localRoster.seasonMilestones,
+          cloudValid ? rootData.seasonMilestones : null
+        );
         for (let i = 0; i < MAX_CHAR_SLOTS; i++) {
           const cs = cloudSlots[i];
           if (!cs) continue;
@@ -8753,6 +9079,13 @@
           }
         }
         charRoster.accountCosmetics = prevAcctCos;
+        if (isSeasonOpen()) {
+          for (let i = 0; i < MAX_CHAR_SLOTS; i++) {
+            if (mergedSlotsData[i] && getCharEffectiveSeason(mergedSlotsData[i]) === serverSeason.id) {
+              if (checkAndRecordSeasonMilestones(mergedSlotsData[i], mergedRoster, true, true)) needsPush = true;
+            }
+          }
+        }
         if (claimEndedSeasonRewards(user.uid, mergedRoster) > 0) needsPush = true;
         const prefA = (cloudValid && Number.isInteger(rootData.activeSlot)) ? rootData.activeSlot : (localRoster ? localRoster.activeSlot : 0);
         mergedRoster.activeSlot = (prefA >= 0 && prefA < MAX_CHAR_SLOTS && mergedRoster.slots[prefA]) ? prefA : mergedRoster.slots.findIndex(Boolean);
@@ -14906,7 +15239,8 @@
         syncMilestoneMounts(false);
       }
     }
-    writeSave(immediateCloud);
+    const msChanged = checkAndRecordSeasonMilestones(saveData, null, false);
+    writeSave(immediateCloud || msChanged);
   }
   function completeEndlessFloor(floor) {
     if (!state || !state.isEndless || !saveData) return null;
@@ -15902,6 +16236,7 @@
             if (!saveData.clearedStagesShura.includes(state.stage.id)) saveData.clearedStagesShura.push(state.stage.id);
             saveData.unlockedStageShura = Math.max(saveData.unlockedStageShura || 1, Math.min(STAGES.length, state.stage.id + 1));
             if (state.stage.id === 20 && !hasTrialToken('token_shura_20')) firstClearTok = TRIAL_TOKEN_MAP.token_shura_20;
+            if (state.stage.id === 20 && checkAndRecordSeasonMilestones(saveData, null, false)) writeSave(true);
           } else {
             const was20 = saveData.clearedStages.includes(20);
             if (!saveData.clearedStages.includes(state.stage.id)) saveData.clearedStages.push(state.stage.id);
@@ -18399,7 +18734,7 @@
       // Lv.60 結丹期（須集齊 3 個築基副本信物！）
       const s = SECTS[p.sectId || 'sword'], sk2 = SKILLS[s.skills.jiedan];
       document.getElementById('btTitle').textContent = `🌟 Lv.60 凝結金丹！【${s.name}・結丹期】`;
-      document.getElementById('btSubtitle').textContent = '三大築基破境信物齊聚！靈力液化凝成無瑕金丹，解鎖結丹核心神通、第 7 招主動格與第 5 格法寶溫養！';
+      document.getElementById('btSubtitle').textContent = '三大築基破境信物齊聚！靈力液化凝成無瑕金丹，解鎖結丹核心神通、虛天殿與第 5 格法寶溫養！';
       document.getElementById('btTag').textContent = 'LV.60 結丹期';
       cont.innerHTML = `
         <div class="bg-[#1f1a10] border-2 border-[#eab308] rounded-xl p-3.5 sm:p-5 text-center space-y-2.5 max-w-lg mx-auto">
@@ -18433,12 +18768,30 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3" id="specRow"></div>
         </div>`;
       const row = cont.querySelector('#specRow');
-      s.specs.forEach(sp => {
-        const b = document.createElement('button'); b.className = `xian-card ${mob ? 'p-2.5' : 'p-4'} text-left flex flex-col justify-between gap-1.5 sm:gap-2 border-[#eab308]`;
-        b.innerHTML = `<div><div class="flex items-center gap-1.5"><span class="${mob ? 'text-lg' : 'text-2xl'}">${sp.icon}</span><div class="font-black text-sm sm:text-base text-[#fde047]">${sp.name}</div></div><p class="text-[11px] sm:text-xs text-[#cbd5e1] mt-1">${sp.desc}</p></div><div class="xian-btn xian-btn-gold text-center py-1.5 sm:py-2 text-xs">證道【${sp.name}】👑</div>`;
-        b.onclick = () => completeBreakthrough(4, s.id, sp.id);
-        row.appendChild(b);
-      });
+      let armedSpecId = null;
+      const renderSpecCards = () => {
+        row.innerHTML = '';
+        s.specs.forEach(sp => {
+          const armed = armedSpecId === sp.id;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `xian-card ${mob ? 'p-2.5' : 'p-4'} text-left flex flex-col justify-between gap-1.5 sm:gap-2 transition`;
+          b.style.borderColor = armed ? '#4ade80' : '#eab308';
+          if (armed) b.style.boxShadow = '0 0 0 2px rgba(74,222,128,0.45)';
+          b.innerHTML = `<div><div class="flex items-center justify-between gap-1.5"><div class="flex items-center gap-1.5"><span class="${mob ? 'text-lg' : 'text-2xl'}">${sp.icon}</span><div class="font-black text-sm sm:text-base text-[#fde047]">${sp.name}</div></div><span class="text-[9.5px] px-1.5 py-0.5 rounded font-black" style="background:${armed ? '#14532d' : 'rgba(113,63,18,0.6)'};color:${armed ? '#bbf7d0' : '#fef08a'}">${armed ? '已選定' : '二選一'}</span></div><p class="text-[11px] sm:text-xs text-[#cbd5e1] mt-1">${sp.desc}</p></div><div class="xian-btn ${armed ? 'xian-btn-jade' : 'xian-btn-gold'} text-center py-1.5 sm:py-2 text-xs">${armed ? `✓ 再次點擊確認證道【${sp.name}】` : `選擇【${sp.name}】👑`}</div>`;
+          b.onclick = () => {
+            if (armedSpecId !== sp.id) { sfx.gem(); armedSpecId = sp.id; renderSpecCards(); return; }
+            completeBreakthrough(4, s.id, sp.id);
+          };
+          row.appendChild(b);
+        });
+      };
+      renderSpecCards();
+      const note = document.createElement('div');
+      note.className = 'text-[10px] sm:text-[11px] text-center text-[#fca5a5] font-bold';
+      note.textContent = '⚠️ 道果專精為二選一，選定後永久跟隨本角色（目前無法重選），請點擊兩次確認。';
+      const wrap = cont.querySelector('.space-y-2');
+      if (wrap) wrap.appendChild(note);
     } else {
       // Lv.150 化神期（須達 Lv.150 並集齊 2 個魔劫破境信物：魔劫第10關＋第20關首通！）
       const s = SECTS[p.sectId || 'sword'], sk5 = SKILLS[s.skills.huashen];
@@ -20054,6 +20407,7 @@
             if (!Array.isArray(saveData.clearedStagesShura)) saveData.clearedStagesShura = [];
             if (!saveData.clearedStagesShura.includes(state.stage.id)) saveData.clearedStagesShura.push(state.stage.id);
             saveData.unlockedStageShura = Math.max(saveData.unlockedStageShura || 1, Math.min(STAGES.length, state.stage.id + 1));
+            if (state.stage.id === 20) checkAndRecordSeasonMilestones(saveData, null, false);
           } else {
             if (!saveData.clearedStages.includes(state.stage.id)) saveData.clearedStages.push(state.stage.id);
             saveData.unlockedStage = Math.max(saveData.unlockedStage, Math.min(STAGES.length, state.stage.id + 1));
@@ -20271,7 +20625,7 @@
             bonusCrit: ghostBonusCrit,
             poisonStacks: z.poison || (z.kind === 'poison' ? 1 : 0),
             poisonBonusPct: z.poisonBonus || 0,
-            freeze: (z.kind === 'ice_flame' || z.kind === 'time_domain') ? 0.85 : 0,
+            freeze: z.kind === 'ice_flame' ? (p.specId === 'ar_cauldron' ? 1.35 : 0.85) : (z.kind === 'time_domain' ? 0.85 : 0),
             slow: (z.kind === 'poison' || z.kind === 'blood_domain' || z.kind === 'six_extremes' || z.kind === 'time_domain' || z.kind === 'array' || z.kind === 'pagoda' || z.kind === 'void_rift') ? 1.5 : 0,
             color: z.kind === 'ice_flame' ? '#7dd3fc' : z.kind === 'time_domain' ? '#5eead4' : z.kind === 'six_extremes' ? '#e879f9' : z.kind === 'poison' ? '#4ade80' : z.kind === 'void_rift' ? '#d8b4fe' : z.kind === 'pagoda' ? '#fde047' : z.kind === 'array' ? '#5eead4' : '#f87171',
           });
@@ -22556,6 +22910,7 @@
 
   let wipeConfirmArmed = false;
   function refreshTitleSummary() {
+    if (typeof updateSeasonBannerTexts === 'function') updateSeasonBannerTexts();
     const occ = getOccupiedSlotCount();
     const scEl = document.getElementById('titleSlotCount');
     if (scEl) scEl.textContent = `(${occ}/${MAX_CHAR_SLOTS})`;
@@ -26818,6 +27173,7 @@
         slot: i,
         charId: meta.charId || `c_${meta.createdAt || Date.now()}_${i}`,
         seasonId: getCharEffectiveSeason(meta),
+        rawSeasonId: sanitizeSeasonId(meta.seasonId),
         originSeason: sanitizeOriginSeason(meta.originSeason) || '',
         displayName: acctName,
         charName: meta.name || getCharDisplayName({ name: '' }, i),
@@ -26885,6 +27241,7 @@
           slot: typeof d.slot === 'number' ? d.slot : 0,
           charId: d.charId || doc.id,
           seasonId: getEffectiveSeasonId(d.seasonId),
+          rawSeasonId: sanitizeSeasonId(d.seasonId),
           originSeason: sanitizeOriginSeason(d.originSeason) || '',
           displayName: d.displayName || '無名道友',
           charName: (typeof d.charName === 'string' && d.charName.trim()) ? d.charName.trim() : '',
@@ -26908,6 +27265,25 @@
       for (const sr of selfRows) rows.push(sr);
       lbEntries = rows;
       lbLastFetchAt = Date.now();
+      const raceSid = isSeasonOpen() ? serverSeason.id : (serverSeasonArchived ? serverSeasonArchived.id : '');
+      if (raceSid && fbDb) {
+        try {
+          const cSnap = await fbDb.collection('seasonClears').where('seasonId', '==', raceSid).get();
+          const cList = [];
+          cSnap.forEach(doc => {
+            const d = doc.data() || {};
+            const ts = d.clearedAt && typeof d.clearedAt.toMillis === 'function' ? d.clearedAt.toMillis() : (Number(d.clearedAt) || 0);
+            cList.push({
+              uid: d.uid || '',
+              charName: (typeof d.charName === 'string' && d.charName.trim()) ? d.charName.trim() : (d.displayName || '無名道友'),
+              displayName: d.displayName || '',
+              clearedAtMs: ts,
+            });
+          });
+          cList.sort((a, b) => (a.clearedAtMs || 9e15) - (b.clearedAtMs || 9e15));
+          lbSeasonClears[raceSid] = cList;
+        } catch (_) {}
+      }
       lbErrMsg = fbLbMultiRuleDenied
         ? '⚠️ Firestore 尚未開放多角色仙榜規則：目前全服僅能同步 1 筆代表紀錄（本機已預覽您全部角色）。請更新 `match /leaderboard/{entryId}` 規則以啟用多角色同榜與刪角同步移除。'
         : '';
@@ -26939,16 +27315,25 @@
       const pg = (row.paragon || 0) > 0 ? `<span class="text-[#fde047]">+${row.paragon}悟</span>` : '';
       return `<span class="font-mono font-black text-[#5eead4]" title="悟道次數：Lv.200 滿等後每滿一條悟道條 +1（永久 +1 仙資點）">${r.short} Lv.${row.level || 1}${pg}</span>`;
     }
-    return `<span class="font-mono font-black text-[#f472b6]">📖 ${row.codexTotal || 0} / ${TREASURES.length + PETS.length + MONSTER_CORES.length}</span>`;
+    return `<span class="font-mono font-black text-[#f472b6]">📖 ${row.codexTotal || 0} / ${TREASURES.length + PETS.length + MONSTER_CORES.length + MOUNTS.length}</span>`;
   }
   function renderLeaderboardModal() {
     document.querySelectorAll('#lbTabsBar .lb-tab-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.lbtab === lbActiveTab);
     });
     const seasonOpen = isSeasonOpen();
-    const scope = (seasonOpen && lbSeasonScope === serverSeason.id) ? serverSeason.id : ETERNAL_SEASON_ID;
+    const arch = (!seasonOpen && serverSeasonArchived) ? serverSeasonArchived : null;
+    const archScope = arch ? `arch_${arch.id}` : '';
+    const scope = (seasonOpen && lbSeasonScope === serverSeason.id)
+      ? serverSeason.id
+      : (arch && lbSeasonScope === archScope ? archScope : ETERNAL_SEASON_ID);
+    const isArchScope = !!(arch && scope === archScope);
     const hdrTitle = document.getElementById('lbHeaderTitle');
-    if (hdrTitle) hdrTitle.textContent = scope !== ETERNAL_SEASON_ID ? `🏆 天南仙榜・${getSeasonDisplayName(scope)}` : '🏆 天南仙榜・永恆界';
+    if (hdrTitle) {
+      hdrTitle.textContent = isArchScope
+        ? `📜 天南仙榜・${arch.name}（已結束）`
+        : (scope !== ETERNAL_SEASON_ID ? `🏆 天南仙榜・${getSeasonDisplayName(scope)}` : '🏆 天南仙榜・永恆界');
+    }
     const sBar = document.getElementById('lbSeasonBar');
     if (sBar) {
       if (seasonOpen) {
@@ -26967,6 +27352,20 @@
         sBar.querySelectorAll('[data-lbscope]').forEach(btn => {
           btn.onclick = () => { sfx.gem(); lbSeasonScope = btn.dataset.lbscope || ETERNAL_SEASON_ID; renderLeaderboardModal(); };
         });
+      } else if (arch) {
+        sBar.classList.remove('hidden');
+        sBar.innerHTML = `
+          <button type="button" data-lbscope="${ETERNAL_SEASON_ID}" class="lb-season-btn${scope === ETERNAL_SEASON_ID ? ' active-eternal' : ''}">
+            <span class="truncate max-w-full">🏛️ 永恆仙榜</span>
+            <span class="lb-season-sub truncate max-w-full">非賽季 · 含往季轉入角色</span>
+          </button>
+          <button type="button" data-lbscope="${escHtml(archScope)}" class="lb-season-btn${isArchScope ? ' active-season' : ''}">
+            <span class="truncate max-w-full">📜 ${escHtml(arch.name)} 紀錄</span>
+            <span class="lb-season-sub truncate max-w-full">已於 ${escHtml(arch.endLabel)} 結束</span>
+          </button>`;
+        sBar.querySelectorAll('[data-lbscope]').forEach(btn => {
+          btn.onclick = () => { sfx.gem(); lbSeasonScope = btn.dataset.lbscope || ETERNAL_SEASON_ID; renderLeaderboardModal(); };
+        });
       } else {
         sBar.classList.add('hidden');
         sBar.innerHTML = '';
@@ -26978,12 +27377,39 @@
     const baseList = lbEntries.length
       ? lbEntries.filter(r => r.uid !== myUid).concat(selfRows)
       : selfRows.slice();
-    const scopedList = baseList.filter(r => getEffectiveSeasonId(r.seasonId) === scope);
-    const selfInScope = selfRows.filter(r => getEffectiveSeasonId(r.seasonId) === scope);
-    const activeInScope = !!(activeSelf && getEffectiveSeasonId(activeSelf.seasonId) === scope);
+    const inScope = (r) => isArchScope
+      ? (r.rawSeasonId === arch.id || r.originSeason === arch.id)
+      : (getEffectiveSeasonId(r.seasonId) === scope);
+    const scopedList = baseList.filter(inScope);
+    const selfInScope = selfRows.filter(inScope);
+    const activeInScope = !!(activeSelf && inScope(activeSelf));
     const sorted = sortLeaderboardEntries(scopedList, lbActiveTab);
     const myRank = activeInScope ? (sorted.findIndex(r => r.docId === activeSelf.docId) + 1) : 0;
 
+    const raceBox = document.getElementById('lbShura20Race');
+    if (raceBox) {
+      const rSid = isArchScope ? arch.id : (scope !== ETERNAL_SEASON_ID ? scope : '');
+      if (rSid) {
+        const list = Array.isArray(lbSeasonClears[rSid]) ? lbSeasonClears[rSid] : [];
+        const fmtT = (ms) => {
+          if (!ms) return '';
+          const d = new Date(ms);
+          return ` (${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')})`;
+        };
+        raceBox.classList.remove('hidden');
+        if (list.length === 0) {
+          raceBox.innerHTML = '☠️ <b class="text-[#fde047]">修羅 20 首通競速</b>：尚無通關紀錄 — #1 額外 👑 金寶箱 · #2 額外 🥈 銀寶箱 · #3+ 額外 📦 銅寶箱';
+        } else {
+          const topParts = [];
+          if (list[0]) topParts.push(`🥇 <b class="text-[#fde047]">${escHtml(list[0].charName)}</b><span class="text-[#fda4af] text-[9.5px]">${fmtT(list[0].clearedAtMs)}</span>`);
+          if (list[1]) topParts.push(`🥈 <b class="text-[#e2e8f0]">${escHtml(list[1].charName)}</b><span class="text-[#fda4af] text-[9.5px]">${fmtT(list[1].clearedAtMs)}</span>`);
+          raceBox.innerHTML = `☠️ <b class="text-[#fde047]">修羅 20 首通</b>（共 ${list.length} 人）：${topParts.join(' ｜ ')}`;
+        }
+      } else {
+        raceBox.classList.add('hidden');
+        raceBox.innerHTML = '';
+      }
+    }
     const myCard = document.getElementById('lbMyCard');
     if (myCard) {
       if (activeSelf && activeInScope) {
@@ -27366,8 +27792,15 @@
         : '';
       rightHtml = `
         <div class="wd-panel-scroll">
-          <div class="rounded-lg border px-2.5 py-1.5 text-[10.5px] text-[#e9d5ff] leading-snug" style="border-color:#a855f7;background:rgba(46,16,101,0.45)">
-            🏆 <b>S1 賽季限定獎勵</b>：本季推出 <b>${visCos.length} 款【部位：羽翼】</b>外觀，由賽季寶箱隨機開出！賽季解鎖的外觀於季末自動納入永恆界全帳號共用（其餘部位將於後續賽季陸續開放）。未解鎖羽翼可點擊直接<b>試穿預覽</b>。
+          <div class="rounded-lg border px-2.5 py-1.5 text-[10.5px] text-[#e9d5ff] leading-snug space-y-1" style="border-color:#a855f7;background:rgba(46,16,101,0.45)">
+            <div>🏆 <b>S1・啟程 賽季獎勵</b>：賽季角達 <b>Lv.200</b> 即領 <b>📦 銅寶箱 ×1</b>；通關 <b>☠️ 修羅 20</b> 再額外依序頒發 <b>#1 👑 金寶箱</b>／<b>#2 🥈 銀寶箱</b>／<b>#3+ 📦 銅寶箱</b>（隨機開出下方 <b>${visCos.length} 款羽翼</b>之一，開啟後全帳號共用）。</div>
+            ${(() => {
+              const ms = normalizeSeasonMilestones(charRoster && charRoster.seasonMilestones).s1 || { lv200: false, shura20: false };
+              const cl = normalizeClaimedSeasonRewards(charRoster && charRoster.claimedSeasonRewards);
+              const lvBadge = cl.s1_lv200 ? '<span style="color:#4ade80;font-weight:900">✓ 已領銅寶箱</span>' : (ms.lv200 ? '<span style="color:#fde047;font-weight:900">待發放</span>' : '<span style="color:#94a3b8">未達成</span>');
+              const shBadge = cl.s1_shura20 ? `<span style="color:#4ade80;font-weight:900">✓ 已領（${SEASON_CHEST_DEFS[cl.s1_shura20]?.name || '寶箱'}）</span>` : (ms.shura20 ? '<span style="color:#fde047;font-weight:900">✓ 已通關（季末發放）</span>' : '<span style="color:#94a3b8">未通關</span>');
+              return `<div class="text-[9.5px] flex items-center gap-2 flex-wrap pt-0.5 border-t border-white/10"><span>我的 S1 進度：</span><span>Lv.200：${lvBadge}</span><span>｜</span><span>修羅 20：${shBadge}</span></div>`;
+            })()}
           </div>
           ${chestBarHtml}
           <div class="wd-slot-strip"${stripStyle}>${slotCards}</div>
@@ -27569,9 +28002,13 @@
             </button>
           </div>
         </div>`
-      : `<div class="rounded-lg border border-[#334155] bg-[#0c1119]/85 px-2.5 py-1.5 text-[10.5px] font-bold text-[#cbd5e1]">
-          🏛️ 目前為休賽期，新角色將建立於【<span style="color:#bae6fd">永恆界（非賽季）</span>】（開季後可於此建立賽季角色）。
-        </div>`;
+      : (serverSeasonUpcoming
+          ? `<div class="rounded-lg border border-[#eab308]/75 bg-[#261a08]/90 px-2.5 py-1.5 text-[10.5px] font-bold text-[#fef3c7] leading-snug">
+              ⏳ 【<span style="color:#fde047">${escHtml(serverSeasonUpcoming.name)}</span>】將於 <b>${escHtml(serverSeasonUpcoming.startLabel)}</b> 開季（倒數 <span style="color:#5eead4">${formatCountdownZh(serverSeasonUpcoming.startMs - getServerNowMs())}</span>）。現在建立的角色將歸屬【<span style="color:#bae6fd">永恆界</span>】，欲參賽請於開季後再建立新角！
+            </div>`
+          : `<div class="rounded-lg border border-[#334155] bg-[#0c1119]/85 px-2.5 py-1.5 text-[10.5px] font-bold text-[#cbd5e1]">
+              🏛️ 目前為休賽期，新角色將建立於【<span style="color:#bae6fd">永恆界（非賽季）</span>】（開季後可於此建立賽季角色）。
+            </div>`);
     const body = document.getElementById('charActionBody');
     body.innerHTML = `
       <div class="text-[#cbd5e1] leading-snug text-[11px] sm:text-xs">
@@ -27729,7 +28166,7 @@
     body.scrollTop = 0;
     document.getElementById('charActionOverlay').classList.remove('hidden');
     renderCharCreatePreviews(showT || 1.0);
-    if (!isMobUI()) setTimeout(() => { try { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) {} }, 30);
+    if (!isMobUI()) setTimeout(() => { try { inp.focus({ preventScroll: true }); inp.setSelectionRange(inp.value.length, inp.value.length); body.scrollTop = 0; } catch (_) {} }, 30);
   }
   function openCharDeleteModal(slotIdx) {
     const meta = charRoster.slots[slotIdx];
@@ -27918,16 +28355,7 @@
     const occ = getOccupiedSlotCount();
     const badge = document.getElementById('charSelectCountBadge');
     if (badge) badge.textContent = `${occ} / ${MAX_CHAR_SLOTS}`;
-    const sBanner = document.getElementById('charSelectSeasonBanner');
-    if (sBanner) {
-      if (isSeasonOpen()) {
-        sBanner.classList.remove('hidden');
-        sBanner.innerHTML = `🌸 進行中賽季：<span style="color:#fde047">${escHtml(getSeasonDisplayName(serverSeason.id))}</span>${serverSeason.endAt ? ` · 預計結束：${escHtml(serverSeason.endAt)}` : ''} — 季末角色與賽季外觀自動轉入永恆界`;
-      } else {
-        sBanner.classList.add('hidden');
-        sBanner.innerHTML = '';
-      }
-    }
+    if (typeof updateSeasonBannerTexts === 'function') updateSeasonBannerTexts();
     const ruleNotice = document.getElementById('charSelectRuleNotice');
     if (ruleNotice) {
       if (fbUser && fbSlotsRuleDenied) {
@@ -29652,9 +30080,30 @@
     else if (saveData && saveData.lastSavedAt) writeSave(true);
   });
   if (isWebOrigin()) {
+    // 盡快以同源 HTTP Date 校準伺服器時間，避免本機時鐘誤差或提前偷跑開季
+    setTimeout(() => {
+      fetch(`${location.pathname}?_clk=${Date.now()}`, { method: 'HEAD', cache: 'no-store' })
+        .then(r => { updateServerClockFromResponse(r); syncScheduledSeasonState(serverConfigLoaded); })
+        .catch(() => {});
+    }, 250);
     setTimeout(() => checkLiveServerVersion(), 4000);
     setInterval(() => checkLiveServerVersion(), 60000);
   }
+  syncScheduledSeasonState(false);
+  (function startSeasonTicker() {
+    let lastRealTick = 0;
+    setInterval(() => {
+      const now = getServerNowMs();
+      const s1 = BUILT_IN_SEASON_SCHEDULE[0];
+      const nearBoundary = s1 && (Math.abs(s1.startMs - now) < 600000 || Math.abs(s1.endMs - now) < 600000);
+      const step = nearBoundary ? 1000 : 15000;
+      const realNow = Date.now();
+      if (realNow - lastRealTick >= step) {
+        lastRealTick = realNow;
+        syncScheduledSeasonState(serverConfigLoaded);
+      }
+    }, 1000);
+  })();
   document.getElementById('btnPauseBag').onclick = () => openBagModal();
   document.getElementById('btnPauseCores').onclick = () => openCoreModal();
   document.getElementById('btnPausePets').onclick = () => openPetModal();
