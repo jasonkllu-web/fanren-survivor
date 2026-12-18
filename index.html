@@ -2675,6 +2675,71 @@
     ice:       { fxName:'乾藍寒晶花', bg:'rgba(14,52,82,0.82)', bd:'#7dd3fc', fg:'#e0f2fe', accent:'#bae6fd', short:'寒晶冰緩凍' },
     dark:      { fxName:'太陰噬魂裂', bg:'rgba(52,16,78,0.82)', bd:'#c084fc', fg:'#f3e8ff', accent:'#e879f9', short:'疊毒蝕魂傷' },
   };
+  function formatRootResonanceFxDetail(elem, vfxTier = 'high', dmgFrac = null) {
+    const ti = vfxTier === 'high' ? 2 : vfxTier === 'std' ? 1 : 0;
+    const pct = (dmgFrac != null && dmgFrac > 0) ? `（附帶本次傷 ${Math.round(dmgFrac * 100)}%）` : '';
+    if (elem === 'gold')      return `範圍斬擊並無視防禦${pct}`;
+    if (elem === 'wood')      return `範圍傷＋緩速 ${['1.4','1.9','2.4'][ti]}s，回復 ${['0.8%','1.4%','2%'][ti]} 氣血${pct}`;
+    if (elem === 'water')     return `範圍水浪傷＋緩速 ${['1.6','2.2','2.8'][ti]}s${pct}`;
+    if (elem === 'fire')      return `範圍爆發傷＋3s 持續灼燒${pct}`;
+    if (elem === 'earth')     return `範圍震擊${ti > 0 ? `＋暈眩 ${['','0.55','0.85'][ti]}s` : ''}，護盾 ${['2.5%','4%','5.5%'][ti]}（上限 20%）${pct}`;
+    if (elem === 'lightning') return `落雷彈跳 ${[1,2,3][ti]} 敵＋麻痺 ${['0.25','0.45','0.65'][ti]}s${pct}`;
+    if (elem === 'wind')      return `範圍風刃傷＋${['1.2','1.8','2.4'][ti]}s 移速 +18%${pct}`;
+    if (elem === 'ice')       return `範圍寒晶傷＋緩速${ti > 0 ? `、冰凍 ${['','0.45','0.75'][ti]}s` : ''}${pct}`;
+    if (elem === 'dark')      return `範圍蝕魂傷（對負面狀態增傷）＋疊 ${[1,1,2][ti]} 層劇毒${pct}`;
+    return '';
+  }
+  function renderSpiritRootFxGuideHtml(sr, realmTier = 0, showCatalog = false) {
+    if (!sr || !SPIRIT_ROOT_GRADES[sr.grade]) return '';
+    const elems = Array.isArray(sr.elems) ? sr.elems : [];
+    const tierName = (vt) => vt === 'high' ? '強化' : vt === 'std' ? '標準' : vt === 'light' ? '輕量' : '無';
+    const rowHtml = (el, vt, icd, frac, prefixTag = '') => {
+      const em = SPIRIT_ROOT_ELEMS[el], fm = SPIRIT_ROOT_RES_FX_META[el];
+      if (!em || !fm) return '';
+      const tag = prefixTag ? `<span style="color:#94a3b8">${prefixTag}</span>` : '';
+      const cdTxt = icd > 0 ? ` <span style="color:#94a3b8">(${icd}s)</span>` : '';
+      return `<div class="leading-snug">${tag}<b style="color:${fm.fg}">${em.icon} ${fm.fxName}</b><span style="color:#cbd5e1">：${formatRootResonanceFxDetail(el, vt, frac)}</span>${cdTxt}</div>`;
+    };
+    const ownRows = [];
+    if (sr.grade === 'false') {
+      ownRows.push(`<div class="leading-snug" style="color:#cbd5e1">目前僅提供同屬神通傷害／冷卻加成，<b>尚未解鎖共鳴特效</b>；築基後提純至「真靈根」即可解鎖輕量特效。</div>`);
+    } else if (sr.grade === 'chaos') {
+      if (isChaosAwakened(sr, realmTier)) {
+        ownRows.push(`<div class="leading-snug"><b style="color:#fbcfe8">🌈 全 9 屬虹彩強化（1.15s）</b><span style="color:#cbd5e1">：任一屬性主動神通命中皆觸發對應強化特效（詳見下方全覽），並為混沌充能 +1。</span></div>`);
+        ownRows.push(`<div class="leading-snug"><b style="color:#fde047">🌈 五行歸元劫（滿 5 層）</b><span style="color:#cbd5e1">：大範圍爆發傷（附帶本次傷 115%）＋緩速 2.2s ＋回復 3% 最大氣血。</span></div>`);
+      } else {
+        ownRows.push(`<div class="leading-snug" style="color:#cbd5e1">沉睡期：金／木／水／火／土神通命中可觸發對應<b>輕量</b>特效（2.4s 冷卻，附帶傷 24%）；化神 Lv.150 覺醒後升級為全 9 屬<b>強化</b>並解鎖【五行歸元劫】。</div>`);
+      }
+    } else if (sr.grade === 'true') {
+      ownRows.push(`<div style="color:#94a3b8">同屬主動神通命中觸發【輕量】特效（冷卻 2.3s，以下皆可觸發）：</div>`);
+      for (const el of elems) ownRows.push(rowHtml(el, 'light', 0, 0.26, ''));
+    } else {
+      const p = elems[0], isH = (sr.grade === 'heaven' || sr.grade === 'heaven_variant');
+      const pTier = isH ? 'high' : 'std', pIcd = isH ? 1.2 : 1.65, pFrac = isH ? 0.65 : 0.45;
+      ownRows.push(`<div style="color:#94a3b8">主動神通命中觸發（主屬【${tierName(pTier)}】）：</div>`);
+      ownRows.push(rowHtml(p, pTier, pIcd, pFrac, ''));
+      const aff = SPIRIT_ROOT_AFFINITY[p] || [];
+      for (const ae of aff) {
+        ownRows.push(rowHtml(ae, isH ? 'std' : 'light', isH ? 1.65 : 2.2, isH ? 0.42 : 0.26, `相容·`));
+      }
+    }
+    let catalogHtml = '';
+    if (showCatalog) {
+      const catItems = ['gold','wood','water','fire','earth','lightning','wind','ice','dark'].map(el => {
+        const em = SPIRIT_ROOT_ELEMS[el], fm = SPIRIT_ROOT_RES_FX_META[el];
+        return `<div class="rounded px-1.5 py-1 bg-black/30 border border-white/10 leading-snug"><b style="color:${fm.fg}">${em.icon}${em.name}·${fm.fxName}</b><div style="color:#cbd5e1">${formatRootResonanceFxDetail(el, 'high', null)}</div></div>`;
+      }).join('');
+      catalogHtml = `
+        <details class="pt-1 border-t border-white/10">
+          <summary class="cursor-pointer select-none font-black" style="color:#fde68a">📖 查看全 9 屬靈根特效與品階一覽</summary>
+          <div class="mt-1.5 space-y-1">
+            <div style="color:#cbd5e1;font-size:9.5px" class="leading-snug">品階強度：偽靈根（無特效）→ 真靈根（輕量 2.3s）→ 異靈根（標準 1.65s）→ 天靈根（強化 1.2s）→ 混沌覺醒（全 9 屬強化 1.15s＋每 5 次引爆【五行歸元劫】）。<span style="color:#94a3b8">※ 下表以強化級數值為例，輕量／標準級數值依階略縮。</span></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1" style="font-size:9.5px">${catItems}</div>
+          </div>
+        </details>`;
+    }
+    return `<div class="rounded px-2 py-1.5 bg-black/35 border border-white/10 space-y-1" style="font-size:10px">${ownRows.join('')}${catalogHtml}</div>`;
+  }
   const SKILL_ELEM_OVERRIDES = {
     spirit_pulse:'wood', spirit_array:'water', core_nova:'fire',
     qingyuan_shield:'wood', spirit_shock:'wind', tiangang_strike:'lightning',
@@ -3036,6 +3101,7 @@
       : '';
     const hanLiTag = d.hanLi ? `<span class="text-[9.5px] font-black px-1.5 py-0.5 rounded bg-[#14532d] border border-[#4ade80] text-[#bbf7d0]">韓立同款</span>` : '';
     const resSum = getSpiritRootResonanceSummary(sr, realmTier);
+    const fxGuide = renderSpiritRootFxGuideHtml(sr, realmTier, !!opts.showFxCatalog);
     const chaosCls = d.isChaos ? ' spirit-root-card-chaos' : '';
     return `
       <div class="rounded-xl border-2 p-2.5 sm:p-3 text-left space-y-1.5${chaosCls}" style="background:${d.grade.bg};border-color:${d.grade.border}">
@@ -3052,6 +3118,7 @@
         <div class="flex flex-wrap gap-1">${tags}</div>
         ${b.procDesc ? `<div class="text-[10.5px] sm:text-[11px] font-bold rounded px-2 py-1 bg-black/35 border border-white/10" style="color:${d.grade.color}">✦ ${b.procDesc}</div>` : ''}
         ${resSum ? `<div class="text-[10px] sm:text-[10.5px] font-bold rounded px-2 py-1 bg-black/30 border border-white/10 text-[#e0f2fe]">✨ 神通共鳴：${resSum}</div>` : ''}
+        ${fxGuide}
         ${recHtml}
         ${opts.footerHtml || ''}
       </div>`;
@@ -3231,7 +3298,7 @@
     ink_talisman:       { id:'ink_talisman',       name:'朱砂驅邪符',   icon:'📜', color:'#facc15', type:'active',  cat:'magic',  req:'realm',    minTier:0, maxLv:6, cd:1.30, dmg:11,  scale:0.16, learnable:true, desc:'揚手飛出追蹤妖邪的朱砂靈符，連發點殺周圍敵人', castCfg:{ arch:'proj', pKind:'needle', cnt:2, cntPer:3, spread:0.18, spd:480, pr:6, pierce:1, life:1.0, homing:true } },
     frost_breath:       { id:'frost_breath',       name:'寒露凝霜術',   icon:'❄️', color:'#7dd3fc', type:'active',  cat:'magic',  req:'realm',    minTier:0, maxLv:6, cd:1.75, dmg:19,  scale:0.16, learnable:true, desc:'催動微弱寒氣向扇形範圍席捲冰霜，傷敵並附帶減速', castCfg:{ arch:'arc', r:70, rPer:4, spread:1.40, kb:95, slow:1.1 } },
     spirit_pulse:       { id:'spirit_pulse',       name:'微靈震波',     icon:'💠', color:'#5eead4', type:'active',  cat:'magic',  req:'realm',    minTier:0, maxLv:6, cd:2.10, dmg:20,  scale:0.17, learnable:true, desc:'引動體內初生靈力向外震盪清輝環波，震退並微暈周身敵人', castCfg:{ arch:'radial', fxKind:'ring', r:66, rPer:4, kb:150, stun:0.35 } },
-    herb_miasma:        { id:'herb_miasma',        name:'百草毒霧',     icon:'🧪', color:'#4ade80', type:'active',  cat:'magic',  req:'realm',    minTier:0, maxLv:6, cd:2.75, dmg:9,   scale:0.16, learnable:true, desc:'神手谷藥理煉製的碧綠藥霧，在敵群腳下持續腐蝕並緩速', castCfg:{ arch:'zone', zKind:'poison', cnt:1, cntPer:4, r:54, rPer:4, dur:2.1 } },
+    herb_miasma:        { id:'herb_miasma',        name:'百草毒霧',     icon:'🧪', color:'#4ade80', type:'active',  cat:'magic',  req:'realm',    minTier:0, maxLv:6, cd:3.10, dmg:6,   scale:0.16, learnable:true, desc:'神手谷藥理煉製的碧綠藥霧，在敵群腳下持續腐蝕並緩速', castCfg:{ arch:'zone', zKind:'poison', cnt:1, cntPer:4, r:48, rPer:4, dur:2.0 } },
     spark_chain:        { id:'spark_chain',        name:'靜電靈弧',     icon:'⚡', color:'#38bdf8', type:'active',  cat:'magic',  req:'realm',    minTier:0, maxLv:6, cd:1.85, dmg:17,  scale:0.16, learnable:true, desc:'喚出青藍微雷在 2～4 名敵人間連續彈跳電擊', castCfg:{ arch:'chain', jumps:2, jumpsPer:2, range:185, col:'#7dd3fc' } },
     mortal_breath:      { id:'mortal_breath',      name:'吐納養氣',     icon:'🌿', color:'#4ade80', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ hpFlat:16, regen:1 },                     desc:'每級：最大氣血 +16、每秒回復氣血 +1' },
     cloud_step:         { id:'cloud_step',         name:'羅煙步法',     icon:'👟', color:'#94a3b8', type:'passive', req:'realm',    minTier:0, maxLv:6, bonuses:{ speedPct:0.03, cdr:0.015 },               desc:'每級：移動速度 +3%、神通冷卻 -1.5%' },
@@ -3883,7 +3950,7 @@
     const fm = SPIRIT_ROOT_RES_FX_META[res.elem];
     const isChaos = res.kind === 'chaos_awakened';
     const tierLbl = res.vfxTier === 'high' ? (isChaos ? '虹彩強化' : '強化') : res.vfxTier === 'std' ? '標準' : res.vfxTier === 'light' ? '輕量' : '';
-    const fxPart = (tierLbl && fm) ? ` · ${tierLbl}【${fm.fxName}】${isChaos ? '（5次歸元劫）' : ''}` : '';
+    const fxPart = (tierLbl && fm) ? ` · ${tierLbl}【${fm.fxName}・${fm.short}】${isChaos ? '（5次歸元劫）' : ''}` : '';
     const bd = isChaos ? '#f472b6' : (fm ? fm.bd : '#5eead4');
     return `<div class="mt-1 rounded px-1.5 py-0.5 text-[9.5px] sm:text-[10px] font-black truncate" style="background:${fm ? fm.bg : 'rgba(15,23,42,0.8)'};border:1px solid ${bd};color:${fm ? fm.fg : '#fef08a'}">${isChaos ? '🌈' : '✨'} 靈根共鳴：傷 +${Math.round(res.dmgPct * 100)}% · 冷卻 -${Math.round(res.cdrPct * 100)}%${fxPart}</div>`;
   }
@@ -6669,7 +6736,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.36';
+  const CLIENT_BUILD = '1.0.37';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -14944,7 +15011,7 @@
       * (1 + ((p && p.tMods && p.tMods.toxicDmg) || 0))
       * (hasSet5(p, 'ghost_b') ? 1.60 : 1.0)
       * (hasAnc(p, 'anc_hundun') ? 1.45 : 1.0);
-    enemy.poisonBaseDmg = Math.max(enemy.poisonBaseDmg || 0, Math.max(10, baseRawDmg * 0.038 * tMult));
+    enemy.poisonBaseDmg = Math.max(enemy.poisonBaseDmg || 0, Math.max(0.5, baseRawDmg * 0.038 * tMult));
     enemy.poisonSid = sid || enemy.poisonSid || 'venom_miasma';
     if (enemy.poisonTick == null) enemy.poisonTick = 0.5;
     // 鬼靈門【萬毒蝕骨套裝】5 件：目標疊滿 8 層立刻觸發【萬毒蝕天爆】並傳染 4 層給周圍 5 敵 (1.5s ICD)!
@@ -20143,7 +20210,7 @@
             color: z.kind === 'ice_flame' ? '#7dd3fc' : z.kind === 'time_domain' ? '#5eead4' : z.kind === 'six_extremes' ? '#e879f9' : z.kind === 'poison' ? '#4ade80' : z.kind === 'void_rift' ? '#d8b4fe' : z.kind === 'pagoda' ? '#fde047' : z.kind === 'array' ? '#5eead4' : '#f87171',
           });
         }
-        if (zoneHits > 0 && (z.kind === 'poison' || z.kind === 'blood_domain' || z.kind === 'six_extremes')) healPlayer(Math.max(2, Math.round(p.maxHp * 0.003 * ((p.tMods && p.tMods.bloodDomainLeech) || 1))), false);
+        if (zoneHits > 0 && ((z.kind === 'poison' && z.sid !== 'herb_miasma' && z.sid !== 'vine_entangle') || z.kind === 'blood_domain' || z.kind === 'six_extremes')) healPlayer(Math.max(2, Math.round(p.maxHp * 0.003 * ((p.tMods && p.tMods.bloodDomainLeech) || 1))), false);
         if (zoneHits > 0 && z.kind === 'ice_flame') healPlayer(Math.max(3, Math.round(p.maxHp * 0.006)), false);
         if (zoneHits > 0 && z.leech > 0) healPlayer(Math.max(2, Math.round(p.maxHp * z.leech)), false);
       }
@@ -20207,7 +20274,7 @@
           e.poisonTick += 0.5;
           const pSt = Math.max(1, e.poisonStacks || 1);
           e.slowTimer = Math.max(e.slowTimer || 0, 0.7);
-          dealDamage(e, (e.poisonBaseDmg || 14) * pSt, e.poisonSid || 'venom_miasma', { isProc: true, color: '#4ade80' });
+          dealDamage(e, (e.poisonBaseDmg || 0.5) * pSt, e.poisonSid || 'venom_miasma', { isProc: true, color: '#4ade80' });
           if (e.dead) continue;
         }
         if (e.poisonTimer <= 0) e.poisonStacks = 0;
@@ -26323,6 +26390,7 @@
             ].join('');
             const nxtTags = formatSpiritRootStatTags(nextSr, curRt).join(' · ');
             const nxtB = getSpiritRootBonuses(nextSr, curRt);
+            const nxtRes = getSpiritRootResonanceSummary(nextSr, curRt);
             footerHtml = `
               <div class="mt-2 pt-2 border-t border-white/15 space-y-1.5 bg-black/35 rounded-lg p-2">
                 <div class="text-[11px] font-black text-[#fde047] flex items-center justify-between gap-1.5 flex-wrap">
@@ -26330,6 +26398,7 @@
                   <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#2a1c0b] border border-[#f59e0b]/80 text-[#fde68a]">成功率：${purCfg.oddsLabel}</span>
                 </div>
                 <div class="text-[10.5px] text-[#e2e8f0]">${nxtTags}${nxtB.procDesc ? ` · <b style="color:${nxtDisp.grade.color}">✦ ${nxtB.procDesc}</b>` : ''}</div>
+                ${nxtRes ? `<div class="text-[10px] text-[#e0f2fe]">✨ 共鳴特效：${nxtRes}</div>` : ''}
                 <div class="text-[10px] text-[#fcd34d]">※ ${purCfg.note}</div>
                 <div class="flex flex-wrap gap-1 items-center justify-between pt-0.5">
                   <div class="flex flex-wrap gap-1 items-center">
@@ -26348,7 +26417,7 @@
         } else {
           rightHtml = `<span class="text-[10px] font-black px-2 py-0.5 rounded bg-black/45 border border-[#eab308]/70 text-[#fde047]">✦ 靈根圓滿</span>`;
         }
-        srPanel.innerHTML = renderSpiritRootCardHtml(curSr, curRt, { showStory: false, showRecSects: curRt < 2, rightHtml, footerHtml });
+        srPanel.innerHTML = renderSpiritRootCardHtml(curSr, curRt, { showStory: false, showRecSects: curRt < 2, showFxCatalog: true, rightHtml, footerHtml });
         const tb = srPanel.querySelector('#btnTogglePurifyRoot');
         if (tb) tb.onclick = () => { sfx.gem(); pendingRootPurifyConfirm = !pendingRootPurifyConfirm; renderStatsModal(); };
         const cb = srPanel.querySelector('#btnCancelPurifyRoot');
@@ -28759,7 +28828,7 @@
       const scInfo = getSkillScalingInfo(isk, p);
       const sElem = getSkillElem(isk), sEm = sElem ? SPIRIT_ROOT_ELEMS[sElem] : null, sFm = sElem ? SPIRIT_ROOT_RES_FX_META[sElem] : null;
       const sRes = getSkillResonance(isk, p);
-      const resTip = sRes ? ` · ${sRes.kind === 'chaos_awakened' ? '🌈' : '✨'}靈根共鳴 +${Math.round(sRes.dmgPct * 100)}%傷/-${Math.round(sRes.cdrPct * 100)}%CD${sRes.vfxTier !== 'none' && sFm ? ` [${sFm.fxName}]` : ''}` : '';
+      const resTip = sRes ? ` · ${sRes.kind === 'chaos_awakened' ? '🌈' : '✨'}靈根共鳴 +${Math.round(sRes.dmgPct * 100)}%傷/-${Math.round(sRes.cdrPct * 100)}%CD${sRes.vfxTier !== 'none' && sFm ? ` [${sFm.fxName}・${sFm.short}]` : ''}` : '';
       const elemTip = sEm ? `${sEm.icon}${sEm.name}·` : '';
       const rMult = getInnateRealmDmgMult(p.realmTier || 0);
       const rName = (REALMS[p.realmTier || 0] && REALMS[p.realmTier || 0].name) || '凡人';
@@ -28781,7 +28850,7 @@
       const scInfo = getSkillScalingInfo(sk, p);
       const sElem = getSkillElem(sk), sEm = sElem ? SPIRIT_ROOT_ELEMS[sElem] : null, sFm = sElem ? SPIRIT_ROOT_RES_FX_META[sElem] : null;
       const sRes = getSkillResonance(sk, p);
-      const resTip = sRes ? ` · ${sRes.kind === 'chaos_awakened' ? '🌈' : '✨'}靈根共鳴 +${Math.round(sRes.dmgPct * 100)}%傷/-${Math.round(sRes.cdrPct * 100)}%CD${sRes.vfxTier !== 'none' && sFm ? ` [${sFm.fxName}]` : ''}` : '';
+      const resTip = sRes ? ` · ${sRes.kind === 'chaos_awakened' ? '🌈' : '✨'}靈根共鳴 +${Math.round(sRes.dmgPct * 100)}%傷/-${Math.round(sRes.cdrPct * 100)}%CD${sRes.vfxTier !== 'none' && sFm ? ` [${sFm.fxName}・${sFm.short}]` : ''}` : '';
       const elemTip = sEm ? `${sEm.icon}${sEm.name}·` : '';
       s.title = isTr
         ? `🌈【質變覺醒】${trMeta.evoName} Lv.${lv}（${elemTip}${scInfo.prefix}：${scInfo.plain}${resTip}）— ${trMeta.summary}`
