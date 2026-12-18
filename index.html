@@ -1343,263 +1343,861 @@
   .ro-hair-picker.sm .ro-hair-name { font-size: 11.5px; }
   .ro-hair-picker.sm .ro-hair-idx { font-size: 10px; }
 
+
   /* =====================================================================
-     GONGBI INK-WASH UI THEME (v1.0.43 — 松煙墨韻 × 古卷鎏金 × 朱砂印章)
+     GONGBI INK-WASH SCROLL UI THEME (v1.0.44 — 遠山青綠 × 宣紙古卷 × 朱砂印章)
      ===================================================================== */
   :root {
-    --ink-bg: #0c1215;
-    --ink-panel: #131c20;
-    --ink-panel-light: #1c282d;
-    --jade: #4fa393;
-    --gold: #c8a258;
-    --gold-soft: #e6cf98;
-    --crimson: #b23a32;
-    --parchment: #efe7d5;
+    --ink-bg: #0e1617;
+    --ink-panel: #182526;
+    --ink-panel-light: #223334;
+    --jade: #529e8d;
+    --gold: #c8a45a;
+    --gold-soft: #e8d5a8;
+    --crimson: #b23c34;
+    --parchment: #f0e8d6;
   }
   html, body {
-    background: #0b1114;
-    color: #efe7d5;
+    background: #0d1516;
+    color: #f0e8d6;
   }
 
-  /* Soft atmospheric ink-mist backdrops for all overlays */
+  /* Soft atmospheric misty ink-wash backdrops for ALL 30 overlays */
   [id$="Overlay"] {
-    background-color: rgba(7, 13, 15, 0.78) !important;
-    background-image: radial-gradient(ellipse at 50% 35%, rgba(30, 50, 54, 0.28), rgba(5, 9, 11, 0.88)) !important;
+    background-color: rgba(7, 13, 14, 0.74) !important;
+    background-image:
+      radial-gradient(ellipse at 50% 34%, rgba(56, 86, 82, 0.28), rgba(6, 11, 12, 0.86)) !important;
   }
 
-  /* Antique scroll modal windows with subtle xuan-paper grain & 4-corner brass L-brackets */
+  /* 4-corner antique brass brackets (crisp 10px at 3px inset so they never touch header buttons) */
   .xian-window {
-    background-color: #111a1e !important;
+    background-color: #162223 !important;
     background-image:
-      linear-gradient(90deg, rgba(212,188,136,0.68) 0 12px, transparent 12px),
-      linear-gradient(180deg, rgba(212,188,136,0.68) 0 12px, transparent 12px),
-      linear-gradient(270deg, rgba(212,188,136,0.68) 0 12px, transparent 12px),
-      linear-gradient(180deg, rgba(212,188,136,0.68) 0 12px, transparent 12px),
-      linear-gradient(90deg, rgba(212,188,136,0.68) 0 12px, transparent 12px),
-      linear-gradient(0deg, rgba(212,188,136,0.68) 0 12px, transparent 12px),
-      linear-gradient(270deg, rgba(212,188,136,0.68) 0 12px, transparent 12px),
-      linear-gradient(0deg, rgba(212,188,136,0.68) 0 12px, transparent 12px),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E"),
-      linear-gradient(180deg, #162126 0%, #10181c 58%, #0b1114 100%) !important;
+      linear-gradient(90deg, rgba(220,196,144,0.80) 0 10px, transparent 10px),
+      linear-gradient(0deg, rgba(220,196,144,0.80) 0 10px, transparent 10px),
+      linear-gradient(270deg, rgba(220,196,144,0.80) 0 10px, transparent 10px),
+      linear-gradient(0deg, rgba(220,196,144,0.80) 0 10px, transparent 10px),
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22180%22%20height=%22180%22%3E%20%3Cfilter%20id=%22p%22%3E%20%3CfeTurbulence%20type=%22fractalNoise%22%20baseFrequency=%220.78%22%20numOctaves=%223%22%20stitchTiles=%22stitch%22/%3E%20%3CfeColorMatrix%20type=%22matrix%22%20values=%220.24%200%200%200%200.72%200.20%200%200%200%200.66%200.14%200%200%200%200.52%200%200%200%200.11%200%22/%3E%20%3C/filter%3E%20%3Crect%20width=%22180%22%20height=%22180%22%20filter=%22url(%23p)%22/%3E%20%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20960%20460%22%20preserveAspectRatio=%22xMidYMax%20slice%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id=%22sky%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23223536%22%20stop-opacity=%220%22/%3E%20%3Cstop%20offset=%2248%25%22%20stop-color=%22%235e7f78%22%20stop-opacity=%220.16%22/%3E%20%3Cstop%20offset=%2278%25%22%20stop-color=%22%2387a69c%22%20stop-opacity=%220.20%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23142122%22%20stop-opacity=%220.10%22/%3E%20%3C/linearGradient%3E%20%3CradialGradient%20id=%22moon%22%20cx=%2250%25%22%20cy=%2250%25%22%20r=%2250%25%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23f3ead4%22%20stop-opacity=%220.34%22/%3E%20%3Cstop%20offset=%2245%25%22%20stop-color=%22%23e5dac0%22%20stop-opacity=%220.18%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23e5dac0%22%20stop-opacity=%220%22/%3E%20%3C/radialGradient%3E%20%3ClinearGradient%20id=%22m1%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%238eb0a6%22%20stop-opacity=%220.34%22/%3E%20%3Cstop%20offset=%2270%25%22%20stop-color=%22%2361827b%22%20stop-opacity=%220.14%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23223435%22%20stop-opacity=%220%22/%3E%20%3C/linearGradient%3E%20%3ClinearGradient%20id=%22m2%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%2350726c%22%20stop-opacity=%220.44%22/%3E%20%3Cstop%20offset=%2268%25%22%20stop-color=%22%232e4947%22%20stop-opacity=%220.20%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23152223%22%20stop-opacity=%220%22/%3E%20%3C/linearGradient%3E%20%3ClinearGradient%20id=%22m3%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23253c3b%22%20stop-opacity=%220.62%22/%3E%20%3Cstop%20offset=%2275%25%22%20stop-color=%22%23142223%22%20stop-opacity=%220.34%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%230d1718%22%20stop-opacity=%220.12%22/%3E%20%3C/linearGradient%3E%20%3ClinearGradient%20id=%22mist%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%220%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23dde6da%22%20stop-opacity=%220%22/%3E%20%3Cstop%20offset=%2228%25%22%20stop-color=%22%23dde6da%22%20stop-opacity=%220.16%22/%3E%20%3Cstop%20offset=%2262%25%22%20stop-color=%22%23eef1e6%22%20stop-opacity=%220.12%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23dde6da%22%20stop-opacity=%220%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Crect%20width=%22960%22%20height=%22460%22%20fill=%22url(%23sky)%22/%3E%20%3C%21--%20Pale%20misty%20harvest%20moon%20--%3E%20%3Ccircle%20cx=%22775%22%20cy=%2296%22%20r=%2288%22%20fill=%22url(%23moon)%22/%3E%20%3Ccircle%20cx=%22775%22%20cy=%2296%22%20r=%2230%22%20fill=%22%23f3ebd6%22%20fill-opacity=%220.19%22/%3E%20%3C%21--%20Far%20pale%20mountain%20range%20--%3E%20%3Cpath%20d=%22M-20%20310%20Q75%20198%20155%20246%20T325%20182%20T495%20232%20T665%20156%20T835%20218%20T980%20185%20L980%20460%20L-20%20460%20Z%22%20fill=%22url(%23m1)%22/%3E%20%3C%21--%20Upper%20drifting%20cloud-mist%20band%20--%3E%20%3Cellipse%20cx=%22420%22%20cy=%22275%22%20rx=%22460%22%20ry=%2234%22%20fill=%22url(%23mist)%22/%3E%20%3C%21--%20Mid%20azure-jade%20peaks%20--%3E%20%3Cpath%20d=%22M-20%20355%20Q110%20250%20220%20296%20T430%20242%20T610%20290%20T790%20218%20T980%20280%20L980%20460%20L-20%20460%20Z%22%20fill=%22url(%23m2)%22/%3E%20%3C%21--%20Mid%20mist%20ribbon%20--%3E%20%3Cellipse%20cx=%22620%22%20cy=%22342%22%20rx=%22420%22%20ry=%2228%22%20fill=%22url(%23mist)%22/%3E%20%3C%21--%20Near%20dark%20pine-ink%20ridges%20--%3E%20%3Cpath%20d=%22M-20%20400%20Q95%20316%20195%20352%20T385%20328%20T590%20368%20T775%20308%20T980%20356%20L980%20460%20L-20%20460%20Z%22%20fill=%22url(%23m3)%22/%3E%20%3C%21--%20Foreground%20soft%20cliff%20corners%20--%3E%20%3Cpath%20d=%22M-10%20460%20L-10%20385%20Q65%20362%20155%20414%20T310%20460%20Z%22%20fill=%22%230d1718%22%20fill-opacity=%220.58%22/%3E%20%3Cpath%20d=%22M970%20460%20L970%20366%20Q880%20344%20795%20400%20T645%20460%20Z%22%20fill=%22%230d1718%22%20fill-opacity=%220.62%22/%3E%20%3C%21--%20Delicate%20upper-left%20ink%20bamboo%20fronds%20--%3E%20%3Cg%20stroke=%22%238fb0a5%22%20stroke-opacity=%220.22%22%20fill=%22%238fb0a5%22%20fill-opacity=%220.16%22%20stroke-linecap=%22round%22%3E%20%3Cpath%20d=%22M-4%2042%20Q44%2058%2092%2098%22%20stroke-width=%222.4%22%20fill=%22none%22/%3E%20%3Cpath%20d=%22M36%2058%20Q62%2034%2086%2024%22%20stroke-width=%221.3%22%20fill=%22none%22/%3E%20%3Cpath%20d=%22M58%2072%20Q96%2064%20128%2074%22%20stroke-width=%221.2%22%20fill=%22none%22/%3E%20%3Cellipse%20cx=%2278%22%20cy=%2228%22%20rx=%2218%22%20ry=%223.2%22%20transform=%22rotate(-24%2078%2028)%22/%3E%20%3Cellipse%20cx=%22102%22%20cy=%2248%22%20rx=%2220%22%20ry=%223.4%22%20transform=%22rotate(-8%20102%2048)%22/%3E%20%3Cellipse%20cx=%22122%22%20cy=%2274%22%20rx=%2219%22%20ry=%223.1%22%20transform=%22rotate(14%20122%2074)%22/%3E%20%3Cellipse%20cx=%2286%22%20cy=%2296%22%20rx=%2217%22%20ry=%222.9%22%20transform=%22rotate(36%2086%2096)%22/%3E%20%3Cellipse%20cx=%2242%22%20cy=%2284%22%20rx=%2216%22%20ry=%222.8%22%20transform=%22rotate(48%2042%2084)%22/%3E%20%3C/g%3E%20%3C%21--%20Tiny%20distant%20flying%20cranes/birds%20--%3E%20%3Cg%20stroke=%22%23d8e3d6%22%20stroke-opacity=%220.34%22%20stroke-width=%221.4%22%20fill=%22none%22%20stroke-linecap=%22round%22%3E%20%3Cpath%20d=%22M680%20118%20Q686%20112%20691%20118%20Q696%20112%20702%20118%22/%3E%20%3Cpath%20d=%22M708%20134%20Q713%20129%20717%20134%20Q721%20129%20726%20134%22/%3E%20%3Cpath%20d=%22M652%20138%20Q656%20134%20660%20138%20Q664%20134%20668%20138%22/%3E%20%3Cpath%20d=%22M245%20148%20Q250%20143%20254%20148%20Q258%20143%20263%20148%22/%3E%20%3C/g%3E%20%3C/svg%3E"),
+      radial-gradient(ellipse at 50% 0%, rgba(168, 198, 186, 0.14), transparent 62%),
+      linear-gradient(180deg, #1e2e2f 0%, #172425 52%, #111b1c 100%) !important;
     background-size:
-      12px 2px, 2px 12px, 12px 2px, 2px 12px,
-      12px 2px, 2px 12px, 12px 2px, 2px 12px,
-      160px 160px, 100% 100% !important;
+      10px 1.5px, 1.5px 10px, 10px 1.5px, 1.5px 10px,
+      180px 180px, 100% auto, 100% 100%, 100% 100% !important;
     background-position:
-      6px 6px, 6px 6px, calc(100% - 6px) 6px, calc(100% - 6px) 6px,
-      6px calc(100% - 6px), 6px calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) calc(100% - 6px),
-      0 0, 0 0 !important;
+      3px calc(100% - 3px), 3px calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) calc(100% - 3px),
+      0 0, bottom center, 0 0, 0 0 !important;
     background-repeat:
       no-repeat, no-repeat, no-repeat, no-repeat,
-      no-repeat, no-repeat, no-repeat, no-repeat,
-      repeat, no-repeat !important;
-    border: 1.5px solid #8a7449 !important;
+      repeat, no-repeat, no-repeat, no-repeat !important;
+    border: 1.5px solid #9f8450 !important;
     box-shadow:
-      inset 0 0 0 1px rgba(226, 206, 160, 0.16),
-      inset 0 18px 36px rgba(108, 148, 144, 0.05),
-      0 20px 54px rgba(2, 6, 8, 0.84) !important;
-    border-radius: 8px !important;
+      inset 0 0 0 1px rgba(232, 212, 166, 0.24),
+      inset 0 0 0 4px rgba(10, 17, 18, 0.42),
+      inset 0 0 0 5px rgba(212, 188, 136, 0.14),
+      inset 0 -3px 0 rgba(168, 138, 82, 0.32),
+      0 22px 58px rgba(2, 6, 7, 0.86) !important;
+    border-radius: 7px !important;
+    position: relative;
   }
 
-  /* Classical ink-wash headers */
+  /* Classical ink-wash scroll headers (with top-left & top-right brass brackets + ink-cloud wash!) */
   .xian-header {
-    background: linear-gradient(90deg, #142226 0%, #1e3338 50%, #142226 100%) !important;
-    border-bottom: 1.5px solid #8f794d !important;
-    color: #f3ead4 !important;
-    border-radius: 6px 6px 0 0 !important;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.85);
-    box-shadow: inset 0 -1px 0 rgba(230,207,152,0.16);
+    background-color: #1c3133 !important;
+    background-image:
+      linear-gradient(90deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(270deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20600%2048%22%20preserveAspectRatio=%22none%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id=%22hc%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%220%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3Cstop%20offset=%2230%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220.10%22/%3E%20%3Cstop%20offset=%2270%25%22%20stop-color=%22%23c6d8cf%22%20stop-opacity=%220.08%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Cpath%20d=%22M0%2044%20Q110%2022%20215%2036%20T430%2024%20T600%2040%20L600%2048%20L0%2048%20Z%22%20fill=%22url(%23hc)%22/%3E%20%3Cpath%20d=%22M40%2042%20Q180%2032%20320%2040%20T560%2036%22%20stroke=%22%23d8bc82%22%20stroke-opacity=%220.18%22%20stroke-width=%221%22%20fill=%22none%22/%3E%20%3C/svg%3E"),
+      linear-gradient(90deg, #16282a 0%, #244042 48%, #182b2d 100%) !important;
+    background-size: 10px 1.5px, 1.5px 10px, 10px 1.5px, 1.5px 10px, 100% 100%, 100% 100% !important;
+    background-position: 3px 3px, 3px 3px, calc(100% - 3px) 3px, calc(100% - 3px) 3px, bottom center, 0 0 !important;
+    background-repeat: no-repeat !important;
+    border-bottom: 1.5px solid #a68b56 !important;
+    color: #f4ecd8 !important;
+    border-radius: 5px 5px 0 0 !important;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.88);
+    box-shadow: inset 0 2px 0 rgba(226, 202, 148, 0.20), inset 0 -1px 0 rgba(238, 218, 170, 0.18), 0 3px 12px rgba(0,0,0,0.32) !important;
   }
   .xian-header-gold {
-    background:
-      radial-gradient(ellipse at 50% 0%, rgba(212,174,98,0.22), transparent 68%),
-      linear-gradient(90deg, #2b2113 0%, #523c1b 35%, #664a20 50%, #523c1b 65%, #2b2113 100%) !important;
+    background-color: #3d2e18 !important;
+    background-image:
+      linear-gradient(90deg, rgba(238,216,162,0.84) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(238,216,162,0.84) 0 14px, transparent 14px),
+      linear-gradient(270deg, rgba(238,216,162,0.84) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(238,216,162,0.84) 0 14px, transparent 14px),
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20600%2048%22%20preserveAspectRatio=%22none%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id=%22hc%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%220%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3Cstop%20offset=%2230%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220.10%22/%3E%20%3Cstop%20offset=%2270%25%22%20stop-color=%22%23c6d8cf%22%20stop-opacity=%220.08%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Cpath%20d=%22M0%2044%20Q110%2022%20215%2036%20T430%2024%20T600%2040%20L600%2048%20L0%2048%20Z%22%20fill=%22url(%23hc)%22/%3E%20%3Cpath%20d=%22M40%2042%20Q180%2032%20320%2040%20T560%2036%22%20stroke=%22%23d8bc82%22%20stroke-opacity=%220.18%22%20stroke-width=%221%22%20fill=%22none%22/%3E%20%3C/svg%3E"),
+      radial-gradient(ellipse at 50% 0%, rgba(228,192,116,0.22), transparent 68%),
+      linear-gradient(90deg, #282014 0%, #4d3a1e 35%, #5c4523 50%, #4a371c 65%, #261e13 100%) !important;
+    background-size: 10px 1.5px, 1.5px 10px, 10px 1.5px, 1.5px 10px, 100% 100%, 100% 100%, 100% 100% !important;
+    background-position: 3px 3px, 3px 3px, calc(100% - 3px) 3px, calc(100% - 3px) 3px, bottom center, 0 0, 0 0 !important;
+    background-repeat: no-repeat !important;
     border-bottom: 1.5px solid #bfa060 !important;
-    color: #f8f0dc !important;
-    border-radius: 6px 6px 0 0 !important;
+    color: #f9f1de !important;
+    border-radius: 5px 5px 0 0 !important;
     text-shadow: 0 1px 4px rgba(0,0,0,0.9);
-    box-shadow: inset 0 -1px 0 rgba(245,224,168,0.24);
+    box-shadow: inset 0 2px 0 rgba(246, 226, 174, 0.24), inset 0 -1px 0 rgba(246, 226, 174, 0.22), 0 3px 12px rgba(0,0,0,0.34) !important;
   }
-  /* Harmonize Wardrobe header & border away from neon pink */
-  #wardrobeOverlay > .xian-window { border-color: #9e746e !important; }
-  #wardrobeOverlay .xian-header {
-    background: linear-gradient(90deg, #261a20 0%, #33232c 50%, #1b262a 100%) !important;
-    border-bottom: 1.5px solid #a87b75 !important;
-  }
-  #wardrobeOverlay .wd-tabs-bar { background: rgba(12,18,21,0.72) !important; border-bottom: 1px solid rgba(138,116,73,0.28); }
-  #wardrobeOverlay .wd-tab-btn { border-color: rgba(138,116,73,0.36) !important; border-radius: 6px !important; }
 
-  /* HUD floating scroll panels */
+  /* Per-pavilion tailored mineral-ink header palettes (overrides harsh inline gradients) */
+  #statsOverlay .xian-header {
+    background-image:
+      linear-gradient(90deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(270deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20600%2048%22%20preserveAspectRatio=%22none%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id=%22hc%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%220%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3Cstop%20offset=%2230%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220.10%22/%3E%20%3Cstop%20offset=%2270%25%22%20stop-color=%22%23c6d8cf%22%20stop-opacity=%220.08%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Cpath%20d=%22M0%2044%20Q110%2022%20215%2036%20T430%2024%20T600%2040%20L600%2048%20L0%2048%20Z%22%20fill=%22url(%23hc)%22/%3E%20%3Cpath%20d=%22M40%2042%20Q180%2032%20320%2040%20T560%2036%22%20stroke=%22%23d8bc82%22%20stroke-opacity=%220.18%22%20stroke-width=%221%22%20fill=%22none%22/%3E%20%3C/svg%3E"),
+      linear-gradient(90deg, #192b2d 0%, #2a423d 50%, #2f2819 100%) !important;
+  }
+  #codexOverlay .xian-header {
+    background-image:
+      linear-gradient(90deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(270deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20600%2048%22%20preserveAspectRatio=%22none%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id=%22hc%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%220%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3Cstop%20offset=%2230%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220.10%22/%3E%20%3Cstop%20offset=%2270%25%22%20stop-color=%22%23c6d8cf%22%20stop-opacity=%220.08%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Cpath%20d=%22M0%2044%20Q110%2022%20215%2036%20T430%2024%20T600%2040%20L600%2048%20L0%2048%20Z%22%20fill=%22url(%23hc)%22/%3E%20%3Cpath%20d=%22M40%2042%20Q180%2032%20320%2040%20T560%2036%22%20stroke=%22%23d8bc82%22%20stroke-opacity=%220.18%22%20stroke-width=%221%22%20fill=%22none%22/%3E%20%3C/svg%3E"),
+      linear-gradient(90deg, #192630 0%, #283f4d 50%, #1b2830 100%) !important;
+  }
+  #petOverlay .xian-header {
+    background-image:
+      linear-gradient(90deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(270deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20600%2048%22%20preserveAspectRatio=%22none%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id=%22hc%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%220%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3Cstop%20offset=%2230%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220.10%22/%3E%20%3Cstop%20offset=%2270%25%22%20stop-color=%22%23c6d8cf%22%20stop-opacity=%220.08%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Cpath%20d=%22M0%2044%20Q110%2022%20215%2036%20T430%2024%20T600%2040%20L600%2048%20L0%2048%20Z%22%20fill=%22url(%23hc)%22/%3E%20%3Cpath%20d=%22M40%2042%20Q180%2032%20320%2040%20T560%2036%22%20stroke=%22%23d8bc82%22%20stroke-opacity=%220.18%22%20stroke-width=%221%22%20fill=%22none%22/%3E%20%3C/svg%3E"),
+      linear-gradient(90deg, #162b24 0%, #24473a 50%, #172b24 100%) !important;
+  }
+  #coreOverlay .xian-header, #socketPickerOverlay .xian-header {
+    background-image:
+      linear-gradient(90deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(270deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20600%2048%22%20preserveAspectRatio=%22none%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id=%22hc%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%220%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3Cstop%20offset=%2230%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220.10%22/%3E%20%3Cstop%20offset=%2270%25%22%20stop-color=%22%23c6d8cf%22%20stop-opacity=%220.08%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Cpath%20d=%22M0%2044%20Q110%2022%20215%2036%20T430%2024%20T600%2040%20L600%2048%20L0%2048%20Z%22%20fill=%22url(%23hc)%22/%3E%20%3Cpath%20d=%22M40%2042%20Q180%2032%20320%2040%20T560%2036%22%20stroke=%22%23d8bc82%22%20stroke-opacity=%220.18%22%20stroke-width=%221%22%20fill=%22none%22/%3E%20%3C/svg%3E"),
+      linear-gradient(90deg, #16262f 0%, #233f4d 50%, #16262f 100%) !important;
+  }
+  #treasureOverlay .xian-header {
+    background-image:
+      linear-gradient(90deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(270deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20600%2048%22%20preserveAspectRatio=%22none%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id=%22hc%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%220%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3Cstop%20offset=%2230%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220.10%22/%3E%20%3Cstop%20offset=%2270%25%22%20stop-color=%22%23c6d8cf%22%20stop-opacity=%220.08%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Cpath%20d=%22M0%2044%20Q110%2022%20215%2036%20T430%2024%20T600%2040%20L600%2048%20L0%2048%20Z%22%20fill=%22url(%23hc)%22/%3E%20%3Cpath%20d=%22M40%2042%20Q180%2032%20320%2040%20T560%2036%22%20stroke=%22%23d8bc82%22%20stroke-opacity=%220.18%22%20stroke-width=%221%22%20fill=%22none%22/%3E%20%3C/svg%3E"),
+      linear-gradient(90deg, #251f2f 0%, #3b3049 50%, #231d2c 100%) !important;
+  }
+  #xutianOverlay .xian-header {
+    background-image:
+      linear-gradient(90deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(270deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20600%2048%22%20preserveAspectRatio=%22none%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id=%22hc%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%220%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3Cstop%20offset=%2230%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220.10%22/%3E%20%3Cstop%20offset=%2270%25%22%20stop-color=%22%23c6d8cf%22%20stop-opacity=%220.08%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Cpath%20d=%22M0%2044%20Q110%2022%20215%2036%20T430%2024%20T600%2040%20L600%2048%20L0%2048%20Z%22%20fill=%22url(%23hc)%22/%3E%20%3Cpath%20d=%22M40%2042%20Q180%2032%20320%2040%20T560%2036%22%20stroke=%22%23d8bc82%22%20stroke-opacity=%220.18%22%20stroke-width=%221%22%20fill=%22none%22/%3E%20%3C/svg%3E"),
+      linear-gradient(90deg, #162a2a 0%, #254645 50%, #2a241b 100%) !important;
+  }
+  #vaultOverlay .xian-header {
+    background-image:
+      linear-gradient(90deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(270deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(226,204,154,0.82) 0 14px, transparent 14px),
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20600%2048%22%20preserveAspectRatio=%22none%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id=%22hc%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%220%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3Cstop%20offset=%2230%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220.10%22/%3E%20%3Cstop%20offset=%2270%25%22%20stop-color=%22%23c6d8cf%22%20stop-opacity=%220.08%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Cpath%20d=%22M0%2044%20Q110%2022%20215%2036%20T430%2024%20T600%2040%20L600%2048%20L0%2048%20Z%22%20fill=%22url(%23hc)%22/%3E%20%3Cpath%20d=%22M40%2042%20Q180%2032%20320%2040%20T560%2036%22%20stroke=%22%23d8bc82%22%20stroke-opacity=%220.18%22%20stroke-width=%221%22%20fill=%22none%22/%3E%20%3C/svg%3E"),
+      linear-gradient(90deg, #1f242f 0%, #323745 50%, #1f242f 100%) !important;
+  }
+  #wardrobeOverlay > .xian-window { border-color: #a47e78 !important; }
+  #wardrobeOverlay .xian-header {
+    background-image:
+      linear-gradient(90deg, rgba(232,208,164,0.80) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(232,208,164,0.80) 0 14px, transparent 14px),
+      linear-gradient(270deg, rgba(232,208,164,0.80) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(232,208,164,0.80) 0 14px, transparent 14px),
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20600%2048%22%20preserveAspectRatio=%22none%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id=%22hc%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%220%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3Cstop%20offset=%2230%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220.10%22/%3E%20%3Cstop%20offset=%2270%25%22%20stop-color=%22%23c6d8cf%22%20stop-opacity=%220.08%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Cpath%20d=%22M0%2044%20Q110%2022%20215%2036%20T430%2024%20T600%2040%20L600%2048%20L0%2048%20Z%22%20fill=%22url(%23hc)%22/%3E%20%3Cpath%20d=%22M40%2042%20Q180%2032%20320%2040%20T560%2036%22%20stroke=%22%23d8bc82%22%20stroke-opacity=%220.18%22%20stroke-width=%221%22%20fill=%22none%22/%3E%20%3C/svg%3E"),
+      linear-gradient(90deg, #2b1d23 0%, #402b34 50%, #1f2b2e 100%) !important;
+    border-bottom-color: #ae837c !important;
+  }
+  #equipConfirmOverlay .xian-header {
+    background-image:
+      linear-gradient(90deg, rgba(236,206,162,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(236,206,162,0.82) 0 14px, transparent 14px),
+      linear-gradient(270deg, rgba(236,206,162,0.82) 0 14px, transparent 14px),
+      linear-gradient(180deg, rgba(236,206,162,0.82) 0 14px, transparent 14px),
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20600%2048%22%20preserveAspectRatio=%22none%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id=%22hc%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%220%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3Cstop%20offset=%2230%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220.10%22/%3E%20%3Cstop%20offset=%2270%25%22%20stop-color=%22%23c6d8cf%22%20stop-opacity=%220.08%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23e8dcc0%22%20stop-opacity=%220%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Cpath%20d=%22M0%2044%20Q110%2022%20215%2036%20T430%2024%20T600%2040%20L600%2048%20L0%2048%20Z%22%20fill=%22url(%23hc)%22/%3E%20%3Cpath%20d=%22M40%2042%20Q180%2032%20320%2040%20T560%2036%22%20stroke=%22%23d8bc82%22%20stroke-opacity=%220.18%22%20stroke-width=%221%22%20fill=%22none%22/%3E%20%3C/svg%3E"),
+      linear-gradient(90deg, #321818 0%, #4f2523 50%, #2c1515 100%) !important;
+  }
+
+  /* Keep window outer border antique brass even if HTML carried neon border-[#eab308]/[#c084fc] */
+  [id$="Overlay"] > .xian-window {
+    border-color: #a48952 !important;
+  }
+
+  /* Subtle antique scroll-rod hairline & soft translucent body padding */
+  #wardrobeOverlay .wd-tabs-bar { background: rgba(13,20,21,0.68) !important; border-bottom: 1px solid rgba(164,142,96,0.28); }
+  #wardrobeOverlay .wd-tab-btn { border-color: rgba(164,142,96,0.36) !important; border-radius: 5px !important; }
+
+  /* HUD floating scroll panels & zone toasts */
   .xian-hud {
-    background-color: rgba(14, 22, 26, 0.88) !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E"), linear-gradient(180deg, rgba(24,36,41,0.92) 0%, rgba(13,20,24,0.94) 100%) !important;
-    border: 1.5px solid #8a7449 !important;
-    box-shadow: inset 0 0 0 1px rgba(226,206,160,0.14), 0 8px 22px rgba(2,6,8,0.62) !important;
-    border-radius: 7px !important;
+    background-color: rgba(17, 27, 28, 0.86) !important;
+    background-image:
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22180%22%20height=%22180%22%3E%20%3Cfilter%20id=%22p%22%3E%20%3CfeTurbulence%20type=%22fractalNoise%22%20baseFrequency=%220.78%22%20numOctaves=%223%22%20stitchTiles=%22stitch%22/%3E%20%3CfeColorMatrix%20type=%22matrix%22%20values=%220.24%200%200%200%200.72%200.20%200%200%200%200.66%200.14%200%200%200%200.52%200%200%200%200.11%200%22/%3E%20%3C/filter%3E%20%3Crect%20width=%22180%22%20height=%22180%22%20filter=%22url(%23p)%22/%3E%20%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20960%20460%22%20preserveAspectRatio=%22xMidYMax%20slice%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id=%22sky%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23223536%22%20stop-opacity=%220%22/%3E%20%3Cstop%20offset=%2248%25%22%20stop-color=%22%235e7f78%22%20stop-opacity=%220.16%22/%3E%20%3Cstop%20offset=%2278%25%22%20stop-color=%22%2387a69c%22%20stop-opacity=%220.20%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23142122%22%20stop-opacity=%220.10%22/%3E%20%3C/linearGradient%3E%20%3CradialGradient%20id=%22moon%22%20cx=%2250%25%22%20cy=%2250%25%22%20r=%2250%25%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23f3ead4%22%20stop-opacity=%220.34%22/%3E%20%3Cstop%20offset=%2245%25%22%20stop-color=%22%23e5dac0%22%20stop-opacity=%220.18%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23e5dac0%22%20stop-opacity=%220%22/%3E%20%3C/radialGradient%3E%20%3ClinearGradient%20id=%22m1%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%238eb0a6%22%20stop-opacity=%220.34%22/%3E%20%3Cstop%20offset=%2270%25%22%20stop-color=%22%2361827b%22%20stop-opacity=%220.14%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23223435%22%20stop-opacity=%220%22/%3E%20%3C/linearGradient%3E%20%3ClinearGradient%20id=%22m2%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%2350726c%22%20stop-opacity=%220.44%22/%3E%20%3Cstop%20offset=%2268%25%22%20stop-color=%22%232e4947%22%20stop-opacity=%220.20%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23152223%22%20stop-opacity=%220%22/%3E%20%3C/linearGradient%3E%20%3ClinearGradient%20id=%22m3%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23253c3b%22%20stop-opacity=%220.62%22/%3E%20%3Cstop%20offset=%2275%25%22%20stop-color=%22%23142223%22%20stop-opacity=%220.34%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%230d1718%22%20stop-opacity=%220.12%22/%3E%20%3C/linearGradient%3E%20%3ClinearGradient%20id=%22mist%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%220%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23dde6da%22%20stop-opacity=%220%22/%3E%20%3Cstop%20offset=%2228%25%22%20stop-color=%22%23dde6da%22%20stop-opacity=%220.16%22/%3E%20%3Cstop%20offset=%2262%25%22%20stop-color=%22%23eef1e6%22%20stop-opacity=%220.12%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23dde6da%22%20stop-opacity=%220%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Crect%20width=%22960%22%20height=%22460%22%20fill=%22url(%23sky)%22/%3E%20%3C%21--%20Pale%20misty%20harvest%20moon%20--%3E%20%3Ccircle%20cx=%22775%22%20cy=%2296%22%20r=%2288%22%20fill=%22url(%23moon)%22/%3E%20%3Ccircle%20cx=%22775%22%20cy=%2296%22%20r=%2230%22%20fill=%22%23f3ebd6%22%20fill-opacity=%220.19%22/%3E%20%3C%21--%20Far%20pale%20mountain%20range%20--%3E%20%3Cpath%20d=%22M-20%20310%20Q75%20198%20155%20246%20T325%20182%20T495%20232%20T665%20156%20T835%20218%20T980%20185%20L980%20460%20L-20%20460%20Z%22%20fill=%22url(%23m1)%22/%3E%20%3C%21--%20Upper%20drifting%20cloud-mist%20band%20--%3E%20%3Cellipse%20cx=%22420%22%20cy=%22275%22%20rx=%22460%22%20ry=%2234%22%20fill=%22url(%23mist)%22/%3E%20%3C%21--%20Mid%20azure-jade%20peaks%20--%3E%20%3Cpath%20d=%22M-20%20355%20Q110%20250%20220%20296%20T430%20242%20T610%20290%20T790%20218%20T980%20280%20L980%20460%20L-20%20460%20Z%22%20fill=%22url(%23m2)%22/%3E%20%3C%21--%20Mid%20mist%20ribbon%20--%3E%20%3Cellipse%20cx=%22620%22%20cy=%22342%22%20rx=%22420%22%20ry=%2228%22%20fill=%22url(%23mist)%22/%3E%20%3C%21--%20Near%20dark%20pine-ink%20ridges%20--%3E%20%3Cpath%20d=%22M-20%20400%20Q95%20316%20195%20352%20T385%20328%20T590%20368%20T775%20308%20T980%20356%20L980%20460%20L-20%20460%20Z%22%20fill=%22url(%23m3)%22/%3E%20%3C%21--%20Foreground%20soft%20cliff%20corners%20--%3E%20%3Cpath%20d=%22M-10%20460%20L-10%20385%20Q65%20362%20155%20414%20T310%20460%20Z%22%20fill=%22%230d1718%22%20fill-opacity=%220.58%22/%3E%20%3Cpath%20d=%22M970%20460%20L970%20366%20Q880%20344%20795%20400%20T645%20460%20Z%22%20fill=%22%230d1718%22%20fill-opacity=%220.62%22/%3E%20%3C%21--%20Delicate%20upper-left%20ink%20bamboo%20fronds%20--%3E%20%3Cg%20stroke=%22%238fb0a5%22%20stroke-opacity=%220.22%22%20fill=%22%238fb0a5%22%20fill-opacity=%220.16%22%20stroke-linecap=%22round%22%3E%20%3Cpath%20d=%22M-4%2042%20Q44%2058%2092%2098%22%20stroke-width=%222.4%22%20fill=%22none%22/%3E%20%3Cpath%20d=%22M36%2058%20Q62%2034%2086%2024%22%20stroke-width=%221.3%22%20fill=%22none%22/%3E%20%3Cpath%20d=%22M58%2072%20Q96%2064%20128%2074%22%20stroke-width=%221.2%22%20fill=%22none%22/%3E%20%3Cellipse%20cx=%2278%22%20cy=%2228%22%20rx=%2218%22%20ry=%223.2%22%20transform=%22rotate(-24%2078%2028)%22/%3E%20%3Cellipse%20cx=%22102%22%20cy=%2248%22%20rx=%2220%22%20ry=%223.4%22%20transform=%22rotate(-8%20102%2048)%22/%3E%20%3Cellipse%20cx=%22122%22%20cy=%2274%22%20rx=%2219%22%20ry=%223.1%22%20transform=%22rotate(14%20122%2074)%22/%3E%20%3Cellipse%20cx=%2286%22%20cy=%2296%22%20rx=%2217%22%20ry=%222.9%22%20transform=%22rotate(36%2086%2096)%22/%3E%20%3Cellipse%20cx=%2242%22%20cy=%2284%22%20rx=%2216%22%20ry=%222.8%22%20transform=%22rotate(48%2042%2084)%22/%3E%20%3C/g%3E%20%3C%21--%20Tiny%20distant%20flying%20cranes/birds%20--%3E%20%3Cg%20stroke=%22%23d8e3d6%22%20stroke-opacity=%220.34%22%20stroke-width=%221.4%22%20fill=%22none%22%20stroke-linecap=%22round%22%3E%20%3Cpath%20d=%22M680%20118%20Q686%20112%20691%20118%20Q696%20112%20702%20118%22/%3E%20%3Cpath%20d=%22M708%20134%20Q713%20129%20717%20134%20Q721%20129%20726%20134%22/%3E%20%3Cpath%20d=%22M652%20138%20Q656%20134%20660%20138%20Q664%20134%20668%20138%22/%3E%20%3Cpath%20d=%22M245%20148%20Q250%20143%20254%20148%20Q258%20143%20263%20148%22/%3E%20%3C/g%3E%20%3C/svg%3E"),
+      linear-gradient(180deg, rgba(28,42,43,0.90) 0%, rgba(15,24,25,0.92) 100%) !important;
+    background-size: 180px 180px, 120% auto, 100% 100% !important;
+    background-position: 0 0, bottom right, 0 0 !important;
+    background-repeat: repeat, no-repeat, no-repeat !important;
+    border: 1.5px solid #967c4a !important;
+    box-shadow: inset 0 0 0 1px rgba(230,210,164,0.18), 0 8px 24px rgba(2,6,7,0.64) !important;
+    border-radius: 6px !important;
+  }
+  #zoneToastContainer .zone-toast {
+    border-color: #b89858 !important;
+    box-shadow: inset 0 0 0 1px rgba(236,216,166,0.22), 0 10px 28px rgba(0,0,0,0.68) !important;
   }
   #hudAvatarBox {
-    border-color: #b5975a !important;
-    background: radial-gradient(circle at 50% 32%, #24353a, #10181b) !important;
-    box-shadow: inset 0 0 0 1px rgba(238,220,175,0.22);
+    border-color: #c0a05e !important;
+    background: radial-gradient(circle at 50% 32%, #283c3f, #121c1d) !important;
+    box-shadow: inset 0 0 0 1px rgba(240,222,178,0.24);
   }
   #hudRealmBadge {
-    background: linear-gradient(180deg, #2d6a5f, #1b453e) !important;
-    border-top: 1px solid rgba(214,191,138,0.45);
-    border-left: 1px solid rgba(214,191,138,0.45);
+    background: linear-gradient(180deg, #2e6b5e, #1b453c) !important;
+    border-top: 1px solid rgba(218,194,140,0.48);
+    border-left: 1px solid rgba(218,194,140,0.48);
     color: #f4edd9 !important;
   }
 
-  /* Brushed-ink mineral buttons (muted, refined, tactile) */
+  /* Brushed-ink mineral buttons (carved tactile antique seal look) */
   .xian-btn {
-    background: linear-gradient(180deg, #213036 0%, #152025 100%) !important;
-    border: 1px solid #7d6a45 !important;
-    color: #efe7d5 !important;
-    border-radius: 5px !important;
-    box-shadow: inset 0 1px 0 rgba(240,228,198,0.12), inset 0 -1px 0 rgba(0,0,0,0.35), 0 2px 6px rgba(0,0,0,0.42) !important;
+    background: linear-gradient(180deg, #253638 0%, #172325 100%) !important;
+    border: 1px solid #8c764b !important;
+    color: #f2ead7 !important;
+    border-radius: 4px !important;
+    box-shadow: inset 0 1px 0 rgba(242,230,200,0.14), inset 0 -1px 0 rgba(0,0,0,0.38), 0 2px 6px rgba(0,0,0,0.42) !important;
   }
   .xian-btn:hover:not(:disabled) {
     filter: brightness(1.13);
-    border-color: #cfb172 !important;
-    box-shadow: inset 0 1px 0 rgba(248,236,204,0.22), 0 3px 10px rgba(180,148,84,0.22) !important;
+    border-color: #d6b874 !important;
+    box-shadow: inset 0 1px 0 rgba(250,238,208,0.24), 0 3px 10px rgba(190,156,88,0.24) !important;
+  }
+  .xian-btn:disabled {
+    background: linear-gradient(180deg, rgba(28,38,40,0.62) 0%, rgba(18,26,27,0.72) 100%) !important;
+    border-color: rgba(132,118,88,0.30) !important;
+    color: rgba(198,192,176,0.52) !important;
   }
   .xian-btn-jade {
-    background: linear-gradient(180deg, #215950 0%, #153c36 100%) !important;
-    border-color: #6ea99d !important;
-    color: #eaf5f1 !important;
+    background: linear-gradient(180deg, #245c50 0%, #163d35 100%) !important;
+    border-color: #70ab9c !important;
+    color: #ebf6f2 !important;
   }
   .xian-btn-gold {
-    background: linear-gradient(180deg, #8f6722 0%, #5c3f11 100%) !important;
-    border-color: #d6b672 !important;
-    color: #fbf4e2 !important;
+    background: linear-gradient(180deg, #8f6824 0%, #5c4012 100%) !important;
+    border-color: #d8b874 !important;
+    color: #fcf5e4 !important;
   }
   .xian-btn-crimson {
-    background: linear-gradient(180deg, #8c2c26 0%, #591814 100%) !important;
+    background: linear-gradient(180deg, #8c2e28 0%, #591a16 100%) !important;
     border-color: #c87b74 !important;
-    color: #faeae8 !important;
+    color: #fbeae8 !important;
   }
 
-  /* Soften neon borders on right-side dock & HUD quick chips into mineral pigments */
+  /* Right-side dock & HUD quick chips in mineral pigments */
   .town-dock-rail {
-    background: rgba(13, 21, 24, 0.86) !important;
-    border: 1.5px solid #806c45 !important;
-    border-radius: 7px !important;
-    box-shadow: inset 0 0 0 1px rgba(226,206,160,0.12), 0 8px 24px rgba(0,0,0,0.58) !important;
+    background: rgba(15, 24, 25, 0.86) !important;
+    border: 1.5px solid #8c764b !important;
+    border-radius: 6px !important;
+    box-shadow: inset 0 0 0 1px rgba(228,208,162,0.14), 0 8px 24px rgba(0,0,0,0.58) !important;
   }
-  #dockCores, #btnHudCores { border-color: #5b8fa6 !important; color: #d4e8f0 !important; }
-  #dockPets, #btnHudPets { border-color: #4f8f76 !important; color: #d0eadf !important; }
-  #dockMounts, #btnHudMounts { border-color: #b58d46 !important; color: #f2e2be !important; }
-  #dockTreasure, #btnHudTreasure { border-color: #8a70a6 !important; color: #e2d8ee !important; }
-  #dockCodex, #btnHudCodex { border-color: #9e748e !important; color: #ebd9e4 !important; }
-  #dockXutianTreasury { border-color: #4c8c84 !important; color: #cfe8e4 !important; }
-  #dockWardrobe, #btnHudWardrobe { border-color: #a8767e !important; color: #f0dade !important; }
+  #dockCores, #btnHudCores { border-color: #5e91a6 !important; color: #d6eaf2 !important; }
+  #dockPets, #btnHudPets { border-color: #529177 !important; color: #d2ece0 !important; }
+  #dockMounts, #btnHudMounts { border-color: #b89048 !important; color: #f4e4c0 !important; }
+  #dockTreasure, #btnHudTreasure { border-color: #8c72a8 !important; color: #e4daf0 !important; }
+  #dockCodex, #btnHudCodex { border-color: #9e7690 !important; color: #eddae6 !important; }
+  #dockXutianTreasury { border-color: #4f8e86 !important; color: #d1eae6 !important; }
+  #dockWardrobe, #btnHudWardrobe { border-color: #aa7880 !important; color: #f2dce0 !important; }
 
-  /* Cards, slot frames, gender cards & wardrobe tiles */
+  /* =====================================================================
+     SIGNATURE: 選擇功法（內功）／奇遇／虛天／破境 — 立式水墨秘笈古卷卡
+     ===================================================================== */
   .xian-card {
-    background: linear-gradient(180deg, rgba(28,40,45,0.92) 0%, rgba(17,25,29,0.95) 100%) !important;
-    border: 1px solid #6b5a3a !important;
-    border-radius: 7px !important;
-    box-shadow: inset 0 0 0 1px rgba(226,206,160,0.08);
+    background-color: rgba(24, 36, 37, 0.82) !important;
+    background-image:
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20240%20300%22%20preserveAspectRatio=%22xMaxYMax%20slice%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id=%22bm%22%20cx=%2285%25%22%20cy=%2288%25%22%20r=%2272%25%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%238cb0a4%22%20stop-opacity=%220.18%22/%3E%20%3Cstop%20offset=%2265%25%22%20stop-color=%22%234e6f69%22%20stop-opacity=%220.08%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23142122%22%20stop-opacity=%220%22/%3E%20%3C/radialGradient%3E%20%3C/defs%3E%20%3Crect%20width=%22240%22%20height=%22300%22%20fill=%22url(%23bm)%22/%3E%20%3Cpath%20d=%22M120%20300%20Q168%20242%20240%20264%20L240%20300%20Z%22%20fill=%22%23101c1d%22%20fill-opacity=%220.32%22/%3E%20%3Cg%20stroke=%22%239ab9ae%22%20stroke-opacity=%220.22%22%20fill=%22%239ab9ae%22%20fill-opacity=%220.17%22%20stroke-linecap=%22round%22%3E%20%3Cpath%20d=%22M206%20302%20Q200%20225%20212%20138%20T224%2044%22%20stroke-width=%222.6%22%20fill=%22none%22/%3E%20%3Cpath%20d=%22M205%20246%20L211%20245%20M204%20196%20L210%20195%20M211%20142%20L217%20141%20M218%2090%20L224%2089%22%20stroke-width=%222%22%20fill=%22none%22/%3E%20%3Cpath%20d=%22M208%20168%20Q174%20144%20144%20136%22%20stroke-width=%221.2%22%20fill=%22none%22/%3E%20%3Cpath%20d=%22M214%20114%20Q182%2096%20158%2080%22%20stroke-width=%221.1%22%20fill=%22none%22/%3E%20%3Cellipse%20cx=%22152%22%20cy=%22138%22%20rx=%2219%22%20ry=%223.2%22%20transform=%22rotate(14%20152%20138)%22/%3E%20%3Cellipse%20cx=%22174%22%20cy=%22156%22%20rx=%2216%22%20ry=%222.8%22%20transform=%22rotate(34%20174%20156)%22/%3E%20%3Cellipse%20cx=%22166%22%20cy=%2284%22%20rx=%2217%22%20ry=%222.9%22%20transform=%22rotate(26%20166%2084)%22/%3E%20%3Cellipse%20cx=%22190%22%20cy=%2268%22%20rx=%2215%22%20ry=%222.6%22%20transform=%22rotate(-12%20190%2068)%22/%3E%20%3Cellipse%20cx=%22184%22%20cy=%22212%22%20rx=%2216%22%20ry=%222.8%22%20transform=%22rotate(-22%20184%20212)%22/%3E%20%3C/g%3E%20%3C/svg%3E"),
+      linear-gradient(180deg, rgba(35,51,52,0.88) 0%, rgba(20,31,32,0.92) 100%) !important;
+    background-size: 100% auto, 100% 100% !important;
+    background-position: bottom right, 0 0 !important;
+    background-repeat: no-repeat !important;
+    border: 1px solid rgba(176, 150, 98, 0.56) !important;
+    border-radius: 6px !important;
+    box-shadow: inset 0 0 0 1px rgba(232,212,166,0.12), 0 4px 14px rgba(0,0,0,0.34) !important;
   }
   .xian-card:hover {
-    border-color: #cfb172 !important;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.45), 0 0 0 1px rgba(214,190,136,0.28) !important;
+    border-color: #d8ba76 !important;
+    box-shadow: inset 0 0 0 1px rgba(244,226,180,0.28), 0 10px 24px rgba(0,0,0,0.48), 0 0 14px rgba(196,162,92,0.20) !important;
   }
+  #levelUpOverlay .lvl-card,
+  #eventChoiceOverlay .xian-card,
+  #xutianChoiceOverlay .xian-card,
+  #breakthroughOverlay .xian-card {
+    border-top: 3px solid #a88a4e !important;
+    border-bottom: 3px solid #7d6436 !important;
+    border-left: 1px solid rgba(182,156,104,0.48) !important;
+    border-right: 1px solid rgba(182,156,104,0.48) !important;
+    box-shadow:
+      inset 0 2px 0 rgba(244,228,186,0.20),
+      inset 0 -2px 0 rgba(12,18,19,0.55),
+      inset 0 0 0 3px rgba(14,22,23,0.36),
+      inset 0 0 0 4px rgba(212,188,136,0.14),
+      0 6px 18px rgba(0,0,0,0.42) !important;
+  }
+  #levelUpOverlay .lvl-card-rec {
+    background-image:
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2036%2036%22%3E%20%3Crect%20x=%222%22%20y=%222%22%20width=%2232%22%20height=%2232%22%20rx=%223%22%20fill=%22%23a8322a%22%20fill-opacity=%220.18%22%20stroke=%22%23c85046%22%20stroke-opacity=%220.52%22%20stroke-width=%221.6%22/%3E%20%3Crect%20x=%225%22%20y=%225%22%20width=%2226%22%20height=%2226%22%20rx=%221.5%22%20fill=%22none%22%20stroke=%22%23c85046%22%20stroke-opacity=%220.34%22%20stroke-width=%220.9%22/%3E%20%3Ctext%20x=%2218%22%20y=%2224%22%20text-anchor=%22middle%22%20font-size=%2218%22%20font-weight=%22900%22%20fill=%22%23d96b62%22%20fill-opacity=%220.56%22%20font-family=%22serif%22%3E%E8%96%A6%3C/text%3E%20%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20240%20300%22%20preserveAspectRatio=%22xMaxYMax%20slice%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id=%22bm%22%20cx=%2285%25%22%20cy=%2288%25%22%20r=%2272%25%22%3E%20%3Cstop%20offset=%220%25%22%20stop-color=%22%238cb0a4%22%20stop-opacity=%220.18%22/%3E%20%3Cstop%20offset=%2265%25%22%20stop-color=%22%234e6f69%22%20stop-opacity=%220.08%22/%3E%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23142122%22%20stop-opacity=%220%22/%3E%20%3C/radialGradient%3E%20%3C/defs%3E%20%3Crect%20width=%22240%22%20height=%22300%22%20fill=%22url(%23bm)%22/%3E%20%3Cpath%20d=%22M120%20300%20Q168%20242%20240%20264%20L240%20300%20Z%22%20fill=%22%23101c1d%22%20fill-opacity=%220.32%22/%3E%20%3Cg%20stroke=%22%239ab9ae%22%20stroke-opacity=%220.22%22%20fill=%22%239ab9ae%22%20fill-opacity=%220.17%22%20stroke-linecap=%22round%22%3E%20%3Cpath%20d=%22M206%20302%20Q200%20225%20212%20138%20T224%2044%22%20stroke-width=%222.6%22%20fill=%22none%22/%3E%20%3Cpath%20d=%22M205%20246%20L211%20245%20M204%20196%20L210%20195%20M211%20142%20L217%20141%20M218%2090%20L224%2089%22%20stroke-width=%222%22%20fill=%22none%22/%3E%20%3Cpath%20d=%22M208%20168%20Q174%20144%20144%20136%22%20stroke-width=%221.2%22%20fill=%22none%22/%3E%20%3Cpath%20d=%22M214%20114%20Q182%2096%20158%2080%22%20stroke-width=%221.1%22%20fill=%22none%22/%3E%20%3Cellipse%20cx=%22152%22%20cy=%22138%22%20rx=%2219%22%20ry=%223.2%22%20transform=%22rotate(14%20152%20138)%22/%3E%20%3Cellipse%20cx=%22174%22%20cy=%22156%22%20rx=%2216%22%20ry=%222.8%22%20transform=%22rotate(34%20174%20156)%22/%3E%20%3Cellipse%20cx=%22166%22%20cy=%2284%22%20rx=%2217%22%20ry=%222.9%22%20transform=%22rotate(26%20166%2084)%22/%3E%20%3Cellipse%20cx=%22190%22%20cy=%2268%22%20rx=%2215%22%20ry=%222.6%22%20transform=%22rotate(-12%20190%2068)%22/%3E%20%3Cellipse%20cx=%22184%22%20cy=%22212%22%20rx=%2216%22%20ry=%222.8%22%20transform=%22rotate(-22%20184%20212)%22/%3E%20%3C/g%3E%20%3C/svg%3E"),
+      radial-gradient(ellipse at 50% 0%, rgba(216,178,98,0.20), transparent 64%),
+      linear-gradient(180deg, rgba(48,46,34,0.90) 0%, rgba(26,31,27,0.94) 100%) !important;
+    background-size: 32px 32px, 100% auto, 100% 100%, 100% 100% !important;
+    background-position: calc(100% - 10px) calc(100% - 10px), bottom right, 0 0, 0 0 !important;
+    background-repeat: no-repeat !important;
+    border-top-color: #d4ae5e !important;
+    border-bottom-color: #a64138 !important;
+    border-left-color: rgba(214,178,104,0.68) !important;
+    border-right-color: rgba(214,178,104,0.68) !important;
+    box-shadow:
+      inset 0 0 18px rgba(212,174,94,0.14),
+      inset 0 0 0 3px rgba(18,22,18,0.38),
+      inset 0 0 0 4px rgba(228,198,134,0.22),
+      0 8px 22px rgba(0,0,0,0.48) !important;
+  }
+  #levelUpOverlay .lvl-card-attrs {
+    background: rgba(12, 20, 21, 0.56) !important;
+    border-color: rgba(164, 144, 102, 0.28) !important;
+    border-radius: 4px !important;
+  }
+  /* Harmonize all inline mini skill/element/scope pills into muted mineral-ink stamps */
+  #levelUpOverlay .lvl-card span[style*="border"],
+  #levelUpOverlay #lvlUpTitle span,
+  #pauseOverlay span[style*="border"] {
+    filter: saturate(0.70) contrast(0.98);
+    border-radius: 3px !important;
+  }
+  #lvlUpStatNote {
+    background: linear-gradient(90deg, rgba(64,49,24,0.78), rgba(32,38,34,0.72)) !important;
+    border-left: 3px solid #c84c40 !important;
+    border-color: rgba(196,164,98,0.48) !important;
+    border-left-color: #c84c40 !important;
+    border-radius: 4px !important;
+  }
+  .transmute-pill {
+    background: linear-gradient(90deg, rgba(78,44,98,0.84) 0%, rgba(132,84,30,0.84) 100%) !important;
+    border-color: #d4b266 !important;
+    color: #f9eed0 !important;
+    border-radius: 4px !important;
+  }
+
+  /* =====================================================================
+     SIGNATURE: 仙資・靈根殿 & 屬性欄位 (#statsOverlay)
+     ===================================================================== */
+  #realmProgressBar > div {
+    border-radius: 4px !important;
+    box-shadow: inset 0 0 0 1px rgba(226,204,154,0.12);
+  }
+  #realmProgressBar > div.bg-\[\#1f2f40\] {
+    background: linear-gradient(180deg, rgba(42,64,58,0.86) 0%, rgba(24,38,36,0.90) 100%) !important;
+    border-color: #c8a254 !important;
+    color: #f4e4b8 !important;
+    box-shadow: inset 0 1px 0 rgba(244,226,178,0.22), 0 2px 8px rgba(0,0,0,0.32) !important;
+  }
+  #statsRowsList .stat-row {
+    background: linear-gradient(90deg, rgba(24,36,37,0.78) 0%, rgba(17,26,27,0.72) 100%) !important;
+    border-radius: 5px !important;
+    border-left-width: 3px !important;
+    box-shadow: inset 0 1px 0 rgba(232,212,166,0.08);
+  }
+  #statsRowsList .stat-row.border-\[\#eab308\] {
+    border-left-color: #c8a04c !important;
+    background: linear-gradient(90deg, rgba(42,46,36,0.82) 0%, rgba(19,29,29,0.74) 100%) !important;
+  }
+  #statsRowsList .stat-row span[style*="background:"] {
+    border-radius: 3px !important;
+    box-shadow: inset 0 0 0 1px rgba(255,244,218,0.22);
+    letter-spacing: 0.04em;
+  }
+  #statsDeskSide {
+    background: linear-gradient(180deg, rgba(22,33,34,0.80) 0%, rgba(15,24,25,0.84) 100%) !important;
+    border: 1px solid rgba(182,156,104,0.46) !important;
+    border-top: 2px solid #b5924f !important;
+    border-radius: 5px !important;
+  }
+  #statsSummaryPanel > div,
+  #statsMobSummary > div {
+    background: rgba(13, 21, 22, 0.58) !important;
+    border: 1px solid rgba(164, 144, 102, 0.24) !important;
+    border-radius: 3px !important;
+  }
+  .spirit-root-pill {
+    border-radius: 4px !important;
+    filter: saturate(0.78);
+  }
+  #statsSpiritRootPanel > div {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22180%22%20height=%22180%22%3E%20%3Cfilter%20id=%22p%22%3E%20%3CfeTurbulence%20type=%22fractalNoise%22%20baseFrequency=%220.78%22%20numOctaves=%223%22%20stitchTiles=%22stitch%22/%3E%20%3CfeColorMatrix%20type=%22matrix%22%20values=%220.24%200%200%200%200.72%200.20%200%200%200%200.66%200.14%200%200%200%200.52%200%200%200%200.11%200%22/%3E%20%3C/filter%3E%20%3Crect%20width=%22180%22%20height=%22180%22%20filter=%22url(%23p)%22/%3E%20%3C/svg%3E"), linear-gradient(90deg, rgba(26,39,40,0.82), rgba(18,27,28,0.76)) !important;
+    border-radius: 5px !important;
+  }
+
+  /* =====================================================================
+     SIGNATURE: 萬象圖鑑閣 / 靈獸齋 / 御騎殿 / 仙榜 / 共用分頁列
+     ===================================================================== */
+  .codex-res-bar {
+    background: rgba(16, 25, 26, 0.78) !important;
+    border: 1px solid rgba(186, 158, 100, 0.42) !important;
+    border-radius: 4px !important;
+  }
+  .codex-res-card {
+    background: linear-gradient(160deg, rgba(25,38,39,0.78), rgba(15,24,25,0.82)) !important;
+    border: 1px solid rgba(164,144,102,0.34) !important;
+    border-radius: 5px !important;
+  }
+  .codex-res-card.active {
+    border-color: #d4b060 !important;
+    background: linear-gradient(160deg, rgba(46,48,36,0.86), rgba(20,30,28,0.88)) !important;
+    box-shadow: 0 0 0 1px rgba(212,176,96,0.38), inset 0 0 14px rgba(206,168,88,0.14) !important;
+  }
+  .codex-item-card {
+    border-radius: 5px !important;
+    backdrop-filter: none;
+  }
+  .mount-hero-card {
+    background: linear-gradient(135deg, rgba(22,35,36,0.80), rgba(15,24,25,0.82)) !important;
+    border: 1px solid rgba(186,158,100,0.44) !important;
+    border-radius: 6px !important;
+  }
+  .mount-preview-cv {
+    border-radius: 5px !important;
+    border: 1.5px solid #9e824c !important;
+    background: #d8d0be !important;
+    box-shadow: inset 0 0 12px rgba(24,32,30,0.22);
+  }
+  .mount-card-item {
+    border-radius: 5px !important;
+  }
+  .lb-tab-btn {
+    background: rgba(18, 28, 29, 0.78) !important;
+    border-color: rgba(164, 144, 102, 0.34) !important;
+    border-radius: 4px !important;
+    color: #d8d0be !important;
+  }
+  .lb-tab-btn.active, .lb-tab-btn[class*="bg-[#0f766e]"] {
+    background: linear-gradient(180deg, rgba(36,88,76,0.90), rgba(22,58,50,0.92)) !important;
+    border-color: #cfa858 !important;
+    color: #f6eed8 !important;
+  }
+  .lb-row {
+    background: rgba(18, 28, 29, 0.72) !important;
+    border-color: rgba(164, 144, 102, 0.28) !important;
+    border-radius: 5px !important;
+  }
+  .lb-row.lb-me {
+    border-color: #cfa858 !important;
+    background: linear-gradient(90deg, rgba(96,72,28,0.46), rgba(20,30,30,0.82)) !important;
+  }
+  .lb-season-btn {
+    background: rgba(18, 28, 29, 0.78) !important;
+    border-color: rgba(164, 144, 102, 0.34) !important;
+    border-radius: 5px !important;
+  }
+  .lb-season-btn.active-season {
+    border-color: #c27886 !important;
+    background: linear-gradient(180deg, rgba(68,38,62,0.86), rgba(78,32,46,0.86)) !important;
+  }
+  .lb-season-btn.active-eternal {
+    border-color: #6298ad !important;
+    background: linear-gradient(180deg, rgba(28,62,76,0.86), rgba(18,32,38,0.88)) !important;
+  }
+  .mob-tab-btn {
+    background: rgba(18, 28, 29, 0.78) !important;
+    border-color: rgba(164, 144, 102, 0.34) !important;
+    border-radius: 4px !important;
+  }
+  .mob-tab-btn.active {
+    background: linear-gradient(180deg, rgba(36,88,76,0.90), rgba(22,58,50,0.92)) !important;
+    border-color: #cfa858 !important;
+  }
+  .token-chip-owned {
+    background: rgba(66, 52, 24, 0.80) !important;
+    border-color: #c8a254 !important;
+    color: #f4e4b8 !important;
+    border-radius: 4px !important;
+  }
+  .token-chip-miss {
+    background: rgba(16, 24, 25, 0.68) !important;
+    border-style: solid !important;
+    border-color: rgba(154, 138, 104, 0.32) !important;
+    border-radius: 4px !important;
+  }
+  .ver-pill-10, .bt-ready-pill {
+    background: linear-gradient(90deg, #7d591e 0%, #a87a2a 100%) !important;
+    border-color: #dfc078 !important;
+    color: #fbf4e2 !important;
+    box-shadow: 0 0 8px rgba(196,158,82,0.28) !important;
+  }
+
+  /* Soften inline season banners (title & charSelect) away from bright neon purple/pink */
+  #titleSeasonBanner, #charSelectSeasonBanner {
+    background: linear-gradient(90deg, rgba(52,36,56,0.78), rgba(66,46,28,0.78)) !important;
+    border-color: #b88c66 !important;
+    color: #f4e8d2 !important;
+    border-radius: 5px !important;
+  }
+
+  /* Inline Gongbi sprite thumbnails inside 靈獸齋 / 御騎殿 / 圖鑑閣 */
+  .ink-ui-thumb {
+    display: inline-block;
+    object-fit: contain;
+    vertical-align: middle;
+    flex-shrink: 0;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.65));
+  }
+  .ink-ui-thumb.locked {
+    filter: brightness(0.28) contrast(1.1) opacity(0.65);
+  }
+  .ink-ui-thumb-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: radial-gradient(circle at 50% 45%, rgba(226,218,198,0.20), rgba(14,22,23,0.48));
+    border: 1px solid rgba(182,158,108,0.36);
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  /* Soften stark dashed & neon ring utilities inside overlays */
+  [id$="Overlay"] .border-dashed:not(.char-slot-card):not(.rounded-full) {
+    border-style: solid !important;
+    background-color: rgba(14, 22, 23, 0.46) !important;
+  }
+  [id$="Overlay"] .ring-white {
+    --tw-ring-color: rgba(232, 208, 152, 0.85) !important;
+  }
+  [id$="Overlay"] .ring-\[\#fde047\] {
+    --tw-ring-color: rgba(216, 178, 98, 0.88) !important;
+  }
+
+  /* Character select, gender cards & wardrobe tiles */
   .char-slot-card {
-    background: linear-gradient(168deg, rgba(23,34,39,0.96) 0%, rgba(13,20,24,0.98) 100%) !important;
-    border: 1.5px solid #59696b !important;
-    border-radius: 8px !important;
+    background: linear-gradient(168deg, rgba(24,36,38,0.84) 0%, rgba(14,22,23,0.88) 100%) !important;
+    border: 1.5px solid rgba(154,142,110,0.42) !important;
+    border-radius: 6px !important;
   }
-  .char-slot-card:hover { border-color: #cfb172 !important; }
+  .char-slot-card:hover { border-color: #d4b26a !important; }
+  .char-slot-card.selected {
+    border-color: #d4b060 !important;
+    background: linear-gradient(168deg, rgba(44,46,34,0.88) 0%, rgba(20,28,26,0.92) 100%) !important;
+    box-shadow: 0 0 0 1px rgba(212,176,96,0.40), 0 8px 20px rgba(0,0,0,0.42) !important;
+  }
+  .char-slot-card.empty {
+    border-style: dashed !important;
+    border-color: rgba(142,168,156,0.34) !important;
+    background: rgba(14,22,23,0.58) !important;
+  }
   .char-gender-card {
-    background: linear-gradient(180deg, rgba(20,30,34,0.92), rgba(12,18,21,0.96)) !important;
-    border-color: rgba(120,104,74,0.46) !important;
-    border-radius: 8px !important;
+    background: linear-gradient(180deg, rgba(22,34,35,0.86), rgba(14,22,23,0.90)) !important;
+    border-color: rgba(140,122,86,0.44) !important;
+    border-radius: 6px !important;
   }
   .char-gender-card[style*="250, 204, 21"],
   .char-gender-card[style*="#facc15"] {
-    background: linear-gradient(180deg, rgba(34,48,52,0.96), rgba(18,27,31,0.98)) !important;
+    background: linear-gradient(180deg, rgba(38,52,50,0.92), rgba(20,30,30,0.94)) !important;
     border-color: #d4b26a !important;
     box-shadow: inset 0 0 0 1px rgba(236,216,166,0.22), 0 6px 18px rgba(0,0,0,0.45) !important;
   }
   .char-gender-cv {
     background: radial-gradient(circle at 50% 42%, #e6dfd0, #c8bea7) !important;
-    border-color: #8a7449 !important;
-    border-radius: 7px !important;
-  }
-  .wd-stage {
-    background: linear-gradient(180deg, rgba(18,27,31,0.92), rgba(11,17,20,0.96)) !important;
-    border-color: rgba(138,116,73,0.45) !important;
-    border-radius: 8px !important;
-  }
-  .wd-pill {
-    background: rgba(20, 30, 35, 0.90) !important;
-    border-color: rgba(132, 114, 78, 0.50) !important;
-    color: #e6ddc9 !important;
+    border-color: #967c4a !important;
     border-radius: 5px !important;
   }
+  .wd-stage {
+    background: linear-gradient(180deg, rgba(20,31,32,0.82), rgba(12,19,20,0.88)) !important;
+    border-color: rgba(164,142,96,0.42) !important;
+    border-radius: 6px !important;
+  }
+  .wd-pill {
+    background: rgba(20, 31, 32, 0.84) !important;
+    border-color: rgba(148, 128, 88, 0.46) !important;
+    color: #e8dfd0 !important;
+    border-radius: 4px !important;
+  }
   .wd-pill.on {
-    background: linear-gradient(180deg, rgba(33,89,80,0.92), rgba(20,58,52,0.95)) !important;
+    background: linear-gradient(180deg, rgba(34,90,78,0.92), rgba(20,58,50,0.94)) !important;
     border-color: #7ab8aa !important;
     color: #f3faf7 !important;
   }
   .wd-cos-card {
-    background: linear-gradient(180deg, rgba(22,32,37,0.88), rgba(13,20,24,0.94)) !important;
-    border-color: rgba(120,104,74,0.42) !important;
-    border-radius: 7px !important;
+    background: linear-gradient(180deg, rgba(22,34,35,0.80), rgba(14,22,23,0.86)) !important;
+    border-color: rgba(140,122,86,0.38) !important;
+    border-radius: 5px !important;
   }
-  .wd-cos-card:hover { border-color: #cfb172 !important; }
-  .wd-cos-card.equipped { border-color: #5ca689 !important; background: rgba(22,52,44,0.58) !important; }
-  .wd-cos-card.preview { border-color: #d4b26a !important; background: rgba(62,46,20,0.52) !important; }
+  .wd-cos-card:hover { border-color: #d4b26a !important; }
+  .wd-cos-card.equipped { border-color: #5ca689 !important; background: rgba(24,56,46,0.58) !important; }
+  .wd-cos-card.preview { border-color: #d4b26a !important; background: rgba(66,48,22,0.52) !important; }
   .cc-custom-box {
-    background: rgba(12, 19, 22, 0.84) !important;
-    border-color: rgba(132, 114, 78, 0.42) !important;
-    border-radius: 7px !important;
+    background: rgba(14, 22, 23, 0.72) !important;
+    border-color: rgba(148, 128, 88, 0.38) !important;
+    border-radius: 5px !important;
   }
 
-  /* Recolor harsh cold-blue utility surfaces inside overlays to warm pine-ink */
-  [id$="Overlay"] .bg-\[\#0f172a\],
-  [id$="Overlay"] .bg-\[\#0c1119\],
-  [id$="Overlay"] .bg-\[\#0b121e\],
-  [id$="Overlay"] .bg-\[\#121622\],
-  [id$="Overlay"] .bg-\[\#111827\],
-  [id$="Overlay"] .bg-\[\#1e293b\] {
-    background-color: #131d21 !important;
-  }
-  [id$="Overlay"] .border-\[\#334155\],
-  [id$="Overlay"] .border-\[\#475569\] {
-    border-color: rgba(132, 114, 78, 0.42) !important;
-  }
+  /* Inputs, selects & textareas */
   [id$="Overlay"] input[type="text"],
   [id$="Overlay"] textarea,
   [id$="Overlay"] select {
-    background-color: #0e1619 !important;
-    border-color: #7d6a45 !important;
-    color: #f3ead5 !important;
+    background-color: rgba(12, 20, 21, 0.84) !important;
+    border-color: #8c764b !important;
+    color: #f4ecd8 !important;
+    border-radius: 4px !important;
   }
 
   /* Progress bars in mineral lacquer pigments */
   .bar-track {
-    background: #0a1013 !important;
-    border: 1px solid #4d412c !important;
-    border-radius: 3px !important;
+    background: rgba(10, 16, 17, 0.86) !important;
+    border: 1px solid #594b32 !important;
+    border-radius: 2px !important;
   }
-  .bar-hp { background: linear-gradient(180deg, #b83b33 0%, #7d221c 100%) !important; }
-  .bar-exp { background: linear-gradient(180deg, #3c8e7f 0%, #225c52 100%) !important; }
-  .bar-exp.bar-exp-locked { background: linear-gradient(180deg, #c29138 0%, #805b1b 100%) !important; }
-  .bar-run { background: linear-gradient(180deg, #c9a148 0%, #856623 100%) !important; }
-  .bar-boss { background: linear-gradient(180deg, #b8442a 0%, #6e1c16 100%) !important; }
+  .bar-hp { background: linear-gradient(180deg, #b83c34 0%, #7d231d 100%) !important; }
+  .bar-exp { background: linear-gradient(180deg, #3e8f7e 0%, #235c50 100%) !important; }
+  .bar-exp.bar-exp-locked { background: linear-gradient(180deg, #c2923a 0%, #805c1c 100%) !important; }
+  .bar-run { background: linear-gradient(180deg, #c9a14a 0%, #856624 100%) !important; }
+  .bar-boss { background: linear-gradient(180deg, #b8452c 0%, #6e1d17 100%) !important; }
 
   /* Hotbar & scrollbars */
   .hotbar-slot {
-    background: linear-gradient(180deg, rgba(20,30,34,0.92), rgba(11,17,20,0.96)) !important;
-    border-color: #7d6a45 !important;
-    border-radius: 6px !important;
+    background: linear-gradient(180deg, rgba(22,33,34,0.90), rgba(12,19,20,0.94)) !important;
+    border-color: #8c764b !important;
+    border-radius: 5px !important;
   }
   .hotbar-slot.innate { border-color: #6ea99d !important; }
-  .xian-scroll, .wd-panel-scroll { scrollbar-color: #7d6a45 #0e1518; }
-  .xian-scroll::-webkit-scrollbar-track, .wd-panel-scroll::-webkit-scrollbar-track { background: #0e1518; }
-  .xian-scroll::-webkit-scrollbar-thumb, .wd-panel-scroll::-webkit-scrollbar-thumb { background: #7d6a45; border-radius: 3px; }
-  .xian-scroll::-webkit-scrollbar-thumb:hover, .wd-panel-scroll::-webkit-scrollbar-thumb:hover { background: #a88d57; }
+  .xian-scroll, .wd-panel-scroll { scrollbar-color: #8c764b rgba(12,19,20,0.6); }
+  .xian-scroll::-webkit-scrollbar-track, .wd-panel-scroll::-webkit-scrollbar-track { background: rgba(12,19,20,0.6); }
+  .xian-scroll::-webkit-scrollbar-thumb, .wd-panel-scroll::-webkit-scrollbar-thumb { background: #8c764b; border-radius: 3px; }
+  .xian-scroll::-webkit-scrollbar-thumb:hover, .wd-panel-scroll::-webkit-scrollbar-thumb:hover { background: #b4965c; }
+
+  /* Auto-mapped mineral-ink utility overrides (all overlays, HUD & toasts) */
+  [id$="Overlay"] .bg-\[\#0369a1\], .xian-hud .bg-\[\#0369a1\], #zoneToastContainer .bg-\[\#0369a1\], #townSocialBar .bg-\[\#0369a1\] { background-color: rgba(42,97,121,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#064e3b\], .xian-hud .bg-\[\#064e3b\], #zoneToastContainer .bg-\[\#064e3b\], #townSocialBar .bg-\[\#064e3b\] { background-color: rgba(30,53,45,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#065f46\], .xian-hud .bg-\[\#065f46\], #zoneToastContainer .bg-\[\#065f46\], #townSocialBar .bg-\[\#065f46\] { background-color: rgba(32,57,48,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#070b12\]\/88, .xian-hud .bg-\[\#070b12\]\/88, #zoneToastContainer .bg-\[\#070b12\]\/88, #townSocialBar .bg-\[\#070b12\]\/88 { background-color: rgba(19,30,31,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#070b12\]\/94, .xian-hud .bg-\[\#070b12\]\/94, #zoneToastContainer .bg-\[\#070b12\]\/94, #townSocialBar .bg-\[\#070b12\]\/94 { background-color: rgba(19,30,31,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#082f49\], .xian-hud .bg-\[\#082f49\], #zoneToastContainer .bg-\[\#082f49\], #townSocialBar .bg-\[\#082f49\] { background-color: rgba(27,41,41,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#082f49\]\/90, .xian-hud .bg-\[\#082f49\]\/90, #zoneToastContainer .bg-\[\#082f49\]\/90, #townSocialBar .bg-\[\#082f49\]\/90 { background-color: rgba(27,41,41,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#0a1929\]\/90, .xian-hud .bg-\[\#0a1929\]\/90, #zoneToastContainer .bg-\[\#0a1929\]\/90, #townSocialBar .bg-\[\#0a1929\]\/90 { background-color: rgba(23,36,36,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0b121e\]\/96, .xian-hud .bg-\[\#0b121e\]\/96, #zoneToastContainer .bg-\[\#0b121e\]\/96, #townSocialBar .bg-\[\#0b121e\]\/96 { background-color: rgba(22,34,34,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0b2926\], .xian-hud .bg-\[\#0b2926\], #zoneToastContainer .bg-\[\#0b2926\], #townSocialBar .bg-\[\#0b2926\] { background-color: rgba(25,45,39,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0c1119\], .xian-hud .bg-\[\#0c1119\], #zoneToastContainer .bg-\[\#0c1119\], #townSocialBar .bg-\[\#0c1119\] { background-color: rgba(21,33,33,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0c1119\]\/85, .xian-hud .bg-\[\#0c1119\]\/85, #zoneToastContainer .bg-\[\#0c1119\]\/85, #townSocialBar .bg-\[\#0c1119\]\/85 { background-color: rgba(21,33,33,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0c1a2a\], .xian-hud .bg-\[\#0c1a2a\], #zoneToastContainer .bg-\[\#0c1a2a\], #townSocialBar .bg-\[\#0c1a2a\] { background-color: rgba(23,36,36,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0c2233\], .xian-hud .bg-\[\#0c2233\], #zoneToastContainer .bg-\[\#0c2233\], #townSocialBar .bg-\[\#0c2233\] { background-color: rgba(25,38,38,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0c2338\], .xian-hud .bg-\[\#0c2338\], #zoneToastContainer .bg-\[\#0c2338\], #townSocialBar .bg-\[\#0c2338\] { background-color: rgba(26,39,39,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0c2419\], .xian-hud .bg-\[\#0c2419\], #zoneToastContainer .bg-\[\#0c2419\], #townSocialBar .bg-\[\#0c2419\] { background-color: rgba(25,44,38,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0c2419\]\/90, .xian-hud .bg-\[\#0c2419\]\/90, #zoneToastContainer .bg-\[\#0c2419\]\/90, #townSocialBar .bg-\[\#0c2419\]\/90 { background-color: rgba(25,44,38,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0c241c\], .xian-hud .bg-\[\#0c241c\], #zoneToastContainer .bg-\[\#0c241c\], #townSocialBar .bg-\[\#0c241c\] { background-color: rgba(25,44,38,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0c241c\]\/95, .xian-hud .bg-\[\#0c241c\]\/95, #zoneToastContainer .bg-\[\#0c241c\]\/95, #townSocialBar .bg-\[\#0c241c\]\/95 { background-color: rgba(25,44,38,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0c2420\]\/70, .xian-hud .bg-\[\#0c2420\]\/70, #zoneToastContainer .bg-\[\#0c2420\]\/70, #townSocialBar .bg-\[\#0c2420\]\/70 { background-color: rgba(25,44,38,0.70) !important; }
+  [id$="Overlay"] .bg-\[\#0c2d48\], .xian-hud .bg-\[\#0c2d48\], #zoneToastContainer .bg-\[\#0c2d48\], #townSocialBar .bg-\[\#0c2d48\] { background-color: rgba(28,42,42,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#0c4a6e\], .xian-hud .bg-\[\#0c4a6e\], #zoneToastContainer .bg-\[\#0c4a6e\], #townSocialBar .bg-\[\#0c4a6e\] { background-color: rgba(33,49,48,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#0d131d\]\/40, .xian-hud .bg-\[\#0d131d\]\/40, #zoneToastContainer .bg-\[\#0d131d\]\/40, #townSocialBar .bg-\[\#0d131d\]\/40 { background-color: rgba(22,34,34,0.40) !important; }
+  [id$="Overlay"] .bg-\[\#0d131d\]\/85, .xian-hud .bg-\[\#0d131d\]\/85, #zoneToastContainer .bg-\[\#0d131d\]\/85, #townSocialBar .bg-\[\#0d131d\]\/85 { background-color: rgba(22,34,34,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0d1521\]\/95, .xian-hud .bg-\[\#0d1521\]\/95, #zoneToastContainer .bg-\[\#0d1521\]\/95, #townSocialBar .bg-\[\#0d1521\]\/95 { background-color: rgba(22,35,35,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0d2217\], .xian-hud .bg-\[\#0d2217\], #zoneToastContainer .bg-\[\#0d2217\], #townSocialBar .bg-\[\#0d2217\] { background-color: rgba(24,44,38,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0d2827\], .xian-hud .bg-\[\#0d2827\], #zoneToastContainer .bg-\[\#0d2827\], #townSocialBar .bg-\[\#0d2827\] { background-color: rgba(25,46,39,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0e1520\], .xian-hud .bg-\[\#0e1520\], #zoneToastContainer .bg-\[\#0e1520\], #townSocialBar .bg-\[\#0e1520\] { background-color: rgba(22,35,35,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0e1520\]\/82, .xian-hud .bg-\[\#0e1520\]\/82, #zoneToastContainer .bg-\[\#0e1520\]\/82, #townSocialBar .bg-\[\#0e1520\]\/82 { background-color: rgba(22,35,35,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0e1520\]\/90, .xian-hud .bg-\[\#0e1520\]\/90, #zoneToastContainer .bg-\[\#0e1520\]\/90, #townSocialBar .bg-\[\#0e1520\]\/90 { background-color: rgba(22,35,35,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0e2117\], .xian-hud .bg-\[\#0e2117\], #zoneToastContainer .bg-\[\#0e2117\], #townSocialBar .bg-\[\#0e2117\] { background-color: rgba(24,44,38,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0e2117\]\/95, .xian-hud .bg-\[\#0e2117\]\/95, #zoneToastContainer .bg-\[\#0e2117\]\/95, #townSocialBar .bg-\[\#0e2117\]\/95 { background-color: rgba(24,44,38,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0e2124\], .xian-hud .bg-\[\#0e2124\], #zoneToastContainer .bg-\[\#0e2124\], #townSocialBar .bg-\[\#0e2124\] { background-color: rgba(23,35,35,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0f1622\], .xian-hud .bg-\[\#0f1622\], #zoneToastContainer .bg-\[\#0f1622\], #townSocialBar .bg-\[\#0f1622\] { background-color: rgba(23,35,35,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0f172a\], .xian-hud .bg-\[\#0f172a\], #zoneToastContainer .bg-\[\#0f172a\], #townSocialBar .bg-\[\#0f172a\] { background-color: rgba(24,37,37,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0f1d16\], .xian-hud .bg-\[\#0f1d16\], #zoneToastContainer .bg-\[\#0f1d16\], #townSocialBar .bg-\[\#0f1d16\] { background-color: rgba(24,44,37,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0f2419\], .xian-hud .bg-\[\#0f2419\], #zoneToastContainer .bg-\[\#0f2419\], #townSocialBar .bg-\[\#0f2419\] { background-color: rgba(25,45,39,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0f2b1e\], .xian-hud .bg-\[\#0f2b1e\], #zoneToastContainer .bg-\[\#0f2b1e\], #townSocialBar .bg-\[\#0f2b1e\] { background-color: rgba(26,47,40,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0f3330\], .xian-hud .bg-\[\#0f3330\], #zoneToastContainer .bg-\[\#0f3330\], #townSocialBar .bg-\[\#0f3330\] { background-color: rgba(27,49,41,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#0f766e\], .xian-hud .bg-\[\#0f766e\], #zoneToastContainer .bg-\[\#0f766e\], #townSocialBar .bg-\[\#0f766e\] { background-color: rgba(34,98,93,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#101826\], .xian-hud .bg-\[\#101826\], #zoneToastContainer .bg-\[\#101826\], #townSocialBar .bg-\[\#101826\] { background-color: rgba(23,36,36,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#101827\], .xian-hud .bg-\[\#101827\], #zoneToastContainer .bg-\[\#101827\], #townSocialBar .bg-\[\#101827\] { background-color: rgba(24,36,36,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#10b981\], .xian-hud .bg-\[\#10b981\], #zoneToastContainer .bg-\[\#10b981\], #townSocialBar .bg-\[\#10b981\] { background-color: rgba(54,139,111,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#111722\], .xian-hud .bg-\[\#111722\], #zoneToastContainer .bg-\[\#111722\], #townSocialBar .bg-\[\#111722\] { background-color: rgba(23,36,36,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#111827\], .xian-hud .bg-\[\#111827\], #zoneToastContainer .bg-\[\#111827\], #townSocialBar .bg-\[\#111827\] { background-color: rgba(24,36,37,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#120d1d\], .xian-hud .bg-\[\#120d1d\], #zoneToastContainer .bg-\[\#120d1d\], #townSocialBar .bg-\[\#120d1d\] { background-color: rgba(36,30,44,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#120d1d\]\/80, .xian-hud .bg-\[\#120d1d\]\/80, #zoneToastContainer .bg-\[\#120d1d\]\/80, #townSocialBar .bg-\[\#120d1d\]\/80 { background-color: rgba(36,30,44,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#121722\]\/75, .xian-hud .bg-\[\#121722\]\/75, #zoneToastContainer .bg-\[\#121722\]\/75, #townSocialBar .bg-\[\#121722\]\/75 { background-color: rgba(23,36,36,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#121822\], .xian-hud .bg-\[\#121822\], #zoneToastContainer .bg-\[\#121822\], #townSocialBar .bg-\[\#121822\] { background-color: rgba(23,36,36,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#121822\]\/90, .xian-hud .bg-\[\#121822\]\/90, #zoneToastContainer .bg-\[\#121822\]\/90, #townSocialBar .bg-\[\#121822\]\/90 { background-color: rgba(23,36,36,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#121a26\], .xian-hud .bg-\[\#121a26\], #zoneToastContainer .bg-\[\#121a26\], #townSocialBar .bg-\[\#121a26\] { background-color: rgba(24,36,37,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#141a24\]\/70, .xian-hud .bg-\[\#141a24\]\/70, #zoneToastContainer .bg-\[\#141a24\]\/70, #townSocialBar .bg-\[\#141a24\]\/70 { background-color: rgba(24,36,37,0.70) !important; }
+  [id$="Overlay"] .bg-\[\#141c28\], .xian-hud .bg-\[\#141c28\], #zoneToastContainer .bg-\[\#141c28\], #townSocialBar .bg-\[\#141c28\] { background-color: rgba(24,37,37,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#141c28\]\/85, .xian-hud .bg-\[\#141c28\]\/85, #zoneToastContainer .bg-\[\#141c28\]\/85, #townSocialBar .bg-\[\#141c28\]\/85 { background-color: rgba(24,37,37,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#142030\]\/95, .xian-hud .bg-\[\#142030\]\/95, #zoneToastContainer .bg-\[\#142030\]\/95, #townSocialBar .bg-\[\#142030\]\/95 { background-color: rgba(26,39,39,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#14332a\], .xian-hud .bg-\[\#14332a\], #zoneToastContainer .bg-\[\#14332a\], #townSocialBar .bg-\[\#14332a\] { background-color: rgba(28,50,42,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#14532d\], .xian-hud .bg-\[\#14532d\], #zoneToastContainer .bg-\[\#14532d\], #townSocialBar .bg-\[\#14532d\] { background-color: rgba(33,57,48,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#16a34a\], .xian-hud .bg-\[\#16a34a\], #zoneToastContainer .bg-\[\#16a34a\], #townSocialBar .bg-\[\#16a34a\] { background-color: rgba(48,136,80,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#181226\], .xian-hud .bg-\[\#181226\], #zoneToastContainer .bg-\[\#181226\], #townSocialBar .bg-\[\#181226\] { background-color: rgba(38,32,47,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#1a0e16\], .xian-hud .bg-\[\#1a0e16\], #zoneToastContainer .bg-\[\#1a0e16\], #townSocialBar .bg-\[\#1a0e16\] { background-color: rgba(45,26,32,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#1a160c\], .xian-hud .bg-\[\#1a160c\], #zoneToastContainer .bg-\[\#1a160c\], #townSocialBar .bg-\[\#1a160c\] { background-color: rgba(42,35,21,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#1a2433\], .xian-hud .bg-\[\#1a2433\], #zoneToastContainer .bg-\[\#1a2433\], #townSocialBar .bg-\[\#1a2433\] { background-color: rgba(27,41,40,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#1a2c24\], .xian-hud .bg-\[\#1a2c24\], #zoneToastContainer .bg-\[\#1a2c24\], #townSocialBar .bg-\[\#1a2c24\] { background-color: rgba(28,50,42,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#1b160c\], .xian-hud .bg-\[\#1b160c\], #zoneToastContainer .bg-\[\#1b160c\], #townSocialBar .bg-\[\#1b160c\] { background-color: rgba(42,35,21,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#1b1910\], .xian-hud .bg-\[\#1b1910\], #zoneToastContainer .bg-\[\#1b1910\], #townSocialBar .bg-\[\#1b1910\] { background-color: rgba(43,36,22,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#1b2432\], .xian-hud .bg-\[\#1b2432\], #zoneToastContainer .bg-\[\#1b2432\], #townSocialBar .bg-\[\#1b2432\] { background-color: rgba(27,41,40,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#1c1430\], .xian-hud .bg-\[\#1c1430\], #zoneToastContainer .bg-\[\#1c1430\], #townSocialBar .bg-\[\#1c1430\] { background-color: rgba(41,34,50,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#1c2333\], .xian-hud .bg-\[\#1c2333\], #zoneToastContainer .bg-\[\#1c2333\], #townSocialBar .bg-\[\#1c2333\] { background-color: rgba(27,41,41,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#1c2636\], .xian-hud .bg-\[\#1c2636\], #zoneToastContainer .bg-\[\#1c2636\], #townSocialBar .bg-\[\#1c2636\] { background-color: rgba(28,42,41,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#1e1529\], .xian-hud .bg-\[\#1e1529\], #zoneToastContainer .bg-\[\#1e1529\], #townSocialBar .bg-\[\#1e1529\] { background-color: rgba(40,33,49,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#1e180c\], .xian-hud .bg-\[\#1e180c\], #zoneToastContainer .bg-\[\#1e180c\], #townSocialBar .bg-\[\#1e180c\] { background-color: rgba(42,35,22,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#1e1a0e\], .xian-hud .bg-\[\#1e1a0e\], #zoneToastContainer .bg-\[\#1e1a0e\], #townSocialBar .bg-\[\#1e1a0e\] { background-color: rgba(43,36,22,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#1e293b\], .xian-hud .bg-\[\#1e293b\], #zoneToastContainer .bg-\[\#1e293b\], #townSocialBar .bg-\[\#1e293b\] { background-color: rgba(29,43,42,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#1f180b\], .xian-hud .bg-\[\#1f180b\], #zoneToastContainer .bg-\[\#1f180b\], #townSocialBar .bg-\[\#1f180b\] { background-color: rgba(42,35,22,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#1f1a10\], .xian-hud .bg-\[\#1f1a10\], #zoneToastContainer .bg-\[\#1f1a10\], #townSocialBar .bg-\[\#1f1a10\] { background-color: rgba(43,36,22,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#1f2f40\], .xian-hud .bg-\[\#1f2f40\], #zoneToastContainer .bg-\[\#1f2f40\], #townSocialBar .bg-\[\#1f2f40\] { background-color: rgba(29,44,44,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#21190b\], .xian-hud .bg-\[\#21190b\], #zoneToastContainer .bg-\[\#21190b\], #townSocialBar .bg-\[\#21190b\] { background-color: rgba(43,36,22,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#23103a\]\/95, .xian-hud .bg-\[\#23103a\]\/95, #zoneToastContainer .bg-\[\#23103a\]\/95, #townSocialBar .bg-\[\#23103a\]\/95 { background-color: rgba(42,34,51,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#233247\], .xian-hud .bg-\[\#233247\], #zoneToastContainer .bg-\[\#233247\], #townSocialBar .bg-\[\#233247\] { background-color: rgba(31,46,46,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#241b0a\], .xian-hud .bg-\[\#241b0a\], #zoneToastContainer .bg-\[\#241b0a\], #townSocialBar .bg-\[\#241b0a\] { background-color: rgba(43,36,22,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#261409\], .xian-hud .bg-\[\#261409\], #zoneToastContainer .bg-\[\#261409\], #townSocialBar .bg-\[\#261409\] { background-color: rgba(43,36,22,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#261438\], .xian-hud .bg-\[\#261438\], #zoneToastContainer .bg-\[\#261438\], #townSocialBar .bg-\[\#261438\] { background-color: rgba(42,35,52,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#292110\], .xian-hud .bg-\[\#292110\], #zoneToastContainer .bg-\[\#292110\], #townSocialBar .bg-\[\#292110\] { background-color: rgba(46,38,23,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#2a1238\]\/75, .xian-hud .bg-\[\#2a1238\]\/75, #zoneToastContainer .bg-\[\#2a1238\]\/75, #townSocialBar .bg-\[\#2a1238\]\/75 { background-color: rgba(42,34,51,0.75) !important; }
+  [id$="Overlay"] .bg-\[\#2a1548\], .xian-hud .bg-\[\#2a1548\], #zoneToastContainer .bg-\[\#2a1548\], #townSocialBar .bg-\[\#2a1548\] { background-color: rgba(46,37,56,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#2a1c0b\], .xian-hud .bg-\[\#2a1c0b\], #zoneToastContainer .bg-\[\#2a1c0b\], #townSocialBar .bg-\[\#2a1c0b\] { background-color: rgba(45,37,23,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#2b0a12\]\/90, .xian-hud .bg-\[\#2b0a12\]\/90, #zoneToastContainer .bg-\[\#2b0a12\]\/90, #townSocialBar .bg-\[\#2b0a12\]\/90 { background-color: rgba(48,28,34,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#2b1024\], .xian-hud .bg-\[\#2b1024\], #zoneToastContainer .bg-\[\#2b1024\], #townSocialBar .bg-\[\#2b1024\] { background-color: rgba(49,28,35,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#2b1024\]\/90, .xian-hud .bg-\[\#2b1024\]\/90, #zoneToastContainer .bg-\[\#2b1024\]\/90, #townSocialBar .bg-\[\#2b1024\]\/90 { background-color: rgba(49,28,35,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#2b1d07\]\/90, .xian-hud .bg-\[\#2b1d07\]\/90, #zoneToastContainer .bg-\[\#2b1d07\]\/90, #townSocialBar .bg-\[\#2b1d07\]\/90 { background-color: rgba(44,37,22,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#2c193f\], .xian-hud .bg-\[\#2c193f\], #zoneToastContainer .bg-\[\#2c193f\], #townSocialBar .bg-\[\#2c193f\] { background-color: rgba(45,36,55,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#2c2108\], .xian-hud .bg-\[\#2c2108\], #zoneToastContainer .bg-\[\#2c2108\], #townSocialBar .bg-\[\#2c2108\] { background-color: rgba(45,37,23,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#2c210a\], .xian-hud .bg-\[\#2c210a\], #zoneToastContainer .bg-\[\#2c210a\], #townSocialBar .bg-\[\#2c210a\] { background-color: rgba(45,37,23,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#2c210a\]\/90, .xian-hud .bg-\[\#2c210a\]\/90, #zoneToastContainer .bg-\[\#2c210a\]\/90, #townSocialBar .bg-\[\#2c210a\]\/90 { background-color: rgba(45,37,23,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#2e1065\], .xian-hud .bg-\[\#2e1065\], #zoneToastContainer .bg-\[\#2e1065\], #townSocialBar .bg-\[\#2e1065\] { background-color: rgba(50,41,61,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#2f1215\], .xian-hud .bg-\[\#2f1215\], #zoneToastContainer .bg-\[\#2f1215\], #townSocialBar .bg-\[\#2f1215\] { background-color: rgba(50,29,36,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#312238\], .xian-hud .bg-\[\#312238\], #zoneToastContainer .bg-\[\#312238\], #townSocialBar .bg-\[\#312238\] { background-color: rgba(45,37,55,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#334155\], .xian-hud .bg-\[\#334155\], #zoneToastContainer .bg-\[\#334155\], #townSocialBar .bg-\[\#334155\] { background-color: rgba(51,74,85,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#361144\]\/80, .xian-hud .bg-\[\#361144\]\/80, #zoneToastContainer .bg-\[\#361144\]\/80, #townSocialBar .bg-\[\#361144\]\/80 { background-color: rgba(44,36,54,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#3b2f0b\], .xian-hud .bg-\[\#3b2f0b\], #zoneToastContainer .bg-\[\#3b2f0b\], #townSocialBar .bg-\[\#3b2f0b\] { background-color: rgba(48,40,24,0.72) !important; }
+  [id$="Overlay"] .bg-\[\#3f0d22\]\/95, .xian-hud .bg-\[\#3f0d22\]\/95, #zoneToastContainer .bg-\[\#3f0d22\]\/95, #townSocialBar .bg-\[\#3f0d22\]\/95 { background-color: rgba(52,30,38,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#422006\], .xian-hud .bg-\[\#422006\], #zoneToastContainer .bg-\[\#422006\], #townSocialBar .bg-\[\#422006\] { background-color: rgba(49,40,25,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#431407\], .xian-hud .bg-\[\#431407\], #zoneToastContainer .bg-\[\#431407\], #townSocialBar .bg-\[\#431407\] { background-color: rgba(52,30,37,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#475569\], .xian-hud .bg-\[\#475569\], #zoneToastContainer .bg-\[\#475569\], #townSocialBar .bg-\[\#475569\] { background-color: rgba(71,94,105,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#4c0519\], .xian-hud .bg-\[\#4c0519\], #zoneToastContainer .bg-\[\#4c0519\], #townSocialBar .bg-\[\#4c0519\] { background-color: rgba(53,31,38,0.78) !important; }
+  [id$="Overlay"] .bg-\[\#6b21a8\], .xian-hud .bg-\[\#6b21a8\], #zoneToastContainer .bg-\[\#6b21a8\], #townSocialBar .bg-\[\#6b21a8\] { background-color: rgba(101,62,131,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#78350f\], .xian-hud .bg-\[\#78350f\], #zoneToastContainer .bg-\[\#78350f\], #townSocialBar .bg-\[\#78350f\] { background-color: rgba(99,58,35,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#7c2d12\], .xian-hud .bg-\[\#7c2d12\], #zoneToastContainer .bg-\[\#7c2d12\], #townSocialBar .bg-\[\#7c2d12\] { background-color: rgba(105,54,36,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#7e22ce\], .xian-hud .bg-\[\#7e22ce\], #zoneToastContainer .bg-\[\#7e22ce\], #townSocialBar .bg-\[\#7e22ce\] { background-color: rgba(101,62,131,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#7e22ce\]\/95, .xian-hud .bg-\[\#7e22ce\]\/95, #zoneToastContainer .bg-\[\#7e22ce\]\/95, #townSocialBar .bg-\[\#7e22ce\]\/95 { background-color: rgba(101,62,131,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#831843\], .xian-hud .bg-\[\#831843\], #zoneToastContainer .bg-\[\#831843\], #townSocialBar .bg-\[\#831843\] { background-color: rgba(108,46,65,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#854d0e\], .xian-hud .bg-\[\#854d0e\], #zoneToastContainer .bg-\[\#854d0e\], #townSocialBar .bg-\[\#854d0e\] { background-color: rgba(108,75,38,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#881337\], .xian-hud .bg-\[\#881337\], #zoneToastContainer .bg-\[\#881337\], #townSocialBar .bg-\[\#881337\] { background-color: rgba(108,46,65,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#991b1b\]\/92, .xian-hud .bg-\[\#991b1b\]\/92, #zoneToastContainer .bg-\[\#991b1b\]\/92, #townSocialBar .bg-\[\#991b1b\]\/92 { background-color: rgba(133,46,46,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#9a3412\], .xian-hud .bg-\[\#9a3412\], #zoneToastContainer .bg-\[\#9a3412\], #townSocialBar .bg-\[\#9a3412\] { background-color: rgba(127,65,44,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#9a6816\], .xian-hud .bg-\[\#9a6816\], #zoneToastContainer .bg-\[\#9a6816\], #townSocialBar .bg-\[\#9a6816\] { background-color: rgba(130,98,45,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#b45309\], .xian-hud .bg-\[\#b45309\], #zoneToastContainer .bg-\[\#b45309\], #townSocialBar .bg-\[\#b45309\] { background-color: rgba(139,88,49,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#be123c\], .xian-hud .bg-\[\#be123c\], #zoneToastContainer .bg-\[\#be123c\], #townSocialBar .bg-\[\#be123c\] { background-color: rgba(135,58,81,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#ca8a04\], .xian-hud .bg-\[\#ca8a04\], #zoneToastContainer .bg-\[\#ca8a04\], #townSocialBar .bg-\[\#ca8a04\] { background-color: rgba(139,111,54,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#dc2626\], .xian-hud .bg-\[\#dc2626\], #zoneToastContainer .bg-\[\#dc2626\], #townSocialBar .bg-\[\#dc2626\] { background-color: rgba(139,54,54,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#ec4899\], .xian-hud .bg-\[\#ec4899\], #zoneToastContainer .bg-\[\#ec4899\], #townSocialBar .bg-\[\#ec4899\] { background-color: rgba(135,58,81,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#ef4444\], .xian-hud .bg-\[\#ef4444\], #zoneToastContainer .bg-\[\#ef4444\], #townSocialBar .bg-\[\#ef4444\] { background-color: rgba(139,54,54,0.90) !important; }
+  [id$="Overlay"] .bg-\[\#f59e0b\], .xian-hud .bg-\[\#f59e0b\], #zoneToastContainer .bg-\[\#f59e0b\], #townSocialBar .bg-\[\#f59e0b\] { background-color: rgba(139,107,54,0.90) !important; }
+  [id$="Overlay"] .border-\[\#0284c7\], .xian-hud .border-\[\#0284c7\], #zoneToastContainer .border-\[\#0284c7\], #townSocialBar .border-\[\#0284c7\] { border-color: rgba(62,112,138,0.86) !important; }
+  [id$="Overlay"] .border-\[\#0284c7\]\/60, .xian-hud .border-\[\#0284c7\]\/60, #zoneToastContainer .border-\[\#0284c7\]\/60, #townSocialBar .border-\[\#0284c7\]\/60 { border-color: rgba(62,112,138,0.60) !important; }
+  [id$="Overlay"] .border-\[\#0d9488\], .xian-hud .border-\[\#0d9488\], #zoneToastContainer .border-\[\#0d9488\], #townSocialBar .border-\[\#0d9488\] { border-color: rgba(60,133,127,0.86) !important; }
+  [id$="Overlay"] .border-\[\#0f766e\], .xian-hud .border-\[\#0f766e\], #zoneToastContainer .border-\[\#0f766e\], #townSocialBar .border-\[\#0f766e\] { border-color: rgba(60,133,128,0.86) !important; }
+  [id$="Overlay"] .border-\[\#10b981\], .xian-hud .border-\[\#10b981\], #zoneToastContainer .border-\[\#10b981\], #townSocialBar .border-\[\#10b981\] { border-color: rgba(62,138,113,0.86) !important; }
+  [id$="Overlay"] .border-\[\#14b8a6\], .xian-hud .border-\[\#14b8a6\], #zoneToastContainer .border-\[\#14b8a6\], #townSocialBar .border-\[\#14b8a6\] { border-color: rgba(63,140,132,0.86) !important; }
+  [id$="Overlay"] .border-\[\#14b8a6\]\/50, .xian-hud .border-\[\#14b8a6\]\/50, #zoneToastContainer .border-\[\#14b8a6\]\/50, #townSocialBar .border-\[\#14b8a6\]\/50 { border-color: rgba(63,140,132,0.50) !important; }
+  [id$="Overlay"] .border-\[\#14b8a6\]\/60, .xian-hud .border-\[\#14b8a6\]\/60, #zoneToastContainer .border-\[\#14b8a6\]\/60, #townSocialBar .border-\[\#14b8a6\]\/60 { border-color: rgba(63,140,132,0.60) !important; }
+  [id$="Overlay"] .border-\[\#166534\], .xian-hud .border-\[\#166534\], #zoneToastContainer .border-\[\#166534\], #townSocialBar .border-\[\#166534\] { border-color: rgba(46,126,77,0.86) !important; }
+  [id$="Overlay"] .border-\[\#166534\]\/60, .xian-hud .border-\[\#166534\]\/60, #zoneToastContainer .border-\[\#166534\]\/60, #townSocialBar .border-\[\#166534\]\/60 { border-color: rgba(46,126,77,0.60) !important; }
+  [id$="Overlay"] .border-\[\#16a34a\], .xian-hud .border-\[\#16a34a\], #zoneToastContainer .border-\[\#16a34a\], #townSocialBar .border-\[\#16a34a\] { border-color: rgba(49,135,81,0.86) !important; }
+  [id$="Overlay"] .border-\[\#16a34a\]\/70, .xian-hud .border-\[\#16a34a\]\/70, #zoneToastContainer .border-\[\#16a34a\]\/70, #townSocialBar .border-\[\#16a34a\]\/70 { border-color: rgba(49,135,81,0.70) !important; }
+  [id$="Overlay"] .border-\[\#1e3a5f\], .xian-hud .border-\[\#1e3a5f\], #zoneToastContainer .border-\[\#1e3a5f\], #townSocialBar .border-\[\#1e3a5f\] { border-color: rgba(164,144,104,0.34) !important; }
+  [id$="Overlay"] .border-\[\#22c55e\], .xian-hud .border-\[\#22c55e\], #zoneToastContainer .border-\[\#22c55e\], #townSocialBar .border-\[\#22c55e\] { border-color: rgba(62,168,101,0.86) !important; }
+  [id$="Overlay"] .border-\[\#22c55e\]\/70, .xian-hud .border-\[\#22c55e\]\/70, #zoneToastContainer .border-\[\#22c55e\]\/70, #townSocialBar .border-\[\#22c55e\]\/70 { border-color: rgba(62,168,101,0.70) !important; }
+  [id$="Overlay"] .border-\[\#2dd4bf\]\/60, .xian-hud .border-\[\#2dd4bf\]\/60, #zoneToastContainer .border-\[\#2dd4bf\]\/60, #townSocialBar .border-\[\#2dd4bf\]\/60 { border-color: rgba(80,176,164,0.60) !important; }
+  [id$="Overlay"] .border-\[\#2dd4bf\]\/70, .xian-hud .border-\[\#2dd4bf\]\/70, #zoneToastContainer .border-\[\#2dd4bf\]\/70, #townSocialBar .border-\[\#2dd4bf\]\/70 { border-color: rgba(80,176,164,0.70) !important; }
+  [id$="Overlay"] .border-\[\#334155\], .xian-hud .border-\[\#334155\], #zoneToastContainer .border-\[\#334155\], #townSocialBar .border-\[\#334155\] { border-color: rgba(164,144,104,0.34) !important; }
+  [id$="Overlay"] .border-\[\#334155\]\/60, .xian-hud .border-\[\#334155\]\/60, #zoneToastContainer .border-\[\#334155\]\/60, #townSocialBar .border-\[\#334155\]\/60 { border-color: rgba(164,144,104,0.34) !important; }
+  [id$="Overlay"] .border-\[\#334155\]\/70, .xian-hud .border-\[\#334155\]\/70, #zoneToastContainer .border-\[\#334155\]\/70, #townSocialBar .border-\[\#334155\]\/70 { border-color: rgba(164,144,104,0.34) !important; }
+  [id$="Overlay"] .border-\[\#334155\]\/80, .xian-hud .border-\[\#334155\]\/80, #zoneToastContainer .border-\[\#334155\]\/80, #townSocialBar .border-\[\#334155\]\/80 { border-color: rgba(164,144,104,0.34) !important; }
+  [id$="Overlay"] .border-\[\#334155\]\/90, .xian-hud .border-\[\#334155\]\/90, #zoneToastContainer .border-\[\#334155\]\/90, #townSocialBar .border-\[\#334155\]\/90 { border-color: rgba(164,144,104,0.34) !important; }
+  [id$="Overlay"] .border-\[\#38bdf8\], .xian-hud .border-\[\#38bdf8\], #zoneToastContainer .border-\[\#38bdf8\], #townSocialBar .border-\[\#38bdf8\] { border-color: rgba(86,150,179,0.86) !important; }
+  [id$="Overlay"] .border-\[\#38bdf8\]\/60, .xian-hud .border-\[\#38bdf8\]\/60, #zoneToastContainer .border-\[\#38bdf8\]\/60, #townSocialBar .border-\[\#38bdf8\]\/60 { border-color: rgba(86,150,179,0.60) !important; }
+  [id$="Overlay"] .border-\[\#3b4759\], .xian-hud .border-\[\#3b4759\], #zoneToastContainer .border-\[\#3b4759\], #townSocialBar .border-\[\#3b4759\] { border-color: rgba(164,144,104,0.34) !important; }
+  [id$="Overlay"] .border-\[\#3b4d66\], .xian-hud .border-\[\#3b4d66\], #zoneToastContainer .border-\[\#3b4d66\], #townSocialBar .border-\[\#3b4d66\] { border-color: rgba(164,144,104,0.34) !important; }
+  [id$="Overlay"] .border-\[\#422006\], .xian-hud .border-\[\#422006\], #zoneToastContainer .border-\[\#422006\], #townSocialBar .border-\[\#422006\] { border-color: rgba(150,97,53,0.86) !important; }
+  [id$="Overlay"] .border-\[\#475569\], .xian-hud .border-\[\#475569\], #zoneToastContainer .border-\[\#475569\], #townSocialBar .border-\[\#475569\] { border-color: rgba(176,154,110,0.44) !important; }
+  [id$="Overlay"] .border-\[\#4ade80\], .xian-hud .border-\[\#4ade80\], #zoneToastContainer .border-\[\#4ade80\], #townSocialBar .border-\[\#4ade80\] { border-color: rgba(91,194,128,0.86) !important; }
+  [id$="Overlay"] .border-\[\#5c4e33\], .xian-hud .border-\[\#5c4e33\], #zoneToastContainer .border-\[\#5c4e33\], #townSocialBar .border-\[\#5c4e33\] { border-color: rgba(131,112,72,0.86) !important; }
+  [id$="Overlay"] .border-\[\#5eead4\], .xian-hud .border-\[\#5eead4\], #zoneToastContainer .border-\[\#5eead4\], #townSocialBar .border-\[\#5eead4\] { border-color: rgba(86,179,164,0.86) !important; }
+  [id$="Overlay"] .border-\[\#5eead4\]\/50, .xian-hud .border-\[\#5eead4\]\/50, #zoneToastContainer .border-\[\#5eead4\]\/50, #townSocialBar .border-\[\#5eead4\]\/50 { border-color: rgba(86,179,164,0.50) !important; }
+  [id$="Overlay"] .border-\[\#5eead4\]\/70, .xian-hud .border-\[\#5eead4\]\/70, #zoneToastContainer .border-\[\#5eead4\]\/70, #townSocialBar .border-\[\#5eead4\]\/70 { border-color: rgba(86,179,164,0.70) !important; }
+  [id$="Overlay"] .border-\[\#64748b\], .xian-hud .border-\[\#64748b\], #zoneToastContainer .border-\[\#64748b\], #townSocialBar .border-\[\#64748b\] { border-color: rgba(176,154,110,0.44) !important; }
+  [id$="Overlay"] .border-\[\#6b21a8\], .xian-hud .border-\[\#6b21a8\], #zoneToastContainer .border-\[\#6b21a8\], #townSocialBar .border-\[\#6b21a8\] { border-color: rgba(108,67,136,0.86) !important; }
+  [id$="Overlay"] .border-\[\#6b21a8\]\/70, .xian-hud .border-\[\#6b21a8\]\/70, #zoneToastContainer .border-\[\#6b21a8\]\/70, #townSocialBar .border-\[\#6b21a8\]\/70 { border-color: rgba(108,67,136,0.70) !important; }
+  [id$="Overlay"] .border-\[\#6b5835\], .xian-hud .border-\[\#6b5835\], #zoneToastContainer .border-\[\#6b5835\], #townSocialBar .border-\[\#6b5835\] { border-color: rgba(136,114,67,0.86) !important; }
+  [id$="Overlay"] .border-\[\#7e22ce\], .xian-hud .border-\[\#7e22ce\], #zoneToastContainer .border-\[\#7e22ce\], #townSocialBar .border-\[\#7e22ce\] { border-color: rgba(128,79,160,0.86) !important; }
+  [id$="Overlay"] .border-\[\#854d0e\], .xian-hud .border-\[\#854d0e\], #zoneToastContainer .border-\[\#854d0e\], #townSocialBar .border-\[\#854d0e\] { border-color: rgba(150,97,53,0.86) !important; }
+  [id$="Overlay"] .border-\[\#8a703e\], .xian-hud .border-\[\#8a703e\], #zoneToastContainer .border-\[\#8a703e\], #townSocialBar .border-\[\#8a703e\] { border-color: rgba(140,116,63,0.86) !important; }
+  [id$="Overlay"] .border-\[\#991b1b\], .xian-hud .border-\[\#991b1b\], #zoneToastContainer .border-\[\#991b1b\], #townSocialBar .border-\[\#991b1b\] { border-color: rgba(146,63,57,0.86) !important; }
+  [id$="Overlay"] .border-\[\#9d174d\]\/60, .xian-hud .border-\[\#9d174d\]\/60, #zoneToastContainer .border-\[\#9d174d\]\/60, #townSocialBar .border-\[\#9d174d\]\/60 { border-color: rgba(140,63,78,0.60) !important; }
+  [id$="Overlay"] .border-\[\#9f8145\], .xian-hud .border-\[\#9f8145\], #zoneToastContainer .border-\[\#9f8145\], #townSocialBar .border-\[\#9f8145\] { border-color: rgba(159,130,68,0.86) !important; }
+  [id$="Overlay"] .border-\[\#a855f7\], .xian-hud .border-\[\#a855f7\], #zoneToastContainer .border-\[\#a855f7\], #townSocialBar .border-\[\#a855f7\] { border-color: rgba(150,104,180,0.86) !important; }
+  [id$="Overlay"] .border-\[\#b5924c\], .xian-hud .border-\[\#b5924c\], #zoneToastContainer .border-\[\#b5924c\], #townSocialBar .border-\[\#b5924c\] { border-color: rgba(180,147,76,0.86) !important; }
+  [id$="Overlay"] .border-\[\#c084fc\], .xian-hud .border-\[\#c084fc\], #zoneToastContainer .border-\[\#c084fc\], #townSocialBar .border-\[\#c084fc\] { border-color: rgba(150,104,180,0.86) !important; }
+  [id$="Overlay"] .border-\[\#c084fc\]\/60, .xian-hud .border-\[\#c084fc\]\/60, #zoneToastContainer .border-\[\#c084fc\]\/60, #townSocialBar .border-\[\#c084fc\]\/60 { border-color: rgba(150,104,180,0.60) !important; }
+  [id$="Overlay"] .border-\[\#c084fc\]\/70, .xian-hud .border-\[\#c084fc\]\/70, #zoneToastContainer .border-\[\#c084fc\]\/70, #townSocialBar .border-\[\#c084fc\]\/70 { border-color: rgba(150,104,180,0.70) !important; }
+  [id$="Overlay"] .border-\[\#ca8a04\], .xian-hud .border-\[\#ca8a04\], #zoneToastContainer .border-\[\#ca8a04\], #townSocialBar .border-\[\#ca8a04\] { border-color: rgba(152,121,53,0.86) !important; }
+  [id$="Overlay"] .border-\[\#cbd5e1\], .xian-hud .border-\[\#cbd5e1\], #zoneToastContainer .border-\[\#cbd5e1\], #townSocialBar .border-\[\#cbd5e1\] { border-color: rgba(196,174,128,0.56) !important; }
+  [id$="Overlay"] .border-\[\#e11d48\]\/60, .xian-hud .border-\[\#e11d48\]\/60, #zoneToastContainer .border-\[\#e11d48\]\/60, #townSocialBar .border-\[\#e11d48\]\/60 { border-color: rgba(175,78,98,0.60) !important; }
+  [id$="Overlay"] .border-\[\#e11d48\]\/70, .xian-hud .border-\[\#e11d48\]\/70, #zoneToastContainer .border-\[\#e11d48\]\/70, #townSocialBar .border-\[\#e11d48\]\/70 { border-color: rgba(175,78,98,0.70) !important; }
+  [id$="Overlay"] .border-\[\#e879f9\], .xian-hud .border-\[\#e879f9\], #zoneToastContainer .border-\[\#e879f9\], #townSocialBar .border-\[\#e879f9\] { border-color: rgba(150,104,180,0.86) !important; }
+  [id$="Overlay"] .border-\[\#ea580c\], .xian-hud .border-\[\#ea580c\], #zoneToastContainer .border-\[\#ea580c\], #townSocialBar .border-\[\#ea580c\] { border-color: rgba(182,117,63,0.86) !important; }
+  [id$="Overlay"] .border-\[\#ea580c\]\/60, .xian-hud .border-\[\#ea580c\]\/60, #zoneToastContainer .border-\[\#ea580c\]\/60, #townSocialBar .border-\[\#ea580c\]\/60 { border-color: rgba(182,117,63,0.60) !important; }
+  [id$="Overlay"] .border-\[\#eab308\], .xian-hud .border-\[\#eab308\], #zoneToastContainer .border-\[\#eab308\], #townSocialBar .border-\[\#eab308\] { border-color: rgba(179,142,62,0.86) !important; }
+  [id$="Overlay"] .border-\[\#eab308\]\/35, .xian-hud .border-\[\#eab308\]\/35, #zoneToastContainer .border-\[\#eab308\]\/35, #townSocialBar .border-\[\#eab308\]\/35 { border-color: rgba(179,142,62,0.35) !important; }
+  [id$="Overlay"] .border-\[\#eab308\]\/50, .xian-hud .border-\[\#eab308\]\/50, #zoneToastContainer .border-\[\#eab308\]\/50, #townSocialBar .border-\[\#eab308\]\/50 { border-color: rgba(179,142,62,0.50) !important; }
+  [id$="Overlay"] .border-\[\#eab308\]\/70, .xian-hud .border-\[\#eab308\]\/70, #zoneToastContainer .border-\[\#eab308\]\/70, #townSocialBar .border-\[\#eab308\]\/70 { border-color: rgba(179,142,62,0.70) !important; }
+  [id$="Overlay"] .border-\[\#eab308\]\/75, .xian-hud .border-\[\#eab308\]\/75, #zoneToastContainer .border-\[\#eab308\]\/75, #townSocialBar .border-\[\#eab308\]\/75 { border-color: rgba(179,142,62,0.75) !important; }
+  [id$="Overlay"] .border-\[\#eab308\]\/80, .xian-hud .border-\[\#eab308\]\/80, #zoneToastContainer .border-\[\#eab308\]\/80, #townSocialBar .border-\[\#eab308\]\/80 { border-color: rgba(179,142,62,0.80) !important; }
+  [id$="Overlay"] .border-\[\#ec4899\], .xian-hud .border-\[\#ec4899\], #zoneToastContainer .border-\[\#ec4899\], #townSocialBar .border-\[\#ec4899\] { border-color: rgba(185,100,117,0.86) !important; }
+  [id$="Overlay"] .border-\[\#ef4444\], .xian-hud .border-\[\#ef4444\], #zoneToastContainer .border-\[\#ef4444\], #townSocialBar .border-\[\#ef4444\] { border-color: rgba(189,92,86,0.86) !important; }
+  [id$="Overlay"] .border-\[\#ef4444\]\/70, .xian-hud .border-\[\#ef4444\]\/70, #zoneToastContainer .border-\[\#ef4444\]\/70, #townSocialBar .border-\[\#ef4444\]\/70 { border-color: rgba(189,92,86,0.70) !important; }
+  [id$="Overlay"] .border-\[\#ef4444\]\/80, .xian-hud .border-\[\#ef4444\]\/80, #zoneToastContainer .border-\[\#ef4444\]\/80, #townSocialBar .border-\[\#ef4444\]\/80 { border-color: rgba(189,92,86,0.80) !important; }
+  [id$="Overlay"] .border-\[\#f43f5e\], .xian-hud .border-\[\#f43f5e\], #zoneToastContainer .border-\[\#f43f5e\], #townSocialBar .border-\[\#f43f5e\] { border-color: rgba(185,100,117,0.86) !important; }
+  [id$="Overlay"] .border-\[\#f472b6\], .xian-hud .border-\[\#f472b6\], #zoneToastContainer .border-\[\#f472b6\], #townSocialBar .border-\[\#f472b6\] { border-color: rgba(185,100,117,0.86) !important; }
+  [id$="Overlay"] .border-\[\#f472b6\]\/80, .xian-hud .border-\[\#f472b6\]\/80, #zoneToastContainer .border-\[\#f472b6\]\/80, #townSocialBar .border-\[\#f472b6\]\/80 { border-color: rgba(185,100,117,0.80) !important; }
+  [id$="Overlay"] .border-\[\#f59e0b\], .xian-hud .border-\[\#f59e0b\], #zoneToastContainer .border-\[\#f59e0b\], #townSocialBar .border-\[\#f59e0b\] { border-color: rgba(188,121,67,0.86) !important; }
+  [id$="Overlay"] .border-\[\#f59e0b\]\/80, .xian-hud .border-\[\#f59e0b\]\/80, #zoneToastContainer .border-\[\#f59e0b\]\/80, #townSocialBar .border-\[\#f59e0b\]\/80 { border-color: rgba(188,121,67,0.80) !important; }
+  [id$="Overlay"] .border-\[\#f97316\], .xian-hud .border-\[\#f97316\], #zoneToastContainer .border-\[\#f97316\], #townSocialBar .border-\[\#f97316\] { border-color: rgba(192,129,78,0.86) !important; }
+  [id$="Overlay"] .border-\[\#f97316\]\/60, .xian-hud .border-\[\#f97316\]\/60, #zoneToastContainer .border-\[\#f97316\]\/60, #townSocialBar .border-\[\#f97316\]\/60 { border-color: rgba(192,129,78,0.60) !important; }
+  [id$="Overlay"] .border-\[\#f97316\]\/70, .xian-hud .border-\[\#f97316\]\/70, #zoneToastContainer .border-\[\#f97316\]\/70, #townSocialBar .border-\[\#f97316\]\/70 { border-color: rgba(192,129,78,0.70) !important; }
+  [id$="Overlay"] .border-\[\#facc15\], .xian-hud .border-\[\#facc15\], #zoneToastContainer .border-\[\#facc15\], #townSocialBar .border-\[\#facc15\] { border-color: rgba(192,156,78,0.86) !important; }
+  [id$="Overlay"] .border-\[\#fb923c\], .xian-hud .border-\[\#fb923c\], #zoneToastContainer .border-\[\#fb923c\], #townSocialBar .border-\[\#fb923c\] { border-color: rgba(194,132,81,0.86) !important; }
+  [id$="Overlay"] .border-\[\#fca5a5\], .xian-hud .border-\[\#fca5a5\], #zoneToastContainer .border-\[\#fca5a5\], #townSocialBar .border-\[\#fca5a5\] { border-color: rgba(189,92,86,0.86) !important; }
+  [id$="Overlay"] .border-\[\#fde047\], .xian-hud .border-\[\#fde047\], #zoneToastContainer .border-\[\#fde047\], #townSocialBar .border-\[\#fde047\] { border-color: rgba(196,162,88,0.86) !important; }
+  [id$="Overlay"] .border-\[\#fde047\]\/60, .xian-hud .border-\[\#fde047\]\/60, #zoneToastContainer .border-\[\#fde047\]\/60, #townSocialBar .border-\[\#fde047\]\/60 { border-color: rgba(196,162,88,0.60) !important; }
+  [id$="Overlay"] .border-\[\#fde047\]\/70, .xian-hud .border-\[\#fde047\]\/70, #zoneToastContainer .border-\[\#fde047\]\/70, #townSocialBar .border-\[\#fde047\]\/70 { border-color: rgba(196,162,88,0.70) !important; }
+  [id$="Overlay"] .border-\[\#fde047\]\/80, .xian-hud .border-\[\#fde047\]\/80, #zoneToastContainer .border-\[\#fde047\]\/80, #townSocialBar .border-\[\#fde047\]\/80 { border-color: rgba(196,162,88,0.80) !important; }
+  [id$="Overlay"] .from-\[\#070c14\]\/94 { --tw-gradient-from: rgba(19,31,31,0.72) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent) !important; }
+  [id$="Overlay"] .from-\[\#0a1019\]\/92 { --tw-gradient-from: rgba(21,32,33,0.72) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent) !important; }
+  [id$="Overlay"] .from-\[\#172334\] { --tw-gradient-from: rgba(27,40,40,0.78) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent) !important; }
+  [id$="Overlay"] .from-\[\#1b293b\] { --tw-gradient-from: rgba(28,42,42,0.78) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent) !important; }
+  [id$="Overlay"] .from-\[\#1e2d3d\] { --tw-gradient-from: rgba(29,43,43,0.78) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent) !important; }
+  [id$="Overlay"] .from-\[\#2e1065\] { --tw-gradient-from: rgba(50,41,61,0.78) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent) !important; }
+  [id$="Overlay"] .from-\[\#7f1d1d\] { --tw-gradient-from: rgba(115,40,40,0.90) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent) !important; }
+  [id$="Overlay"] .to-\[\#070b12\]\/96 { --tw-gradient-to: rgba(19,30,31,0.72) !important; }
+  [id$="Overlay"] .to-\[\#090d14\]\/95 { --tw-gradient-to: rgba(20,31,32,0.72) !important; }
+  [id$="Overlay"] .to-\[\#0f1622\] { --tw-gradient-to: rgba(23,35,35,0.72) !important; }
+  [id$="Overlay"] .to-\[\#111822\] { --tw-gradient-to: rgba(23,36,36,0.72) !important; }
+  [id$="Overlay"] .to-\[\#1a102b\] { --tw-gradient-to: rgba(39,32,48,0.72) !important; }
+  [id$="Overlay"] .to-\[\#1e1a12\] { --tw-gradient-to: rgba(44,36,22,0.72) !important; }
+  [id$="Overlay"] .to-\[\#450a0a\] { --tw-gradient-to: rgba(53,31,38,0.78) !important; }
+  [id$="Overlay"] .via-\[\#0d1624\]\/92 { --tw-gradient-to: transparent !important; --tw-gradient-stops: var(--tw-gradient-from), rgba(23,35,35,0.72), var(--tw-gradient-to) !important; }
+  [id$="Overlay"] .via-\[\#111b28\]\/90 { --tw-gradient-to: transparent !important; --tw-gradient-stops: var(--tw-gradient-from), rgba(24,37,37,0.72), var(--tw-gradient-to) !important; }
+  [id$="Overlay"] .via-\[\#151e2c\] { --tw-gradient-to: transparent !important; --tw-gradient-stops: var(--tw-gradient-from), rgba(25,38,38,0.72), var(--tw-gradient-to) !important; }
 
 </style>
 </head>
@@ -3142,12 +3740,12 @@
     chaos:     { id:'chaos',     name:'混沌', icon:'🌈', color:'#f472b6', recSects:['rogue','sword','talisman'], stats:{} },
   };
   const SPIRIT_ROOT_GRADES = {
-    false:          { id:'false',          label:'偽靈根',     rarity:'凡品', color:'#4ade80', bg:'rgba(16,42,30,0.92)',  border:'#22c55e', expPct:0.00, finalDmgPct:0.02, dropPct:0.10, stonePct:0.12, extraReroll:1, elemScale:0.50 },
-    true:           { id:'true',           label:'真靈根',     rarity:'良品', color:'#38bdf8', bg:'rgba(12,35,56,0.92)',  border:'#0ea5e9', expPct:0.12, finalDmgPct:0.05, dropPct:0.00, stonePct:0.00, extraReroll:0, elemScale:0.75 },
-    variant:        { id:'variant',        label:'異靈根',     rarity:'稀有', color:'#c084fc', bg:'rgba(42,18,66,0.92)',  border:'#a855f7', expPct:0.20, finalDmgPct:0.08, dropPct:0.00, stonePct:0.00, extraReroll:0, elemScale:0.85 },
-    heaven:         { id:'heaven',         label:'天靈根',     rarity:'絕世', color:'#facc15', bg:'rgba(50,38,10,0.94)',  border:'#eab308', expPct:0.30, finalDmgPct:0.12, dropPct:0.00, stonePct:0.00, extraReroll:0, elemScale:1.00 },
-    heaven_variant: { id:'heaven_variant', label:'天品異靈根', rarity:'絕世', color:'#facc15', bg:'rgba(52,32,14,0.94)',  border:'#eab308', expPct:0.30, finalDmgPct:0.12, dropPct:0.00, stonePct:0.00, extraReroll:0, elemScale:1.00 },
-    chaos:          { id:'chaos',          label:'混沌五靈根', rarity:'傳說', color:'#f472b6', bg:'rgba(44,18,62,0.94)',  border:'#f472b6', expPct:0.00, finalDmgPct:0.02, dropPct:0.10, stonePct:0.12, extraReroll:1, elemScale:1.00 },
+    false:          { id:'false',          label:'偽靈根',     rarity:'凡品', color:'#7cc49b', bg:'rgba(20,44,34,0.76)',  border:'#4f8f6c', expPct:0.00, finalDmgPct:0.02, dropPct:0.10, stonePct:0.12, extraReroll:1, elemScale:0.50 },
+    true:           { id:'true',           label:'真靈根',     rarity:'良品', color:'#7eb8ce', bg:'rgba(20,40,48,0.76)',  border:'#4d869c', expPct:0.12, finalDmgPct:0.05, dropPct:0.00, stonePct:0.00, extraReroll:0, elemScale:0.75 },
+    variant:        { id:'variant',        label:'異靈根',     rarity:'稀有', color:'#b898d0', bg:'rgba(40,30,52,0.76)',  border:'#84669c', expPct:0.20, finalDmgPct:0.08, dropPct:0.00, stonePct:0.00, extraReroll:0, elemScale:0.85 },
+    heaven:         { id:'heaven',         label:'天靈根',     rarity:'絕世', color:'#e2c26e', bg:'rgba(56,44,22,0.78)',  border:'#bd9848', expPct:0.30, finalDmgPct:0.12, dropPct:0.00, stonePct:0.00, extraReroll:0, elemScale:1.00 },
+    heaven_variant: { id:'heaven_variant', label:'天品異靈根', rarity:'絕世', color:'#e2c26e', bg:'rgba(58,40,22,0.78)',  border:'#bd9848', expPct:0.30, finalDmgPct:0.12, dropPct:0.00, stonePct:0.00, extraReroll:0, elemScale:1.00 },
+    chaos:          { id:'chaos',          label:'混沌五靈根', rarity:'傳說', color:'#d48ea2', bg:'rgba(48,30,44,0.78)',  border:'#b86e82', expPct:0.00, finalDmgPct:0.02, dropPct:0.10, stonePct:0.12, extraReroll:1, elemScale:1.00 },
   };
   // 提純升階配方（只升品階、不改主屬性；機率提升，失敗保留原靈根不降階；不對外顯示裸機率）
   const SPIRIT_ROOT_PURIFY_COST = { stones: 1000000, marrowPills: 20, meteorIron: 20 };
@@ -5792,12 +6390,12 @@
   // 5. 6 CULTIVATION ATTRIBUTES (SPIRIT ROOTS) & ALCHEMY UPGRADES
   // =========================================================================
   const ATTR_DEFS = [
-    { id:'body',  code:'體魄', icon:'💪', color:'#dc2626', sects:'血焰刀門／傀儡近戰', perPt:'近戰／刀傷 +1%、最大氣血 +4', tenBonus:'每 10 點：全傷害 +3%、近戰／刀傷 +3%、暴傷 +4%、冷卻 -1.5%' },
-    { id:'agi',   code:'身法', icon:'⚡', color:'#0284c7', sects:'青元劍宗／天符門／鬼靈門', perPt:'禦風移速 +1（每 2 點冷卻 -1%）', tenBonus:'每 10 點：身法閃避 +3%、移速 +5' },
-    { id:'bone',  code:'根骨', icon:'🛡️', color:'#16a34a', sects:'血焰刀門／法寶閣', perPt:'最大氣血 +10、護體防禦 +1', tenBonus:'每 10 點：氣血 +2%、減傷 +1%、回血 +1/s' },
-    { id:'qi',    code:'靈力', icon:'🔮', color:'#7c3aed', sects:'天符門／法寶閣／鬼靈門', perPt:'法術／符毒 +1%', tenBonus:'每 10 點：法術 +3%、範圍 +4%、冷卻 -2%' },
-    { id:'sense', code:'神識', icon:'👁️', color:'#d97706', sects:'青元劍宗／靈獸山', perPt:'飛劍／靈蟲 +1%', tenBonus:'每 10 點：飛劍／靈蟲 +3%、暴擊 +3%、對妖王 +3%、冷卻 -2%' },
-    { id:'luck',  code:'氣運', icon:'🍀', color:'#db2777', sects:'全門派暴擊打寶', perPt:'暴傷 +0.5%、掉寶 +1%、靈石 +1%', tenBonus:'每 10 點：暴擊 +3%、暴傷 +2%、掉寶 +3%' },
+    { id:'body',  code:'體魄', icon:'💪', color:'#8f342d', sects:'血焰刀門／傀儡近戰', perPt:'近戰／刀傷 +1%、最大氣血 +4', tenBonus:'每 10 點：全傷害 +3%、近戰／刀傷 +3%、暴傷 +4%、冷卻 -1.5%' },
+    { id:'agi',   code:'身法', icon:'⚡', color:'#2e667a', sects:'青元劍宗／天符門／鬼靈門', perPt:'禦風移速 +1（每 2 點冷卻 -1%）', tenBonus:'每 10 點：身法閃避 +3%、移速 +5' },
+    { id:'bone',  code:'根骨', icon:'🛡️', color:'#2f684e', sects:'血焰刀門／法寶閣', perPt:'最大氣血 +10、護體防禦 +1', tenBonus:'每 10 點：氣血 +2%、減傷 +1%、回血 +1/s' },
+    { id:'qi',    code:'靈力', icon:'🔮', color:'#5c457a', sects:'天符門／法寶閣／鬼靈門', perPt:'法術／符毒 +1%', tenBonus:'每 10 點：法術 +3%、範圍 +4%、冷卻 -2%' },
+    { id:'sense', code:'神識', icon:'👁️', color:'#946b26', sects:'青元劍宗／靈獸山', perPt:'飛劍／靈蟲 +1%', tenBonus:'每 10 點：飛劍／靈蟲 +3%、暴擊 +3%、對妖王 +3%、冷卻 -2%' },
+    { id:'luck',  code:'氣運', icon:'🍀', color:'#87435c', sects:'全門派暴擊打寶', perPt:'暴傷 +0.5%、掉寶 +1%、靈石 +1%', tenBonus:'每 10 點：暴擊 +3%、暴傷 +2%、掉寶 +3%' },
   ];
   const MAX_ATTR_PTS = 70;
   const HUASHEN_MAX_ATTR_PTS = 100;
@@ -6640,15 +7238,15 @@
   const PET_SYNTH_COST = 4;            // 同階任意 4 隻靈寵 -> 合成高 1 階靈寵（不限同種）
   const PET_TIERS = [
     null,
-    { tier:1, name:'凡獸級', short:'凡獸', badge:'🔵', color:'#60a5fa', border:'#3b82f6', bg:'linear-gradient(160deg,#182842 0%,#101929 100%)', weight:0.956, dupShards:5,     craftCost:25,   synthOnly:false, lootRad:330, scale:0.95 },
-    { tier:2, name:'靈獸級', short:'靈獸', badge:'🟣', color:'#c084fc', border:'#a855f7', bg:'linear-gradient(160deg,#2a1842 0%,#171026 100%)', weight:0.028, dupShards:15,    craftCost:75,   synthOnly:false, lootRad:390, scale:1.06 },
-    { tier:3, name:'妖王級', short:'妖王', badge:'🟠', color:'#fb923c', border:'#f97316', bg:'linear-gradient(160deg,#3d2010 0%,#21120a 100%)', weight:0.012, dupShards:45,    craftCost:200,  synthOnly:false, lootRad:455, scale:1.18 },
-    { tier:4, name:'真靈級', short:'真靈', badge:'👑', color:'#facc15', border:'#eab308', bg:'linear-gradient(160deg,#47230d 0%,#260e0e 100%)', weight:0.004, dupShards:120,   craftCost:500,  synthOnly:false, lootRad:520, scale:1.30 },
-    { tier:5, name:'聖獸級', short:'聖獸', badge:'🔴', color:'#fb7185', border:'#e11d48', bg:'linear-gradient(160deg,#4c0d1f 0%,#260812 100%)', weight:0,    dupShards:360,   craftCost:null, synthOnly:true,  lootRad:575, scale:1.36 },
-    { tier:6, name:'仙獸級', short:'仙獸', badge:'💠', color:'#2dd4bf', border:'#14b8a6', bg:'linear-gradient(160deg,#0b3b38 0%,#071f1e 100%)', weight:0,    dupShards:1080,  craftCost:null, synthOnly:true,  lootRad:630, scale:1.42 },
-    { tier:7, name:'神獸級', short:'神獸', badge:'🔮', color:'#e879f9', border:'#d946ef', bg:'linear-gradient(160deg,#441054 0%,#1f0829 100%)', weight:0,    dupShards:3200,  craftCost:null, synthOnly:true,  lootRad:690, scale:1.48 },
-    { tier:8, name:'太古級', short:'太古', badge:'🌟', color:'#fef08a', border:'#f59e0b', bg:'linear-gradient(160deg,#523608 0%,#241506 100%)', weight:0,    dupShards:9600,  craftCost:null, synthOnly:true,  lootRad:755, scale:1.54 },
-    { tier:9, name:'鴻蒙級', short:'鴻蒙', badge:'🌈', color:'#67e8f9', border:'#f472b6', bg:'linear-gradient(135deg,#3b0764 0%,#164e63 50%,#4c0519 100%)', weight:0, dupShards:28000, craftCost:null, synthOnly:true, lootRad:830, scale:1.62 },
+    { tier:1, name:'凡獸級', short:'凡獸', badge:'🔵', color:'#88b4cc', border:'#55829c', bg:'linear-gradient(160deg,rgba(24,42,50,0.82) 0%,rgba(15,24,28,0.86) 100%)', weight:0.956, dupShards:5,     craftCost:25,   synthOnly:false, lootRad:330, scale:0.95 },
+    { tier:2, name:'靈獸級', short:'靈獸', badge:'🟣', color:'#b898d0', border:'#85689e', bg:'linear-gradient(160deg,rgba(40,30,52,0.82) 0%,rgba(22,18,28,0.86) 100%)', weight:0.028, dupShards:15,    craftCost:75,   synthOnly:false, lootRad:390, scale:1.06 },
+    { tier:3, name:'妖王級', short:'妖王', badge:'🟠', color:'#dba06e', border:'#b07240', bg:'linear-gradient(160deg,rgba(54,36,24,0.82) 0%,rgba(28,20,14,0.86) 100%)', weight:0.012, dupShards:45,    craftCost:200,  synthOnly:false, lootRad:455, scale:1.18 },
+    { tier:4, name:'真靈級', short:'真靈', badge:'👑', color:'#e2c472', border:'#ba9444', bg:'linear-gradient(160deg,rgba(60,46,24,0.84) 0%,rgba(30,22,14,0.88) 100%)', weight:0.004, dupShards:120,   craftCost:500,  synthOnly:false, lootRad:520, scale:1.30 },
+    { tier:5, name:'聖獸級', short:'聖獸', badge:'🔴', color:'#de8b94', border:'#ad4e58', bg:'linear-gradient(160deg,rgba(60,24,30,0.84) 0%,rgba(30,16,18,0.88) 100%)', weight:0,    dupShards:360,   craftCost:null, synthOnly:true,  lootRad:575, scale:1.36 },
+    { tier:6, name:'仙獸級', short:'仙獸', badge:'💠', color:'#7cc4b6', border:'#4e9688', bg:'linear-gradient(160deg,rgba(20,52,48,0.84) 0%,rgba(12,28,26,0.88) 100%)', weight:0,    dupShards:1080,  craftCost:null, synthOnly:true,  lootRad:630, scale:1.42 },
+    { tier:7, name:'神獸級', short:'神獸', badge:'🔮', color:'#cf92d6', border:'#9e63a6', bg:'linear-gradient(160deg,rgba(54,28,60,0.84) 0%,rgba(26,16,30,0.88) 100%)', weight:0,    dupShards:3200,  craftCost:null, synthOnly:true,  lootRad:690, scale:1.48 },
+    { tier:8, name:'太古級', short:'太古', badge:'🌟', color:'#f2dfa0', border:'#cfa144', bg:'linear-gradient(160deg,rgba(68,50,22,0.86) 0%,rgba(32,24,14,0.90) 100%)', weight:0,    dupShards:9600,  craftCost:null, synthOnly:true,  lootRad:755, scale:1.54 },
+    { tier:9, name:'鴻蒙級', short:'鴻蒙', badge:'🌈', color:'#a6dce0', border:'#c47c8e', bg:'linear-gradient(135deg,rgba(52,32,68,0.86) 0%,rgba(26,56,64,0.86) 50%,rgba(62,28,38,0.86) 100%)', weight:0, dupShards:28000, craftCost:null, synthOnly:true, lootRad:830, scale:1.62 },
   ];
   const MAX_PET_TIER = PET_TIERS.length - 1;
   const PET_FAMILIES = [
@@ -7019,7 +7617,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.43';
+  const CLIENT_BUILD = '1.0.44';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -9770,6 +10368,15 @@
     moonwhite: { h: 212, sMin: 0.04, sMax: 0.16, sMul: 0.22, lMul: 1.14, ivory: false },
     inkblack:  { h: 218, sMin: 0.05, sMax: 0.22, sMul: 0.30, lMul: 0.56, ivory: true  },
   };
+  function getInkThumbHtml(key, w, h, fallback, opts) {
+    const rec = _inkImgs[key];
+    const u = rec && rec.im && rec.im.src;
+    if (!u) return fallback || '';
+    const locked = opts && opts.locked ? ' locked' : '';
+    const boxed = opts && opts.boxed;
+    const img = `<img src="${u}" alt="" class="ink-ui-thumb${locked}" style="width:${w}px;height:${h}px">`;
+    return boxed ? `<span class="ink-ui-thumb-box" style="width:${w+4}px;height:${h+4}px">${img}</span>` : img;
+  }
   function getInkHeadX(sp) {
     if (!sp) return 0.5;
     if (typeof sp._hx === 'number') return sp._hx;
@@ -26225,13 +26832,19 @@
     const m = MOUNT_MAP[selectedMountId] || MOUNTS[0];
     c2.clearRect(0, 0, w, h);
     const bg = c2.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, '#0f1b2d'); bg.addColorStop(0.65, '#16283a'); bg.addColorStop(1, '#1e352f');
+    bg.addColorStop(0, '#e6dfd0'); bg.addColorStop(0.62, '#d5ccb8'); bg.addColorStop(1, '#c0c5b4');
     c2.fillStyle = bg; c2.fillRect(0, 0, w, h);
-    const ag = c2.createRadialGradient(w * 0.5, h * 0.62, 6, w * 0.5, h * 0.62, 68);
-    ag.addColorStop(0, (m.rarityColor || '#facc15') + '38'); ag.addColorStop(1, 'rgba(0,0,0,0)');
+    // Faint pale sun/moon & layered misty ink-wash mountains
+    c2.fillStyle = 'rgba(252,247,232,0.55)'; c2.beginPath(); c2.arc(w * 0.78, h * 0.28, 15, 0, Math.PI * 2); c2.fill();
+    c2.fillStyle = 'rgba(104,126,118,0.22)';
+    c2.beginPath(); c2.moveTo(0, h*0.72); c2.quadraticCurveTo(w*0.24, h*0.42, w*0.48, h*0.60); c2.quadraticCurveTo(w*0.74, h*0.36, w, h*0.62); c2.lineTo(w, h); c2.lineTo(0, h); c2.closePath(); c2.fill();
+    c2.fillStyle = 'rgba(66,86,82,0.18)';
+    c2.beginPath(); c2.moveTo(0, h*0.82); c2.quadraticCurveTo(w*0.35, h*0.58, w*0.68, h*0.74); c2.quadraticCurveTo(w*0.88, h*0.62, w, h*0.76); c2.lineTo(w, h); c2.lineTo(0, h); c2.closePath(); c2.fill();
+    const ag = c2.createRadialGradient(w * 0.5, h * 0.68, 4, w * 0.5, h * 0.68, 62);
+    ag.addColorStop(0, 'rgba(202,164,88,0.22)'); ag.addColorStop(1, 'rgba(0,0,0,0)');
     c2.fillStyle = ag; c2.fillRect(0, 0, w, h);
-    c2.fillStyle = 'rgba(15,23,42,0.55)'; c2.strokeStyle = 'rgba(253,224,71,0.28)'; c2.lineWidth = 1.2;
-    c2.beginPath(); c2.ellipse(w * 0.5, h * 0.80, 68, 14, 0, 0, Math.PI * 2); c2.fill(); c2.stroke();
+    c2.fillStyle = 'rgba(34,46,44,0.18)'; c2.strokeStyle = 'rgba(138,112,62,0.34)'; c2.lineWidth = 1.0;
+    c2.beginPath(); c2.ellipse(w * 0.5, h * 0.82, 64, 11, 0, 0, Math.PI * 2); c2.fill(); c2.stroke();
     const ch = (scene === 'combat' && state && state.player) ? state.player : ((saveData && saveData.char) || { realmTier: 2, sectId: 'sword' });
     drawCultivator(c2, w * 0.5, h * 0.64, ch, 1, t * 5.6, t, { scale: 1.48, mountId: m.id });
   }
@@ -26300,10 +26913,10 @@
         const tm = MOUNT_TRACK_META[m.track] || MOUNT_TRACK_META.realm;
         const card = document.createElement('div');
         card.className = `mount-card-item ${isSel ? 'ring-2 ring-[#fde047]' : ''}`;
-        card.style.borderColor = isEq ? '#fde047' : (isOwned ? (m.rarityColor || '#10b981') : '#334155');
+        card.style.borderColor = isEq ? '#d4b060' : (isOwned ? '#68a28e' : 'rgba(164,144,102,0.30)');
         card.style.background = isEq
-          ? 'linear-gradient(135deg, rgba(71,52,12,0.85), rgba(20,28,42,0.94))'
-          : (isOwned ? 'rgba(15,28,36,0.92)' : 'rgba(15,20,30,0.70)');
+          ? 'linear-gradient(135deg, rgba(74,56,24,0.78), rgba(20,30,29,0.84))'
+          : (isOwned ? 'rgba(20,34,34,0.78)' : 'rgba(14,22,23,0.58)');
         if (mob) {
           const stTag = isEq
             ? `<span style="font-size:9px;line-height:1.2;padding:1px 5px;border-radius:4px;background:#fde047;color:#1c1304;font-weight:900;">騎中</span>`
@@ -26312,7 +26925,7 @@
               : `<span style="font-size:9px;line-height:1;color:#64748b;">🔒</span>`);
           card.innerHTML = `
             <div class="flex items-center justify-between gap-0.5">
-              <span style="font-size:13px;line-height:1;">${m.icon}</span>
+              <span style="line-height:1;">${getInkThumbHtml('mount_' + m.id, 26, 20, m.icon, { locked: !isOwned })}</span>
               ${stTag}
             </div>
             <div class="font-black truncate" style="font-size:10.5px;line-height:1.25;color:${isOwned ? (m.rarityColor || '#fef08a') : '#94a3b8'}">${m.name}</div>
@@ -26320,8 +26933,8 @@
         } else {
           card.innerHTML = `
             <div class="flex items-center justify-between gap-1">
-              <div class="font-black text-xs sm:text-[13px] truncate" style="color:${isOwned ? (m.rarityColor || '#fef08a') : '#94a3b8'}">${m.icon} ${m.name}</div>
-              <span class="px-1.5 py-0.5 rounded text-[9.5px] font-black shrink-0" style="color:${isEq ? '#1c1304' : (isOwned ? '#6ee7b7' : '#94a3b8')};background:${isEq ? '#fde047' : (isOwned ? '#064e3b' : '#1e293b')}">${isEq ? '乘騎中' : (isOwned ? '已擁有' : '未解鎖')}</span>
+              <div class="font-black text-xs sm:text-[13px] truncate flex items-center gap-1" style="color:${isOwned ? (m.rarityColor || '#f2e0a8') : '#9ca6a0'}">${getInkThumbHtml('mount_' + m.id, 28, 22, m.icon, { locked: !isOwned })}<span class="truncate">${m.name}</span></div>
+              <span class="px-1.5 py-0.5 rounded text-[9.5px] font-black shrink-0" style="color:${isEq ? '#1c1304' : (isOwned ? '#6ee7b7' : '#94a3b8')};background:${isEq ? '#cfa854' : (isOwned ? '#1f4f42' : '#1b2829')}">${isEq ? '乘騎中' : (isOwned ? '已擁有' : '未解鎖')}</span>
             </div>
             <div class="text-[10px] font-bold ${isOwned ? 'text-[#5eead4]' : 'text-[#64748b]'} truncate">${formatMountStats(m, true)}</div>
             <div class="flex items-center justify-between gap-1 text-[9.5px]">
@@ -26395,13 +27008,13 @@
     const resDefs = [
       {
         id: 'treasure', icon: '🏺', title: '法寶共鳴', short: '法寶',
-        cnt: cdx.trCnt, max: cdx.trMax, color: '#c084fc', barBg: 'linear-gradient(90deg,#9333ea,#d8b4fe)',
+        cnt: cdx.trCnt, max: cdx.trMax, color: '#c084fc', barBg: 'linear-gradient(90deg,#5f447a,#a88cc4)',
         bonusTxt: `⚔️ 全傷害 +${Math.round(cdx.trAtkPct * 100)}%`,
         subTxt: '每收錄 1 件 +1% 全神通傷害',
       },
       {
         id: 'pet', icon: '🐾', title: '靈寵共鳴', short: '靈寵',
-        cnt: cdx.petCnt, max: cdx.petMax, color: '#34d399', barBg: 'linear-gradient(90deg,#059669,#6ee7b7)',
+        cnt: cdx.petCnt, max: cdx.petMax, color: '#34d399', barBg: 'linear-gradient(90deg,#2c6a56,#6eb89e)',
         bonusTxt: `❤️ 最大氣血 +${Math.round(cdx.petHpPct * 100)}%`,
         subTxt: '每種 +1% 氣血（合成不掉加成）',
       },
@@ -26462,9 +27075,9 @@
         const b = document.createElement('button');
         const act = codexStatusFilter === f;
         b.className = 'px-2 py-0.5 sm:px-2.5 sm:py-1 rounded border cursor-pointer font-black transition';
-        b.style.background = act ? '#4338ca' : '#141c28';
-        b.style.color = act ? '#fef3c7' : '#cbd5e1';
-        b.style.borderColor = act ? '#a5b4fc' : '#475569';
+        b.style.background = act ? 'linear-gradient(180deg, rgba(36,88,76,0.92), rgba(22,58,50,0.94))' : 'rgba(18,28,29,0.78)';
+        b.style.color = act ? '#f6eed8' : '#d2cab8';
+        b.style.borderColor = act ? '#cfa858' : 'rgba(164,144,102,0.34)';
         b.textContent = lbl;
         b.onclick = () => { codexStatusFilter = f; codexPage = 0; renderCodexModal(); };
         fBar.appendChild(b);
@@ -26509,12 +27122,12 @@
           if (codexActiveTab === 'treasure') {
             const sectTag = item.sect ? `${SECTS[item.sect].icon}${SECTS[item.sect].name.replace('黃楓・','')}` : '✨通用';
             const isAtt = (saveData.equippedTreasures || []).includes(item.id);
-            card.style.borderColor = ok ? '#c084fc' : '#334155';
-            card.style.background = ok ? 'rgba(46,16,101,0.52)' : 'rgba(15,20,30,0.68)';
+            card.style.borderColor = ok ? 'rgba(158,124,184,0.68)' : 'rgba(164,144,102,0.28)';
+            card.style.background = ok ? 'rgba(42,32,54,0.68)' : 'rgba(14,22,23,0.56)';
             card.innerHTML = `
               <div class="flex items-center justify-between gap-1">
                 <div class="font-black text-[11px] sm:text-xs truncate ${ok ? 'text-[#fef3c7]' : 'text-[#94a3b8]'}">${item.icon} ${item.name}</div>
-                <span class="px-1.5 py-0.5 rounded text-[9px] font-black shrink-0" style="background:${isAtt ? '#7e22ce' : (ok ? '#581c87' : '#1e293b')};color:${isAtt ? '#fef08a' : (ok ? '#e9d5ff' : '#64748b')}">${isAtt ? '溫養中' : (ok ? '✓ 已收錄' : '🔒')}</span>
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-black shrink-0" style="background:${isAtt ? '#6a4585' : (ok ? '#4a345e' : 'rgba(20,30,31,0.82)')};color:${isAtt ? '#fef08a' : (ok ? '#e9d5ff' : '#64748b')}">${isAtt ? '溫養中' : (ok ? '✓ 已收錄' : '🔒')}</span>
               </div>
               <div class="text-[9.5px] font-bold text-[#d8b4fe]">${sectTag}</div>
               <div class="text-[9.5px] sm:text-[10.5px] leading-snug ${ok ? 'text-[#e2e8f0]' : 'text-[#64748b]'}">${item.desc}</div>`;
@@ -26522,11 +27135,11 @@
             const td = PET_TIERS[item.tier] || PET_TIERS[1];
             const ownCnt = (saveData.pets && saveData.pets[item.id]) || 0;
             const isEq = saveData.equippedPet === item.id && ownCnt > 0;
-            card.style.borderColor = ok ? td.color : '#334155';
-            card.style.background = ok ? 'rgba(6,78,59,0.34)' : 'rgba(15,20,30,0.68)';
+            card.style.borderColor = ok ? td.border : 'rgba(164,144,102,0.28)';
+            card.style.background = ok ? 'rgba(22,46,38,0.66)' : 'rgba(14,22,23,0.56)';
             card.innerHTML = `
               <div class="flex items-center justify-between gap-1">
-                <div class="font-black text-[11px] sm:text-xs truncate" style="color:${ok ? td.color : '#94a3b8'}">${item.icon} ${item.name}</div>
+                <div class="font-black text-[11px] sm:text-xs truncate flex items-center gap-1" style="color:${ok ? td.color : '#9aa6a0'}">${getInkThumbHtml('pet_' + item.familyId, 20, 20, item.icon, { locked: !ok })}<span class="truncate">${item.name}</span></div>
                 <span class="px-1.5 py-0.5 rounded text-[9px] font-black shrink-0" style="background:${isEq ? '#10b981' : (ok ? '#064e3b' : '#1e293b')};color:${isEq ? '#042f2e' : (ok ? '#6ee7b7' : '#64748b')}">${isEq ? '出戰' : (ok ? (ownCnt > 0 ? `持有×${ownCnt}` : '✓ 已收錄') : '🔒')}</span>
               </div>
               <div class="flex items-center justify-between gap-1 text-[9.5px] font-bold">
@@ -26537,12 +27150,12 @@
           } else if (codexActiveTab === 'mount') {
             const isEq = saveData.equippedMount === item.id && ok;
             const tm = MOUNT_TRACK_META[item.track] || MOUNT_TRACK_META.realm;
-            card.style.borderColor = isEq ? '#fde047' : (ok ? (item.rarityColor || '#eab308') : '#334155');
-            card.style.background = ok ? 'rgba(56,42,10,0.42)' : 'rgba(15,20,30,0.68)';
+            card.style.borderColor = isEq ? '#d4b060' : (ok ? 'rgba(196,162,92,0.68)' : 'rgba(164,144,102,0.28)');
+            card.style.background = ok ? 'rgba(52,42,22,0.66)' : 'rgba(14,22,23,0.56)';
             card.innerHTML = `
               <div class="flex items-center justify-between gap-1">
-                <div class="font-black text-[11px] sm:text-xs truncate" style="color:${ok ? (item.rarityColor || '#fef08a') : '#94a3b8'}">${item.icon} ${item.name}</div>
-                <span class="px-1.5 py-0.5 rounded text-[9px] font-black shrink-0" style="background:${isEq ? '#fde047' : (ok ? '#064e3b' : '#1e293b')};color:${isEq ? '#1c1304' : (ok ? '#6ee7b7' : '#64748b')}">${isEq ? '乘騎中' : (ok ? '✓ 已收錄' : '🔒')}</span>
+                <div class="font-black text-[11px] sm:text-xs truncate flex items-center gap-1" style="color:${ok ? (item.rarityColor || '#f2e0a8') : '#9aa6a0'}">${getInkThumbHtml('mount_' + item.id, 26, 20, item.icon, { locked: !ok })}<span class="truncate">${item.name}</span></div>
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-black shrink-0" style="background:${isEq ? '#cfa854' : (ok ? '#1f4f42' : '#1b2829')};color:${isEq ? '#1c1304' : (ok ? '#8ecfb6' : '#808e88')}">${isEq ? '乘騎中' : (ok ? '✓ 已收錄' : '🔒')}</span>
               </div>
               <div class="text-[9.5px] sm:text-[10.5px] font-bold ${ok ? 'text-[#5eead4]' : 'text-[#64748b]'}">${formatMountStats(item, true)}</div>
               <div class="text-[9.5px] leading-snug truncate" style="color:${ok ? '#fde047' : tm.color}">${ok ? `⚡ ${item.dashName}` : `🔓 ${mob ? getMountShortCue(item, saveData) : item.unlockDesc}`}</div>`;
@@ -26550,8 +27163,8 @@
             const cnts = getCoreCounts(item.id);
             const sum = cnts[0] + cnts[1] + cnts[2];
             const slLbl = SLOT_SHORT_MAP[item.slot] || item.slot;
-            card.style.borderColor = ok ? (item.isBoss ? '#f59e0b' : '#38bdf8') : '#334155';
-            card.style.background = ok ? 'rgba(12,42,68,0.48)' : 'rgba(15,20,30,0.68)';
+            card.style.borderColor = ok ? (item.isBoss ? '#c29244' : '#5e96ab') : 'rgba(164,144,102,0.28)';
+            card.style.background = ok ? 'rgba(22,42,50,0.66)' : 'rgba(14,22,23,0.56)';
             card.innerHTML = `
               <div class="flex items-center justify-between gap-1">
                 <div class="font-black text-[11px] sm:text-xs truncate ${ok ? (item.isBoss ? 'text-[#fde047]' : 'text-[#e0f2fe]') : 'text-[#94a3b8]'}">${item.icon} ${item.name}</div>
@@ -26909,7 +27522,7 @@
             <span class="font-black px-1.5 py-0.5 rounded bg-black/40" style="color:${td.color}">✨ 出戰・${td.short}</span>
             <span class="text-[#6ee7b7] font-bold">撿物 ${td.lootRad}</span>
           </div>
-          <div class="font-black text-xs sm:text-sm text-[#fef3c7] truncate">${eqPet.icon} ${eqPet.name} <span class="text-[10px] font-bold text-[#94a3b8]">${eqPet.sectLabel}</span></div>
+          <div class="font-black text-xs sm:text-sm text-[#f4ead2] truncate flex items-center gap-1.5">${getInkThumbHtml('pet_' + eqPet.familyId, 30, 30, eqPet.icon, { boxed: true })}<span class="truncate">${eqPet.name}</span> <span class="text-[10px] font-bold text-[#9ca8a2] shrink-0">${eqPet.sectLabel}</span></div>
           <div class="text-[10.5px] sm:text-xs font-bold text-[#5eead4] truncate">${formatPetStats(eqPet)}</div>
         </div>
         <button id="btnUnequipPet" class="xian-btn xian-btn-crimson py-1 text-[11px] w-full">召回</button>`;
@@ -27046,8 +27659,8 @@
           const ops = Math.floor(tierTot / PET_SYNTH_COST);
           const card = document.createElement('div');
           card.className = `rounded-lg border-2 ${mob ? 'p-1.5' : 'p-2'} flex flex-col justify-between gap-1 ${canSynth ? '' : 'opacity-80'}`;
-          card.style.borderColor = canSynth ? ntd.border : '#475569';
-          card.style.background = canSynth ? ntd.bg : '#111722';
+          card.style.borderColor = canSynth ? ntd.border : 'rgba(164,144,102,0.32)';
+          card.style.background = canSynth ? ntd.bg : 'rgba(14,22,23,0.58)';
           const actHtml = canSynth
             ? (ops > 1
               ? `<div class="flex items-center gap-1 pt-0.5"><button data-petact="syn1" class="xian-btn xian-btn-gold flex-1 py-0.5 text-[9.5px]">🔥 4合1</button><button data-petact="synAll" class="xian-btn xian-btn-jade px-1.5 py-0.5 text-[9.5px] shrink-0">全合×${ops}</button></div>`
@@ -27110,8 +27723,8 @@
         const canCraft = !owned && !td.synthOnly && td.craftCost && shards >= td.craftCost;
         const card = document.createElement('div');
         card.className = `rounded-lg border-2 ${mob ? 'p-1.5' : 'p-2'} flex flex-col justify-between gap-1 ${owned ? '' : 'opacity-75'} ${isEq ? 'ring-2 ring-white' : ''}`;
-        card.style.borderColor = owned ? td.border : '#334155';
-        card.style.background = owned ? td.bg : '#111722';
+        card.style.borderColor = owned ? td.border : 'rgba(164,144,102,0.28)';
+        card.style.background = owned ? td.bg : 'rgba(14,22,23,0.58)';
         let actHtml = '';
         if (owned) {
           if (canSynthThis) {
@@ -27136,7 +27749,7 @@
               <span class="font-black" style="color:${td.color}">${td.badge}${td.short}${cnt > 1 ? ` <b class="text-[#fde047]">×${cnt}</b>` : ''}</span>
               <span class="text-[#94a3b8] truncate">${pt.sectLabel}</span>
             </div>
-            <div class="font-black text-xs text-[#fef3c7] truncate">${pt.icon} ${pt.name}</div>
+            <div class="font-black text-xs text-[#f4ead2] truncate flex items-center gap-1.5">${getInkThumbHtml('pet_' + pt.familyId, 24, 24, pt.icon, { locked: !owned, boxed: true })}<span class="truncate">${pt.name}</span></div>
             <div class="text-[10px] text-[#5eead4] truncate">${formatPetStats(pt, true)}</div>
           </div>
           ${actHtml}`;
