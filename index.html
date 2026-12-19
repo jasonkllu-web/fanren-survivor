@@ -3466,7 +3466,7 @@
   </div>
 </div>
 
-<script src="sprites.js?v=1.0.48"></script>
+<script src="sprites.js?v=1.0.50"></script>
 <script>
 (() => {
   'use strict';
@@ -7804,7 +7804,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.49';
+  const CLIENT_BUILD = '1.0.51';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -9677,7 +9677,7 @@
   // ===== Firebase Google Auth + Firestore Cloud Save Engine =====
   const FB_SDK_VER = '10.14.1';
   let fbApp = null, fbAuth = null, fbDb = null, fbUser = null;
-  let fbSdkReady = false, fbAuthResolved = false;
+  let fbSdkReady = false, fbAuthResolved = false, fbSignInSeq = 0, fbSignInInFlightUid = null;
   let fbSyncState = 'local'; // 'local' | 'synced' | 'syncing' | 'pending' | 'offline' | 'error'
   let fbSyncError = '', fbLastCloudAt = 0;
   let fbPushTimer = null, fbWriteInFlight = false, fbWriteQueued = false, fbDirty = false;
@@ -9800,7 +9800,7 @@
     const signBtn = document.getElementById('btnGoogleSignIn');
     const signTxt = document.getElementById('btnGoogleSignInText');
     if (gate) gate.classList.remove('hidden');
-    if (signBtn) signBtn.disabled = false;
+    if (signBtn) { signBtn.disabled = false; delete signBtn.dataset.retryCloud; }
     if (signTxt) signTxt.textContent = '使用 Google 帳號登入';
     const mandatory = isMandatoryGoogleMode();
     if (previewBtn) previewBtn.classList.toggle('hidden', mandatory);
@@ -9818,15 +9818,50 @@
     const gate = document.getElementById('authGateOverlay');
     if (gate) gate.classList.add('hidden');
   }
+  function fbWithTimeout(promise, ms, label = '雲端連線逾時') {
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      const tid = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        const err = new Error(label);
+        err.code = 'timeout';
+        reject(err);
+      }, ms);
+      Promise.resolve(promise).then(
+        (val) => { if (!settled) { settled = true; clearTimeout(tid); resolve(val); } },
+        (err) => { if (!settled) { settled = true; clearTimeout(tid); reject(err); } }
+      );
+    });
+  }
   function loadScriptOnce(src, timeoutMs = 10000) {
     return new Promise((resolve, reject) => {
-      if (document.querySelector(`script[src="${src}"]`)) return resolve();
+      const existing = document.querySelector(`script[src="${src}"]`);
+      if (existing) {
+        if (existing.dataset.loaded === '1') return resolve();
+        if (existing.dataset.loading === '1') {
+          let done = false;
+          const tid = setTimeout(() => { if (!done) { done = true; reject(new Error('載入逾時')); } }, timeoutMs);
+          existing.addEventListener('load', () => { if (!done) { done = true; clearTimeout(tid); resolve(); } }, { once: true });
+          existing.addEventListener('error', () => { if (!done) { done = true; clearTimeout(tid); reject(new Error('無法載入 Firebase SDK')); } }, { once: true });
+          return;
+        }
+        try { existing.remove(); } catch (_) {}
+      }
       const s = document.createElement('script');
+      s.dataset.loading = '1';
       let done = false;
-      const tid = setTimeout(() => { if (!done) { done = true; reject(new Error('載入逾時')); } }, timeoutMs);
+      const fail = (msg) => {
+        if (done) return;
+        done = true;
+        clearTimeout(tid);
+        try { s.remove(); } catch (_) {}
+        reject(new Error(msg));
+      };
+      const tid = setTimeout(() => fail('載入逾時'), timeoutMs);
       s.src = src; s.async = false;
-      s.onload = () => { if (!done) { done = true; clearTimeout(tid); resolve(); } };
-      s.onerror = () => { if (!done) { done = true; clearTimeout(tid); reject(new Error('無法載入 Firebase SDK')); } };
+      s.onload = () => { if (!done) { done = true; clearTimeout(tid); delete s.dataset.loading; s.dataset.loaded = '1'; resolve(); } };
+      s.onerror = () => fail('無法載入 Firebase SDK');
       document.head.appendChild(s);
     });
   }
@@ -9843,6 +9878,9 @@
     fbApp = (firebase.apps && firebase.apps.length) ? firebase.apps[0] : firebase.initializeApp(FIREBASE_CONFIG);
     fbAuth = firebase.auth(fbApp);
     fbDb = firebase.firestore(fbApp);
+    try {
+      if (fbDb && typeof fbDb.settings === 'function') fbDb.settings({ experimentalAutoDetectLongPolling: true });
+    } catch (_) {}
     fbSdkReady = true;
     return true;
   }
@@ -9869,9 +9907,9 @@
         charRoster.activeSlot = activeSlotIdx;
         slotJson = serializeSaveData(targetSd);
         if (!fbSlotsRuleDenied) {
-          if (pendingCloudDeletes[idx]) { try { await pendingCloudDeletes[idx]; } catch (_) {} }
+          if (pendingCloudDeletes[idx]) { try { await fbWithTimeout(pendingCloudDeletes[idx], 4000, '等待雲端刪除逾時'); } catch (_) {} }
           try {
-            await fbDb.collection('players').doc(fbUser.uid).collection('slots').doc(`slot_${idx}`).set({
+            await fbWithTimeout(fbDb.collection('players').doc(fbUser.uid).collection('slots').doc(`slot_${idx}`).set({
               slotIndex: idx,
               seasonId: getCharEffectiveSeason(charRoster.slots[idx]),
               resetEpoch: SAVE_EPOCH,
@@ -9879,7 +9917,7 @@
               saveJson: slotJson,
               lastSavedAt: Number(targetSd.lastSavedAt) || Date.now(),
               updatedAt: srvTs,
-            });
+            }), 10000, '雲端角色存檔寫入逾時');
             if (fbLastSlotDenied && fbLastSlotDenied.idx === idx) fbLastSlotDenied = null;
           } catch (subErr) {
             if (subErr && subErr.code === 'permission-denied') {
@@ -9929,7 +9967,7 @@
       // If Firestore subcollection rule isn't added yet, fall back to storing active slot JSON on root doc so no save is ever lost!
       if (fbSlotsRuleDenied && slotJson) payload.saveJson = slotJson;
       // Full overwrite (no merge) so stale pre-1.0 fields can never co-exist with 1.0+ saves!
-      await fbDb.collection('players').doc(fbUser.uid).set(payload);
+      await fbWithTimeout(fbDb.collection('players').doc(fbUser.uid).set(payload), 10000, '雲端帳號存檔寫入逾時');
       fbCloudDocConfirmed = true;
       // Public Leaderboard: per-character doc (`${uid}__slot_${0..5}`) so each created character ranks independently!
       const acctName = fbUser.displayName || 'Google 道友';
@@ -9963,10 +10001,10 @@
         for (let si = 0; si < MAX_CHAR_SLOTS; si++) if (charRoster.slots[si]) occSlots.push(si);
         let eternalLbDenied = false;
         for (const si of occSlots) {
-          if (pendingCloudDeletes[si]) { try { await pendingCloudDeletes[si]; } catch (_) {} }
+          if (pendingCloudDeletes[si]) { try { await fbWithTimeout(pendingCloudDeletes[si], 4000, '等待雲端刪除逾時'); } catch (_) {} }
           const lbDoc = buildLbDoc(charRoster.slots[si], si);
           try {
-            await fbDb.collection('leaderboard').doc(getLbDocId(fbUser.uid, si)).set(lbDoc);
+            await fbWithTimeout(fbDb.collection('leaderboard').doc(getLbDocId(fbUser.uid, si)).set(lbDoc), 6000, '仙榜同步逾時');
             wroteAnySlotLb = true;
           } catch (lbErr) {
             if (lbErr && lbErr.code === 'permission-denied' && !lockedByMaintenance) {
@@ -9977,13 +10015,13 @@
         if (!wroteAnySlotLb && eternalLbDenied) fbLbMultiRuleDenied = true;
         // Clean up legacy single-account leaderboard doc once per-slot write succeeds (or when all slots are gone)
         if (!fbLbMultiRuleDenied && (wroteAnySlotLb || occSlots.length === 0)) {
-          try { await fbDb.collection('leaderboard').doc(fbUser.uid).delete(); } catch (_) {}
+          try { await fbWithTimeout(fbDb.collection('leaderboard').doc(fbUser.uid).delete(), 5000, '清除舊仙榜逾時'); } catch (_) {}
         }
       }
       if (fbLbMultiRuleDenied) {
         try {
           if (getOccupiedSlotCount() > 0) {
-            await fbDb.collection('leaderboard').doc(fbUser.uid).set({
+            await fbWithTimeout(fbDb.collection('leaderboard').doc(fbUser.uid).set({
               uid: fbUser.uid,
               seasonId: ETERNAL_SEASON_ID,
               displayName: acctName,
@@ -10003,9 +10041,9 @@
               codexTotal: best.codexTotal,
               resetEpoch: SAVE_EPOCH,
               updatedAt: srvTs,
-            });
+            }), 6000, '仙榜同步逾時');
           } else {
-            await fbDb.collection('leaderboard').doc(fbUser.uid).delete();
+            await fbWithTimeout(fbDb.collection('leaderboard').doc(fbUser.uid).delete(), 5000, '清除舊仙榜逾時');
           }
         } catch (_) {}
       }
@@ -10034,7 +10072,8 @@
       fbWriteInFlight = false;
       if (fbWriteQueued) {
         fbWriteQueued = false;
-        setTimeout(() => { fbPushCloudSave(); }, 150);
+        const retryDelay = (fbSyncState === 'error' || fbSyncState === 'offline') ? 3000 : 150;
+        setTimeout(() => { fbPushCloudSave(); }, retryDelay);
       }
     }
   }
@@ -10116,27 +10155,39 @@
   }
   let fbLastPullHadDupTreasures = false;
   async function handleSignedInUser(user) {
+    if (!user || !user.uid) return;
+    if (fbSignInInFlightUid === user.uid) return;
+    fbSignInInFlightUid = user.uid;
+    const mySeq = ++fbSignInSeq;
     fbUser = user;
     rosterMutatedByUser = true;
     fbSlotsRuleDenied = false;
     fbLbMultiRuleDenied = false;
     fbLastSlotDenied = null;
+    const acctLabel = user.displayName || user.email || 'Google 帳號';
+    const signBtn = document.getElementById('btnGoogleSignIn');
+    const signTxt = document.getElementById('btnGoogleSignInText');
+    if (signBtn) { signBtn.disabled = true; delete signBtn.dataset.retryCloud; }
+    if (signTxt) signTxt.textContent = '正在連線 Google 雲端仙籍…';
     fbSyncState = 'syncing'; updateAccountSyncUI();
-    setAuthGateStatus(`☁️ 已登入 ${user.displayName || user.email || 'Google 帳號'}，正在讀取雲端仙籍...`, 'info');
+    setAuthGateStatus(`☁️ 已登入 ${acctLabel}，正在讀取雲端角色名單…`, 'info');
     try {
       fbLastPullHadDupTreasures = false;
       fbPullForceWiped = false;
       if (!serverConfigLoaded && fbDb) {
         try {
-          const cSnap = await fbDb.collection('config').doc('game').get();
+          const cSnap = await fbWithTimeout(fbDb.collection('config').doc('game').get(), 4500, '讀取伺服器設定逾時');
+          if (fbSignInSeq !== mySeq) return;
           applyRemoteServerConfig((cSnap && cSnap.exists) ? (cSnap.data() || {}) : { maintenance: false });
         } catch (_) {}
+        if (fbSignInSeq !== mySeq) return;
         if (saveLockedByRemoteEpoch || forceReloadShouldPurge) {
           closeAuthGate();
           return;
         }
       }
-      const rootSnap = await fbDb.collection('players').doc(user.uid).get();
+      const rootSnap = await fbWithTimeout(fbDb.collection('players').doc(user.uid).get(), 8000, '讀取雲端角色名單逾時');
+      if (fbSignInSeq !== mySeq) return;
       const rootData = (rootSnap && rootSnap.exists) ? rootSnap.data() : null;
       let needsPush = false, migratedLegacy = false;
       const rolledExtraSlots = [];
@@ -10166,8 +10217,10 @@
         // 2. Load cloud subcollection slots if available
         const cloudSlots = Array(MAX_CHAR_SLOTS).fill(null);
         if (cloudValid) {
+          setAuthGateStatus(`☁️ 已登入 ${acctLabel}，正在讀取雲端角色存檔…`, 'info');
           try {
-            const sSnap = await fbDb.collection('players').doc(user.uid).collection('slots').get();
+            const sSnap = await fbWithTimeout(fbDb.collection('players').doc(user.uid).collection('slots').get(), 8000, '讀取雲端角色存檔逾時');
+            if (fbSignInSeq !== mySeq) return;
             sSnap.forEach(d => {
               const sd = d.data();
               const idx = Number(sd && sd.slotIndex);
@@ -10184,6 +10237,7 @@
             });
           } catch (subErr) {
             if (subErr && subErr.code === 'permission-denied' && !lockedByMaintenance) fbSlotsRuleDenied = true;
+            else throw subErr;
           }
           // Legacy single-doc cloud save -> migrate into slot 0 (or rootData.activeSlot if valid)
           if (typeof rootData.saveJson === 'string' && rootData.saveJson) {
@@ -10337,13 +10391,13 @@
         if (fbDb && user && user.uid) {
           for (let wi = 1; wi < MAX_CHAR_SLOTS; wi++) {
             if (!fbSlotsRuleDenied) {
-              try { await fbDb.collection('players').doc(user.uid).collection('slots').doc(`slot_${wi}`).delete(); } catch (_) {}
+              try { await fbWithTimeout(fbDb.collection('players').doc(user.uid).collection('slots').doc(`slot_${wi}`).delete(), 4000, '清除舊格位逾時'); } catch (_) {}
             }
             if (!fbLbMultiRuleDenied) {
-              try { await fbDb.collection('leaderboard').doc(getLbDocId(user.uid, wi)).delete(); } catch (_) {}
+              try { await fbWithTimeout(fbDb.collection('leaderboard').doc(getLbDocId(user.uid, wi)).delete(), 4000, '清除舊仙榜逾時'); } catch (_) {}
             }
           }
-          try { await fbDb.collection('leaderboard').doc(user.uid).delete(); } catch (_) {}
+          try { await fbWithTimeout(fbDb.collection('leaderboard').doc(user.uid).delete(), 4000, '清除舊仙榜逾時'); } catch (_) {}
         }
         const fresh = normalizeSaveObject(null);
         fresh.char.name = pickRandomCharName(false);
@@ -10367,11 +10421,23 @@
       }
       saveRosterLocal(user.uid);
       if (needsPush || !rootData || saveEpochWipedNotice || fbLastPullHadDupTreasures) {
-        await fbPushCloudSave(activeSlotIdx, saveData);
-        for (const ri of rolledExtraSlots) {
-          if (ri !== activeSlotIdx && mergedSlotsData[ri] && !fbSlotsRuleDenied) {
-            await fbPushCloudSave(ri, mergedSlotsData[ri]);
-          }
+        setAuthGateStatus(`☁️ 已登入 ${acctLabel}，正在同步最新存檔…`, 'info');
+        try {
+          await fbWithTimeout(fbPushCloudSave(activeSlotIdx, saveData), 5000, '雲端同步逾時');
+        } catch (_) {
+          fbDirty = true;
+          fbSyncState = 'pending';
+          updateAccountSyncUI();
+        }
+        if (rolledExtraSlots.length > 0 && !fbSlotsRuleDenied && fbSignInSeq === mySeq) {
+          (async () => {
+            for (const ri of rolledExtraSlots) {
+              if (fbSignInSeq !== mySeq) return;
+              if (ri !== activeSlotIdx && mergedSlotsData[ri] && !fbSlotsRuleDenied) {
+                try { await fbWithTimeout(fbPushCloudSave(ri, mergedSlotsData[ri]), 6000, '跨季存檔同步逾時'); } catch (_) { fbDirty = true; }
+              }
+            }
+          })();
         }
       } else {
         fbCloudDocConfirmed = true;
@@ -10407,15 +10473,38 @@
         showZoneToast('☁️ 已將本機進度綁定至 1 號角色格！', `永久 Lv.${saveData.char.level} 已同步上傳雲端`);
       }
     } catch (e) {
-      const localFound = await readLatestSlotLocal(Math.max(0, activeSlotIdx));
-      if (localFound && localFound.obj) saveData = localFound.obj;
-      fbSyncState = 'error';
+      if (fbSignInSeq !== mySeq) return;
+      fbSyncState = (typeof navigator !== 'undefined' && navigator.onLine === false) ? 'offline' : 'error';
       fbSyncError = (e && e.code === 'permission-denied') ? 'Firestore 安全規則權限被拒' : ((e && e.message) || '雲端讀取異常');
-      refreshTitleSummary();
-      updateAccountSyncUI();
-      closeAuthGate();
-      openCharSelectOverlay();
-      showZoneToast('⚠️ 雲端讀取失敗，暫用本機快取', fbSyncError);
+      let localRoster = null;
+      try { localRoster = await readRosterLocalAsync(user.uid); } catch (_) {}
+      const hasLocalSlots = !!(localRoster && Array.isArray(localRoster.slots) && localRoster.slots.some(Boolean));
+      if (hasLocalSlots) {
+        charRoster = localRoster;
+        const prefA = Number.isInteger(localRoster.activeSlot) ? localRoster.activeSlot : -1;
+        activeSlotIdx = (prefA >= 0 && prefA < MAX_CHAR_SLOTS && localRoster.slots[prefA]) ? prefA : localRoster.slots.findIndex(Boolean);
+        selectedSlotIdx = activeSlotIdx >= 0 ? activeSlotIdx : 0;
+        let localFound = null;
+        try { localFound = activeSlotIdx >= 0 ? await readLatestSlotLocal(activeSlotIdx, user.uid) : null; } catch (_) {}
+        saveData = (localFound && localFound.obj) ? localFound.obj : normalizeSaveObject(null);
+        refreshTitleSummary();
+        updateAccountSyncUI();
+        closeAuthGate();
+        openCharSelectOverlay();
+        showZoneToast('⚠️ 雲端讀取失敗，暫用本機快取', fbSyncError);
+      } else {
+        charRoster = createEmptyRoster();
+        activeSlotIdx = -1;
+        selectedSlotIdx = 0;
+        saveData = normalizeSaveObject(null);
+        refreshTitleSummary();
+        updateAccountSyncUI();
+        if (signBtn) { signBtn.disabled = false; signBtn.dataset.retryCloud = '1'; }
+        if (signTxt) signTxt.textContent = '重新讀取 Google 雲端仙籍';
+        setAuthGateStatus(`❌ 無法讀取雲端仙籍（${fbSyncError}），且本機無此帳號快取。您的雲端存檔安全無虞，請確認網路連線或關閉重複分頁後點上方按鈕重試。`, 'err');
+      }
+    } finally {
+      if (fbSignInSeq === mySeq) fbSignInInFlightUid = null;
     }
   }
   async function fbSignInWithGoogle() {
@@ -10429,7 +10518,12 @@
     }
     const btn = document.getElementById('btnGoogleSignIn');
     const txt = document.getElementById('btnGoogleSignInText');
-    if (btn) btn.disabled = true;
+    const isCloudRetry = !!(btn && btn.dataset.retryCloud === '1' && fbAuth && fbAuth.currentUser);
+    if (btn) { btn.disabled = true; delete btn.dataset.retryCloud; }
+    if (isCloudRetry) {
+      await handleSignedInUser(fbAuth.currentUser);
+      return;
+    }
     if (txt) txt.textContent = '正在開啟 Google 登入視窗…';
     setAuthGateStatus('⏳ 連線 Google 身分驗證中…', 'info');
     try {
@@ -10437,7 +10531,15 @@
       const provider = new firebase.auth.GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
       try {
-        await fbAuth.signInWithPopup(provider);
+        const cred = await fbAuth.signInWithPopup(provider);
+        if (cred && cred.user) {
+          const u = cred.user;
+          setTimeout(() => {
+            if (!fbUser && fbSignInInFlightUid !== u.uid) {
+              handleSignedInUser(u).catch(() => {});
+            }
+          }, 1200);
+        }
       } catch (popErr) {
         const code = (popErr && popErr.code) || '';
         if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment' || code === 'auth/web-storage-unsupported') {
@@ -10464,6 +10566,7 @@
       }
     }
     try { if (fbAuth) await fbAuth.signOut(); } catch (_) {}
+    fbSignInSeq++; fbSignInInFlightUid = null;
     fbUser = null; fbSyncState = 'local'; fbLastCloudAt = 0; fbDirty = false; fbSlotsRuleDenied = false; fbLbMultiRuleDenied = false; fbLastSlotDenied = null;
     Object.keys(pendingCloudDeletes).forEach(k => delete pendingCloudDeletes[k]);
     closeAllModals();
@@ -11122,14 +11225,14 @@
   // Rider placement overrides for all 9 existing Gongbi mounts (hero faces RIGHT inside drawCultivator, scale=1)
   const PD_MOUNT_RIDERS = {
     wind_boat:         { kind: 'boat',   dx:  0.5, riderY: -1.0 },
-    giant_sword:       { kind: 'stand',  dx:  2.0, riderY: -2.0 },
+    giant_sword:       { kind: 'stand',  dx:  2.0, riderY:  0.5 },
     golden_lotus:      { kind: 'stand',  dx:  0.0, riderY: -9.5 },
-    spirit_fox:        { kind: 'saddle', dx:  2.0, riderY: -3.5 },
-    flame_lion:        { kind: 'saddle', dx: -2.0, riderY: -6.0 },
-    ancient_dragon:    { kind: 'saddle', dx: -1.0, riderY: -4.5 },
-    bone_dragon:       { kind: 'saddle', dx: -1.0, riderY: -3.5 },
-    golden_roc:        { kind: 'saddle', dx:  0.0, riderY: -5.5 },
-    celestial_phoenix: { kind: 'saddle', dx: -1.0, riderY: -7.5 },
+    spirit_fox:        { kind: 'saddle', dx: -1.5, riderY: -3.5 },
+    flame_lion:        { kind: 'saddle', dx: -5.5, riderY: -6.0 },
+    ancient_dragon:    { kind: 'saddle', dx: -3.0, riderY: -4.5 },
+    bone_dragon:       { kind: 'saddle', dx: -2.0, riderY: -2.5 },
+    golden_roc:        { kind: 'saddle', dx: -2.5, riderY: -5.5 },
+    celestial_phoenix: { kind: 'saddle', dx: -2.5, riderY: -7.5 },
   };
 
   function _pdCatalogs(isF) {
@@ -17120,8 +17223,8 @@
         ctx.drawImage(_aSp.im, dx, dy, aw, ah);
         ctx.fillStyle = '#f3dfb0'; ctx.strokeStyle = 'rgba(24,14,8,0.85)'; ctx.lineWidth = 2.0;
         ctx.font = `900 10px ${BRUSH_FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.strokeText('黃楓谷仙坊', 0, dy + ah * 0.365);
-        ctx.fillText('黃楓谷仙坊', 0, dy + ah * 0.365);
+        ctx.strokeText('黃楓谷仙坊', 2, dy + ah * 0.398);
+        ctx.fillText('黃楓谷仙坊', 2, dy + ah * 0.398);
         ctx.restore();
         return;
       }
@@ -34121,19 +34224,37 @@
       openAuthGate();
       const btn = document.getElementById('btnGoogleSignIn');
       const txt = document.getElementById('btnGoogleSignInText');
-      if (btn) btn.disabled = true;
+      if (btn) { btn.disabled = true; delete btn.dataset.retryCloud; }
       if (txt) txt.textContent = '正在連線 Google 雲端仙籍…';
-      setAuthGateStatus('⏳ 正在檢查 Google 登入狀態…', 'info');
+      setAuthGateStatus('⏳ 正在載入 Google 登入元件 (Firebase SDK)…', 'info');
       try {
         await ensureFirebaseReady();
+        setAuthGateStatus('⏳ 正在檢查 Google 登入狀態…', 'info');
         attachServerConfigListener();
         fbAuth.getRedirectResult().catch((e) => {
           if (e) setAuthGateStatus('❌ ' + translateFirebaseAuthErr(e), 'err');
         });
+        const authWatchdog = setTimeout(() => {
+          if (fbAuthResolved) return;
+          const b = document.getElementById('btnGoogleSignIn');
+          const t = document.getElementById('btnGoogleSignInText');
+          if (b) { b.disabled = false; delete b.dataset.retryCloud; }
+          if (t) t.textContent = '使用 Google 帳號登入';
+          setAuthGateStatus('⚠️ 自動檢查 Google 登入狀態逾時（可能是網路較慢、其他重複分頁鎖住快取，或瀏覽器封鎖第三方 Cookie／阻擋器所致）。您可直接點上方按鈕手動登入，或關閉重複分頁後重新整理。', 'warn');
+        }, 8000);
         fbAuth.onAuthStateChanged(async (user) => {
           fbAuthResolved = true;
+          clearTimeout(authWatchdog);
           if (user) {
-            await handleSignedInUser(user);
+            try {
+              await handleSignedInUser(user);
+            } catch (signErr) {
+              const b = document.getElementById('btnGoogleSignIn');
+              const t = document.getElementById('btnGoogleSignInText');
+              if (b) { b.disabled = false; b.dataset.retryCloud = '1'; }
+              if (t) t.textContent = '重新讀取 Google 雲端仙籍';
+              setAuthGateStatus('❌ 登入初始化異常：' + ((signErr && signErr.message) || signErr), 'err');
+            }
           } else {
             fbUser = null; fbSyncState = 'local'; updateAccountSyncUI();
             if (REQUIRE_GOOGLE_LOGIN) openAuthGate();

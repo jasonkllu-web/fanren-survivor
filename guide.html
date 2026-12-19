@@ -785,7 +785,7 @@
     <div class="v-seal">凡塵問道<span class="v-dot"></span>長生卷宗</div>
     <div class="splash-top-right">
       <div class="splash-s1" id="splashS1Pill">🌸 S1・啟程 · 12/18 18:00</div>
-      <div class="splash-ver">v1.0.49</div>
+      <div class="splash-ver">v1.0.51</div>
     </div>
   </div>
 
@@ -819,7 +819,7 @@
       <img id="sbHeroImg" alt="">
       <div class="sb-hero-txt">
         <div class="sb-brand">凡人修仙傳：倖存者</div>
-        <div class="sb-ver">仙途卷宗 · v1.0.49</div>
+        <div class="sb-ver">仙途卷宗 · v1.0.51</div>
       </div>
     </div>
 
@@ -840,10 +840,10 @@
         <div class="ov-hero">
           <img id="ovHeroImg" alt="">
           <div class="ov-hero-in">
-            <div class="pane-kicker">INDEX · v1.0.49</div>
+            <div class="pane-kicker">INDEX · v1.0.51</div>
             <h1>仙途卷宗概覽</h1>
             <p>請從左側目錄點選任一分頁查閱詳細設定。本手冊完整整理核心玩法、七大門派、靈根屬性、主城 NPC 與第一賽季【啟程】限定獎勵。</p>
-            <button type="button" class="pill" data-tab="updates" style="margin-top:12px;background:rgba(12,20,22,0.72);border-color:rgba(216,184,110,0.68);color:#fde68a;font-size:12px;font-weight:700;padding:4px 12px;">📝 查看更新日誌 · v1.0.49 →</button>
+            <button type="button" class="pill" data-tab="updates" style="margin-top:12px;background:rgba(12,20,22,0.72);border-color:rgba(216,184,110,0.68);color:#fde68a;font-size:12px;font-weight:700;padding:4px 12px;">📝 查看更新日誌 · v1.0.51 →</button>
           </div>
         </div>
 
@@ -1328,8 +1328,47 @@
                 <div class="c-ico">✨</div>
                 <div>
                   <h4 class="c-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <span>v1.0.49</span>
+                    <span>v1.0.51</span>
                     <span class="tag tag-gold">最新</span>
+                  </h4>
+                  <div class="c-meta">2026 / 12 / 19 · Google 雲端登入穩定性與防卡死強化</div>
+                </div>
+              </div>
+              <span class="tag tag-jade">存檔完全相容</span>
+            </div>
+            <ul class="ul">
+              <li><b>登入與雲端讀取全面加上逾時保護</b>：為自動登入狀態檢查（8 秒）、雲端角色名單與存檔讀取（8 秒）及進場同步寫入（5 秒，逾時改於背景續傳）補齊逾時機制，並分段顯示連線進度，避免卡死在「正在連線 Google 雲端仙籍…」。</li>
+              <li><b>自動長輪詢相容與安全降級</b>：啟用 Firestore 自動偵測長輪詢（<code>experimentalAutoDetectLongPolling</code>）降低受限網路／代理環境斷流機率；若雲端讀取逾時，有本機快取時會完整載入該帳號角色清單，無快取時則停留登入頁提供一鍵重試按鈕（不會顯示空白角色格或覆蓋雲端紀錄）。</li>
+              <li><b>SDK 載入失敗重試修復</b>：修正在網路瞬斷導致 Firebase 元件載入逾時後，點擊重試按鈕未重新下載腳本的問題。</li>
+            </ul>
+          </div>
+
+          <div class="card card-accent" style="--ac:var(--jade);">
+            <div class="c-head" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="c-ico">📜</div>
+                <div>
+                  <h4 class="c-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span>v1.0.50</span>
+                  </h4>
+                  <div class="c-meta">2026 / 12 / 19 · 全世界 Q 版工筆美術大翻新</div>
+                </div>
+              </div>
+              <span class="tag tag-jade">存檔完全相容</span>
+            </div>
+            <ul class="ul">
+              <li><b>全模組統一 Q 版工筆畫風（共重繪 127 張）</b>：依主角的 2.2 頭身 3/4 暖棕墨線粉彩工筆風格，全面替換所有 <b>60 隻秘境小怪</b>、<b>20 隻關卡大王</b>、<b>10 位主城 NPC 人物</b>、<b>10 隻靈寵</b>、<b>9 款坐騎</b>、<b>6 個秘境奇遇</b>，以及 <b>12 項主城建築與裝飾</b>（牌坊、三座仙閣、拱橋、石碑、松楓竹燈、告示牌與更衣櫃），徹底告別舊版畫風落差。</li>
+              <li><b>圖庫瘦身清理</b>：移除 16 張已不再使用的舊版全身主角備援圖，新版 <code>sprites.js</code> 共收錄 206 張精靈並同步完成去背與錨點對齊（體積反較前版更精簡）。</li>
+            </ul>
+          </div>
+
+          <div class="card card-accent" style="--ac:var(--jade);">
+            <div class="c-head" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="c-ico">📜</div>
+                <div>
+                  <h4 class="c-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span>v1.0.49</span>
                   </h4>
                   <div class="c-meta">2026 / 12 / 19 · 自動巡獵背景分頁即時續跑</div>
                 </div>
@@ -1387,7 +1426,7 @@
       </section>
 
       <div class="pager" id="pager"></div>
-      <div class="disclaimer">本作品為《凡人修仙傳》世界觀致敬之非官方創作 · 實際內容與數值以遊戲內最新版本為準（對應 v1.0.49）</div>
+      <div class="disclaimer">本作品為《凡人修仙傳》世界觀致敬之非官方創作 · 實際內容與數值以遊戲內最新版本為準（對應 v1.0.51）</div>
     </div>
   </main>
 </div>
