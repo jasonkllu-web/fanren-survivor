@@ -2521,20 +2521,34 @@
           <span>⛰️</span><span>黃楓谷仙坊</span>
         </div>
       </div>
-      <div id="townSocialBar" class="hidden mt-1 pointer-events-auto flex items-center justify-center flex-wrap gap-1.5">
-        <button id="btnTownDaily" class="xian-btn xian-btn-gold px-2.5 py-1 text-[11px] sm:text-xs flex items-center gap-1 relative whitespace-nowrap">
+      <div id="townSocialBar" class="hidden mt-1 pointer-events-auto flex items-center justify-center flex-wrap gap-1">
+        <button id="btnTownDaily" class="xian-btn xian-btn-gold px-2 py-1 text-[11px] flex items-center gap-1 relative whitespace-nowrap">
           <span>📅 每日懸賞</span>
           <span id="hudDailyBadge" class="hidden badge-pulse px-1 rounded-full bg-[#ef4444] text-white font-mono text-[9px] leading-tight">1</span>
         </button>
-        <button id="btnTownRank" class="xian-btn px-2.5 py-1 text-[11px] sm:text-xs flex items-center gap-1 border-[#eab308] text-[#fde047] whitespace-nowrap">
+        <button id="btnTownRank" class="xian-btn px-2 py-1 text-[11px] flex items-center gap-1 border-[#eab308] text-[#fde047] whitespace-nowrap">
           <span>🏆 天南仙榜</span>
         </button>
-        <button id="btnTownEndless" class="xian-btn px-2.5 py-1 text-[11px] sm:text-xs flex items-center gap-1 border-[#c084fc] text-[#e9d5ff] whitespace-nowrap">
+        <button id="btnTownEndless" class="xian-btn px-2 py-1 text-[11px] flex items-center gap-1 border-[#c084fc] text-[#e9d5ff] whitespace-nowrap">
           <span>🗼 鎮魔塔</span>
         </button>
-        <button id="btnTownXutian" class="xian-btn px-2.5 py-1 text-[11px] sm:text-xs flex items-center gap-1 whitespace-nowrap" style="border-color:#2dd4bf;color:#99f6e4;">
+        <button id="btnTownXutian" class="xian-btn px-2 py-1 text-[11px] flex items-center gap-1 whitespace-nowrap" style="border-color:#2dd4bf;color:#99f6e4;">
           <span>🏯 虛天殿</span>
         </button>
+        <button id="btnTownPeersToggle" class="xian-btn px-2 py-1 text-[11px] flex items-center gap-1 whitespace-nowrap" style="border-color:#38bdf8;color:#bae6fd;" title="切換顯示／隱藏同界域主城在線道友">
+          <span id="townPeersLbl">👥 同城 1</span>
+        </button>
+        <button id="btnTownEmote" class="xian-btn px-2 py-1 text-[11px] flex items-center gap-1 whitespace-nowrap" style="border-color:#f472b6;color:#fbcfe8;" title="於主城頭頂發送快捷表情泡泡">
+          <span>💬 表情</span>
+        </button>
+      </div>
+      <div id="townEmoteTray" class="hidden mt-1 pointer-events-auto flex items-center justify-center flex-wrap gap-1 px-2 py-1 rounded-xl border border-[#eab308]/75 bg-[#0f191e]/92 shadow-lg">
+        <button type="button" data-town-em="👋" class="xian-btn px-2 py-0.5 text-xs">👋 打招呼</button>
+        <button type="button" data-town-em="🔥" class="xian-btn px-2 py-0.5 text-xs">🔥 加油</button>
+        <button type="button" data-town-em="🎉" class="xian-btn px-2 py-0.5 text-xs">🎉 恭喜</button>
+        <button type="button" data-town-em="😄" class="xian-btn px-2 py-0.5 text-xs">😄 哈哈</button>
+        <button type="button" data-town-em="🙏" class="xian-btn px-2 py-0.5 text-xs">🙏 感謝</button>
+        <button type="button" data-town-em="⚔️" class="xian-btn px-2 py-0.5 text-xs">⚔️ 切磋</button>
       </div>
 
       <div id="combatTopBanner" class="hidden flex flex-col items-center w-full">
@@ -3260,6 +3274,19 @@
   </div>
 </div>
 
+<!-- ==================== TOWN PEER INSPECT MODAL (仙友名片) ==================== -->
+<div id="peerInspectOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2.5 sm:p-3 bg-black/78 backdrop-blur-sm">
+  <div class="xian-window w-full max-w-md overflow-hidden flex flex-col max-h-[90vh]" style="border-color:#38bdf8;">
+    <div class="xian-header px-3.5 py-2 flex items-center justify-between gap-2" style="background:linear-gradient(90deg,#0f2634 0%,#1a3b47 50%,#1f2634 100%);border-color:#38bdf8;">
+      <div class="font-brush font-black text-sm sm:text-base text-[#fef3c7] flex items-center gap-1.5 min-w-0 truncate">
+        <span>👤</span><span id="peerInspectTitle" class="truncate">仙友名片</span>
+      </div>
+      <button id="btnClosePeerInspect" class="xian-btn px-2 py-0.5 text-xs shrink-0">✕</button>
+    </div>
+    <div id="peerInspectBody" class="p-3 sm:p-4 xian-scroll space-y-2.5 text-center"></div>
+  </div>
+</div>
+
 <!-- ==================== UNIFIED REWARD & EXCHANGE HALL NPC MODAL (凌玉靈・仙寶賞庫) ==================== -->
 <div id="xutianOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
   <div class="xian-window w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]" style="border-color:#14b8a6;">
@@ -3639,6 +3666,7 @@
   const FIREBASE_CONFIG = {
     apiKey: "AIzaSyD87xC0qbTdwnfqSU7ZF8zrqJbAwa6KgKk",
     authDomain: "neqoo-fanren-survivor.firebaseapp.com",
+    databaseURL: "https://neqoo-fanren-survivor-default-rtdb.asia-southeast1.firebasedatabase.app",
     projectId: "neqoo-fanren-survivor",
     storageBucket: "neqoo-fanren-survivor.firebasestorage.app",
     messagingSenderId: "825705316306",
@@ -7962,7 +7990,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.58';
+  const CLIENT_BUILD = '1.0.59';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -10789,7 +10817,457 @@
       if (txt) txt.textContent = '使用 Google 帳號登入';
     }
   }
+
+  // =========================================================================
+  // 8B. REAL-TIME MULTIPLAYER MAIN TOWN PRESENCE (Firebase RTDB · Non-Blocking!)
+  // =========================================================================
+  const TOWN_PEERS_HIDE_KEY = 'frxx_hide_town_peers_v1';
+  const TOWN_MAX_VISIBLE_PEERS = 20;
+  const TOWN_PEER_STALE_MS = 150000; // 2.5 min stale safeguard
+  let showTownPeers = (() => { try { return localStorage.getItem(TOWN_PEERS_HIDE_KEY) !== '1'; } catch (_) { return true; } })();
+  let fbRtdb = null;
+  let fbRtdbLoading = null;
+  let rtdbServerOffsetMs = 0;
+  let rtdbOffsetRef = null;
+  let rtdbConnRef = null;
+  let rtdbScopeRef = null;
+  let rtdbMyRef = null;
+  let rtdbActiveScope = '';
+  let townPresenceJoined = false;
+  let townPresenceActive = false;
+  let townLastPushTs = 0;
+  let townLastPushX = 99999, townLastPushY = 99999, townLastPushDir = 1;
+  let townLastProfilePushTs = 0;
+  let townLastHeartbeatTs = 0;
+  let townLastPruneTs = 0;
+  let selfTownEmote = { em: '', at: 0 };
+  let lastEmoteSendTs = 0;
+  let inspectedPeerUid = null;
+  const townPeers = new Map(); // uid -> peer state
+
+  function getRtdbNowMs() { return Date.now() + (rtdbServerOffsetMs || 0); }
+
+  function sanitizePeerData(uid, raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const x = Number(raw.x), y = Number(raw.y);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const g = normalizeGender(raw.g);
+    const r = Math.max(0, Math.min(MAX_REALM_TIER, Math.round(Number(raw.r) || 0)));
+    const lv = Math.max(1, Math.min(MAX_LEVEL, Math.round(Number(raw.lv) || 1)));
+    const pg = Math.max(0, Math.round(Number(raw.pg) || 0));
+    const sec = (typeof raw.sec === 'string' && SECTS[raw.sec]) ? raw.sec : null;
+    const cos = normalizeEquippedCosmetics(raw.cos);
+    const wt = (raw.wt === 'gold' || raw.wt === 'silver' || raw.wt === 'bronze') ? raw.wt : null;
+    const ot = (raw.ot === 'gold' || raw.ot === 'silver' || raw.ot === 'bronze') ? raw.ot : null;
+    const mnt = (typeof raw.mnt === 'string' && MOUNT_MAP[raw.mnt]) ? raw.mnt : null;
+    const pet = (typeof raw.pet === 'string' && PET_MAP[raw.pet]) ? raw.pet : null;
+    const ts = Number(raw.ts) || Date.now();
+    const em = (typeof raw.em === 'string' && raw.em.length <= 24) ? raw.em : '';
+    const emAt = Number(raw.emAt) || 0;
+    return {
+      uid: String(uid),
+      name: sanitizeCharName(raw.name) || '無名散修',
+      g, r, lv, pg, sec,
+      sr: (typeof raw.sr === 'string') ? raw.sr.slice(0, 18) : '',
+      cp: Math.max(100, Math.round(Number(raw.cp) || 100)),
+      tx: Math.max(-680, Math.min(680, x)),
+      ty: Math.max(-460, Math.min(460, y)),
+      dir: Number(raw.dir) < 0 ? -1 : 1,
+      app: normalizeAppearance(raw.app, g),
+      cos, wt, ot, mnt, pet,
+      em, emAt, ts,
+      scope: rtdbActiveScope || getCharEffectiveSeason(saveData),
+    };
+  }
+
+  function upsertTownPeer(uid, raw) {
+    if (!uid || (fbUser && uid === fbUser.uid)) return;
+    const clean = sanitizePeerData(uid, raw);
+    if (!clean) { townPeers.delete(uid); updateTownPeersBadge(); return; }
+    const now = getRtdbNowMs();
+    if (clean.ts > 1700000000000 && (now - clean.ts) > TOWN_PEER_STALE_MS) {
+      townPeers.delete(uid);
+      updateTownPeersBadge();
+      return;
+    }
+    const prev = townPeers.get(uid);
+    if (prev) {
+      clean.x = prev.x;
+      clean.y = prev.y;
+      clean.walkPhase = prev.walkPhase || 0;
+      // Preserve local display timestamp when a brand-new emote arrives (avoids clock-skew invisibility!)
+      if (clean.em && clean.emAt && clean.emAt !== prev.emAt) {
+        clean.localEmAt = Date.now();
+      } else {
+        clean.localEmAt = prev.localEmAt || 0;
+      }
+    } else {
+      clean.x = clean.tx;
+      clean.y = clean.ty;
+      clean.walkPhase = Math.random() * Math.PI * 2;
+      clean.localEmAt = (clean.em && clean.emAt && Math.abs(now - clean.emAt) < 4200) ? Date.now() : 0;
+    }
+    townPeers.set(uid, clean);
+    updateTownPeersBadge();
+  }
+
+  function pruneStaleTownPeers() {
+    const now = getRtdbNowMs();
+    let changed = false;
+    for (const [uid, p] of townPeers.entries()) {
+      if (p.ts > 1700000000000 && (now - p.ts) > TOWN_PEER_STALE_MS) {
+        townPeers.delete(uid);
+        changed = true;
+      }
+    }
+    if (changed) updateTownPeersBadge();
+  }
+
+  function getActiveTownPeersList() {
+    if (!showTownPeers || townPeers.size === 0) return [];
+    const arr = Array.from(townPeers.values());
+    if (arr.length <= TOWN_MAX_VISIBLE_PEERS) return arr;
+    arr.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    return arr.slice(0, TOWN_MAX_VISIBLE_PEERS);
+  }
+
+  function updateTownPeersBadge() {
+    const lbl = document.getElementById('townPeersLbl');
+    const btn = document.getElementById('btnTownPeersToggle');
+    if (!lbl || !btn) return;
+    const cnt = 1 + townPeers.size;
+    if (!showTownPeers) {
+      lbl.textContent = '🙈 隱藏道友';
+      btn.style.borderColor = '#64748b';
+      btn.style.color = '#94a3b8';
+    } else {
+      lbl.textContent = `👥 同城 ${cnt}`;
+      btn.style.borderColor = townPeers.size > 0 ? '#38bdf8' : '#475569';
+      btn.style.color = townPeers.size > 0 ? '#bae6fd' : '#cbd5e1';
+    }
+  }
+
+  function toggleShowTownPeers() {
+    showTownPeers = !showTownPeers;
+    try { localStorage.setItem(TOWN_PEERS_HIDE_KEY, showTownPeers ? '0' : '1'); } catch (_) {}
+    updateTownPeersBadge();
+    showZoneToast(showTownPeers ? '👥 已顯示主城在線道友' : '🙈 已隱藏主城其他道友', showTownPeers ? '可點擊道友查看仙友名片，點擊優先度低於主城 NPC。' : '已隱藏其他玩家以專注操作或省電，隨時可再點開啟。', 2200);
+  }
+
+  function buildTownPresencePayload() {
+    const ch = (saveData && saveData.char) || {};
+    const g = normalizeGender(ch.gender);
+    const now = Date.now();
+    const emAlive = !!(selfTownEmote.em && (now - selfTownEmote.at) < 4200);
+    let cp = 100;
+    try { cp = Math.max(100, Math.round(Number(computeCombatPower(ch)) || 100)); } catch (_) {}
+    const tsVal = (window.firebase && firebase.database && firebase.database.ServerValue)
+      ? firebase.database.ServerValue.TIMESTAMP : now;
+    return {
+      uid: (fbUser && fbUser.uid) ? fbUser.uid : 'local',
+      name: (sanitizeCharName(getCharDisplayName(ch)) || '無名散修').slice(0, 24),
+      g,
+      r: Math.max(0, Math.min(MAX_REALM_TIER, Math.round(Number(ch.realmTier) || 0))),
+      lv: Math.max(1, Math.min(MAX_LEVEL, Math.round(Number(ch.level) || 1))),
+      pg: Math.max(0, Math.round(Number(ch.paragon) || 0)),
+      sec: (ch.sectId && SECTS[ch.sectId]) ? ch.sectId : '',
+      sr: (ch.spiritRoot && ch.spiritRoot.name) ? String(ch.spiritRoot.name).slice(0, 18) : '',
+      cp,
+      x: Math.max(-680, Math.min(680, Math.round(townPlayer.x))),
+      y: Math.max(-460, Math.min(460, Math.round(townPlayer.y))),
+      dir: townPlayer.dir < 0 ? -1 : 1,
+      app: normalizeAppearance(ch.appearance, g),
+      cos: normalizeEquippedCosmetics(saveData && saveData.equippedCosmetics, getEffectiveOwnedCosmetics(saveData)),
+      wt: getEquippedWingTier(saveData) || '',
+      ot: getEquippedOutfitTier(saveData) || '',
+      mnt: (saveData && saveData.equippedMount && MOUNT_MAP[saveData.equippedMount]) ? saveData.equippedMount : '',
+      pet: (saveData && saveData.equippedPet && PET_MAP[saveData.equippedPet]) ? saveData.equippedPet : '',
+      em: emAlive ? selfTownEmote.em : '',
+      emAt: emAlive ? selfTownEmote.at : 0,
+      ts: tsVal,
+    };
+  }
+
+  async function ensureRtdbReady() {
+    if (fbRtdb) return fbRtdb;
+    if (!FIREBASE_CONFIG || !FIREBASE_CONFIG.databaseURL || !isWebOrigin() || !fbApp || !fbUser) return null;
+    if (fbRtdbLoading) return fbRtdbLoading;
+    fbRtdbLoading = (async () => {
+      try {
+        if (!(window.firebase && firebase.database)) {
+          const base = `https://www.gstatic.com/firebasejs/${FB_SDK_VER}`;
+          await loadScriptOnce(`${base}/firebase-database-compat.js`);
+        }
+        if (!(window.firebase && firebase.database && fbApp)) return null;
+        fbRtdb = fbApp.database(FIREBASE_CONFIG.databaseURL);
+        rtdbOffsetRef = fbRtdb.ref('.info/serverTimeOffset');
+        rtdbOffsetRef.on('value', (s) => {
+          const v = Number(s && s.val());
+          if (Number.isFinite(v)) rtdbServerOffsetMs = v;
+        });
+        return fbRtdb;
+      } catch (e) {
+        console.warn('[TownRTDB] non-blocking init skipped:', e);
+        return null;
+      } finally {
+        fbRtdbLoading = null;
+      }
+    })();
+    return fbRtdbLoading;
+  }
+
+  function stopTownPresence(removeRemote = true) {
+    townPresenceActive = false;
+    townPresenceJoined = false;
+    const tray = document.getElementById('townEmoteTray');
+    if (tray) tray.classList.add('hidden');
+    if (rtdbConnRef) { try { rtdbConnRef.off(); } catch (_) {} rtdbConnRef = null; }
+    if (rtdbScopeRef) { try { rtdbScopeRef.off(); } catch (_) {} rtdbScopeRef = null; }
+    if (rtdbMyRef) {
+      const ref = rtdbMyRef;
+      rtdbMyRef = null;
+      if (removeRemote) {
+        try { ref.onDisconnect().cancel().catch(() => {}); } catch (_) {}
+        try { ref.remove().catch(() => {}); } catch (_) {}
+      }
+    }
+    rtdbActiveScope = '';
+    townPeers.clear();
+    updateTownPeersBadge();
+  }
+
+  async function startTownPresence() {
+    if (scene !== 'town' || !saveData || !saveData.char) return;
+    const scope = sanitizeOriginSeason(getCharEffectiveSeason(saveData)) || ETERNAL_SEASON_ID;
+    if (townPresenceActive && rtdbActiveScope === scope && rtdbMyRef) {
+      syncTownPresenceProfile(true);
+      updateTownPeersBadge();
+      return;
+    }
+    stopTownPresence(true);
+    townPresenceActive = true;
+    rtdbActiveScope = scope;
+    updateTownPeersBadge();
+    if (!fbUser || !isWebOrigin() || !FIREBASE_CONFIG.databaseURL) return;
+
+    const db = await ensureRtdbReady();
+    if (!db || !townPresenceActive || scene !== 'town' || !fbUser || rtdbActiveScope !== scope) return;
+
+    try {
+      const baseRef = db.ref(`townPresence/${scope}`);
+      const qRef = baseRef.orderByChild('ts').limitToLast(TOWN_MAX_VISIBLE_PEERS + 4);
+      rtdbScopeRef = qRef;
+      rtdbMyRef = baseRef.child(fbUser.uid);
+
+      qRef.on('child_added', (snap) => { if (townPresenceActive) upsertTownPeer(snap.key, snap.val()); });
+      qRef.on('child_changed', (snap) => { if (townPresenceActive) upsertTownPeer(snap.key, snap.val()); });
+      qRef.on('child_removed', (snap) => {
+        if (!snap || !snap.key) return;
+        townPeers.delete(snap.key);
+        updateTownPeersBadge();
+      });
+
+      rtdbConnRef = db.ref('.info/connected');
+      rtdbConnRef.on('value', (snap) => {
+        if (!townPresenceActive || scene !== 'town' || !rtdbMyRef) return;
+        if (snap && snap.val() === true) {
+          const p = buildTownPresencePayload();
+          townLastPushX = p.x; townLastPushY = p.y; townLastPushDir = p.dir;
+          townLastPushTs = performance.now();
+          townLastProfilePushTs = townLastPushTs;
+          townLastHeartbeatTs = townLastPushTs;
+          rtdbMyRef.onDisconnect().remove().then(() => {
+            if (!townPresenceActive || !rtdbMyRef) return;
+            return rtdbMyRef.set(p).then(() => { townPresenceJoined = true; });
+          }).catch(() => {});
+        } else {
+          townPresenceJoined = false;
+        }
+      });
+    } catch (e) {
+      console.warn('[TownRTDB] presence attach error:', e);
+    }
+  }
+
+  function syncTownPresenceProfile(force = false) {
+    if (!townPresenceActive || !townPresenceJoined || !rtdbMyRef || scene !== 'town') return;
+    const now = performance.now();
+    if (!force && (now - townLastProfilePushTs) < 1200) return;
+    townLastProfilePushTs = now;
+    const p = buildTownPresencePayload();
+    townLastPushX = p.x; townLastPushY = p.y; townLastPushDir = p.dir;
+    townLastPushTs = now; townLastHeartbeatTs = now;
+    try { rtdbMyRef.set(p).catch(() => {}); } catch (_) {}
+  }
+
+  function tickTownPresence(dt) {
+    // 1. Smoothly interpolate visible remote peers (60fps)
+    for (const rp of townPeers.values()) {
+      const dx = rp.tx - rp.x, dy = rp.ty - rp.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 1.2) {
+        const k = Math.min(1, dt * 8.5);
+        rp.x += dx * k;
+        rp.y += dy * k;
+        rp.walkPhase = (rp.walkPhase || 0) + Math.min(dist, 240 * dt) * 0.085;
+      } else {
+        rp.x = rp.tx; rp.y = rp.ty;
+      }
+    }
+    const now = performance.now();
+    if (now - townLastPruneTs > 5000) {
+      townLastPruneTs = now;
+      pruneStaleTownPeers();
+    }
+    if (!townPresenceActive || !townPresenceJoined || !rtdbMyRef || scene !== 'town') return;
+    const cx = Math.max(-680, Math.min(680, Math.round(townPlayer.x)));
+    const cy = Math.max(-460, Math.min(460, Math.round(townPlayer.y)));
+    const cd = townPlayer.dir < 0 ? -1 : 1;
+    const moved = Math.hypot(cx - townLastPushX, cy - townLastPushY) >= 6 || cd !== townLastPushDir;
+    if (moved && (now - townLastPushTs) >= 300) {
+      townLastPushTs = now; townLastHeartbeatTs = now;
+      townLastPushX = cx; townLastPushY = cy; townLastPushDir = cd;
+      try {
+        rtdbMyRef.update({ x: cx, y: cy, dir: cd, ts: firebase.database.ServerValue.TIMESTAMP }).catch(() => {});
+      } catch (_) {}
+    } else if ((now - townLastHeartbeatTs) >= 45000) {
+      townLastHeartbeatTs = now;
+      try {
+        rtdbMyRef.update({ ts: firebase.database.ServerValue.TIMESTAMP }).catch(() => {});
+      } catch (_) {}
+    }
+  }
+
+  function sendTownEmote(em) {
+    const clean = String(em || '').trim().slice(0, 24);
+    if (!clean || scene !== 'town') return;
+    const now = Date.now();
+    if (now - lastEmoteSendTs < 1200) return;
+    lastEmoteSendTs = now;
+    selfTownEmote = { em: clean, at: now };
+    try { sfx.gem(); } catch (_) {}
+    const tray = document.getElementById('townEmoteTray');
+    if (tray) tray.classList.add('hidden');
+    if (townPresenceActive && townPresenceJoined && rtdbMyRef) {
+      try {
+        rtdbMyRef.update({ em: clean, emAt: now, ts: firebase.database.ServerValue.TIMESTAMP }).catch(() => {});
+      } catch (_) {}
+    }
+  }
+
+  function drawTownEmoteBubble(ctx, x, y, em, ageMs, time) {
+    if (!em || ageMs < 0 || ageMs > 3800) return;
+    const alpha = ageMs < 160 ? (ageMs / 160) : (ageMs > 3200 ? Math.max(0, (3800 - ageMs) / 600) : 1);
+    const pop = ageMs < 180 ? (0.75 + 0.25 * Math.sin((ageMs / 180) * Math.PI * 0.5)) : 1;
+    const by = y + Math.sin(time * 5.2) * 2.0;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, by);
+    ctx.scale(pop, pop);
+    ctx.fillStyle = '#fffbeb';
+    ctx.strokeStyle = RO_INK;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(-16, -15, 32, 22, 9); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-4, 7); ctx.lineTo(0, 12); ctx.lineTo(4, 7); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.font = 'bold 13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#1e293b';
+    ctx.fillText(em, 0, -4);
+    ctx.restore();
+  }
+
+  function drawTownPeerNameplate(ctx, x, y, rp) {
+    const r = REALMS[rp.r || 0] || REALMS[0];
+    const lbl = `${r.short}・${rp.name} Lv.${rp.lv}`;
+    ctx.save();
+    ctx.font = `800 10px ${CALLIG_FONT}`;
+    ctx.textAlign = 'center';
+    const w = Math.max(72, ctx.measureText(lbl).width + 14);
+    ctx.fillStyle = 'rgba(13, 21, 30, 0.78)';
+    ctx.strokeStyle = r.color || 'rgba(148,163,184,0.6)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.roundRect(x - w / 2, y + 21, w, 16, 5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#f1f5f9';
+    ctx.fillText(lbl, x, y + 32.5);
+    ctx.restore();
+  }
+
+  function openPeerInspectModal(peer) {
+    if (!peer) return;
+    inspectedPeerUid = peer.uid;
+    closeAllModals(false);
+    activeModal = 'peer';
+    const r = REALMS[peer.r || 0] || REALMS[0];
+    const sec = peer.sec && SECTS[peer.sec] ? SECTS[peer.sec] : null;
+    const isF = peer.g === 'female';
+    const ti = document.getElementById('peerInspectTitle');
+    if (ti) ti.textContent = `仙友名片 · ${peer.name}`;
+    const body = document.getElementById('peerInspectBody');
+    if (body) {
+      const outfitDef = peer.cos && peer.cos.outfit && COSMETIC_MAP[peer.cos.outfit];
+      const wingDef = peer.cos && peer.cos.wings && COSMETIC_MAP[peer.cos.wings];
+      const mountDef = peer.mnt && MOUNT_MAP[peer.mnt];
+      const petDef = peer.pet && PET_MAP[peer.pet];
+      const tags = [
+        outfitDef ? `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold border" style="border-color:${outfitDef.color};color:${outfitDef.color};background:rgba(15,23,42,0.7)">${outfitDef.icon} ${outfitDef.name}</span>` : '',
+        wingDef ? `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold border" style="border-color:${wingDef.color};color:${wingDef.color};background:rgba(15,23,42,0.7)">${wingDef.icon} ${wingDef.name}</span>` : '',
+        mountDef ? `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold border border-[#f59e0b]/70 text-[#fde68a] bg-black/40">🐎 ${mountDef.name}</span>` : '',
+        petDef ? `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold border border-[#10b981]/70 text-[#a7f3d0] bg-black/40">🐾 ${petDef.name}</span>` : '',
+      ].filter(Boolean).join('');
+      const sBadge = (peer.scope && peer.scope !== ETERNAL_SEASON_ID)
+        ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-black" style="background:#4c1d95;border:1px solid #a855f7;color:#e9d5ff">🌸 ${escHtml(getSeasonDisplayName(peer.scope))}</span>`
+        : '<span class="px-1.5 py-0.5 rounded text-[10px] font-black" style="background:#134e4a;border:1px solid #2dd4bf;color:#99f6e4">🏛️ 永恆界</span>';
+      body.innerHTML = `
+        <div class="flex items-center justify-center gap-1.5 flex-wrap">
+          ${sBadge}
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-black text-white" style="background:${r.color}">${r.name}</span>
+          <span class="font-mono font-black text-xs text-[#5eead4]">Lv.${peer.lv}${peer.pg ? `<span class="text-[#e879f9]">+${peer.pg}</span>` : ''}</span>
+        </div>
+        <canvas id="peerInspectCanvas" width="184" height="184" class="mx-auto rounded-xl border border-[#38bdf8]/60 block" style="width:184px;height:184px;background:radial-gradient(circle at 50% 45%,#f4ecda,#dcd0b6 80%)"></canvas>
+        <div class="font-brush font-black text-lg text-[#fef3c7] flex items-center justify-center gap-1">
+          <span style="color:${isF ? '#f472b6' : '#60a5fa'};font-family:sans-serif;font-size:14px">${isF ? '♀' : '♂'}</span>
+          <span>${escHtml(peer.name)}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+          <div class="rounded-lg border border-white/10 bg-black/35 px-2.5 py-1.5">
+            <div class="text-[9.5px] text-[#94a3b8]">宗門傳承</div>
+            <div class="font-black text-[#fde68a] truncate">${sec ? `${sec.icon} ${sec.name}` : '散野凡修'}</div>
+          </div>
+          <div class="rounded-lg border border-white/10 bg-black/35 px-2.5 py-1.5">
+            <div class="text-[9.5px] text-[#94a3b8]">綜合戰力</div>
+            <div class="font-mono font-black text-[#fb923c]">⚔️ ${fmtCpText(peer.cp)}</div>
+          </div>
+        </div>
+        ${peer.sr ? `<div class="text-[11px] text-[#a5f3fc] font-bold">🌈 天生靈根：${escHtml(peer.sr)}</div>` : ''}
+        ${tags ? `<div class="flex items-center justify-center gap-1.5 flex-wrap pt-0.5">${tags}</div>` : ''}
+        <div class="flex items-center justify-center gap-2 pt-1">
+          <button type="button" id="btnPeerWave" class="xian-btn xian-btn-gold px-3.5 py-1.5 text-xs">👋 打個招呼</button>
+          <button type="button" id="btnPeerOk" class="xian-btn px-3.5 py-1.5 text-xs">關閉</button>
+        </div>`;
+      const cv = body.querySelector('#peerInspectCanvas');
+      if (cv) {
+        const c2 = ensureHiDpiCanvas(cv, 184, 184);
+        c2.clearRect(0, 0, 184, 184);
+        const hasM = !!peer.mnt;
+        drawCultivator(c2, 92, hasM ? 124 : 136,
+          { realmTier: peer.r, sectId: peer.sec, gender: peer.g, appearance: peer.app },
+          1, 0, 1.2,
+          { scale: hasM ? 1.50 : 2.02, mountId: peer.mnt || null, noLev: !hasM, cosmetics: peer.cos, wingTier: peer.wt, outfitTier: peer.ot }
+        );
+      }
+      const bw = body.querySelector('#btnPeerWave');
+      if (bw) bw.onclick = () => { closeAllModals(); sendTownEmote('👋'); showZoneToast(`👋 已向【${peer.name}】拱手致意！`, '', 1800); };
+      const bo = body.querySelector('#btnPeerOk');
+      if (bo) bo.onclick = () => { sfx.gem(); closeAllModals(); };
+    }
+    const ov = document.getElementById('peerInspectOverlay');
+    if (ov) ov.classList.remove('hidden');
+  }
+  window.addEventListener('pagehide', () => { stopTownPresence(true); });
+
   async function fbSignOut() {
+    stopTownPresence(true);
     if (fbPlayerUnsub) { try { fbPlayerUnsub(); } catch (_) {} fbPlayerUnsub = null; }
     fbCloudDocConfirmed = false;
     if (!saveLockedByRemoteEpoch) {
@@ -18013,13 +18491,41 @@
     for (const npc of TOWN_NPCS) {
       drawables.push({ y: npc.y + 12, fn: () => drawTownNpc(ctx, npc, time, near && near.id === npc.id) });
     }
+    const _visPeers = typeof getActiveTownPeersList === 'function' ? getActiveTownPeersList() : [];
+    const _nowEmMs = Date.now();
+    for (const rp of _visPeers) {
+      if (rp.pet && PET_MAP[rp.pet]) {
+        const pObj = PET_MAP[rp.pet];
+        const py = rp.y - 6 + Math.sin(time * 2.5 + rp.x * 0.03) * 4;
+        drawables.push({ y: py + 9, fn: () => drawSpiritPet(ctx, rp.x - rp.dir * 28, py, pObj, time, rp.dir) });
+      }
+      drawables.push({
+        y: rp.y + 11,
+        fn: () => {
+          drawCultivator(ctx, rp.x, rp.y,
+            { realmTier: rp.r, sectId: rp.sec, gender: rp.g, appearance: rp.app },
+            rp.dir, rp.walkPhase || 0, time,
+            { scale: 1.18, mountId: rp.mnt || null, cosmetics: rp.cos, wingTier: rp.wt, outfitTier: rp.ot }
+          );
+          drawTownPeerNameplate(ctx, rp.x, rp.y, rp);
+          if (rp.em && rp.localEmAt && (_nowEmMs - rp.localEmAt) < 3800) {
+            drawTownEmoteBubble(ctx, rp.x, rp.y - 54, rp.em, _nowEmMs - rp.localEmAt, time);
+          }
+        },
+      });
+    }
     if (townPet) {
       const py = townPlayer.y - 6 + Math.sin(time * 2.5) * 4;
       drawables.push({ y: py + 10, fn: () => drawSpiritPet(ctx, townPlayer.x - townPlayer.dir * 30, py, townPet, time, townPlayer.dir) });
     }
     drawables.push({
       y: townPlayer.y + 12,
-      fn: () => drawCultivator(ctx, townPlayer.x, townPlayer.y, saveData.char, townPlayer.dir, townPlayer.walkPhase, time, { scale: 1.22 }),
+      fn: () => {
+        drawCultivator(ctx, townPlayer.x, townPlayer.y, saveData.char, townPlayer.dir, townPlayer.walkPhase, time, { scale: 1.22 });
+        if (selfTownEmote.em && (_nowEmMs - selfTownEmote.at) < 3800) {
+          drawTownEmoteBubble(ctx, townPlayer.x, townPlayer.y - 56, selfTownEmote.em, _nowEmMs - selfTownEmote.at, time);
+        }
+      },
     });
     drawables.sort((a, b) => a.y - b.y);
     if (_townFl) { ctx.fillStyle = 'rgba(24,36,40,0.16)'; ctx.fillRect(-750, -520, 1500, 1040); }
@@ -18493,6 +18999,7 @@
   }
 
   function createCombatState(stageId, trialObj = null, isEndless = false, difficulty = 'normal', endlessStartWave = 1, isXutian = false) {
+    if (typeof stopTownPresence === 'function') stopTownPresence(true);
     const startW = isEndless ? Math.max(1, Math.round(endlessStartWave || 1)) : 1;
     const xtFl0 = isXutian ? XUTIAN_FLOORS[0] : null;
     const stage = isXutian ? (STAGES[xtFl0.stageId - 1] || STAGES[13]) : isEndless ? getEndlessStageForWave(startW) : (trialObj ? trialObj : (STAGES[stageId - 1] || STAGES[0])), ch = saveData.char;
@@ -27360,7 +27867,7 @@
   let xutianTab = 'dungeon';
 
   function closeAllModals(runPending = true) {
-    ['stageOverlay','bagOverlay','vaultOverlay','xutianOverlay','xutianChoiceOverlay','xtRetreatConfirmOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','mountOverlay','codexOverlay','compareOverlay','dailyOverlay','leaderboardOverlay','wardrobeOverlay','charActionOverlay','seasonChestRevealOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    ['stageOverlay','bagOverlay','vaultOverlay','xutianOverlay','xutianChoiceOverlay','xtRetreatConfirmOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','mountOverlay','codexOverlay','compareOverlay','dailyOverlay','leaderboardOverlay','wardrobeOverlay','charActionOverlay','seasonChestRevealOverlay','peerInspectOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     pendingDowngradeUid = null;
     pendingDowngradeSlot = null;
     socketPickerCtx = null;
@@ -29450,6 +29957,7 @@
     saveData.equippedMount = mid;
     selectedMountId = mid;
     if (state) { recalcStats(); updateHotbarUI(); }
+    syncTownPresenceProfile(true);
     writeSave(); sfx.breakthrough();
     showZoneToast(`🐎 乘騎出征！【${m.icon} ${m.name}】`, `${formatMountStats(m, true)} · 縮地【${m.dashName}】`);
     if (activeModal === 'mounts') renderMountModal();
@@ -29459,6 +29967,7 @@
   function unequipMount() {
     saveData.equippedMount = null;
     if (state) { recalcStats(); updateHotbarUI(); }
+    syncTownPresenceProfile(true);
     writeSave(); sfx.gem();
     showZoneToast('🐎 已下馬休息', '騎寵圖鑑永久加成依然生效，隨時可再次乘騎！');
     if (activeModal === 'mounts') renderMountModal();
@@ -29840,6 +30349,7 @@
     if (!PET_MAP[pid] || !(saveData.pets && saveData.pets[pid] > 0)) return;
     saveData.equippedPet = pid;
     if (state) { recalcStats(); updateHotbarUI(); }
+    syncTownPresenceProfile(true);
     writeSave(); sfx.breakthrough();
     const pet = PET_MAP[pid];
     showZoneToast(`🐾 靈寵出戰！【${PET_TIERS[pet.tier].short}・${pet.name}】`, `${formatPetStats(pet)} · 自動撿物啟動`);
@@ -32294,6 +32804,7 @@
     }
     renderHudAvatar();
     writeSave(true);
+    syncTownPresenceProfile(true);
     sfx.breakthrough();
     closeAllModals();
     showZoneToast(
@@ -32580,6 +33091,7 @@
           }
           renderHudAvatar();
           writeSave(true);
+          syncTownPresenceProfile(true);
         }
         closeSeasonChestReveal();
         const wdOv = document.getElementById('wardrobeOverlay');
@@ -33063,6 +33575,7 @@
   }
   function openCharSelectOverlay() {
     if (isMandatoryGoogleMode() && !fbUser) { openAuthGate(); return; }
+    stopTownPresence(true);
     if (scene === 'combat' && state) syncPlayerToSave(false);
     if (activeSlotIdx >= 0 && charRoster.slots[activeSlotIdx] && saveData && saveData.char) {
       charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
@@ -33109,6 +33622,7 @@
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause','hudLvPenalty'].forEach(id => document.getElementById(id).classList.add('hidden'));
     const _xtSalv = salvagePendingXutianLootOnTown();
     renderHudAvatar(); updateHud(1);
+    startTownPresence();
     if (_xtSalv) {
       const sv = _xtSalv.salv;
       showZoneToast(`🏯 虛天殿斷線保底結算（上次已破 F${_xtSalv.floor}）`, `已自動搶救 50%（向上取整）：🐾碎片+${sv.shards} · 🎟️券+${sv.tickets} · ✨精魄+${sv.essence} · 💊補天丹+${sv.pills}`, 4200, { theme: 'success' });
@@ -34713,6 +35227,14 @@
       const tz = getTownZoom(), foc = getTownCamFocus();
       const wx = (e.clientX - viewW / 2) / tz + foc.x, wy = (e.clientY - viewH / 2) / tz + foc.y;
       for (const npc of TOWN_NPCS) if (Math.hypot(wx - npc.x, wy - npc.y) <= (npc.isProp ? 58 : 52) || (npc.portal && Math.hypot(wx - (npc.x + 98), wy - (npc.y + 8)) <= 48)) { npc.action(); pointerDown = false; return; }
+      if (showTownPeers) {
+        let hitPeer = null, bestD = 36;
+        for (const rp of getActiveTownPeersList()) {
+          const d = Math.hypot(wx - rp.x, wy - (rp.y - 6));
+          if (d < bestD) { bestD = d; hitPeer = rp; }
+        }
+        if (hitPeer) { sfx.gem(); openPeerInspectModal(hitPeer); pointerDown = false; return; }
+      }
     }
     if (e.pointerType === 'touch') { touchOrigin = { x: e.clientX, y: e.clientY }; touchCur = { x: e.clientX, y: e.clientY }; }
   });
@@ -34796,6 +35318,17 @@
   if (btnTEndless) btnTEndless.onclick = () => { sfx.init(); openStageModal('endless'); };
   const btnTXutian = document.getElementById('btnTownXutian');
   if (btnTXutian) btnTXutian.onclick = () => { sfx.init(); openStageModal('xutian'); };
+  const _btnPeersTog = document.getElementById('btnTownPeersToggle');
+  if (_btnPeersTog) _btnPeersTog.onclick = () => { sfx.init(); toggleShowTownPeers(); };
+  const _btnTownEm = document.getElementById('btnTownEmote');
+  if (_btnTownEm) _btnTownEm.onclick = () => {
+    sfx.init();
+    const tr = document.getElementById('townEmoteTray');
+    if (tr) tr.classList.toggle('hidden');
+  };
+  document.querySelectorAll('#townEmoteTray [data-town-em]').forEach(b => {
+    b.onclick = () => { sfx.init(); sendTownEmote(b.dataset.townEm); };
+  });
   const btnRefLb = document.getElementById('btnRefreshLb');
   if (btnRefLb) btnRefLb.onclick = () => { sfx.init(); fetchGlobalLeaderboard(true); };
   document.querySelectorAll('#dailyMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { dailyMobTab = b.dataset.dailytab; renderDailyModal(); });
@@ -34813,7 +35346,7 @@
     }
     if (scene === 'town' && (ch.realmTier || 0) >= 2) { sfx.init(); openStageModal('trials'); }
   };
-  ['btnCloseStages','btnCloseBag','btnCloseVault','btnCloseXutian','btnCloseTreasure','btnCloseStats','btnCloseAlchemy','btnCloseSave','btnCloseCore','btnClosePet','btnCloseMount','btnCloseCodex','btnCloseDaily','btnCloseLb','btnCloseWardrobe','btnWdCancel','btnResume'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = closeAllModals; });
+  ['btnCloseStages','btnCloseBag','btnCloseVault','btnCloseXutian','btnCloseTreasure','btnCloseStats','btnCloseAlchemy','btnCloseSave','btnCloseCore','btnClosePet','btnCloseMount','btnCloseCodex','btnCloseDaily','btnCloseLb','btnCloseWardrobe','btnWdCancel','btnResume','btnClosePeerInspect'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = closeAllModals; });
   const _btnWdSave = document.getElementById('btnWdSave');
   if (_btnWdSave) _btnWdSave.onclick = () => { sfx.init(); saveWardrobeChanges(); };
   const _btnCloseChestRev = document.getElementById('btnCloseChestReveal');
@@ -35297,7 +35830,9 @@
   };
 
   function updateTown(dt) {
-    townTime += dt; if (activeModal) return;
+    townTime += dt;
+    if (typeof tickTownPresence === 'function') tickTownPresence(dt);
+    if (activeModal) return;
     let mx = 0, my = 0;
     if (keys['w'] || keys['arrowup']) my -= 1; if (keys['s'] || keys['arrowdown']) my += 1;
     if (keys['a'] || keys['arrowleft']) mx -= 1; if (keys['d'] || keys['arrowright']) mx += 1;
