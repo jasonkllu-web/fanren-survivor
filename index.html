@@ -5763,7 +5763,7 @@
     { id:'leg_thunder',     name:'天雷引',   desc:'暴擊時 20% 機率降落額外天雷轟擊周圍敵群' },
     { id:'leg_leech',       name:'嗜血靈紋', desc:'斬殺妖獸時 22% 機率回復 2.5% 最大氣血' },
     { id:'leg_execute',     name:'破嬰殺機', desc:'對氣血低於 30% 的妖王造成額外 +24% 斬殺傷害' },
-    { id:'leg_nova',        name:'玄光反震', desc:'受到傷害時釋放金色靈波擊退並重創周圍妖獸' },
+    { id:'leg_nova',        name:'玄光反震', desc:'受到傷害時釋放金色靈波擊退並重創周圍妖獸（冷卻 1.2 秒）' },
     { id:'leg_dash',        name:'縮地秘紋', desc:'縮地衝刺冷卻縮短 28%，閃避更加從容' },
     // +10 Expanded 真＊暗金 Powers (calibrated to +10%~16% single-piece bracket)
     { id:'leg_sunder',      name:'破甲碎靈', desc:'命中首領或小王時施加 4 秒碎甲，降低目標防禦 16%' },
@@ -6619,110 +6619,110 @@
   // 6. 20 CULTIVATION REALM STAGES (60 Unique Non-Repeating 《凡人修仙傳》 Monsters — Every Stage Distinct!)
   // =========================================================================
   const STAGES = [
-    { id:1,  biome:'bamboo_valley',        name:'一・七玄門神手谷',   code:'凡人初試',  recLv:1,   ilvl:3,   miniName:'野狼幫頭目',     miniKind:'wolf_gang_thug',       bossName:'野狼幫幫主・賈天龍', bossKind:'human_boss', bossStyle:'bandit_lord',  bossCol:'#dc2626', bossSpd:88,  bossHpMult:1.05, bossDef:0.14, mobExp:16,   mobs:['wolf_gang_thug','mountain_wolf','wild_boar'],             theme:{ a:'#27382b', b:'#1e2d22', road:'#5a5346', acc:'#6ee7b7', vig:'rgba(8,16,12,0.44)',  atm:'#86efac' } },
-    { id:2,  biome:'mo_manor_night',       name:'二・嘉元城墨府夜戰', code:'凡人試煉',  recLv:6,   ilvl:8,   miniName:'驚蛟會殺手頭領', miniKind:'jingjiao_assassin',    bossName:'墨居仁・奪舍傀儡',   bossKind:'human_boss', bossStyle:'elder_mo',     bossCol:'#0f766e', bossSpd:76,  bossHpMult:1.15, bossDef:0.22, mobExp:28,   mobs:['jingjiao_assassin','mo_iron_puppet','night_viper'],       theme:{ a:'#202c30', b:'#182226', road:'#3c454a', acc:'#5eead4', vig:'rgba(6,12,18,0.52)',  atm:'#99f6e4' } },
-    { id:3,  biome:'tainan_market_trail',  name:'三・太南山小會外',   code:'煉氣初期',  recLv:10,  ilvl:12,  miniName:'散修劫匪頭目',   miniKind:'rogue_cultivator',     bossName:'黑煞墨蛟',           bossKind:'snake',      bossStyle:'ink_dragon',   bossCol:'#15803d', bossSpd:102, bossHpMult:1.12, bossDef:0.20, mobExp:45,   mobs:['rogue_cultivator','spirit_fox','jade_toad'],              theme:{ a:'#2e3a33', b:'#242e29', road:'#635a4b', acc:'#4ade80', vig:'rgba(8,18,16,0.46)',  atm:'#bbf7d0' } },
-    { id:4,  biome:'maple_herb_garden',    name:'四・黃楓谷外百草園', code:'煉氣中期',  recLv:15,  ilvl:17,  miniName:'狂暴鐵甲豬王',   miniKind:'iron_boar',            bossName:'赤目妖狼王',         bossKind:'wolf',       bossStyle:'wolf_king',    bossCol:'#94a3b8', bossSpd:108, bossHpMult:0.88, bossDef:0.08, mobExp:68,   mobs:['iron_boar','spirit_ape','poison_bee'],                    theme:{ a:'#383924', b:'#2c2d1c', road:'#6b5a42', acc:'#f59e0b', vig:'rgba(16,14,8,0.46)',  atm:'#fbbf24' } },
-    { id:5,  biome:'scarlet_marsh',        name:'五・血色禁地外圍',   code:'煉氣後期',  recLv:20,  ilvl:22,  miniName:'巨劍門精銳弟子', miniKind:'giant_moon_disciple',  bossName:'血玉蜘蛛王',         bossKind:'spider',     bossStyle:'spider_king',  bossCol:'#dc2626', bossSpd:82,  bossHpMult:1.08, bossDef:0.18, mobExp:98,   mobs:['giant_moon_disciple','blood_spider','vine_monster'],      theme:{ a:'#3a2527', b:'#2c1a1c', road:'#543d39', acc:'#f87171', vig:'rgba(30,8,10,0.52)',  atm:'#fca5a5' } },
-    { id:6,  biome:'scarlet_ruins',        name:'六・血色禁地中心',   code:'築基前夕',  recLv:25,  ilvl:27,  miniName:'天闕堡執法弟子', miniKind:'tianque_disciple',     bossName:'天闕堡・封岳',       bossKind:'human_boss', bossStyle:'feng_yue',     bossCol:'#dc2626', bossSpd:92,  bossHpMult:1.05, bossDef:0.20, mobExp:135,  mobs:['tianque_disciple','copper_golem','flame_tiger'],          theme:{ a:'#362124', b:'#29171a', road:'#4d3b38', acc:'#fb7185', vig:'rgba(34,8,10,0.52)',  atm:'#fda4af' } },
-    { id:7,  biome:'blood_altar_palace',   name:'七・越京黑煞教總壇', code:'築基初期',  recLv:30,  ilvl:32,  miniName:'黑煞血侍護法',   miniKind:'heisha_acolyte',       bossName:'黑煞教主・血魔化身', bossKind:'human_boss', bossStyle:'blood_master', bossCol:'#991b1b', bossSpd:94,  bossHpMult:1.18, bossDef:0.12, mobExp:180,  mobs:['heisha_acolyte','blood_zombie','blood_bat'],              theme:{ a:'#2c1b20', b:'#211317', road:'#422b30', acc:'#ef4444', vig:'rgba(34,6,10,0.54)',  atm:'#ef4444' } },
-    { id:8,  biome:'sect_war_ruins',       name:'八・黃楓谷護山血戰', code:'築基宗門戰',recLv:35,  ilvl:37,  miniName:'鬼靈門築基執事', miniKind:'ghost_sect_disciple',  bossName:'王蟬・血靈少主',     bossKind:'human_boss', bossStyle:'feng_yue',     bossCol:'#b91c1c', bossSpd:100, bossHpMult:0.92, bossDef:0.12, mobExp:240,  mobs:['ghost_sect_disciple','he_huan_assassin','bone_hound'],    theme:{ a:'#343228', b:'#28261e', road:'#594e3f', acc:'#facc15', vig:'rgba(24,14,8,0.52)',  atm:'#fb923c' } },
-    { id:9,  biome:'star_sea_coast',       name:'九・亂星海魁星島',   code:'築基中期',  recLv:40,  ilvl:42,  miniName:'星宮巡海統領',   miniKind:'star_palace_guard',    bossName:'紫電毒蟒皇',         bossKind:'snake',      bossStyle:'storm_serpent',bossCol:'#0284c7', bossSpd:106, bossHpMult:0.90, bossDef:0.10, mobExp:315,  mobs:['star_palace_guard','sea_crab','lightning_serpent'],       theme:{ a:'#183446', b:'#112736', road:'#4a5e6d', acc:'#38bdf8', vig:'rgba(6,16,28,0.50)',  atm:'#bae6fd' } },
-    { id:10, biome:'outer_sea_atoll',      name:'十・亂星海外海妖島', code:'妖丹狩獵',  recLv:45,  ilvl:47,  miniName:'外海妖鵬統領',   miniKind:'wind_roc',             bossName:'金背妖螂皇',         bossKind:'beetle',     bossStyle:'beetle_king',  bossCol:'#eab308', bossSpd:112, bossHpMult:0.86, bossDef:0.16, mobExp:410,  mobs:['gold_mantis','coral_turtle','wind_roc'],                  theme:{ a:'#152f3d', b:'#0f232e', road:'#47545c', acc:'#facc15', vig:'rgba(6,18,30,0.52)',  atm:'#fde68a' } },
-    { id:11, biome:'jiyin_ghost_cavern',   name:'十一・極陰島玄骨洞', code:'築基後期',  recLv:50,  ilvl:52,  miniName:'銀甲煉屍大將',   miniKind:'silver_jiangshi',      bossName:'烏醜・極陰魔徒',     bossKind:'human_boss', bossStyle:'jiyin_master', bossCol:'#7c3aed', bossSpd:92,  bossHpMult:0.90, bossDef:0.10, mobExp:530,  mobs:['jiyin_disciple','silver_jiangshi','soul_wraith'],         theme:{ a:'#211a33', b:'#181226', road:'#3b324f', acc:'#c084fc', vig:'rgba(14,6,28,0.56)',  atm:'#d8b4fe' } },
-    { id:12, biome:'ice_fire_corridor',    name:'十二・虛天殿冰火道', code:'結丹前夕',  recLv:55,  ilvl:57,  miniName:'虛天寒玉傀將',   miniKind:'ice_puppet',           bossName:'血玉魔蛛后',         bossKind:'spider',     bossStyle:'spider_queen', bossCol:'#be123c', bossSpd:84,  bossHpMult:1.14, bossDef:0.20, mobExp:680,  mobs:['ice_puppet','frost_spider','flame_toad'],                 theme:{ a:'#1c2a3e', b:'#2e1c1a', road:'#4c556b', acc:'#60a5fa', vig:'rgba(10,14,28,0.54)', atm:'#93c5fd' } },
-    { id:13, biome:'xutian_inner_hall',    name:'十三・虛天殿內殿',   code:'結丹初期',  recLv:60,  ilvl:62,  miniName:'虛天金甲衛長',   miniKind:'xutian_guard',         bossName:'極陰祖師・玄骨魔影', bossKind:'human_boss', bossStyle:'jiyin_master', bossCol:'#6366f1', bossSpd:94,  bossHpMult:0.88, bossDef:0.09, mobExp:880,  mobs:['xutian_guard','ghost_skull','dark_ape'],                  theme:{ a:'#1e2438', b:'#161b2b', road:'#3b4361', acc:'#eab308', vig:'rgba(8,10,26,0.56)',  atm:'#c7d2fe' } },
-    { id:14, biome:'steppe_ancient_array', name:'十四・落雲宗古陣外', code:'結丹中期',  recLv:66,  ilvl:68,  miniName:'慕蘭法士先鋒',   miniKind:'mulan_shaman',         bossName:'慕蘭神師・法相',     bossKind:'human_boss', bossStyle:'elder_mo',     bossCol:'#0d9488', bossSpd:88,  bossHpMult:1.16, bossDef:0.22, mobExp:1160, mobs:['mulan_shaman','steppe_eagle','thunder_tiger'],            theme:{ a:'#263830', b:'#1d2b25', road:'#4e5950', acc:'#2dd4bf', vig:'rgba(8,20,16,0.52)',  atm:'#99f6e4' } },
-    { id:15, biome:'devilfall_canyon',     name:'十五・墜魔谷外谷',   code:'古魔侵襲',  recLv:72,  ilvl:74,  miniName:'魔氣蝕心邪修',   miniKind:'corrupted_cultivator', bossName:'靈燭古魔將',         bossKind:'boss_demon', bossStyle:'flame_demon',  bossCol:'#ea580c', bossSpd:82,  bossHpMult:1.22, bossDef:0.26, mobExp:1520, mobs:['corrupted_cultivator','magic_eye','demon_beetle'],        theme:{ a:'#301e1a', b:'#241512', road:'#4f3a33', acc:'#fb923c', vig:'rgba(28,10,6,0.56)',  atm:'#fdba74' } },
-    { id:16, biome:'devilfall_rift',       name:'十六・墜魔谷魔隙',   code:'結丹後期',  recLv:78,  ilvl:80,  miniName:'域外魔卒統領',   miniKind:'outer_demon_grunt',    bossName:'古魔・血焰魔尊',     bossKind:'boss_demon', bossStyle:'flame_demon',  bossCol:'#f97316', bossSpd:86,  bossHpMult:1.18, bossDef:0.24, mobExp:2000, mobs:['outer_demon_grunt','magma_golem','hell_bat'],             theme:{ a:'#261614', b:'#1b0e0d', road:'#422c27', acc:'#f97316', vig:'rgba(32,8,6,0.58)',   atm:'#fb923c' } },
-    { id:17, biome:'kunwu_seal_hall',      name:'十七・昆吾山封魔殿', code:'結丹圓滿',  recLv:84,  ilvl:86,  miniName:'鎮魔金甲神將皇', miniKind:'kunwu_knight',         bossName:'銀翅夜叉王',         bossKind:'boss_demon', bossStyle:'yaksha',       bossCol:'#a855f7', bossSpd:114, bossHpMult:0.86, bossDef:0.14, mobExp:2650, mobs:['kunwu_knight','yin_fox','ghost_lantern'],                 theme:{ a:'#221b30', b:'#181224', road:'#3e3552', acc:'#c084fc', vig:'rgba(16,8,28,0.58)',  atm:'#e9d5ff' } },
-    { id:18, biome:'demon_gold_peaks',     name:'十八・魔金山脈深處', code:'半步元嬰',  recLv:90,  ilvl:92,  miniName:'逆星盟結丹客卿', miniKind:'reverse_star_elder',   bossName:'六極魔聖・溫天仁',   bossKind:'human_boss', bossStyle:'wentianren',   bossCol:'#e11d48', bossSpd:104, bossHpMult:0.94, bossDef:0.16, mobExp:3500, mobs:['reverse_star_elder','six_path_demon','venom_crab'],       theme:{ a:'#21161e', b:'#170f15', road:'#3d2a36', acc:'#f43f5e', vig:'rgba(26,6,16,0.60)',  atm:'#fda4af' } },
-    { id:19, biome:'ancient_demon_realm',  name:'十九・墜魔谷古魔界', code:'元嬰初劫',  recLv:95,  ilvl:96,  miniName:'血翅魔夜叉統領', miniKind:'blood_yaksha',         bossName:'呼老魔・天煞魔軀',   bossKind:'boss_demon', bossStyle:'flame_demon',  bossCol:'#dc2626', bossSpd:88,  bossHpMult:1.24, bossDef:0.26, mobExp:4600, mobs:['blood_yaksha','abyss_skull','void_eye'],                  theme:{ a:'#1d1014', b:'#13090c', road:'#382126', acc:'#ef4444', vig:'rgba(30,4,10,0.62)',  atm:'#f87171' } },
-    { id:20, biome:'celestial_blood_domain',name:'二十・血天大陸仙域', code:'元嬰終極戰',recLv:100, ilvl:100, miniName:'涅槃天魔禁衛皇', miniKind:'true_demon_guard',     bossName:'真魔始祖・涅槃',     bossKind:'boss_demon', bossStyle:'primordial',   bossCol:'#f59e0b', bossSpd:94,  bossHpMult:1.20, bossDef:0.28, mobExp:6000, mobs:['true_demon_guard','celestial_roc','primordial_wraith'],   theme:{ a:'#1c1610', b:'#120e0a', road:'#3b301f', acc:'#f59e0b', vig:'rgba(22,12,4,0.62)',  atm:'#fde68a' } },
+    { id:1,  biome:'bamboo_valley',        name:'一・七玄門神手谷',   code:'凡人初試',  recLv:1,   ilvl:3,   miniName:'野狼幫頭目',     miniKind:'wolf_gang_thug',       bossName:'野狼幫幫主・賈天龍', bossKind:'human_boss', bossStyle:'bandit_lord',  bossCol:'#dc2626', bossSpd:96,  bossHpMult:1.05, bossDef:0.14, mobExp:16,   mobs:['wolf_gang_thug','mountain_wolf','wild_boar'],             theme:{ a:'#27382b', b:'#1e2d22', road:'#5a5346', acc:'#6ee7b7', vig:'rgba(8,16,12,0.44)',  atm:'#86efac' } },
+    { id:2,  biome:'mo_manor_night',       name:'二・嘉元城墨府夜戰', code:'凡人試煉',  recLv:6,   ilvl:8,   miniName:'驚蛟會殺手頭領', miniKind:'jingjiao_assassin',    bossName:'墨居仁・奪舍傀儡',   bossKind:'human_boss', bossStyle:'elder_mo',     bossCol:'#0f766e', bossSpd:82,  bossHpMult:1.15, bossDef:0.22, mobExp:28,   mobs:['jingjiao_assassin','mo_iron_puppet','night_viper'],       theme:{ a:'#202c30', b:'#182226', road:'#3c454a', acc:'#5eead4', vig:'rgba(6,12,18,0.52)',  atm:'#99f6e4' } },
+    { id:3,  biome:'tainan_market_trail',  name:'三・太南山小會外',   code:'煉氣初期',  recLv:10,  ilvl:12,  miniName:'散修劫匪頭目',   miniKind:'rogue_cultivator',     bossName:'黑煞墨蛟',           bossKind:'snake',      bossStyle:'ink_dragon',   bossCol:'#15803d', bossSpd:110, bossHpMult:1.12, bossDef:0.20, mobExp:45,   mobs:['rogue_cultivator','spirit_fox','jade_toad'],              theme:{ a:'#2e3a33', b:'#242e29', road:'#635a4b', acc:'#4ade80', vig:'rgba(8,18,16,0.46)',  atm:'#bbf7d0' } },
+    { id:4,  biome:'maple_herb_garden',    name:'四・黃楓谷外百草園', code:'煉氣中期',  recLv:15,  ilvl:17,  miniName:'狂暴鐵甲豬王',   miniKind:'iron_boar',            bossName:'赤目妖狼王',         bossKind:'wolf',       bossStyle:'wolf_king',    bossCol:'#94a3b8', bossSpd:116, bossHpMult:0.88, bossDef:0.08, mobExp:68,   mobs:['iron_boar','spirit_ape','poison_bee'],                    theme:{ a:'#383924', b:'#2c2d1c', road:'#6b5a42', acc:'#f59e0b', vig:'rgba(16,14,8,0.46)',  atm:'#fbbf24' } },
+    { id:5,  biome:'scarlet_marsh',        name:'五・血色禁地外圍',   code:'煉氣後期',  recLv:20,  ilvl:22,  miniName:'巨劍門精銳弟子', miniKind:'giant_moon_disciple',  bossName:'血玉蜘蛛王',         bossKind:'spider',     bossStyle:'spider_king',  bossCol:'#dc2626', bossSpd:92,  bossHpMult:1.08, bossDef:0.18, mobExp:98,   mobs:['giant_moon_disciple','blood_spider','vine_monster'],      theme:{ a:'#3a2527', b:'#2c1a1c', road:'#543d39', acc:'#f87171', vig:'rgba(30,8,10,0.52)',  atm:'#fca5a5' } },
+    { id:6,  biome:'scarlet_ruins',        name:'六・血色禁地中心',   code:'築基前夕',  recLv:25,  ilvl:27,  miniName:'天闕堡執法弟子', miniKind:'tianque_disciple',     bossName:'天闕堡・封岳',       bossKind:'human_boss', bossStyle:'feng_yue',     bossCol:'#dc2626', bossSpd:100,  bossHpMult:1.05, bossDef:0.20, mobExp:135,  mobs:['tianque_disciple','copper_golem','flame_tiger'],          theme:{ a:'#362124', b:'#29171a', road:'#4d3b38', acc:'#fb7185', vig:'rgba(34,8,10,0.52)',  atm:'#fda4af' } },
+    { id:7,  biome:'blood_altar_palace',   name:'七・越京黑煞教總壇', code:'築基初期',  recLv:30,  ilvl:32,  miniName:'黑煞血侍護法',   miniKind:'heisha_acolyte',       bossName:'黑煞教主・血魔化身', bossKind:'human_boss', bossStyle:'blood_master', bossCol:'#991b1b', bossSpd:106,  bossHpMult:1.18, bossDef:0.12, mobExp:180,  mobs:['heisha_acolyte','blood_zombie','blood_bat'],              theme:{ a:'#2c1b20', b:'#211317', road:'#422b30', acc:'#ef4444', vig:'rgba(34,6,10,0.54)',  atm:'#ef4444' } },
+    { id:8,  biome:'sect_war_ruins',       name:'八・黃楓谷護山血戰', code:'築基宗門戰',recLv:35,  ilvl:37,  miniName:'鬼靈門築基執事', miniKind:'ghost_sect_disciple',  bossName:'王蟬・血靈少主',     bossKind:'human_boss', bossStyle:'feng_yue',     bossCol:'#b91c1c', bossSpd:108, bossHpMult:0.92, bossDef:0.12, mobExp:240,  mobs:['ghost_sect_disciple','he_huan_assassin','bone_hound'],    theme:{ a:'#343228', b:'#28261e', road:'#594e3f', acc:'#facc15', vig:'rgba(24,14,8,0.52)',  atm:'#fb923c' } },
+    { id:9,  biome:'star_sea_coast',       name:'九・亂星海魁星島',   code:'築基中期',  recLv:40,  ilvl:42,  miniName:'星宮巡海統領',   miniKind:'star_palace_guard',    bossName:'紫電毒蟒皇',         bossKind:'snake',      bossStyle:'storm_serpent',bossCol:'#0284c7', bossSpd:114, bossHpMult:0.90, bossDef:0.10, mobExp:315,  mobs:['star_palace_guard','sea_crab','lightning_serpent'],       theme:{ a:'#183446', b:'#112736', road:'#4a5e6d', acc:'#38bdf8', vig:'rgba(6,16,28,0.50)',  atm:'#bae6fd' } },
+    { id:10, biome:'outer_sea_atoll',      name:'十・亂星海外海妖島', code:'妖丹狩獵',  recLv:45,  ilvl:47,  miniName:'外海妖鵬統領',   miniKind:'wind_roc',             bossName:'金背妖螂皇',         bossKind:'beetle',     bossStyle:'beetle_king',  bossCol:'#eab308', bossSpd:120, bossHpMult:0.86, bossDef:0.16, mobExp:410,  mobs:['gold_mantis','coral_turtle','wind_roc'],                  theme:{ a:'#152f3d', b:'#0f232e', road:'#47545c', acc:'#facc15', vig:'rgba(6,18,30,0.52)',  atm:'#fde68a' } },
+    { id:11, biome:'jiyin_ghost_cavern',   name:'十一・極陰島玄骨洞', code:'築基後期',  recLv:50,  ilvl:52,  miniName:'銀甲煉屍大將',   miniKind:'silver_jiangshi',      bossName:'烏醜・極陰魔徒',     bossKind:'human_boss', bossStyle:'jiyin_master', bossCol:'#7c3aed', bossSpd:100,  bossHpMult:0.90, bossDef:0.10, mobExp:530,  mobs:['jiyin_disciple','silver_jiangshi','soul_wraith'],         theme:{ a:'#211a33', b:'#181226', road:'#3b324f', acc:'#c084fc', vig:'rgba(14,6,28,0.56)',  atm:'#d8b4fe' } },
+    { id:12, biome:'ice_fire_corridor',    name:'十二・虛天殿冰火道', code:'結丹前夕',  recLv:55,  ilvl:57,  miniName:'虛天寒玉傀將',   miniKind:'ice_puppet',           bossName:'血玉魔蛛后',         bossKind:'spider',     bossStyle:'spider_queen', bossCol:'#be123c', bossSpd:94,  bossHpMult:1.14, bossDef:0.20, mobExp:680,  mobs:['ice_puppet','frost_spider','flame_toad'],                 theme:{ a:'#1c2a3e', b:'#2e1c1a', road:'#4c556b', acc:'#60a5fa', vig:'rgba(10,14,28,0.54)', atm:'#93c5fd' } },
+    { id:13, biome:'xutian_inner_hall',    name:'十三・虛天殿內殿',   code:'結丹初期',  recLv:60,  ilvl:62,  miniName:'虛天金甲衛長',   miniKind:'xutian_guard',         bossName:'極陰祖師・玄骨魔影', bossKind:'human_boss', bossStyle:'jiyin_master', bossCol:'#6366f1', bossSpd:100,  bossHpMult:0.88, bossDef:0.09, mobExp:880,  mobs:['xutian_guard','ghost_skull','dark_ape'],                  theme:{ a:'#1e2438', b:'#161b2b', road:'#3b4361', acc:'#eab308', vig:'rgba(8,10,26,0.56)',  atm:'#c7d2fe' } },
+    { id:14, biome:'steppe_ancient_array', name:'十四・落雲宗古陣外', code:'結丹中期',  recLv:66,  ilvl:68,  miniName:'慕蘭法士先鋒',   miniKind:'mulan_shaman',         bossName:'慕蘭神師・法相',     bossKind:'human_boss', bossStyle:'elder_mo',     bossCol:'#0d9488', bossSpd:96,  bossHpMult:1.16, bossDef:0.22, mobExp:1160, mobs:['mulan_shaman','steppe_eagle','thunder_tiger'],            theme:{ a:'#263830', b:'#1d2b25', road:'#4e5950', acc:'#2dd4bf', vig:'rgba(8,20,16,0.52)',  atm:'#99f6e4' } },
+    { id:15, biome:'devilfall_canyon',     name:'十五・墜魔谷外谷',   code:'古魔侵襲',  recLv:72,  ilvl:74,  miniName:'魔氣蝕心邪修',   miniKind:'corrupted_cultivator', bossName:'靈燭古魔將',         bossKind:'boss_demon', bossStyle:'flame_demon',  bossCol:'#ea580c', bossSpd:90,  bossHpMult:1.22, bossDef:0.26, mobExp:1520, mobs:['corrupted_cultivator','magic_eye','demon_beetle'],        theme:{ a:'#301e1a', b:'#241512', road:'#4f3a33', acc:'#fb923c', vig:'rgba(28,10,6,0.56)',  atm:'#fdba74' } },
+    { id:16, biome:'devilfall_rift',       name:'十六・墜魔谷魔隙',   code:'結丹後期',  recLv:78,  ilvl:80,  miniName:'域外魔卒統領',   miniKind:'outer_demon_grunt',    bossName:'古魔・血焰魔尊',     bossKind:'boss_demon', bossStyle:'flame_demon',  bossCol:'#f97316', bossSpd:94,  bossHpMult:1.18, bossDef:0.24, mobExp:2000, mobs:['outer_demon_grunt','magma_golem','hell_bat'],             theme:{ a:'#261614', b:'#1b0e0d', road:'#422c27', acc:'#f97316', vig:'rgba(32,8,6,0.58)',   atm:'#fb923c' } },
+    { id:17, biome:'kunwu_seal_hall',      name:'十七・昆吾山封魔殿', code:'結丹圓滿',  recLv:84,  ilvl:86,  miniName:'鎮魔金甲神將皇', miniKind:'kunwu_knight',         bossName:'銀翅夜叉王',         bossKind:'boss_demon', bossStyle:'yaksha',       bossCol:'#a855f7', bossSpd:122, bossHpMult:0.86, bossDef:0.14, mobExp:2650, mobs:['kunwu_knight','yin_fox','ghost_lantern'],                 theme:{ a:'#221b30', b:'#181224', road:'#3e3552', acc:'#c084fc', vig:'rgba(16,8,28,0.58)',  atm:'#e9d5ff' } },
+    { id:18, biome:'demon_gold_peaks',     name:'十八・魔金山脈深處', code:'半步元嬰',  recLv:90,  ilvl:92,  miniName:'逆星盟結丹客卿', miniKind:'reverse_star_elder',   bossName:'六極魔聖・溫天仁',   bossKind:'human_boss', bossStyle:'wentianren',   bossCol:'#e11d48', bossSpd:112, bossHpMult:0.94, bossDef:0.16, mobExp:3500, mobs:['reverse_star_elder','six_path_demon','venom_crab'],       theme:{ a:'#21161e', b:'#170f15', road:'#3d2a36', acc:'#f43f5e', vig:'rgba(26,6,16,0.60)',  atm:'#fda4af' } },
+    { id:19, biome:'ancient_demon_realm',  name:'十九・墜魔谷古魔界', code:'元嬰初劫',  recLv:95,  ilvl:96,  miniName:'血翅魔夜叉統領', miniKind:'blood_yaksha',         bossName:'呼老魔・天煞魔軀',   bossKind:'boss_demon', bossStyle:'flame_demon',  bossCol:'#dc2626', bossSpd:96,  bossHpMult:1.24, bossDef:0.26, mobExp:4600, mobs:['blood_yaksha','abyss_skull','void_eye'],                  theme:{ a:'#1d1014', b:'#13090c', road:'#382126', acc:'#ef4444', vig:'rgba(30,4,10,0.62)',  atm:'#f87171' } },
+    { id:20, biome:'celestial_blood_domain',name:'二十・血天大陸仙域', code:'元嬰終極戰',recLv:100, ilvl:100, miniName:'涅槃天魔禁衛皇', miniKind:'true_demon_guard',     bossName:'真魔始祖・涅槃',     bossKind:'boss_demon', bossStyle:'primordial',   bossCol:'#f59e0b', bossSpd:106,  bossHpMult:1.20, bossDef:0.28, mobExp:6000, mobs:['true_demon_guard','celestial_roc','primordial_wraith'],   theme:{ a:'#1c1610', b:'#120e0a', road:'#3b301f', acc:'#f59e0b', vig:'rgba(22,12,4,0.62)',  atm:'#fde68a' } },
   ];
 
   // 60 Completely Unique 《凡人修仙傳》 Lore Monsters (Max 1 ranged mob per stage + 2 melee mobs so screen stays clean!)
   const MOB_TYPES = {
     // Stage 1: 七玄門神手谷 (0 ranged mobs)
-    wolf_gang_thug:       { name:'野狼幫刀客',   human:true,  style:'bandit',           color:'#b45309', r:16, spd:70,  hpMult:1.02, def:0.10 },
-    mountain_wolf:        { name:'神手谷灰狼',   human:false, shape:'wolf',             color:'#94a3b8', r:15, spd:96,  hpMult:0.80, def:0.04 },
-    wild_boar:            { name:'山林黑鬃豬',   human:false, shape:'boar',             color:'#78716c', r:16, spd:64,  hpMult:1.24, def:0.18 },
+    wolf_gang_thug:       { name:'野狼幫刀客',   human:true,  style:'bandit',           color:'#b45309', r:16, spd:92,  hpMult:1.02, def:0.10 },
+    mountain_wolf:        { name:'神手谷灰狼',   human:false, shape:'wolf',             color:'#94a3b8', r:15, spd:130, hpMult:0.80, def:0.04 },
+    wild_boar:            { name:'山林黑鬃豬',   human:false, shape:'boar',             color:'#78716c', r:16, spd:90,  hpMult:1.24, def:0.18 },
     // Stage 2: 嘉元城墨府夜戰 (1 ranged mob: night_viper; jingjiao_assassin = melee)
-    jingjiao_assassin:    { name:'驚蛟會殺手',   human:true,  style:'assassin',         color:'#334155', r:15, spd:104, hpMult:0.78, def:0.05 },
-    mo_iron_puppet:       { name:'墨府鐵甲屍奴', human:true,  style:'corpse_puppet',    color:'#64748b', r:17, spd:54,  hpMult:1.38, def:0.28 },
-    night_viper:          { name:'五毒青竹蛇',   human:false, shape:'snake',            color:'#15803d', r:15, spd:82,  hpMult:0.78, def:0.05, ranged:true, proj:{ style:'venom', color:'#4ade80', spd:230, cd:2.35, cnt:1, spread:0,    r:6.5, range:390 } },
+    jingjiao_assassin:    { name:'驚蛟會殺手',   human:true,  style:'assassin',         color:'#334155', r:15, spd:138, hpMult:0.78, def:0.05 },
+    mo_iron_puppet:       { name:'墨府鐵甲屍奴', human:true,  style:'corpse_puppet',    color:'#64748b', r:17, spd:64,  hpMult:1.38, def:0.28 },
+    night_viper:          { name:'五毒青竹蛇',   human:false, shape:'snake',            color:'#15803d', r:15, spd:112, hpMult:0.78, def:0.05, ranged:true, proj:{ style:'venom', color:'#4ade80', spd:230, cd:2.35, cnt:1, spread:0,    r:6.5, range:390 } },
     // Stage 3: 太南山小會外 (1 ranged mob: rogue_cultivator; jade_toad = melee)
-    rogue_cultivator:     { name:'太南劫道散修', human:true,  style:'rogue',            color:'#0f766e', r:16, spd:72,  hpMult:0.96, def:0.10, ranged:true, proj:{ style:'sword', color:'#5eead4', spd:265, cd:2.35, cnt:1, spread:0,    r:6,   range:400 } },
-    spirit_fox:           { name:'青丘靈尾狐',   human:false, shape:'fox',              color:'#fb923c', r:15, spd:98,  hpMult:0.82, def:0.05 },
-    jade_toad:            { name:'沼澤青玉蟾',   human:false, shape:'toad',             color:'#16a34a', r:16, spd:64,  hpMult:1.22, def:0.16 },
+    rogue_cultivator:     { name:'太南劫道散修', human:true,  style:'rogue',            color:'#0f766e', r:16, spd:90,  hpMult:0.96, def:0.10, ranged:true, proj:{ style:'sword', color:'#5eead4', spd:265, cd:2.35, cnt:1, spread:0,    r:6,   range:400 } },
+    spirit_fox:           { name:'青丘靈尾狐',   human:false, shape:'fox',              color:'#fb923c', r:15, spd:136, hpMult:0.82, def:0.05 },
+    jade_toad:            { name:'沼澤青玉蟾',   human:false, shape:'toad',             color:'#16a34a', r:16, spd:74,  hpMult:1.22, def:0.16 },
     // Stage 4: 黃楓谷外百草園 (1 ranged mob: poison_bee)
-    iron_boar:            { name:'鐵甲靈鬃豬',   human:false, shape:'boar',             color:'#57534e', r:17, spd:66,  hpMult:1.30, def:0.24 },
-    spirit_ape:           { name:'靈山白毛猿',   human:false, shape:'ape',              color:'#cbd5e1', r:17, spd:76,  hpMult:1.16, def:0.14 },
-    poison_bee:           { name:'噬靈金尾蜂',   human:false, shape:'bee',              color:'#eab308', r:14, spd:110, hpMult:0.64, def:0.02, ranged:true, proj:{ style:'dart',  color:'#fde047', spd:290, cd:2.20, cnt:1, spread:0,    r:5.5, range:390 } },
+    iron_boar:            { name:'鐵甲靈鬃豬',   human:false, shape:'boar',             color:'#57534e', r:17, spd:92,  hpMult:1.30, def:0.24 },
+    spirit_ape:           { name:'靈山白毛猿',   human:false, shape:'ape',              color:'#cbd5e1', r:17, spd:104, hpMult:1.16, def:0.14 },
+    poison_bee:           { name:'噬靈金尾蜂',   human:false, shape:'bee',              color:'#eab308', r:14, spd:142, hpMult:0.64, def:0.02, ranged:true, proj:{ style:'dart',  color:'#fde047', spd:290, cd:2.20, cnt:1, spread:0,    r:5.5, range:390 } },
     // Stage 5: 血色禁地外圍 (1 ranged mob: blood_spider; giant_moon_disciple = melee)
-    giant_moon_disciple:  { name:'巨劍門弟子',   human:true,  style:'rival_disciple',   color:'#be123c', r:16, spd:76,  hpMult:1.08, def:0.15 },
-    blood_spider:         { name:'血玉妖蛛',     human:false, shape:'spider',           color:'#dc2626', r:16, spd:78,  hpMult:0.86, def:0.08, ranged:true, proj:{ style:'web',   color:'#f87171', spd:215, cd:2.50, cnt:1, spread:0,    r:7,   range:375 } },
-    vine_monster:         { name:'噬血古藤妖',   human:false, shape:'vine',             color:'#15803d', r:17, spd:48,  hpMult:1.36, def:0.20 },
+    giant_moon_disciple:  { name:'巨劍門弟子',   human:true,  style:'rival_disciple',   color:'#be123c', r:16, spd:100, hpMult:1.08, def:0.15 },
+    blood_spider:         { name:'血玉妖蛛',     human:false, shape:'spider',           color:'#dc2626', r:16, spd:106, hpMult:0.86, def:0.08, ranged:true, proj:{ style:'web',   color:'#f87171', spd:215, cd:2.50, cnt:1, spread:0,    r:7,   range:375 } },
+    vine_monster:         { name:'噬血古藤妖',   human:false, shape:'vine',             color:'#15803d', r:17, spd:56,  hpMult:1.36, def:0.20 },
     // Stage 6: 血色禁地中心 (1 ranged mob: copper_golem)
-    tianque_disciple:     { name:'天闕堡刀修',   human:true,  style:'tianque',          color:'#991b1b', r:16, spd:74,  hpMult:1.06, def:0.15 },
-    copper_golem:         { name:'禁地青銅傀儡', human:false, shape:'golem',            color:'#b45309', r:18, spd:52,  hpMult:1.42, def:0.32, ranged:true, proj:{ style:'beam',  color:'#facc15', spd:260, cd:2.65, cnt:2, spread:0.24, r:7,   range:420 } },
-    flame_tiger:          { name:'赤炎烈虎獸',   human:false, shape:'tiger',            color:'#ea580c', r:17, spd:94,  hpMult:1.08, def:0.10 },
+    tianque_disciple:     { name:'天闕堡刀修',   human:true,  style:'tianque',          color:'#991b1b', r:16, spd:98,  hpMult:1.06, def:0.15 },
+    copper_golem:         { name:'禁地青銅傀儡', human:false, shape:'golem',            color:'#b45309', r:18, spd:62,  hpMult:1.42, def:0.32, ranged:true, proj:{ style:'beam',  color:'#facc15', spd:260, cd:2.65, cnt:2, spread:0.24, r:7,   range:420 } },
+    flame_tiger:          { name:'赤炎烈虎獸',   human:false, shape:'tiger',            color:'#ea580c', r:17, spd:132, hpMult:1.08, def:0.10 },
     // Stage 7: 越京黑煞教總壇 (1 ranged mob: heisha_acolyte; blood_bat = melee)
-    heisha_acolyte:       { name:'黑煞教血侍',   human:true,  style:'evil_cultivator',  color:'#991b1b', r:16, spd:70,  hpMult:1.00, def:0.10, ranged:true, proj:{ style:'orb',   color:'#ef4444', spd:240, cd:2.40, cnt:2, spread:0.22, r:6.5, range:420 } },
-    blood_zombie:         { name:'血凝煉屍',     human:true,  style:'blood_jiangshi',   color:'#7f1d1d', r:17, spd:56,  hpMult:1.34, def:0.24 },
-    blood_bat:            { name:'血煞妖蝠',     human:false, shape:'bat',              color:'#be123c', r:15, spd:106, hpMult:0.72, def:0.03 },
+    heisha_acolyte:       { name:'黑煞教血侍',   human:true,  style:'evil_cultivator',  color:'#991b1b', r:16, spd:86,  hpMult:1.00, def:0.10, ranged:true, proj:{ style:'orb',   color:'#ef4444', spd:240, cd:2.40, cnt:2, spread:0.22, r:6.5, range:420 } },
+    blood_zombie:         { name:'血凝煉屍',     human:true,  style:'blood_jiangshi',   color:'#7f1d1d', r:17, spd:68,  hpMult:1.34, def:0.24 },
+    blood_bat:            { name:'血煞妖蝠',     human:false, shape:'bat',              color:'#be123c', r:15, spd:144, hpMult:0.72, def:0.03 },
     // Stage 8: 黃楓谷護山血戰 (1 ranged mob: ghost_sect_disciple; he_huan_assassin = melee)
-    ghost_sect_disciple:  { name:'鬼靈門外門徒', human:true,  style:'ghost_cultivator', color:'#6b21a8', r:16, spd:68,  hpMult:0.90, def:0.08, ranged:true, proj:{ style:'skull', color:'#c084fc', spd:200, cd:2.50, cnt:1, spread:0,    r:7,   range:420, homing:1.2 } },
-    he_huan_assassin:     { name:'合歡宗魅修',   human:true,  style:'hehuan',           color:'#db2777', r:15, spd:98,  hpMult:0.80, def:0.06 },
-    bone_hound:           { name:'魔道白骨妖犬', human:false, shape:'wolf',             color:'#e2e8f0', r:16, spd:100, hpMult:0.92, def:0.12 },
+    ghost_sect_disciple:  { name:'鬼靈門外門徒', human:true,  style:'ghost_cultivator', color:'#6b21a8', r:16, spd:84,  hpMult:0.90, def:0.08, ranged:true, proj:{ style:'skull', color:'#c084fc', spd:200, cd:2.50, cnt:1, spread:0,    r:7,   range:420, homing:1.2 } },
+    he_huan_assassin:     { name:'合歡宗魅修',   human:true,  style:'hehuan',           color:'#db2777', r:15, spd:138, hpMult:0.80, def:0.06 },
+    bone_hound:           { name:'魔道白骨妖犬', human:false, shape:'wolf',             color:'#e2e8f0', r:16, spd:138, hpMult:0.92, def:0.12 },
     // Stage 9: 亂星海魁星島 (1 ranged mob: star_palace_guard; lightning_serpent = melee)
-    star_palace_guard:    { name:'星宮巡海使',   human:true,  style:'star_guard',       color:'#1d4ed8', r:16, spd:72,  hpMult:1.04, def:0.16, ranged:true, proj:{ style:'bolt',  color:'#38bdf8', spd:285, cd:2.15, cnt:1, spread:0,    r:6.5, range:440 } },
-    sea_crab:             { name:'玄甲巨妖蟹',   human:false, shape:'crab',             color:'#dc2626', r:17, spd:58,  hpMult:1.36, def:0.32 },
-    lightning_serpent:    { name:'紫電海蛟蟒',   human:false, shape:'snake',            color:'#0284c7', r:16, spd:92,  hpMult:0.94, def:0.09 },
+    star_palace_guard:    { name:'星宮巡海使',   human:true,  style:'star_guard',       color:'#1d4ed8', r:16, spd:90,  hpMult:1.04, def:0.16, ranged:true, proj:{ style:'bolt',  color:'#38bdf8', spd:285, cd:2.15, cnt:1, spread:0,    r:6.5, range:440 } },
+    sea_crab:             { name:'玄甲巨妖蟹',   human:false, shape:'crab',             color:'#dc2626', r:17, spd:70,  hpMult:1.36, def:0.32 },
+    lightning_serpent:    { name:'紫電海蛟蟒',   human:false, shape:'snake',            color:'#0284c7', r:16, spd:130, hpMult:0.94, def:0.09 },
     // Stage 10: 亂星海外海妖島 (1 ranged mob: wind_roc)
-    gold_mantis:          { name:'金背妖螂',     human:false, shape:'beetle',           color:'#eab308', r:16, spd:98,  hpMult:0.86, def:0.14 },
-    coral_turtle:         { name:'妖海玄鐵龜',   human:false, shape:'turtle',           color:'#0d9488', r:18, spd:50,  hpMult:1.48, def:0.34 },
-    wind_roc:             { name:'外海裂風妖鵬', human:false, shape:'roc',              color:'#38bdf8', r:17, spd:106, hpMult:0.78, def:0.05, ranged:true, proj:{ style:'dart',  color:'#bae6fd', spd:300, cd:2.25, cnt:2, spread:0.18, r:6.5, range:435 } },
+    gold_mantis:          { name:'金背妖螂',     human:false, shape:'beetle',           color:'#eab308', r:16, spd:138, hpMult:0.86, def:0.14 },
+    coral_turtle:         { name:'妖海玄鐵龜',   human:false, shape:'turtle',           color:'#0d9488', r:18, spd:58,  hpMult:1.48, def:0.34 },
+    wind_roc:             { name:'外海裂風妖鵬', human:false, shape:'roc',              color:'#38bdf8', r:17, spd:146, hpMult:0.78, def:0.05, ranged:true, proj:{ style:'dart',  color:'#bae6fd', spd:300, cd:2.25, cnt:2, spread:0.18, r:6.5, range:435 } },
     // Stage 11: 極陰島玄骨洞 (1 ranged mob: jiyin_disciple; soul_wraith = melee)
-    jiyin_disciple:       { name:'極陰島鬼修',   human:true,  style:'ghost_cultivator', color:'#581c87', r:16, spd:68,  hpMult:0.92, def:0.08, ranged:true, proj:{ style:'skull', color:'#c084fc', spd:205, cd:2.45, cnt:1, spread:0,    r:7,   range:430, homing:1.3 } },
-    silver_jiangshi:      { name:'銀甲煉屍將',   human:true,  style:'corpse_puppet',    color:'#94a3b8', r:18, spd:58,  hpMult:1.42, def:0.30 },
-    soul_wraith:          { name:'玄骨怨靈體',   human:false, shape:'wraith',           color:'#a855f7', r:16, spd:92,  hpMult:0.76, def:0.04 },
+    jiyin_disciple:       { name:'極陰島鬼修',   human:true,  style:'ghost_cultivator', color:'#581c87', r:16, spd:84,  hpMult:0.92, def:0.08, ranged:true, proj:{ style:'skull', color:'#c084fc', spd:205, cd:2.45, cnt:1, spread:0,    r:7,   range:430, homing:1.3 } },
+    silver_jiangshi:      { name:'銀甲煉屍將',   human:true,  style:'corpse_puppet',    color:'#94a3b8', r:18, spd:70,  hpMult:1.42, def:0.30 },
+    soul_wraith:          { name:'玄骨怨靈體',   human:false, shape:'wraith',           color:'#a855f7', r:16, spd:128, hpMult:0.76, def:0.04 },
     // Stage 12: 虛天殿冰火道 (1 ranged mob: flame_toad; frost_spider = melee)
-    ice_puppet:           { name:'虛天寒玉傀儡', human:false, shape:'golem',            color:'#38bdf8', r:18, spd:54,  hpMult:1.44, def:0.32 },
-    frost_spider:         { name:'玄冰玉晶蛛',   human:false, shape:'spider',           color:'#0284c7', r:16, spd:84,  hpMult:0.94, def:0.10 },
-    flame_toad:           { name:'熔岩赤火蟾',   human:false, shape:'toad',             color:'#f97316', r:17, spd:58,  hpMult:1.18, def:0.16, ranged:true, proj:{ style:'flame', color:'#fb923c', spd:240, cd:2.35, cnt:2, spread:0.25, r:7,   range:415 } },
+    ice_puppet:           { name:'虛天寒玉傀儡', human:false, shape:'golem',            color:'#38bdf8', r:18, spd:64,  hpMult:1.44, def:0.32 },
+    frost_spider:         { name:'玄冰玉晶蛛',   human:false, shape:'spider',           color:'#0284c7', r:16, spd:116, hpMult:0.94, def:0.10 },
+    flame_toad:           { name:'熔岩赤火蟾',   human:false, shape:'toad',             color:'#f97316', r:17, spd:68,  hpMult:1.18, def:0.16, ranged:true, proj:{ style:'flame', color:'#fb923c', spd:240, cd:2.35, cnt:2, spread:0.25, r:7,   range:415 } },
     // Stage 13: 虛天殿內殿 (1 ranged mob: ghost_skull)
-    xutian_guard:         { name:'虛天金甲古傀', human:false, shape:'knight',           color:'#eab308', r:18, spd:64,  hpMult:1.42, def:0.32 },
-    ghost_skull:          { name:'幽冥鬼火骷髏', human:false, shape:'skull',            color:'#6366f1', r:16, spd:84,  hpMult:0.70, def:0.04, ranged:true, proj:{ style:'skull', color:'#a5b4fc', spd:225, cd:2.35, cnt:2, spread:0.22, r:7,   range:430, homing:1.0 } },
-    dark_ape:             { name:'鎮殿黑煞魔猿', human:false, shape:'ape',              color:'#475569', r:18, spd:76,  hpMult:1.24, def:0.18 },
+    xutian_guard:         { name:'虛天金甲古傀', human:false, shape:'knight',           color:'#eab308', r:18, spd:76,  hpMult:1.42, def:0.32 },
+    ghost_skull:          { name:'幽冥鬼火骷髏', human:false, shape:'skull',            color:'#6366f1', r:16, spd:102, hpMult:0.70, def:0.04, ranged:true, proj:{ style:'skull', color:'#a5b4fc', spd:225, cd:2.35, cnt:2, spread:0.22, r:7,   range:430, homing:1.0 } },
+    dark_ape:             { name:'鎮殿黑煞魔猿', human:false, shape:'ape',              color:'#475569', r:18, spd:106, hpMult:1.24, def:0.18 },
     // Stage 14: 落雲宗古陣外 (1 ranged mob: mulan_shaman; steppe_eagle = melee)
-    mulan_shaman:         { name:'慕蘭草原法士', human:true,  style:'mulan',            color:'#0d9488', r:16, spd:72,  hpMult:0.96, def:0.10, ranged:true, proj:{ style:'bolt',  color:'#2dd4bf', spd:280, cd:2.20, cnt:2, spread:0.18, r:6.5, range:440 } },
-    steppe_eagle:         { name:'草原金羽妖雕', human:false, shape:'roc',              color:'#d97706', r:17, spd:108, hpMult:0.84, def:0.06 },
-    thunder_tiger:        { name:'雷紋白額妖虎', human:false, shape:'tiger',            color:'#38bdf8', r:18, spd:98,  hpMult:1.14, def:0.14 },
+    mulan_shaman:         { name:'慕蘭草原法士', human:true,  style:'mulan',            color:'#0d9488', r:16, spd:90,  hpMult:0.96, def:0.10, ranged:true, proj:{ style:'bolt',  color:'#2dd4bf', spd:280, cd:2.20, cnt:2, spread:0.18, r:6.5, range:440 } },
+    steppe_eagle:         { name:'草原金羽妖雕', human:false, shape:'roc',              color:'#d97706', r:17, spd:152, hpMult:0.84, def:0.06 },
+    thunder_tiger:        { name:'雷紋白額妖虎', human:false, shape:'tiger',            color:'#38bdf8', r:18, spd:138, hpMult:1.14, def:0.14 },
     // Stage 15: 墜魔谷外谷 (1 ranged mob: magic_eye; corrupted_cultivator = melee)
-    corrupted_cultivator: { name:'魔化墮落修士', human:true,  style:'evil_cultivator',  color:'#b91c1c', r:16, spd:80,  hpMult:1.08, def:0.14 },
-    magic_eye:            { name:'墜魔毒眼怪',   human:false, shape:'eye',              color:'#84cc16', r:16, spd:80,  hpMult:0.74, def:0.04, ranged:true, proj:{ style:'beam',  color:'#bef264', spd:275, cd:2.30, cnt:2, spread:0.20, r:7,   range:445 } },
-    demon_beetle:         { name:'魔甲噬血蟲',   human:false, shape:'beetle',           color:'#dc2626', r:16, spd:102, hpMult:1.12, def:0.24 },
+    corrupted_cultivator: { name:'魔化墮落修士', human:true,  style:'evil_cultivator',  color:'#b91c1c', r:16, spd:108, hpMult:1.08, def:0.14 },
+    magic_eye:            { name:'墜魔毒眼怪',   human:false, shape:'eye',              color:'#84cc16', r:16, spd:96,  hpMult:0.74, def:0.04, ranged:true, proj:{ style:'beam',  color:'#bef264', spd:275, cd:2.30, cnt:2, spread:0.20, r:7,   range:445 } },
+    demon_beetle:         { name:'魔甲噬血蟲',   human:false, shape:'beetle',           color:'#dc2626', r:16, spd:140, hpMult:1.12, def:0.24 },
     // Stage 16: 墜魔谷魔隙 (1 ranged mob: outer_demon_grunt; hell_bat = melee)
-    outer_demon_grunt:    { name:'域外天魔卒',   human:false, shape:'demon',            color:'#e11d48', r:17, spd:86,  hpMult:1.04, def:0.14, ranged:true, proj:{ style:'flame', color:'#f97316', spd:250, cd:2.35, cnt:3, spread:0.22, r:7,   range:440 } },
-    magma_golem:          { name:'魔火石巨人',   human:false, shape:'golem',            color:'#ea580c', r:19, spd:56,  hpMult:1.46, def:0.34 },
-    hell_bat:             { name:'赤翼古魔蝠',   human:false, shape:'bat',              color:'#f97316', r:16, spd:108, hpMult:0.76, def:0.04 },
+    outer_demon_grunt:    { name:'域外天魔卒',   human:false, shape:'demon',            color:'#e11d48', r:17, spd:108, hpMult:1.04, def:0.14, ranged:true, proj:{ style:'flame', color:'#f97316', spd:250, cd:2.35, cnt:3, spread:0.22, r:7,   range:440 } },
+    magma_golem:          { name:'魔火石巨人',   human:false, shape:'golem',            color:'#ea580c', r:19, spd:66,  hpMult:1.46, def:0.34 },
+    hell_bat:             { name:'赤翼古魔蝠',   human:false, shape:'bat',              color:'#f97316', r:16, spd:148, hpMult:0.76, def:0.04 },
     // Stage 17: 昆吾山封魔殿 (1 ranged mob: ghost_lantern; yin_fox = melee)
-    kunwu_knight:         { name:'鎮魔金甲神將', human:false, shape:'knight',           color:'#c084fc', r:18, spd:68,  hpMult:1.40, def:0.32 },
-    yin_fox:              { name:'昆吾九尾妖狐', human:false, shape:'fox',              color:'#a855f7', r:16, spd:106, hpMult:0.88, def:0.08 },
-    ghost_lantern:        { name:'封魔碧磷幽魂', human:false, shape:'wraith',           color:'#10b981', r:16, spd:90,  hpMult:0.70, def:0.03, ranged:true, proj:{ style:'venom', color:'#6ee7b7', spd:240, cd:2.35, cnt:2, spread:0.22, r:7,   range:430 } },
+    kunwu_knight:         { name:'鎮魔金甲神將', human:false, shape:'knight',           color:'#c084fc', r:18, spd:82,  hpMult:1.40, def:0.32 },
+    yin_fox:              { name:'昆吾九尾妖狐', human:false, shape:'fox',              color:'#a855f7', r:16, spd:146, hpMult:0.88, def:0.08 },
+    ghost_lantern:        { name:'封魔碧磷幽魂', human:false, shape:'wraith',           color:'#10b981', r:16, spd:114, hpMult:0.70, def:0.03, ranged:true, proj:{ style:'venom', color:'#6ee7b7', spd:240, cd:2.35, cnt:2, spread:0.22, r:7,   range:430 } },
     // Stage 18: 魔金山脈深處 (1 ranged mob: reverse_star_elder; six_path_demon = melee)
-    reverse_star_elder:   { name:'逆星盟客卿',   human:true,  style:'star_elder',       color:'#e11d48', r:17, spd:76,  hpMult:1.02, def:0.14, ranged:true, proj:{ style:'bolt',  color:'#fb7185', spd:295, cd:2.15, cnt:2, spread:0.18, r:7,   range:450 } },
-    six_path_demon:       { name:'六極魔影兵',   human:false, shape:'demon',            color:'#9f1239', r:18, spd:92,  hpMult:0.96, def:0.10 },
-    venom_crab:           { name:'魔沼劇毒巨蟹', human:false, shape:'crab',             color:'#7c3aed', r:18, spd:60,  hpMult:1.38, def:0.32 },
+    reverse_star_elder:   { name:'逆星盟客卿',   human:true,  style:'star_elder',       color:'#e11d48', r:17, spd:94,  hpMult:1.02, def:0.14, ranged:true, proj:{ style:'bolt',  color:'#fb7185', spd:295, cd:2.15, cnt:2, spread:0.18, r:7,   range:450 } },
+    six_path_demon:       { name:'六極魔影兵',   human:false, shape:'demon',            color:'#9f1239', r:18, spd:120, hpMult:0.96, def:0.10 },
+    venom_crab:           { name:'魔沼劇毒巨蟹', human:false, shape:'crab',             color:'#7c3aed', r:18, spd:72,  hpMult:1.38, def:0.32 },
     // Stage 19: 墜魔谷古魔界 (1 ranged mob: void_eye; abyss_skull = melee)
-    blood_yaksha:         { name:'血翅魔夜叉',   human:false, shape:'yaksha',           color:'#dc2626', r:18, spd:102, hpMult:1.12, def:0.16 },
-    abyss_skull:          { name:'魔界冥炎骨首', human:false, shape:'skull',            color:'#e11d48', r:17, spd:88,  hpMult:0.84, def:0.06 },
-    void_eye:             { name:'太虛裂空魔眼', human:false, shape:'eye',              color:'#c084fc', r:17, spd:82,  hpMult:0.76, def:0.05, ranged:true, proj:{ style:'beam',  color:'#e879f9', spd:295, cd:2.25, cnt:2, spread:0.20, r:7.5, range:460 } },
+    blood_yaksha:         { name:'血翅魔夜叉',   human:false, shape:'yaksha',           color:'#dc2626', r:18, spd:144, hpMult:1.12, def:0.16 },
+    abyss_skull:          { name:'魔界冥炎骨首', human:false, shape:'skull',            color:'#e11d48', r:17, spd:112, hpMult:0.84, def:0.06 },
+    void_eye:             { name:'太虛裂空魔眼', human:false, shape:'eye',              color:'#c084fc', r:17, spd:100, hpMult:0.76, def:0.05, ranged:true, proj:{ style:'beam',  color:'#e879f9', spd:295, cd:2.25, cnt:2, spread:0.20, r:7.5, range:460 } },
     // Stage 20: 血天大陸仙域 (1 ranged mob: primordial_wraith; celestial_roc = melee)
-    true_demon_guard:     { name:'真魔禁衛軍',   human:false, shape:'knight',           color:'#f59e0b', r:19, spd:72,  hpMult:1.44, def:0.34 },
-    celestial_roc:        { name:'血天噬仙魔鵬', human:false, shape:'roc',              color:'#f97316', r:18, spd:112, hpMult:0.88, def:0.08 },
-    primordial_wraith:    { name:'涅槃古魔靈',   human:false, shape:'wraith',           color:'#eab308', r:18, spd:90,  hpMult:0.74, def:0.04, ranged:true, proj:{ style:'skull', color:'#fef08a', spd:250, cd:2.20, cnt:3, spread:0.22, r:7.5, range:455, homing:1.25 } },
+    true_demon_guard:     { name:'真魔禁衛軍',   human:false, shape:'knight',           color:'#f59e0b', r:19, spd:88,  hpMult:1.44, def:0.34 },
+    celestial_roc:        { name:'血天噬仙魔鵬', human:false, shape:'roc',              color:'#f97316', r:18, spd:158, hpMult:0.88, def:0.08 },
+    primordial_wraith:    { name:'涅槃古魔靈',   human:false, shape:'wraith',           color:'#eab308', r:18, spd:116, hpMult:0.74, def:0.04, ranged:true, proj:{ style:'skull', color:'#fef08a', spd:250, cd:2.20, cnt:3, spread:0.22, r:7.5, range:455, homing:1.25 } },
   };
 
   function getLevelSuppression(lv, recLv) {
@@ -7804,7 +7804,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.51';
+  const CLIENT_BUILD = '1.0.52';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -18016,7 +18016,7 @@
       castFlash: 0, castFlashCol: '#5eead4', swordTraitCd: 0, ghostCounterCd: 0, bladeSet4Cd: 0, talismanSet4Cd: 0, sunderedTimer: 0, aegisCd: 0, aegisReady: ch.sectId === 'artifact', spiritHaste: 0,
       // Expanded 真＊暗金 + 21綠套 + 12上古＊暗金 Power Runtime States
       legCdCritIcd: 0, legFrenzyStacks: 0, legFrenzyTimer: 0, legShieldHp: 0, legShieldCd: 0,
-      legCounterCd: 0, legBurnBoomCd: 0, poisonDetCd: 0, poisonSpreadCd: 0, legAegisLowTimer: 0, legAegisLowCd: 0, legAegisHealTick: 0,
+      legCounterCd: 0, legNovaCd: 0, legBurnBoomCd: 0, poisonDetCd: 0, poisonSpreadCd: 0, legAegisLowTimer: 0, legAegisLowCd: 0, legAegisHealTick: 0,
       setSwordBKills: 0, setSwordBCd: 0, setSwordCCd: 0, setBladeStacks: 0, setBladeTimer: 0, setBladeCCd: 0, setBladeLeechCd: 0,
       setArtCCasts: 0, setTalBTimer: 0, setTalCCd: 0, setSpiritBCd: 3.5, setSpiritCStacks: 0, setSpiritCTimer: 0, setSpiritCCd: 0,
       setGhostBExplodeCd: 0, setGhostCCd: 2.5, setGhostCBuffTimer: 0, setRogueCKills: 0, setRogueCTimer: 0,
@@ -19390,13 +19390,14 @@
         addFloatText(p.x, p.y - 42, '🦚 五色神光刷落！', '#5eead4', 13, true);
       }
       if (p.legPowers.has('leg_counter') && (p.legCounterCd || 0) <= 0) {
-        // 真＊暗金【幻影反斬】: dodging fires 3 fanned spirit sword-waves + heals 1.5% HP (1.4s ICD)
+        // 真＊暗金【幻影反斬】: dodging fires 3 fanned spirit sword-waves (with multi-hit attenuation) + heals 1.5% HP (1.4s ICD)
         p.legCounterCd = 1.4; dodgeShown = true;
         const t = findNearest(p.x, p.y, 440, 1)[0];
         const baseA = t ? Math.atan2(t.y - p.y, t.x - p.x) : (p.dir < 0 ? Math.PI : 0);
+        const castHitMap = new Map();
         for (const off of [-0.22, 0, 0.22]) {
           const a = baseA + off;
-          state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 560, vy: Math.sin(a) * 560, r: 8.5, dmg: 34 + p.level * 2.0, sid: 'bamboo_swords', pierce: 3, hitSet: new Set(), color: '#67e8f9', life: 0.85, isProc: true });
+          state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 560, vy: Math.sin(a) * 560, r: 8.5, dmg: 20 + p.level * 0.9, sid: 'bamboo_swords', pierce: 3, hitSet: new Set(), castHitMap, multiHitMult: 0.42, color: '#67e8f9', life: 0.85, isProc: true });
         }
         healPlayer(Math.max(3, Math.round(p.maxHp * 0.015)), false);
         addFloatText(p.x, p.y - 36, '⚔️ 幻影反斬！', '#67e8f9', 14, true);
@@ -19479,10 +19480,17 @@
       if (!wasSundered) addFloatText(p.x, p.y - 42, '🛡️ 破甲 -25%', '#fb923c', 12.5, true);
     }
 
-    if (p.legPowers.has('leg_nova') || hasSet5(p, 'artifact') || (p.tMods && p.tMods.thornsNova)) {
+    const hasArt5Nova = hasSet5(p, 'artifact');
+    const hasTrNova = !!(p.tMods && p.tMods.thornsNova);
+    const legNovaReady = p.legPowers.has('leg_nova') && (p.legNovaCd || 0) <= 0;
+    if (hasArt5Nova || hasTrNova || legNovaReady) {
       const r = 125 * p.aoeMult;
+      const novaDmg = (hasArt5Nova || hasTrNova)
+        ? (52 + p.level * 2.2) * (hasArt5Nova ? 1.45 : 1)
+        : (26 + p.level * 0.85);
+      if (legNovaReady) p.legNovaCd = 1.2;
       state.effects.push({ kind: 'ring', x: p.x, y: p.y, r, color: '#fde047', life: 0.3, maxLife: 0.3 });
-      for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) dealDamage(e, (52 + p.level * 2.2) * (hasSet5(p, 'artifact') ? 1.45 : 1), 'iron_shields', { isProc: true, stun: hasSet5(p, 'artifact') ? 0.7 : 0, knockback: 260, color: '#fde047' });
+      for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) dealDamage(e, novaDmg, 'iron_shields', { isProc: true, stun: hasArt5Nova ? 0.7 : 0, knockback: 260, color: '#fde047' });
     }
     if (p.hp <= 0) {
       // 👑 上古＊暗金【梵聖真魔甲】：受致命傷鎖血觸發 3 秒無敵金身並回血 40% (60s CD)!
@@ -20941,7 +20949,7 @@
     const basePermExp = getStageBasePermExp(stg, diff);
     const miniExp = Math.round(basePermExp * 14);
     const exp = isBoss ? Math.round(basePermExp * 36) : isNemesis ? Math.round(miniExp * 2.2) : isMini ? miniExp : basePermExp;
-    const runExpScale = isEnd ? 2.20 : (isTr ? 2.45 : diff === 'shura' ? 1.55 : diff === 'mojie' ? 1.35 : (stg.id === 1 ? 1.25 : stg.id === 2 ? 1.15 : 1.0));
+    const runExpScale = (isEnd ? 2.20 : (isTr ? 2.45 : diff === 'shura' ? 1.55 : diff === 'mojie' ? 1.35 : (stg.id === 1 ? 1.25 : stg.id === 2 ? 1.15 : 1.0))) * 1.20;
     const runExp = Math.round((isBoss ? 220 : isNemesis ? (145 + w * 5) : isMini ? (95 + w * 4) : (12 + Math.min(w, 25) * 1.1)) * runExpScale);
     const effStoneIdx = (diff === 'mojie' || diff === 'shura') ? (16 + Math.round((sIdx / 19) * 3)) : sIdx;
     const miniStones = Math.max(1, Math.round(21 * Math.pow(1.18, effStoneIdx) * dCfg.stoneMult));
@@ -22888,6 +22896,7 @@
     // Expanded 真＊暗金 + 21綠套 + 12上古＊暗金 Power Timers & Periodic Procs
     if (p.legCdCritIcd > 0) p.legCdCritIcd = Math.max(0, p.legCdCritIcd - dt);
     if (p.legCounterCd > 0) p.legCounterCd = Math.max(0, p.legCounterCd - dt);
+    if (p.legNovaCd > 0) p.legNovaCd = Math.max(0, p.legNovaCd - dt);
     if (p.legBurnBoomCd > 0) p.legBurnBoomCd = Math.max(0, p.legBurnBoomCd - dt);
     if (p.poisonDetCd > 0) p.poisonDetCd = Math.max(0, p.poisonDetCd - dt);
     if (p.poisonSpreadCd > 0) p.poisonSpreadCd = Math.max(0, p.poisonSpreadCd - dt);
