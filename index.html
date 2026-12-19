@@ -2136,6 +2136,168 @@
     .bag-insp-card { padding: 9px 10px; gap: 7px; }
     .bag-insp-stats { font-size: 10.5px; column-gap: 6px; }
   }
+  /* v1.0.62: Clean Mineral-Ink Monster Core Vault & Interactive Forge Workbench */
+  .core-modal-window {
+    width: 100%; max-width: 1140px; max-height: 92vh;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .core-util-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 6px 14px; background: rgba(10, 18, 22, 0.92);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.24); flex-shrink: 0;
+  }
+  .core-mode-tabs { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .core-util-actions { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+  .core-mode-btn {
+    padding: 4px 11px; border-radius: 6px; font-size: 11.5px; font-weight: 900; cursor: pointer;
+    background: rgba(18, 28, 36, 0.88); border: 1px solid rgba(100, 116, 139, 0.36); color: #cbd5e1;
+    transition: background 0.12s, border-color 0.12s, color 0.12s; white-space: nowrap;
+  }
+  .core-mode-btn:hover { border-color: rgba(148, 163, 184, 0.7); color: #f8fafc; }
+  .core-mode-btn.active { background: rgba(12, 74, 110, 0.90); border-color: #38bdf8; color: #f0f9ff; }
+  .core-mode-btn.active-fuse { background: rgba(124, 45, 18, 0.90); border-color: #fb923c; color: #fef08a; }
+  .core-filter-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    padding: 6px 10px; border-radius: 8px;
+    background: rgba(10, 16, 22, 0.78); border: 1px solid rgba(100, 116, 139, 0.25);
+  }
+  .core-tier-pills { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .core-tier-btn {
+    padding: 2.5px 8px; border-radius: 5px; font-size: 10.5px; font-weight: 800; cursor: pointer;
+    background: rgba(20, 30, 40, 0.85); color: #cbd5e1; border: 1px solid rgba(100, 116, 139, 0.35);
+    white-space: nowrap; transition: border-color 0.12s, background 0.12s;
+  }
+  .core-tier-btn:hover { border-color: rgba(148, 163, 184, 0.7); }
+  .core-tier-btn.active { background: rgba(12, 74, 110, 0.9); border-color: #38bdf8; color: #ffffff; }
+  .core-select-group { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+  .core-select {
+    font-size: 11px; font-weight: 800; padding: 3px 6px; border-radius: 5px;
+    background: rgba(15, 24, 32, 0.94) !important; border: 1px solid rgba(148, 163, 184, 0.38) !important;
+    color: #e2e8f0 !important; cursor: pointer; outline: none; max-width: 118px;
+  }
+  .core-body-wrap {
+    flex: 1 1 auto; min-height: 0; overflow: hidden;
+    display: flex; flex-direction: column; padding: 10px 14px; gap: 8px;
+  }
+  .core-workspace {
+    flex: 1 1 auto; min-height: 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) 396px; gap: 12px;
+  }
+  .core-col-left {
+    min-width: 0; min-height: 0; overflow-y: auto; overflow-x: hidden;
+    display: flex; flex-direction: column; gap: 8px; padding-right: 2px;
+  }
+  .core-col-right {
+    min-width: 0; min-height: 0; overflow-y: auto; overflow-x: hidden;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .core-grid-clean { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .core-card-clean {
+    position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+    min-width: 0; padding: 7px 8px; border-radius: 8px; cursor: pointer;
+    background: rgba(15, 23, 30, 0.90); border: 1px solid rgba(148, 163, 184, 0.24);
+    border-left-width: 3px; transition: background 0.12s, border-color 0.12s, transform 0.1s;
+  }
+  .core-card-clean:hover { background: rgba(22, 34, 44, 0.96); transform: translateY(-1px); }
+  .core-card-clean.is-boss { border-left-color: #f59e0b; border-color: rgba(245, 158, 11, 0.28); border-left-color: #f59e0b; }
+  .core-card-clean.is-mob { border-left-color: #38bdf8; border-color: rgba(56, 189, 248, 0.24); border-left-color: #38bdf8; }
+  .core-card-clean.selected {
+    background: rgba(24, 40, 50, 0.98);
+    border-color: rgba(253, 224, 71, 0.90) !important;
+    box-shadow: 0 0 0 1px rgba(253, 224, 71, 0.45), 0 0 12px rgba(250, 204, 21, 0.18);
+  }
+  .core-cnt-strip {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 800; text-align: center;
+  }
+  .core-cnt-cell {
+    padding: 1px 2px; border-radius: 4px; border: 1px solid rgba(100, 116, 139, 0.22);
+    background: rgba(8, 14, 20, 0.55); color: #64748b; white-space: nowrap;
+  }
+  .core-cnt-cell.has-1 { border-color: rgba(203, 213, 225, 0.48); background: rgba(51, 65, 85, 0.55); color: #f1f5f9; }
+  .core-cnt-cell.has-2 { border-color: rgba(56, 189, 248, 0.55); background: rgba(12, 74, 110, 0.55); color: #bae6fd; }
+  .core-cnt-cell.has-3 { border-color: rgba(253, 224, 71, 0.65); background: rgba(120, 53, 15, 0.62); color: #fef08a; }
+  .core-detail-card {
+    min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 9px;
+    border-radius: 10px; padding: 11px 12px;
+    background: linear-gradient(180deg, rgba(16, 25, 32, 0.96), rgba(10, 16, 22, 0.98));
+    border: 1px solid rgba(56, 189, 248, 0.34); border-top-width: 3px;
+  }
+  .core-detail-card.is-boss { border-color: rgba(245, 158, 11, 0.42); border-top-color: #f59e0b; }
+  .core-tier-table {
+    background: rgba(8, 14, 19, 0.66); border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 8px; padding: 6px 8px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .core-tier-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 3px 6px; border-radius: 5px; font-size: 10.5px; border: 1px solid transparent;
+  }
+  .core-tier-row.is-src { background: rgba(12, 74, 110, 0.32); border-color: rgba(56, 189, 248, 0.42); }
+  .core-tier-row.is-dst { background: rgba(120, 53, 15, 0.30); border-color: rgba(250, 204, 21, 0.50); }
+  .core-forge-box {
+    background: rgba(10, 17, 24, 0.80); border: 1px solid rgba(251, 146, 60, 0.36);
+    border-radius: 9px; padding: 9px 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .core-path-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .core-path-btn {
+    padding: 5px 6px; border-radius: 6px; font-size: 11px; font-weight: 900; cursor: pointer;
+    background: rgba(20, 30, 40, 0.85); border: 1px solid rgba(100, 116, 139, 0.35); color: #94a3b8;
+    text-align: center; transition: border-color 0.12s, background 0.12s, color 0.12s;
+  }
+  .core-path-btn.active {
+    background: linear-gradient(180deg, rgba(124, 45, 18, 0.72), rgba(67, 20, 7, 0.88));
+    border-color: #fb923c; color: #fef08a;
+  }
+  .core-recipe-vis {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 9px; border-radius: 7px;
+    background: rgba(6, 11, 16, 0.72); border: 1px solid rgba(148, 163, 184, 0.20);
+  }
+  .core-orb-row { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+  .core-orb-pip {
+    width: 24px; height: 24px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 900; border: 1.5px solid #475569; background: rgba(15, 23, 34, 0.85); color: #64748b;
+  }
+  .core-orb-pip.main { border-color: #38bdf8; background: rgba(12, 74, 110, 0.82); color: #e0f2fe; box-shadow: 0 0 6px rgba(56, 189, 248, 0.35); }
+  .core-orb-pip.sac { border-color: #fb923c; background: rgba(124, 45, 18, 0.75); color: #fed7aa; }
+  .core-orb-pip.safe { border-color: #4ade80; background: rgba(20, 83, 45, 0.78); color: #bbf7d0; }
+  .core-mat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .core-mat-opt {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    padding: 6px 4px; border-radius: 7px; cursor: pointer; text-align: center;
+    background: rgba(18, 28, 38, 0.90); border: 1.5px solid rgba(100, 116, 139, 0.35); color: #cbd5e1;
+    transition: border-color 0.12s, background 0.12s, transform 0.08s;
+  }
+  .core-mat-opt:hover:not(:disabled) { border-color: rgba(226, 232, 240, 0.65); }
+  .core-mat-opt.selected { border-color: #fde047; background: rgba(120, 53, 15, 0.52); color: #fef08a; box-shadow: 0 0 8px rgba(250, 204, 21, 0.22); }
+  .core-mat-opt.selected.is-safe { border-color: #4ade80; background: rgba(15, 76, 52, 0.60); color: #bbf7d0; box-shadow: 0 0 8px rgba(74, 222, 128, 0.24); }
+  .core-mat-opt:disabled { opacity: 0.42; cursor: not-allowed; }
+  .core-pick-strip {
+    display: flex; align-items: center; gap: 4px; overflow-x: auto; padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .core-pick-strip::-webkit-scrollbar { display: none; }
+  @media (max-width: 1023px) {
+    .core-workspace { grid-template-columns: minmax(0, 1fr); overflow-y: auto; }
+    .core-col-left, .core-col-right { overflow: visible; padding-right: 0; }
+  }
+  @media (max-width: 639px) {
+    .core-modal-window { max-height: 95dvh !important; }
+    .core-util-bar { padding: 5px 8px; gap: 5px; }
+    .core-util-actions { width: 100%; margin-left: 0; justify-content: space-between; }
+    .core-body-wrap { padding: 6px 8px; gap: 6px; overflow-y: auto; }
+    .core-workspace { display: flex; flex-direction: column; gap: 6px; overflow: visible; }
+    .core-filter-bar { padding: 5px 6px; gap: 5px; }
+    .core-tier-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: 4px; }
+    .core-tier-btn { text-align: center; padding: 3px 2px; font-size: 10px; }
+    .core-select-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 4px; }
+    .core-select { max-width: none; width: 100%; font-size: 10px; padding: 3px 4px; }
+    .core-grid-clean { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    .core-card-clean { padding: 6px 6px; gap: 3px; }
+    .core-detail-card { padding: 9px 10px; gap: 7px; }
+    .core-forge-box { padding: 7px 8px; gap: 6px; }
+    .core-orb-pip { width: 21px; height: 21px; font-size: 9px; }
+  }
   .pd-ed-wrap { display: flex; flex-direction: column; gap: 7px; }
   .pd-hair-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .pd-ed-sec { padding-bottom: 5px; border-bottom: 1px solid rgba(164, 142, 96, 0.22); }
@@ -3596,41 +3758,61 @@
 
 <!-- ==================== MONSTER CORES (CARDS) VAULT & SYNTHESIS MODAL ==================== -->
 <div id="coreOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
-  <div class="xian-window w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh] border-[#38bdf8]">
-    <div class="xian-header px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-1.5" style="background:linear-gradient(90deg,#082f49 0%,#0369a1 50%,#082f49 100%);border-color:#38bdf8;">
-      <div class="font-brush font-black text-sm sm:text-base text-[#fef3c7] whitespace-nowrap">💠 魔核<span class="hud-desktop-only">・煉化與圖鑑</span></div>
+  <div class="xian-window core-modal-window border-[#38bdf8]">
+    <!-- Row 1: Clean Title + Collection & Stones + Close -->
+    <div class="xian-header px-3 sm:px-4 py-2 flex items-center justify-between gap-2 shrink-0" style="background:linear-gradient(90deg,#0c2838 0%,#16465c 50%,#0c2838 100%);border-color:#38bdf8;">
+      <div class="font-brush font-black text-sm sm:text-base text-[#fef3c7] whitespace-nowrap">💠 魔核<span class="hud-desktop-only">・升階煉化與圖鑑</span></div>
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <span id="coreOwnedTag" class="font-mono font-black text-[11px] sm:text-xs bg-black/40 border border-[#38bdf8] text-[#7dd3fc] px-1.5 sm:px-2 py-0.5 rounded">0 / 80</span>
-        <span class="font-mono font-black text-[11px] sm:text-xs bg-black/40 border border-[#5eead4]/50 text-[#5eead4] px-1.5 sm:px-2 py-0.5 rounded">💎 <span id="coreStonesVal">0</span></span>
-        <button id="btnCloseCore" class="xian-btn px-2.5 py-1 text-xs">✕</button>
+        <span id="coreOwnedTag" class="bag-res-pill text-[#7dd3fc]" style="border-color:rgba(56,189,248,0.45)">0 / 80</span>
+        <span class="bag-res-pill text-[#5eead4]" style="border-color:rgba(94,234,212,0.45)">💎<span id="coreStonesVal">0</span></span>
+        <button id="btnCloseCore" class="xian-btn px-2 sm:px-2.5 py-1 text-xs shrink-0">✕</button>
       </div>
     </div>
-    <div class="p-2.5 sm:p-4 xian-scroll space-y-2">
-      <!-- Mobile 3-Tab Switcher (Zero Scrollbar!) -->
-      <div id="coreMobTabs" class="mob-only-bar mob-grid-3 gap-1">
+
+    <!-- Row 2: Desktop Mode Switcher + Safe Batch Auto-Forge (1->2 4-for-1 100%) -->
+    <div class="core-util-bar">
+      <div id="coreModeBar" class="hud-desktop-only core-mode-tabs"></div>
+      <div class="core-util-actions">
+        <button id="btnCoreMobOnlyFuse" type="button" class="hud-mobile-only core-mode-btn" style="padding:3px 8px;font-size:10.5px;">🔥 僅看可升階</button>
+        <button id="btnCoreSafeBatch" type="button" class="xian-btn xian-btn-jade px-2.5 py-1 text-[10.5px] sm:text-[11px] whitespace-nowrap" title="一鍵安全將庫存中【滿 4 顆的 1 階魔核】100% 必成升為 2 階（不賭機率、不消耗 2 階魔核）">⚡ 1→2階必成(0)</button>
+      </div>
+    </div>
+
+    <!-- Main Body -->
+    <div class="core-body-wrap">
+      <!-- Mobile 3-Tab Switcher (Owned / Codex / Detail & Forge) -->
+      <div id="coreMobTabs" class="mob-only-bar mob-grid-3 gap-1 shrink-0">
         <button data-coretab="owned" class="mob-tab-btn active">💠 已持有</button>
-        <button data-coretab="fuse" class="mob-tab-btn">🔥 合成</button>
         <button data-coretab="codex" class="mob-tab-btn">📖 80圖鑑</button>
+        <button data-coretab="fuse" class="mob-tab-btn">🔥 詳情・升階</button>
       </div>
-      <!-- Desktop Separated Mode Tabs -->
-      <div id="coreModeBar" class="hud-desktop-only flex items-center gap-1.5 pb-1 border-b border-[#334155] text-xs"></div>
-      <!-- 3-Second Synthesis Result Banner (Impossible to miss on Desktop & Mobile!) -->
-      <div id="coreFuseToast" class="hidden rounded-lg border-2 px-3 py-2 text-center shadow-lg transition-all"></div>
-      <!-- Filters (Tier, Slot & Sect — Strictly Separated from Mode Tabs) -->
-      <div id="coreFilterWrap" class="space-y-1">
-        <div id="coreTierFilterBar" class="flex flex-wrap items-center gap-1 text-[10.5px] sm:text-xs"></div>
-        <div id="coreModeAndSlotBar" class="flex flex-wrap items-center gap-1 text-[10.5px] sm:text-xs"></div>
-        <div id="coreSectFilterBar" class="flex flex-wrap items-center gap-1 text-[10.5px] sm:text-xs"></div>
-      </div>
-      <!-- Main Split: Left Core Grid / Right Detail & Synthesis Panel -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5">
-        <div id="coreListSection" class="lg:col-span-7 min-w-0 space-y-1.5">
-          <div id="coreGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
+
+      <!-- Synthesis Result Toast Banner -->
+      <div id="coreFuseToast" class="hidden rounded-lg border px-3 py-1.5 text-center shadow-lg transition-all shrink-0"></div>
+
+      <!-- 2-Column Workspace: Left = Compact 1-Row Filter + Clean Core Grid / Right = Detail & Interactive Forge Workbench -->
+      <div class="core-workspace">
+        <div id="coreListSection" class="core-col-left xian-scroll">
+          <!-- Single Compact Filter Row (Replaces 3 Noisy Stacked Filter Rows!) -->
+          <div id="coreFilterWrap" class="core-filter-bar">
+            <div id="coreTierFilterBar" class="core-tier-pills"></div>
+            <div class="core-select-group">
+              <select id="coreSlotSelect" class="core-select" title="依裝備部位篩選"></select>
+              <select id="coreSectSelect" class="core-select" title="依門派流派篩選"></select>
+              <select id="coreTypeSelect" class="core-select" title="依王核／一般魔核篩選">
+                <option value="all">全部種類</option>
+                <option value="boss">👑 僅王核</option>
+                <option value="mob">💠 一般魔核</option>
+              </select>
+            </div>
+          </div>
+          <div id="coreGrid" class="core-grid-clean"></div>
           <div id="corePager" class="flex items-center justify-between gap-2 pt-0.5"></div>
         </div>
-        <div id="coreFuseSection" class="lg:col-span-5 min-w-0 flex flex-col gap-1.5">
-          <div id="coreFusePickBar" class="hidden flex-wrap items-center gap-1 text-[10px]"></div>
-          <div id="coreDetailBox" class="min-w-0 bg-[#141c28] border-2 border-[#38bdf8] rounded-xl p-2.5 flex-1 flex flex-col justify-between gap-2"></div>
+
+        <div id="coreFuseSection" class="core-col-right xian-scroll">
+          <div id="coreFusePickBar" class="hidden core-pick-strip shrink-0"></div>
+          <div id="coreDetailBox" class="core-detail-card"></div>
         </div>
       </div>
     </div>
@@ -5961,9 +6143,9 @@
       waveMult = 1 + eu * 0.65;
       waveQualBoost = eu * 0.15 + diffQual;
     } else {
-      const maxW = isTrial ? 10 : WAVES_PER_STAGE;
+      const maxW = isTrial ? 6 : WAVES_PER_STAGE;
       const w = Math.max(1, Math.min(maxW, Math.round(wave || 1)));
-      waveMult = isTrial ? (1 + (w - 1) * 0.06) : (1 + (w - 1) * 0.03);
+      waveMult = isTrial ? (1 + (w - 1) * 0.11) : (1 + (w - 1) * 0.03);
       const wqMax = effDiff === 'normal' ? 0.25 : effDiff === 'mojie' ? 0.20 : 0.15;
       waveQualBoost = (maxW > 1 ? ((w - 1) / (maxW - 1)) * wqMax : 0) + diffQual;
     }
@@ -7163,61 +7345,70 @@
     5: ['token_hs_1', 'token_hs_2'],               // 元嬰 → 化神：須集齊 2 個魔劫破境信物（魔劫第10關＋第20關首通）！
   };
 
+  const TRIAL_ARENA_R = 510;          // 封閉圓形破境試煉古陣半徑（中心 0, 0；確保 6 關專屬機關始終在視界內）
   const TRIAL_DUNGEONS = [
-    // === 築基期 3 大破境副本（接近築基期上限 Lv.55~59 強度才打得贏！）===
+    // === 築基期 3 大破境副本（6 波精華試煉＋一關一專屬機關！）===
     {
       trialId:'trial_zj_1', isTrial:true, id:12, reqRealmTier:2, targetBreakthroughTier:3,
-      orderLabel:'築基副本 I', code:'築基巔峰・結丹試煉 I', recLv:55,
+      orderLabel:'築基副本 I', code:'築基入門・結丹試煉 I', recLv:55,
+      mechKey:'ice_pillars', mechTag:'🧊 引王撞柱破甲',
+      mechDesc:'踩冰面加速，引墨蛟撞擊鎮蛟石柱暈眩 4s＋破甲易傷 +35%',
       name:'試煉一・古傳送陣寒潭蛟巢',
-      lore:'越國魔道六宗入寇前夕，深入古修遺址傳送陣秘窟，力斬化形邊緣的寒潭千年墨蛟祖！',
-      maxWaves:10, waveDuration:18, miniWaves:[4, 7],
-      mobHpMult:1.05, miniHpMult:1.08, bossHpMultScale:1.10, dmgMult:1.02,
+      lore:'越國魔道六宗入寇前夕，深入古修遺址傳送陣秘窟，善用寒潭冰面與鎮蛟石柱斬殺千年墨蛟祖！',
+      maxWaves:6, waveDuration:18, miniWaves:[3],
+      mobHpMult:0.95, miniHpMult:1.05, bossHpMultScale:1.15, dmgMult:1.00,
       biome:'scarlet_ruins', miniName:'燕家堡・鬼靈暗衛統領', miniKind:'ghost_sect_disciple',
       bossName:'寒潭千年墨蛟祖', bossKind:'snake', bossStyle:'storm_serpent', bossCol:'#0ea5e9',
-      bossSpd:106, bossHpMult:1.05, bossDef:0.30, mobExp:760,
+      bossSpd:106, bossHpMult:1.05, bossDef:0.30, mobExp:980,
       mobs:['tianque_disciple','copper_golem','blood_zombie'],
       tokenId:'token_zj_1',
       theme:{ a:'#162b32', b:'#0e1d22', road:'#364c52', acc:'#38bdf8', vig:'rgba(4,16,24,0.56)', atm:'#7dd3fc' },
     },
     {
       trialId:'trial_zj_2', isTrial:true, id:12, reqRealmTier:2, targetBreakthroughTier:3,
-      orderLabel:'築基副本 II', code:'築基巔峰・結丹試煉 II', recLv:57,
+      orderLabel:'築基副本 II', code:'築基進階・結丹試煉 II', recLv:57,
+      mechKey:'gale_braziers', mechTag:'🌪️ 順風熄火破盾',
+      mechDesc:'順星海颶風疾行熄滅血祭靈火，破除青鵬皇 35% 風盾並觸發易傷',
       name:'試煉二・天星城古魔祭壇',
-      lore:'橫渡傳送陣初入亂星海，於內星海聖山斬破逆星盟與六級裂風青鵬皇聯手血祭大陣！',
-      maxWaves:10, waveDuration:18, miniWaves:[4, 7],
-      mobHpMult:1.12, miniHpMult:1.16, bossHpMultScale:1.22, dmgMult:1.05,
+      lore:'橫渡傳送陣初入亂星海，借聖山狂風繞場熄滅逆星盟血祭靈火，破陣斬落六級裂風青鵬皇！',
+      maxWaves:6, waveDuration:18, miniWaves:[3],
+      mobHpMult:1.05, miniHpMult:1.15, bossHpMultScale:1.28, dmgMult:1.06,
       biome:'star_sea_coast', miniName:'逆星盟・黑衣護法長老', miniKind:'star_palace_guard',
       bossName:'六級妖尊・裂風青鵬皇', bossKind:'boss_demon', bossStyle:'yaksha', bossCol:'#6366f1',
-      bossSpd:112, bossHpMult:1.05, bossDef:0.33, mobExp:840,
+      bossSpd:112, bossHpMult:1.05, bossDef:0.33, mobExp:1080,
       mobs:['star_palace_guard','sea_crab','gold_mantis'],
       tokenId:'token_zj_2',
       theme:{ a:'#18203a', b:'#101629', road:'#3c4566', acc:'#818cf8', vig:'rgba(8,10,28,0.58)', atm:'#a5b4fc' },
     },
     {
       trialId:'trial_zj_3', isTrial:true, id:12, reqRealmTier:2, targetBreakthroughTier:3,
-      orderLabel:'築基副本 III', code:'築基極限・結丹試煉 III', recLv:59,
+      orderLabel:'築基副本 III', code:'築基壓軸・結丹試煉 III', recLv:59,
+      mechKey:'ice_fire_halves', mechTag:'❄️🔥 冰火調和破盾',
+      mechDesc:'交替跨越極寒／烈焰雙區觸發 +35% 全傷，快速擊碎蠻胡子半血血盾',
       name:'試煉三・虛天殿降塵靈參道',
-      lore:'三百年一開虛天殿前關！硬抗冰火雙煞古傀與蠻胡子血魔投影，奪取結丹靈藥九曲靈參！',
-      maxWaves:10, waveDuration:18, miniWaves:[4, 7],
-      mobHpMult:1.20, miniHpMult:1.25, bossHpMultScale:1.35, dmgMult:1.08,
+      lore:'三百年一開虛天殿前關！於極寒烈焰雙極廊道穿梭調和陰陽，擊碎蠻胡子托天血盾奪九曲靈參！',
+      maxWaves:6, waveDuration:18, miniWaves:[3],
+      mobHpMult:1.12, miniHpMult:1.24, bossHpMultScale:1.45, dmgMult:1.12,
       biome:'ice_fire_corridor', miniName:'虛天・冰火雙煞古傀王', miniKind:'ice_puppet',
       bossName:'虛天殿・蠻胡子血魔投影', bossKind:'human_boss', bossStyle:'blood_master', bossCol:'#e11d48',
-      bossSpd:102, bossHpMult:1.08, bossDef:0.36, mobExp:920,
+      bossSpd:102, bossHpMult:1.08, bossDef:0.36, mobExp:1180,
       mobs:['ice_puppet','frost_spider','flame_toad'],
       tokenId:'token_zj_3',
       theme:{ a:'#2a162b', b:'#1a0e1d', road:'#4c314f', acc:'#f43f5e', vig:'rgba(24,6,22,0.58)', atm:'#fda4af' },
     },
-    // === 結丹期 2 大破境副本（接近結丹期上限 Lv.92~99 強度才打得贏！）===
+    // === 結丹期 2 大破境副本（6 波精華試煉＋複合機制與渡劫儀式！）===
     {
       trialId:'trial_jd_1', isTrial:true, id:18, reqRealmTier:3, targetBreakthroughTier:4,
-      orderLabel:'結丹副本 I', code:'結丹巔峰・元嬰試煉 I', recLv:94,
+      orderLabel:'結丹副本 I', code:'結丹進階・元嬰試煉 I', recLv:94,
+      mechKey:'four_candles', mechTag:'🕯️ 四燭齊明鎮魂爆',
+      mechDesc:'靠近重燃四角封魂靈燭驅散魔霧，四燭全亮直接炸掉魔尊 12% 血＋暈眩 3.5s',
       name:'試煉四・墜魔谷靈燭封魂壇',
-      lore:'墜魔谷上古魔隙震動！以結丹圓滿之姿闖入古魔核心祭壇，鎮壓衝破封印的血焰六臂魔尊！',
-      maxWaves:10, waveDuration:18, miniWaves:[4, 7],
-      mobHpMult:1.12, miniHpMult:1.15, bossHpMultScale:1.18, dmgMult:1.06,
+      lore:'墜魔谷上古魔隙震動！守護並點燃四角封魂靈燭驅散煞霧，齊發鎮魂爆鎮壓血焰六臂魔尊！',
+      maxWaves:6, waveDuration:18, miniWaves:[3],
+      mobHpMult:1.12, miniHpMult:1.22, bossHpMultScale:1.48, dmgMult:1.16,
       biome:'devilfall_rift', miniName:'南隴侯・魔化護法', miniKind:'corrupted_cultivator',
       bossName:'古魔分魂・血焰六臂魔尊', bossKind:'boss_demon', bossStyle:'flame_demon', bossCol:'#f97316',
-      bossSpd:98, bossHpMult:1.10, bossDef:0.36, mobExp:4200,
+      bossSpd:98, bossHpMult:1.10, bossDef:0.36, mobExp:5400,
       mobs:['outer_demon_grunt','magma_golem','corrupted_cultivator'],
       tokenId:'token_jd_1',
       theme:{ a:'#2c1212', b:'#1c0a0a', road:'#4a2824', acc:'#fb923c', vig:'rgba(34,6,6,0.60)', atm:'#fdba74' },
@@ -7225,28 +7416,32 @@
     {
       trialId:'trial_jd_2', isTrial:true, id:18, reqRealmTier:3, targetBreakthroughTier:4,
       orderLabel:'結丹副本 II', code:'結丹極限・元嬰試煉 II', recLv:98,
+      mechKey:'sky_thunder', mechTag:'⚡ 引天雷劈王碎影',
+      mechDesc:'紫色天劫鎖定時靠近大上師再閃開，引雷造成 12% 真傷＋麻痺並秒碎聖禽分影',
       name:'試煉五・慕蘭法戰碎丹雷劫台',
-      lore:'慕蘭草原法士大舉犯境！坐鎮落雲宗護山大陣硬撼慕蘭大上師聖禽法相，引天雷碎丹成嬰！',
-      maxWaves:10, waveDuration:18, miniWaves:[4, 7],
-      mobHpMult:1.22, miniHpMult:1.28, bossHpMultScale:1.38, dmgMult:1.14,
+      lore:'慕蘭草原法士犯境！坐鎮落雲宗雷劫台以身引紫霄神雷，借天劫怒劈聖禽法相碎丹成嬰！',
+      maxWaves:6, waveDuration:18, miniWaves:[3],
+      mobHpMult:1.20, miniHpMult:1.32, bossHpMultScale:1.68, dmgMult:1.22,
       biome:'kunwu_seal_hall', miniName:'慕蘭草原・四大神師先鋒', miniKind:'mulan_shaman',
       bossName:'慕蘭大上師・聖禽法相', bossKind:'human_boss', bossStyle:'wentianren', bossCol:'#a855f7',
-      bossSpd:108, bossHpMult:1.08, bossDef:0.39, mobExp:4800,
+      bossSpd:108, bossHpMult:1.08, bossDef:0.39, mobExp:6200,
       mobs:['mulan_shaman','kunwu_knight','thunder_tiger'],
       tokenId:'token_jd_2',
       theme:{ a:'#1b1a36', b:'#111024', road:'#3c3861', acc:'#c084fc', vig:'rgba(14,8,30,0.60)', atm:'#e9d5ff' },
     },
-    // === 元嬰期 1 大終極副本（接近元嬰期極限 Lv.100+ 滿配才打得贏！）===
+    // === 元嬰期終極高難試煉（方案 B：元嬰中後期 Lv.125~140 史詩三階段大魔王戰！）===
     {
       trialId:'trial_yy_1', isTrial:true, id:20, reqRealmTier:4, targetBreakthroughTier:null,
-      orderLabel:'元嬰終極副本', code:'元嬰極限・昆吾鎮魔絕戰', recLv:100,
+      orderLabel:'元嬰終極副本', code:'元嬰巔峰・昆吾鎮魔絕戰', recLv:130,
+      mechKey:'kunwu_three_phase', mechTag:'👑 古封三態・絕境金圈',
+      mechDesc:'前 5 波穩固三柱疊 +30% 傷；65% 血爆魔珠各反噬 -10% 血；30% 血踩金圈爆發逆轉',
       name:'試煉六・昆吾山鎮魔塔元剎魔祖',
-      lore:'人界篇終極一戰！大晉昆吾山封印裂開，以元嬰大圓滿死戰上古真魔「元剎聖祖分身」，證道半步化神！',
-      maxWaves:10, waveDuration:18, miniWaves:[4, 7],
-      mobHpMult:1.12, miniHpMult:1.16, bossHpMultScale:1.14, dmgMult:1.06,
+      lore:'人界篇終極高難死戰！穩固昆吾鎮魔古柱、粉碎元剎魔源血珠，於天魔解體絕境踏入古寶金圈斬殺上古魔祖！',
+      maxWaves:6, waveDuration:18, miniWaves:[3],
+      mobHpMult:1.28, miniHpMult:1.42, bossHpMultScale:2.40, dmgMult:1.40,
       biome:'celestial_blood_domain', miniName:'鎮魔塔・銀翅夜叉魔皇', miniKind:'blood_yaksha',
       bossName:'上古魔祖・元剎聖祖分身', bossKind:'boss_demon', bossStyle:'primordial', bossCol:'#eab308',
-      bossSpd:108, bossHpMult:1.15, bossDef:0.41, mobExp:7500,
+      bossSpd:112, bossHpMult:1.15, bossDef:0.42, mobExp:10500,
       mobs:['true_demon_guard','blood_yaksha','primordial_wraith'],
       tokenId:'token_yy_1',
       theme:{ a:'#221426', b:'#140b18', road:'#442e47', acc:'#facc15', vig:'rgba(24,8,20,0.64)', atm:'#fde047' },
@@ -8182,7 +8377,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.61';
+  const CLIENT_BUILD = '1.0.63';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -19270,7 +19465,8 @@
       enemies: [], projectiles: [], enemyProjs: [], zones: [], effects: [], particles: [], pickups: [], floatTexts: [], summons: [],
       orbitAngle: 0, spawnTimer: 0, hordeCd: 18 + Math.random() * 14, pendingRealms: [], pendingLevelUps: 0, lastPts: 0, shake: 0,
       eventBuffs: { altarAtkPct:0, altarLootPct:0, altarStonePct:0, altarRiskTimer:0, springCdrTimer:0, bountyCritTimer:0, merchantShield:0, mistTimer:0, tideTimer:0 },
-      activeEvent: null, usedEventTypes: [], usedModalEvent: false, eventSchedule: (isEndless || isXutian) ? [] : buildEventSchedule(!!trialObj), eventCooldown: 0, skillResumeFreeze: 0,
+      trialMech: trialObj ? initTrialMechanic(trialObj) : null,
+      activeEvent: null, usedEventTypes: [], usedModalEvent: false, eventSchedule: (isEndless || isXutian || trialObj) ? [] : buildEventSchedule(false), eventCooldown: 0, skillResumeFreeze: 0,
     };
   }
 
@@ -19382,6 +19578,831 @@
       const k = maxR / d;
       obj.x *= k; obj.y *= k;
     }
+  }
+  function clampToTrialArena(obj, margin = 22) {
+    if (!state || !state.isTrial || !obj) return;
+    const maxR = Math.max(60, TRIAL_ARENA_R - margin);
+    const d = Math.hypot(obj.x, obj.y);
+    if (d > maxR) {
+      const k = maxR / d;
+      obj.x *= k; obj.y *= k;
+    }
+  }
+
+  // =========================================================================
+  // 12B. 6 SIGNATURE BREAKTHROUGH TRIAL MECHANICS (v1.0.63 一關一專屬機關!)
+  // =========================================================================
+  function initTrialMechanic(tr) {
+    if (!tr || !tr.mechKey) return null;
+    const k = tr.mechKey;
+    if (k === 'ice_pillars') {
+      const pillars = [0.25, 0.75, 1.25, 1.75].map((m, idx) => ({
+        id: idx, x: Math.cos(m * Math.PI) * 245, y: Math.sin(m * Math.PI) * 245, r: 26, active: true, respawnT: 0,
+      }));
+      const icePatches = [
+        { x: 0, y: -150, r: 120 },
+        { x: -165, y: 120, r: 118 },
+        { x: 165, y: 120, r: 118 },
+      ];
+      return { key: k, pillars, icePatches, onIce: false, bossChargeCd: 4.5, crashes: 0 };
+    }
+    if (k === 'gale_braziers') {
+      return { key: k, windAng: 0, nextWindAng: Math.PI * 0.5, windTimer: 9.5, windWarn: 0, fires: [], fireSpawnCd: 3.0, bossInitDone: false, breaks: 0 };
+    }
+    if (k === 'ice_fire_halves') {
+      return { key: k, axisAng: 0, axisTimer: 16.0, curSide: 0, charge: 0, chipTick: 0.7, harmonyTimer: 0, shieldPhasesDone: 0, bossShieldHp: 0, bossShieldMax: 0 };
+    }
+    if (k === 'four_candles') {
+      const labels = ['東北', '西北', '西南', '東南'];
+      const candles = [1.75, 1.25, 0.75, 0.25].map((m, idx) => ({
+        id: idx, label: labels[idx], x: Math.cos(m * Math.PI) * 255, y: Math.sin(m * Math.PI) * 255, r: 26, lit: true,
+      }));
+      return { key: k, candles, extinguishCd: 7.5, blastIcd: 0, fogChipTick: 0.8, blasts: 0 };
+    }
+    if (k === 'sky_thunder') {
+      return { key: k, strikeCd: 3.6, activeStrike: null, phantomPhaseDone: false, bossHits: 0 };
+    }
+    if (k === 'kunwu_three_phase') {
+      const sealPillars = [-Math.PI / 2, Math.PI / 6, Math.PI * 5 / 6].map((a, idx) => ({
+        id: idx, x: Math.cos(a) * 245, y: Math.sin(a) * 245, r: 28, sealed: false, prog: 0, need: 2.2,
+      }));
+      return { key: k, sealPillars, sealedCount: 0, orbPhaseDone: false, phase3Active: false, goldCircle: null, goldCircleCd: 1.5, goldBuffTimer: 0, goldHealTick: 0.5, orbsBroken: 0 };
+    }
+    return null;
+  }
+
+  function applyTrialTrueDamage(enemy, pct, bannerText, color = '#fde047') {
+    if (!enemy || enemy.dead) return 0;
+    const dmg = Math.max(25, Math.round(enemy.maxHp * pct));
+    enemy.hp = Math.max(0, enemy.hp - dmg);
+    enemy.hitFlash = 0.16;
+    state.shake = Math.max(state.shake, 9);
+    addFloatText(enemy.x, enemy.y - enemy.r - 18, `${bannerText} -${dmg.toLocaleString()}`, color, 16, true, false, { life: 1.6, priority: 3 });
+    state.effects.push({ kind: 'ring', x: enemy.x, y: enemy.y, r: enemy.r + 72, color, life: 0.42, maxLife: 0.42 });
+    spawnParticles(enemy.x, enemy.y, 12, color, { spd: 165, size: 3.8, life: 0.42 });
+    if (enemy.hp <= 0) killEnemy(enemy, false);
+    return dmg;
+  }
+
+  function spawnTrialSpecialObj(role, x, y, boss) {
+    if (!state || !boss) return null;
+    const isOrb = role === 'blood_orb';
+    const hp = Math.max(1200, Math.round(boss.maxHp * (isOrb ? 0.055 : 0.045)));
+    const obj = {
+      name: isOrb ? '🩸 魔源血珠' : '🦅 聖禽分影',
+      kind: isOrb ? 'corrupted_cultivator' : 'mulan_shaman',
+      trialRole: role,
+      isTrialObj: true,
+      color: isOrb ? '#f43f5e' : '#c084fc',
+      r: isOrb ? 22 : 24,
+      x, y, vx: 0, vy: 0, kbVx: 0, kbVy: 0,
+      hp, maxHp: hp, def: 0.08,
+      dmg: isOrb ? 0 : Math.round((boss.dmg || 200) * 0.45),
+      baseDmg: isOrb ? 0 : Math.round((boss.dmg || 200) * 0.45),
+      exp: 0, runExp: 0, stones: 0,
+      ranged: !isOrb,
+      projCfg: isOrb ? null : { spd: 250, r: 7, color: '#c084fc', cd: 2.6, cnt: 1, spread: 0, range: 420 },
+      spd: isOrb ? 0 : 74,
+      isBoss: false, isMiniBoss: false, isNemesis: false,
+      affixes: [], seed: Math.random() * 99, hitFlash: 0, stunTimer: 0, freezeTimer: 0, slowTimer: 0, sunderTimer: 0,
+      shootTimer: 1.6, bossSkillTimer: 99, dead: false,
+    };
+    clampToTrialArena(obj, 46);
+    state.enemies.push(obj);
+    state.effects.push({ kind: 'ring', x: obj.x, y: obj.y, r: 65, color: obj.color, life: 0.38, maxLife: 0.38 });
+    return obj;
+  }
+
+  function onTrialEnemyKilled(e) {
+    if (!state || !e) return;
+    const tm = state.trialMech;
+    const p = state.player;
+    const boss = state.enemies.find(en => en.isBoss && !en.dead);
+    sfx.boom();
+    state.effects.push({ kind: 'pop', x: e.x, y: e.y, r: 62, color: e.color, life: 0.35, maxLife: 0.35 });
+    spawnParticles(e.x, e.y, 14, e.color, { spd: 175, size: 4.0, life: 0.45 });
+    if (e.trialRole === 'blood_orb') {
+      if (tm) tm.orbsBroken = (tm.orbsBroken || 0) + 1;
+      healPlayer(Math.max(15, Math.round(p.maxHp * 0.10)), false);
+      if (boss) {
+        state.effects.push({ kind: 'lightning', pts: [{ x: e.x, y: e.y }, { x: boss.x, y: boss.y }], color: '#fde047', life: 0.38, maxLife: 0.38 });
+        boss.stunTimer = Math.max(boss.stunTimer || 0, 2.0);
+        boss.trialVulnTimer = Math.max(boss.trialVulnTimer || 0, 5.0);
+        boss.trialVulnPct = Math.max(boss.trialVulnPct || 0, 0.30);
+        applyTrialTrueDamage(boss, 0.10, '💥 血珠反噬！', '#fb7185');
+        showZoneToast('💥 魔源血珠碎裂！', '反噬元剎聖祖 -10% 氣血並暈眩 2 秒，自身回復 10% 氣血！');
+      }
+    } else if (e.trialRole === 'mulan_phantom') {
+      if (boss) {
+        state.effects.push({ kind: 'lightning', pts: [{ x: e.x, y: e.y }, { x: boss.x, y: boss.y }], color: '#e879f9', life: 0.34, maxLife: 0.34 });
+        boss.trialVulnTimer = Math.max(boss.trialVulnTimer || 0, 4.0);
+        boss.trialVulnPct = Math.max(boss.trialVulnPct || 0, 0.25);
+        applyTrialTrueDamage(boss, 0.05, '⚡ 分影破滅！', '#e879f9');
+      }
+    }
+  }
+
+  function triggerTrialPillarCrash(e, pil, tm) {
+    if (!e || e.dead || !pil || !pil.active) return;
+    pil.active = false;
+    pil.respawnT = 16.0;
+    if (tm) tm.crashes = (tm.crashes || 0) + 1;
+    e.dashTimer = 0; e.windupTimer = 0;
+    e.stunTimer = Math.max(e.stunTimer || 0, e.isBoss ? 4.0 : 3.5);
+    e.trialVulnTimer = Math.max(e.trialVulnTimer || 0, 5.5);
+    e.trialVulnPct = Math.max(e.trialVulnPct || 0, 0.35);
+    e.sunderTimer = Math.max(e.sunderTimer || 0, 5.5);
+    sfx.boom();
+    state.effects.push({ kind: 'pop', x: pil.x, y: pil.y, r: 95, color: '#38bdf8', life: 0.42, maxLife: 0.42 });
+    spawnParticles(pil.x, pil.y, 16, '#bae6fd', { spd: 190, size: 4.2, life: 0.48 });
+    applyTrialTrueDamage(e, e.isBoss ? 0.06 : 0.09, '🧊 撞柱破甲！', '#7dd3fc');
+    showZoneToast(`🧊 撞柱破甲！【${e.name}】撞碎鎮蛟石柱！`, '暈眩 4 秒並承受 +35% 破甲易傷，趁機全力輸出！');
+  }
+
+  function updateTrialMechanic(dt) {
+    if (!state || !state.isTrial || !state.trialMech || state.stageCleared) return;
+    const tm = state.trialMech, p = state.player;
+    const boss = state.enemies.find(e => e.isBoss && !e.dead) || null;
+    const mini = state.enemies.find(e => e.isMiniBoss && !e.dead) || null;
+    const major = boss || mini;
+
+    // Tick down enemy trial vulnerability & clear stale dynamic trial shields
+    for (const e of state.enemies) {
+      if (e.dead) continue;
+      if ((e.trialVulnTimer || 0) > 0) e.trialVulnTimer = Math.max(0, e.trialVulnTimer - dt);
+      e.trialShieldPct = 0;
+    }
+
+    if (tm.key === 'ice_pillars') {
+      tm.onIce = tm.icePatches.some(ip => Math.hypot(p.x - ip.x, p.y - ip.y) <= ip.r);
+      for (const pil of tm.pillars) {
+        if (!pil.active) {
+          pil.respawnT -= dt;
+          if (pil.respawnT <= 0) {
+            pil.active = true; pil.respawnT = 0;
+            state.effects.push({ kind: 'ring', x: pil.x, y: pil.y, r: 58, color: '#7dd3fc', life: 0.36, maxLife: 0.36 });
+          }
+          continue;
+        }
+        // Soft slide player around solid stone pillar
+        const pd = Math.hypot(p.x - pil.x, p.y - pil.y);
+        const minPd = pil.r + 16;
+        if (pd > 0.1 && pd < minPd) {
+          const push = minPd - pd;
+          p.x += ((p.x - pil.x) / pd) * push;
+          p.y += ((p.y - pil.y) / pd) * push;
+        }
+        // Check boss/mini dash crash OR fast charge into pillar!
+        for (const e of state.enemies) {
+          if (e.dead || (!e.isBoss && !e.isMiniBoss) || (e.stunTimer || 0) > 0) continue;
+          const ed = Math.hypot(e.x - pil.x, e.y - pil.y);
+          if (e.dashTimer > 0 && ed <= e.r + pil.r + 18) {
+            triggerTrialPillarCrash(e, pil, tm);
+            break;
+          }
+        }
+      }
+      // Periodically prompt Boss/Mini to execute a clear telegraphed dash so player can bait pillar crashes!
+      if (major && (major.stunTimer || 0) <= 0 && (major.windupTimer || 0) <= 0 && (major.dashTimer || 0) <= 0) {
+        tm.bossChargeCd -= dt;
+        if (tm.bossChargeCd <= 0) {
+          tm.bossChargeCd = major.isBoss ? 7.2 : 8.5;
+          major.dashAng = Math.atan2(p.y - major.y, p.x - major.x);
+          major.dashDist = 290;
+          major.windupTimer = 0.78;
+          major.castGlow = 0.85; major.castGlowCol = '#38bdf8';
+          addFloatText(major.x, major.y - major.r - 18, '🧊 蓄力衝撞！引導撞柱！', '#7dd3fc', 13, true);
+        }
+      }
+    } else if (tm.key === 'gale_braziers') {
+      tm.windTimer -= dt;
+      if (tm.windTimer <= 2.0 && tm.windWarn <= 0) {
+        tm.windWarn = 2.0;
+        const dirs = [0, Math.PI * 0.5, Math.PI, Math.PI * 1.5, Math.PI * 0.25, Math.PI * 1.25];
+        tm.nextWindAng = dirs[Math.floor(Math.random() * dirs.length)];
+      }
+      if (tm.windTimer <= 0) {
+        tm.windAng = tm.nextWindAng;
+        tm.windTimer = 10.5; tm.windWarn = 0;
+      }
+      const spawnFires = (cnt) => {
+        tm.fires = [];
+        const baseA = Math.random() * Math.PI * 2;
+        for (let i = 0; i < cnt; i++) {
+          const a = baseA + (i / cnt) * Math.PI * 2;
+          const rr = 235 + (i % 2) * 55;
+          tm.fires.push({ x: Math.cos(a) * rr, y: Math.sin(a) * rr, r: 30, lit: true });
+        }
+        showZoneToast('🔥 血祭靈火燃起！', '順風繞場踩熄所有靈火，破除風盾並造成易傷！');
+      };
+      if (boss && !tm.bossInitDone) {
+        tm.bossInitDone = true;
+        spawnFires(3);
+        tm.fireSpawnCd = 15.0;
+      } else {
+        const litNow = tm.fires.filter(f => f.lit);
+        if (litNow.length === 0) {
+          tm.fireSpawnCd -= dt;
+          if (tm.fireSpawnCd <= 0) {
+            spawnFires(boss ? 3 : 2);
+            tm.fireSpawnCd = 14.0;
+          }
+        }
+      }
+      let activeFireCnt = 0;
+      for (const f of tm.fires) {
+        if (!f.lit) continue;
+        if (Math.hypot(p.x - f.x, p.y - f.y) <= f.r + 28) {
+          f.lit = false;
+          sfx.gem();
+          healPlayer(Math.max(10, Math.round(p.maxHp * 0.05)), false);
+          state.effects.push({ kind: 'ring', x: f.x, y: f.y, r: 68, color: '#5eead4', life: 0.34, maxLife: 0.34 });
+          addFloatText(f.x, f.y - 24, '💨 靈火熄滅！', '#5eead4', 14, true);
+        } else {
+          activeFireCnt++;
+        }
+      }
+      if (major) {
+        if (activeFireCnt > 0) {
+          major.trialShieldPct = 0.35;
+        } else if (tm.fires.length > 0) {
+          // Just extinguished the last fire!
+          tm.fires = [];
+          tm.breaks = (tm.breaks || 0) + 1;
+          major.stunTimer = Math.max(major.stunTimer || 0, 2.5);
+          major.trialVulnTimer = Math.max(major.trialVulnTimer || 0, 5.0);
+          major.trialVulnPct = Math.max(major.trialVulnPct || 0, 0.30);
+          sfx.boom();
+          applyTrialTrueDamage(major, major.isBoss ? 0.08 : 0.14, '🌪️ 風盾碎裂！', '#818cf8');
+          showZoneToast('🌪️ 血祭靈火全滅！', `【${major.name}】風盾碎裂暈眩 2.5 秒並易傷 +30%！`);
+        }
+      } else if (activeFireCnt === 0 && tm.fires.length > 0) {
+        tm.fires = [];
+        for (const e of state.enemies) if (!e.dead && !e.isTrialObj) e.stunTimer = Math.max(e.stunTimer || 0, 2.0);
+        addFloatText(p.x, p.y - 34, '🌪️ 破陣靈爆！', '#818cf8', 15, true);
+      }
+    } else if (tm.key === 'ice_fire_halves') {
+      tm.axisTimer -= dt;
+      if (tm.axisTimer <= 0) {
+        tm.axisTimer = 16.0;
+        tm.axisAng = (tm.axisAng + Math.PI * 0.5) % (Math.PI * 2);
+        addFloatText(p.x, p.y - 42, '❄️🔥 冰火廊道輪轉！', '#fde047', 14, true);
+      }
+      if (tm.harmonyTimer > 0) tm.harmonyTimer = Math.max(0, tm.harmonyTimer - dt);
+      const projSide = (p.x * Math.cos(tm.axisAng) + p.y * Math.sin(tm.axisAng)) >= 0 ? 1 : -1;
+      if (tm.curSide === 0) tm.curSide = projSide;
+      if (projSide !== tm.curSide) {
+        if (tm.charge >= 28) {
+          tm.harmonyTimer = 4.5;
+          healPlayer(Math.max(12, Math.round(p.maxHp * 0.06)), false);
+          sfx.gem();
+          state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 165, color: '#fde047', life: 0.40, maxLife: 0.40 });
+          addFloatText(p.x, p.y - 36, '☯️ 冰火調和！+35%全傷 (4.5s)', '#fde047', 15, true, false, { life: 1.5, priority: 2 });
+          for (const e of state.enemies) {
+            if (!e.dead && !e.isTrialObj && Math.hypot(e.x - p.x, e.y - p.y) <= 170 + e.r) {
+              dealDamage(e, getRealmProcBaseDmg(p) * 0.95, 'xutian_cauldron', { isProc: true, useMaxCat: true, color: '#fde047' });
+            }
+          }
+        }
+        tm.curSide = projSide;
+        tm.charge = 0;
+      } else {
+        tm.charge = Math.min(100, tm.charge + dt * 18.5);
+        if (tm.charge >= 88) {
+          tm.chipTick -= dt;
+          if (tm.chipTick <= 0) {
+            tm.chipTick = 0.85;
+            const chip = Math.max(6, Math.round(p.maxHp * 0.024));
+            p.hp = Math.max(1, p.hp - chip);
+            addFloatText(p.x, p.y - 26, tm.curSide > 0 ? `🔥 烈焰灼燒 -${chip}（跨區調和！）` : `❄️ 極寒侵體 -${chip}（跨區調和！）`, tm.curSide > 0 ? '#fb923c' : '#7dd3fc', 12, true);
+          }
+        }
+      }
+      // Boss 蠻胡子 55% & 25% 托天血盾
+      if (boss) {
+        if (tm.shieldPhasesDone === 0 && boss.hp <= boss.maxHp * 0.55) {
+          tm.shieldPhasesDone = 1;
+          tm.bossShieldMax = Math.round(boss.maxHp * 0.14);
+          tm.bossShieldHp = tm.bossShieldMax;
+          sfx.boom();
+          showZoneToast('🩸 蠻胡子開啟【托天血盾】！', '跨越冰火雙區觸發「☯️ 冰火調和」可造成 2.5× 破盾傷害！');
+        } else if (tm.shieldPhasesDone === 1 && boss.hp <= boss.maxHp * 0.25 && tm.bossShieldHp <= 0) {
+          tm.shieldPhasesDone = 2;
+          tm.bossShieldMax = Math.round(boss.maxHp * 0.14);
+          tm.bossShieldHp = tm.bossShieldMax;
+          sfx.boom();
+          showZoneToast('🩸 蠻胡子再度催動【托天血盾】！', '切換冰火區域快速破盾並暈眩首領！');
+        }
+        if (tm.bossShieldHp > 0) boss.trialShieldPct = 0.35;
+      }
+    } else if (tm.key === 'four_candles') {
+      if (tm.blastIcd > 0) tm.blastIcd = Math.max(0, tm.blastIcd - dt);
+      tm.extinguishCd -= dt;
+      if (tm.extinguishCd <= 0) {
+        tm.extinguishCd = boss ? 8.0 : 9.5;
+        const litList = tm.candles.filter(c => c.lit);
+        if (litList.length > 0) {
+          // Prefer extinguishing a candle away from the player
+          litList.sort((a, b) => Math.hypot(b.x - p.x, b.y - p.y) - Math.hypot(a.x - p.x, a.y - p.y));
+          const targetC = litList[0];
+          targetC.lit = false;
+          state.effects.push({ kind: 'pop', x: targetC.x, y: targetC.y, r: 58, color: '#f97316', life: 0.34, maxLife: 0.34 });
+          addFloatText(targetC.x, targetC.y - 24, `💨 ${targetC.label}靈燭熄滅！`, '#fb923c', 13, true);
+        }
+      }
+      let relitThisTick = false;
+      for (const c of tm.candles) {
+        if (!c.lit && Math.hypot(p.x - c.x, p.y - c.y) <= c.r + 36) {
+          c.lit = true; relitThisTick = true;
+          sfx.gem();
+          healPlayer(Math.max(12, Math.round(p.maxHp * 0.05)), false);
+          state.effects.push({ kind: 'ring', x: c.x, y: c.y, r: 72, color: '#fde047', life: 0.36, maxLife: 0.36 });
+          addFloatText(c.x, c.y - 26, `🕯️ 重燃${c.label}靈燭！`, '#fde047', 14, true);
+        }
+      }
+      const litCnt = tm.candles.filter(c => c.lit).length;
+      const unlitCnt = 4 - litCnt;
+      if (relitThisTick && litCnt === 4 && tm.blastIcd <= 0) {
+        tm.blastIcd = 11.0;
+        tm.blasts = (tm.blasts || 0) + 1;
+        state.enemyProjs = [];
+        sfx.boom();
+        const blastTarget = major || p;
+        for (const c of tm.candles) {
+          state.effects.push({ kind: 'lightning', pts: [{ x: c.x, y: c.y }, { x: blastTarget.x, y: blastTarget.y }], color: '#fde047', life: 0.45, maxLife: 0.45 });
+        }
+        if (major) {
+          major.stunTimer = Math.max(major.stunTimer || 0, 3.5);
+          major.trialVulnTimer = Math.max(major.trialVulnTimer || 0, 5.0);
+          major.trialVulnPct = Math.max(major.trialVulnPct || 0, 0.25);
+          applyTrialTrueDamage(major, major.isBoss ? 0.12 : 0.20, '🕯️ 四燭鎮魂爆！', '#fde047');
+          showZoneToast('🕯️ 四燭齊明・鎮魂天爆！', `驅散全場彈幕，重創【${major.name}】並暈眩 3.5 秒！`);
+        } else {
+          for (const e of state.enemies) {
+            if (!e.dead && !e.isTrialObj) {
+              e.stunTimer = Math.max(e.stunTimer || 0, 2.5);
+              dealDamage(e, getRealmProcBaseDmg(p) * 1.6, 'five_thunder_array', { isProc: true, useMaxCat: true, color: '#fde047' });
+            }
+          }
+          addFloatText(p.x, p.y - 40, '🕯️ 四燭鎮魂爆！', '#fde047', 16, true);
+        }
+      }
+      if (major && unlitCnt > 0) major.trialShieldPct = Math.min(0.45, unlitCnt * 0.12);
+      const safeR = TRIAL_ARENA_R - unlitCnt * 72;
+      if (unlitCnt >= 2 && Math.hypot(p.x, p.y) > safeR) {
+        tm.fogChipTick -= dt;
+        if (tm.fogChipTick <= 0) {
+          tm.fogChipTick = 0.85;
+          const chip = Math.max(8, Math.round(p.maxHp * 0.028));
+          p.hp = Math.max(1, p.hp - chip);
+          addFloatText(p.x, p.y - 24, `🌫️ 魔煞霧侵蝕 -${chip}`, '#fb7185', 12, true);
+        }
+      }
+    } else if (tm.key === 'sky_thunder') {
+      // Boss 50% HP: summon 2 聖禽分影 that grant 40% DR until slain or vaporized by Sky Thunder!
+      if (boss && !tm.phantomPhaseDone && boss.hp <= boss.maxHp * 0.50) {
+        tm.phantomPhaseDone = true;
+        spawnTrialSpecialObj('mulan_phantom', boss.x - 120, boss.y - 60, boss);
+        spawnTrialSpecialObj('mulan_phantom', boss.x + 120, boss.y + 60, boss);
+        sfx.boom();
+        showZoneToast('🦅 慕蘭大上師喚出【聖禽分影 ×2】！', '分影存活期間首領減傷 40%——引紫霄天雷劈中分影可瞬間秒殺！');
+      }
+      const livePhantoms = state.enemies.filter(e => !e.dead && e.trialRole === 'mulan_phantom');
+      if (boss && livePhantoms.length > 0) boss.trialShieldPct = 0.40;
+
+      if (!tm.activeStrike) {
+        tm.strikeCd -= dt;
+        if (tm.strikeCd <= 0) {
+          tm.strikeCd = boss ? 5.2 : 6.4;
+          tm.activeStrike = { x: p.x, y: p.y, phase: 'track', timer: 0.75, maxTimer: 0.75, r: 108 };
+          addFloatText(p.x, p.y - 36, '⚡ 紫霄天劫鎖定！靠近敵人引雷！', '#c084fc', 13, true);
+        }
+      } else {
+        const st = tm.activeStrike;
+        st.timer -= dt;
+        if (st.phase === 'track') {
+          st.x += (p.x - st.x) * Math.min(1, dt * 8.5);
+          st.y += (p.y - st.y) * Math.min(1, dt * 8.5);
+          if (st.timer <= 0) {
+            st.phase = 'lock';
+            st.timer = 0.68;
+            st.maxTimer = 0.68;
+          }
+        } else if (st.timer <= 0) {
+          // DETONATE SKY THUNDER!
+          sfx.boom();
+          state.shake = Math.max(state.shake, 10);
+          state.effects.push({ kind: 'pillar', x: st.x, y: st.y, r: st.r, color: '#c084fc', life: 0.46, maxLife: 0.46 });
+          state.effects.push({ kind: 'ring', x: st.x, y: st.y, r: st.r, color: '#fde047', life: 0.40, maxLife: 0.40 });
+          spawnParticles(st.x, st.y, 18, '#e879f9', { spd: 200, size: 4.5, life: 0.45 });
+          // Safe-capped hit on player if player failed to step out
+          if (Math.hypot(p.x - st.x, p.y - st.y) <= st.r - 12 && p.dashTimer <= 0 && p.invuln <= 0) {
+            const rawHit = Math.min(Math.round(p.maxHp * 0.22), Math.round((boss ? boss.dmg : 6000) * 0.90));
+            hurtPlayer(rawHit, true);
+          }
+          // Massive true damage to Boss/Mini & INSTANT vaporize Mulan Phantoms!
+          for (const e of state.enemies) {
+            if (e.dead) continue;
+            if (Math.hypot(e.x - st.x, e.y - st.y) <= st.r + e.r) {
+              if (e.trialRole === 'mulan_phantom') {
+                e.hp = 0;
+                addFloatText(e.x, e.y - 28, '⚡ 天雷秒碎分影！', '#fde047', 16, true, false, { life: 1.5, priority: 3 });
+                killEnemy(e, false);
+              } else if (e.isBoss || e.isMiniBoss) {
+                tm.bossHits = (tm.bossHits || 0) + 1;
+                e.stunTimer = Math.max(e.stunTimer || 0, 3.0);
+                e.trialVulnTimer = Math.max(e.trialVulnTimer || 0, 4.5);
+                e.trialVulnPct = Math.max(e.trialVulnPct || 0, 0.25);
+                applyTrialTrueDamage(e, e.isBoss ? 0.12 : 0.22, '⚡ 引雷破劫！', '#e879f9');
+                showZoneToast('⚡ 紫霄天雷劈中強敵！', `造成巨額真實雷傷並麻痺 3 秒＋易傷 +25%！`);
+              } else if (!e.isTrialObj) {
+                dealDamage(e, getRealmProcBaseDmg(p) * 2.2, 'five_thunder_array', { isProc: true, useMaxCat: true, stun: 2.0, color: '#e879f9' });
+              }
+            }
+          }
+          tm.activeStrike = null;
+        }
+      }
+    } else if (tm.key === 'kunwu_three_phase') {
+      // Phase 1: Stabilize 3 Kunwu Seal Pillars (each gives permanent +10% DMG / +8% DR for this run!)
+      for (const sp of tm.sealPillars) {
+        if (sp.sealed) continue;
+        if (Math.hypot(p.x - sp.x, p.y - sp.y) <= sp.r + 54) {
+          sp.prog = Math.min(sp.need, sp.prog + dt);
+          if (sp.prog >= sp.need) {
+            sp.sealed = true;
+            tm.sealedCount = tm.sealPillars.filter(x => x.sealed).length;
+            sfx.breakthrough();
+            healPlayer(Math.max(20, Math.round(p.maxHp * 0.12)), false);
+            state.effects.push({ kind: 'ring', x: sp.x, y: sp.y, r: 190, color: '#fde047', life: 0.48, maxLife: 0.48 });
+            spawnParticles(sp.x, sp.y, 16, '#fde047', { spd: 190, size: 4.2, life: 0.45 });
+            for (const e of state.enemies) {
+              if (!e.dead && !e.isBoss && !e.isTrialObj && Math.hypot(e.x - sp.x, e.y - sp.y) <= 210) {
+                dealDamage(e, getRealmProcBaseDmg(p) * 1.8, 'sky_seal', { isProc: true, useMaxCat: true, stun: 1.8, color: '#fde047' });
+              }
+            }
+            showZoneToast(`👑 昆吾鎮魔柱穩固 (${tm.sealedCount}/3)！`, `獲得本場【昆吾古印】：全傷 +${tm.sealedCount * 10}%、減傷 +${tm.sealedCount * 8}%！`);
+          }
+        } else if (sp.prog > 0) {
+          sp.prog = Math.max(0, sp.prog - dt * 0.25);
+        }
+      }
+      // Phase 2: Boss <= 65% HP spawns 2 魔源血珠 (placed cleanly west/east away from the 3 seal pillars)
+      if (boss && !tm.orbPhaseDone && boss.hp <= boss.maxHp * 0.65) {
+        tm.orbPhaseDone = true;
+        spawnTrialSpecialObj('blood_orb', -235, -35, boss);
+        spawnTrialSpecialObj('blood_orb', 235, -35, boss);
+        sfx.boom();
+        showZoneToast('🩸 元剎聖祖祭出【魔源血珠 ×2】！', '血珠持續為元剎回血並減傷 25%——擊碎每顆血珠可反噬元剎 -10% 氣血！');
+      }
+      const liveOrbs = state.enemies.filter(e => !e.dead && e.trialRole === 'blood_orb');
+      if (boss && liveOrbs.length > 0) {
+        boss.trialShieldPct = 0.25;
+        boss.hp = Math.min(boss.maxHp, boss.hp + boss.maxHp * 0.015 * liveOrbs.length * dt);
+      }
+      // Phase 3: Boss <= 30% HP -> 天魔解體 + 古寶共鳴金圈!
+      if (boss && !tm.phase3Active && boss.hp <= boss.maxHp * 0.30) {
+        tm.phase3Active = true;
+        tm.goldCircleCd = 0.5;
+        sfx.boom(); state.shake = Math.max(state.shake, 12);
+        showZoneToast('👑 元剎進入【天魔解體】終極階段！', '場上將降下【✨ 古寶共鳴金圈】，踏入即享全傷 +45%、冷卻 -35%、回血 6%/s！');
+      }
+      if (tm.goldBuffTimer > 0) {
+        tm.goldBuffTimer = Math.max(0, tm.goldBuffTimer - dt);
+        tm.goldHealTick -= dt;
+        if (tm.goldHealTick <= 0) {
+          tm.goldHealTick = 0.5;
+          healPlayer(Math.max(12, Math.round(p.maxHp * 0.03)), false);
+        }
+      }
+      if (tm.phase3Active && boss) {
+        if (!tm.goldCircle) {
+          tm.goldCircleCd -= dt;
+          if (tm.goldCircleCd <= 0) {
+            const a = Math.random() * Math.PI * 2;
+            const rr = 140 + Math.random() * 165;
+            tm.goldCircle = { x: Math.cos(a) * rr, y: Math.sin(a) * rr, r: 96, life: 6.5, maxLife: 6.5 };
+            state.effects.push({ kind: 'ring', x: tm.goldCircle.x, y: tm.goldCircle.y, r: 110, color: '#fde047', life: 0.45, maxLife: 0.45 });
+            addFloatText(tm.goldCircle.x, tm.goldCircle.y - 36, '✨ 古寶共鳴金圈降臨！', '#fde047', 15, true);
+          }
+        } else {
+          tm.goldCircle.life -= dt;
+          if (Math.hypot(p.x - tm.goldCircle.x, p.y - tm.goldCircle.y) <= tm.goldCircle.r) {
+            tm.goldBuffTimer = Math.max(tm.goldBuffTimer, 1.8);
+          }
+          if (tm.goldCircle.life <= 0) {
+            tm.goldCircle = null;
+            tm.goldCircleCd = 3.2;
+          }
+        }
+      }
+    }
+  }
+
+  function getTrialMoveModifiers(p, mx, my) {
+    let spdMult = 1.0, cdrBonus = 0;
+    const tm = state && state.isTrial ? state.trialMech : null;
+    if (!tm) return { spdMult, cdrBonus };
+    if (tm.key === 'ice_pillars' && tm.onIce) spdMult *= 1.28;
+    if (tm.key === 'gale_braziers') {
+      const ml = Math.hypot(mx, my);
+      if (ml > 0.05) {
+        const dot = (mx / ml) * Math.cos(tm.windAng) + (my / ml) * Math.sin(tm.windAng);
+        if (dot > 0.35) spdMult *= 1.32;
+        else if (dot < -0.35) spdMult *= 0.88;
+      }
+    }
+    if (tm.key === 'kunwu_three_phase' && (tm.goldBuffTimer || 0) > 0) cdrBonus += 0.35;
+    return { spdMult, cdrBonus };
+  }
+
+  function getTrialAutoGoal(p) {
+    const tm = state && state.isTrial ? state.trialMech : null;
+    if (!tm || state.stageCleared) return null;
+    if (tm.key === 'kunwu_three_phase') {
+      if (tm.goldCircle) return { x: tm.goldCircle.x, y: tm.goldCircle.y, weight: 28, holdR: tm.goldCircle.r * 0.55 };
+      const orb = state.enemies.find(e => !e.dead && e.trialRole === 'blood_orb');
+      if (orb) return { x: orb.x, y: orb.y, weight: 26, holdR: 95 };
+      const unsealed = tm.sealPillars.filter(sp => !sp.sealed).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
+      if (unsealed && !state.enemies.some(e => e.isBoss && !e.dead)) return { x: unsealed.x, y: unsealed.y, weight: 22, holdR: 42 };
+    } else if (tm.key === 'gale_braziers') {
+      const litF = tm.fires.filter(f => f.lit).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
+      if (litF) return { x: litF.x, y: litF.y, weight: 24, holdR: 20 };
+    } else if (tm.key === 'four_candles') {
+      const darkC = tm.candles.filter(c => !c.lit).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
+      if (darkC) return { x: darkC.x, y: darkC.y, weight: 25, holdR: 26 };
+    } else if (tm.key === 'ice_fire_halves') {
+      const boss = state.enemies.find(e => e.isBoss && !e.dead);
+      if (tm.charge >= 56 || (boss && tm.bossShieldHp > 0 && tm.harmonyTimer <= 0.6 && tm.charge >= 30)) {
+        const opp = -tm.curSide || 1;
+        return { x: Math.cos(tm.axisAng) * opp * 140, y: Math.sin(tm.axisAng) * opp * 140, weight: 24, holdR: 40 };
+      }
+    } else if (tm.key === 'sky_thunder') {
+      if (tm.activeStrike && tm.activeStrike.phase === 'track') {
+        const tgt = state.enemies.find(e => !e.dead && (e.trialRole === 'mulan_phantom' || e.isBoss || e.isMiniBoss));
+        if (tgt) return { x: tgt.x, y: tgt.y, weight: 22, holdR: 62 };
+      }
+    }
+    return null;
+  }
+
+  function getTrialHudStatus() {
+    const tm = state && state.isTrial ? state.trialMech : null;
+    if (!tm || state.stageCleared) return '';
+    if (tm.key === 'ice_pillars') {
+      const actCnt = tm.pillars.filter(x => x.active).length;
+      return `🧊 鎮蛟石柱 ${actCnt}/4${tm.onIce ? ' · 冰面加速' : ' · 引王撞柱破甲'}`;
+    }
+    if (tm.key === 'gale_braziers') {
+      const litCnt = tm.fires.filter(f => f.lit).length;
+      return litCnt > 0 ? `🌪️ 血祭靈火 剩${litCnt}座 · 順風踩熄破風盾` : '🌪️ 星海颶風 · 順風疾行';
+    }
+    if (tm.key === 'ice_fire_halves') {
+      if (tm.harmonyTimer > 0) return `☯️ 冰火調和 +35%全傷 (${tm.harmonyTimer.toFixed(1)}s)${tm.bossShieldHp > 0 ? ' · 2.5×破血盾！' : ''}`;
+      return `${tm.curSide > 0 ? '🔥 烈焰區' : '❄️ 極寒區'} ${Math.round(tm.charge)}% · 跨區觸發調和${tm.bossShieldHp > 0 ? '（破血盾！）' : ''}`;
+    }
+    if (tm.key === 'four_candles') {
+      const litCnt = tm.candles.filter(c => c.lit).length;
+      return `🕯️ 封魂靈燭 ${litCnt}/4${litCnt < 4 ? ' · 重燃觸發四燭鎮魂爆' : (tm.blastIcd > 0 ? ` · 鎮魂蓄能 ${Math.ceil(tm.blastIcd)}s` : ' · 四燭齊明')}`;
+    }
+    if (tm.key === 'sky_thunder') {
+      if (tm.activeStrike) return tm.activeStrike.phase === 'track' ? '⚡ 紫霄天劫鎖定中 · 快引至敵側！' : '⚡ 天雷即將劈落 · 速閃紅圈！';
+      const phCnt = state.enemies.filter(e => !e.dead && e.trialRole === 'mulan_phantom').length;
+      return `⚡ 下道天劫 ${Math.ceil(Math.max(0, tm.strikeCd))}s${phCnt > 0 ? ` · 分影×${phCnt}（天雷秒碎）` : ' · 引雷劈王'}`;
+    }
+    if (tm.key === 'kunwu_three_phase') {
+      const orbCnt = state.enemies.filter(e => !e.dead && e.trialRole === 'blood_orb').length;
+      if (tm.goldBuffTimer > 0) return `✨ 古寶共鳴 +45%傷/-35%CD · 昆吾古印 ${tm.sealedCount}/3`;
+      if (tm.goldCircle) return `✨ 古寶金圈降臨 (${Math.ceil(tm.goldCircle.life)}s) · 速踏入爆發！`;
+      if (orbCnt > 0) return `🩸 擊碎魔源血珠 剩${orbCnt}顆（每顆反噬 -10% 血！）`;
+      return `👑 昆吾古印 ${tm.sealedCount}/3 (+${tm.sealedCount * 10}%傷)${tm.sealedCount < 3 ? ' · 靠柱穩固封印' : ''}`;
+    }
+    return '';
+  }
+
+  function renderTrialArenaFrame(ctx, camX, camY, visW, visH) {
+    const th = state.stage.theme || { a: '#16262a', acc: '#5eead4', atm: '#fde68a' };
+    const bm = state.stage.biome || 'kunwu_seal_hall';
+    const _fl = getInkFloorPattern(ctx, bm);
+    if (_fl && _fl.pat) {
+      ctx.save(); ctx.scale(_fl.sc, _fl.sc); ctx.fillStyle = _fl.pat;
+      const inv = 1 / _fl.sc;
+      ctx.fillRect((camX - 64) * inv, (camY - 64) * inv, (visW + 128) * inv, (visH + 128) * inv);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = th.a || '#142024'; ctx.fillRect(camX - 50, camY - 50, visW + 100, visH + 100);
+    }
+    ctx.save();
+    const R = TRIAL_ARENA_R;
+    // Inner Daoist seal lines
+    ctx.strokeStyle = 'rgba(216, 184, 110, 0.20)'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.48, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.84, 0, Math.PI * 2); ctx.stroke();
+    // Dark ink abyss outside circular trial altar
+    ctx.fillStyle = 'rgba(5, 9, 13, 0.78)';
+    ctx.beginPath();
+    ctx.rect(camX - 120, camY - 120, visW + 240, visH + 240);
+    ctx.arc(0, 0, R, 0, Math.PI * 2, true);
+    ctx.fill('evenodd');
+    // Double-line mineral-ink gilded rim (zero setLineDash!)
+    ctx.strokeStyle = 'rgba(10, 14, 16, 0.80)'; ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = th.acc || '#5eead4'; ctx.lineWidth = 3.0; ctx.globalAlpha = 0.84 + Math.sin(state.time * 2.4) * 0.12;
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#d8b86e'; ctx.lineWidth = 1.4; ctx.globalAlpha = 0.58;
+    ctx.beginPath(); ctx.arc(0, 0, R - 9, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  function renderTrialMechanicUnder(ctx) {
+    const tm = state && state.isTrial ? state.trialMech : null;
+    if (!tm) return;
+    const t = state.time;
+    ctx.save();
+    if (tm.key === 'ice_pillars') {
+      for (const ip of tm.icePatches) {
+        const g = ctx.createRadialGradient(ip.x, ip.y, 12, ip.x, ip.y, ip.r);
+        g.addColorStop(0, 'rgba(125, 211, 252, 0.28)');
+        g.addColorStop(0.75, 'rgba(56, 189, 248, 0.16)');
+        g.addColorStop(1, 'rgba(14, 165, 233, 0.02)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ip.x, ip.y, ip.r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.45)'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(ip.x, ip.y, ip.r - 3, 0, Math.PI * 2); ctx.stroke();
+      }
+    } else if (tm.key === 'gale_braziers') {
+      // Flowing star-sea wind ribbons (clipped cleanly inside arena)
+      ctx.save();
+      ctx.beginPath(); ctx.arc(0, 0, TRIAL_ARENA_R - 8, 0, Math.PI * 2); ctx.clip();
+      ctx.rotate(tm.windAng);
+      ctx.strokeStyle = 'rgba(165, 180, 252, 0.28)'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+      for (let i = -4; i <= 4; i++) {
+        const yy = i * 98;
+        const off = ((t * 210 + i * 130) % 920) - 460;
+        ctx.beginPath();
+        ctx.moveTo(off - 65, yy);
+        ctx.quadraticCurveTo(off, yy - 8, off + 65, yy);
+        ctx.stroke();
+        // Clean arrowhead showing wind direction
+        ctx.beginPath();
+        ctx.moveTo(off + 54, yy - 5); ctx.lineTo(off + 65, yy); ctx.lineTo(off + 54, yy + 5);
+        ctx.stroke();
+      }
+      ctx.restore();
+    } else if (tm.key === 'ice_fire_halves') {
+      ctx.save();
+      ctx.beginPath(); ctx.arc(0, 0, TRIAL_ARENA_R - 4, 0, Math.PI * 2); ctx.clip();
+      ctx.rotate(tm.axisAng);
+      // Right half (+x): Vermilion Flame Zone; Left half (-x): Glacial Cyan Ice Zone
+      ctx.fillStyle = 'rgba(225, 29, 72, 0.14)'; ctx.fillRect(0, -TRIAL_ARENA_R, TRIAL_ARENA_R, TRIAL_ARENA_R * 2);
+      ctx.fillStyle = 'rgba(14, 165, 233, 0.15)'; ctx.fillRect(-TRIAL_ARENA_R, -TRIAL_ARENA_R, TRIAL_ARENA_R, TRIAL_ARENA_R * 2);
+      // Dividing Daoist Yin-Yang boundary line
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.62)'; ctx.lineWidth = 3.0;
+      ctx.beginPath(); ctx.moveTo(0, -TRIAL_ARENA_R); ctx.lineTo(0, TRIAL_ARENA_R); ctx.stroke();
+      ctx.restore();
+    } else if (tm.key === 'four_candles') {
+      const litCnt = tm.candles.filter(c => c.lit).length;
+      const unlitCnt = 4 - litCnt;
+      if (unlitCnt > 0) {
+        const safeR = Math.max(150, TRIAL_ARENA_R - unlitCnt * 72);
+        ctx.fillStyle = `rgba(42, 8, 18, ${(0.22 + unlitCnt * 0.11).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(0, 0, TRIAL_ARENA_R, 0, Math.PI * 2);
+        ctx.arc(0, 0, safeR, 0, Math.PI * 2, true);
+        ctx.fill('evenodd');
+        ctx.strokeStyle = 'rgba(251, 113, 133, 0.65)'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(0, 0, safeR, 0, Math.PI * 2); ctx.stroke();
+      }
+    } else if (tm.key === 'sky_thunder' && tm.activeStrike) {
+      const st = tm.activeStrike;
+      const isLock = st.phase === 'lock';
+      const prog = Math.max(0, Math.min(1, 1 - st.timer / Math.max(0.05, st.maxTimer)));
+      const bg = ctx.createRadialGradient(st.x, st.y, 10, st.x, st.y, st.r);
+      bg.addColorStop(0, isLock ? 'rgba(232,121,249,0.22)' : 'rgba(168,85,247,0.12)');
+      bg.addColorStop(1, isLock ? 'rgba(192,132,252,0.44)' : 'rgba(168,85,247,0.26)');
+      ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
+      if (isLock) {
+        ctx.strokeStyle = 'rgba(254, 240, 138, 0.85)'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(st.x, st.y, Math.max(6, st.r * prog), 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.strokeStyle = isLock ? '#fef08a' : '#c084fc'; ctx.lineWidth = isLock ? 3.2 : 2.2;
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.stroke();
+      ctx.font = `900 11px ${CALLIG_FONT}`; ctx.textAlign = 'center';
+      _gbStrokeText(ctx, isLock ? '⚡ 即將劈落！速閃！' : '⚡ 引雷靠近強敵', st.x, st.y - st.r - 8, isLock ? '#fef08a' : '#e9d5ff', 2.6);
+    } else if (tm.key === 'kunwu_three_phase' && tm.goldCircle) {
+      const gc = tm.goldCircle;
+      const pulse = 0.85 + Math.sin(t * 7) * 0.15;
+      const gg = ctx.createRadialGradient(gc.x, gc.y, 8, gc.x, gc.y, gc.r);
+      gg.addColorStop(0, 'rgba(254, 240, 138, 0.36)');
+      gg.addColorStop(0.75, 'rgba(234, 179, 8, 0.22)');
+      gg.addColorStop(1, 'rgba(234, 179, 8, 0.04)');
+      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(gc.x, gc.y, gc.r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3.0 * pulse;
+      ctx.beginPath(); ctx.arc(gc.x, gc.y, gc.r, 0, Math.PI * 2); ctx.stroke();
+      ctx.font = `900 11px ${CALLIG_FONT}`; ctx.textAlign = 'center';
+      _gbStrokeText(ctx, `✨ 古寶共鳴金圈 (${Math.ceil(gc.life)}s)`, gc.x, gc.y - gc.r - 8, '#fef08a', 2.6);
+    }
+    ctx.restore();
+  }
+
+  function renderTrialMechanicOver(ctx) {
+    const tm = state && state.isTrial ? state.trialMech : null;
+    if (!tm) return;
+    const t = state.time;
+    const boss = state.enemies.find(e => e.isBoss && !e.dead);
+    ctx.save();
+    // Draw Boss Trial Shield Aura or Blood Shield Bar cleanly on top of boss
+    for (const e of state.enemies) {
+      if (e.dead) continue;
+      if ((e.trialShieldPct || 0) > 0) {
+        ctx.save();
+        ctx.strokeStyle = tm.key === 'gale_braziers' ? '#818cf8' : tm.key === 'ice_fire_halves' ? '#fb7185' : '#fbbf24';
+        ctx.lineWidth = 3.2; ctx.globalAlpha = 0.72 + Math.sin(t * 7) * 0.18;
+        ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 13, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+      if ((e.trialVulnTimer || 0) > 0) {
+        ctx.save();
+        ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2.2; ctx.globalAlpha = 0.85;
+        ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 17, 0, Math.PI * 2); ctx.stroke();
+        ctx.font = `900 10px ${CALLIG_FONT}`; ctx.textAlign = 'center';
+        _gbStrokeText(ctx, `💥 破甲易傷 ${e.trialVulnTimer.toFixed(1)}s`, e.x, e.y - e.r - 24, '#7dd3fc', 2.4);
+        ctx.restore();
+      }
+    }
+    if (tm.key === 'ice_pillars') {
+      for (const pil of tm.pillars) {
+        ctx.save(); ctx.translate(pil.x, pil.y);
+        if (pil.active) {
+          ctx.fillStyle = '#1c2b33'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.arc(0, 0, pil.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.font = `900 10px ${CALLIG_FONT}`; ctx.textAlign = 'center';
+          _gbStrokeText(ctx, '🧊 鎮蛟石柱', 0, -pil.r - 8, '#bae6fd', 2.4);
+        } else {
+          ctx.fillStyle = 'rgba(15,23,34,0.55)'; ctx.strokeStyle = 'rgba(125,211,252,0.35)'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(0, 0, pil.r * 0.72, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.font = `900 9.5px ${CALLIG_FONT}`; ctx.textAlign = 'center';
+          _gbStrokeText(ctx, `重塑 ${Math.ceil(pil.respawnT)}s`, 0, -pil.r - 4, '#94a3b8', 2.2);
+        }
+        ctx.restore();
+      }
+    } else if (tm.key === 'gale_braziers') {
+      for (const f of tm.fires) {
+        if (!f.lit) continue;
+        ctx.save(); ctx.translate(f.x, f.y);
+        const pulse = 1 + Math.sin(t * 10) * 0.14;
+        const fg = ctx.createRadialGradient(0, 0, 4, 0, 0, f.r * 1.45);
+        fg.addColorStop(0, 'rgba(251,113,133,0.75)'); fg.addColorStop(1, 'rgba(225,29,72,0)');
+        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, f.r * 1.45, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#3b0a18'; ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(0, 0, f.r * 0.72, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = `${Math.round(18 * pulse)}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText('🔥', 0, 6);
+        ctx.font = `900 10px ${CALLIG_FONT}`;
+        _gbStrokeText(ctx, '靠近熄滅靈火', 0, -f.r - 4, '#fecdd3', 2.4);
+        ctx.restore();
+      }
+    } else if (tm.key === 'four_candles') {
+      for (const c of tm.candles) {
+        ctx.save(); ctx.translate(c.x, c.y);
+        if (c.lit) {
+          const cg = ctx.createRadialGradient(0, 0, 4, 0, 0, 48);
+          cg.addColorStop(0, 'rgba(253,224,71,0.55)'); cg.addColorStop(1, 'rgba(253,224,71,0)');
+          ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, 48, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = c.lit ? '#291f0c' : '#151922';
+        ctx.strokeStyle = c.lit ? '#fde047' : '#fb7185'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(0, 0, c.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = '16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(c.lit ? '🕯️' : '💨', 0, 6);
+        ctx.font = `900 10px ${CALLIG_FONT}`;
+        _gbStrokeText(ctx, c.lit ? `${c.label}靈燭` : `快重燃 ${c.label}！`, 0, -c.r - 6, c.lit ? '#fef08a' : '#fda4af', 2.4);
+        ctx.restore();
+      }
+    } else if (tm.key === 'kunwu_three_phase') {
+      for (const sp of tm.sealPillars) {
+        ctx.save(); ctx.translate(sp.x, sp.y);
+        ctx.fillStyle = sp.sealed ? '#2a220c' : '#18212b';
+        ctx.strokeStyle = sp.sealed ? '#fde047' : '#c084fc'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(0, 0, sp.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (!sp.sealed && sp.prog > 0) {
+          ctx.strokeStyle = '#fde047'; ctx.lineWidth = 4.0;
+          ctx.beginPath(); ctx.arc(0, 0, sp.r + 7, -Math.PI / 2, -Math.PI / 2 + (sp.prog / sp.need) * Math.PI * 2); ctx.stroke();
+        }
+        ctx.font = '16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(sp.sealed ? '👑' : '🗿', 0, 6);
+        ctx.font = `900 10px ${CALLIG_FONT}`;
+        _gbStrokeText(ctx, sp.sealed ? '古印已固 ✓' : '站近穩固封印', 0, -sp.r - 8, sp.sealed ? '#fef08a' : '#e9d5ff', 2.4);
+        ctx.restore();
+      }
+      // Red tether beams from live Blood Orbs to 元剎聖祖
+      if (boss) {
+        for (const e of state.enemies) {
+          if (!e.dead && e.trialRole === 'blood_orb') {
+            ctx.strokeStyle = 'rgba(244, 63, 94, 0.72)'; ctx.lineWidth = 3.2;
+            ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(boss.x, boss.y); ctx.stroke();
+          }
+        }
+      }
+    }
+    ctx.restore();
   }
   function spawnEndlessArenaEnemy(rank = 'mob') {
     const p = state.player;
@@ -20188,6 +21209,13 @@
     if ((tm.summonFinalPct || 0) > 0 && (opts.fromSummon || (sk && sk.req === 'spirit' && sk.castCfg && sk.castCfg.arch === 'summon'))) dynMult *= (1 + tm.summonFinalPct);
     if ((p.trTalEchoStacks || 0) > 0 && (p.trTalEchoTimer || 0) > 0) dynMult *= (1 + p.trTalEchoStacks * 0.05);
     if ((enemy.trSummonVuln || 0) > 0) dynMult *= 1.12;
+    const _trmDmg = (state && state.isTrial) ? state.trialMech : null;
+    if (_trmDmg) {
+      if ((_trmDmg.harmonyTimer || 0) > 0) dynMult *= 1.35;
+      if ((_trmDmg.sealedCount || 0) > 0) dynMult *= (1 + _trmDmg.sealedCount * 0.10);
+      if ((_trmDmg.goldBuffTimer || 0) > 0) dynMult *= 1.45;
+    }
+    if ((enemy.trialVulnTimer || 0) > 0) dynMult *= (1 + (enemy.trialVulnPct || 0.30));
     const bossExtraAnc = (enemy.isBoss || enemy.isMiniBoss) ? (1 + Math.min(0.24, (p.ancLuohouStacks || 0) * 0.02)) : 1.0;
 
     let dmg = rawDmg * p.atkMult * catMult * bladeBerserk * rogueSkillMult * singleBossMult * legFrenzyMult * poisonAmpMult * dynMult * ((enemy.isBoss || enemy.isMiniBoss) ? (p.bossMult * bossExtraAnc) : 1) * sup.outMult * (0.92 + Math.random() * 0.16);
@@ -20220,6 +21248,7 @@
     if (isCrit) effDef *= 0.85;
     dmg *= (1 - effDef);
     if (enemy.guardTimer > 0) dmg *= 0.75;
+    if ((enemy.trialShieldPct || 0) > 0) dmg *= Math.max(0.35, 1 - enemy.trialShieldPct);
     if (enemy.affixes && enemy.affixes.includes('bulwark')) dmg *= 0.82;
     if ((p.huashenDomainTimer || 0) > 0 && Math.hypot(enemy.x - p.x, enemy.y - p.y) <= 195 + (enemy.r || 15)) {
       dmg *= 1.25;
@@ -20231,6 +21260,19 @@
     if (hasSet5(p, 'sword_c') && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) && enemy.hp <= enemy.maxHp * 0.40) extraCritMult += 0.60 * getSet5Amp(p, 'sword_c');
     if (isCrit) dmg *= (p.critMult + extraCritMult);
     dmg = (enemy.eventRole === 'goblin' || enemy.eventRole === 'pillar') ? 1 : Math.max(1, Math.round(dmg));
+    if (_trmDmg && _trmDmg.key === 'ice_fire_halves' && enemy.isBoss && (_trmDmg.bossShieldHp || 0) > 0) {
+      const shDmg = Math.max(1, Math.round(dmg * (_trmDmg.harmonyTimer > 0 ? 2.5 : 1.0)));
+      _trmDmg.bossShieldHp = Math.max(0, _trmDmg.bossShieldHp - shDmg);
+      if (_trmDmg.bossShieldHp <= 0) {
+        enemy.stunTimer = Math.max(enemy.stunTimer || 0, 3.0);
+        enemy.trialVulnTimer = Math.max(enemy.trialVulnTimer || 0, 4.5);
+        enemy.trialVulnPct = Math.max(enemy.trialVulnPct || 0, 0.30);
+        sfx.boom();
+        state.effects.push({ kind: 'ring', x: enemy.x, y: enemy.y, r: enemy.r + 80, color: '#fde047', life: 0.42, maxLife: 0.42 });
+        addFloatText(enemy.x, enemy.y - enemy.r - 22, '💥 托天血盾擊碎！', '#fde047', 16, true, false, { life: 1.5, priority: 3 });
+        showZoneToast('💥 托天血盾擊碎！', '蠻胡子暈眩 3 秒並承受 +30% 易傷！');
+      }
+    }
 
     enemy.hp -= dmg; enemy.hitFlash = 0.1;
     p.damageLog[skillId] = (p.damageLog[skillId] || 0) + dmg;
@@ -20425,6 +21467,7 @@
   function killEnemy(e, fromSummon = false) {
     if (e.dead) return;
     e.dead = true;
+    if (e.trialRole) { onTrialEnemyKilled(e); return; }
     if (e.isEventObj) { onEventEnemyKilled(e); return; }
     state.kills++;
     const p = state.player;
@@ -20866,7 +21909,7 @@
 
   function hurtPlayer(rawDmg, isMajor = false) {
     const p = state.player;
-    if (p.invuln > 0 || p.dashTimer > 0 || (state && state.stageCleared)) return;
+    if (rawDmg <= 0 || p.invuln > 0 || p.dashTimer > 0 || (state && state.stageCleared)) return;
     // Artifact Sect Innate Trait 【玄光護寶盾】: completely blocks 1 hit every 6.5s (4.5s with 鎮天古印3件), heals 5% Max HP, and blasts enemies back!
     if (p.sectId === 'artifact' && p.aegisReady) {
       p.aegisReady = false; p.aegisCd = hasSet3(p, 'artifact_c') ? 4.5 : 6.5; p.invuln = 0.55; sfx.boom(); state.shake = Math.max(state.shake, 7);
@@ -20984,7 +22027,8 @@
     const bladeDr = p.sectId === 'blade' ? Math.min(hasSet5(p, 'blade_c') ? (0.36 * getSet5Amp(p, 'blade_c')) : 0.24, bladeMissingTens * (hasSet5(p, 'blade_c') ? (0.03 + 0.03 * getSet5Amp(p, 'blade_c')) : 0.03)) : 0;
     const qiankunDr = Math.min(0.10, (p.ancQiankunStacks || 0) * 0.01);
     const aegisLowDr = (p.legAegisLowTimer || 0) > 0 ? 0.35 : 0;
-    const totalDr = Math.min(aegisLowDr > 0 ? 0.78 : 0.62, p.dmgReduce + bladeDr + qiankunDr + aegisLowDr);
+    const kunwuDr = (state && state.isTrial && state.trialMech && state.trialMech.sealedCount > 0) ? (state.trialMech.sealedCount * 0.08) : 0;
+    const totalDr = Math.min(aegisLowDr > 0 ? 0.78 : 0.68, p.dmgReduce + bladeDr + qiankunDr + aegisLowDr + kunwuDr);
     const luohouRisk = hasAnc(p, 'anc_luohou') ? 1.10 : 1.0;
     const hundunBossMit = (isMajor && hasAnc(p, 'anc_hundun_belt')) ? 0.82 : 1.0;
     let dmg = Math.max(4, Math.round(effRaw * luohouRisk * hundunBossMit * sup.inMult * (1 - defMit) * (1 - totalDr)));
@@ -22544,7 +23588,7 @@
     const basePermExp = getStageBasePermExp(stg, diff);
     const miniExp = Math.round(basePermExp * 14);
     const exp = isBoss ? Math.round(basePermExp * 36) : isNemesis ? Math.round(miniExp * 2.2) : isMini ? miniExp : basePermExp;
-    const runExpScale = (isEnd ? 2.20 : (isTr ? 2.45 : diff === 'shura' ? 1.55 : diff === 'mojie' ? 1.35 : (stg.id === 1 ? 1.25 : stg.id === 2 ? 1.15 : 1.0))) * 1.20;
+    const runExpScale = (isEnd ? 2.20 : (isTr ? 4.05 : diff === 'shura' ? 1.55 : diff === 'mojie' ? 1.35 : (stg.id === 1 ? 1.25 : stg.id === 2 ? 1.15 : 1.0))) * 1.20;
     const runExp = Math.round((isBoss ? 220 : isNemesis ? (145 + w * 5) : isMini ? (95 + w * 4) : (12 + Math.min(w, 25) * 1.1)) * runExpScale);
     const effStoneIdx = (diff === 'mojie' || diff === 'shura') ? (16 + Math.round((sIdx / 19) * 3)) : sIdx;
     const miniStones = Math.max(1, Math.round(21 * Math.pow(1.18, effStoneIdx) * dCfg.stoneMult));
@@ -22621,6 +23665,7 @@
     };
     if (isEnd) clampToEndlessArena(enemy, enemy.r + 12);
     else if (isXt) clampToXutianArena(enemy, enemy.r + 28);
+    else if (isTr) clampToTrialArena(enemy, enemy.r + 26);
     state.enemies.push(enemy);
     return enemy;
   }
@@ -24223,11 +25268,11 @@
       if (e.dead) continue;
       const dx = p.x - e.x, dy = p.y - e.y, d = Math.hypot(dx, dy) || 0.01;
       if (d < nearD) { nearD = d; nearE = e; }
-      if (e.isBoss || e.isNemesis || e.isMiniBoss || e.isEventObj || e.eventRole === 'bounty') {
-        const pri = e.isBoss ? 3 : (e.eventRole === 'goblin' || e.eventRole === 'chest' || e.eventRole === 'pillar') ? 2.6 : e.isNemesis ? 2.2 : e.eventRole === 'bounty' ? 2.0 : 1;
+      if (e.isBoss || e.isNemesis || e.isMiniBoss || e.isEventObj || e.isTrialObj || e.eventRole === 'bounty') {
+        const pri = e.isTrialObj ? 3.5 : e.isBoss ? 3 : (e.eventRole === 'goblin' || e.eventRole === 'chest' || e.eventRole === 'pillar') ? 2.6 : e.isNemesis ? 2.2 : e.eventRole === 'bounty' ? 2.0 : 1;
         if (pri > majorPri || (pri === majorPri && d < majorD)) { majorPri = pri; majorE = e; majorD = d; }
       }
-      if (e.isEventObj) continue;
+      if (e.isEventObj || e.isTrialObj) continue;
       if (d < e.r + 32) closeCnt++;
       if (d < e.r + 18) imminentBody = true;
       if (d > AUTO_HUNT_CFG.threatDetectR) continue;
@@ -24302,10 +25347,15 @@
     // Danger evaluator at world coordinate (qx, qy) after dtAhead seconds
     const evalDanger = (qx, qy, dtAhead) => {
       let pen = 0;
-      if (state && (state.isEndless || state.isXutian)) {
+      if (state && (state.isEndless || state.isXutian || state.isTrial)) {
         const rd = Math.hypot(qx, qy);
-        const softR = (state.isXutian ? XUTIAN_ARENA_R : ENDLESS_ARENA_R) - 72;
+        const softR = (state.isXutian ? XUTIAN_ARENA_R : state.isTrial ? TRIAL_ARENA_R : ENDLESS_ARENA_R) - 72;
         if (rd > softR) pen += (rd - softR) * 10;
+      }
+      if (state && state.isTrial && state.trialMech && state.trialMech.key === 'sky_thunder' && state.trialMech.activeStrike && state.trialMech.activeStrike.phase === 'lock') {
+        const stT = state.trialMech.activeStrike;
+        const sdT = Math.hypot(qx - stT.x, qy - stT.y);
+        if (sdT < stT.r + 18) pen += 620 + (stT.r + 18 - sdT) * 16;
       }
       for (let i = 0; i < threats.length; i++) {
         const th = threats[i], e = th.e;
@@ -24424,6 +25474,10 @@
       const isUrgPot = (bestPk.kind === 'potion' && hpRatio < 0.52);
       const baseGw = (bestPk.kind === 'exp') ? 9 : isUrgPot ? 32 : (bestPk.kind === 'potion') ? 24 : 20;
       goalWeight = (!isUrgPot && (closeCnt >= 2 || urgentTelegraph)) ? baseGw * 0.35 : baseGw;
+    } else if (state.isTrial && getTrialAutoGoal(p)) {
+      const tg = getTrialAutoGoal(p);
+      const dx = tg.x - p.x, dy = tg.y - p.y, d = Math.hypot(dx, dy) || 1;
+      if (d > (tg.holdR || 30)) { gx = dx / d; gy = dy / d; goalWeight = tg.weight || 22; }
     } else if (state.activeEvent && (state.activeEvent.kind === 'spring' || ((state.activeEvent.kind === 'chest' || state.activeEvent.kind === 'altar' || state.activeEvent.kind === 'merchant') && !state.activeEvent.opened))) {
       const ev = state.activeEvent;
       const dx = ev.x - p.x, dy = ev.y - p.y, d = Math.hypot(dx, dy) || 1;
@@ -24900,7 +25954,8 @@
       * ((p.legPowers && p.legPowers.has('leg_greed') && state.pickups.some(pk => pk.kind !== 'exp' && pk.kind !== 'stone')) ? 1.10 : 1)
       * ((p.setSpiritCStacks > 0 && p.setSpiritCTimer > 0) ? (1 + p.setSpiritCStacks * 0.025) : 1)
       * ((p.setRogueCTimer || 0) > 0 ? 1.20 : 1);
-    const effSpd = p.speed * (p.spiritHaste > 0 ? 1.18 : 1) * legMoveSpdMult;
+    const trMoveMod = getTrialMoveModifiers(p, mx, my);
+    const effSpd = p.speed * (p.spiritHaste > 0 ? 1.18 : 1) * legMoveSpdMult * trMoveMod.spdMult;
     p.lastEffSpd = effSpd;
     if (p.dashTimer > 0) { p.dashTimer -= dt; p.vx = p.dashDx * effSpd * 2.9; p.vy = p.dashDy * effSpd * 2.9; }
     else { const ml = Math.hypot(mx, my); if (ml > 0) { p.vx = (mx / ml) * effSpd; p.vy = (my / ml) * effSpd; if (Math.abs(mx) > 0.1) p.dir = mx < 0 ? -1 : 1; p.walkPhase += dt * 11; } else { p.vx = 0; p.vy = 0; } }
@@ -24960,7 +26015,7 @@
     const dynCdrExtra = ((p.setTalBTimer || 0) > 0 ? (0.12 * getSet5Amp(p, 'talisman_b')) : 0)
       + ((p.setSpiritCTimer || 0) > 0 ? Math.min(0.18, (p.setSpiritCStacks || 0) * 0.015) : 0)
       + ((p.setRogueCTimer || 0) > 0 ? 0.12 : 0);
-    const effCdrNow = Math.min(0.75, (p.cdr || 0) + dynCdrExtra);
+    const effCdrNow = Math.min(0.80, (p.cdr || 0) + dynCdrExtra + trMoveMod.cdrBonus);
     for (const [sid, lv] of Object.entries(p.skills)) {
       const sk = SKILLS[sid]; if (!sk || sk.type !== 'active' || sid === 'dageng_array' || sid === 'iron_shields') continue;
       p.skillTimers[sid] = (p.skillTimers[sid] || 0) - dt;
@@ -24973,7 +26028,8 @@
       }
     }
     updateOrbitingSkills(dt);
-    if (!state.isEndless) updateStageEvents(dt);
+    if (state.isTrial) updateTrialMechanic(dt);
+    if (!state.isEndless && !state.isTrial) updateStageEvents(dt);
     if (isCombatPausedModal()) return;
 
     // Stage / 10-Wave Trial Progression & 5-Second Post-Boss Loot Collection Countdown + Wave-20 Boss Watchdog!
@@ -25432,6 +26488,7 @@
       if (e.castGlow > 0) e.castGlow = Math.max(0, e.castGlow - dt);
       if (e.kbIcd > 0) e.kbIcd = Math.max(0, e.kbIcd - dt);
       if (e.orbImm) for (const k in e.orbImm) e.orbImm[k] -= dt;
+      if (e.trialRole === 'blood_orb') { e.vx = 0; e.vy = 0; e.kbVx = 0; e.kbVy = 0; continue; }
       if (e.eventRole === 'chest' || e.eventRole === 'pillar') { e.vx = 0; e.vy = 0; e.kbVx = 0; e.kbVy = 0; continue; }
       // 首領三階段分階暴走計時（置於 windupTimer／dashTimer continue 之前，確保蓄力與衝刺期間不凍結，且嚴格依「首領登場後經過時間」3/4/5 分觸發！）
       if (e.isBoss && !state.stageCleared && (e.enrageStage || 0) < BOSS_ENRAGE_STAGES.length) {
@@ -25490,7 +26547,7 @@
           e.dashTimer = e.isBoss ? 0.36 : e.isMiniBoss ? 0.34 : 0.30;
           e.dashSpdMult = e.isBoss ? 3.2 : e.isMiniBoss ? 2.6 : 2.25;
         }
-        if (d <= e.r + 12) hurtPlayer(e.dmg, !!(e.isBoss || e.isMiniBoss));
+        if (e.dmg > 0 && d <= e.r + 12) hurtPlayer(e.dmg, !!(e.isBoss || e.isMiniBoss));
         continue;
       }
       if (e.dashTimer > 0) {
@@ -25706,7 +26763,8 @@
       if (e.isBoss) {
         const curRageCfg = getBossEnrageCfg(e);
         const heavyRage = !!(curRageCfg && curRageCfg.extraPatterns);
-        e.bossSkillTimer -= dt * (curRageCfg ? curRageCfg.atkMult : 1.0) * (bloodlustOn ? 1.25 : 1.0);
+        const trialP3Speed = (state.isTrial && state.trialMech && state.trialMech.phase3Active) ? 1.22 : 1.0;
+        e.bossSkillTimer -= dt * (curRageCfg ? curRageCfg.atkMult : 1.0) * (bloodlustOn ? 1.25 : 1.0) * trialP3Speed;
         if (e.bossSkillTimer <= 0) {
           const baseCd = Math.max(1.90, 2.85 - state.stage.id * 0.055);
           e.bossSkillTimer = baseCd;
@@ -25840,7 +26898,7 @@
           }
         }
       }
-      if (d <= e.r + 12) hurtPlayer(e.dmg, !!(e.isBoss || e.isMiniBoss));
+      if (e.dmg > 0 && d <= e.r + 12) hurtPlayer(e.dmg, !!(e.isBoss || e.isMiniBoss));
     }
 
     for (let i = state.enemyProjs.length - 1; i >= 0; i--) {
@@ -26157,6 +27215,10 @@
       clampToXutianArena(p, 22);
       for (const e of state.enemies) if (!e.dead) clampToXutianArena(e, (e.r || 20) + 12);
       for (const pk of state.pickups) clampToXutianArena(pk, 24);
+    } else if (state.isTrial) {
+      clampToTrialArena(p, 22);
+      for (const e of state.enemies) if (!e.dead) clampToTrialArena(e, (e.r || 18) + 10);
+      for (const pk of state.pickups) clampToTrialArena(pk, 24);
     }
     for (let i = state.floatTexts.length - 1; i >= 0; i--) {
       const f = state.floatTexts[i]; f.life -= dt;
@@ -26606,6 +27668,9 @@
         ctx.fillStyle = _xtT.rim; ctx.beginPath(); ctx.arc(px, py, 4.4, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
+    } else if (state.isTrial) {
+      renderTrialArenaFrame(ctx, camX, camY, visW, visH);
+      renderTrialMechanicUnder(ctx);
     } else {
       drawStageBiomeFloor(ctx, state.stage, camX, camY, visW, visH, state.time);
     }
@@ -27179,6 +28244,32 @@
         yEntities.push({
           y: e.y + (e.r || 15) * 0.45,
           fn: () => {
+            if (e.isTrialObj) {
+              ctx.save(); ctx.translate(e.x, e.y);
+              const isOrb = e.trialRole === 'blood_orb';
+              const pulse = 1 + Math.sin(state.time * 8 + e.seed) * 0.12;
+              const col = isOrb ? '#f43f5e' : '#c084fc';
+              const g = ctx.createRadialGradient(0, 0, 4, 0, 0, e.r * 1.65);
+              g.addColorStop(0, isOrb ? 'rgba(251,113,133,0.85)' : 'rgba(216,180,254,0.82)');
+              g.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, e.r * 1.65, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = e.hitFlash > 0 ? '#ffffff' : (isOrb ? '#4c0519' : '#2e1065');
+              ctx.strokeStyle = col; ctx.lineWidth = 2.8;
+              ctx.beginPath(); ctx.arc(0, 0, e.r * pulse, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              ctx.font = `${Math.round(e.r * 1.05)}px sans-serif`; ctx.textAlign = 'center';
+              ctx.fillText(isOrb ? '🩸' : '🦅', 0, e.r * 0.35);
+              const bw = 58, bh = 6.5, frac = Math.max(0, e.hp / Math.max(1, e.maxHp));
+              ctx.fillStyle = 'rgba(20,16,18,0.88)'; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.4;
+              ctx.beginPath(); ctx.roundRect(-bw / 2, -e.r - 16, bw, bh, 3); ctx.fill(); ctx.stroke();
+              if (frac > 0) {
+                ctx.fillStyle = col;
+                ctx.beginPath(); ctx.roundRect(-bw / 2 + 1, -e.r - 15, Math.max(2, (bw - 2) * frac), bh - 2, 2); ctx.fill();
+              }
+              ctx.font = `900 10px ${CALLIG_FONT}`; ctx.textAlign = 'center';
+              _gbStrokeText(ctx, e.name, 0, -e.r - 21, '#fef08a', 2.5);
+              ctx.restore();
+              return;
+            }
             if (e.isEventObj) {
               ctx.save(); ctx.translate(e.x, e.y);
               const col = e.eventRole === 'chest' ? '#facc15' : e.eventRole === 'goblin' ? '#fbbf24' : '#c084fc';
@@ -27398,6 +28489,7 @@
     yEntities.push({ y: p.y + 12, fn: () => drawCultivator(ctx, p.x, p.y, p, p.dir, p.walkPhase, state.time, { hitFlash: p.hitFlash, scale: 1.18 }) });
     yEntities.sort((a, b) => a.y - b.y);
     for (const ent of yEntities) ent.fn();
+    if (state.isTrial) renderTrialMechanicOver(ctx);
 
     if (p.beamTimer > 0) {
       const al = Math.min(1, p.beamTimer / 1.0);
@@ -28211,7 +29303,7 @@
   let stageMobPage = 0, bagMobTab = 'equipped', bagMobPage = 0, bagGambleOpen = false, bagSetExpanded = false;
   let treasureMobTab = 'owned', treasureMode = 'owned', treasureMobPage = 0;
   let alchemyMobPage = 0, pauseMobPage = 0, saveMobTab = 'quick';
-  let coreMobTab = 'owned', coreMode = 'owned', coreTierFilter = 0, coreSlotFilter = 'all', coreSectFilter = 'all', corePage = 0, selectedCoreId = null, coreFuseBannerTimer = null;
+  let coreMobTab = 'owned', coreMode = 'owned', coreTierFilter = 0, coreSlotFilter = 'all', coreSectFilter = 'all', coreTypeFilter = 'all', coreMobOnlyFuse = false, corePage = 0, selectedCoreId = null, coreForgeFromTier = 0, coreForgeUseCount = 0, coreFuseBannerTimer = null;
   const CORE_TIER_META = {
     1: { label: '1階', icon: '●', bg: 'linear-gradient(135deg,#334155,#1e293b)', bd: '#cbd5e1', fg: '#f8fafc' },
     2: { label: '2階', icon: '◆', bg: 'linear-gradient(135deg,#075985,#0284c7)', bd: '#7dd3fc', fg: '#e0f2fe' },
@@ -28784,6 +29876,7 @@
             </div>
           </div>
           <p class="trial-lore-text text-[11px] text-[#cbd5e1] leading-snug">${tr.lore}</p>
+          ${tr.mechTag ? `<div class="rounded-md px-2 py-1 text-[10px] sm:text-[10.5px] leading-snug" style="background:rgba(12,26,34,0.82);border:1px solid rgba(94,234,212,0.34);color:#e2e8f0;"><b class="text-[#fde047]">${tr.mechTag}</b>：<span class="text-[#a7f3d0]">${tr.mechDesc}</span></div>` : ''}
           <div class="text-[10px] sm:text-[11px] text-[#94a3b8] truncate">⚜️<b class="text-[#e879f9]">${tr.miniName}</b> · 👹<b class="text-[#fb923c]">${tr.bossName}</b></div>
         </div>
         <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-white/10">
@@ -29892,6 +30985,36 @@
     writeSave(); renderCoreModal(); updateHud(1);
   }
 
+  function batchSafeFuseTier1Cores() {
+    if (state) commitPendingCombatStones();
+    let totalDone = 0, totalCost = 0, skippedLackStones = 0;
+    const names = [];
+    for (const c of MONSTER_CORES) {
+      const cnts = getCoreCounts(c.id);
+      const batches = Math.floor((cnts[0] || 0) / 4);
+      if (batches <= 0) continue;
+      const unitCost = getCoreFuseCost(c, 1);
+      for (let i = 0; i < batches; i++) {
+        if (saveData.stones < unitCost) { skippedLackStones++; break; }
+        saveData.stones -= unitCost;
+        addCoreToVault(c.id, 1, -4);
+        addCoreToVault(c.id, 2, 1);
+        totalDone++;
+        totalCost += unitCost;
+        if (names.length < 3 && !names.includes(c.name)) names.push(c.name);
+      }
+    }
+    if (totalDone <= 0) {
+      showCoreFuseNotification(false, '⚠️ 無法進行 1→2 階必成合成', skippedLackStones > 0 ? '靈石不足以支付煉化費用' : '目前沒有滿 4 顆的 1 階魔核');
+      return;
+    }
+    recordDailyProgress('crafts', totalDone, false);
+    sfx.breakthrough();
+    writeSave(); renderCoreModal(); updateHud(1);
+    const tail = names.length ? `（${names.join('、')}${totalDone > names.length ? ' 等' : ''}）` : '';
+    showCoreFuseNotification(true, `⚡ 100% 安全升階完成！共煉成 ${totalDone} 顆 ◆2階魔核`, `消耗 ${totalCost.toLocaleString()} 💎${tail}${skippedLackStones > 0 ? ' · 其餘因靈石不足暫緩' : ''}`);
+  }
+
   function openCoreModal(keepFilters = false) {
     if (scene !== 'town' && scene !== 'combat') return;
     if (activeModal === 'pause') document.getElementById('pauseOverlay').classList.add('hidden');
@@ -29901,8 +31024,10 @@
       coreMobTab = 'owned';
       coreMode = 'owned';
       coreTierFilter = 0;
-      coreSlotFilter = 'all'; coreSectFilter = 'all';
+      coreSlotFilter = 'all'; coreSectFilter = 'all'; coreTypeFilter = 'all';
+      coreMobOnlyFuse = false;
     }
+    coreForgeFromTier = 0; coreForgeUseCount = 0;
     const toastBox = document.getElementById('coreFuseToast');
     if (toastBox) toastBox.classList.add('hidden');
     corePage = 0;
@@ -29917,166 +31042,184 @@
     const isCoreFusable = (cid) => { const cn = getCoreCounts(cid); return cn[0] >= 2 || cn[1] >= 2; };
     const fusableCores = MONSTER_CORES.filter(c => isCoreFusable(c.id));
 
-    document.getElementById('coreOwnedTag').textContent = mob ? `${st.uniqueOwned}/${MONSTER_CORES.length}` : `${st.uniqueOwned} / ${MONSTER_CORES.length} 種 (庫存 ${st.totalOwned})`;
-    document.getElementById('coreStonesVal').textContent = saveData.stones.toLocaleString();
+    // Safe Batch 1->2 (4-for-1 100%) availability count & total cost
+    let safeBatchCnt = 0, safeBatchCost = 0;
+    for (const c of MONSTER_CORES) {
+      const b = Math.floor((getCoreCounts(c.id)[0] || 0) / 4);
+      if (b > 0) { safeBatchCnt += b; safeBatchCost += b * getCoreFuseCost(c, 1); }
+    }
+    const batchBtn = document.getElementById('btnCoreSafeBatch');
+    if (batchBtn) {
+      batchBtn.disabled = safeBatchCnt <= 0;
+      batchBtn.classList.toggle('opacity-50', safeBatchCnt <= 0);
+      batchBtn.textContent = safeBatchCnt > 0
+        ? `⚡ 1→2階必成(${safeBatchCnt}次·${formatCompactStones(safeBatchCost)}💎)`
+        : '⚡ 1→2階必成(0)';
+    }
+
+    document.getElementById('coreOwnedTag').textContent = mob ? `${st.uniqueOwned}/${MONSTER_CORES.length}` : `收藏 ${st.uniqueOwned}/${MONSTER_CORES.length} · 庫存 ${st.totalOwned}`;
+    const sv = Number(saveData.stones) || 0;
+    document.getElementById('coreStonesVal').textContent = (mob && sv >= 100000) ? formatCompactStones(sv) : sv.toLocaleString();
 
     const cTabs = document.querySelectorAll('#coreMobTabs .mob-tab-btn');
     if (cTabs[0]) cTabs[0].textContent = `💠 已持有(${st.totalOwned})`;
-    if (cTabs[1]) cTabs[1].textContent = `🔥 合成(${fusableCores.length})`;
+    if (cTabs[1]) cTabs[1].textContent = `📖 80圖鑑`;
+    if (cTabs[2]) cTabs[2].textContent = fusableCores.length > 0 ? `🔥 升階(${fusableCores.length})` : '🔍 詳情・升階';
     cTabs.forEach(b => b.classList.toggle('active', b.dataset.coretab === coreMobTab));
 
-    const isFuseView = mob ? (coreMobTab === 'fuse') : (coreMode === 'fuse');
-    const showOwnedOnly = mob ? (coreMobTab === 'owned') : (coreMode === 'owned');
+    const mobOnlyFuseBtn = document.getElementById('btnCoreMobOnlyFuse');
+    if (mobOnlyFuseBtn) {
+      const showMobFuseToggle = mob && coreMobTab === 'owned';
+      mobOnlyFuseBtn.style.display = showMobFuseToggle ? 'inline-flex' : 'none';
+      mobOnlyFuseBtn.className = `hud-mobile-only core-mode-btn${coreMobOnlyFuse ? ' active-fuse' : ''}`;
+      mobOnlyFuseBtn.style.padding = '3px 8px'; mobOnlyFuseBtn.style.fontSize = '10.5px';
+      mobOnlyFuseBtn.textContent = coreMobOnlyFuse ? `🔥 只看可升階(${fusableCores.length}) ✓` : `🔥 只看可升階(${fusableCores.length})`;
+    }
 
-    // Desktop Separated Mode Bar (已持有 / 可合成 / 80圖鑑)
+    const isFuseFilter = mob ? (coreMobTab === 'owned' && coreMobOnlyFuse) : (coreMode === 'fuse');
+    const showOwnedOnly = mob ? (coreMobTab === 'owned') : (coreMode === 'owned' || coreMode === 'fuse');
+
+    // Desktop Segmented Mode Tabs (已持有 / 可升階 / 80圖鑑 — ALL allow direct forging on right!)
     const modeBar = document.getElementById('coreModeBar');
     if (modeBar) {
       modeBar.innerHTML = '';
       if (!mob) {
-        [['owned', `💠 已持有 (${st.totalOwned})`], ['fuse', `🔥 可合成 (${fusableCores.length})`], ['all', `📖 80圖鑑`]].forEach(([m, lbl]) => {
+        [['owned', `💠 已持有 (${st.totalOwned})`], ['fuse', `🔥 可升階 (${fusableCores.length})`], ['all', `📖 80圖鑑`]].forEach(([m, lbl]) => {
           const b = document.createElement('button');
           const act = coreMode === m;
-          b.className = `px-3 py-1 rounded-lg border cursor-pointer font-black transition ${act ? (m === 'fuse' ? 'bg-[#9a3412] text-[#fef08a] border-[#f97316]' : 'bg-[#0369a1] text-white border-[#38bdf8]') : 'bg-[#141c28] text-[#cbd5e1] border-[#475569]'}`;
+          b.className = `core-mode-btn${act ? (m === 'fuse' ? ' active-fuse' : ' active') : ''}`;
           b.textContent = lbl; b.onclick = () => { coreMode = m; corePage = 0; renderCoreModal(); }; modeBar.appendChild(b);
         });
       }
     }
 
-    // Visibility toggles: Hide filters cleanly when Synthesis has 0 fusable OR Owned has 0 owned!
-    document.getElementById('coreFilterWrap').classList.toggle('hidden', (isFuseView && fusableCores.length === 0) || (showOwnedOnly && st.totalOwned === 0));
-    document.getElementById('coreFilterWrap').classList.toggle('mob-pane-hidden', mob && coreMobTab === 'fuse' && fusableCores.length === 0);
-    document.getElementById('coreListSection').classList.toggle('mob-pane-hidden', mob && coreMobTab === 'fuse');
-    document.getElementById('coreFuseSection').classList.toggle('mob-pane-hidden', mob && coreMobTab !== 'fuse');
+    // Mobile Visibility: List Tab vs Detail/Forge Tab
+    const isMobDetailTab = mob && coreMobTab === 'fuse';
+    document.getElementById('coreListSection').classList.toggle('mob-pane-hidden', isMobDetailTab);
+    document.getElementById('coreFuseSection').classList.toggle('mob-pane-hidden', mob && !isMobDetailTab);
 
-    // Tier Classification Filter Bar (🌟 全等級 / ● 1階 / ◆ 2階 / ★ 3階)
+    // Compact 1-Row Filter Bar: Tier Quick Pills + 3 Clean Dropdowns (Slot / Sect / Boss-vs-Mob)
     const tierBar = document.getElementById('coreTierFilterBar');
     if (tierBar) {
       tierBar.innerHTML = '';
-      const tierTotals = [0, 0, 0];
-      const fuseTotals = [0, 0, 0];
+      const tierTotals = [0, 0, 0], fuseTotals = [0, 0, 0];
       for (const c of MONSTER_CORES) {
         const cn = getCoreCounts(c.id);
         tierTotals[0] += cn[0]; tierTotals[1] += cn[1]; tierTotals[2] += cn[2];
         if (cn[0] >= 2) fuseTotals[0]++;
         if (cn[1] >= 2) fuseTotals[1]++;
       }
-      const tierBtns = isFuseView
-        ? [[0, '🌟 全部可合'], [1, `● 1階→2階 (${fuseTotals[0]})`], [2, `◆ 2階→3階 (${fuseTotals[1]})`]]
+      const tierBtns = isFuseFilter
+        ? [[0, mob ? '全可升' : '全部可升'], [1, `1→2階(${fuseTotals[0]})`], [2, `2→3階(${fuseTotals[1]})`]]
         : [
-            [0, mob ? '🌟全階' : '🌟 全部等級'],
-            [1, `● 1階${showOwnedOnly ? ` (${tierTotals[0]})` : ''}`],
-            [2, `◆ 2階${showOwnedOnly ? ` (${tierTotals[1]})` : ''}`],
-            [3, `★ 3階${showOwnedOnly ? ` (${tierTotals[2]})` : ''}`],
+            [0, mob ? '全階' : '全階級'],
+            [1, `●1階${showOwnedOnly ? `(${tierTotals[0]})` : ''}`],
+            [2, `◆2階${showOwnedOnly ? `(${tierTotals[1]})` : ''}`],
+            [3, `★3階${showOwnedOnly ? `(${tierTotals[2]})` : ''}`],
           ];
-      if (isFuseView && coreTierFilter === 3) coreTierFilter = 0;
+      if (isFuseFilter && coreTierFilter === 3) coreTierFilter = 0;
       tierBtns.forEach(([tv, lbl]) => {
         const b = document.createElement('button');
-        const active = coreTierFilter === tv;
-        const tm = CORE_TIER_META[tv];
-        if (active && tm) {
-          b.style.background = tm.bg; b.style.borderColor = tm.bd; b.style.color = tm.fg;
-          b.className = 'px-2 py-0.5 sm:py-1 rounded border-2 cursor-pointer font-black shadow';
-        } else {
-          b.className = `px-2 py-0.5 sm:py-1 rounded border cursor-pointer font-black ${active ? 'bg-[#0369a1] text-white border-[#38bdf8]' : 'bg-[#141c28] text-[#cbd5e1] border-[#475569]'}`;
-        }
+        b.className = `core-tier-btn${coreTierFilter === tv ? ' active' : ''}`;
         b.textContent = lbl;
         b.onclick = () => { coreTierFilter = tv; corePage = 0; renderCoreModal(); };
         tierBar.appendChild(b);
       });
     }
-
-    // Slot Filter Bar (Strictly filters only — no mode buttons mixed in!)
-    const slotBar = document.getElementById('coreModeAndSlotBar'); slotBar.innerHTML = '';
-    [['all', '全部位'], ...ITEM_SLOTS.map(s => [s.id, mob ? SLOT_BADGE_MAP[s.id] : `${s.icon}${SLOT_SHORT_MAP[s.id]}`])].forEach(([sid, lbl]) => {
-      const b = document.createElement('button');
-      b.className = `px-1.5 sm:px-2 py-0.5 sm:py-1 rounded border cursor-pointer font-bold ${coreSlotFilter === sid ? 'bg-[#0f766e] text-white border-[#5eead4]' : 'bg-[#141c28] text-[#cbd5e1] border-[#475569]'}`;
-      b.textContent = lbl; b.onclick = () => { coreSlotFilter = sid; corePage = 0; renderCoreModal(); }; slotBar.appendChild(b);
-    });
-
-    // Sect Filter Bar (Hidden on synthesis view so synthesis stays super clean!)
-    const sectBar = document.getElementById('coreSectFilterBar'); sectBar.innerHTML = '';
-    if (!isFuseView && (!mob || coreMobTab === 'codex')) {
-      [['all', mob ? '全流派' : '✨ 全流派'], ...SECT_LIST.map(s => [s.id, mob ? `${s.icon}${s.name.replace('黃楓・','').slice(0,2)}` : `${s.icon}${s.name.replace('黃楓・','')}`])].forEach(([secId, lbl]) => {
-        const b = document.createElement('button');
-        b.className = `px-1.5 sm:px-2 py-0.5 rounded border cursor-pointer font-bold ${coreSectFilter === secId ? 'bg-[#854d0e] text-[#fef3c7] border-[#facc15]' : 'bg-[#141c28] text-[#94a3b8] border-[#334155]'}`;
-        b.textContent = lbl; b.onclick = () => { coreSectFilter = secId; corePage = 0; renderCoreModal(); }; sectBar.appendChild(b);
-      });
+    const slotSel = document.getElementById('coreSlotSelect');
+    if (slotSel) {
+      if (!slotSel.options.length) {
+        slotSel.innerHTML = [['all', '全部位'], ...ITEM_SLOTS.map(s => [s.id, `${s.icon} ${SLOT_SHORT_MAP[s.id]}`])].map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+      }
+      slotSel.value = coreSlotFilter;
     }
+    const sectSel = document.getElementById('coreSectSelect');
+    if (sectSel) {
+      if (!sectSel.options.length) {
+        sectSel.innerHTML = [['all', '全流派'], ...SECT_LIST.map(s => [s.id, `${s.icon} ${s.name.replace('黃楓・', '')}`])].map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+      }
+      sectSel.value = coreSectFilter;
+    }
+    const typeSel = document.getElementById('coreTypeSelect');
+    if (typeSel) typeSel.value = coreTypeFilter;
 
-    // Filtered Core List (Supports Tier Classification + Highest-Tier-First Sorting!)
+    // Filtered & Sorted Core List (Fusable & Highest-Tier First!)
     const getHighestOwnedTier = (cid) => { const cn = getCoreCounts(cid); return cn[2] > 0 ? 3 : cn[1] > 0 ? 2 : cn[0] > 0 ? 1 : 0; };
-    const list = (isFuseView ? fusableCores : MONSTER_CORES).filter(c => {
+    const list = (isFuseFilter ? fusableCores : MONSTER_CORES).filter(c => {
       const cnts = getCoreCounts(c.id);
       const sum = cnts[0] + cnts[1] + cnts[2];
-      if (!isFuseView && showOwnedOnly && sum <= 0) return false;
+      if (!isFuseFilter && showOwnedOnly && sum <= 0) return false;
       if (coreTierFilter > 0) {
-        if (isFuseView) { if ((cnts[coreTierFilter - 1] || 0) < 2) return false; }
+        if (isFuseFilter) { if ((cnts[coreTierFilter - 1] || 0) < 2) return false; }
         else if (showOwnedOnly) { if ((cnts[coreTierFilter - 1] || 0) <= 0) return false; }
       }
       if (coreSlotFilter !== 'all' && c.slot !== coreSlotFilter) return false;
-      if (!isFuseView && coreSectFilter !== 'all' && !c.sects.includes(coreSectFilter)) return false;
+      if (coreSectFilter !== 'all' && !c.sects.includes(coreSectFilter)) return false;
+      if (coreTypeFilter === 'boss' && !c.isBoss) return false;
+      if (coreTypeFilter === 'mob' && c.isBoss) return false;
       return true;
     });
-    if (showOwnedOnly || isFuseView) {
+    if (showOwnedOnly || isFuseFilter) {
       list.sort((a, b) => {
+        const fa = isCoreFusable(a.id) ? 1 : 0, fb = isCoreFusable(b.id) ? 1 : 0;
+        if (isFuseFilter && fb !== fa) return fb - fa;
         const ta = coreTierFilter > 0 ? coreTierFilter : getHighestOwnedTier(a.id);
         const tb = coreTierFilter > 0 ? coreTierFilter : getHighestOwnedTier(b.id);
         return (tb - ta) || ((b.isBoss ? 1 : 0) - (a.isBoss ? 1 : 0)) || (b.stageId - a.stageId);
       });
     }
 
-    if (isFuseView || showOwnedOnly) {
-      if (!list.length) selectedCoreId = null;
-      else if (!selectedCoreId || !list.some(c => c.id === selectedCoreId)) selectedCoreId = list[0].id;
-    } else {
-      if (!selectedCoreId || !CORE_MAP[selectedCoreId]) selectedCoreId = (list[0] || MONSTER_CORES[0]).id;
+    if (!isMobDetailTab) {
+      if (list.length > 0 && (!selectedCoreId || !list.some(c => c.id === selectedCoreId))) {
+        selectedCoreId = list[0].id;
+        coreForgeFromTier = 0; coreForgeUseCount = 0;
+      } else if (!list.length && !selectedCoreId) {
+        selectedCoreId = (fusableCores[0] || MONSTER_CORES[0]).id;
+      }
+    } else if (!selectedCoreId || !CORE_MAP[selectedCoreId]) {
+      selectedCoreId = (fusableCores[0] || list[0] || MONSTER_CORES[0]).id;
     }
 
-    const perPage = isShortMob() ? 4 : (mob ? 6 : 9);
+    const perPage = isShortMob() ? 6 : (mob ? 8 : 12);
     const totalPages = Math.max(1, Math.ceil(list.length / perPage));
     if (corePage >= totalPages) corePage = totalPages - 1;
     const slice = list.slice(corePage * perPage, (corePage + 1) * perPage);
 
     const grid = document.getElementById('coreGrid'); grid.innerHTML = '';
     if (!slice.length) {
-      if (isFuseView) {
-        grid.innerHTML = '';
-      } else {
-        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-[#94a3b8] space-y-2">
-          <div>${showOwnedOnly ? (coreTierFilter > 0 ? `尚未持有 ${coreTierFilter}階 魔核` : '尚未持有魔核') : '此條件無魔核'}</div>
-          ${showOwnedOnly && coreTierFilter === 0 ? '<button id="btnCoreJumpCodex" class="xian-btn xian-btn-gold px-3 py-1 text-xs">📖 查看 80 圖鑑</button>' : ''}
-        </div>`;
-        const jb = grid.querySelector('#btnCoreJumpCodex');
-        if (jb) jb.onclick = () => { coreMode = 'all'; coreMobTab = 'codex'; coreTierFilter = 0; corePage = 0; renderCoreModal(); };
-      }
+      grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-[#94a3b8] space-y-2">
+        <div>${isFuseFilter ? '目前沒有符合條件的可升階魔核（同階滿 2 顆即可升階）' : (showOwnedOnly ? (coreTierFilter > 0 ? `尚未持有 ${coreTierFilter} 階魔核` : '尚未持有魔核，擊殺秘境怪物與妖王有機率掉落') : '此篩選條件無符合魔核')}</div>
+        ${showOwnedOnly && !isFuseFilter && coreTierFilter === 0 ? '<button id="btnCoreJumpCodex" class="xian-btn xian-btn-gold px-3 py-1 text-xs">📖 查看 80 圖鑑</button>' : ''}
+      </div>`;
+      const jb = grid.querySelector('#btnCoreJumpCodex');
+      if (jb) jb.onclick = () => { coreMode = 'all'; coreMobTab = 'codex'; coreTierFilter = 0; corePage = 0; renderCoreModal(); };
     } else {
       slice.forEach(c => {
         const cnts = getCoreCounts(c.id), sum = cnts[0] + cnts[1] + cnts[2];
         const canFuse = cnts[0] >= 2 || cnts[1] >= 2;
         const hiTier = getHighestOwnedTier(c.id);
         const dispTier = coreTierFilter > 0 ? coreTierFilter : (hiTier || 1);
-        const topTierBadge = sum > 0 || !showOwnedOnly
-          ? renderCoreTierPill(dispTier, null, true)
-          : '';
-        const ownedChipsHtml = sum > 0
-          ? [3, 2, 1].filter(t => cnts[t - 1] > 0).map(t => renderCoreTierPill(t, cnts[t - 1], true)).join('')
-          : '<span class="text-[9.5px] font-bold text-[#64748b]">未持有</span>';
+        const isSel = selectedCoreId === c.id;
         const card = document.createElement('div');
-        card.className = `rounded-lg border-2 ${mob ? 'p-1.5' : 'p-2'} cursor-pointer transition ${c.isBoss ? 'core-boss-card' : 'core-mob-card'} ${sum <= 0 ? 'opacity-70' : ''} ${selectedCoreId === c.id ? 'ring-2 ring-white' : ''}`;
+        card.className = `core-card-clean ${c.isBoss ? 'is-boss' : 'is-mob'}${sum <= 0 ? ' opacity-70' : ''}${isSel ? ' selected' : ''}`;
         card.innerHTML = `
-          <div class="flex items-center justify-between gap-1 text-[9.5px] sm:text-[10px]">
-            <span class="font-black ${c.isBoss ? 'text-[#fde047]' : 'text-[#7dd3fc]'} truncate">${c.isBoss ? '👑王核' : '💠'} ${SLOT_SHORT_MAP[c.slot]}·${c.stageId}關</span>
-            ${topTierBadge}
+          <div class="flex items-center justify-between gap-1 text-[9.5px] leading-tight">
+            <span class="font-bold ${c.isBoss ? 'text-[#fbbf24]' : 'text-[#7dd3fc]'} truncate">${c.isBoss ? '👑王核' : '💠'} ${SLOT_SHORT_MAP[c.slot]}·${c.stageId}關</span>
+            ${canFuse ? '<span class="px-1 py-0.5 rounded bg-[#9a3412]/90 border border-[#fb923c]/75 text-[#fef08a] text-[8.5px] font-black leading-none shrink-0">可升階</span>' : (sum === 0 ? '<span class="text-[9px] text-[#64748b] shrink-0">未持有</span>' : '')}
           </div>
-          <div class="font-black text-xs text-[#fef3c7] truncate mt-0.5">${c.name}</div>
-          <div class="text-[10px] text-[#5eead4] truncate mt-0.5">${formatCoreTierDesc(c, dispTier, true)}</div>
-          <div class="flex items-center justify-between gap-1 mt-1">
-            <div class="flex items-center gap-1 flex-wrap">${ownedChipsHtml}</div>
-            ${canFuse ? '<span class="px-1.5 py-0.5 rounded bg-[#b45309] border border-[#fde047]/70 text-[#fef08a] text-[9px] font-black shrink-0">可合</span>' : ''}
+          <div class="min-w-0">
+            <div class="font-black text-[11.5px] text-[#f8f1df] truncate leading-snug">${c.name}</div>
+            <div class="text-[10px] text-[#5eead4] truncate leading-tight mt-0.5">${formatCoreTierDesc(c, dispTier, true)}</div>
+          </div>
+          <div class="core-cnt-strip mt-0.5">
+            <span class="core-cnt-cell${cnts[0] > 0 ? ' has-1' : ''}">1階×${cnts[0]}</span>
+            <span class="core-cnt-cell${cnts[1] > 0 ? ' has-2' : ''}">2階×${cnts[1]}</span>
+            <span class="core-cnt-cell${cnts[2] > 0 ? ' has-3' : ''}">3階×${cnts[2]}</span>
           </div>`;
         card.onclick = () => {
+          if (selectedCoreId !== c.id) { coreForgeFromTier = 0; coreForgeUseCount = 0; }
           selectedCoreId = c.id;
-          if (mob && canFuse) coreMobTab = 'fuse';
+          if (mob) coreMobTab = 'fuse';
           renderCoreModal();
         };
         grid.appendChild(card);
@@ -30084,7 +31227,7 @@
     }
 
     const pg = document.getElementById('corePager');
-    if (totalPages <= 1 || (isFuseView && !list.length)) pg.innerHTML = '';
+    if (totalPages <= 1) pg.innerHTML = '';
     else {
       pg.innerHTML = `
         <button data-cp="prev" class="xian-btn px-2.5 py-1 text-[11px]" ${corePage <= 0 ? 'disabled' : ''}>◀ 上頁</button>
@@ -30094,91 +31237,189 @@
       pg.querySelector('[data-cp="next"]').onclick = () => { if (corePage < totalPages - 1) { corePage++; renderCoreModal(); } };
     }
 
-    // Mobile Synthesis Picker Strip (ONLY shown on mobile fuse tab when multiple fusable cores exist!)
+    // Mobile Quick-Switch Strip of ALL Fusable Cores (No 8-item cap!)
     const pickBar = document.getElementById('coreFusePickBar');
     if (pickBar) {
-      if (mob && isFuseView && fusableCores.length > 0) {
+      if (isMobDetailTab && fusableCores.length > 1) {
         pickBar.classList.remove('hidden');
-        pickBar.classList.add('flex');
-        pickBar.innerHTML = '';
-        fusableCores.slice(0, 8).forEach(fc => {
-          const b = document.createElement('button');
-          b.className = `px-2 py-0.5 rounded border cursor-pointer font-bold truncate max-w-[110px] ${selectedCoreId === fc.id ? 'bg-[#9a3412] text-[#fef08a] border-[#f97316]' : 'bg-[#141c28] text-[#cbd5e1] border-[#475569]'}`;
-          b.textContent = `${fc.isBoss ? '👑' : '💠'}${fc.name.replace('魔核', '')}`;
-          b.onclick = () => { selectedCoreId = fc.id; renderCoreModal(); };
-          pickBar.appendChild(b);
+        pickBar.innerHTML = `<span class="text-[9.5px] font-black text-[#fbbf24] shrink-0">🔥快切:</span>` + fusableCores.map(fc => {
+          const isAct = selectedCoreId === fc.id;
+          return `<button data-fpick="${fc.id}" class="px-2 py-0.5 rounded border cursor-pointer font-bold text-[10px] whitespace-nowrap shrink-0 ${isAct ? 'bg-[#9a3412] text-[#fef08a] border-[#fb923c]' : 'bg-[#141c28] text-[#cbd5e1] border-[#475569]'}">${fc.isBoss ? '👑' : '💠'}${fc.name.replace('魔核', '')}</button>`;
+        }).join('');
+        pickBar.querySelectorAll('button[data-fpick]').forEach(b => {
+          b.onclick = () => { selectedCoreId = b.dataset.fpick; coreForgeFromTier = 0; coreForgeUseCount = 0; renderCoreModal(); };
         });
       } else {
         pickBar.classList.add('hidden');
-        pickBar.classList.remove('flex');
         pickBar.innerHTML = '';
       }
     }
 
-    // Detail & Synthesis Panel
+    // Dedicated Right-Side Detail & Interactive 3-Step Visual Forge Workbench!
     const det = document.getElementById('coreDetailBox');
-    if ((isFuseView && (!selectedCoreId || !isCoreFusable(selectedCoreId))) || (showOwnedOnly && !list.length)) {
-      // 合成頁無可合成項目，或已持有頁為 0 時，右側保持乾淨空白（不顯示任何魔核）！
-      det.className = 'min-w-0 rounded-xl border border-dashed border-[#334155]/60 bg-[#0d131d]/40 min-h-[160px] flex-1';
-      det.innerHTML = '';
+    const cur = CORE_MAP[selectedCoreId] || fusableCores[0] || MONSTER_CORES[0];
+    if (!cur) {
+      det.className = 'core-detail-card';
+      det.innerHTML = '<div class="text-xs text-[#94a3b8] text-center my-auto py-8">請點選左側魔核查看詳情與升階</div>';
       return;
     }
 
-    const cur = CORE_MAP[selectedCoreId] || MONSTER_CORES[0];
     const cnts = getCoreCounts(cur.id);
-    const curFusable = cnts[0] >= 2 || cnts[1] >= 2;
-    const sectTags = cur.sects.map(sid => SECTS[sid] ? `${SECTS[sid].icon}${SECTS[sid].name.replace('黃楓・','')}` : '通用').join(' · ');
-    const renderFuseRow = (fromT) => {
-      const have = cnts[fromT - 1] || 0;
-      if (have < 2) return ''; // 合成面板只顯示真正可合成的階級！
-      const cost = getCoreFuseCost(cur, fromT);
-      const btns = [[2, '50%'], [3, '75%'], [4, '100%']].map(([n, pct]) => {
-        const ok = have >= n && saveData.stones >= cost;
-        return `<button data-ft="${fromT}" data-cnt="${n}" class="xian-btn ${n === 4 ? 'xian-btn-jade' : n === 3 ? 'xian-btn-gold' : ''} py-1 px-1.5 text-[10.5px] sm:text-xs font-black" ${ok ? '' : 'disabled'}>${n}張(${pct})</button>`;
-      }).join('');
-      return `
-        <div class="bg-[#0e1520] border border-[#f97316]/60 rounded-lg p-1.5 sm:p-2 space-y-1">
-          <div class="flex items-center justify-between text-[10.5px] sm:text-[11px] font-bold">
-            <span class="text-[#fde047]">🔥 ${fromT}→${fromT + 1}階（持有 ${have}）</span>
-            <span class="font-mono text-[#5eead4]">💎 ${cost}</span>
-          </div>
-          <div class="grid grid-cols-3 gap-1.5">${btns}</div>
-        </div>`;
-    };
-    det.className = `min-w-0 border-2 rounded-xl ${mob ? 'p-2 gap-1.5' : 'p-3 gap-2'} flex-1 flex flex-col justify-between ${cur.isBoss ? 'core-boss-card' : 'core-mob-card'}`;
-    det.innerHTML = `
-      <div class="space-y-1.5 min-w-0">
-        <div class="flex items-center justify-between gap-1">
-          <span class="font-black text-xs sm:text-sm text-[#fef3c7] truncate">${cur.isBoss ? '👑' : '💠'} ${cur.name}</span>
-          <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40 text-[#7dd3fc] shrink-0">${SLOT_SHORT_MAP[cur.slot]}</span>
+    // Smartly auto-select forge source tier (1->2 vs 2->3) and safest affordable material count (4 -> 3 -> 2)!
+    let fromT = (coreForgeFromTier === 1 || coreForgeFromTier === 2) ? coreForgeFromTier : 0;
+    if (!fromT) {
+      if (cnts[0] >= 2) fromT = 1;
+      else if (cnts[1] >= 2) fromT = 2;
+      else if (cnts[1] > 0 && cnts[0] === 0) fromT = 2;
+      else fromT = 1;
+    }
+    const toT = fromT + 1;
+    const haveSrc = cnts[fromT - 1] || 0;
+    let useCnt = (coreForgeUseCount >= 2 && coreForgeUseCount <= 4 && haveSrc >= coreForgeUseCount) ? coreForgeUseCount : 0;
+    if (!useCnt) useCnt = haveSrc >= 4 ? 4 : haveSrc >= 3 ? 3 : 2;
+    const ratePct = useCnt >= 4 ? 100 : (useCnt === 3 ? 75 : 50);
+    const fuseCost = getCoreFuseCost(cur, fromT);
+    const canForgeNow = haveSrc >= useCnt && saveData.stones >= fuseCost;
+    const sacCnt = useCnt - 1;
+
+    const sectTags = cur.sects.map(sid => SECTS[sid] ? `${SECTS[sid].icon}${SECTS[sid].name.replace('黃楓・', '')}` : '通用').join(' · ');
+    const mobBackBtn = mob ? `<button id="btnCoreBackMob" class="xian-btn px-2 py-0.5 text-[10.5px] shrink-0">← 返回</button>` : '';
+
+    // 3-Tier Progression Rows (highlighting current Source & Target tier!)
+    const tierRowsHtml = [1, 2, 3].map(t => {
+      const isSrc = t === fromT, isDst = t === toT;
+      const cVal = cnts[t - 1] || 0;
+      const badge = isDst
+        ? '<span class="text-[9px] font-black px-1 rounded bg-[#78350f] text-[#fde047] shrink-0">升階目標</span>'
+        : (isSrc ? '<span class="text-[9px] font-black px-1 rounded bg-[#0c4a6e] text-[#7dd3fc] shrink-0">材料階</span>' : '');
+      return `<div class="core-tier-row${isSrc ? ' is-src' : isDst ? ' is-dst' : ''}" data-pick-tier="${t < 3 ? t : ''}" style="${t < 3 ? 'cursor:pointer' : ''}" title="${t < 3 ? `點擊切換為 ${t}→${t + 1} 階煉化` : '最高階魔核'}">
+        <div class="flex items-center gap-1.5 min-w-0">
+          ${renderCoreTierPill(t, null, true)}
+          <span class="truncate ${t === 3 ? 'text-[#fef08a] font-bold' : t === 2 ? 'text-[#bae6fd]' : 'text-[#e2e8f0]'}">${formatCoreTierDesc(cur, t)}</span>
         </div>
-        <div class="flex items-center gap-1 flex-wrap text-[10px]">
-          <span class="px-1.5 py-0.5 rounded bg-black/40 font-bold text-[#fde047]">${cur.isBoss ? '👑王核·唯一' : '魔核'}</span>
-          <span class="px-1.5 py-0.5 rounded bg-black/40 text-[#cbd5e1] truncate">${sectTags}</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          ${badge}
+          <span class="font-mono font-black text-[10.5px] ${cVal > 0 ? 'text-[#fef3c7]' : 'text-[#64748b]'}">×${cVal}</span>
         </div>
-        <div class="text-[10.5px] text-[#94a3b8] truncate">📍 第${cur.stageId}關・${cur.mobName}</div>
-        <div class="bg-black/35 rounded-lg p-1.5 sm:p-2 space-y-1 text-[10.5px] sm:text-[11px]">
-          <div class="flex items-center gap-1.5 text-[#e2e8f0] ${cnts[0] > 0 ? 'font-bold' : 'opacity-75'}">${renderCoreTierPill(1, null, true)}<span class="truncate">${formatCoreTierDesc(cur, 1)}</span></div>
-          <div class="flex items-center gap-1.5 text-[#bae6fd] ${cnts[1] > 0 ? 'font-bold' : 'opacity-75'}">${renderCoreTierPill(2, null, true)}<span class="truncate">${formatCoreTierDesc(cur, 2)}</span></div>
-          <div class="flex items-center gap-1.5 text-[#fef08a] font-bold">${renderCoreTierPill(3, null, true)}<span class="truncate">${formatCoreTierDesc(cur, 3)}</span></div>
-        </div>
-        <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] font-mono font-black">
-          <div class="rounded py-1 border-2 ${cnts[0] > 0 ? 'bg-[#1e293b] border-[#cbd5e1] text-white' : 'bg-black/30 border-[#334155] text-[#64748b]'}">● 1階 ×${cnts[0]}</div>
-          <div class="rounded py-1 border-2 ${cnts[1] > 0 ? 'bg-[#0c4a6e] border-[#38bdf8] text-[#e0f2fe]' : 'bg-black/30 border-[#1e3a5f] text-[#64748b]'}">◆ 2階 ×${cnts[1]}</div>
-          <div class="rounded py-1 border-2 ${cnts[2] > 0 ? 'bg-[#78350f] border-[#fde047] text-[#fef9c3]' : 'bg-black/30 border-[#422006] text-[#64748b]'}">★ 3階 ×${cnts[2]}</div>
-        </div>
-        ${isFuseView
-          ? `${renderFuseRow(1)}${renderFuseRow(2)}`
-          : (curFusable ? `<button id="btnJumpCoreFuse" class="xian-btn xian-btn-gold w-full py-1.5 text-xs">🔥 前往合成此魔核</button>` : '')}
-      </div>
-      <div class="text-[10px] text-[#94a3b8] border-t border-white/10 pt-1 truncate">
-        💡 ${isFuseView ? '失敗保主核' : '至裝備欄有孔裝備鑲嵌'}
       </div>`;
-    det.querySelectorAll('button[data-ft]').forEach(b => {
-      b.onclick = () => fuseMonsterCore(cur.id, Number(b.dataset.ft), Number(b.dataset.cnt));
+    }).join('');
+
+    // Visual Recipe Orbs: [主] + [祭 × 1..3] --> [目標階]
+    const sacOrbs = Array.from({ length: 3 }, (_, idx) => {
+      if (idx >= sacCnt) return '';
+      const hasThisOrb = haveSrc >= (idx + 2);
+      const cls = useCnt >= 4 ? (hasThisOrb ? 'safe' : '') : (hasThisOrb ? 'sac' : '');
+      return `<span class="core-orb-pip ${cls}" title="祭品魔核">${hasThisOrb ? '祭' : '缺'}</span>`;
+    }).join('');
+    const mainOrbCls = haveSrc >= 1 ? 'main' : '';
+    const matOptionsHtml = [[2, 50, '1主+1祭'], [3, 75, '1主+2祭'], [4, 100, '1主+3祭']].map(([n, pct, sub]) => {
+      const ok = haveSrc >= n;
+      const isSel = useCnt === n;
+      const isSafe = n === 4;
+      const statusTxt = ok ? (isSafe ? '✨ 100% 必成' : `機率 ${pct}%`) : `缺 ${n - haveSrc} 顆`;
+      return `<button type="button" data-sel-cnt="${n}" class="core-mat-opt${isSel ? ' selected' : ''}${isSafe ? ' is-safe' : ''}" ${ok ? '' : 'disabled'}>
+        <span class="text-[11px] font-black">${n} 顆 <span class="text-[9.5px] font-normal opacity-80">(${sub})</span></span>
+        <span class="text-[10px] font-mono font-black ${isSafe && ok ? 'text-[#4ade80]' : ok ? 'text-[#fde047]' : 'text-[#94a3b8]'}">${statusTxt}</span>
+      </button>`;
+    }).join('');
+
+    let forgeBtnHtml = '';
+    if (haveSrc < 2) {
+      forgeBtnHtml = `<button type="button" class="xian-btn w-full py-2 text-xs opacity-60" disabled>尚缺 ${2 - haveSrc} 顆 ${fromT}階魔核（刷 第${cur.stageId}關・${cur.mobName}）</button>`;
+    } else if (saveData.stones < fuseCost) {
+      forgeBtnHtml = `<button type="button" class="xian-btn w-full py-2 text-xs opacity-60" disabled>💎 靈石不足（需 ${fuseCost.toLocaleString()} 💎）</button>`;
+    } else if (useCnt >= 4) {
+      forgeBtnHtml = `<button type="button" id="btnCoreDoForge" class="xian-btn xian-btn-jade w-full py-2 text-xs font-black whitespace-nowrap">✨ 100% 必成升 ${toT}階（4顆＋💎${formatCompactStones(fuseCost)}）</button>`;
+    } else {
+      forgeBtnHtml = `<button type="button" id="btnCoreDoForge" class="xian-btn xian-btn-gold w-full py-2 text-xs font-black whitespace-nowrap">🔥 立即升 ${toT}階（${useCnt}顆＋💎${formatCompactStones(fuseCost)} · ${ratePct}%）</button>`;
+    }
+
+    det.className = `core-detail-card${cur.isBoss ? ' is-boss' : ''}`;
+    det.innerHTML = `
+      <div class="space-y-2 min-w-0">
+        <!-- Core Header -->
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-black text-sm text-[#fef3c7] truncate leading-snug">${cur.isBoss ? '👑' : '💠'} ${cur.name}</div>
+            <div class="text-[10.5px] text-[#94a3b8] mt-0.5 flex items-center gap-1.5 flex-wrap">
+              <span class="font-bold text-[#7dd3fc]">${SLOT_SHORT_MAP[cur.slot]}部位</span>
+              <span>·</span><span>第${cur.stageId}關 ${cur.mobName}</span>
+              <span>·</span><span class="text-[#cbd5e1] truncate">${sectTags}</span>
+            </div>
+          </div>
+          ${mobBackBtn}
+        </div>
+
+        <!-- 3-Tier Progression Table -->
+        <div class="core-tier-table">
+          ${tierRowsHtml}
+        </div>
+
+        <!-- Interactive 3-Step Visual Forge Workbench -->
+        <div class="core-forge-box">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-[#fde68a]">🔥 魔核升階煉化</span>
+            <span class="text-[10px] font-mono text-[#5eead4]">每次費用 💎 ${fuseCost.toLocaleString()}</span>
+          </div>
+
+          <!-- Step 1: Choose Path (1->2 vs 2->3) -->
+          <div class="core-path-tabs">
+            <button type="button" data-fpath="1" class="core-path-btn${fromT === 1 ? ' active' : ''}">● 1階 → ◆ 2階 <span class="font-mono text-[10px] ${cnts[0] >= 2 ? 'text-[#4ade80]' : 'opacity-70'}">(${cnts[0]})</span></button>
+            <button type="button" data-fpath="2" class="core-path-btn${fromT === 2 ? ' active' : ''}">◆ 2階 → ★ 3階 <span class="font-mono text-[10px] ${cnts[1] >= 2 ? 'text-[#4ade80]' : 'opacity-70'}">(${cnts[1]})</span></button>
+          </div>
+
+          <!-- Visual Recipe Preview -->
+          <div class="core-recipe-vis">
+            <div class="core-orb-row">
+              <span class="core-orb-pip ${mainOrbCls}" title="主核（失敗必保留）">主</span>
+              <span class="text-[#64748b] font-black text-xs">+</span>
+              ${sacOrbs}
+            </div>
+            <span class="text-[#fbbf24] font-black text-xs shrink-0">━━▶</span>
+            <div class="min-w-0 text-right">
+              <div class="flex items-center justify-end gap-1">${renderCoreTierPill(toT, null, true)}</div>
+              <div class="text-[10px] font-bold text-[#5eead4] truncate mt-0.5">${formatCoreTierDesc(cur, toT, true)}</div>
+            </div>
+          </div>
+
+          <!-- Step 2: Select Material Count (2/3/4) -->
+          <div class="core-mat-grid">${matOptionsHtml}</div>
+
+          <!-- Risk / Guarantee Note -->
+          <div class="text-[10px] text-center font-bold ${useCnt >= 4 && haveSrc >= 4 ? 'text-[#4ade80]' : 'text-[#cbd5e1]'}">
+            ${haveSrc < 2
+              ? `📌 集滿 2 顆同階即可嘗試升階（滿 4 顆 100% 必成）`
+              : (useCnt >= 4 ? '✨ 滿 4 顆安全煉化：100% 必定成功，零風險！' : `🛡️ 失敗保障：保留 1 顆主核，僅消耗 ${sacCnt} 顆祭品與靈石`)}
+          </div>
+
+          <!-- Step 3: One Clear Forge CTA -->
+          ${forgeBtnHtml}
+        </div>
+      </div>
+
+      <!-- Footer Quick Bridge to Bag Socketing -->
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+        <span class="text-[10px] text-[#94a3b8] truncate">${cur.isBoss ? '👑 同種王核僅最高階生效' : '💡 可鑲嵌於對應部位或玉帶玄槽'}</span>
+        <button type="button" id="btnCoreGoBag" class="xian-btn px-2.5 py-1 text-[10.5px] shrink-0 whitespace-nowrap" style="border-color:rgba(216,184,110,0.55);color:#fde68a;">🎒 去裝備鑲嵌</button>
+      </div>`;
+
+    // Bind Forge Workbench interactions
+    det.querySelectorAll('button[data-fpath]').forEach(b => {
+      b.onclick = () => { coreForgeFromTier = Number(b.dataset.fpath); coreForgeUseCount = 0; renderCoreModal(); };
     });
-    const jf = det.querySelector('#btnJumpCoreFuse');
-    if (jf) jf.onclick = () => { coreMode = 'fuse'; coreMobTab = 'fuse'; renderCoreModal(); };
+    det.querySelectorAll('.core-tier-row[data-pick-tier]').forEach(row => {
+      const pt = Number(row.dataset.pickTier);
+      if (pt === 1 || pt === 2) row.onclick = () => { coreForgeFromTier = pt; coreForgeUseCount = 0; renderCoreModal(); };
+    });
+    det.querySelectorAll('button[data-sel-cnt]').forEach(b => {
+      b.onclick = () => { coreForgeUseCount = Number(b.dataset.selCnt); renderCoreModal(); };
+    });
+    const doForgeBtn = det.querySelector('#btnCoreDoForge');
+    if (doForgeBtn) doForgeBtn.onclick = () => fuseMonsterCore(cur.id, fromT, useCnt);
+    const goBagBtn = det.querySelector('#btnCoreGoBag');
+    if (goBagBtn) goBagBtn.onclick = () => { closeAllModals(false); openBagModal(); };
+    const bkMob = det.querySelector('#btnCoreBackMob');
+    if (bkMob) bkMob.onclick = () => { coreMobTab = 'owned'; renderCoreModal(); };
   }
 
   // ===== Spirit Pets Modal (🐾 柳玉・靈獸齋) & Dedicated Riding Mounts Modal (🐎 雷萬鶴・御騎殿) =====
@@ -33992,7 +35233,7 @@
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
     const tok = TRIAL_TOKEN_MAP[tr.tokenId];
-    showZoneToast(`🏯 ${tr.name}`, `${tr.maxWaves} 波破境巔峰試煉 · 通關必得【${tok ? tok.icon + ' ' + tok.name : '破境信物'}】！`);
+    showZoneToast(`🏯 ${tr.name} · ${tr.mechTag || ''}`, tr.mechDesc || `${tr.maxWaves} 波破境巔峰試煉 · 通關必得【${tok ? tok.icon + ' ' + tok.name : '破境信物'}】！`, 3800);
     return true;
   }
 
@@ -35408,6 +36649,10 @@
     if (evStrip) {
       const parts = [];
       const combatPen = getCombatHealShieldPen();
+      if (state.isTrial && !state.stageCleared) {
+        const trHud = getTrialHudStatus();
+        if (trHud) parts.push(trHud);
+      }
       if (state.isEndless && state.endlessRule && !state.stageCleared) {
         parts.push(`${state.endlessRule.icon} 塔規：${state.endlessRule.name}`);
       }
@@ -36024,6 +37269,16 @@
   if (btnBagTogSet) btnBagTogSet.onclick = () => { bagSetExpanded = !bagSetExpanded; if (bagSetExpanded) bagGambleOpen = false; renderBagModal(); };
   document.querySelectorAll('#bagMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { bagMobTab = b.dataset.bagtab; renderBagModal(); });
   document.querySelectorAll('#coreMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { coreMobTab = b.dataset.coretab; corePage = 0; renderCoreModal(); });
+  const cSlotSel = document.getElementById('coreSlotSelect');
+  if (cSlotSel) cSlotSel.onchange = () => { coreSlotFilter = cSlotSel.value; corePage = 0; renderCoreModal(); };
+  const cSectSel = document.getElementById('coreSectSelect');
+  if (cSectSel) cSectSel.onchange = () => { coreSectFilter = cSectSel.value; corePage = 0; renderCoreModal(); };
+  const cTypeSel = document.getElementById('coreTypeSelect');
+  if (cTypeSel) cTypeSel.onchange = () => { coreTypeFilter = cTypeSel.value; corePage = 0; renderCoreModal(); };
+  const cSafeBtn = document.getElementById('btnCoreSafeBatch');
+  if (cSafeBtn) cSafeBtn.onclick = () => batchSafeFuseTier1Cores();
+  const cMobOnlyFuseBtn = document.getElementById('btnCoreMobOnlyFuse');
+  if (cMobOnlyFuseBtn) cMobOnlyFuseBtn.onclick = () => { coreMobOnlyFuse = !coreMobOnlyFuse; corePage = 0; renderCoreModal(); };
   document.querySelectorAll('#petMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { petMobTab = b.dataset.pettab; petPage = 0; renderPetModal(); });
   document.querySelectorAll('#treasureMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { treasureMobTab = b.dataset.trtab; treasureMobPage = 0; renderTreasureModal(); });
   document.querySelectorAll('#saveMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { saveMobTab = b.dataset.savetab; applySaveMobTab(); });
