@@ -4119,7 +4119,7 @@
 
   // 獨立本命起手技（方案 B）：固定最高 Lv.5、不可強化／不質變、不佔 3 格主動神通，結丹以上依境界自動縮放威能！
   const INNATE_SKILL_LEVEL = 5;
-  const INNATE_REALM_DMG_MULT = { 0: 1.0, 1: 1.0, 2: 1.0, 3: 1.6, 4: 2.3, 5: 4.5 };
+  const INNATE_REALM_DMG_MULT = { 0: 1.0, 1: 1.0, 2: 1.35, 3: 3.0, 4: 4.8, 5: 8.0 };
   function getInnateSkillForChar(ch) {
     if (!ch) return 'mortal_slash';
     const tier = ch.realmTier || 0;
@@ -5012,7 +5012,7 @@
     talisman_sage:      { id:'talisman_sage',      name:'符道通玄',     icon:'🌌', color:'#a78bfa', type:'passive', req:'talisman', minTier:4, maxLv:8, bonuses:{ atkPct:0.04, cdr:0.02, critMult:0.07 },   desc:'每級：全傷害 +4%、冷卻 -2%、暴傷 +7%' },
 
     // ==================== 靈獸山 (spirit — 20 招: 10 主動 + 10 心法) ====================
-    gold_beetles:       { id:'gold_beetles',       name:'噬金蟲群',     icon:'🪲', color:'#facc15', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:8, cd:1.35, dmg:20,  scale:0.21, desc:'釋放自主尋敵撕咬的金色噬金蟲，咬殺後自動轉擊下個目標' },
+    gold_beetles:       { id:'gold_beetles',       name:'噬金蟲群',     icon:'🪲', color:'#facc15', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:8, cd:1.35, dmg:30,  scale:0.21, desc:'釋放自主尋敵撕咬的金色噬金蟲，咬殺後自動轉擊下個目標並引爆金芒濺射' },
     ice_phoenix_wing:   { id:'ice_phoenix_wing',   name:'銀翅靈禽羽',   icon:'🦅', color:'#6ee7b7', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:8, cd:1.60, dmg:44,  scale:0.21, learnable:true, desc:'召喚靈禽扇出翠銀寒羽齊射，單體破甲穿透並減速敵群' },
     blood_jade_spider_summon:{ id:'blood_jade_spider_summon',name:'血玉靈蛛群',icon:'🕷️', color:'#fb7185', type:'active', cat:'ranged', req:'spirit', minTier:2, maxLv:8, cd:1.60, dmg:25, scale:0.21, learnable:true, desc:'放出成群高速赤紅血玉靈蛛撲咬並緩速敵人', castCfg:{ arch:'summon', sKind:'beetle', cnt:2, cntPer:3, bounces:4, spd:460, life:2.8, slow:1.5, col:'#fb7185' } },
     flame_crow_flock:   { id:'flame_crow_flock',   name:'三足火鴉群',   icon:'🐦', color:'#fb923c', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:8, cd:1.75, dmg:56,  scale:0.21, learnable:true, desc:'召喚追蹤敵群的三足金烏火鴉，命中後爆裂熾焰火浪', castCfg:{ arch:'proj', pKind:'fire_orb', cnt:2, cntPer:3, spread:0.22, spd:440, pr:8.5, pierce:1, life:1.3, homing:true, explodeR:56 } },
@@ -6398,7 +6398,7 @@
     sword_b: {
       id:'sword_b', sect:'sword', name:'大庚劍陣套裝', prefix:'大庚', role:'劍陣清圖',
       set3Desc:'飛劍與劍陣範圍 +28%、神通冷卻 -15%、全神通傷害 +26%',
-      set5Desc:'所有劍陣／旋轉劍環／領域神通傷害 +55%（大庚劍陣轉速 +40%）；每擊殺 8 敵於身周爆發【青元萬劍蓮】斬殺（冷卻 2 秒）',
+      set5Desc:'所有劍陣／旋轉劍環／領域神通傷害 +55%（大庚劍陣轉速 +40%）；每擊殺 8 敵或施放 3 次劍技於身周爆發【青元萬劍蓮】斬殺（冷卻 2 秒）',
       s3:{ aoePct:0.28, cdr:0.15, atkPct:0.26 }, s5:{},
     },
     sword_c: {
@@ -6423,14 +6423,14 @@
     blade_c: {
       id:'blade_c', sect:'blade', name:'不滅血魔套裝', prefix:'血魔', role:'霸體反殺',
       set3Desc:'最大氣血 +38%、最終減傷 +16%、護體防禦 +35、近戰刀傷 +22%',
-      set5Desc:'低血狂戰翻倍（每損 10% 氣血額外 +10% 全傷、+3% 減傷）；氣血 ≤ 30% 觸發【血魔不滅】生成 50% 護盾並重置全部刀技冷卻（冷卻 20 秒）',
+      set5Desc:'常駐刀傷 +28%，且低血狂戰翻倍（每損 10% 氣血額外 +10% 全傷、+3% 減傷）；氣血 ≤ 30% 觸發【血魔不滅】生成 50% 護盾並重置全部刀技冷卻（冷卻 20 秒）',
       s3:{ hpPct:0.38, dmgReduce:0.16, armor:35, meleePct:0.22 }, s5:{},
     },
     // 3. 黃楓・法寶閣
     artifact: {
       id:'artifact', sect:'artifact', name:'太古靈寶套裝', prefix:'太古', role:'全能古寶',
       set3Desc:'法寶傷害 +34%、神通範圍 +30%、防禦 +32、最大氣血 +24%',
-      set5Desc:'繞身古寶 +3 且轉速 +60%、全古寶神通再 +40% 傷害；受擊或破盾自動釋放金色震盪靈波暈眩敵軍',
+      set5Desc:'繞身古寶 +3 且轉速 +60%、全古寶神通獨立終傷 +30%（並額外 +40% 法寶傷）；受擊或破盾自動釋放金色震盪靈波暈眩敵軍',
       s3:{ magicPct:0.34, aoePct:0.30, armor:32, hpPct:0.24 }, s5:{ magicPct:0.40 },
     },
     artifact_b: {
@@ -6474,13 +6474,13 @@
     spirit_b: {
       id:'spirit_b', sect:'spirit', name:'大衍神機套裝', prefix:'神機', role:'傀儡打王',
       set3Desc:'全神通傷害 +28%、暴擊率 +12%、對妖王傷害 +30%',
-      set5Desc:'召喚物與傀儡攻速 +45% 且暴傷 +35%；每 4 秒齊射【大衍滅妖靈砲】貫穿首領造成 220% 傷害並賦予易傷 +25%（4 秒）',
+      set5Desc:'召喚物與傀儡傷害 +32%、連咬 +2、飛速 +45% 且暴傷 +35%；每 3.2 秒齊射【大衍滅妖靈砲】貫穿爆破造成 250% 傷害並賦予易傷 +25%（4 秒）',
       s3:{ atkPct:0.28, critRate:0.12, bossPct:0.30 }, s5:{ critMult:0.35 },
     },
     spirit_c: {
       id:'spirit_c', sect:'spirit', name:'萬妖噬魂套裝', prefix:'萬妖', role:'高速奪寶',
       set3Desc:'神通冷卻 -14%、身法閃避 +14%、靈石收益 +30%（並大幅提升打寶運勢）',
-      set5Desc:'召喚物擊殺疊加【萬妖狂熱】（每層移速 +2.5%、全傷 +4%、冷卻 -1.5%，最高 12 層＝+48% 全傷）；閃避時立刻召出 4 隻強化噬金蟲王反咬',
+      set5Desc:'召喚物擊殺或命中首領／菁英疊加【萬妖狂熱】（每層移速 +2.5%、全傷 +4%、冷卻 -1.5%，最高 12 層＝+48% 全傷）；閃避時立刻召出 4 隻強化噬金蟲王反咬',
       s3:{ cdr:0.14, dodge:0.14, stonePct:0.30, dropPct:0.35 }, s5:{},
     },
     // 6. 鬼靈門
@@ -6518,7 +6518,7 @@
     rogue_c: {
       id:'rogue_c', sect:'rogue', name:'氣運奪天套裝', prefix:'氣運', role:'刷寶奇遇',
       set3Desc:'最大氣血 +26%、身法閃避 +12%、靈石收益 +35%（並大幅提升打寶運勢）',
-      set5Desc:'每擊殺 25 敵或擊破菁英／首領觸發 10 秒【天道庇佑】（全傷 +45%、回血 12%、移速 +20%、冷卻 -12%）；開局與升級額外 +2 次功法重骰',
+      set5Desc:'每擊殺 25 敵、對首領命中 15 次或擊破菁英／首領觸發 10 秒【天道庇佑】（全傷 +45%、回血 12%、移速 +20%、冷卻 -12%）；開局與升級額外 +2 次功法重骰',
       s3:{ hpPct:0.26, dodge:0.12, stonePct:0.35, dropPct:0.40 }, s5:{},
     },
   };
@@ -7356,10 +7356,10 @@
       name:'試煉一・古傳送陣寒潭蛟巢',
       lore:'越國魔道六宗入寇前夕，深入古修遺址傳送陣秘窟，善用寒潭冰面與鎮蛟石柱斬殺千年墨蛟祖！',
       maxWaves:6, waveDuration:18, miniWaves:[3],
-      mobHpMult:0.95, miniHpMult:1.05, bossHpMultScale:1.15, dmgMult:1.00,
+      mobHpMult:0.65, miniHpMult:0.78, bossHpMultScale:0.85, dmgMult:0.92,
       biome:'scarlet_ruins', miniName:'燕家堡・鬼靈暗衛統領', miniKind:'ghost_sect_disciple',
       bossName:'寒潭千年墨蛟祖', bossKind:'snake', bossStyle:'storm_serpent', bossCol:'#0ea5e9',
-      bossSpd:106, bossHpMult:1.05, bossDef:0.30, mobExp:980,
+      bossSpd:106, bossHpMult:1.05, bossDef:0.22, mobExp:980,
       mobs:['tianque_disciple','copper_golem','blood_zombie'],
       tokenId:'token_zj_1',
       theme:{ a:'#162b32', b:'#0e1d22', road:'#364c52', acc:'#38bdf8', vig:'rgba(4,16,24,0.56)', atm:'#7dd3fc' },
@@ -7372,10 +7372,10 @@
       name:'試煉二・天星城古魔祭壇',
       lore:'橫渡傳送陣初入亂星海，借聖山狂風繞場熄滅逆星盟血祭靈火，破陣斬落六級裂風青鵬皇！',
       maxWaves:6, waveDuration:18, miniWaves:[3],
-      mobHpMult:1.05, miniHpMult:1.15, bossHpMultScale:1.28, dmgMult:1.06,
+      mobHpMult:0.72, miniHpMult:0.85, bossHpMultScale:0.96, dmgMult:0.96,
       biome:'star_sea_coast', miniName:'逆星盟・黑衣護法長老', miniKind:'star_palace_guard',
       bossName:'六級妖尊・裂風青鵬皇', bossKind:'boss_demon', bossStyle:'yaksha', bossCol:'#6366f1',
-      bossSpd:112, bossHpMult:1.05, bossDef:0.33, mobExp:1080,
+      bossSpd:112, bossHpMult:1.05, bossDef:0.24, mobExp:1080,
       mobs:['star_palace_guard','sea_crab','gold_mantis'],
       tokenId:'token_zj_2',
       theme:{ a:'#18203a', b:'#101629', road:'#3c4566', acc:'#818cf8', vig:'rgba(8,10,28,0.58)', atm:'#a5b4fc' },
@@ -7388,10 +7388,10 @@
       name:'試煉三・虛天殿降塵靈參道',
       lore:'三百年一開虛天殿前關！於極寒烈焰雙極廊道穿梭調和陰陽，擊碎蠻胡子托天血盾奪九曲靈參！',
       maxWaves:6, waveDuration:18, miniWaves:[3],
-      mobHpMult:1.12, miniHpMult:1.24, bossHpMultScale:1.45, dmgMult:1.12,
+      mobHpMult:0.78, miniHpMult:0.92, bossHpMultScale:1.08, dmgMult:1.00,
       biome:'ice_fire_corridor', miniName:'虛天・冰火雙煞古傀王', miniKind:'ice_puppet',
       bossName:'虛天殿・蠻胡子血魔投影', bossKind:'human_boss', bossStyle:'blood_master', bossCol:'#e11d48',
-      bossSpd:102, bossHpMult:1.08, bossDef:0.36, mobExp:1180,
+      bossSpd:102, bossHpMult:1.08, bossDef:0.26, mobExp:1180,
       mobs:['ice_puppet','frost_spider','flame_toad'],
       tokenId:'token_zj_3',
       theme:{ a:'#2a162b', b:'#1a0e1d', road:'#4c314f', acc:'#f43f5e', vig:'rgba(24,6,22,0.58)', atm:'#fda4af' },
@@ -7405,10 +7405,10 @@
       name:'試煉四・墜魔谷靈燭封魂壇',
       lore:'墜魔谷上古魔隙震動！守護並點燃四角封魂靈燭驅散煞霧，齊發鎮魂爆鎮壓血焰六臂魔尊！',
       maxWaves:6, waveDuration:18, miniWaves:[3],
-      mobHpMult:1.12, miniHpMult:1.22, bossHpMultScale:1.48, dmgMult:1.16,
+      mobHpMult:0.75, miniHpMult:0.88, bossHpMultScale:1.12, dmgMult:1.06,
       biome:'devilfall_rift', miniName:'南隴侯・魔化護法', miniKind:'corrupted_cultivator',
       bossName:'古魔分魂・血焰六臂魔尊', bossKind:'boss_demon', bossStyle:'flame_demon', bossCol:'#f97316',
-      bossSpd:98, bossHpMult:1.10, bossDef:0.36, mobExp:5400,
+      bossSpd:98, bossHpMult:1.10, bossDef:0.27, mobExp:5400,
       mobs:['outer_demon_grunt','magma_golem','corrupted_cultivator'],
       tokenId:'token_jd_1',
       theme:{ a:'#2c1212', b:'#1c0a0a', road:'#4a2824', acc:'#fb923c', vig:'rgba(34,6,6,0.60)', atm:'#fdba74' },
@@ -7421,10 +7421,10 @@
       name:'試煉五・慕蘭法戰碎丹雷劫台',
       lore:'慕蘭草原法士犯境！坐鎮落雲宗雷劫台以身引紫霄神雷，借天劫怒劈聖禽法相碎丹成嬰！',
       maxWaves:6, waveDuration:18, miniWaves:[3],
-      mobHpMult:1.20, miniHpMult:1.32, bossHpMultScale:1.68, dmgMult:1.22,
+      mobHpMult:0.82, miniHpMult:0.96, bossHpMultScale:1.28, dmgMult:1.12,
       biome:'kunwu_seal_hall', miniName:'慕蘭草原・四大神師先鋒', miniKind:'mulan_shaman',
       bossName:'慕蘭大上師・聖禽法相', bossKind:'human_boss', bossStyle:'wentianren', bossCol:'#a855f7',
-      bossSpd:108, bossHpMult:1.08, bossDef:0.39, mobExp:6200,
+      bossSpd:108, bossHpMult:1.08, bossDef:0.30, mobExp:6200,
       mobs:['mulan_shaman','kunwu_knight','thunder_tiger'],
       tokenId:'token_jd_2',
       theme:{ a:'#1b1a36', b:'#111024', road:'#3c3861', acc:'#c084fc', vig:'rgba(14,8,30,0.60)', atm:'#e9d5ff' },
@@ -7438,10 +7438,10 @@
       name:'試煉六・昆吾山鎮魔塔元剎魔祖',
       lore:'人界篇終極高難死戰！穩固昆吾鎮魔古柱、粉碎元剎魔源血珠，於天魔解體絕境踏入古寶金圈斬殺上古魔祖！',
       maxWaves:6, waveDuration:18, miniWaves:[3],
-      mobHpMult:1.28, miniHpMult:1.42, bossHpMultScale:2.40, dmgMult:1.40,
+      mobHpMult:0.88, miniHpMult:1.05, bossHpMultScale:1.95, dmgMult:1.32,
       biome:'celestial_blood_domain', miniName:'鎮魔塔・銀翅夜叉魔皇', miniKind:'blood_yaksha',
       bossName:'上古魔祖・元剎聖祖分身', bossKind:'boss_demon', bossStyle:'primordial', bossCol:'#eab308',
-      bossSpd:112, bossHpMult:1.15, bossDef:0.42, mobExp:10500,
+      bossSpd:112, bossHpMult:1.15, bossDef:0.35, mobExp:10500,
       mobs:['true_demon_guard','blood_yaksha','primordial_wraith'],
       tokenId:'token_yy_1',
       theme:{ a:'#221426', b:'#140b18', road:'#442e47', acc:'#facc15', vig:'rgba(24,8,20,0.64)', atm:'#fde047' },
@@ -8377,7 +8377,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.63';
+  const CLIENT_BUILD = '1.0.64';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -21162,9 +21162,12 @@
     let dynMult = 1.0;
     if ((p.setBladeStacks || 0) > 0 && (p.setBladeTimer || 0) > 0 && sk && sk.req === 'blade') dynMult *= (1 + p.setBladeStacks * 0.08 * getSet5Amp(p, 'blade'));
     if (hasSet5(p, 'blade_b') && (enemy.setBladeBurnTimer || 0) > 0 && sk && sk.req === 'blade') dynMult *= (1 + 0.45 * getSet5Amp(p, 'blade_b'));
+    if (hasSet5(p, 'blade_c') && sk && sk.req === 'blade') dynMult *= (1 + 0.28 * getSet5Amp(p, 'blade_c'));
+    if (hasSet5(p, 'artifact') && sk && sk.req === 'artifact') dynMult *= (1 + 0.30 * getSet5Amp(p, 'artifact'));
     if (hasSet5(p, 'artifact_b') && ((enemy.slowTimer || 0) > 0 || (enemy.freezeTimer || 0) > 0 || (enemy.stunTimer || 0) > 0)) dynMult *= (1 + 0.60 * getSet5Amp(p, 'artifact_b'));
     if (hasSet5(p, 'artifact_c') && p.aegisReady) dynMult *= (1 + 0.48 * getSet5Amp(p, 'artifact_c'));
     if (hasSet5(p, 'spirit') && sk && sk.req === 'spirit' && !opts.fromSummon && !(sk.castCfg && sk.castCfg.arch === 'summon')) dynMult *= (1 + 0.50 * getSet5Amp(p, 'spirit'));
+    if (hasSet5(p, 'spirit_b') && (opts.fromSummon || (sk && sk.req === 'spirit'))) dynMult *= (1 + 0.32 * getSet5Amp(p, 'spirit_b'));
     if ((p.setSpiritCStacks || 0) > 0 && (p.setSpiritCTimer || 0) > 0) dynMult *= (1 + p.setSpiritCStacks * 0.04 * getSet5Amp(p, 'spirit_c'));
     if (hasSet5(p, 'ghost') && ((enemy.slowTimer || 0) > 0 || (enemy.poisonStacks || 0) > 0)) dynMult *= (1 + 0.45 * getSet5Amp(p, 'ghost'));
     if ((p.setGhostCBuffTimer || 0) > 0) dynMult *= (1 + 0.42 * getSet5Amp(p, 'ghost_c'));
@@ -21231,6 +21234,21 @@
     }
     if (opts.fromSummon && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) && tm.summonBossVuln) {
       enemy.trSummonVuln = Math.max(enemy.trSummonVuln || 0, 4.0);
+    }
+    if (hasSet5(p, 'spirit_c') && (opts.fromSummon || (sk && sk.req === 'spirit')) && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) && (p.setSpiritCHitCd || 0) <= 0) {
+      p.setSpiritCHitCd = 0.65;
+      p.setSpiritCStacks = Math.min(12, (p.setSpiritCStacks || 0) + 1);
+      p.setSpiritCTimer = 6.0;
+    }
+    if (hasSet5(p, 'rogue_c') && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) && (p.setRogueCTimer || 0) <= 0 && (p.setRogueCHitCd || 0) <= 0) {
+      p.setRogueCHitCd = 0.35;
+      p.setRogueCBossHits = (p.setRogueCBossHits || 0) + 1;
+      if (p.setRogueCBossHits >= 15) {
+        p.setRogueCBossHits = 0;
+        p.setRogueCTimer = 10.0;
+        healPlayer(Math.max(8, Math.round(p.maxHp * 0.12)), false);
+        pushProcEvent('set_rogue_c', 'set5', '✨', '天道庇佑', '+45%傷', { sigil: true, x: p.x, y: p.y });
+      }
     }
     let effDef = Math.max(0, Math.min(0.55, enemy.def || 0));
     if (isPhys) effDef *= 0.75;
@@ -22310,6 +22328,7 @@
     const tmCast = p.tMods || {};
     const swPierce = (p.sectId === 'sword' ? 2 : 0) + (hasSet3(p, 'sword') ? 3 : 0) + (tmCast.swordPierce || 0) + (isTr ? 2 : 0);
     const spExtra = (p.sectId === 'spirit' ? 1 : 0) + (tmCast.summonExtra || 0);
+    const spBounceSetB = hasSet5(p, 'spirit_b') ? 2 : 0;
     const spSumMult = (hasSet5(p, 'spirit') ? 1.75 : 1.0) * (hasAnc(p, 'anc_dayan') ? 1.35 : 1.0);
     const spSpdMult = (p.sectId === 'spirit' ? 1.25 : 1.0) * (1 + (tmCast.summonSpdPct || 0)) * (hasSet5(p, 'spirit') ? 1.35 : 1.0) * (hasSet5(p, 'spirit_b') ? 1.45 : 1.0) * (hasAnc(p, 'anc_dayan') ? 1.35 : 1.0);
     const ancExtraProj = (hasAnc(p, 'anc_dayan') ? 1 : 0) + (tmCast.sectProjExtra || 0);
@@ -22358,12 +22377,12 @@
       case 'bamboo_swords': {
         if (!near) return; sfx.slash();
         const tm = p.tMods || {};
-        const cnt = Math.round((2 + Math.floor((lv + 1) / 2)) * (p.specId === 'sw_rain' ? 1.4 : 1)) + (tm.bambooExtra || 0) + (hasAnc(p, 'anc_dayan') ? 1 : 0);
-        const pierce = 2 + Math.floor(lv / 3) + swPierce;
+        const cnt = Math.round((2 + Math.floor((lv + 1) / 2)) * (p.specId === 'sw_rain' ? 1.4 : 1)) + (isInnate ? 1 : 0) + (tm.bambooExtra || 0) + (hasAnc(p, 'anc_dayan') ? 1 : 0);
+        const pierce = 2 + Math.floor(lv / 3) + swPierce + (isInnate ? 2 : 0);
         const castHitMap = new Map();
         for (let i = 0; i < cnt; i++) {
           const a = aim + (i - (cnt - 1) / 2) * 0.11;
-          state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 610, vy: Math.sin(a) * 610, r: 8.5, dmg: baseDmg, sid, pierce, hitSet: new Set(), castHitMap, multiHitMult: 0.42, color: '#fde047', life: 1.12 });
+          state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 610, vy: Math.sin(a) * 610, r: 8.5, dmg: baseDmg, sid, pierce, hitSet: new Set(), castHitMap, multiHitMult: isInnate ? 0.56 : 0.42, color: '#fde047', life: 1.12 });
         }
         break;
       }
@@ -22502,7 +22521,7 @@
         const cnt = Math.ceil(baseCnt * spSumMult) + spExtra;
         const ts = findNearest(p.x, p.y, 500, cnt + 1); if (!ts.length) return; sfx.slash();
         for (let i = 0; i < cnt; i++) {
-          state.summons.push({ kind: 'beetle', x: p.x, y: p.y, target: ts[i % ts.length], dmg: baseDmg, sid, bounces: (sid === 'beetle_swarm' ? 4 : 3) + (p.specId === 'sp_swarm' ? 2 : 0) + (tmCast.summonBounces || 0), hitSet: new Set(), rehitCd: 0, life: 2.9, spd: (p.specId === 'sp_swarm' ? 540 : 430) * spSpdMult, color: sid === 'beetle_swarm' ? '#fb923c' : '#facc15', explodeR: sid === 'beetle_swarm' ? 68 * aoe * (1 + (tmCast.puppetRad || 0)) : 44 * aoe });
+          state.summons.push({ kind: 'beetle', x: p.x, y: p.y, target: ts[i % ts.length], dmg: baseDmg, sid, bounces: (sid === 'beetle_swarm' ? 4 : 3) + spBounceSetB + (p.specId === 'sp_swarm' ? 2 : 0) + (tmCast.summonBounces || 0), hitSet: new Set(), rehitCd: 0, life: 3.2, spd: (p.specId === 'sp_swarm' ? 540 : 430) * spSpdMult, color: sid === 'beetle_swarm' ? '#fb923c' : '#facc15', explodeR: sid === 'beetle_swarm' ? 68 * aoe * (1 + (tmCast.puppetRad || 0)) : 64 * aoe });
         }
         break;
       }
@@ -22511,16 +22530,16 @@
         const cnt = Math.ceil(basePCnt * spSumMult) + spExtra, ts = findNearest(p.x, p.y, 480, cnt + 1); if (!ts.length) return; sfx.boom();
         const tm = p.tMods || {};
         for (let i = 0; i < cnt; i++) {
-          state.summons.push({ kind: 'puppet', x: p.x + (i - (cnt - 1) / 2) * 26, y: p.y, target: ts[i % ts.length], dmg: baseDmg, sid, bounces: 3 + Math.floor(lv / 3) + Math.max(tm.puppetBounces || 0, tmCast.summonBounces || 0), hitSet: new Set(), rehitCd: 0, life: 3.4, spd: 370 * spSpdMult, color: '#34d399', explodeR: 68 * aoe * (1 + (tm.puppetRad || 0)) });
+          state.summons.push({ kind: 'puppet', x: p.x + (i - (cnt - 1) / 2) * 26, y: p.y, target: ts[i % ts.length], dmg: baseDmg, sid, bounces: 3 + Math.floor(lv / 3) + spBounceSetB + Math.max(tm.puppetBounces || 0, tmCast.summonBounces || 0), hitSet: new Set(), rehitCd: 0, life: 3.6, spd: 370 * spSpdMult, color: '#34d399', explodeR: 68 * aoe * (1 + (tm.puppetRad || 0)) });
         }
         break;
       }
       case 'venom_miasma': {
         const ts = findNearest(p.x, p.y, 440, lv >= 6 ? 2 : 1); if (!ts.length) return; sfx.magic();
-        const tMult = (p.specId === 'gh_toxic' ? 1.28 : 1) * (1 + ((p.tMods && p.tMods.toxicDmg) || 0)) * hundunZoneDmg;
+        const tMult = (p.specId === 'gh_toxic' ? 1.28 : 1) * (isInnate ? 1.38 : 1) * (1 + ((p.tMods && p.tMods.toxicDmg) || 0)) * hundunZoneDmg;
         const zDur = 2.8 + hundunZoneDur;
         ts.forEach(t => {
-          state.zones.push({ kind: 'poison', x: t.x, y: t.y, r: (64 + lv * 4) * aoe, dmg: baseDmg * tMult, bossBonus: 1.25, sid, tick: 0, tickRate: (isTr ? 0.34 : 0.46) * zoneCdr, life: zDur, maxLife: zDur });
+          state.zones.push({ kind: 'poison', x: t.x, y: t.y, r: (64 + lv * 4) * aoe, dmg: baseDmg * tMult, bossBonus: 1.25, sid, tick: 0, tickRate: (isTr ? 0.34 : isInnate ? 0.35 : 0.46) * zoneCdr, life: zDur, maxLife: zDur });
         });
         const maxPoison = isTr ? 3 : 2;
         let pCnt = 0;
@@ -22893,7 +22912,7 @@
         const ts = findNearest(p.x, p.y, 560, cnt + 1);
         if (!ts.length) return;
         sfx.slash();
-        const bounces = 6 + (p.specId === 'sp_swarm' ? 2 : 0) + (tmCast.summonBounces || 0);
+        const bounces = 6 + spBounceSetB + (p.specId === 'sp_swarm' ? 2 : 0) + (tmCast.summonBounces || 0);
         for (let i = 0; i < cnt; i++) {
           state.summons.push({
             kind: 'beetle', x: p.x + (i - (cnt - 1) / 2) * 18, y: p.y, target: ts[i % ts.length],
@@ -23156,7 +23175,7 @@
           const swarmSpd = (!isPup && p.specId === 'sp_swarm') ? 1.25 : 1.0;
           const pupRad = (isPup && p.specId === 'sp_puppet') ? 1.20 : 1.0;
           for (let i = 0; i < cnt; i++) {
-            state.summons.push({ kind: c.sKind || 'beetle', x: p.x + (i - (cnt - 1) / 2) * 16, y: p.y, target: ts[i % ts.length], dmg: baseDmg, sid, bounces: (c.bounces || 4) + swarmBounce + (tmCast.summonBounces || 0), hitSet: new Set(), rehitCd: 0, life: c.life || 3.0, spd: (c.spd || 440) * spSpdMult * swarmSpd, explodeR: c.explodeR ? c.explodeR * aoe * pupRad * (1 + (tmCast.puppetRad || 0)) : 0, poisonOnHit: c.poison || 0, slowOnHit: c.slow || 0, bossBonus: c.bossBonus || 1, color: col });
+            state.summons.push({ kind: c.sKind || 'beetle', x: p.x + (i - (cnt - 1) / 2) * 16, y: p.y, target: ts[i % ts.length], dmg: baseDmg, sid, bounces: (c.bounces || 4) + spBounceSetB + swarmBounce + (tmCast.summonBounces || 0), hitSet: new Set(), rehitCd: 0, life: (c.life || 3.0) + (spBounceSetB ? 0.5 : 0), spd: (c.spd || 440) * spSpdMult * swarmSpd, explodeR: c.explodeR ? c.explodeR * aoe * pupRad * (1 + (tmCast.puppetRad || 0)) : 0, poisonOnHit: c.poison || 0, slowOnHit: c.slow || 0, bossBonus: c.bossBonus || 1, color: col });
           }
         }
         break;
@@ -23187,6 +23206,14 @@
         const a = (k / 8) * Math.PI * 2;
         state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 560, vy: Math.sin(a) * 560, r: 9.0, dmg: baseDmg * 0.90 * getSet5Amp(p, 'sword'), sid, pierce: 5, hitSet: new Set(), castHitMap: s5Map, multiHitMult: 0.45, color: '#fde047', life: 1.10, homing: true, isProc: true });
       }
+    }
+    // ⚔️ 青元劍宗【大庚劍陣套裝】5 件：每施放 3 次劍技亦可觸發【青元萬劍蓮】(2s ICD，單挑王與開局不卡死!)
+    if (!isEcho && hasSet5(p, 'sword_b') && sk.req === 'sword' && ((p.swordBCastCounter = (p.swordBCastCounter || 0) + 1) >= 3) && (p.setSwordBCd || 0) <= 0) {
+      p.swordBCastCounter = 0; p.setSwordBCd = 2.0;
+      const lr = 195 * p.aoeMult;
+      state.effects.push({ kind: 'spin', x: p.x, y: p.y, r: lr, color: '#38bdf8', life: 0.34, maxLife: 0.34 });
+      pushProcEvent('set_sword_b', 'set5', '🪷', '青元萬劍蓮', '', { sigil: true, x: p.x, y: p.y });
+      for (const o of state.enemies) if (!o.dead && !o.isEventObj && Math.hypot(o.x - p.x, o.y - p.y) <= lr + o.r) dealDamage(o, getRealmProcBaseDmg(p) * 1.45 * getSet5Amp(p, 'sword_b'), 'dageng_array', { isProc: true, knockback: 120, color: '#7dd3fc' });
     }
     // 🏮 黃楓法寶閣【鎮天古印套裝】5 件：每施放 3 次神通鎖定首領或最高血敵人天降【太古翻天巨印】(240% 重擊 + 1s 暈眩)!
     if (!isEcho && hasSet5(p, 'artifact_c') && (++p.setArtCCasts % 3 === 0)) {
@@ -23429,14 +23456,14 @@
       : isEnd
         ? (1.00 + endSubW * 0.14)
         : isTr
-          ? (0.76 + waveProg * 0.84)
+          ? (0.62 + waveProg * 0.43)
           : (0.78 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.056 + Math.max(0, w - WAVES_PER_STAGE) * 0.11);
     const dmgWaveMult = isXt
       ? 1.05
       : isEnd
         ? (1.00 + endSubW * 0.05)
         : isTr
-          ? (0.94 + waveProg * 0.28)
+          ? (0.88 + waveProg * 0.18)
           : (0.92 + (Math.min(w, WAVES_PER_STAGE) - 1) * 0.020 + Math.max(0, w - WAVES_PER_STAGE) * 0.05);
     const endlessBossMult = (!isEnd && !isXt && w > maxW) ? (1 + (w - maxW) * 0.14) : 1;
     // Calibrated 20-stage x 20-wave difficulty curve + 6 Pinnacle Trial Dungeons:
@@ -23588,8 +23615,8 @@
     const basePermExp = getStageBasePermExp(stg, diff);
     const miniExp = Math.round(basePermExp * 14);
     const exp = isBoss ? Math.round(basePermExp * 36) : isNemesis ? Math.round(miniExp * 2.2) : isMini ? miniExp : basePermExp;
-    const runExpScale = (isEnd ? 2.20 : (isTr ? 4.05 : diff === 'shura' ? 1.55 : diff === 'mojie' ? 1.35 : (stg.id === 1 ? 1.25 : stg.id === 2 ? 1.15 : 1.0))) * 1.20;
-    const runExp = Math.round((isBoss ? 220 : isNemesis ? (145 + w * 5) : isMini ? (95 + w * 4) : (12 + Math.min(w, 25) * 1.1)) * runExpScale);
+    const runExpScale = (isEnd ? 2.20 : (isTr ? 6.80 : diff === 'shura' ? 1.55 : diff === 'mojie' ? 1.35 : (stg.id === 1 ? 1.25 : stg.id === 2 ? 1.15 : 1.0))) * 1.20;
+    const runExp = Math.round((isBoss ? 220 : isNemesis ? (145 + w * 5) : isMini ? ((95 + w * 4) * (isTr ? 2.0 : 1.0)) : (12 + Math.min(w, 25) * 1.1)) * runExpScale);
     const effStoneIdx = (diff === 'mojie' || diff === 'shura') ? (16 + Math.round((sIdx / 19) * 3)) : sIdx;
     const miniStones = Math.max(1, Math.round(21 * Math.pow(1.18, effStoneIdx) * dCfg.stoneMult));
     const stones = isBoss
@@ -25606,10 +25633,12 @@
     if (p.setTalCCd > 0) p.setTalCCd = Math.max(0, p.setTalCCd - dt);
     if (p.setSpiritCCd > 0) p.setSpiritCCd = Math.max(0, p.setSpiritCCd - dt);
     if (p.setSpiritCTimer > 0) { p.setSpiritCTimer = Math.max(0, p.setSpiritCTimer - dt); if (p.setSpiritCTimer <= 0) p.setSpiritCStacks = 0; }
+    if ((p.setSpiritCHitCd || 0) > 0) p.setSpiritCHitCd = Math.max(0, p.setSpiritCHitCd - dt);
     if (p.setGhostBExplodeCd > 0) p.setGhostBExplodeCd = Math.max(0, p.setGhostBExplodeCd - dt);
     if (p.setGhostCDodgeCd > 0) p.setGhostCDodgeCd = Math.max(0, p.setGhostCDodgeCd - dt);
     if (p.setGhostCBuffTimer > 0) p.setGhostCBuffTimer = Math.max(0, p.setGhostCBuffTimer - dt);
     if (p.setRogueCTimer > 0) p.setRogueCTimer = Math.max(0, p.setRogueCTimer - dt);
+    if ((p.setRogueCHitCd || 0) > 0) p.setRogueCHitCd = Math.max(0, p.setRogueCHitCd - dt);
     if (p.ancZhangtianCd > 0) p.ancZhangtianCd = Math.max(0, p.ancZhangtianCd - dt);
     if (p.ancZhanlingCd > 0) p.ancZhanlingCd = Math.max(0, p.ancZhanlingCd - dt);
     if (p.ancFanshengCd > 0) p.ancFanshengCd = Math.max(0, p.ancFanshengCd - dt);
@@ -25779,16 +25808,16 @@
         }
       }
     }
-    // 🪲 靈獸山【大衍神機套裝】5 件：每 4 秒齊射【大衍滅妖靈砲】貫穿首領並賦予 +25% 易傷 (4s)!
+    // 🪲 靈獸山【大衍神機套裝】5 件：每 3.2 秒齊射【大衍滅妖靈砲】貫穿爆破造成 250% 傷害並賦予 +25% 易傷 (4s)!
     if (hasSet5(p, 'spirit_b') && !state.stageCleared) {
       p.setSpiritBCd = (p.setSpiritBCd || 0) - dt;
       if (p.setSpiritBCd <= 0) {
         const tgt = state.enemies.filter(e => !e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= 560).sort((a, b) => ((b.isBoss ? 1e9 : 0) + b.hp) - ((a.isBoss ? 1e9 : 0) + a.hp))[0];
         if (tgt) {
-          p.setSpiritBCd = 4.0;
+          p.setSpiritBCd = 3.2;
           const a = Math.atan2(tgt.y - p.y, tgt.x - p.x);
           tgt.spiritBVulnTimer = 4.0;
-          state.projectiles.push({ kind: 'beam_wave', x: p.x, y: p.y, vx: Math.cos(a) * 680, vy: Math.sin(a) * 680, r: 28 * p.aoeMult, dmg: Math.round(getRealmProcBaseDmg(p) * 2.20 * getSet5Amp(p, 'spirit_b')), sid: 'puppet_guardian', pierce: 14, hitSet: new Set(), color: '#34d399', life: 0.9, isProc: true, bossBonus: 1.25 });
+          state.projectiles.push({ kind: 'beam_wave', x: p.x, y: p.y, vx: Math.cos(a) * 680, vy: Math.sin(a) * 680, r: 30 * p.aoeMult, dmg: Math.round(getRealmProcBaseDmg(p) * 2.50 * getSet5Amp(p, 'spirit_b')), sid: 'puppet_guardian', pierce: 14, hitSet: new Set(), explodeR: 78 * p.aoeMult, color: '#34d399', life: 0.9, isProc: true, bossBonus: 1.25 });
           pushProcEvent('set_spirit_b', 'set5', '🤖', '大衍滅妖靈砲', '易傷+25%', { sigil: true, x: p.x, y: p.y });
         } else p.setSpiritBCd = 0.5;
       }
@@ -26186,9 +26215,10 @@
         syncPlayerToSave(true);
       }
     }
-    // 1.5x Monster Density (1.95x total vs early baseline, cap 255) + 1.5x Sudden Monster Horde Surges (妖群突襲)!
+    // 1.5x Monster Density (1.95x total vs early baseline, cap 255; Trial circular arena capped at 78 for crisp mechanic play!)
     // 🏯 虛天殿改為純 Boss Rush（跳過小怪波次，直接單挑鎮層古魔！）
-    if (!state.stageCleared && !state.isXutian && !state.isEndless && state.enemies.length < 255) {
+    const maxAliveCap = state.isTrial ? 78 : 255;
+    if (!state.stageCleared && !state.isXutian && !state.isEndless && state.enemies.length < maxAliveCap) {
       state.spawnTimer -= dt;
       if (state.spawnTimer <= 0) {
         const prog = state.isEndless
@@ -26197,11 +26227,15 @@
         const bossActive = state.isXutian ? state.xutianBossSpawned : state.isEndless ? state.enemies.some(e => e.isBoss && !e.dead) : (state.wave === maxW);
         const isNormalStory = (!state.isTrial && !state.isXutian && !state.isEndless && (state.difficulty || 'normal') === 'normal');
         const earlySpace = (isNormalStory && state.stage.id === 1) ? 1.45 : (isNormalStory && state.stage.id === 2) ? 1.22 : 1.0;
-        state.spawnTimer = bossActive ? 0.45 : Math.max(0.14, ((0.90 - prog * 0.50) * earlySpace) / 1.95);
-        const batch = bossActive ? 2 : (state.isXutian ? 3 : state.isTrial ? (state.wave <= 3 ? 3 : 4) : ((isNormalStory && state.stage.id === 1) ? (state.wave <= 10 ? 2 : 3) : (state.wave <= 4 ? 2 : state.wave <= 12 ? 3 : 4)));
+        if (state.isTrial) {
+          state.spawnTimer = bossActive ? 0.90 : Math.max(0.32, 0.56 - prog * 0.18);
+        } else {
+          state.spawnTimer = bossActive ? 0.45 : Math.max(0.14, ((0.90 - prog * 0.50) * earlySpace) / 1.95);
+        }
+        const batch = bossActive ? 2 : (state.isXutian ? 3 : state.isTrial ? 2 : ((isNormalStory && state.stage.id === 1) ? (state.wave <= 10 ? 2 : 3) : (state.wave <= 4 ? 2 : state.wave <= 12 ? 3 : 4)));
         for (let i = 0; i < batch; i++) spawnEnemy(false);
       }
-      if (!state.isXutian && state.wave >= 2 && state.wave < maxW) {
+      if (!state.isXutian && !state.isTrial && state.wave >= 2 && state.wave < maxW) {
         state.hordeCd = (state.hordeCd == null ? 20 : state.hordeCd) - dt;
         if (state.hordeCd <= 0) {
           if (Math.random() < 0.45 && state.enemies.length < 232) {
@@ -26228,7 +26262,10 @@
       const s = state.summons[i]; s.life -= dt; if (s.life <= 0) { state.summons.splice(i, 1); continue; }
       if (s.rehitCd > 0) s.rehitCd -= dt;
       if (!s.target || s.target.dead) {
-        let nxt = findNearest(s.x, s.y, 440, 4).find(e => !s.hitSet.has(e));
+        const nearCands = findNearest(s.x, s.y, 440, 6);
+        // Prefer finishing wounded nearby enemies (or closest unhit enemy) instead of diluting damage across 50 full-HP mobs
+        const wounded = nearCands.find(e => !s.hitSet.has(e) && e.hp < e.maxHp * 0.92);
+        let nxt = wounded || nearCands.find(e => !s.hitSet.has(e));
         if (!nxt && s.rehitCd <= 0) { s.hitSet.clear(); nxt = findNearest(s.x, s.y, 480, 1)[0]; }
         s.target = nxt;
       }
@@ -26237,18 +26274,18 @@
         s.x += Math.cos(a) * s.spd * dt; s.y += Math.sin(a) * s.spd * dt;
         if (Math.hypot(s.target.x - s.x, s.target.y - s.y) <= s.target.r + 16) {
           s.everHit = s.everHit || new Set();
-          const rehitMult = s.everHit.has(s.target) ? 0.35 : 1.0;
+          const rehitMult = s.everHit.has(s.target) ? 0.45 : 1.0;
           s.everHit.add(s.target);
           const sHitDmg = (((s.target.isBoss || s.target.isMiniBoss) && s.bossBonus) ? s.dmg * s.bossBonus : s.dmg) * rehitMult;
           dealDamage(s.target, sHitDmg, s.sid, { isProc: !!s.isProc, fromSummon: true, knockback: s.kind === 'puppet' ? 180 : 60, stun: s.kind === 'puppet' && p.specId === 'sp_puppet' ? 0.55 : 0, slow: s.slowOnHit || 0, poisonStacks: s.poisonOnHit || 0, color: s.color });
           if (s.explodeR) {
             state.effects.push({ kind: 'ring', x: s.target.x, y: s.target.y, r: s.explodeR, color: '#34d399', life: 0.25, maxLife: 0.25 });
             for (const o of state.enemies) if (o !== s.target && !o.dead && Math.hypot(o.x - s.target.x, o.y - s.target.y) <= s.explodeR + o.r) {
-              const sExpDmg = (((o.isBoss || o.isMiniBoss) && s.bossBonus) ? s.dmg * s.bossBonus : s.dmg) * rehitMult * 0.55;
+              const sExpDmg = (((o.isBoss || o.isMiniBoss) && s.bossBonus) ? s.dmg * s.bossBonus : s.dmg) * rehitMult * 0.65;
               dealDamage(o, sExpDmg, s.sid, { isProc: true, fromSummon: true, slow: s.slowOnHit || 0, poisonStacks: s.poisonOnHit ? 1 : 0, color: '#6ee7b7' });
             }
           }
-          s.hitSet.add(s.target); s.rehitCd = 0.65; s.target = null; if (--s.bounces <= 0) state.summons.splice(i, 1);
+          s.hitSet.add(s.target); s.rehitCd = 0.40; s.target = null; if (--s.bounces <= 0) state.summons.splice(i, 1);
         }
       }
     }
