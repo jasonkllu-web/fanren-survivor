@@ -3145,6 +3145,20 @@
   </div>
 </div>
 
+<!-- Xutian Hall Mid-Run Retreat Confirmation Modal (v1.0.48) -->
+<div id="xtRetreatConfirmOverlay" style="z-index:62" class="fixed inset-0 hidden flex items-center justify-center p-3 bg-black/82 backdrop-blur-sm">
+  <div class="xian-window w-full max-w-md overflow-hidden flex flex-col border-[#f59e0b]">
+    <div class="xian-header-gold px-4 py-2.5 text-center">
+      <div class="font-brush font-black text-base">⚠️ 確認提前撤離虛天殿？</div>
+    </div>
+    <div id="xtRetreatBody" class="p-4 space-y-3 text-xs sm:text-sm text-[#e2e8f0] leading-relaxed"></div>
+    <div class="px-4 pb-4 flex gap-2">
+      <button type="button" id="btnXtRetreatCancel" class="xian-btn xian-btn-jade flex-1 py-2 text-xs sm:text-sm font-black">⚔️ 繼續戰鬥</button>
+      <button type="button" id="btnXtRetreatOk" class="xian-btn flex-1 py-2 text-xs sm:text-sm font-black border-[#f43f5e] text-[#fda4af]">🌀 確認撤離</button>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== STAGE CLEAR / DEFEAT SUMMARY MODAL ==================== -->
 <div id="endOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 bg-black/80 backdrop-blur-sm">
   <div class="xian-window w-full max-w-xl overflow-hidden flex flex-col max-h-[92vh]">
@@ -3155,7 +3169,7 @@
     <div class="p-4 sm:p-5 xian-scroll space-y-3.5">
       <div id="endSummaryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div>
       <div class="bg-[#141c28] border border-[#6b5835] rounded-lg p-3">
-        <div class="text-xs font-black text-[#fde047] mb-1.5">🎁 本場拾獲裝備（回坊市寶光閣鑑定！）</div>
+        <div id="endDropsTitle" class="text-xs font-black text-[#fde047] mb-1.5">🎁 本場拾獲裝備（回坊市寶光閣鑑定！）</div>
         <div id="endDropsList" class="flex flex-wrap gap-1.5 text-xs"></div>
       </div>
       <div>
@@ -3452,7 +3466,7 @@
   </div>
 </div>
 
-<script src="sprites.js?v=1.0.46"></script>
+<script src="sprites.js?v=1.0.48"></script>
 <script>
 (() => {
   'use strict';
@@ -5298,41 +5312,69 @@
   const XUTIAN_FREE_DAILY = 1;      // 每日免費 1 場
   const XUTIAN_EXTRA_COSTS = [80000, 180000]; // 第 2 場 8萬💎 / 第 3 場 18萬💎（每日上限 3 場）
   const XUTIAN_MAX_DAILY = XUTIAN_FREE_DAILY + XUTIAN_EXTRA_COSTS.length;
-  const XUTIAN_DIFF_MULT = 1.20;    // 全 9 層較對應基準關卡再加強 +20%！
+  const XUTIAN_DIFF_MULT = 1.20;    // 內部基準係數（搭配各層 hpEase/dmgEase 進行平滑日常調校）
+  const XUTIAN_ARENA_R = 520;       // 封閉八角虛天古殿祭壇半徑（中心 0, 0）
+  const XUTIAN_ARENA_THEMES = [
+    { name:'外殿・青玉霧', floor:'xutian_inner_hall', rim:'#5eead4', rune:'#e2c272', tint:'rgba(10,32,38,0.22)', glow:'rgba(94,234,212,0.10)' },
+    { name:'中殿・金煞廊', floor:'steppe_ancient_array', rim:'#fbbf24', rune:'#f97316', tint:'rgba(42,24,10,0.26)', glow:'rgba(251,191,36,0.10)' },
+    { name:'內殿・玄冰梯', floor:'ice_fire_corridor', rim:'#38bdf8', rune:'#bae6fd', tint:'rgba(10,24,46,0.26)', glow:'rgba(56,189,248,0.11)' },
+    { name:'頂層・虛天鼎', floor:'celestial_blood_domain', rim:'#c084fc', rune:'#fde047', tint:'rgba(28,12,46,0.28)', glow:'rgba(192,132,252,0.12)' },
+  ];
+  function getXutianArenaTheme(floor = 1) {
+    const f = Math.max(1, Math.min(9, Math.round(floor || 1)));
+    return XUTIAN_ARENA_THEMES[f >= 9 ? 3 : f >= 7 ? 2 : f >= 4 ? 1 : 0];
+  }
   const BUTIAN_PILL_MAX = 30;       // 化神圓滿總上限 30 顆（約 2 個月吃滿！）
   const BUTIAN_PILL_CAPS = { 0: 0, 1: 0, 2: 0, 3: 10, 4: 20, 5: 30 };
   const XUTIAN_EXCHANGE_COSTS = { treasure: 30, pill: 25, tickets2: 3 };
   // 🏯 虛天殿專屬產出：靈寵碎片／召靈券／虛天精魄／補天丹；F6 必得召靈券×1、F9 必得召靈券×1＋虛天精魄×1，維持 ~6 天法寶／~2 個月補天丹節奏！
+  // v1.0.48 平滑九層曲線（每層約 3.35× 血量／1.55× 傷害，消除舊版 F6→F7 8.11× 斷崖！）
   const XUTIAN_FLOORS = [
-    { floor:1, zone:'外殿・靈霧階',   bossName:'虛天靈霧古獸',   diff:'normal', stageId:14, affixCnt:0, shards:6,  tixFix:0, tixP:0.06, essFix:0, essP:0.03, pillP:0.000, hpEase:0.28, dmgEase:0.55, bench:'普通 S14 · 日常調校' },
-    { floor:2, zone:'外殿・冰火道',   bossName:'冰火雙煞魔將',   diff:'normal', stageId:17, affixCnt:0, shards:8,  tixFix:0, tixP:0.08, essFix:0, essP:0.04, pillP:0.000, hpEase:0.22, dmgEase:0.55, bench:'普通 S17 · 日常調校' },
-    { floor:3, zone:'外殿・鬼霧橋',   bossName:'玄骨殘魂妖王',   diff:'normal', stageId:20, affixCnt:0, shards:11, tixFix:0, tixP:0.14, essFix:0, essP:0.06, pillP:0.006, hpEase:0.09, dmgEase:0.55, bench:'普通 S20 · 日常調校' },
-    { floor:4, zone:'中殿・古傀廊',   bossName:'上古金剛魔傀',   diff:'mojie',  stageId:3,  affixCnt:1, shards:12, tixFix:0, tixP:0.12, essFix:0, essP:0.07, pillP:0.010, hpEase:0.18, dmgEase:0.55, bench:'魔劫 S3 · 日常調校'  },
-    { floor:5, zone:'中殿・血煞壇',   bossName:'血玉蜘蛛古魔',   diff:'mojie',  stageId:9,  affixCnt:1, shards:15, tixFix:0, tixP:0.14, essFix:0, essP:0.09, pillP:0.014, hpEase:0.24, dmgEase:0.55, bench:'魔劫 S9 · 日常調校'  },
-    { floor:6, zone:'中殿・極陰陣',   bossName:'天都屍王魔尊',   diff:'mojie',  stageId:16, affixCnt:1, shards:17, tixFix:1, tixP:0.10, essFix:0, essP:0.12, pillP:0.020, hpEase:0.19, dmgEase:0.44, bench:'魔劫 S16 · 日常調校' },
-    { floor:7, zone:'內殿・玄冰梯',   bossName:'乾藍冰焰古魔',   diff:'shura',  stageId:2,  affixCnt:2, shards:18, tixFix:0, tixP:0.16, essFix:0, essP:0.14, pillP:0.025, hpEase:0.50, dmgEase:0.60, bench:'修羅 S2 · 日常調校'  },
-    { floor:8, zone:'內殿・蠻胡臺',   bossName:'蠻胡托天魔影',   diff:'shura',  stageId:8,  affixCnt:2, shards:21, tixFix:0, tixP:0.22, essFix:0, essP:0.18, pillP:0.035, hpEase:0.62, dmgEase:0.62, bench:'修羅 S8 · 日常調校'  },
-    { floor:9, zone:'頂層・虛天寶鼎', bossName:'虛天古魔・鼎靈', diff:'shura',  stageId:15, affixCnt:2, shards:30, tixFix:1, tixP:0.18, essFix:1, essP:0.00, pillP:0.060, hpEase:0.72, dmgEase:0.68, bench:'修羅 S15 · 日常調校' },
+    { floor:1, zone:'外殿・靈霧階',   bossName:'虛天靈霧古獸',   diff:'normal', stageId:14, affixCnt:0, shards:6,  tixFix:0, tixP:0.06, essFix:0, essP:0.03, pillP:0.000, hpEase:0.279, dmgEase:0.552, bench:'普通 S14 · 平滑調校' },
+    { floor:2, zone:'外殿・冰火道',   bossName:'冰火雙煞魔將',   diff:'normal', stageId:17, affixCnt:0, shards:8,  tixFix:0, tixP:0.08, essFix:0, essP:0.04, pillP:0.000, hpEase:0.195, dmgEase:0.541, bench:'普通 S17 · 平滑調校' },
+    { floor:3, zone:'外殿・鬼霧橋',   bossName:'玄骨殘魂妖王',   diff:'normal', stageId:20, affixCnt:0, shards:11, tixFix:0, tixP:0.14, essFix:0, essP:0.06, pillP:0.006, hpEase:0.114, dmgEase:0.490, bench:'普通 S20 · 平滑調校' },
+    { floor:4, zone:'中殿・古傀廊',   bossName:'上古金剛魔傀',   diff:'mojie',  stageId:3,  affixCnt:1, shards:12, tixFix:0, tixP:0.12, essFix:0, essP:0.07, pillP:0.010, hpEase:0.272, dmgEase:0.645, bench:'魔劫 S3 · 平滑調校'  },
+    { floor:5, zone:'中殿・血煞壇',   bossName:'血玉蜘蛛古魔',   diff:'mojie',  stageId:9,  affixCnt:1, shards:15, tixFix:0, tixP:0.14, essFix:0, essP:0.09, pillP:0.014, hpEase:0.443, dmgEase:0.815, bench:'魔劫 S9 · 平滑調校'  },
+    { floor:6, zone:'中殿・極陰陣',   bossName:'天都屍王魔尊',   diff:'mojie',  stageId:16, affixCnt:1, shards:17, tixFix:1, tixP:0.10, essFix:0, essP:0.12, pillP:0.020, hpEase:0.500, dmgEase:0.940, bench:'魔劫 S16 · 平滑調校' },
+    { floor:7, zone:'內殿・玄冰梯',   bossName:'乾藍冰焰古魔',   diff:'shura',  stageId:2,  affixCnt:2, shards:18, tixFix:0, tixP:0.16, essFix:0, essP:0.14, pillP:0.025, hpEase:0.549, dmgEase:0.947, bench:'修羅 S2 · 平滑調校'  },
+    { floor:8, zone:'內殿・蠻胡臺',   bossName:'蠻胡托天魔影',   diff:'shura',  stageId:8,  affixCnt:2, shards:21, tixFix:0, tixP:0.22, essFix:0, essP:0.18, pillP:0.035, hpEase:0.853, dmgEase:0.878, bench:'修羅 S8 · 平滑調校'  },
+    { floor:9, zone:'頂層・虛天寶鼎', bossName:'虛天古魔・鼎靈', diff:'shura',  stageId:15, affixCnt:2, shards:30, tixFix:1, tixP:0.18, essFix:1, essP:0.00, pillP:0.060, hpEase:0.726, dmgEase:0.582, bench:'修羅 S15 · 平滑調校' },
   ];
+  // v1.0.48 獨立乘區＋破上限虛天秘寶（後期滿裝依然極具存在感，僅於虛天殿局內生效！）
   const XUTIAN_RELICS = [
-    { id:'xt_sword', icon:'🗡️', name:'青竹秘劍', color:'#2dd4bf', desc:'對首領傷害 +22%',         bossPct:0.22 },
-    { id:'xt_atk',   icon:'🔥', name:'乾藍爆炎', color:'#fb923c', desc:'總攻擊倍率 +20%',         atkPct:0.20 },
-    { id:'xt_crit',  icon:'⚡', name:'雷鵬真眼', color:'#fde047', desc:'暴擊率 +10%・暴傷 +28%',  critRate:0.10, critMult:0.28 },
-    { id:'xt_cdr',   icon:'⏳', name:'虛天沙漏', color:'#c084fc', desc:'技能冷卻縮減 +10%',       cdr:0.10 },
-    { id:'xt_hp',    icon:'❤️', name:'萬年靈乳', color:'#fb7185', desc:'氣血上限 +28%',           hpPct:0.28 },
-    { id:'xt_def',   icon:'🛡️', name:'玄玉寶甲', color:'#60a5fa', desc:'護甲 +30%・減傷 +8%',     armorPct:0.30, dmgReduce:0.08 },
-    { id:'xt_spd',   icon:'🌬️', name:'風雷翅羽', color:'#38bdf8', desc:'移速 +14%・縮地冷卻 -15%', speedPct:0.14, dashCdr:0.15 },
-    { id:'xt_regen', icon:'🌿', name:'養魂木靈', color:'#4ade80', desc:'每秒回復 +2.5% 最大氣血', regenPct:0.025 },
-    { id:'xt_aoe',   icon:'🌌', name:'八卦陣盤', color:'#e879f9', desc:'技能範圍 +20%・總攻 +10%', aoePct:0.20, atkPct:0.10 },
-    { id:'xt_dodge', icon:'💨', name:'幻影仙紗', color:'#fbcfe8', desc:'閃避率 +10%・暴傷 +20%',  dodge:0.10, critMult:0.20 },
+    { id:'xt_sword', icon:'🗡️', name:'青竹秘劍', color:'#2dd4bf', desc:'對首領獨立終傷 +14%',           bossFinalPct:0.14 },
+    { id:'xt_atk',   icon:'🔥', name:'乾藍爆炎', color:'#fb923c', desc:'全傷害獨立終傷 +12%',           finalDmgPct:0.12 },
+    { id:'xt_crit',  icon:'⚡', name:'雷鵬真眼', color:'#fde047', desc:'暴率 +8%（破限+5%）・暴傷 +30%', critRate:0.08, critCapUp:0.05, critMult:0.30 },
+    { id:'xt_cdr',   icon:'⏳', name:'虛天沙漏', color:'#c084fc', desc:'冷卻縮減 +10%（上限可破至 72%）', cdr:0.10 },
+    { id:'xt_hp',    icon:'❤️', name:'萬年靈乳', color:'#fb7185', desc:'最大氣血獨立 +18%',             hpFinalPct:0.18 },
+    { id:'xt_def',   icon:'🛡️', name:'玄玉寶甲', color:'#60a5fa', desc:'護甲獨立 +25%・減傷 +6%（破限+5%）', armorFinalPct:0.25, dmgReduce:0.06, drCapUp:0.05 },
+    { id:'xt_spd',   icon:'🌬️', name:'風雷翅羽', color:'#38bdf8', desc:'移速 +14%・縮地冷卻 -18%',       speedPct:0.14, dashCdr:0.18 },
+    { id:'xt_regen', icon:'🌿', name:'養魂木靈', color:'#4ade80', desc:'每秒回復 +3.0% 最大氣血',        regenPct:0.030 },
+    { id:'xt_aoe',   icon:'🌌', name:'八卦陣盤', color:'#e879f9', desc:'技能範圍 +22%・獨立終傷 +7%',    aoePct:0.22, finalDmgPct:0.07 },
+    { id:'xt_dodge', icon:'💨', name:'幻影仙紗', color:'#fbcfe8', desc:'閃避 +8%（破限+5%）・暴傷 +22%', dodge:0.08, dodgeCapUp:0.05, critMult:0.22 },
   ];
   const XUTIAN_RELIC_MAP = Object.fromEntries(XUTIAN_RELICS.map(r => [r.id, r]));
-  function rollXutianRelicChoices(cnt = 3) {
-    const pool = [...XUTIAN_RELICS].sort(() => Math.random() - 0.5);
-    return pool.slice(0, Math.min(cnt, pool.length));
+  function isXutianRelicSoftCapped(rel, p) {
+    if (!rel || !p) return false;
+    if (rel.id === 'xt_cdr' && (p.cdr || 0) >= 0.719) return true;
+    if (rel.id === 'xt_crit' && (p.critRate || 0) >= 0.999 && (p.critMult || 0) >= 4.199) return true;
+    if (rel.id === 'xt_dodge' && (p.dodge || 0) >= 0.649 && (p.critMult || 0) >= 4.199) return true;
+    if (rel.id === 'xt_spd' && (p.dashMaxCd || 2.5) <= 0.60) return false;
+    return false;
+  }
+  function rollXutianRelicChoices(cnt = 3, p = null) {
+    const scored = XUTIAN_RELICS.map(r => ({ r, k: Math.random() * (isXutianRelicSoftCapped(r, p) ? 0.22 : 1.0) }));
+    scored.sort((a, b) => b.k - a.k);
+    return scored.slice(0, Math.min(cnt, scored.length)).map(x => x.r);
   }
   function getXutianRelicBonuses(relicIds) {
-    const b = { bossPct:0, atkPct:0, critRate:0, critMult:0, cdr:0, hpPct:0, armorPct:0, dmgReduce:0, speedPct:0, dashCdr:0, regenPct:0, aoePct:0, dodge:0 };
+    const b = {
+      bossFinalPct:0, finalDmgPct:0, hpFinalPct:0, armorFinalPct:0,
+      critRate:0, critCapUp:0, critMult:0, cdr:0,
+      dmgReduce:0, drCapUp:0, speedPct:0, dashCdr:0,
+      regenPct:0, aoePct:0, dodge:0, dodgeCapUp:0,
+      bossPct:0, atkPct:0, hpPct:0, armorPct:0,
+    };
     if (!Array.isArray(relicIds)) return b;
     for (const id of relicIds) {
       const r = XUTIAN_RELIC_MAP[id];
@@ -5341,10 +5383,11 @@
     }
     return b;
   }
+  // v1.0.48 重平衡契約：穩健為純 1.0× 基準；血煞／逆天追加固定額外精魄與補天丹機緣（含 F9！）
   const XUTIAN_CONTRACTS = [
-    { id:'steady', icon:'🌿', name:'穩健破陣', color:'#4ade80', border:'#16a34a', hpMult:1.10, dmgMult:1.00, extraAffix:0, shardMult:1.00, rareMult:1.00, desc:'下層怪物血量 +10% · 獎勵維持 1.0×（穩定推進）' },
-    { id:'blood',  icon:'🔥', name:'血煞魔約', color:'#fb923c', border:'#ea580c', hpMult:1.28, dmgMult:1.18, extraAffix:0, shardMult:1.35, rareMult:1.25, desc:'下層怪物血 +28%／傷 +18% · 碎片 +35%、稀有機緣 ×1.25' },
-    { id:'abyss',  icon:'☠️', name:'逆天奪鼎', color:'#fb7185', border:'#e11d48', hpMult:1.55, dmgMult:1.32, extraAffix:1, shardMult:1.75, rareMult:1.55, desc:'下層怪物血 +55%／傷 +32%（守關加詞綴）· 碎片 +75%、稀有機緣 ×1.55！' },
+    { id:'steady', icon:'🌿', name:'穩健破陣', color:'#4ade80', border:'#16a34a', hpMult:1.00, dmgMult:1.00, extraAffix:0, shardMult:1.00, rareMult:1.00, extraEssP:0.00, extraPillP:0.000, desc:'下層古魔維持 1.0× 基準 · 獎勵 1.0×（穩定推進）' },
+    { id:'blood',  icon:'🔥', name:'血煞魔約', color:'#fb923c', border:'#ea580c', hpMult:1.25, dmgMult:1.15, extraAffix:0, shardMult:1.40, rareMult:1.35, extraEssP:0.05, extraPillP:0.005, desc:'古魔血 +25%／傷 +15% · 碎片 +40%、稀有機緣 ×1.35，並額外追加精魄／補天丹機緣！' },
+    { id:'abyss',  icon:'☠️', name:'逆天奪鼎', color:'#fb7185', border:'#e11d48', hpMult:1.50, dmgMult:1.28, extraAffix:1, shardMult:1.85, rareMult:1.70, extraEssP:0.10, extraPillP:0.010, desc:'古魔血 +50%／傷 +28%（＋1 詞綴）· 碎片 +85%、稀有機緣 ×1.70，大幅追加精魄／補天丹機緣！' },
   ];
   function getButianCap(ch = null) {
     const t = (ch && ch.realmTier != null) ? ch.realmTier : ((saveData && saveData.char && saveData.char.realmTier) || 0);
@@ -7761,7 +7804,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.47';
+  const CLIENT_BUILD = '1.0.49';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -8252,7 +8295,7 @@
     { id: 'wing_ice',       slot: 'wings', name: '玄冰稜晶翼', season: 'S1', icon: '❄️', color: '#38bdf8', source: 'S1 賽季寶箱', desc: '【部位：羽翼】懸浮排列的剔透寒冰菱晶，折射冷冽冰藍棱光。' },
     { id: 'wing_mecha',     slot: 'wings', name: '機關玄鋼翼', season: 'S1', icon: '⚙️', color: '#60a5fa', source: 'S1 賽季寶箱', desc: '【部位：羽翼】精鋼裝甲羽片結合旋轉黃銅齒輪與青藍靈能噴焰。' },
     { id: 'wing_bone',      slot: 'wings', name: '幽冥白骨翼', season: 'S1', icon: '🦴', color: '#e2e8f0', source: 'S1 賽季寶箱', desc: '【部位：羽翼】鏤空象牙白骨爪節構成的冥翼，纏繞幽綠鬼火。' },
-    { id: 'wing_sword',     slot: 'wings', name: '萬劍青翎翼', season: 'S1', icon: '⚔️', color: '#34d399', source: 'S1 賽季寶箱', desc: '【部位：羽翼】六柄懸浮飛劍扇形展開如羽翼，劍身泛青金流光。' },
+    { id: 'wing_sword',     slot: 'wings', name: '萬劍青翎翼', season: 'S1', icon: '⚔️', color: '#34d399', source: 'S1 賽季寶箱', desc: '【部位：羽翼】八柄懸浮飛劍扇形展開如羽翼，劍身泛青金流光。' },
     { id: 'wing_peacock',   slot: 'wings', name: '孔雀開屏翼', season: 'S1', icon: '🦚', color: '#06b6d4', source: 'S1 賽季寶箱', desc: '【部位：羽翼】華麗寬展的翠藍孔雀尾羽扇，綴滿金碧孔雀翎眼。' },
     { id: 'wing_galaxy',    slot: 'wings', name: '星穹銀河翼', season: 'S1', icon: '🌌', color: '#a855f7', source: 'S1 賽季寶箱', desc: '【部位：羽翼】深紫星雲化作的虛空雙翼，翼間閃爍點點星辰與銀月。' },
   ];
@@ -8974,6 +9017,7 @@
       butianPills: 0,         // 💊 補天丹庫存
       butianEaten: 0,         // 💊 已服用補天丹（結丹10/元嬰20/化神30）
       xutianDaily: { date: getTodayDateKey(), used: 0 },
+      xutianPendingLoot: null, // v1.0.48: 斷線／重整保底暫存 { floor, shards, tickets, essence, pills }
       bestXutianFloor: 0,     // 🏯 虛天殿最高通關層數（0..9）
       cores: {},              // { [coreId]: [t1Qty, t2Qty, t3Qty] }
       coreCodex: {},          // 永久解鎖魔核種類圖鑑 { [coreId]: true }
@@ -9121,6 +9165,14 @@
     };
     const rawXtD = (p.xutianDaily && typeof p.xutianDaily === 'object' && p.xutianDaily.date === todayKey) ? p.xutianDaily : null;
     const normXutianDaily = { date: todayKey, used: rawXtD ? Math.max(0, Math.min(XUTIAN_MAX_DAILY, Math.round(Number(rawXtD.used) || 0))) : 0 };
+    const rawXtP = (p.xutianPendingLoot && typeof p.xutianPendingLoot === 'object') ? p.xutianPendingLoot : null;
+    const normXutianPending = rawXtP ? {
+      floor: Math.max(1, Math.min(9, Math.round(Number(rawXtP.floor) || 1))),
+      shards: Math.max(0, Math.round(Number(rawXtP.shards) || 0)),
+      tickets: Math.max(0, Math.round(Number(rawXtP.tickets) || 0)),
+      essence: Math.max(0, Math.round(Number(rawXtP.essence) || 0)),
+      pills: Math.max(0, Math.round(Number(rawXtP.pills) || 0)),
+    } : null;
     const weekKey = getCurrentWeekKey();
     const rawEw = (p.endlessWeekly && typeof p.endlessWeekly === 'object' && p.endlessWeekly.weekKey === weekKey) ? p.endlessWeekly : null;
     const normEndlessWeekly = { weekKey, clearedFloor: rawEw ? Math.max(0, Math.min(ENDLESS_MAX_FLOOR, Math.round(Number(rawEw.clearedFloor) || 0))) : 0 };
@@ -9150,6 +9202,7 @@
       butianPills: Math.max(0, Math.round(Number(p.butianPills) || 0)),
       butianEaten: Math.max(0, Math.min(BUTIAN_PILL_MAX, getButianCap(ch), Math.round(Number(p.butianEaten) || 0))),
       xutianDaily: normXutianDaily,
+      xutianPendingLoot: normXutianPending,
       cores: normCores,
       coreCodex: normCoreCodex,
       petTickets: Math.max(0, Math.round(Number(p.petTickets) || 0)),
@@ -10549,19 +10602,19 @@
   // 8. WEB AUDIO XIANXIA PENTATONIC SYNTHESIZER
   // =========================================================================
   class SoundEngine {
-    constructor() { this.ctx = null; this.muted = false; this.last = {}; }
+    constructor() { this.ctx = null; this.muted = false; this.bgMuted = false; this.last = {}; }
     init() {
       if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); return; }
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) this.ctx = new AC();
     }
     ok(k, gap = 0.05) {
-      if (this.muted || !this.ctx || this.ctx.state !== 'running') return false;
+      if (this.muted || this.bgMuted || !this.ctx || this.ctx.state !== 'running') return false;
       const n = this.ctx.currentTime; if ((this.last[k] || 0) + gap > n) return false;
       this.last[k] = n; return true;
     }
     tone(f, d, type = 'triangle', vol = 0.07, slide = null, delay = 0) {
-      if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
+      if (this.muted || this.bgMuted || !this.ctx || this.ctx.state !== 'running') return;
       const n = this.ctx.currentTime + delay, o = this.ctx.createOscillator(), g = this.ctx.createGain();
       o.type = type; o.frequency.setValueAtTime(f, n);
       if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, slide), n + d);
@@ -12300,36 +12353,77 @@
     }
     ctx.restore();
   }
-  function drawCosmeticWings(ctx, id, time, isHit, tier = null, isStill = false) {
+  // v1.0.48: Per-wing scale & shoulder-blade Y offset calibrated for the 60px-tall 3/4 chibi paper-doll hero
+  const _PD_WING_CFG = {
+    wing_fly:       { tw: 48, dy: -3.5, near: 1.04, far: 0.88 },
+    wing_bow:       { tw: 43, dy:  2.0, near: 1.02, far: 0.90 },
+    wing_demon:     { tw: 58, dy: -2.8, near: 1.05, far: 0.88 },
+    wing_pterosaur: { tw: 60, dy: -2.8, near: 1.05, far: 0.88 },
+    wing_xmas:      { tw: 60, dy: -2.0, near: 1.04, far: 0.89 },
+    wing_angel:     { tw: 64, dy: -2.2, near: 1.05, far: 0.88 },
+    wing_ice:       { tw: 62, dy: -2.2, near: 1.04, far: 0.88 },
+    wing_mecha:     { tw: 62, dy: -2.0, near: 1.04, far: 0.88 },
+    wing_sword:     { tw: 66, dy: -2.0, near: 1.04, far: 0.89 },
+    wing_dragonfly: { tw: 66, dy: -2.0, near: 1.05, far: 0.88 },
+    wing_bone:      { tw: 62, dy: -2.2, near: 1.04, far: 0.88 },
+    wing_peacock:   { tw: 64, dy: -1.5, near: 1.04, far: 0.89 },
+    wing_butterfly: { tw: 56, dy: -1.5, near: 1.04, far: 0.88 },
+    wing_galaxy:    { tw: 62, dy: -2.0, near: 1.05, far: 0.88 },
+    wing_phoenix:   { tw: 64, dy: -2.0, near: 1.05, far: 0.88 },
+  };
+  function drawCosmeticWings(ctx, id, time, isHit, tier = null, isStill = false, isPd = false) {
     if (!id) return;
     const INK = RO_INK;
-    if (!isHit && (tier === 'gold' || tier === 'silver')) drawWingTierFx(ctx, tier, time, 'back');
+    if (!isHit && (tier === 'gold' || tier === 'silver')) {
+      ctx.save();
+      if (isPd) ctx.scale(0.80, 0.78);
+      drawWingTierFx(ctx, tier, time, 'back');
+      ctx.restore();
+    }
     const hitF = (c) => isHit ? '#ffffff' : c;
-    const flap = id === 'wing_fly'       ? Math.sin(time * 28.0) * 0.28
-               : id === 'wing_dragonfly' ? Math.sin(time * 18.0) * 0.13
-               : id === 'wing_butterfly' ? Math.sin(time * 3.8)  * 0.24
-               : id === 'wing_bow'       ? Math.sin(time * 2.8)  * 0.07
-               : id === 'wing_mecha'     ? Math.sin(time * 2.4)  * 0.06
-               : id === 'wing_peacock'   ? Math.sin(time * 2.2)  * 0.06
-               : Math.sin(time * 4.2) * 0.15;
+    const flap = id === 'wing_fly'       ? Math.sin(time * 28.0) * 0.24
+               : id === 'wing_dragonfly' ? Math.sin(time * 18.0) * 0.12
+               : id === 'wing_butterfly' ? Math.sin(time * 3.8)  * 0.20
+               : id === 'wing_bow'       ? Math.sin(time * 2.8)  * 0.05
+               : id === 'wing_mecha'     ? Math.sin(time * 2.4)  * 0.05
+               : id === 'wing_peacock'   ? Math.sin(time * 2.2)  * 0.05
+               : Math.sin(time * 4.2) * 0.13;
 
     const _wsp = getInkSprite(id);
     if (_wsp) {
       const src = isHit ? getInkFxSource(id, 'hit') : _wsp.im;
-      const tw = id === 'wing_bow' ? 62 : id === 'wing_fly' ? 58 : id === 'wing_dragonfly' ? 76 : 74;
+      const cfg = isPd ? (_PD_WING_CFG[id] || { tw: 60, dy: -1, near: 1.04, far: 0.88 }) : null;
+      const tw = cfg ? cfg.tw : (id === 'wing_bow' ? 56 : id === 'wing_fly' ? 54 : id === 'wing_dragonfly' ? 70 : 68);
       const th = tw * (_wsp.h / _wsp.w);
       const hw = _wsp.w * 0.5, dhw = tw * 0.5;
-      const flapAng = isStill ? 0 : (id === 'wing_bow' ? flap * 0.28 : flap * 0.58);
-      // Left half & right half flap independently around center spine for lively motion!
-      ctx.save(); ctx.translate(0, -5.5);
-      ctx.save(); ctx.rotate(-flapAng);
-      ctx.drawImage(src, 0, 0, hw, _wsp.h, -dhw, -th * 0.52, dhw + 0.5, th);
+      const flapAng = isStill ? 0 : (id === 'wing_bow' ? flap * 0.25 : flap * 0.55);
+      // In drawCultivator, +x is the hero's facing direction (3/4 view): left (-x) is near/back wing, right (+x) is far wing!
+      ctx.save();
+      ctx.translate(0, cfg ? cfg.dy : -5.5);
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      const nearSc = cfg ? cfg.near : 1.0;
+      const farSc = cfg ? cfg.far : 1.0;
+      // Far (right, +x) wing — drawn first, slightly foreshortened
+      ctx.save();
+      ctx.translate(isPd ? 0.6 : 0, 0);
+      ctx.rotate(flapAng);
+      ctx.scale(farSc, isPd ? 0.96 : 1.0);
+      ctx.drawImage(src, hw, 0, hw, _wsp.h, -0.5, -th * 0.54, dhw + 0.5, th);
       ctx.restore();
-      ctx.save(); ctx.rotate(flapAng);
-      ctx.drawImage(src, hw, 0, hw, _wsp.h, -0.5, -th * 0.52, dhw + 0.5, th);
+      // Near (left, -x) wing — drawn second, slightly wider
+      ctx.save();
+      ctx.translate(isPd ? -0.6 : 0, 0);
+      ctx.rotate(-flapAng);
+      ctx.scale(nearSc, 1.0);
+      ctx.drawImage(src, 0, 0, hw, _wsp.h, -dhw, -th * 0.54, dhw + 0.5, th);
       ctx.restore();
       ctx.restore();
-      if (!isHit && (tier === 'gold' || tier === 'silver')) drawWingTierFx(ctx, tier, time, 'front');
+      if (!isHit && (tier === 'gold' || tier === 'silver')) {
+        ctx.save();
+        if (isPd) ctx.scale(0.80, 0.78);
+        drawWingTierFx(ctx, tier, time, 'front');
+        ctx.restore();
+      }
       return;
     }
 
@@ -13016,105 +13110,108 @@
       ctx.beginPath(); ctx.arc(0, 0, rad * 0.76, Math.PI * 0.42, Math.PI * 1.72); ctx.stroke();
       ctx.restore();
       if (!mountObj) {
-        ctx.save(); ctx.translate(0, 14.8 + levY * 0.92);
-        const leafG = ctx.createLinearGradient(-16, 0, 16, 0);
-        leafG.addColorStop(0, '#1e463c'); leafG.addColorStop(0.55, '#4e8a74'); leafG.addColorStop(1, '#d8c694');
-        ctx.fillStyle = leafG; ctx.strokeStyle = 'rgba(18,28,26,0.86)'; ctx.lineWidth = 1.1;
-        ctx.beginPath();
-        ctx.moveTo(-17 * dir, 0.5); ctx.quadraticCurveTo(0, -4.4, 18 * dir, -0.4);
-        ctx.quadraticCurveTo(0, 4.6, -17 * dir, 0.5); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = 'rgba(236,228,200,0.45)'; ctx.lineWidth = 0.65;
-        ctx.beginPath(); ctx.moveTo(-12 * dir, 0.2); ctx.lineTo(13 * dir, -0.1); ctx.stroke();
+        const _lfSp = getInkSprite('fx_leaf_zhuji');
+        ctx.save(); ctx.translate(0, 15.2 + levY * 0.92);
+        if (_lfSp) {
+          ctx.scale(-dir, 1); // native leaf tip points left -> flip to point toward hero facing dir
+          const lw = 38, lh = lw * (_lfSp.h / _lfSp.w);
+          ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(_lfSp.im, -lw * 0.5, -lh * 0.56, lw, lh);
+        } else {
+          const leafG = ctx.createLinearGradient(-16, 0, 16, 0);
+          leafG.addColorStop(0, '#1e463c'); leafG.addColorStop(0.55, '#4e8a74'); leafG.addColorStop(1, '#d8c694');
+          ctx.fillStyle = leafG; ctx.strokeStyle = 'rgba(59,46,38,0.86)'; ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(-17 * dir, 0.5); ctx.quadraticCurveTo(0, -4.4, 18 * dir, -0.4);
+          ctx.quadraticCurveTo(0, 4.6, -17 * dir, 0.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
         ctx.restore();
       }
     } else if (tier === 3) {
-      // 【結丹期】：古金墨韻重方金丹陣
+      // 【結丹期】：v1.0.48 暖金蓮瓣重方陣（配合 Q 版工筆暖棕墨線）
       ctx.save(); ctx.translate(0, 16.5); ctx.scale(1, 0.44);
-      const rad = 28.5, pulse = 1 + Math.sin(_rt * 2.6) * 0.035;
-      const g = ctx.createRadialGradient(0, 0, 3, 0, 0, rad * 1.48 * pulse);
-      g.addColorStop(0, 'rgba(202,160,82,0.34)'); g.addColorStop(0.56, 'rgba(164,104,52,0.16)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rad * 1.48 * pulse, 0, Math.PI * 2); ctx.fill();
-      ctx.save(); ctx.rotate(_rt * 0.72);
-      ctx.strokeStyle = 'rgba(16,22,22,0.42)'; ctx.lineWidth = 3.4;
+      const rad = 28.0, pulse = 1 + Math.sin(_rt * 2.5) * 0.03;
+      const g = ctx.createRadialGradient(0, 0, 3, 0, 0, rad * 1.45 * pulse);
+      g.addColorStop(0, 'rgba(232,196,118,0.34)'); g.addColorStop(0.56, 'rgba(202,146,84,0.16)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rad * 1.45 * pulse, 0, Math.PI * 2); ctx.fill();
+      ctx.save(); ctx.rotate(_rt * 0.65);
+      ctx.strokeStyle = 'rgba(59,46,38,0.44)'; ctx.lineWidth = 3.2;
       ctx.beginPath(); ctx.arc(0, 0, rad * pulse + 0.5, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(206,166,88,0.78)'; ctx.lineWidth = 1.45;
+      ctx.strokeStyle = 'rgba(222,184,104,0.82)'; ctx.lineWidth = 1.45;
       ctx.beginPath(); ctx.arc(0, 0, rad * pulse, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(234,210,148,0.58)'; ctx.lineWidth = 0.95;
+      ctx.strokeStyle = 'rgba(248,228,176,0.62)'; ctx.lineWidth = 0.95;
       for (let k = 0; k < 2; k++) {
         ctx.beginPath();
         for (let i = 0; i < 4; i++) {
           const a = (i * Math.PI) / 2 + (k * Math.PI) / 4;
-          const px = Math.cos(a) * rad * 0.84, py = Math.sin(a) * rad * 0.84;
+          const px = Math.cos(a) * rad * 0.82, py = Math.sin(a) * rad * 0.82;
           i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
         }
         ctx.closePath(); ctx.stroke();
       }
       ctx.restore();
-      ctx.save(); ctx.rotate(-_rt * 1.05);
-      ctx.strokeStyle = 'rgba(186,108,58,0.58)'; ctx.lineWidth = 1.0;
-      ctx.beginPath(); ctx.arc(0, 0, rad * 0.60, 0, Math.PI * 2); ctx.stroke();
+      ctx.save(); ctx.rotate(-_rt * 0.95);
+      ctx.strokeStyle = 'rgba(218,162,92,0.58)'; ctx.lineWidth = 1.0;
+      ctx.beginPath(); ctx.arc(0, 0, rad * 0.56, 0, Math.PI * 2); ctx.stroke();
+      for (let k = 0; k < 8; k++) {
+        const a = (k / 8) * Math.PI * 2;
+        ctx.fillStyle = k % 2 === 0 ? 'rgba(248,226,162,0.78)' : 'rgba(226,158,104,0.72)';
+        ctx.beginPath(); ctx.arc(Math.cos(a) * rad * 0.82, Math.sin(a) * rad * 0.82, 1.45, 0, Math.PI * 2); ctx.fill();
+      }
       ctx.restore();
       ctx.restore();
     } else if (tier >= 4) {
-      // 【元嬰／化神期】：暮紫古金八卦水墨大陣（化神再疊青玉仙韻）
+      // 【元嬰／化神期】：v1.0.48 柔金青玉蓮華八卦陣＋手繪工筆祥雲仙輪
       const isT5 = tier >= 5;
+      const _hasW = !!(cos && cos.wings);
       ctx.save(); ctx.translate(0, 16.5); ctx.scale(1, 0.44);
-      const rad = isT5 ? 36.5 : 34.0, pulse = 1 + Math.sin(_rt * 2.4) * 0.032;
-      const g = ctx.createRadialGradient(0, 0, 4, 0, 0, rad * 1.52 * pulse);
-      g.addColorStop(0, isT5 ? 'rgba(218,186,112,0.34)' : 'rgba(208,172,96,0.30)');
-      g.addColorStop(0.46, isT5 ? 'rgba(98,162,146,0.22)' : 'rgba(134,104,158,0.22)');
+      const rad = isT5 ? 36.0 : 33.0, pulse = 1 + Math.sin(_rt * 2.2) * 0.028;
+      const g = ctx.createRadialGradient(0, 0, 4, 0, 0, rad * 1.48 * pulse);
+      g.addColorStop(0, isT5 ? 'rgba(234,204,132,0.34)' : 'rgba(232,202,134,0.30)');
+      g.addColorStop(0.48, isT5 ? 'rgba(126,194,172,0.22)' : 'rgba(196,174,142,0.18)');
       g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rad * 1.52 * pulse, 0, Math.PI * 2); ctx.fill();
-      ctx.save(); ctx.rotate(_rt * 0.62);
-      ctx.strokeStyle = 'rgba(14,20,22,0.44)'; ctx.lineWidth = 3.8;
-      ctx.beginPath(); ctx.arc(0, 0, rad * pulse + 0.6, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(212,174,98,0.78)'; ctx.lineWidth = 1.55;
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rad * 1.48 * pulse, 0, Math.PI * 2); ctx.fill();
+      ctx.save(); ctx.rotate(_rt * 0.55);
+      ctx.strokeStyle = 'rgba(59,46,38,0.44)'; ctx.lineWidth = 3.6;
+      ctx.beginPath(); ctx.arc(0, 0, rad * pulse + 0.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(224,188,110,0.84)'; ctx.lineWidth = 1.55;
       ctx.beginPath(); ctx.arc(0, 0, rad * pulse, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = isT5 ? 'rgba(120,186,166,0.58)' : 'rgba(162,132,186,0.56)'; ctx.lineWidth = 1.1;
-      ctx.beginPath(); ctx.arc(0, 0, rad * 0.82 * pulse, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = isT5 ? 'rgba(134,198,176,0.68)' : 'rgba(244,228,188,0.62)'; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.arc(0, 0, rad * 0.80 * pulse, 0, Math.PI * 2); ctx.stroke();
       for (let i = 0; i < 8; i++) {
         const a = (i / 8) * Math.PI * 2;
-        ctx.strokeStyle = i % 2 === 0 ? 'rgba(232,208,148,0.62)' : (isT5 ? 'rgba(138,200,182,0.56)' : 'rgba(182,156,204,0.52)');
-        ctx.lineWidth = 0.95;
-        ctx.beginPath(); ctx.moveTo(Math.cos(a) * rad * 0.56, Math.sin(a) * rad * 0.56); ctx.lineTo(Math.cos(a) * rad * 0.82, Math.sin(a) * rad * 0.82); ctx.stroke();
+        ctx.strokeStyle = i % 2 === 0 ? 'rgba(244,224,170,0.68)' : (isT5 ? 'rgba(146,208,188,0.64)' : 'rgba(224,192,126,0.58)');
+        ctx.lineWidth = 1.0;
+        ctx.beginPath(); ctx.moveTo(Math.cos(a) * rad * 0.56, Math.sin(a) * rad * 0.56); ctx.lineTo(Math.cos(a) * rad * 0.80, Math.sin(a) * rad * 0.80); ctx.stroke();
       }
       ctx.restore();
-      ctx.save(); ctx.rotate(-_rt * 0.92);
-      ctx.strokeStyle = 'rgba(228,202,138,0.56)'; ctx.lineWidth = 1.05;
+      ctx.save(); ctx.rotate(-_rt * 0.85);
+      ctx.strokeStyle = 'rgba(240,218,158,0.58)'; ctx.lineWidth = 1.0;
       ctx.beginPath(); ctx.arc(0, 0, rad * 0.54, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
       ctx.restore();
-      // Back Halo Wheel (drawn BEHIND the hero so it frames shoulders without crossing face!)
-      ctx.save(); ctx.translate(0, _haloY); ctx.rotate(_rt * (isT5 ? 0.42 : 0.50));
-      const hR = isT5 ? 24.5 : 19.0;
-      const hg = ctx.createRadialGradient(0, 0, hR * 0.4, 0, 0, hR + 7);
-      hg.addColorStop(0, 'rgba(226,196,126,0.08)');
-      hg.addColorStop(0.72, isT5 ? 'rgba(116,182,162,0.16)' : 'rgba(146,118,170,0.14)');
+
+      // Hand-painted Gongbi celestial halo wheel behind head/shoulders (softens gracefully when wings are equipped!)
+      const _hlKey = isT5 ? 'fx_halo_huashen' : 'fx_halo_yuanying';
+      const _hlSp = getInkSprite(_hlKey);
+      const _hy = _isInkHero ? (_usePd ? ((isT5 ? -24 : -23) + levY) : (-20 + levY)) : (-12 + levY);
+      const _hx = (_pdMCfg ? (_pdMCfg.dx * (dir < 0 ? -1 : 1)) : 0);
+      ctx.save(); ctx.translate(_hx, _hy);
+      const hDiam = isT5 ? (_hasW ? 52 : 58) : (_hasW ? 44 : 49);
+      const hg = ctx.createRadialGradient(0, 0, hDiam * 0.22, 0, 0, hDiam * 0.66);
+      hg.addColorStop(0, 'rgba(244,226,174,0.10)');
+      hg.addColorStop(0.68, isT5 ? 'rgba(126,194,172,0.18)' : 'rgba(224,188,112,0.16)');
       hg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, hR + 7, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = 'rgba(14,20,22,0.34)'; ctx.lineWidth = 2.8;
-      ctx.beginPath(); ctx.arc(0, 0, hR + 0.4, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(216,180,104,0.68)'; ctx.lineWidth = isT5 ? 1.25 : 1.05;
-      ctx.beginPath(); ctx.arc(0, 0, hR, 0, Math.PI * 2); ctx.stroke();
-      if (isT5) {
-        // Tier 5 【化神期】青玉古金八卦仙輪（4 段斷弧＋8 卦短線，取代刺眼九彩圓環）
-        ctx.strokeStyle = 'rgba(130,194,174,0.52)'; ctx.lineWidth = 0.9;
-        for (let k = 0; k < 4; k++) {
-          const a0 = k * Math.PI * 0.5;
-          ctx.beginPath(); ctx.arc(0, 0, hR - 3.6, a0 + 0.16, a0 + Math.PI * 0.5 - 0.16); ctx.stroke();
-        }
-        ctx.strokeStyle = 'rgba(236,214,158,0.56)'; ctx.lineWidth = 0.85;
-        for (let k = 0; k < 8; k++) {
-          const a = (k / 8) * Math.PI * 2;
-          ctx.save(); ctx.rotate(a);
-          ctx.beginPath(); ctx.moveTo(-2.6, -(hR - 1.8)); ctx.lineTo(2.6, -(hR - 1.8)); ctx.stroke();
-          ctx.restore();
-        }
-      }
-      for (let k = 0; k < 8; k++) {
-        const a = (k / 8) * Math.PI * 2;
-        ctx.fillStyle = k % 2 === 0 ? '#e2c272' : (isT5 ? '#88c4b0' : '#b898d0');
-        ctx.beginPath(); ctx.arc(Math.cos(a) * hR, Math.sin(a) * hR, isT5 ? 1.35 : 1.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, hDiam * 0.66, 0, Math.PI * 2); ctx.fill();
+      ctx.rotate(_rt * (isT5 ? 0.34 : 0.42));
+      ctx.globalAlpha = _hasW ? 0.72 : 0.94;
+      if (_hlSp) {
+        ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(_hlSp.im, -hDiam * 0.5, -hDiam * 0.5, hDiam, hDiam);
+      } else {
+        const hR = hDiam * 0.42;
+        ctx.strokeStyle = 'rgba(224,188,110,0.72)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(0, 0, hR, 0, Math.PI * 2); ctx.stroke();
       }
       ctx.restore();
     }
@@ -13139,9 +13236,9 @@
         ? opts.wingTier
         : (typeof getOwnedCosmeticTier === 'function' ? getOwnedCosmeticTier(cos.wings) : null);
       ctx.save();
-      if (_usePd) { ctx.translate(_pdMCfg ? _pdMCfg.dx : 0, -14); ctx.scale(1.22, 1.22); }
+      if (_usePd) { ctx.translate((_pdMCfg ? _pdMCfg.dx : 0) - 1.4, -7.5); }
       else if (_hSp) ctx.translate(0, -16);
-      drawCosmeticWings(ctx, cos.wings, isStill ? 0 : time, isHit, wTier, isStill);
+      drawCosmeticWings(ctx, cos.wings, isStill ? 0 : time, isHit, wTier, isStill, _usePd);
       ctx.restore();
     }
 
@@ -14193,15 +14290,23 @@
       const cg = ctx.createRadialGradient(0, _cY, 0.5, 0, _cY, (_isInkHero ? 5.2 : 6.8) * coreP);
       cg.addColorStop(0, `rgba(250,242,216,${_cA})`); cg.addColorStop(0.42, `rgba(218,178,94,${_cA * 0.82})`); cg.addColorStop(0.75, `rgba(182,110,48,${_cA * 0.42})`); cg.addColorStop(1, 'rgba(182,110,48,0)');
       ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, _cY, (_isInkHero ? 5.2 : 6.8) * coreP, 0, Math.PI * 2); ctx.fill();
+      const _coreSp = getInkSprite('fx_core_jiedan');
       for (let k = 0; k < 3; k++) {
-        const a = _rt * 2.5 + (k * Math.PI * 2) / 3;
-        if (Math.sin(a) < -0.25) continue;
-        const fx = Math.cos(a) * 21.5, fy = Math.sin(a) * 6.8;
-        ctx.fillStyle = 'rgba(20,18,18,0.40)';
-        ctx.beginPath(); ctx.arc(fx, fy + 0.5, 2.8, 0, Math.PI * 2); ctx.fill();
-        const fg2 = ctx.createRadialGradient(fx, fy, 0.5, fx, fy, 4.4);
-        fg2.addColorStop(0, '#fbf2d4'); fg2.addColorStop(0.42, '#cfa04c'); fg2.addColorStop(0.76, 'rgba(178,68,44,0.65)'); fg2.addColorStop(1, 'rgba(178,68,44,0)');
-        ctx.fillStyle = fg2; ctx.beginPath(); ctx.arc(fx, fy, 4.4, 0, Math.PI * 2); ctx.fill();
+        const a = _rt * 2.3 + (k * Math.PI * 2) / 3;
+        if (Math.sin(a) < -0.35) continue;
+        const depth = 0.84 + (Math.sin(a) + 1) * 0.12;
+        const fx = Math.cos(a) * 21.5, fy = -2 + Math.sin(a) * 6.8;
+        if (_coreSp) {
+          const chSz = 12.0 * depth, cwSz = chSz * (_coreSp.w / _coreSp.h);
+          ctx.save(); ctx.globalAlpha = 0.94;
+          ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(_coreSp.im, fx - cwSz * 0.5, fy - chSz * 0.55, cwSz, chSz);
+          ctx.restore();
+        } else {
+          const fg2 = ctx.createRadialGradient(fx, fy, 0.5, fx, fy, 4.4 * depth);
+          fg2.addColorStop(0, '#fbf2d4'); fg2.addColorStop(0.42, '#cfa04c'); fg2.addColorStop(1, 'rgba(178,68,44,0)');
+          ctx.fillStyle = fg2; ctx.beginPath(); ctx.arc(fx, fy, 4.4 * depth, 0, Math.PI * 2); ctx.fill();
+        }
       }
       ctx.restore();
     }
@@ -14246,44 +14351,47 @@
       const _isT5 = tier >= 5;
       const _yyKey = (_isT5 ? 'fx_huashen_' : 'fx_yuanying_') + ((ch && ch.gender === 'female') ? 'f' : 'm');
       const _yySp = getInkSprite(_yyKey);
-      const ny = (_isInkHero ? -34 : -31) + levY * 0.8 + Math.sin(_rt * 2.8) * 1.8;
-      const nx = -dir * (_isInkHero ? 23.0 : 19.5);
-      const ng = ctx.createRadialGradient(nx, ny, 2, nx, ny, _isT5 ? 19.5 : 17.5);
-      ng.addColorStop(0, 'rgba(246,238,214,0.48)');
-      ng.addColorStop(0.55, _isT5 ? 'rgba(132,194,172,0.26)' : (ch.nascentCheatReady ? 'rgba(164,132,188,0.28)' : 'rgba(206,168,88,0.24)'));
+      const ny = (_usePd ? (_isT5 ? -34 : -32) : (_isInkHero ? -34 : -31)) + levY * 0.8 + Math.sin(_rt * 2.6) * 1.7;
+      const nx = -dir * (_usePd ? (_isT5 ? 25.0 : 23.5) : (_isInkHero ? 23.0 : 19.5)) + (_pdMCfg ? (_pdMCfg.dx * (dir < 0 ? -1 : 1)) : 0);
+      const ng = ctx.createRadialGradient(nx, ny, 2, nx, ny, _isT5 ? 19.0 : 16.5);
+      ng.addColorStop(0, 'rgba(252,244,220,0.46)');
+      ng.addColorStop(0.55, _isT5 ? 'rgba(126,194,172,0.24)' : 'rgba(224,188,112,0.24)');
       ng.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = ng; ctx.beginPath(); ctx.arc(nx, ny, _isT5 ? 19.5 : 17.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = ng; ctx.beginPath(); ctx.arc(nx, ny, _isT5 ? 19.0 : 16.5, 0, Math.PI * 2); ctx.fill();
       if (_yySp) {
-        // Subtle antique-gold aura ring behind the hand-painted lotus avatar (no setLineDash)
-        ctx.save(); ctx.translate(nx, ny - 1.5); ctx.rotate(_rt * 0.9);
-        ctx.strokeStyle = 'rgba(216,180,104,0.52)'; ctx.lineWidth = 0.85;
-        ctx.beginPath(); ctx.arc(0, 0, _isT5 ? 12.2 : 10.6, 0, Math.PI * 2); ctx.stroke();
+        // Soft delicate antique-gold & jade ring behind the adorable chibi lotus avatar
+        ctx.save(); ctx.translate(nx, ny - 1.0); ctx.rotate(_rt * 0.75);
+        ctx.strokeStyle = _isT5 ? 'rgba(134,198,176,0.52)' : 'rgba(224,188,112,0.50)'; ctx.lineWidth = 0.85;
+        ctx.beginPath(); ctx.arc(0, 0, _isT5 ? 12.6 : 10.8, 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
-        const yh = _isT5 ? 29.5 : 27.0, yw = yh * (_yySp.w / _yySp.h);
+        const yh = _isT5 ? 30.5 : 27.5, yw = yh * (_yySp.w / _yySp.h);
         ctx.save();
-        ctx.globalAlpha = 0.94;
-        ctx.drawImage(_yySp.im, nx - yw * _yySp.x, ny - yh * _yySp.y, yw, yh);
+        ctx.globalAlpha = 0.96;
+        ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(_yySp.im, nx - yw * 0.5, ny - yh * 0.52, yw, yh);
         ctx.restore();
         if (ch.nascentCheatReady) {
-          ctx.save(); ctx.strokeStyle = 'rgba(226,198,128,0.62)'; ctx.lineWidth = 0.75;
+          // Two sleek orbiting golden-jade guardian pearls (replaces old jagged zigzag)
+          ctx.save();
           for (let k = 0; k < 2; k++) {
-            const la = _rt * 3.6 + k * Math.PI;
-            ctx.beginPath();
-            ctx.moveTo(nx + Math.cos(la) * 11, ny + Math.sin(la) * 11);
-            ctx.lineTo(nx + Math.cos(la + 0.45) * 14.5, ny + Math.sin(la + 0.45) * 14.5);
-            ctx.lineTo(nx + Math.cos(la + 0.9) * 11.5, ny + Math.sin(la + 0.9) * 11.5);
-            ctx.stroke();
+            const la = _rt * 2.4 + k * Math.PI;
+            const px = nx + Math.cos(la) * (_isT5 ? 14.5 : 12.8);
+            const py = ny + Math.sin(la) * (_isT5 ? 5.2 : 4.6);
+            drawStar4(ctx, px, py, _isT5 ? 2.8 : 2.4, k === 0 ? '#fde68a' : '#99f6e4', 0.90);
           }
           ctx.restore();
         }
-        if (_isT5) {
-          // Delicate gilded & jade horizontal crown ring with orbiting pearls above Huashen lotus avatar
-          ctx.save(); ctx.translate(nx, ny - 16.5);
-          ctx.strokeStyle = 'rgba(222,188,112,0.72)'; ctx.lineWidth = 0.85;
-          ctx.beginPath(); ctx.ellipse(0, 0, 6.0, 1.8, 0, 0, Math.PI * 2); ctx.stroke();
-          const ca = -_rt * 1.5;
-          ctx.fillStyle = '#8cc6b2'; ctx.beginPath(); ctx.arc(Math.cos(ca) * 6.0, Math.sin(ca) * 1.8, 0.95, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#e6c87a'; ctx.beginPath(); ctx.arc(Math.cos(ca + Math.PI) * 6.0, Math.sin(ca + Math.PI) * 1.8, 0.95, 0, Math.PI * 2); ctx.fill();
+        if (_isT5 && !isStill) {
+          // Delicate rising pastel-gold & jade spirit motes around Huashen avatar
+          ctx.save();
+          for (let k = 0; k < 3; k++) {
+            const ph = (_rt * 0.55 + k / 3) % 1;
+            const mx = nx + Math.sin(_rt * 2.0 + k * 2.1) * 11;
+            const my = ny + 10 - ph * 28;
+            ctx.fillStyle = k % 2 === 0 ? '#fef08a' : '#a7f3d0';
+            ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.72;
+            ctx.beginPath(); ctx.arc(mx, my, 1.15, 0, Math.PI * 2); ctx.fill();
+          }
           ctx.restore();
         }
       } else {
@@ -17470,6 +17578,8 @@
   let townPlayer = { x: -22, y: 16, dir: 1, walkPhase: 0 };
   const keys = {};
   let autoHunt = false, pointerDown = false, pointerPos = { x: viewW / 2, y: viewH / 2 }, touchOrigin = null, touchCur = null;
+  let bgWorker = null, bgWorkerUrl = null, bgFallbackTimer = null, bgLoopRunning = false, bgInTick = false;
+  let bgLastTickTs = 0, bgSimAccum = 0, bgLastSaveTs = 0, bgEndedWhileHidden = false, bgPausedReason = '';
 
   function getNearestTownNpc() {
     let best = null, bestD = 78;
@@ -17727,6 +17837,7 @@
     const mDashCdr  = xr ? xr.dashCdr : 0;
 
     let maxHp = (95 + lvHp + realm.hpBonus + pSum.hpFlat * 0.72 + (p.bonusHp || 0) + (p.runBonusHp || 0) + gSum.hpFlat + aBo * 10 + aB * 4) * uHp * (1 + gSum.hpPct + set2HpPct + tm.hpPct + rogueDivBonus + trPassiveHpPct + mHpPct + tBo * 0.02 + (p.sectId === 'blade' ? 0.22 : 0) + (p.sectId === 'ghost' ? -0.12 : 0) + (p.specId === 'bl_vamp' ? 0.20 : 0));
+    if (xr && xr.hpFinalPct > 0) maxHp *= (1 + xr.hpFinalPct);
     const newMax = Math.round(maxHp);
     const diff = Math.max(0, newMax - (p.maxHp || 95));
     p.maxHp = newMax;
@@ -17742,7 +17853,8 @@
     const tideSpd = (eb && eb.tideTimer > 0) ? 0.18 : 0;
     const mountSpdCap = 390 + (eqMount && eqMount.stats && eqMount.stats.speedPct ? Math.round(eqMount.stats.speedPct * 240) : 0);
     p.speed    = Math.min(mountSpdCap + Math.round(mSpdPct * 120), Math.round(166 * (1 + gSum.speedPct + pSum.speedPct + set2Spd + tm.speedPct + mSpdPct + tideSpd + (p.sectId === 'sword' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.15 : 0) + ((p.realmTier || 0) >= 1 ? 0.05 : 0)) + aA + tA * 5));
-    p.critRate = Math.min(0.95, 0.06 + gSum.critRate + pSum.critRate + tm.critRate + mCritRate + (p.bonusCrit || 0) + (p.runBonusCrit || 0) + (eb && eb.bountyCritTimer > 0 ? 0.10 : 0) + tS * 0.03 + tL * 0.03 + (p.specId === 'sw_thunder' ? 0.18 : 0) + (p.specId === 'ta_chain' ? 0.12 : 0) + (p.specId === 'ro_free' ? 0.06 : 0));
+    const _xtCritCap = Math.min(1.00, 0.95 + (xr ? (xr.critCapUp || 0) : 0));
+    p.critRate = Math.min(_xtCritCap, 0.06 + gSum.critRate + pSum.critRate + tm.critRate + mCritRate + (p.bonusCrit || 0) + (p.runBonusCrit || 0) + (eb && eb.bountyCritTimer > 0 ? 0.10 : 0) + tS * 0.03 + tL * 0.03 + (p.specId === 'sw_thunder' ? 0.18 : 0) + (p.specId === 'ta_chain' ? 0.12 : 0) + (p.specId === 'ro_free' ? 0.06 : 0));
     p.critMult = Math.min(4.20, 1.30 + gSum.critMult + pSum.critMult + set2CritM + tm.critMult + mCritMult + aL * 0.005 + tL * 0.02 + tB * 0.04 + (p.specId === 'bl_crit' ? 0.60 : 0) + (p.specId === 'ta_chain' ? 0.25 : 0));
 
     let cdr = uHaste + gSum.cdr + pSum.cdr + set2Cdr + tm.cdr + mCdr + Math.floor(aA / 2) * 0.01 + tB * 0.015 + tQ * 0.02 + tS * 0.02 + ((p.realmTier || 0) >= 1 ? 0.05 : 0) + (p.sectId === 'talisman' ? 0.12 : 0) + (p.specId === 'ro_free' ? 0.12 : 0);
@@ -17751,11 +17863,15 @@
     const evCdr = (eb && eb.springCdrTimer > 0 ? 0.25 : 0) + (eb && eb.tideTimer > 0 ? 0.25 : 0);
     p.cdr = Math.min((evCdr > 0 || mCdr > 0) ? 0.72 : 0.58, cdr + evCdr);
 
-    p.dodge = Math.min(0.50, 0.02 + gSum.dodge + pSum.dodge * 0.8 + set2Dodge + tm.dodge + mDodge + tA * 0.03 + (p.sectId === 'ghost' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.12 : 0));
-    p.armor = Math.round((1 + p.level * 0.25 + pSum.armor * 0.75 + gSum.armor + set2Armor + tm.armor + aBo) * (p.sectId === 'artifact' ? 1.25 : 1) * (1 + (tm.armorPct || 0) + (p.butianArmorPct || 0) + (p.rootArmorPct || 0) + mArmorPct));
+    const _xtDodgeCap = Math.min(0.65, 0.50 + (xr ? (xr.dodgeCapUp || 0) : 0));
+    p.dodge = Math.min(_xtDodgeCap, 0.02 + gSum.dodge + pSum.dodge * 0.8 + set2Dodge + tm.dodge + mDodge + tA * 0.03 + (p.sectId === 'ghost' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.12 : 0));
+    p.armor = Math.round((1 + p.level * 0.25 + pSum.armor * 0.75 + gSum.armor + set2Armor + tm.armor + aBo) * (p.sectId === 'artifact' ? 1.25 : 1) * (1 + (tm.armorPct || 0) + (p.butianArmorPct || 0) + (p.rootArmorPct || 0) + mArmorPct) * (1 + (xr ? (xr.armorFinalPct || 0) : 0)));
     p.regen = Math.max(1, Math.round(1 + p.level * 0.08 + pSum.regen * 0.60 + gSum.regen + tm.regen + p.maxHp * (gSum.regenPct + tm.regenPct + mRegenPct) + tBo));
     p.aoeMult = Math.min(2.60, 1 + gSum.aoePct + pSum.aoePct + set2Aoe + tm.aoePct + mAoePct + tQ * 0.04 + (p.sectId === 'blade' ? 0.22 : p.sectId === 'artifact' ? 0.20 : 0) + (p.specId === 'bl_crit' || p.specId === 'ta_array' ? 0.35 : (p.specId === 'gh_toxic' ? 0.22 : 0)));
-    p.dmgReduce = Math.min(0.55, pSum.dmgReduce * 0.75 + gSum.dmgReduce + tm.dmgReduce * 0.8 + mDmgRed + tBo * 0.01 + (p.specId === 'bl_vamp' ? 0.10 : 0));
+    const _xtDrCap = Math.min(0.72, 0.55 + (xr ? (xr.drCapUp || 0) : 0));
+    p.dmgReduce = Math.min(_xtDrCap, pSum.dmgReduce * 0.75 + gSum.dmgReduce + tm.dmgReduce * 0.8 + mDmgRed + tBo * 0.01 + (p.specId === 'bl_vamp' ? 0.10 : 0));
+    p.xtFinalDmgMult = 1 + (xr ? (xr.finalDmgPct || 0) : 0);
+    p.xtBossFinalMult = 1 + (xr ? (xr.bossFinalPct || 0) : 0);
     p.pickupRadius = Math.round(96 * (1 + pSum.pickup + (tm.pickupPct || 0)));
     const EXP_MULT_CAP = 5.0; // 修為經驗常駐倍率上限 500%（血霧事件 ×1.50 另計）
     p.expMult = Math.min(EXP_MULT_CAP, 1 + alchExp + gSum.expPct + pSum.expPct + tm.expPct) * (eb && eb.mistTimer > 0 ? 1.50 : 1.0);
@@ -17827,7 +17943,7 @@
       isXutian: !!isXutian, xutianFloor: 1, xutianClearedFloor: 0, xutianBossSpawned: false, xutianContract: null,
       xutianRelics: [], xutianRelicChoices: null, xutianSelectedRelic: null,
       xutianLoot: { shards: 0, tickets: 0, essence: 0, pills: 0 }, xutianCommittedLoot: null, xutianLastFloorGain: null,
-      xutianExtracted: false, xutianFinalCommitted: false,
+      xutianExtracted: false, xutianFinalCommitted: false, xutianBanner: null,
       dailyKillsCommitted: 0, dailyClearCounted: false, tokenAwardedThisRun: null,
       transmutedSkillId: null, transmutedInfo: null, transmutedSkillIds: [], transmutedInfos: {},
       time: 0, kills: 0, stonesEarned: 0, stonesCommitted: 0,
@@ -17849,7 +17965,7 @@
   }
 
   function spawnParticles(x, y, cnt, color, opts = {}) {
-    if (!state || !state.particles) return;
+    if (!state || !state.particles || bgInTick) return;
     const maxP = lowPowerMode ? 28 : 85;
     const spd = opts.spd || 95, sz = (opts.size || 3.2) * 0.76, life = (opts.life || 0.42) * 0.85, kind = opts.kind || 'spark';
     const capCnt = lowPowerMode ? Math.min(cnt, 2) : Math.min(cnt, state.particles.length > 60 ? 2 : cnt);
@@ -17942,6 +18058,15 @@
   function clampToEndlessArena(obj, margin = 20) {
     if (!state || !state.isEndless || !obj) return;
     const maxR = Math.max(40, ENDLESS_ARENA_R - margin);
+    const d = Math.hypot(obj.x, obj.y);
+    if (d > maxR) {
+      const k = maxR / d;
+      obj.x *= k; obj.y *= k;
+    }
+  }
+  function clampToXutianArena(obj, margin = 22) {
+    if (!state || !state.isXutian || !obj) return;
+    const maxR = Math.max(60, XUTIAN_ARENA_R - margin);
     const d = Math.hypot(obj.x, obj.y);
     if (d > maxR) {
       const k = maxR / d;
@@ -18106,6 +18231,7 @@
   const ZONE_TOAST_MS = 2000;
   let zoneToastTimer = null;
   function showZoneToast(title, sub, durationMs = ZONE_TOAST_MS, opts = null) {
+    if (bgInTick) return;
     const c = document.getElementById('zoneToastContainer');
     if (zoneToastTimer) { clearTimeout(zoneToastTimer); zoneToastTimer = null; }
     const dur = Math.max(1200, Number(durationMs) || ZONE_TOAST_MS);
@@ -18127,7 +18253,7 @@
     zoneToastTimer = setTimeout(() => { if (d.parentNode) d.remove(); zoneToastTimer = null; }, dur);
   }
   function addFloatText(x, y, text, color = '#fff', size = 14, isCrit = false, isDmg = false) {
-    if (!state) return;
+    if (!state || bgInTick) return;
     const maxF = lowPowerMode ? 22 : 52;
     if (lowPowerMode && isDmg && !isCrit && state.floatTexts.length >= 14) return;
     if (state.floatTexts.length >= maxF) state.floatTexts.shift();
@@ -18403,11 +18529,11 @@
     if (hasSet5(p, 'sword_c') && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) && sk && sk.req === 'sword') dynMult *= (1 + 0.25 * getSet5Amp(p, 'sword_c'));
     // 修羅上古＊綠套（乾坤玉帶）＋ 虛天殿補天丹 ＋ 天生靈根 獨立終傷乘區！
     const rm = p.rootMods || {};
-    dynMult *= (p.ancientSetFinalMult || 1.0) * (p.butianFinalMult || 1.0) * (p.rootFinalMult || 1.0);
+    dynMult *= (p.ancientSetFinalMult || 1.0) * (p.butianFinalMult || 1.0) * (p.rootFinalMult || 1.0) * (p.xtFinalDmgMult || 1.0);
     const skillRes = (!opts.isProc && sk && sk.type === 'active') ? getSkillResonance(sk, p) : null;
     if (skillRes && skillRes.dmgPct > 0) dynMult *= (1 + skillRes.dmgPct);
     if ((p.rootDashDmgTimer || 0) > 0 && (rm.dashDmgPct || 0) > 0) dynMult *= (1 + rm.dashDmgPct);
-    if (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) dynMult *= (p.ancientSetBossFinalMult || 1.0);
+    if (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) dynMult *= (p.ancientSetBossFinalMult || 1.0) * (p.xtBossFinalMult || 1.0);
     // 2 件修羅上古＊暗金玉帶獨立終傷特效（玄天乾坤百納帶／太初混沌縛龍帶）
     if (hasAnc(p, 'anc_qiankun_belt') && (p.legShieldHp || 0) > 0) dynMult *= 1.15;
     if (hasAnc(p, 'anc_hundun_belt') && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis)) dynMult *= 1.18;
@@ -20788,6 +20914,7 @@
       bossSkillTimer: isTr ? 1.7 : (stg.id >= 7 ? 1.9 : 2.15), dead: false,
     };
     if (isEnd) clampToEndlessArena(enemy, enemy.r + 12);
+    else if (isXt) clampToXutianArena(enemy, enemy.r + 28);
     state.enemies.push(enemy);
     return enemy;
   }
@@ -22437,9 +22564,9 @@
     // Danger evaluator at world coordinate (qx, qy) after dtAhead seconds
     const evalDanger = (qx, qy, dtAhead) => {
       let pen = 0;
-      if (state && state.isEndless) {
+      if (state && (state.isEndless || state.isXutian)) {
         const rd = Math.hypot(qx, qy);
-        const softR = ENDLESS_ARENA_R - 68;
+        const softR = (state.isXutian ? XUTIAN_ARENA_R : ENDLESS_ARENA_R) - 72;
         if (rd > softR) pen += (rd - softR) * 10;
       }
       for (let i = 0; i < threats.length; i++) {
@@ -23097,6 +23224,10 @@
       state.endlessBanner.timer = Math.max(0, state.endlessBanner.timer - dt);
       if (state.endlessBanner.timer <= 0) state.endlessBanner = null;
     }
+    if (state.isXutian && state.xutianBanner) {
+      state.xutianBanner.timer = Math.max(0, state.xutianBanner.timer - dt);
+      if (state.xutianBanner.timer <= 0) state.xutianBanner = null;
+    }
     if (state.stageCleared) {
       if (state.postBossTimer > 0) state.postBossTimer = Math.max(0, state.postBossTimer - dt);
       if (state.postBossTimer <= 0 && !isCombatPausedModal() && !state.endOpened) { state.endOpened = true; openEndModal(true); return; }
@@ -23111,7 +23242,11 @@
           showZoneToast(`🏯 虛天殿第 ${fl.floor} 層・鎮層古魔【${b.name}】降臨！`, `${fl.zone}${conLbl} · 斬殺後抉擇安全撤離或簽約再下一層！`);
         }
       } else if (!state.enemies.some(e => e.isBoss && !e.dead) && !isCombatPausedModal()) {
-        onXutianFloorBossCleared();
+        if (state.xutianClearedFloor >= state.xutianFloor && state.xutianFloor < XUTIAN_FLOORS.length && !state.stageCleared) {
+          openXutianChoiceModal(); // Self-heal if choice overlay was ever dismissed prematurely
+        } else {
+          onXutianFloorBossCleared();
+        }
       }
     } else if (state.isEndless) {
       if (state.endlessTransitionTimer > 0) {
@@ -24251,6 +24386,10 @@
       clampToEndlessArena(p, 20);
       for (const e of state.enemies) if (!e.dead) clampToEndlessArena(e, (e.r || 16) + 8);
       for (const pk of state.pickups) clampToEndlessArena(pk, 22);
+    } else if (state.isXutian) {
+      clampToXutianArena(p, 22);
+      for (const e of state.enemies) if (!e.dead) clampToXutianArena(e, (e.r || 20) + 12);
+      for (const pk of state.pickups) clampToXutianArena(pk, 24);
     }
     for (let i = state.floatTexts.length - 1; i >= 0; i--) {
       const f = state.floatTexts[i]; f.life -= dt;
@@ -24636,6 +24775,68 @@
         ctx.fillStyle = '#182426'; ctx.strokeStyle = _ar.rune; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(px, py, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = _ar.rim; ctx.beginPath(); ctx.arc(px, py, 3.6, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    } else if (state.isXutian) {
+      // Dedicated enclosed octagonal Xutian Hall altar (4 lore-accurate tiers, zero setLineDash!)
+      const _xtT = getXutianArenaTheme(state.xutianFloor || 1);
+      const _xfl = getInkFloorPattern(ctx, _xtT.floor);
+      if (_xfl && _xfl.pat) {
+        ctx.save(); ctx.scale(_xfl.sc, _xfl.sc); ctx.fillStyle = _xfl.pat;
+        const inv = 1 / _xfl.sc;
+        ctx.fillRect((camX - 64) * inv, (camY - 64) * inv, (visW + 128) * inv, (visH + 128) * inv);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = '#121e28'; ctx.fillRect(camX - 50, camY - 50, visW + 100, visH + 100);
+      }
+      ctx.fillStyle = _xtT.tint; ctx.fillRect(camX - 50, camY - 50, visW + 100, visH + 100);
+      ctx.save();
+      const R = XUTIAN_ARENA_R;
+      const traceOct = (rad) => {
+        for (let k = 0; k < 8; k++) {
+          const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
+          const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
+          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+      };
+      // Subtle ambient radial glow at altar center
+      const cg = ctx.createRadialGradient(0, 0, 20, 0, 0, R * 0.92);
+      cg.addColorStop(0, _xtT.glow); cg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, R * 0.92, 0, Math.PI * 2); ctx.fill();
+      // Carved stone inner lotus-octagon geometry
+      ctx.strokeStyle = 'rgba(226, 194, 114, 0.24)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 0, R * 0.34, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); traceOct(R * 0.62); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, R * 0.86, 0, Math.PI * 2); ctx.stroke();
+      for (let k = 0; k < 8; k++) {
+        const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * R * 0.34, Math.sin(a) * R * 0.34);
+        ctx.lineTo(Math.cos(a) * (R * 1.05), Math.sin(a) * (R * 1.05));
+        ctx.stroke();
+      }
+      // Dark void abyss mask outside octagon altar (evenodd)
+      const octR = R * 1.08;
+      ctx.fillStyle = 'rgba(5, 8, 14, 0.80)';
+      ctx.beginPath();
+      ctx.rect(camX - 140, camY - 140, visW + 280, visH + 280);
+      traceOct(octR);
+      ctx.fill('evenodd');
+      // Double-line gilded barrier frame + 8 corner spirit braziers
+      ctx.strokeStyle = 'rgba(8, 12, 18, 0.82)'; ctx.lineWidth = 10;
+      ctx.beginPath(); traceOct(octR); ctx.stroke();
+      ctx.strokeStyle = _xtT.rim; ctx.lineWidth = 3.4; ctx.globalAlpha = 0.86 + Math.sin(state.time * 2.4) * 0.12;
+      ctx.beginPath(); traceOct(octR); ctx.stroke();
+      ctx.strokeStyle = _xtT.rune; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.68;
+      ctx.beginPath(); traceOct(octR - 11); ctx.stroke();
+      ctx.globalAlpha = 1;
+      for (let k = 0; k < 8; k++) {
+        const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
+        const px = Math.cos(a) * octR, py = Math.sin(a) * octR;
+        ctx.fillStyle = '#18222c'; ctx.strokeStyle = _xtT.rune; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(px, py, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = _xtT.rim; ctx.beginPath(); ctx.arc(px, py, 4.4, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
     } else {
@@ -26141,12 +26342,13 @@
     }
 
     // Sleek Gongbi centered floor-transition banner for Demon Tower (Plan A)
-    if (state.isEndless && state.endlessBanner && state.endlessBanner.timer > 0) {
-      const bn = state.endlessBanner;
+    const _activeBanner = state.isEndless ? state.endlessBanner : (state.isXutian ? state.xutianBanner : null);
+    if (_activeBanner && _activeBanner.timer > 0) {
+      const bn = _activeBanner;
       const pFrac = bn.timer / Math.max(0.1, bn.maxTimer || 1);
       const alpha = Math.min(1, bn.timer / 0.28, (1 - pFrac) / 0.14 + 0.05);
       const bw = Math.min(viewW - 36, 400), bh = 58;
-      const bx = (viewW - bw) * 0.5, by = Math.round(viewH * 0.23);
+      const bx = (viewW - bw) * 0.5, by = Math.round(viewH * (state.isXutian ? (viewW < 480 ? 0.30 : 0.26) : 0.23));
       ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(0.95, alpha));
       ctx.fillStyle = 'rgba(12, 20, 22, 0.88)'; ctx.strokeStyle = bn.color || '#d8b86e'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 8); ctx.fill(); ctx.stroke();
@@ -26195,7 +26397,7 @@
   let xutianTab = 'dungeon';
 
   function closeAllModals(runPending = true) {
-    ['stageOverlay','bagOverlay','vaultOverlay','xutianOverlay','xutianChoiceOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','mountOverlay','codexOverlay','compareOverlay','dailyOverlay','leaderboardOverlay','wardrobeOverlay','charActionOverlay','seasonChestRevealOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    ['stageOverlay','bagOverlay','vaultOverlay','xutianOverlay','xutianChoiceOverlay','xtRetreatConfirmOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','mountOverlay','codexOverlay','compareOverlay','dailyOverlay','leaderboardOverlay','wardrobeOverlay','charActionOverlay','seasonChestRevealOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     pendingDowngradeUid = null;
     pendingDowngradeSlot = null;
     socketPickerCtx = null;
@@ -27067,9 +27269,9 @@
           <span class="font-mono font-bold text-[#5eead4]">今日剩餘 ${st.rem}/${st.max} 場（免費 1 ＋ 8萬／18萬💎 加開 2）</span>
         </div>
         <div class="text-[11px] text-[#cbd5e1] leading-relaxed">
-          • <b>跳過小怪直接單挑古魔</b>（全層難度 +20%），每擊破 1 層必抽 <b>3 選 1 虛天秘寶強化卡</b>（本場疊加生效）！<br>
-          • <b>全服專屬產出</b>：靈寵碎片、召靈券、虛天精魄、補天丹（<b>第 6 層必得召靈券×1、第 9 層必得召靈券×1＋虛天精魄×1</b>，不混入一般裝備／魔核）。<br>
-          • 每層可選<b>「✅ 攜寶安全撤離（100%）」</b>或簽約續戰下一層（敗陣保底 <b>50%</b>）；請至主城找「<b>🏛️ 凌玉靈・虛天寶庫</b>」兌換與服用！
+          • <b>封閉八角古殿 Boss Rush</b>（依各層基準平滑調校），每擊破 1 層立即<b>調息回氣 40%</b>並抽 <b>3 選 1 虛天秘寶</b>（獨立乘區／破上限，F3・F6 額外贈 1 次選技）！<br>
+          • <b>全服專屬產出</b>：靈寵碎片、召靈券、虛天精魄、補天丹（<b>第 6 層必得召靈券×1、第 9 層必得召靈券×1＋虛天精魄×1</b>，高風險契約追加額外精魄與補天丹機緣）。<br>
+          • 每層可選<b>「✅ 攜寶安全撤離（100%）」</b>或簽約續戰（敗陣／斷線保底 <b>50% 向上取整</b>）；請至主城找「<b>🏛️ 凌玉靈・虛天寶庫</b>」兌換與服用！
         </div>
         <div class="flex flex-col sm:flex-row gap-1.5">
           <button id="btnEnterXutian" class="xian-btn ${canEnter ? 'xian-btn-gold' : ''} flex-1 py-2 text-xs sm:text-sm font-black${canEnter ? '' : ' opacity-60'}" ${canEnter ? '' : 'disabled'}>${btnLabel}</button>
@@ -31917,8 +32119,12 @@
     document.getElementById('townBottomBar').classList.remove('hidden');
     ['btnToggleMute','btnTogglePerf','btnHudSave'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('hud-combat-hide-mob'); });
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause','hudLvPenalty'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    const _xtSalv = salvagePendingXutianLootOnTown();
     renderHudAvatar(); updateHud(1);
-    if (t1) showZoneToast(t1, t2 || '');
+    if (_xtSalv) {
+      const sv = _xtSalv.salv;
+      showZoneToast(`🏯 虛天殿斷線保底結算（上次已破 F${_xtSalv.floor}）`, `已自動搶救 50%（向上取整）：🐾碎片+${sv.shards} · 🎟️券+${sv.tickets} · ✨精魄+${sv.essence} · 💊補天丹+${sv.pills}`, 4200, { theme: 'success' });
+    } else if (t1) showZoneToast(t1, t2 || '');
     else if (saveEpochWipedNotice) {
       saveEpochWipedNotice = false;
       showZoneToast('🎉 歡迎來到《凡人修仙傳：倖存者》正式版 1.0！', '舊版紀錄已統一重置，祝道友重登天南仙榜！');
@@ -32016,8 +32222,22 @@
     return {
       shards: Math.max(1, Math.round(fl.shards * (c.shardMult || 1))),
       tickets: (fl.tixFix || 0) + rollXutianCount((fl.tixP || 0) * (c.rareMult || 1)),
-      essence: (fl.essFix || 0) + rollXutianCount((fl.essP || 0) * (c.rareMult || 1)),
-      pills: rollXutianCount(fl.pillP * (c.rareMult || 1)),
+      essence: (fl.essFix || 0) + rollXutianCount((fl.essP || 0) * (c.rareMult || 1) + (c.extraEssP || 0)),
+      pills: rollXutianCount(fl.pillP * (c.rareMult || 1) + (c.extraPillP || 0)),
+    };
+  }
+  function calcXutianSalvage(raw) {
+    const r = raw || {};
+    const s = Math.max(0, Math.round(Number(r.shards) || 0));
+    const t = Math.max(0, Math.round(Number(r.tickets) || 0));
+    const e = Math.max(0, Math.round(Number(r.essence) || 0));
+    const p = Math.max(0, Math.round(Number(r.pills) || 0));
+    // v1.0.48: Math.ceil so winning 1 ticket or 1 essence never rounds down to 0!
+    return {
+      shards: s > 0 ? Math.ceil(s * 0.5) : 0,
+      tickets: t > 0 ? Math.ceil(t * 0.5) : 0,
+      essence: e > 0 ? Math.ceil(e * 0.5) : 0,
+      pills: p > 0 ? Math.ceil(p * 0.5) : 0,
     };
   }
   function commitXutianLoot(isVictory) {
@@ -32027,21 +32247,43 @@
     const raw = state.xutianLoot || { shards: 0, tickets: 0, essence: 0, pills: 0 };
     const finalLoot = isVictory
       ? { shards: raw.shards, tickets: raw.tickets, essence: raw.essence, pills: raw.pills }
-      : {
-          shards: raw.shards > 0 ? Math.max(1, Math.floor(raw.shards * 0.5)) : 0,
-          tickets: Math.floor(raw.tickets * 0.5),
-          essence: Math.floor(raw.essence * 0.5),
-          pills: Math.floor(raw.pills * 0.5),
-        };
+      : calcXutianSalvage(raw);
     saveData.petShards = (saveData.petShards || 0) + finalLoot.shards;
     saveData.petTickets = (saveData.petTickets || 0) + finalLoot.tickets;
     saveData.xutianEssence = (saveData.xutianEssence || 0) + finalLoot.essence;
     saveData.butianPills = (saveData.butianPills || 0) + finalLoot.pills;
+    saveData.xutianPendingLoot = null;
     state.xutianCommittedLoot = finalLoot;
     syncPlayerToSave(true);
     return finalLoot;
   }
+  function salvagePendingXutianLootOnTown() {
+    if (!saveData || !saveData.xutianPendingLoot) return null;
+    const pend = saveData.xutianPendingLoot;
+    const totalRaw = (pend.shards || 0) + (pend.tickets || 0) + (pend.essence || 0) + (pend.pills || 0);
+    saveData.xutianPendingLoot = null;
+    if (totalRaw <= 0) { writeSave(true); return null; }
+    const salv = calcXutianSalvage(pend);
+    saveData.petShards = (saveData.petShards || 0) + salv.shards;
+    saveData.petTickets = (saveData.petTickets || 0) + salv.tickets;
+    saveData.xutianEssence = (saveData.xutianEssence || 0) + salv.essence;
+    saveData.butianPills = (saveData.butianPills || 0) + salv.pills;
+    writeSave(true);
+    return { floor: pend.floor || 1, salv };
+  }
+  function setXutianFloorBanner(fl, con = null, pickRel = null) {
+    if (!state || !state.isXutian || !fl) return;
+    const th = getXutianArenaTheme(fl.floor);
+    const conTxt = con ? ` · ${con.icon}${con.name}` : '';
+    const relTxt = pickRel ? ` · 獲得 ${pickRel.icon}${pickRel.name}` : '';
+    state.xutianBanner = {
+      title: `🏯 第 ${fl.floor} / ${XUTIAN_FLOORS.length} 層 · ${fl.zone}`,
+      sub: `👹 ${fl.bossName}${conTxt}${relTxt}`,
+      timer: 1.85, maxTimer: 1.85, color: th.rim,
+    };
+  }
   function enterXutianHall() {
+    commitPendingCombatStones();
     const rt = (saveData.char && saveData.char.realmTier) || 0;
     if (rt < XUTIAN_REQ_REALM_TIER) {
       sfx.hurt();
@@ -32061,23 +32303,36 @@
     }
     if (!st.isFree) saveData.stones -= st.nextCost;
     saveData.xutianDaily.used = st.used + 1;
+    saveData.xutianPendingLoot = null;
     writeSave(true);
 
-    closeAllModals(false); sfx.init(); scene = 'combat'; activeModal = null;
+    closeAllModals(false);
+    ['endOverlay','levelUpOverlay','breakthroughOverlay','eventChoiceOverlay','xutianChoiceOverlay','xtRetreatConfirmOverlay'].forEach(id => { const _el = document.getElementById(id); if (_el) _el.classList.add('hidden'); });
+    sfx.init(); scene = 'combat'; activeModal = null;
     state = createCombatState(XUTIAN_FLOORS[0].stageId, null, false, XUTIAN_FLOORS[0].diff, 1, true);
     const p = state.player;
-    // Grant realm-scaled baseline run skills + quick customization picks so players jump straight into F1-9 action!
+    // Equalized realm-scaled starting build (matches Demon Tower so every player enters with a full kit!)
     const sect = p.sectId ? SECTS[p.sectId] : null;
-    // 本命起手技固定維持 Lv.5，虛天殿起始獎勵配給可抽取的主力招牌神通與心法
-    if (sect) {
-      const mainAct = rt >= 5 ? (sect.skills.huashen || sect.skills.yuanying) : rt >= 4 ? sect.skills.yuanying : sect.skills.jiedan;
-      if (mainAct && !isInnateSkill(mainAct, p) && !p.skills[mainAct] && isSkillAllowed(mainAct, p)) p.skills[mainAct] = rt >= 5 ? 6 : rt >= 4 ? 5 : 4;
-      const fstPas = sect.passives && sect.passives[0];
-      if (fstPas && !p.skills[fstPas] && isSkillAllowed(fstPas, p)) p.skills[fstPas] = rt >= 5 ? 5 : rt >= 4 ? 4 : 3;
+    const tier = rt >= 5 ? 2 : rt >= 4 ? 1 : 0;
+    const actLvs = [[4], [5, 4], [6, 5, 5]][tier];
+    const pasLvs = [[3], [4, 3], [5, 4]][tier];
+    if (sect && sect.skills) {
+      const order = [sect.skills.huashen, sect.skills.yuanying, sect.skills.jiedan, sect.skills.zhuji].filter(Boolean);
+      let ai = 0;
+      for (const sid of order) {
+        if (ai >= actLvs.length) break;
+        if (!isInnateSkill(sid, p) && !p.skills[sid] && isSkillAllowed(sid, p)) p.skills[sid] = actLvs[ai++];
+      }
+      let pi = 0;
+      for (const pid of (sect.passives || [])) {
+        if (pi >= pasLvs.length) break;
+        if (!p.skills[pid] && isSkillAllowed(pid, p)) p.skills[pid] = pasLvs[pi++];
+      }
     }
-    p.runLevel = rt >= 5 ? 18 : rt >= 4 ? 14 : 10;
+    p.runLevel = [10, 16, 22][tier];
     p.runExpToNext = getRunExpToNext(p.runLevel);
-    state.pendingLevelUps = rt >= 5 ? 5 : rt >= 4 ? 4 : 3;
+    state.pendingLevelUps = [3, 4, 5][tier];
+    setXutianFloorBanner(XUTIAN_FLOORS[0], null);
 
     recalcStats(); state.player.hp = state.player.maxHp;
     ['townTopBanner','townSocialBar','townBottomBar','townNearbyHint'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
@@ -32085,7 +32340,7 @@
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
     const costNote = st.isFree ? '（今日免費場）' : `（消耗 ${st.nextCost.toLocaleString()} 💎）`;
-    showZoneToast(`🏯 虛天殿 Boss Rush・第 1/9 層【${XUTIAN_FLOORS[0].zone}】${costNote}`, '選完起始功法後鎮層古魔將立即降臨！斬殺後可選秘寶＋簽約或撤離！');
+    showZoneToast(`🏯 虛天殿 Boss Rush・第 1/9 層【${XUTIAN_FLOORS[0].zone}】${costNote}`, '選完起始功法後鎮層古魔將立即降臨！每過 1 層自動回氣 40%！');
     if (state.pendingLevelUps > 0) processPendingModals();
     return true;
   }
@@ -32093,7 +32348,6 @@
     if (!state || !state.isXutian) return;
     if (state.xutianClearedFloor >= state.xutianFloor) return;
     const flIdx = state.xutianFloor - 1;
-    const fl = XUTIAN_FLOORS[flIdx] || XUTIAN_FLOORS[0];
     const gain = rollXutianFloorRewards(flIdx, state.xutianContract);
     state.xutianLastFloorGain = gain;
     state.xutianLoot.shards += gain.shards;
@@ -32108,19 +32362,43 @@
       state.dailyClearCounted = true;
       recordDailyProgress('clears', 1, false);
     }
-    // Clear remaining mobs & hazards so player is safe during choice
+    // Clear remaining mobs, hazards & auto-collect any EXP orbs directly so none are lost!
     state.enemyProjs = [];
     state.zones = state.zones.filter(z => !HOSTILE_TELEGRAPH_KINDS.has(z.kind));
     for (const rem of state.enemies) { if (!rem.dead) { rem.dead = true; state.effects.push({ kind: 'pop', x: rem.x, y: rem.y, r: rem.r * 1.1, color: '#2dd4bf', life: 0.25, maxLife: 0.25 }); } }
-    healPlayer(Math.max(10, Math.round(state.player.maxHp * 0.30)), false);
+    const p = state.player;
+    let sumPermExp = 0;
+    for (const pk of state.pickups) {
+      if (pk.kind === 'exp') sumPermExp += (pk.val || 0);
+    }
+    state.pickups = [];
+    if (sumPermExp > 0) gainPermExp(sumPermExp);
+    // Bonus free skill pick at F3 & F6 for exciting mid-run build scaling
+    if (state.xutianFloor === 3 || state.xutianFloor === 6) {
+      state.pendingLevelUps = (state.pendingLevelUps || 0) + 1;
+    }
+    // Single explicit 40% MaxHP direct breath heal (unaffected by healShieldPen, matching Demon Tower!)
+    const healAmt = Math.max(12, Math.round(p.maxHp * 0.40));
+    p.hp = Math.min(p.maxHp, p.hp + healAmt);
+    addFloatText(p.x, p.y - 34, `+${healAmt.toLocaleString()} 調息回氣`, '#4ade80', 13, true);
+    state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 120, color: '#5eead4', life: 0.45, maxLife: 0.45 });
     sfx.breakthrough();
 
     if (state.xutianFloor >= XUTIAN_FLOORS.length) {
       commitXutianLoot(true);
       state.stageCleared = true;
       state.postBossTimer = 0.6;
+      state.xutianBanner = { title: '👑 虛天殿九層全破！', sub: '全部戰利品 100% 滿額入庫！', timer: 2.4, maxTimer: 2.4, color: '#fde047' };
       showZoneToast('👑 虛天殿九層全破！奪得虛天寶鼎秘藏！', '全部靈寵碎片、召靈券、虛天精魄與補天丹 100% 滿額入袋！');
     } else {
+      // Persist pending loot so a browser reload/crash auto-salvages 50% (Math.ceil) instead of losing 100%!
+      saveData.xutianPendingLoot = {
+        floor: state.xutianClearedFloor,
+        shards: state.xutianLoot.shards,
+        tickets: state.xutianLoot.tickets,
+        essence: state.xutianLoot.essence,
+        pills: state.xutianLoot.pills,
+      };
       syncPlayerToSave(true);
       openXutianChoiceModal();
     }
@@ -32133,8 +32411,9 @@
     const nextFl = XUTIAN_FLOORS[state.xutianFloor] || null;
     const gain = state.xutianLastFloorGain || { shards: 0, tickets: 0, essence: 0, pills: 0 };
     const tot = state.xutianLoot || { shards: 0, tickets: 0, essence: 0, pills: 0 };
+    const p = state.player;
     document.getElementById('xtChoiceTitle').textContent = `🏯 第 ${curFl.floor}/9 層突破！【${curFl.zone}】`;
-    document.getElementById('xtChoiceSub').textContent = '攜寶安全撤離領取 100%，或挑選秘寶並簽署契約直挑下一尊古魔（敗陣僅保底 50%）';
+    document.getElementById('xtChoiceSub').textContent = '已自動調息回血 40% · 可安全撤離 100%，或挑秘寶簽約直挑下一尊古魔（敗陣保底 50%，單件保底 1）';
     const badge = (ico, lbl, val, col, bd, bg) => `<span class="px-2 py-0.5 rounded border font-black text-xs whitespace-nowrap" style="border-color:${bd};background:${bg};color:${col}">${ico} ${lbl} +${val}</span>`;
     const gainHtml = [
       badge('🐾', '靈寵碎片', gain.shards, '#86efac', '#16a34a', '#0c2419'),
@@ -32149,27 +32428,30 @@
       badge('💊', '補天丹', tot.pills, '#fde047', '#eab308', '#2c210a'),
     ].join('');
     if (nextFl && (!Array.isArray(state.xutianRelicChoices) || state.xutianRelicChoices.length === 0)) {
-      state.xutianRelicChoices = rollXutianRelicChoices(3);
+      state.xutianRelicChoices = rollXutianRelicChoices(3, p);
       state.xutianSelectedRelic = state.xutianRelicChoices[0].id;
     }
     const selRelId = state.xutianSelectedRelic;
-    const ownedRelList = (state.xutianRelics || []).map(id => XUTIAN_RELIC_MAP[id]).filter(Boolean);
-    const ownedRelHtml = ownedRelList.length
-      ? `<div class="text-[10px] text-[#cbd5e1] flex flex-wrap gap-1"><span>已持秘寶：</span>${ownedRelList.map(r => `<span class="px-1 rounded bg-black/40 border font-bold" style="border-color:${r.color};color:${r.color}">${r.icon}${r.name}</span>`).join('')}</div>`
+    const ownedRelCounts = {};
+    for (const id of (state.xutianRelics || [])) ownedRelCounts[id] = (ownedRelCounts[id] || 0) + 1;
+    const ownedRelHtml = Object.keys(ownedRelCounts).length
+      ? `<div class="text-[10px] text-[#cbd5e1] flex flex-wrap gap-1"><span>已持秘寶：</span>${Object.entries(ownedRelCounts).map(([id, cnt]) => { const r = XUTIAN_RELIC_MAP[id]; return r ? `<span class="px-1 rounded bg-black/40 border font-bold" style="border-color:${r.color};color:${r.color}">${r.icon}${r.name}${cnt > 1 ? `×${cnt}` : ''}</span>` : ''; }).join('')}</div>`
       : '';
     const relicHtml = (nextFl && state.xutianRelicChoices) ? `
       <div class="space-y-1.5">
         <div class="flex items-center justify-between gap-1 text-xs">
-          <span class="font-black text-[#5eead4]">🔮 步驟一：挑選 1 件虛天秘寶（續戰生效・可疊加）</span>
+          <span class="font-black text-[#5eead4]">🔮 步驟一：挑選 1 件虛天秘寶（獨立乘區／破上限 · 鍵盤 1/2/3）</span>
           <span class="text-[10px] text-[#94a3b8]">已選 1 件</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
-          ${state.xutianRelicChoices.map(r => {
+          ${state.xutianRelicChoices.map((r, idx) => {
             const on = r.id === selRelId;
-            return `<button type="button" data-xtrel="${r.id}" class="rounded-xl p-2 border-2 text-center cursor-pointer transition space-y-0.5" style="border-color:${on ? '#fde047' : '#334155'};background:${on ? 'rgba(66,46,12,0.58)' : '#141c28'}">
-              <div class="text-lg leading-none">${r.icon}</div>
+            const capped = isXutianRelicSoftCapped(r, p);
+            return `<button type="button" data-xtrel="${r.id}" class="rounded-xl p-2 border-2 text-center cursor-pointer transition space-y-0.5${capped ? ' opacity-70' : ''}" style="border-color:${on ? '#fde047' : '#334155'};background:${on ? 'rgba(66,46,12,0.58)' : '#141c28'}">
+              <div class="text-lg leading-none">${r.icon} <span class="text-[9px] text-[#94a3b8] font-mono">[${idx + 1}]</span></div>
               <div class="font-black text-[11px] truncate" style="color:${r.color}">${r.name}${on ? ' ✓' : ''}</div>
               <div class="text-[9.5px] text-[#e2e8f0] leading-tight">${r.desc}</div>
+              ${capped ? '<div class="text-[8.5px] font-black text-[#fca5a5]">已近上限</div>' : ''}
             </button>`;
           }).join('')}
         </div>
@@ -32179,20 +32461,22 @@
       <button data-xtcon="${c.id}" class="w-full text-left rounded-xl p-2.5 border-2 bg-[#141c28] hover:bg-[#1e293b] cursor-pointer transition space-y-0.5" style="border-color:${c.border}">
         <div class="flex items-center justify-between gap-1.5 flex-wrap">
           <span class="font-black text-xs sm:text-sm" style="color:${c.color}">${c.icon} ${c.name}</span>
-          <span class="font-mono font-black text-[10.5px] px-1.5 py-0.5 rounded bg-black/40" style="color:${c.color}">碎片 ×${c.shardMult.toFixed(2)} · 稀有機緣 ×${c.rareMult.toFixed(2)}</span>
+          <span class="font-mono font-black text-[10px] sm:text-[10.5px] px-1.5 py-0.5 rounded bg-black/40" style="color:${c.color}">碎片 ×${c.shardMult.toFixed(2)} · 稀有機緣 ×${c.rareMult.toFixed(2)}${c.extraEssP > 0 ? ' ＋額外精魄/丹' : ''}</span>
         </div>
         <div class="text-[11px] text-[#cbd5e1]">${c.desc}</div>
       </button>`).join('') : '';
+    const bonusPickNote = (state.pendingLevelUps > 0) ? `<div class="text-[10.5px] text-[#fde047] font-bold">✨ 進下一層前將贈送 ${state.pendingLevelUps} 次額外功法強化！</div>` : '';
     const body = document.getElementById('xtChoiceBody');
     body.innerHTML = `
       <div class="bg-[#141c28] border border-[#2dd4bf]/70 rounded-xl p-2.5 space-y-1.5">
         <div class="text-[11px] font-black text-[#5eead4]">🎁 第 ${curFl.floor} 層斬獲：</div>
         <div class="flex flex-wrap gap-1.5">${gainHtml}</div>
+        ${bonusPickNote}
       </div>
       <div class="bg-[#0e1520] border border-[#eab308]/70 rounded-xl p-2.5 space-y-1.5">
         <div class="flex items-center justify-between gap-1 flex-wrap">
-          <span class="text-[11px] font-black text-[#fde047]">💼 本場累計戰利品（尚未入庫）：</span>
-          <span class="text-[10px] font-bold text-[#fda4af]">⚠️ 續層戰敗僅保底帶回 50%</span>
+          <span class="text-[11px] font-black text-[#fde047]">💼 本場累計戰利品（已暫存防斷線）：</span>
+          <span class="text-[10px] font-bold text-[#fda4af]">⚠️ 續層戰敗／斷線保底 50%（向上取整）</span>
         </div>
         <div class="flex flex-wrap gap-1.5">${totHtml}</div>
         <button id="btnXtExtract" class="xian-btn xian-btn-jade w-full py-2 text-xs sm:text-sm font-black mt-1">✅ 攜寶安全撤離（100% 滿額領取）</button>
@@ -32243,15 +32527,37 @@
     state.stage = STAGES[nextFl.stageId - 1] || STAGES[13];
     state.difficulty = nextFl.diff;
     state.waveTimer = 1.2;
-    state.enemies = []; state.enemyProjs = []; state.zones = [];
+    state.enemies = []; state.enemyProjs = []; state.zones = []; state.pickups = [];
+    // Re-center player gently near altar center for each new chamber
+    state.player.x = 0; state.player.y = 60;
     recalcStats();
-    healPlayer(Math.max(12, Math.round(state.player.maxHp * 0.35)), false);
+    setXutianFloorBanner(nextFl, con, pickRel);
     document.getElementById('xutianChoiceOverlay').classList.add('hidden');
     activeModal = null;
     sfx.gem();
     updateHud(1);
-    const relNote = pickRel ? ` · 獲得 ${pickRel.icon}${pickRel.name}` : '';
-    showZoneToast(`🏯 直挑第 ${nextNum}/9 層【${nextFl.zone}】· ${con.icon}${con.name}${relNote}`, `鎮層古魔【${nextFl.bossName}】即將降臨！`);
+    if (state.pendingLevelUps > 0) processPendingModals();
+  }
+  function openXutianRetreatConfirm() {
+    if (!state || !state.isXutian) return;
+    if (activeModal === 'bag' || activeModal === 'pause') closeAllModals(false);
+    activeModal = 'xt_retreat';
+    const raw = state.xutianLoot || { shards: 0, tickets: 0, essence: 0, pills: 0 };
+    const hasLoot = (raw.shards + raw.tickets + raw.essence + raw.pills) > 0;
+    const salv = calcXutianSalvage(raw);
+    const body = document.getElementById('xtRetreatBody');
+    if (body) {
+      body.innerHTML = hasLoot
+        ? `<div>目前尚未通關本層，提前撤離僅能保底帶回 <b class="text-[#fde047]">50%</b> 累計戰利品（向上取整，入場次數與靈石不退還）：</div>
+           <div class="bg-[#0e1520] border border-[#f59e0b]/60 rounded-lg p-2.5 text-xs space-y-1">
+             <div class="text-[#94a3b8]">目前累計：🐾${raw.shards} · 🎟️${raw.tickets} · ✨${raw.essence} · 💊${raw.pills}</div>
+             <div class="text-[#fde047] font-black">保底帶回：🐾${salv.shards} · 🎟️${salv.tickets} · ✨${salv.essence} · 💊${salv.pills}</div>
+           </div>
+           <div class="text-[11px] text-[#94a3b8]">💡 提示：擊敗本層古魔後可在抉擇畫面選擇「安全撤離」以 100% 滿額帶走！</div>`
+        : `<div>本場尚未擊敗任何古魔，提前撤離<b>不會退還</b>今日挑戰次數與加開靈石。</div><div class="text-[11px] text-[#94a3b8]">確定要現在返回坊市嗎？</div>`;
+    }
+    const ov = document.getElementById('xtRetreatConfirmOverlay');
+    if (ov) ov.classList.remove('hidden');
   }
 
   // ==================== XUTIAN TREASURY NPC MODAL & BUTIAN PILL (凌玉靈・虛天寶庫・補天丹) ====================
@@ -32356,8 +32662,15 @@
       return tr;
     }
     if (kind === 'pill') {
+      const eatenNow = Math.max(0, Math.round(Number(saveData.butianEaten) || 0));
+      const heldNow = Math.max(0, Math.round(Number(saveData.butianPills) || 0));
+      if (eatenNow + heldNow >= BUTIAN_PILL_MAX) {
+        sfx.hurt();
+        showZoneToast(`👑 補天丹已達持有＋服用上限 (${BUTIAN_PILL_MAX}/${BUTIAN_PILL_MAX})`, '已足夠吃滿圓滿上限，為避免浪費 25 精魄已阻擋兌換！');
+        return false;
+      }
       saveData.xutianEssence = have - cost;
-      saveData.butianPills = (saveData.butianPills || 0) + 1;
+      saveData.butianPills = heldNow + 1;
       writeSave(true); sfx.breakthrough();
       showZoneToast('💊 兌換【補天丹 ×1】成功！', `消耗 ${cost} ✨ 精魄 · 可立即點擊上方按鈕服用強化道基！`);
       renderXutianModal(); updateHud(1);
@@ -32446,7 +32759,11 @@
               <div class="font-black text-xs text-[#fde047]">💊 補天丹 ×1</div>
               <div class="text-[10.5px] text-[#cbd5e1]">虛天鼎凝練之先天靈丹，永久提升獨立最終傷害、氣血與防禦！</div>
             </div>
-            <button data-xtex="pill" class="xian-btn ${ess >= XUTIAN_EXCHANGE_COSTS.pill ? 'xian-btn-gold' : ''} w-full py-1.5 text-xs font-black${ess >= XUTIAN_EXCHANGE_COSTS.pill ? '' : ' opacity-60'}" ${ess >= XUTIAN_EXCHANGE_COSTS.pill ? '' : 'disabled'}>兌換 (${XUTIAN_EXCHANGE_COSTS.pill} ✨)</button>
+            ${(() => {
+              const _pillFull = (bt.eaten + pills) >= BUTIAN_PILL_MAX;
+              const _canBuyPill = !_pillFull && ess >= XUTIAN_EXCHANGE_COSTS.pill;
+              return `<button data-xtex="pill" class="xian-btn ${_canBuyPill ? 'xian-btn-gold' : ''} w-full py-1.5 text-xs font-black${_canBuyPill ? '' : ' opacity-60'}" ${_canBuyPill ? '' : 'disabled'}>${_pillFull ? '👑 已足額 (30/30)' : `兌換 (${XUTIAN_EXCHANGE_COSTS.pill} ✨)`}</button>`;
+            })()}
           </div>
           <div class="bg-[#141c28] border border-[#ec4899] rounded-xl p-2.5 flex flex-col justify-between gap-2">
             <div class="space-y-0.5">
@@ -32465,11 +32782,16 @@
     });
   }
 
-  function returnToTown() {
+  function returnToTown(force = false) {
     if (!state) return;
+    const isForce = (force === true);
     if (state.isXutian && !state.xutianFinalCommitted) {
+      if (!isForce && !state.stageCleared) {
+        openXutianRetreatConfirm();
+        return;
+      }
       const salv = commitXutianLoot(false) || { shards: 0, tickets: 0, essence: 0, pills: 0 };
-      enterTown('🏯 已捏碎傳送符撤離虛天殿！', `中途撤離保底帶回 50%：🐾碎片+${salv.shards} · 🎟️券+${salv.tickets} · ✨精魄+${salv.essence} · 💊補天丹+${salv.pills}`);
+      enterTown('🏯 已捏碎傳送符撤離虛天殿！', `中途撤離保底帶回 50%（向上取整）：🐾碎片+${salv.shards} · 🎟️券+${salv.tickets} · ✨精魄+${salv.essence} · 💊補天丹+${salv.pills}`);
       return;
     }
     syncPlayerToSave(true);
@@ -32595,6 +32917,8 @@
       <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">斬殺妖獸</div><div class="font-mono font-black text-xs sm:text-sm text-[#f87171]">${state.kills}</div></div>
       <div class="bg-[#141c28] rounded p-1.5 sm:p-2 border border-[#475569]"><div class="text-[10px] text-[#94a3b8]">獲得靈石</div><div class="font-mono font-black text-xs sm:text-sm text-[#5eead4]">+${state.stonesEarned.toLocaleString()}</div></div>`;
     const dl = document.getElementById('endDropsList');
+    const dtEl = document.getElementById('endDropsTitle');
+    if (dtEl) dtEl.textContent = isXt ? '🎁 本場虛天戰利品' : isEnd ? '🎁 本場週獎勵與拾獲' : '🎁 本場拾獲裝備（回坊市寶光閣鑑定！）';
     if (isXt) {
       const floot = state.xutianCommittedLoot || { shards: 0, tickets: 0, essence: 0, pills: 0 };
       const xtBadges = [
@@ -32642,9 +32966,21 @@
     const row = document.getElementById('endActionRow'); row.innerHTML = '';
     row.className = mob ? 'grid grid-cols-2 gap-1.5 pt-0.5' : 'flex flex-col sm:flex-row gap-2.5 pt-1';
     if (isXt) {
+      const xtStEnd = getXutianDailyStatus();
+      const brx = document.createElement('button');
+      const canRe = xtStEnd.rem > 0 && (xtStEnd.isFree || (saveData.stones || 0) >= xtStEnd.nextCost);
+      brx.className = `xian-btn ${canRe ? 'xian-btn-gold' : ''} ${mob ? 'col-span-full py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}${canRe ? '' : ' opacity-60'}`;
+      brx.disabled = !canRe;
+      brx.textContent = xtStEnd.rem <= 0
+        ? `今日次數已用罄 (0/${xtStEnd.max})`
+        : xtStEnd.isFree
+          ? `🏯 再戰（免費 · ${xtStEnd.rem}/${xtStEnd.max}）`
+          : `🏯 再戰（${formatCompactStones(xtStEnd.nextCost)}💎 · ${xtStEnd.rem}/${xtStEnd.max}）`;
+      brx.onclick = () => { if (canRe) enterXutianHall(); };
+      row.appendChild(brx);
       const bx = document.createElement('button');
-      bx.className = `xian-btn xian-btn-jade ${mob ? 'col-span-full py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`;
-      bx.textContent = '🏛️ 回城開虛天寶庫／補天丹';
+      bx.className = `xian-btn xian-btn-jade ${mob ? 'py-1.5 text-xs' : 'flex-1 py-2.5 text-sm'}`;
+      bx.textContent = '🏛️ 虛天寶庫';
       bx.onclick = () => { enterTown(); openXutianModal('treasury'); };
       row.appendChild(bx);
     } else if (isEnd) {
@@ -33145,7 +33481,8 @@
     if (activeModal === 'levelup' && ['1','2','3'].includes(k)) { const bs = document.querySelectorAll('#lvlUpChoices button'); if (bs[Number(k)-1]) bs[Number(k)-1].click(); return; }
     if (activeModal === 'event' && ['1','2','3'].includes(k)) { const bs = document.querySelectorAll('#evModalChoices button'); if (bs[Number(k)-1] && !bs[Number(k)-1].disabled) bs[Number(k)-1].click(); return; }
     if ((activeModal === 'levelup' || isLiveCombatBag()) && k === 'g') { toggleAutoHunt(); return; }
-    if (k === 'escape') { if (socketPickerCtx) { closeSocketPicker(); return; } if (compareBagUid) { closeCompareModal(); return; } if (pendingDowngradeUid) { closeEquipConfirmModal(); return; } if (activeModal === 'event') { const sk = document.getElementById('btnEvSkip'); if (sk) sk.click(); return; } if (activeModal && activeModal !== 'levelup' && activeModal !== 'breakthrough' && activeModal !== 'end') closeAllModals(); else if (scene === 'combat' && !activeModal) openPauseModal(); return; }
+    if (activeModal === 'xutian_choice' && ['1','2','3'].includes(k)) { const bs = document.querySelectorAll('#xtChoiceBody button[data-xtrel]'); if (bs[Number(k)-1]) bs[Number(k)-1].click(); return; }
+    if (k === 'escape') { if (socketPickerCtx) { closeSocketPicker(); return; } if (compareBagUid) { closeCompareModal(); return; } if (pendingDowngradeUid) { closeEquipConfirmModal(); return; } if (activeModal === 'event') { const sk = document.getElementById('btnEvSkip'); if (sk) sk.click(); return; } if (activeModal && activeModal !== 'levelup' && activeModal !== 'breakthrough' && activeModal !== 'end' && activeModal !== 'xutian_choice') closeAllModals(); else if (scene === 'combat' && !activeModal) openPauseModal(); return; }
     if (scene === 'town' && !activeModal && (k === 'e' || k === ' ' || k === 'enter')) { const n = getNearestTownNpc(); if (n) { e.preventDefault(); sfx.init(); n.action(); } }
     if (scene === 'combat' && !activeModal) {
       if (k === ' ' || k === 'shift') { e.preventDefault(); triggerDash(); }
@@ -33275,6 +33612,10 @@
   if (_btnBagLiveRef) _btnBagLiveRef.onclick = () => { sfx.gem(); renderBagModal(); };
   const _btnBagLiveMode = document.getElementById('bagLiveMode');
   if (_btnBagLiveMode) _btnBagLiveMode.onclick = () => { sfx.init(); toggleAutoHunt(); };
+  const _btnXtRetC = document.getElementById('btnXtRetreatCancel');
+  if (_btnXtRetC) _btnXtRetC.onclick = () => { sfx.gem(); closeAllModals(false); };
+  const _btnXtRetOk = document.getElementById('btnXtRetreatOk');
+  if (_btnXtRetOk) _btnXtRetOk.onclick = () => { sfx.init(); closeAllModals(false); returnToTown(true); };
   document.getElementById('btnPetPull1').onclick = () => drawPetGacha(1);
   document.getElementById('btnPetPull10').onclick = () => drawPetGacha(10);
   document.getElementById('btnPetShardTicket').onclick = () => exchangeShardsForTicket();
@@ -33493,6 +33834,7 @@
     }
   });
   window.addEventListener('beforeunload', () => {
+    if (typeof disposeBgWorker === 'function') disposeBgWorker();
     if (saveLockedByRemoteEpoch) return;
     if (state) syncPlayerToSave();
     else if (saveData && saveData.lastSavedAt) writeSave(true);
@@ -33548,7 +33890,7 @@
       state.player.autoThinkCd = 0; state.player.autoVec = null;
     }
     if (autoHunt) {
-      showZoneToast('🤖 自動巡獵開啟！', '已啟用正常走位閃避＋自動選取功法（傷害 100%，高難王仍建議手操）');
+      showZoneToast('🤖 自動巡獵開啟！', '已啟用正常走位閃避＋自動選取功法（切分頁時會持續背景戰鬥，高難王仍建議手操）');
       if (scene === 'combat' && state && activeModal === 'levelup') {
         autoPickRecommendedSkill(lastLevelUpChoices);
         lastLevelUpChoices = null;
@@ -33817,8 +34159,128 @@
   refreshTitleSummary();
 
   let showT = 0, lastTs = performance.now(), lastRenderTs = 0, lastMountPreviewTs = 0, modalBackdropRendered = false;
+  // v1.0.49: 方案 A — 背景分頁即時續跑（僅在開啟自動巡獵戰鬥時，由內嵌 Web Worker 以 ~30 Hz 驅動；不做凍結快轉補算）
+  const BG_TICK_MS = 33;
+  const BG_MAX_DT = 0.05;
+  const BG_JITTER_CAP = 0.10;
+  function canRunBgCombat() {
+    return !!(document.hidden && scene === 'combat' && state && autoHunt && !isCombatPausedModal() && !saveLockedByRemoteEpoch);
+  }
+  function stopBgCombatLoop() {
+    bgLoopRunning = false;
+    if (bgWorker) { try { bgWorker.postMessage('stop'); } catch (_) {} }
+    if (bgFallbackTimer !== null) { clearInterval(bgFallbackTimer); bgFallbackTimer = null; }
+  }
+  function disposeBgWorker() {
+    stopBgCombatLoop();
+    if (bgWorker) { try { bgWorker.terminate(); } catch (_) {} bgWorker = null; }
+    if (bgWorkerUrl) { try { URL.revokeObjectURL(bgWorkerUrl); } catch (_) {} bgWorkerUrl = null; }
+  }
+  function startBgFallbackTimer() {
+    if (bgFallbackTimer !== null) return;
+    bgFallbackTimer = setInterval(() => tickBackgroundCombat(), BG_TICK_MS);
+  }
+  function ensureBgWorker() {
+    if (bgWorker) return bgWorker;
+    if (typeof Worker !== 'function' || typeof Blob !== 'function' || typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') return null;
+    try {
+      const code = `let t=null;self.onmessage=e=>{if(e.data==='start'){if(t===null)t=setInterval(()=>self.postMessage(1),${BG_TICK_MS});}else if(e.data==='stop'){if(t!==null){clearInterval(t);t=null;}}};`;
+      bgWorkerUrl = URL.createObjectURL(new Blob([code], { type: 'application/javascript' }));
+      bgWorker = new Worker(bgWorkerUrl);
+      bgWorker.onmessage = () => tickBackgroundCombat();
+      bgWorker.onerror = () => { disposeBgWorker(); if (canRunBgCombat()) startBgFallbackTimer(); };
+      return bgWorker;
+    } catch (_) {
+      disposeBgWorker();
+      return null;
+    }
+  }
+  function startBgCombatLoop() {
+    if (bgLoopRunning || !canRunBgCombat()) return;
+    bgLoopRunning = true;
+    bgLastTickTs = performance.now();
+    bgLastSaveTs = bgLastTickTs;
+    bgSimAccum = 0;
+    bgEndedWhileHidden = false;
+    bgPausedReason = '';
+    const w = ensureBgWorker();
+    if (w) {
+      try { w.postMessage('start'); } catch (_) { disposeBgWorker(); startBgFallbackTimer(); }
+    } else {
+      startBgFallbackTimer();
+    }
+  }
+  function tickBackgroundCombat() {
+    if (!bgLoopRunning || bgInTick) return;
+    if (!canRunBgCombat()) { stopBgCombatLoop(); return; }
+    const now = performance.now();
+    const raw = (now - bgLastTickTs) / 1000;
+    bgLastTickTs = now;
+    if (!(raw >= 0.008)) return;
+    // 輕微排程抖動（<= 0.10s）拆成 <= 0.05s 維持 1.0x；若分頁遭瀏覽器／系統凍結（> 0.10s），僅推進單步 0.05s，不快轉補算
+    let rem = raw <= BG_JITTER_CAP ? raw : BG_MAX_DT;
+    const prevModal = activeModal;
+    bgInTick = true;
+    sfx.bgMuted = true;
+    try {
+      while (rem > 1e-6) {
+        if (!canRunBgCombat()) break;
+        const step = Math.min(BG_MAX_DT, rem);
+        rem -= step;
+        showT += step;
+        updateCombat(step);
+        bgSimAccum += step;
+      }
+    } finally {
+      sfx.bgMuted = false;
+      bgInTick = false;
+    }
+    if (!canRunBgCombat()) {
+      if (activeModal === 'end' && prevModal !== 'end') {
+        bgEndedWhileHidden = true;
+      } else if (activeModal && activeModal !== prevModal && activeModal !== 'bag') {
+        bgPausedReason = activeModal;
+        if (!saveLockedByRemoteEpoch && state) syncPlayerToSave(true);
+      }
+      stopBgCombatLoop();
+    } else if (!saveLockedByRemoteEpoch && state && (now - bgLastSaveTs) >= 15000) {
+      bgLastSaveTs = now;
+      syncPlayerToSave(false);
+    }
+  }
+  function fmtBgDuration(sec) {
+    const s = Math.max(0, Math.round(sec));
+    const m = Math.floor(s / 60), r = s % 60;
+    return m > 0 ? `${m} 分 ${r} 秒` : `${r} 秒`;
+  }
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) { lastTs = performance.now(); lastRenderTs = 0; }
+    if (document.hidden) {
+      if (canRunBgCombat()) startBgCombatLoop();
+    } else {
+      const ranSec = bgSimAccum;
+      const ended = bgEndedWhileHidden;
+      const paused = bgPausedReason;
+      stopBgCombatLoop();
+      bgSimAccum = 0;
+      bgEndedWhileHidden = false;
+      bgPausedReason = '';
+      lastTs = performance.now();
+      lastRenderTs = 0;
+      modalBackdropRendered = false;
+      if (scene === 'combat' && state) {
+        updateHud(0.05);
+        if (isLiveCombatBag()) syncBagLiveHud(true);
+        if (ranSec >= 3) {
+          if (!ended && (!activeModal || activeModal === 'bag')) {
+            showZoneToast(`🌙 背景巡獵已持續 ${fmtBgDuration(ranSec)}`, '已無縫切回即時畫面，進度持續保留');
+          } else if (paused === 'xutian_choice') {
+            showZoneToast(`🌙 背景巡獵 ${fmtBgDuration(ranSec)}（已暫停）`, '虛天殿已過層，請選擇秘寶或撤離');
+          } else if (paused === 'breakthrough') {
+            showZoneToast(`🌙 背景巡獵 ${fmtBgDuration(ranSec)}（已暫停）`, '修為已達破境條件，請確認突破');
+          }
+        }
+      }
+    }
   });
   const btnTogglePerfEl = document.getElementById('btnTogglePerf');
   if (btnTogglePerfEl) btnTogglePerfEl.onclick = () => { sfx.init(); setLowPowerMode(!lowPowerMode, true); };
@@ -33829,7 +34291,7 @@
 
   function frame(ts) {
     requestAnimationFrame(frame);
-    if (document.hidden) { lastTs = ts; return; }
+    if (document.hidden || bgInTick) { lastTs = ts; return; }
     // Thermal-Friendly Frame Limiter: 30 FPS in 省電模式 (default on mobile), 60 FPS cap in 流暢模式 (prevents 120Hz overheating!)
     const minFrameMs = lowPowerMode ? 32 : 15.5;
     if (lastRenderTs && (ts - lastRenderTs) < minFrameMs) return;
