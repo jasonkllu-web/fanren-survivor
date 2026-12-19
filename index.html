@@ -2295,6 +2295,151 @@
   [id$="Overlay"] .via-\[\#111b28\]\/90 { --tw-gradient-to: transparent !important; --tw-gradient-stops: var(--tw-gradient-from), rgba(24,37,37,0.72), var(--tw-gradient-to) !important; }
   [id$="Overlay"] .via-\[\#151e2c\] { --tw-gradient-to: transparent !important; --tw-gradient-stops: var(--tw-gradient-from), rgba(25,38,38,0.72), var(--tw-gradient-to) !important; }
 
+
+  /* v1.0.56 Plan A: Gongbi Proc Badges (#hudProcBadges) & Scroll Feed (#hudProcFeed) */
+  #hudSetStrip { display: none !important; }
+  #hudProcBadges {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    flex-wrap: nowrap; max-width: 94vw; pointer-events: none; margin-bottom: 3px;
+  }
+  #hudProcBadges:empty { display: none; }
+  .pb-tile {
+    position: relative; width: 42px; height: 42px; border-radius: 7px; flex-shrink: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: linear-gradient(165deg, rgba(42,29,22,0.92) 0%, rgba(22,15,12,0.94) 100%);
+    border: 1.5px solid #8a7042;
+    box-shadow: 0 2px 6px rgba(18,11,8,0.68), inset 0 0 0 1px rgba(59,42,34,0.85);
+    transition: opacity 0.16s ease, filter 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    user-select: none; overflow: visible;
+  }
+  .pb-tile.pb-ancient {
+    border-color: #c85a62;
+    background: linear-gradient(165deg, rgba(76,20,28,0.94) 0%, rgba(28,14,16,0.95) 100%);
+  }
+  .pb-tile.pb-set5 {
+    border-color: #52a87c;
+    background: linear-gradient(165deg, rgba(20,58,40,0.94) 0%, rgba(16,26,21,0.95) 100%);
+  }
+  .pb-tile.pb-set5.pb-ascended {
+    border-color: #e8c468;
+    box-shadow: 0 2px 7px rgba(18,11,8,0.72), inset 0 0 0 1px rgba(45,212,191,0.55);
+  }
+  .pb-tile.pb-realm {
+    border-color: #9e74bc;
+    background: linear-gradient(165deg, rgba(50,28,66,0.94) 0%, rgba(22,15,28,0.95) 100%);
+  }
+  .pb-tile.is-dim { opacity: 0.62; filter: saturate(0.65); }
+  .pb-tile.is-active {
+    border-color: #f0cf72;
+    box-shadow: 0 0 10px rgba(240,207,114,0.48), inset 0 0 0 1px rgba(251,243,222,0.55);
+  }
+  .pb-tile.is-flash {
+    animation: pbPop 0.38s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+    border-color: #fbf3de !important;
+    box-shadow: 0 0 14px rgba(242,208,112,0.85), inset 0 0 8px rgba(251,243,222,0.45) !important;
+  }
+  @keyframes pbPop {
+    0% { transform: scale(1); }
+    38% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+  }
+  .pb-ico { font-size: 17px; line-height: 1; margin-top: -1px; filter: drop-shadow(0 1px 1px rgba(20,12,8,0.9)); }
+  .pb-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9.5px; font-weight: 900; line-height: 1; margin-top: 2px;
+    color: #fbf3de; text-shadow: 0 1px 2px rgba(18,11,8,0.95);
+    letter-spacing: -0.02em; white-space: nowrap;
+  }
+  .pb-tile.is-active .pb-val { color: #fde68a; }
+  .pb-tile.is-dim .pb-val { color: #d6c8b4; }
+  .pb-tag {
+    position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+    font-size: 8px; font-weight: 900; line-height: 1.1; padding: 0 3px; border-radius: 3px;
+    background: #2b1d16; border: 1px solid #b5924c; color: #f6e7c6;
+    white-space: nowrap; pointer-events: none;
+  }
+  .pb-tile.pb-ancient .pb-tag { border-color: #d4626a; color: #ffd4d8; }
+  .pb-tile.pb-set5 .pb-tag { border-color: #58b484; color: #c4f2da; }
+  .pb-tile.pb-set5.pb-ascended .pb-tag { border-color: #e8c468; color: #fef0c4; }
+  .pb-tile.pb-realm .pb-tag { border-color: #a87cc6; color: #ead4f8; }
+  .pb-dot {
+    display: inline-block; width: 6px; height: 6px; border-radius: 9999px;
+    background: #7ad4a2; border: 1px solid #2b1d16; box-shadow: 0 0 4px rgba(122,212,162,0.75);
+  }
+  .pb-tile.pb-ancient .pb-dot { background: #f2cf72; box-shadow: 0 0 4px rgba(242,207,114,0.8); }
+
+  #hudProcFeed {
+    position: fixed; left: 0.5rem; top: var(--hud-left-bottom, 206px);
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+    pointer-events: none; z-index: 22; max-width: 260px;
+  }
+  #hudProcFeed:empty { display: none; }
+  .pf-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px 3px 7px; border-radius: 5px;
+    font-size: 11.5px; font-weight: 900; line-height: 1.2; white-space: nowrap;
+    max-width: 100%; overflow: hidden;
+    background: rgba(30,20,15,0.88);
+    border: 1.2px solid #8a7042;
+    box-shadow: 0 2px 7px rgba(16,10,8,0.62), inset 0 0 0 1px rgba(59,42,34,0.82);
+    color: #fbf3de; text-shadow: 0 1px 2px rgba(16,10,8,0.95);
+    animation: pfIn 0.18s cubic-bezier(0.2, 1.15, 0.35, 1);
+    transition: opacity 0.26s ease, transform 0.26s ease;
+  }
+  .pf-pill.pf-ancient {
+    border-color: #d4626a; border-left: 3px solid #e8c468;
+    background: linear-gradient(90deg, rgba(84,22,30,0.94) 0%, rgba(30,18,16,0.88) 100%);
+    color: #fde8cc;
+  }
+  .pf-pill.pf-set5 {
+    border-color: #58b484; border-left: 3px solid #e8c468;
+    background: linear-gradient(90deg, rgba(20,62,44,0.94) 0%, rgba(24,22,18,0.88) 100%);
+    color: #fef0c4;
+  }
+  .pf-pill.pf-realm {
+    border-color: #a87cc6; border-left: 3px solid #e0c278;
+    background: linear-gradient(90deg, rgba(52,28,70,0.92) 0%, rgba(28,20,20,0.86) 100%);
+    color: #f4e4fb;
+  }
+  .pf-pill.pf-misc {
+    border-color: rgba(182,150,98,0.65); border-left: 2.5px solid #b89862;
+    background: rgba(32,24,18,0.82); color: #e8dcc4; font-size: 10.5px; padding: 2px 7px 2px 6px;
+  }
+  .pf-pill.is-fading { opacity: 0; transform: translateX(-6px); }
+  .pf-ico { font-size: 12.5px; line-height: 1; flex-shrink: 0; }
+  .pf-title { overflow: hidden; text-overflow: ellipsis; }
+  .pf-sub { font-size: 10px; font-weight: 700; opacity: 0.88; color: #e8d8bc; overflow: hidden; text-overflow: ellipsis; }
+  .pf-pill.pf-ancient .pf-sub { color: #f8c2c8; }
+  .pf-pill.pf-set5 .pf-sub { color: #b4e8cc; }
+  .pf-cnt {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9.5px; font-weight: 900; padding: 0 4px; border-radius: 9999px;
+    background: rgba(232,196,104,0.22); border: 1px solid #e8c468; color: #fde68a;
+    flex-shrink: 0;
+  }
+  @keyframes pfIn {
+    from { opacity: 0; transform: translateX(-10px) scale(0.96); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+  }
+  @media (max-width: 639px) {
+    #hudProcBadges { gap: 4px; max-width: 96vw; }
+    .pb-tile { width: 35px; height: 35px; border-radius: 6px; }
+    .pb-ico { font-size: 14px; }
+    .pb-val { font-size: 8.5px; margin-top: 1px; }
+    .pb-tag { font-size: 7px; top: -5px; padding: 0 2px; }
+    #hudProcFeed {
+      position: fixed; left: 50%; top: auto; transform: translateX(-50%);
+      bottom: var(--hud-mob-feed-bottom, calc(96px + env(safe-area-inset-bottom, 0px)));
+      align-items: center; flex-direction: column-reverse; max-width: 90vw; gap: 3px;
+    }
+    .pf-pill { font-size: 10.5px; padding: 2px 8px 2px 6px; }
+    .pf-pill.pf-misc { font-size: 9.5px; padding: 1.5px 6px 1.5px 5px; }
+    .pf-pill.is-fading { opacity: 0; transform: translateY(4px); }
+    @keyframes pfIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  }
 </style>
 </head>
 <body>
@@ -2450,6 +2595,7 @@
     </div>
   </div>
 
+  <div id="hudProcFeed"></div>
   <div id="zoneToastContainer" class="fixed left-1/2 pointer-events-none" style="z-index:80"></div>
 
   <!-- Town Nearby NPC Prompt Pill (Compact) -->
@@ -2475,7 +2621,8 @@
 
   <!-- Combat Bottom Skill Hotbar (Single Compact Row on Mobile & Desktop — Zero Keyboard Clutter!) -->
   <div id="combatBottomBar" class="hidden fixed bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 pointer-events-auto max-w-[96vw]">
-    <div id="hudSetStrip" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+    <div id="hudProcBadges"></div>
+    <div id="hudSetStrip" class="hidden"></div>
     <div class="flex items-center gap-1.5 sm:gap-2">
       <div id="hudHotbar" class="flex flex-wrap items-center justify-center gap-1.5 bg-[#0e1520]/82 backdrop-blur-sm p-1.5 rounded-lg border border-[#8a703e] max-w-[80vw]"></div>
       <button id="btnDashAction" class="xian-btn xian-btn-gold h-[46px] px-2.5 text-xs flex flex-col items-center justify-center leading-tight shrink-0">
@@ -3536,9 +3683,9 @@
     { tier: 0, name: '凡人境', short: '凡人', minLv: 1,   color: '#64748b', hpBonus: 0,    atkBonus: 0,    perkName: '凡胎肉身', perkDesc: '關卡固定 3 主動＋2 被動上限（最高 Lv.7，滿等有機緣質變）；尚待引氣入體，於凡俗磨礪根基', desc: '凡俗武者，擁 29 招凡人基礎武學與心法，蓄勢待發' },
     { tier: 1, name: '煉氣期', short: '煉氣', minLv: 10,  color: '#0d9488', hpBonus: 70,   atkBonus: 0.22, perkName: '靈識初開・護體靈光', perkDesc: '法寶溫養上限增至 3 件；神通冷卻 -5%、移速 +5%；每 18 秒自動凝聚【護體靈光】抵擋 1 次小怪受擊（首領／小王減傷 25%）', desc: '引氣入體！解鎖 28 招煉氣期修仙法術與長春心法，法寶溫養增至 3 件' },
     { tier: 2, name: '築基期', short: '築基', minLv: 30,  color: '#2563eb', hpBonus: 180,  atkBonus: 0.52, perkName: '御風縮地・築基靈感', perkDesc: '法寶溫養上限增至 4 件；瞬移冷卻 -15% 且原地殘留靈爆緩速敵人；每次局內選功法重骰次數增至 2 次', desc: '大道築基！擇一踏入七大流派、解鎖築基神通與破境副本，法寶溫養增至 4 件！' },
-    { tier: 3, name: '結丹期', short: '結丹', minLv: 60,  color: '#d97706', hpBonus: 390,  atkBonus: 0.96, perkName: '金丹靈壓・丹紋破甲', perkDesc: '法寶溫養上限增至 5 件；每 9.5 秒自動綻放金丹靈壓震退周圍小怪，並施加 3 秒【丹紋破甲】（受傷害 +10%）', desc: '凝結金丹！解鎖結丹神通與宗門結丹絕學，法寶溫養增至 5 件！' },
+    { tier: 3, name: '結丹期', short: '結丹', minLv: 60,  color: '#d97706', hpBonus: 390,  atkBonus: 0.96, perkName: '金丹靈壓・丹紋破甲', perkDesc: '法寶溫養上限增至 5 件；每 9.5 秒自動綻放金丹靈壓震退周圍小怪，並施加 3 秒【破甲】（降防 35%、受傷害 +6%）', desc: '凝結金丹！解鎖結丹神通與宗門結丹絕學，法寶溫養增至 5 件！' },
     { tier: 4, name: '元嬰期', short: '元嬰', minLv: 100, color: '#9333ea', hpBonus: 720,  atkBonus: 1.66, perkName: '元嬰法相協戰・出竅保命', perkDesc: '等級上限突破至 Lv.150、法寶溫養上限增至 6 件；元嬰法相每 3.0 秒降下金色天雷協戰（化神期升格雙雷並吃最高系別傷）；每場限 1 次瀕死【元嬰出竅】回 40% 血並瞬移脫險', desc: '碎丹成嬰！等級上限提升至 Lv.150，解鎖元嬰大道與宗門終極神通，達 Lv.150 並集齊兩枚魔劫信物即可突破化神！' },
-    { tier: 5, name: '化神期', short: '化神', minLv: 150, color: '#e879f9', hpBonus: 1650, atkBonus: 2.90, perkName: '天地元氣領域・乾坤玉帶', perkDesc: '等級上限突破至 Lv.200、解鎖第 8 裝備位【🎗️ 乾坤玉帶】（修羅限定掉落・萬用魔核玄槽）、仙資單項上限 100、法寶溫養增至 7 件、每場可雙神通質變；每 10 秒展開 3.5 秒【天地元氣領域】（敵傷 -20%、受我方傷害 +25%、自身每秒回血 4%）', desc: '溝通天地元氣！等級上限達 Lv.200，解鎖第 8 裝備位【乾坤玉帶】、雙神通質變與七大宗門化神鎮界絕學！' },
+    { tier: 5, name: '化神期', short: '化神', minLv: 150, color: '#e879f9', hpBonus: 1650, atkBonus: 2.90, perkName: '天地元氣領域・乾坤玉帶', perkDesc: '等級上限突破至 Lv.200、解鎖第 8 裝備位【🎗️ 乾坤玉帶】（修羅限定掉落・萬用魔核玄槽）、仙資單項上限 100、法寶溫養增至 7 件、每場可雙神通質變；每 10 秒展開 3.5 秒【天地元氣領域】（全場敵傷 -20%、領域內受我方傷害 +25%、自身每秒回血 4%）', desc: '溝通天地元氣！等級上限達 Lv.200，解鎖第 8 裝備位【乾坤玉帶】、雙神通質變與七大宗門化神鎮界絕學！' },
   ];
   const REALM_THRESHOLDS = { 1: 10, 2: 30, 3: 60, 4: 100, 5: 150 };
 
@@ -5760,7 +5907,7 @@
 
   const LEGENDARY_POWERS = [
     // 5 Classic Powers (calibrated strictly below 3-piece Green Set!)
-    { id:'leg_thunder',     name:'天雷引',   desc:'暴擊時 20% 機率降落額外天雷轟擊周圍敵群' },
+    { id:'leg_thunder',     name:'天雷引',   desc:'暴擊時 20% 機率降落額外天雷轟擊周圍敵群（冷卻 0.25 秒）' },
     { id:'leg_leech',       name:'嗜血靈紋', desc:'斬殺妖獸時 22% 機率回復 2.5% 最大氣血' },
     { id:'leg_execute',     name:'破嬰殺機', desc:'對氣血低於 30% 的妖王造成額外 +24% 斬殺傷害' },
     { id:'leg_nova',        name:'玄光反震', desc:'受到傷害時釋放金色靈波擊退並重創周圍妖獸（冷卻 1.2 秒）' },
@@ -5802,7 +5949,7 @@
       powerName:'扶搖九萬里', desc:'移速 +24%、閃避 +12%、冷卻 -12%；縮地衝刺冷卻減半，衝刺或移動滿 3 秒留下【風雷殘影】引爆雷鳴並 +30% 全傷（3 秒）',
       stats:{ speedPct:0.24, dodge:0.12, cdr:0.12 } },
     { id:'anc_qiankun',     slot:'boots',  name:'乾坤縮地步雲履',     icon:'☁️', kind:'hybrid', bk:'hpFlat',   tag:'太古道履',
-      powerName:'步步生蓮', desc:'移速 +18%、氣血 +22%、減傷 +12%；移動時每秒疊加【靈步】（最高 10 層＝+35% 全傷、+10% 減傷），停步釋放震盪暈眩 1.2 秒（冷卻 3.5 秒）',
+      powerName:'步步生蓮', desc:'移速 +18%、氣血 +22%、減傷 +12%；移動時每秒疊加【靈步】（最高 10 層＝+35% 全傷、+10% 減傷），停步消耗 3 層釋放震盪暈眩 1.2 秒（冷卻 3.5 秒）',
       stats:{ speedPct:0.18, hpPct:0.22, dmgReduce:0.12 } },
     { id:'anc_hundun',      slot:'ring',   name:'混沌萬靈道戒',       icon:'🌀', kind:'magic',  bk:'magicPct', tag:'混沌奇寶',
       powerName:'萬靈歸源', desc:'全神通傷害 +28%、所有持續／狀態傷（【劇毒蝕骨】／灼燒／領域／冰爆）威力 +45% 且持續 +2 秒，帶負面狀態敵人承傷 +15%',
@@ -5939,7 +6086,7 @@
     ghost_c: {
       id:'ghost_c', sect:'ghost', name:'鬼影索命套裝', prefix:'鬼影', role:'高閃斬殺',
       set3Desc:'身法閃避 +16%、暴擊率 +14%、對妖王傷害 +30%',
-      set5Desc:'每次閃避（或每 3 秒）立即召出 4 隻必爆【九幽索命鬼王】撲殺首領／近敵，閃避後 4 秒全傷 +42% 並生成 22% 氣血冥盾',
+      set5Desc:'閃避（冷卻 1.2 秒）或每 3 秒立即召出 4 隻必爆【九幽索命鬼王】撲殺首領／近敵，閃避後 4 秒全傷 +42% 並生成 22% 氣血冥盾',
       s3:{ dodge:0.16, critRate:0.14, bossPct:0.30 }, s5:{},
     },
     // 7. 散修
@@ -7804,7 +7951,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.54';
+  const CLIENT_BUILD = '1.0.56';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -18129,11 +18276,11 @@
       skillTimers: {}, damageLog: {}, swordCastCounter: 0, emote: null, emoteTimer: 0, beamTimer: 0,
       castFlash: 0, castFlashCol: '#5eead4', swordTraitCd: 0, ghostCounterCd: 0, bladeSet4Cd: 0, talismanSet4Cd: 0, sunderedTimer: 0, aegisCd: 0, aegisReady: ch.sectId === 'artifact', spiritHaste: 0,
       // Expanded 真＊暗金 + 21綠套 + 12上古＊暗金 Power Runtime States
-      legCdCritIcd: 0, legFrenzyStacks: 0, legFrenzyTimer: 0, legShieldHp: 0, legShieldCd: 0,
-      legCounterCd: 0, legNovaCd: 0, legBurnBoomCd: 0, poisonDetCd: 0, poisonSpreadCd: 0, legAegisLowTimer: 0, legAegisLowCd: 0, legAegisHealTick: 0,
+      legCdCritIcd: 0, legThunderIcd: 0, legFrenzyStacks: 0, legFrenzyTimer: 0, legShieldHp: 0, legShieldCd: 0,
+      legCounterCd: 0, legNovaCd: 0, legBurnBoomCd: 0, setBladeBBoomCd: 0, setArtBBoomCd: 0, poisonDetCd: 0, poisonSpreadCd: 0, legAegisLowTimer: 0, legAegisLowCd: 0, legAegisHealTick: 0,
       setSwordBKills: 0, setSwordBCd: 0, setSwordCCd: 0, setBladeStacks: 0, setBladeTimer: 0, setBladeCCd: 0, setBladeLeechCd: 0,
       setArtCCasts: 0, setTalBTimer: 0, setTalCCd: 0, setSpiritBCd: 3.5, setSpiritCStacks: 0, setSpiritCTimer: 0, setSpiritCCd: 0,
-      setGhostBExplodeCd: 0, setGhostCCd: 2.5, setGhostCBuffTimer: 0, setRogueCKills: 0, setRogueCTimer: 0,
+      setGhostBExplodeCd: 0, setGhostCCd: 2.5, setGhostCDodgeCd: 0, setGhostCBuffTimer: 0, setRogueCKills: 0, setRogueCTimer: 0,
       ancZhangtianCasts: 0, ancZhangtianCd: 0, ancZhanlingCd: 0, ancFanshengCd: 0, ancPeacockCd: 2.5, ancPeacockTimer: 0,
       ancLuohouStacks: 0, ancKunpengMoveT: 0, ancKunpengTimer: 0, ancQiankunStacks: 0, ancQiankunMoveAcc: 0, ancQiankunStopCd: 0,
       ancTongtianCd: 3.0, ancQinglianCd: 2.0,
@@ -18474,6 +18621,270 @@
     c.innerHTML = ''; c.appendChild(d);
     zoneToastTimer = setTimeout(() => { if (d.parentNode) d.remove(); zoneToastTimer = null; zoneToastPriorityUntil = 0; }, dur);
   }
+  // v1.0.56 Plan A: Dedicated Proc Feed, Live Badge Flash, & Gongbi Ground Sigils
+  const PROC_TIER_PRI = { ancient: 3, set5: 3, realm: 2, misc: 1 };
+  const PROC_TIER_TTL = { ancient: 1650, set5: 1550, realm: 1450, misc: 1100 };
+  const PROC_SHORT_NAMES = {
+    anc_zhangtian: '掌天', anc_zhanling: '斬靈', anc_fansheng: '梵聖', anc_peacock: '孔雀',
+    anc_dayan: '大衍', anc_luohou: '羅睺', anc_kunpeng: '鯤鵬', anc_qiankun: '乾坤',
+    anc_hundun: '混沌', anc_xutian_ring: '虛天', anc_tongtian: '通天', anc_qinglian: '青蓮',
+    anc_qiankun_belt: '百納', anc_hundun_belt: '縛龍',
+  };
+  let _procFeedItems = [];
+  let _procFlashMap = Object.create(null);
+  let _procSigilCd = Object.create(null);
+  let _procHudDirty = false;
+  let _procAnchorSig = '';
+  let _procBadgeKeySig = '';
+
+  function clearProcHud() {
+    _procFeedItems = [];
+    _procFlashMap = Object.create(null);
+    _procSigilCd = Object.create(null);
+    _procHudDirty = false;
+    _procBadgeKeySig = '';
+    const fe = document.getElementById('hudProcFeed');
+    if (fe && fe.childElementCount) fe.innerHTML = '';
+    const be = document.getElementById('hudProcBadges');
+    if (be && be.childElementCount) be.innerHTML = '';
+  }
+
+  function pushProcEvent(key, tier, icon, title, sub = '', opts = null) {
+    if (!state || bgInTick) return;
+    const now = performance.now();
+    const pri = PROC_TIER_PRI[tier] || 1;
+    const ttl = (opts && opts.ttl) || PROC_TIER_TTL[tier] || 1300;
+    const badgeKey = (opts && opts.badgeKey) || key;
+    _procFlashMap[badgeKey] = now;
+    if (opts && opts.sigil && state.effects) {
+      const lastS = _procSigilCd[key] || 0;
+      if (now - lastS >= 450) {
+        _procSigilCd[key] = now;
+        const sx = (opts.x != null) ? opts.x : (state.player ? state.player.x : 0);
+        const sy = (opts.y != null) ? opts.y : (state.player ? state.player.y : 0);
+        const sr = opts.r || (tier === 'ancient' ? 58 : tier === 'set5' ? 62 : 76);
+        state.effects.push({ kind: 'proc_sigil', style: tier === 'ancient' ? 'ancient' : tier === 'set5' ? 'set5' : 'realm', x: sx, y: sy, r: sr, life: 0.56, maxLife: 0.56 });
+      }
+    }
+    if (opts && opts.noFeed) { _procHudDirty = true; return; }
+    const existing = _procFeedItems.find(it => it.key === key && (now - it.ts) < it.ttl);
+    if (existing) {
+      existing.count = Math.min(99, (existing.count || 1) + 1);
+      existing.ts = now;
+      existing.ttl = ttl;
+      if (sub) existing.sub = sub;
+      existing.title = title;
+      existing.icon = icon;
+    } else {
+      const maxSlots = (typeof viewW !== 'undefined' && viewW < 640) ? 2 : 3;
+      _procFeedItems = _procFeedItems.filter(it => (now - it.ts) < it.ttl);
+      if (_procFeedItems.length >= maxSlots) {
+        // Evict lowest-priority oldest entry; never let misc evict ancient/set5/realm
+        let evIdx = -1;
+        for (let i = 0; i < _procFeedItems.length; i++) {
+          const cur = _procFeedItems[i];
+          if (evIdx < 0 || cur.pri < _procFeedItems[evIdx].pri || (cur.pri === _procFeedItems[evIdx].pri && cur.ts < _procFeedItems[evIdx].ts)) evIdx = i;
+        }
+        if (evIdx >= 0 && pri >= _procFeedItems[evIdx].pri) _procFeedItems.splice(evIdx, 1);
+        else return;
+      }
+      _procFeedItems.push({ key, tier, pri, icon, title, sub, count: 1, ts: now, ttl });
+    }
+    _procHudDirty = true;
+  }
+
+  function _buildProcBadgeSpecs(p) {
+    const out = [];
+    if (!p) return out;
+    if (p.ancients && p.ancients.size > 0) {
+      for (const aid of p.ancients) {
+        const ad = ANCIENT_MAP[aid];
+        if (!ad) continue;
+        let val = '', dim = false, active = false, dot = false;
+        if (aid === 'anc_zhangtian') {
+          if ((p.ancZhangtianCd || 0) > 0) { val = `${p.ancZhangtianCd.toFixed(1)}s`; dim = true; }
+          else { val = `${p.ancZhangtianCasts || 0}/5`; active = (p.ancZhangtianCasts || 0) >= 4; }
+        } else if (aid === 'anc_zhanling') {
+          if ((p.ancZhanlingCd || 0) > 0) { val = `${p.ancZhanlingCd.toFixed(1)}s`; dim = true; } else dot = true;
+        } else if (aid === 'anc_fansheng') {
+          if ((p.ancFanshengCd || 0) > 0) { val = `${Math.ceil(p.ancFanshengCd)}s`; dim = true; } else dot = true;
+        } else if (aid === 'anc_peacock') {
+          if ((p.ancPeacockTimer || 0) > 0) { val = `${p.ancPeacockTimer.toFixed(1)}s`; active = true; }
+          else if ((p.ancPeacockCd || 0) > 0) { val = `${p.ancPeacockCd.toFixed(1)}s`; dim = true; } else dot = true;
+        } else if (aid === 'anc_dayan') {
+          val = '+1彈';
+        } else if (aid === 'anc_luohou') {
+          const st = p.ancLuohouStacks || 0; val = `${st}/12`; active = st >= 12;
+        } else if (aid === 'anc_kunpeng') {
+          if ((p.ancKunpengTimer || 0) > 0) { val = `${p.ancKunpengTimer.toFixed(1)}s`; active = true; }
+          else { val = `${Math.min(3, Math.floor(p.ancKunpengMoveT || 0))}/3s`; }
+        } else if (aid === 'anc_qiankun') {
+          const st = p.ancQiankunStacks || 0;
+          if ((p.ancQiankunStopCd || 0) > 0) { val = `${st}層`; dim = false; active = st >= 6; }
+          else { val = `${st}層`; active = st >= 3; }
+        } else if (aid === 'anc_hundun') {
+          val = '+45%';
+        } else if (aid === 'anc_xutian_ring') {
+          val = '-1件';
+        } else if (aid === 'anc_tongtian') {
+          if ((p.ancTongtianCd || 0) > 0) { val = `${p.ancTongtianCd.toFixed(1)}s`; dim = true; } else dot = true;
+        } else if (aid === 'anc_qinglian' || aid === 'anc_qiankun_belt') {
+          if ((p.legShieldHp || 0) > 0) { val = '護盾'; active = true; }
+          else if ((p.legShieldCd || 0) > 0) { val = `${Math.ceil(p.legShieldCd)}s`; dim = true; } else dot = true;
+        } else if (aid === 'anc_hundun_belt') {
+          val = '+18%';
+        }
+        out.push({ key: aid, cls: 'pb-ancient', tag: PROC_SHORT_NAMES[aid] || ad.name.slice(0, 2), icon: ad.icon, title: `${ad.name}・${ad.powerName}`, val, dim, active, dot, asc: false });
+      }
+    }
+    if (p.sectId && p.activeSets) {
+      for (const [sid, cnt] of Object.entries(p.activeSets)) {
+        if (cnt < 5 || !GREEN_SETS[sid]) continue;
+        const sd = GREEN_SETS[sid];
+        const asc = !!(p.ancientSetBoosted5 && p.ancientSetBoosted5[sid]);
+        const sectIco = (SECTS[sd.sect] && SECTS[sd.sect].icon) || '🟢';
+        let val = '', dim = false, active = false, dot = false;
+        if (sid === 'sword') { val = `${(p.swordCastCounter || 0) % 2}/2`; }
+        else if (sid === 'sword_b') {
+          if ((p.setSwordBCd || 0) > 0) { val = `${p.setSwordBCd.toFixed(1)}s`; dim = true; }
+          else { const k = p.setSwordBKills || 0; val = `${k}/8`; active = k >= 6; }
+        } else if (sid === 'sword_c') {
+          if ((p.setSwordCCd || 0) > 0) { val = `${p.setSwordCCd.toFixed(1)}s`; dim = true; } else dot = true;
+        } else if (sid === 'blade') {
+          const st = (p.setBladeTimer || 0) > 0 ? (p.setBladeStacks || 0) : 0;
+          val = `${st}層`; active = st >= 3; dim = st === 0;
+        } else if (sid === 'blade_b') {
+          if ((p.setBladeBBoomCd || 0) > 0) { val = `${p.setBladeBBoomCd.toFixed(1)}s`; dim = true; } else val = '焚獄';
+        } else if (sid === 'blade_c') {
+          if ((p.setBladeCCd || 0) > 0) { val = `${Math.ceil(p.setBladeCCd)}s`; dim = true; } else dot = true;
+        } else if (sid === 'artifact') {
+          val = '靈波';
+        } else if (sid === 'artifact_b') {
+          if ((p.setArtBBoomCd || 0) > 0) { val = `${p.setArtBBoomCd.toFixed(1)}s`; dim = true; } else val = '冰蝕';
+        } else if (sid === 'artifact_c') {
+          val = `${(p.setArtCCasts || 0) % 3}/3`; active = ((p.setArtCCasts || 0) % 3) === 2;
+        } else if (sid === 'talisman') {
+          if ((p.talismanSet4Cd || 0) > 0) { val = `${p.talismanSet4Cd.toFixed(1)}s`; dim = true; } else val = '雷符';
+        } else if (sid === 'talisman_b') {
+          if ((p.setTalBTimer || 0) > 0) { val = `${p.setTalBTimer.toFixed(1)}s`; active = true; } else dim = true, val = '火海';
+        } else if (sid === 'talisman_c') {
+          if ((p.setTalCCd || 0) > 0) { val = `${p.setTalCCd.toFixed(1)}s`; dim = true; } else dot = true;
+        } else if (sid === 'spirit') {
+          val = '蟲潮';
+        } else if (sid === 'spirit_b') {
+          if ((p.setSpiritBCd || 0) > 0) { val = `${p.setSpiritBCd.toFixed(1)}s`; dim = true; } else dot = true;
+        } else if (sid === 'spirit_c') {
+          const st = (p.setSpiritCTimer || 0) > 0 ? (p.setSpiritCStacks || 0) : 0;
+          val = `${st}層`; active = st >= 6; dim = st === 0;
+        } else if (sid === 'ghost') {
+          val = '蝕魂';
+        } else if (sid === 'ghost_b') {
+          if ((p.setGhostBExplodeCd || 0) > 0) { val = `${p.setGhostBExplodeCd.toFixed(1)}s`; dim = true; } else val = '8層爆';
+        } else if (sid === 'ghost_c') {
+          if ((p.setGhostCBuffTimer || 0) > 0) { val = `${p.setGhostCBuffTimer.toFixed(1)}s`; active = true; }
+          else if ((p.setGhostCCd || 0) > 0) { val = `${p.setGhostCCd.toFixed(1)}s`; dim = true; } else dot = true;
+        } else if (sid === 'rogue') {
+          val = '百家';
+        } else if (sid === 'rogue_b') {
+          val = '萬法';
+        } else if (sid === 'rogue_c') {
+          if ((p.setRogueCTimer || 0) > 0) { val = `${Math.ceil(p.setRogueCTimer)}s`; active = true; }
+          else { const k = p.setRogueCKills || 0; val = `${k}/25`; }
+        }
+        out.push({ key: `set_${sid}`, cls: 'pb-set5', tag: `${asc ? '👑' : ''}${sd.prefix || sd.name.slice(0, 2)}`, icon: sectIco, title: `${sd.name}（5件${asc ? '・上古玉帶昇華' : ''}）`, val, dim, active, dot, asc });
+      }
+    }
+    if ((p.realmTier || 0) >= 5) {
+      let val = '', dim = false, active = false, dot = false;
+      if ((p.huashenDomainTimer || 0) > 0) { val = `${p.huashenDomainTimer.toFixed(1)}s`; active = true; }
+      else if ((p.huashenDomainCd || 0) > 0) { val = `${Math.ceil(p.huashenDomainCd)}s`; dim = true; }
+      else dot = true;
+      out.push({ key: 'realm_huashen', cls: 'pb-realm', tag: '領域', icon: '🌌', title: '化神・天地元氣領域', val, dim, active, dot, asc: false });
+    }
+    if (p.spiritRoot && isChaosAwakened(p.spiritRoot, p.realmTier || 0)) {
+      const ch = p.rootChaosCharges || 0;
+      out.push({ key: 'root_chaos', cls: 'pb-realm', tag: '混沌', icon: '🌈', title: '混沌聖靈根・五行歸元劫充能', val: `${ch}/5`, dim: false, active: ch >= 4, dot: false, asc: false });
+    }
+    return out;
+  }
+
+  function updateProcHud(p, isCombat) {
+    const be = document.getElementById('hudProcBadges');
+    const fe = document.getElementById('hudProcFeed');
+    if (!be || !fe) return;
+    if (!isCombat || !p) { clearProcHud(); return; }
+    const now = performance.now();
+
+    // 1. Live badges (rebuild only when key list changes so flash CSS animations never restart abruptly)
+    const specs = _buildProcBadgeSpecs(p);
+    const keySig = specs.map(s => `${s.key}:${s.asc ? 1 : 0}`).join('|');
+    if (keySig !== _procBadgeKeySig) {
+      _procBadgeKeySig = keySig;
+      be.innerHTML = specs.map(s => `<div class="pb-tile ${s.cls}${s.asc ? ' pb-ascended' : ''}" data-pkey="${s.key}" title="${s.title}"><span class="pb-tag">${s.tag}</span><span class="pb-ico">${s.icon}</span><span class="pb-val"></span></div>`).join('');
+      _procAnchorSig = ''; // re-measure mobile bottom bar height after badge row changes
+    }
+    for (let i = 0; i < specs.length; i++) {
+      const s = specs[i], el = be.children[i];
+      if (!el) continue;
+      const flashing = (now - (_procFlashMap[s.key] || 0)) < 380;
+      el.classList.toggle('is-dim', !!s.dim && !flashing);
+      el.classList.toggle('is-active', !!s.active);
+      el.classList.toggle('is-flash', flashing);
+      const ve = el.lastElementChild;
+      if (s.dot) {
+        if (ve.dataset.mode !== 'dot') { ve.dataset.mode = 'dot'; ve.innerHTML = '<span class="pb-dot"></span>'; }
+      } else {
+        if (ve.dataset.mode === 'dot') ve.dataset.mode = 'txt';
+        if (ve.textContent !== s.val) ve.textContent = s.val;
+      }
+    }
+
+    // Update anchor offsets AFTER badge row update (desktop below .hud-left-panel; mobile above #combatBottomBar)
+    const lp = document.querySelector('.hud-left-panel');
+    const cb = document.getElementById('combatBottomBar');
+    const isMob = (typeof window !== 'undefined' && window.innerWidth < 640);
+    const sig = isMob ? `m:${cb ? Math.round(cb.offsetHeight) : 0}` : `d:${lp ? Math.round(lp.getBoundingClientRect().bottom) : 0}`;
+    if (sig !== _procAnchorSig) {
+      _procAnchorSig = sig;
+      if (isMob && cb) fe.style.setProperty('--hud-mob-feed-bottom', `${Math.max(66, Math.round(cb.offsetHeight) + 22)}px`);
+      else if (!isMob && lp) fe.style.setProperty('--hud-left-bottom', `${Math.max(96, Math.round(lp.getBoundingClientRect().bottom) + 8)}px`);
+    }
+
+    // 2. Scroll feed (reuse DOM nodes by data-pfkey so unaffected pills never re-animate or flicker)
+    const prevLen = _procFeedItems.length;
+    _procFeedItems = _procFeedItems.filter(it => (now - it.ts) < it.ttl);
+    if (_procFeedItems.length !== prevLen) _procHudDirty = true;
+    const anyFading = _procFeedItems.some(it => (it.ttl - (now - it.ts)) <= 280);
+    if (_procHudDirty || anyFading || fe.childElementCount !== _procFeedItems.length) {
+      _procHudDirty = false;
+      const byKey = new Map();
+      for (const ch of Array.from(fe.children)) byKey.set(ch.dataset.pfkey, ch);
+      const keep = new Set(_procFeedItems.map(it => it.key));
+      for (const [k, ch] of byKey.entries()) if (!keep.has(k)) ch.remove();
+      for (const it of _procFeedItems) {
+        const fading = (it.ttl - (now - it.ts)) <= 280;
+        let el = byKey.get(it.key);
+        const subTxt = it.sub ? `· ${it.sub}` : '';
+        const cntTxt = it.count > 1 ? `×${it.count}` : '';
+        if (!el) {
+          el = document.createElement('div');
+          el.dataset.pfkey = it.key;
+          el.className = `pf-pill pf-${it.tier}`;
+          el.innerHTML = `<span class="pf-ico"></span><span class="pf-title"></span><span class="pf-sub" style="display:none"></span><span class="pf-cnt" style="display:none"></span>`;
+          fe.appendChild(el);
+        }
+        el.className = `pf-pill pf-${it.tier}${fading ? ' is-fading' : ''}`;
+        const [icoEl, titEl, subEl, cntEl] = el.children;
+        if (icoEl.textContent !== it.icon) icoEl.textContent = it.icon;
+        if (titEl.textContent !== it.title) titEl.textContent = it.title;
+        if (subEl.textContent !== subTxt) subEl.textContent = subTxt;
+        subEl.style.display = subTxt ? '' : 'none';
+        if (cntEl.textContent !== cntTxt) cntEl.textContent = cntTxt;
+        cntEl.style.display = cntTxt ? '' : 'none';
+      }
+    }
+  }
+
   function addFloatText(x, y, text, color = '#fff', size = 14, isCrit = false, isDmg = false, opts = null) {
     if (!state || bgInTick) return;
     const maxF = lowPowerMode ? 24 : 56;
@@ -18536,7 +18947,7 @@
     enemy.poisonTimer = 4.0 + (hasSet3(p, 'ghost_b') ? 2.5 : 0) + (hasAnc(p, 'anc_hundun') ? 2.0 : 0);
     const tMult = (p && p.specId === 'gh_toxic' ? 1.28 : 1.0)
       * (1 + ((p && p.tMods && p.tMods.toxicDmg) || 0))
-      * (hasSet5(p, 'ghost_b') ? 1.60 : 1.0)
+      * (hasSet5(p, 'ghost_b') ? (1 + 0.60 * getSet5Amp(p, 'ghost_b')) : 1.0)
       * (hasAnc(p, 'anc_hundun') ? 1.45 : 1.0);
     enemy.poisonBaseDmg = Math.max(enemy.poisonBaseDmg || 0, Math.max(0.5, baseRawDmg * 0.038 * tMult));
     enemy.poisonSid = sid || enemy.poisonSid || 'venom_miasma';
@@ -18546,11 +18957,11 @@
       p.setGhostBExplodeCd = 1.5;
       const dr = 118 * (p.aoeMult || 1);
       state.effects.push({ kind: 'ring', x: enemy.x, y: enemy.y, r: dr, color: '#22c55e', life: 0.30, maxLife: 0.30 });
-      addFloatText(enemy.x, enemy.y - enemy.r - 12, '☠️ 萬毒蝕天爆！', '#4ade80', 13, true);
+      pushProcEvent('set_ghost_b', 'set5', '☠️', '萬毒蝕天爆', '', { sigil: true, x: enemy.x, y: enemy.y });
       let spread = 0;
       for (const o of state.enemies) {
         if (!o.dead && !o.isEventObj && Math.hypot(o.x - enemy.x, o.y - enemy.y) <= dr + o.r) {
-          dealDamage(o, Math.max(baseRawDmg * 0.65, (enemy.poisonBaseDmg || 16) * 5.2), enemy.poisonSid, { isProc: true, slow: 1.8, color: '#4ade80' });
+          dealDamage(o, Math.max(baseRawDmg * 0.65, (enemy.poisonBaseDmg || 16) * 5.2) * getSet5Amp(p, 'ghost_b'), enemy.poisonSid, { isProc: true, slow: 1.8, color: '#4ade80' });
           if (o !== enemy && !o.dead && spread < 5) {
             spread++;
             o.poisonStacks = Math.min(maxSt, (o.poisonStacks || 0) + 4);
@@ -18582,14 +18993,14 @@
     for (let k = 0; k < 5; k++) spawnParticles(x, y, pCnt, cols[k], { spd: 165, size: 3.6, life: 0.42 });
     state.shake = Math.max(state.shake || 0, lowPowerMode ? 2.0 : 4.2);
     for (const ce of targets) {
-      dealDamage(ce, dmg, 'core_nova', { isProc: true, slow: 3.0, color: '#f5d0fe' });
+      dealDamage(ce, dmg, 'core_nova', { isProc: true, useMaxCat: true, slow: 3.0, color: '#f5d0fe' });
     }
     if (fromTimer || (p.rootChaosHealCd || 0) <= 0) {
       const pct = fromTimer ? ((p.rootMods && p.rootMods.chaosWaveHealPct) || 0.03) : 0.03;
       if (pct > 0) healPlayer(Math.max(4, Math.round(p.maxHp * pct)), false);
       if (!fromTimer) p.rootChaosHealCd = 3.0;
     }
-    addFloatText(x, y - 38, labelTxt || (fromTimer ? '🌈 五行歸一！' : '🌈 五行歸元劫！'), '#f472b6', 13, true);
+    pushProcEvent('root_chaos', 'realm', '🌈', (labelTxt || (fromTimer ? '五行歸一' : '五行歸元劫')).replace(/^🌈\s*|！$/g, ''), '', { sigil: true, x, y, r: 78 });
   }
   function triggerRootResonanceProc(res, enemy, p, rawDmg, skillId) {
     if (!state || !res || !enemy || !p) return;
@@ -18624,7 +19035,7 @@
       if (!targets.length) return;
       const dmgVal = perTargetFor(targets.length) * mult;
       for (const o of targets) {
-        dealDamage(o, dmgVal, skillId || 'spirit_shock', { isProc: true, color: em.color, ...opts });
+        dealDamage(o, dmgVal, skillId || 'spirit_shock', { isProc: true, useMaxCat: !skillId, color: em.color, ...opts });
       }
     };
     if (elem === 'gold') {
@@ -18651,7 +19062,7 @@
       const targets = getAoETargets(r);
       const perDmg = perTargetFor(targets.length);
       for (const o of targets) {
-        dealDamage(o, perDmg * 0.78, skillId || 'fire_orb', { isProc: true, color: '#fb923c' });
+        dealDamage(o, perDmg * 0.78, skillId || 'fire_orb', { isProc: true, useMaxCat: !skillId, color: '#fb923c' });
         o.legBurnTimer = Math.max(o.legBurnTimer || 0, 3.0);
         o.legBurnDps = Math.max(o.legBurnDps || 0, Math.max(2, perDmg * (0.12 + tierIdx * 0.04)));
         o.legBurnSid = skillId || 'fire_orb';
@@ -18693,7 +19104,7 @@
       const perDmg = perTargetFor(chain.length);
       for (let ci = 0; ci < chain.length; ci++) {
         const tgt = chain[ci];
-        if (!tgt.dead) dealDamage(tgt, perDmg * (ci === 0 ? 1.10 : 0.88), skillId || 'chain_thunder', { isProc: true, color: '#fde047', stun: ci === 0 ? stDur : stDur * 0.7 });
+        if (!tgt.dead) dealDamage(tgt, perDmg * (ci === 0 ? 1.10 : 0.88), skillId || 'chain_thunder', { isProc: true, useMaxCat: !skillId, color: '#fde047', stun: ci === 0 ? stDur : stDur * 0.7 });
       }
       if (pts.length >= 2) {
         state.effects.push({ kind:'lightning', isRootFx:true, vfxAlpha, pts, color:'#c084fc', life:0.28, maxLife:0.28 });
@@ -18720,7 +19131,7 @@
       const perDmg = perTargetFor(targets.length);
       for (const o of targets) {
         const hasNeg = (o.slowTimer || 0) > 0 || (o.freezeTimer || 0) > 0 || (o.stunTimer || 0) > 0 || (o.poisonStacks || 0) > 0 || (o.legBurnTimer || 0) > 0 || (o.setBladeBurnTimer || 0) > 0;
-        dealDamage(o, perDmg * (hasNeg ? 1.12 : 0.88), skillId || 'soul_banner', { isProc: true, color: '#c084fc' });
+        dealDamage(o, perDmg * (hasNeg ? 1.12 : 0.88), skillId || 'soul_banner', { isProc: true, useMaxCat: !skillId, color: '#c084fc' });
         applyGhostPoison(o, pSt, perDmg * 0.65, skillId || 'soul_banner', p);
       }
     }
@@ -18736,24 +19147,46 @@
     }
   }
 
+  // Unified realm-anchored base damage for non-skill procs (matches tier-median Lv.5 active skill + gentle Lv/transmute ramp)
+  const REALM_PROC_BASE_TABLE = [
+    { minLv: 1,   base: 42,  spanLv: 10, gain: 0.22 }, // 凡人 Lv.1..10
+    { minLv: 10,  base: 88,  spanLv: 20, gain: 0.28 }, // 煉氣 Lv.10..30
+    { minLv: 30,  base: 190, spanLv: 30, gain: 0.30 }, // 築基 Lv.30..60
+    { minLv: 60,  base: 380, spanLv: 40, gain: 0.30 }, // 結丹 Lv.60..100
+    { minLv: 100, base: 540, spanLv: 50, gain: 0.34 }, // 元嬰 Lv.100..150
+    { minLv: 150, base: 860, spanLv: 50, gain: 0.42 }, // 化神 Lv.150..200
+  ];
+  function getRealmProcBaseDmg(p) {
+    const rt = Math.max(0, Math.min(REALM_PROC_BASE_TABLE.length - 1, Math.round((p && p.realmTier) || 0)));
+    const lv = Math.max(1, Number((p && p.level) || 1));
+    const row = REALM_PROC_BASE_TABLE[rt];
+    const prog = Math.max(0, Math.min(1.15, (lv - row.minLv) / row.spanLv));
+    const trCnt = (typeof getTransmutedSkillIds === 'function' && typeof state !== 'undefined' && state && state.player === p)
+      ? Math.min(2, getTransmutedSkillIds().length) : 0;
+    return row.base * (1 + prog * row.gain) * (1 + trCnt * 0.16);
+  }
+
   function dealDamage(enemy, rawDmg, skillId, opts = {}) {
     if (!enemy || enemy.dead) return 0;
     const p = state.player, sk = SKILLS[skillId];
+    const useMaxCat = !!opts.useMaxCat || skillId === 'nascent_soul' || skillId === 'transmute_aura' || skillId === 'wind_dash' || skillId === 'mount_dash';
+    const maxPhysCat = Math.max(p.meleeMult || 1, p.rangedMult || 1);
+    const maxMagicCat = p.magicMult || 1;
     let catMult = 1;
-    if (sk) { if (sk.cat === 'melee') catMult = p.meleeMult; else if (sk.cat === 'ranged') catMult = p.rangedMult; else if (sk.cat === 'magic') catMult = p.magicMult; }
-    else if (skillId === 'nascent_soul' || skillId === 'transmute_aura') catMult = Math.max(p.meleeMult || 1, p.rangedMult || 1, p.magicMult || 1);
+    if (useMaxCat) catMult = Math.max(maxPhysCat, maxMagicCat);
+    else if (sk) { if (sk.cat === 'melee') catMult = p.meleeMult; else if (sk.cat === 'ranged') catMult = p.rangedMult; else if (sk.cat === 'magic') catMult = p.magicMult; }
     const sup = getLevelSuppression(p.level, state.stage.recLv);
     const missingTens = Math.floor(Math.max(0, 1 - p.hp / Math.max(1, p.maxHp)) * 10);
     const extraCritRate = (opts.bonusCrit || 0)
       + ((hasSet5(p, 'ghost') && sk && sk.req === 'ghost') ? 0.22 : 0)
-      + ((p.setTalBTimer || 0) > 0 ? 0.28 : 0)
+      + ((p.setTalBTimer || 0) > 0 ? (0.28 * getSet5Amp(p, 'talisman_b')) : 0)
       + ((hasAnc(p, 'anc_qinglian') && (p.legShieldHp || 0) > 0) ? 0.12 : 0);
     const isCrit = opts.forceCrit || (Math.random() < Math.min(0.95, p.critRate + extraCritRate));
-    const bladeBerserk = (p.sectId === 'blade' ? (1 + missingTens * (hasSet5(p, 'blade_c') ? 0.17 : 0.07)) : 1)
+    const bladeBerserk = (p.sectId === 'blade' ? (1 + missingTens * (hasSet5(p, 'blade_c') ? (0.07 + 0.10 * getSet5Amp(p, 'blade_c')) : 0.07)) : 1)
       * (hasAnc(p, 'anc_fansheng') ? (1 + missingTens * 0.05) : 1);
-    const rogueSkillMult = (p.sectId === 'rogue' && sk) ? (p.specId === 'ro_omni' ? 1.48 : 1.30) : 1;
-    const isPhys = !!(sk && sk.type === 'active' && (sk.cat === 'melee' || sk.cat === 'ranged'));
-    const isMagic = !!(sk && sk.type === 'active' && sk.cat === 'magic');
+    const rogueSkillMult = (p.sectId === 'rogue' && (sk || useMaxCat)) ? (p.specId === 'ro_omni' ? 1.48 : 1.30) : 1;
+    const isPhys = useMaxCat ? (maxPhysCat >= maxMagicCat) : !!(sk && sk.type === 'active' && (sk.cat === 'melee' || sk.cat === 'ranged'));
+    const isMagic = useMaxCat ? (maxMagicCat > maxPhysCat) : !!(sk && sk.type === 'active' && sk.cat === 'magic');
     const isSingleSk = !!(sk && sk.type === 'active' && getSkillTargetScope(sk) === 'single');
     const singleBossMult = (isSingleSk && (enemy.isBoss || enemy.isMiniBoss)) ? 1.18 : 1.0;
     const legFrenzyMult = (p.legFrenzyStacks > 0 && p.legFrenzyTimer > 0) ? (1 + p.legFrenzyStacks * 0.015) : 1.0;
@@ -18830,7 +19263,7 @@
     if (enemy.talCShredTimer > 0) effDef *= 0.80;
     if (enemy.ancTongtianShred > 0) effDef *= 0.75;
     if ((enemy.poisonStacks || 0) > 0) effDef *= Math.max(0.72, 1 - enemy.poisonStacks * 0.03);
-    if (isCrit && (enemy.isBoss || enemy.isMiniBoss) && hasAnc(p, 'anc_zhanling')) effDef *= 0.70;
+    if (isCrit && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) && hasAnc(p, 'anc_zhanling')) effDef *= 0.70;
     if ((rm.ignoreDefPct || 0) > 0) effDef *= Math.max(0, 1 - rm.ignoreDefPct);
     if (opts.ignoreDef) effDef = 0;
     if (isCrit) effDef *= 0.85;
@@ -18844,7 +19277,7 @@
     if (p.legPowers.has('leg_firststrike') && enemy.hp >= enemy.maxHp * 0.75) dmg *= 1.20;
     if (p.legPowers.has('leg_frost') && ((enemy.slowTimer || 0) > 0 || (enemy.freezeTimer || 0) > 0)) dmg *= 1.12;
     let extraCritMult = isPhys ? 0.15 : (isMagic ? 0.10 : 0);
-    if (hasSet5(p, 'sword_c') && (enemy.isBoss || enemy.isMiniBoss) && enemy.hp <= enemy.maxHp * 0.40) extraCritMult += 0.60;
+    if (hasSet5(p, 'sword_c') && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) && enemy.hp <= enemy.maxHp * 0.40) extraCritMult += 0.60 * getSet5Amp(p, 'sword_c');
     if (isCrit) dmg *= (p.critMult + extraCritMult);
     dmg = (enemy.eventRole === 'goblin' || enemy.eventRole === 'pillar') ? 1 : Math.max(1, Math.round(dmg));
 
@@ -18874,7 +19307,7 @@
       const hundunDmg = hasAnc(p, 'anc_hundun') ? 1.45 : 1.0;
       enemy.setBladeBurnStacks = Math.min(4, (enemy.setBladeBurnStacks || 0) + 1);
       enemy.setBladeBurnTimer = 3.0 + hundunDur;
-      enemy.setBladeBurnDps = Math.max(enemy.setBladeBurnDps || 0, Math.max(18, rawDmg * 0.24 * hundunDmg));
+      enemy.setBladeBurnDps = Math.max(enemy.setBladeBurnDps || 0, Math.max(18, rawDmg * 0.24 * hundunDmg * getSet5Amp(p, 'blade_b')));
       enemy.setBladeBurnSid = skillId;
       if (enemy.setBladeBurnTick == null) enemy.setBladeBurnTick = 0.5;
     }
@@ -18963,31 +19396,36 @@
       spawnParticles(p.x, p.y, 5, '#fde047', { spd: 130, size: 3.5, life: 0.3 });
     }
     // ⚔️ 劍宗【辟邪雷尊套裝】5 件：飛劍暴擊首領／菁英引爆【辟邪神雷破】(95% 無視防禦雷傷 + 0.5s 麻痺, 0.5s ICD)
-    if (!opts.isProc && isCrit && hasSet5(p, 'sword_c') && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) && (p.setSwordCCd || 0) <= 0) {
+    if (!opts.isProc && isCrit && hasSet5(p, 'sword_c') && sk && sk.req === 'sword' && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) && (p.setSwordCCd || 0) <= 0) {
       p.setSwordCCd = 0.50;
+      pushProcEvent('set_sword_c', 'set5', '⚡', '辟邪神雷破', '無視防禦', { sigil: true, x: enemy.x, y: enemy.y });
       state.effects.push({ kind: 'pillar', x: enemy.x, y: enemy.y, r: 58 * p.aoeMult, color: '#fde047', life: 0.28, maxLife: 0.28 });
-      dealDamage(enemy, rawDmg * 0.95, skillId, { isProc: true, ignoreDef: true, stun: 0.5, color: '#fef08a' });
+      dealDamage(enemy, rawDmg * 0.95 * getSet5Amp(p, 'sword_c'), skillId, { isProc: true, ignoreDef: true, stun: 0.5, color: '#fef08a' });
     }
     // 👑 上古＊暗金【玄天斬靈劍】：暴擊首領／菁英斬出貫穿【玄天劍虹】(1.2s ICD)
     if (!opts.isProc && isCrit && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) && hasAnc(p, 'anc_zhanling') && (p.ancZhanlingCd || 0) <= 0) {
       p.ancZhanlingCd = 1.2;
       const a = Math.atan2(enemy.y - p.y, enemy.x - p.x);
       state.projectiles.push({ kind: 'beam_wave', x: p.x, y: p.y, vx: Math.cos(a) * 720, vy: Math.sin(a) * 720, r: 28 * p.aoeMult, dmg: Math.max(60, rawDmg * 1.15), sid: skillId, pierce: 14, hitSet: new Set(), color: '#fb7185', life: 0.85, isProc: true, bossBonus: 1.30 });
-      addFloatText(p.x, p.y - 34, '🗡️ 玄天劍虹！', '#fda4af', 14, true, false, { life: 1.4, priority: 2 });
+      pushProcEvent('anc_zhanling', 'ancient', '🗡️', '玄天劍虹', '破界貫穿', { sigil: true, x: p.x, y: p.y });
     }
     // Legendary Thunder Proc, Treasure Crit Thunder (紫霄引雷／金雷竹／紫電封神) or Talisman 5pc Set Proc
-    const legThunderProc = !opts.isProc && isCrit && p.legPowers.has('leg_thunder') && Math.random() < 0.20;
+    const legThunderProc = !opts.isProc && isCrit && p.legPowers.has('leg_thunder') && (p.legThunderIcd || 0) <= 0 && Math.random() < 0.20;
     const trThunderProc = !opts.isProc && isCrit && tm.critThunder && (p.trCritThunderCd || 0) <= 0 && Math.random() < 0.25;
     const talSet5Proc = !opts.isProc && hasSet5(p, 'talisman') && sk && sk.req === 'talisman' && (p.talismanSet4Cd || 0) <= 0 && Math.random() < 0.40;
     if (legThunderProc || trThunderProc || talSet5Proc) {
+      if (legThunderProc) p.legThunderIcd = 0.25;
       if (talSet5Proc) p.talismanSet4Cd = 0.22;
       if (trThunderProc) p.trCritThunderCd = 0.45;
-      const bolts = talSet5Proc ? 2 : 1;
-      for (let bi = 0; bi < bolts; bi++) {
-        const tx = enemy.x + (bi === 1 ? (Math.random() - 0.5) * 48 : 0);
-        const ty = enemy.y + (bi === 1 ? (Math.random() - 0.5) * 48 : 0);
+      const boltSpecs = [];
+      if (talSet5Proc) { const td = rawDmg * 0.52 * getSet5Amp(p, 'talisman'); boltSpecs.push(td, td); }
+      if (legThunderProc) boltSpecs.push(rawDmg * 0.44);
+      if (trThunderProc) boltSpecs.push(rawDmg * 0.44);
+      for (let bi = 0; bi < boltSpecs.length; bi++) {
+        const tx = enemy.x + (bi > 0 ? (Math.random() - 0.5) * 52 : 0);
+        const ty = enemy.y + (bi > 0 ? (Math.random() - 0.5) * 52 : 0);
         state.effects.push({ kind: 'pillar', x: tx, y: ty, r: 58 * p.aoeMult, color: '#a5b4fc', life: 0.28, maxLife: 0.28 });
-        for (const o of state.enemies) if (!o.dead && Math.hypot(o.x - tx, o.y - ty) <= 66 * p.aoeMult + o.r) dealDamage(o, rawDmg * (talSet5Proc ? 0.52 : 0.44), skillId, { isProc: true, color: '#c7d2fe' });
+        for (const o of state.enemies) if (!o.dead && Math.hypot(o.x - tx, o.y - ty) <= 66 * p.aoeMult + o.r) dealDamage(o, boltSpecs[bi], skillId, { isProc: true, color: '#c7d2fe' });
       }
     }
     // ⚔️ 化神法寶【玄天斬靈劍匣】：飛劍每命中首領 6 次觸發無視防禦【玄天青光斬】!
@@ -18997,7 +19435,7 @@
         enemy.trSwordHits = 0;
         const a = Math.atan2(enemy.y - p.y, enemy.x - p.x);
         state.effects.push({ kind: 'lightning', pts: [{ x: p.x, y: p.y }, { x: enemy.x, y: enemy.y }], color: '#38bdf8', life: 0.24, maxLife: 0.24 });
-        addFloatText(enemy.x, enemy.y - enemy.r - 12, '⚔️ 玄天青光斬！', '#7dd3fc', 13, true);
+        pushProcEvent('tr_sword_ray', 'misc', '⚔️', '玄天青光斬');
         dealDamage(enemy, rawDmg * 1.95, skillId, { isProc: true, ignoreDef: true, color: '#7dd3fc' });
       }
     }
@@ -19008,8 +19446,8 @@
         enemy.talCHits = 0; p.setTalCCd = 2.5;
         enemy.talCShredTimer = 5.0;
         state.effects.push({ kind: 'pillar', x: enemy.x, y: enemy.y, r: 86 * p.aoeMult, color: '#c084fc', life: 0.42, maxLife: 0.42 });
-        addFloatText(enemy.x, enemy.y - enemy.r - 16, '⚡ 太乙滅神天劫！', '#e879f9', 14, true);
-        dealDamage(enemy, rawDmg * 2.80, skillId, { isProc: true, forceCrit: true, stun: 0.6, color: '#f0abfc' });
+        pushProcEvent('set_talisman_c', 'set5', '⚡', '太乙滅神天劫', '必爆破防', { sigil: true, x: enemy.x, y: enemy.y });
+        dealDamage(enemy, rawDmg * 2.80 * getSet5Amp(p, 'talisman_c'), skillId, { isProc: true, forceCrit: true, stun: 0.6, color: '#f0abfc' });
       }
     }
     // 🔪 血焰刀門【修羅血煞套裝】5 件：暴擊引爆半徑 135 血焰 (75% 濺射) 並疊加 +8% 刀傷 (最高 5 層)
@@ -19017,9 +19455,10 @@
       p.bladeSet4Cd = 0.32;
       p.setBladeStacks = Math.min(5, (p.setBladeStacks || 0) + 1);
       p.setBladeTimer = 5.0;
+      pushProcEvent('set_blade', 'set5', '🩸', '血焰爆炸', `${p.setBladeStacks}層`, { sigil: true, x: enemy.x, y: enemy.y, r: 56 });
       const br = 135 * p.aoeMult;
       state.effects.push({ kind: 'ring', x: enemy.x, y: enemy.y, r: br, color: '#ef4444', life: 0.28, maxLife: 0.28 });
-      for (const o of state.enemies) if (o !== enemy && !o.dead && Math.hypot(o.x - enemy.x, o.y - enemy.y) <= br + o.r) dealDamage(o, rawDmg * 0.75, skillId, { isProc: true, color: '#fca5a5' });
+      for (const o of state.enemies) if (o !== enemy && !o.dead && Math.hypot(o.x - enemy.x, o.y - enemy.y) <= br + o.r) dealDamage(o, rawDmg * 0.75 * getSet5Amp(p, 'blade'), skillId, { isProc: true, color: '#fca5a5' });
     }
 
     if (enemy.hp <= 0) killEnemy(enemy, !!opts.fromSummon);
@@ -19049,12 +19488,12 @@
       p.setSwordBKills = 0; p.setSwordBCd = 2.0;
       const lr = 160 * p.aoeMult;
       state.effects.push({ kind: 'spin', x: p.x, y: p.y, r: lr, color: '#38bdf8', life: 0.34, maxLife: 0.34 });
-      addFloatText(p.x, p.y - 34, '🪷 青元萬劍蓮！', '#7dd3fc', 13, true);
-      for (const o of state.enemies) if (!o.dead && !o.isEventObj && Math.hypot(o.x - p.x, o.y - p.y) <= lr + o.r) dealDamage(o, 72 + p.level * 2.6, 'dageng_array', { isProc: true, knockback: 120, color: '#7dd3fc' });
+      pushProcEvent('set_sword_b', 'set5', '🪷', '青元萬劍蓮', '', { sigil: true, x: p.x, y: p.y });
+      for (const o of state.enemies) if (!o.dead && !o.isEventObj && Math.hypot(o.x - p.x, o.y - p.y) <= lr + o.r) dealDamage(o, getRealmProcBaseDmg(p) * 1.05 * getSet5Amp(p, 'sword_b'), 'dageng_array', { isProc: true, knockback: 120, color: '#7dd3fc' });
     }
     // 🔪 刀門【焚天刀獄套裝】5 件：擊殺灼燒敵人引爆半徑 120 連環爆炎
-    if (hasSet5(p, 'blade_b') && (e.setBladeBurnTimer || 0) > 0 && (p.legBurnBoomCd || 0) <= 0) {
-      p.legBurnBoomCd = 0.28;
+    if (hasSet5(p, 'blade_b') && (e.setBladeBurnTimer || 0) > 0 && (p.setBladeBBoomCd || 0) <= 0) {
+      p.setBladeBBoomCd = 0.28;
       const br = 120 * p.aoeMult;
       state.effects.push({ kind: 'ring', x: e.x, y: e.y, r: br, color: '#ef4444', life: 0.28, maxLife: 0.28 });
       for (const o of state.enemies) if (o !== e && !o.dead && !o.isEventObj && Math.hypot(o.x - e.x, o.y - e.y) <= br + o.r) {
@@ -19062,12 +19501,13 @@
       }
     }
     // 🏮 法寶閣【乾藍冰焰套裝】5 件：擊殺寒氣／緩速敵人觸發極寒冰爆
-    if (hasSet5(p, 'artifact_b') && ((e.slowTimer || 0) > 0 || (e.freezeTimer || 0) > 0) && (p.legBurnBoomCd || 0) <= 0) {
-      p.legBurnBoomCd = 0.30;
+    if (hasSet5(p, 'artifact_b') && ((e.slowTimer || 0) > 0 || (e.freezeTimer || 0) > 0) && (p.setArtBBoomCd || 0) <= 0) {
+      p.setArtBBoomCd = 0.30;
       const ir = 115 * p.aoeMult;
+      const iceDmg = getRealmProcBaseDmg(p) * 0.78 * getSet5Amp(p, 'artifact_b') * (hasAnc(p, 'anc_hundun') ? 1.45 : 1.0);
       state.effects.push({ kind: 'ring', x: e.x, y: e.y, r: ir, color: '#38bdf8', life: 0.28, maxLife: 0.28 });
       for (const o of state.enemies) if (o !== e && !o.dead && !o.isEventObj && Math.hypot(o.x - e.x, o.y - e.y) <= ir + o.r) {
-        dealDamage(o, 56 + p.level * 2.2, 'xutian_cauldron', { isProc: true, slow: 2.0, freeze: 0.6, color: '#7dd3fc' });
+        dealDamage(o, iceDmg, 'xutian_cauldron', { isProc: true, slow: 2.0, freeze: 0.6, color: '#7dd3fc' });
       }
     }
     // 真＊暗金【焚天業火】: burning foe explodes on death & spreads burn (0.35s ICD)
@@ -19077,7 +19517,7 @@
       state.effects.push({ kind: 'ring', x: e.x, y: e.y, r: br, color: '#f97316', life: 0.26, maxLife: 0.26 });
       for (const o of state.enemies) {
         if (o !== e && !o.dead && !o.isEventObj && Math.hypot(o.x - e.x, o.y - e.y) <= br + o.r) {
-          dealDamage(o, (e.legBurnDps || 24) * 0.70, e.legBurnSid || 'fireball', { isProc: true, color: '#fb923c' });
+          dealDamage(o, (e.legBurnDps || 24) * 0.70, e.legBurnSid || 'fire_orb', { isProc: true, useMaxCat: !e.legBurnSid, color: '#fb923c' });
           o.legBurnTimer = Math.max(o.legBurnTimer || 0, 2.0);
           o.legBurnDps = Math.max(o.legBurnDps || 0, e.legBurnDps || 24);
           if (o.legBurnTick == null) o.legBurnTick = 0.5;
@@ -19115,7 +19555,7 @@
         p.setRogueCKills = 0;
         p.setRogueCTimer = 10.0;
         healPlayer(Math.max(8, Math.round(p.maxHp * 0.12)), false);
-        addFloatText(p.x, p.y - 38, '✨ 天道庇佑！', '#fde047', 14, true);
+        pushProcEvent('set_rogue_c', 'set5', '✨', '天道庇佑', '+45%傷', { sigil: true, x: p.x, y: p.y });
       }
     }
     if (p.sectId === 'spirit' && fromSummon) { state.stonesEarned += 1; p.spiritHaste = 1.5; }
@@ -19478,7 +19918,7 @@
       spawnParticles(p.x, p.y, 12, '#fde047', { spd: 180, size: 4.2, life: 0.4 });
       healPlayer(Math.max(4, Math.round(p.maxHp * 0.05)), false);
       addFloatText(p.x, p.y - 30, '🛡️ 玄光護盾抵擋！', '#fde047', 15, true);
-      for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= ar + e.r) dealDamage(e, (52 + p.level * 2.5) * (hasSet5(p, 'artifact') ? 1.5 : 1), 'iron_shields', { isProc: true, stun: 0.9, knockback: 320, color: '#fde047' });
+      for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= ar + e.r) dealDamage(e, getRealmProcBaseDmg(p) * 0.90 * (hasSet5(p, 'artifact') ? 1.50 * getSet5Amp(p, 'artifact') : 1), 'iron_shields', { isProc: true, stun: 0.9, knockback: 320, color: '#fde047' });
       return;
     }
     const sup = getLevelSuppression(p.level, state.stage.recLv);
@@ -19491,27 +19931,29 @@
         const gr = 112 * p.aoeMult;
         state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: gr, color: '#c084fc', life: 0.34, maxLife: 0.34 });
         spawnParticles(p.x, p.y, 7, '#e879f9', { spd: 140, size: 3.2, life: 0.34 });
-        for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= gr + e.r) dealDamage(e, 32 + p.level * 1.5, 'venom_miasma', { isProc: true, slow: 1.6, color: '#e879f9' });
-        addFloatText(p.x, p.y - 26, '☠️ 鬼步反蝕！', '#e879f9', 14, true);
+        for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= gr + e.r) dealDamage(e, getRealmProcBaseDmg(p) * 0.52, 'venom_miasma', { isProc: true, slow: 1.6, color: '#e879f9' });
+        pushProcEvent('sect_ghost_dodge', 'misc', '☠️', '鬼步反蝕');
       }
       // 法寶閃避凝聚冥盾／靈盾（無相雲遊道袍／冥神噬魂魔瞳）
       if (p.tMods && (p.tMods.dodgeShieldPct || 0) > 0) {
         grantPlayerShield(p.maxHp * p.tMods.dodgeShieldPct);
       }
       // ☠️ 鬼靈門【鬼影索命套裝】5 件：閃避召 4 隻必爆【九幽索命鬼王】+ 4 秒全傷 +42% + 22% 冥盾!
-      if (hasSet5(p, 'ghost_c')) {
+      if (hasSet5(p, 'ghost_c') && (p.setGhostCDodgeCd || 0) <= 0) {
+        p.setGhostCDodgeCd = 1.2;
         dodgeShown = true;
         p.setGhostCBuffTimer = 4.0;
         grantPlayerShield(p.maxHp * 0.22);
         const ts = findNearest(p.x, p.y, 540, 4);
         if (ts.length) {
+          const gDmg = getRealmProcBaseDmg(p) * 0.58 * getSet5Amp(p, 'ghost_c');
           for (let gi = 0; gi < 4; gi++) {
             const gt = ts[gi % ts.length];
             const ga = Math.atan2(gt.y - p.y, gt.x - p.x) + (gi - 1.5) * 0.14;
-            state.projectiles.push({ kind: 'soul', x: p.x, y: p.y, vx: Math.cos(ga) * 560, vy: Math.sin(ga) * 560, r: 10.5, dmg: 65 + p.level * 2.8, sid: 'soul_banner', pierce: 3, hitSet: new Set(), color: '#e879f9', life: 1.25, homing: true, bossBonus: 1.30, isProc: true, forceCrit: true });
+            state.projectiles.push({ kind: 'soul', x: p.x, y: p.y, vx: Math.cos(ga) * 560, vy: Math.sin(ga) * 560, r: 10.5, dmg: gDmg, sid: 'soul_banner', pierce: 3, hitSet: new Set(), color: '#e879f9', life: 1.25, homing: true, bossBonus: 1.30, isProc: true, forceCrit: true });
           }
         }
-        addFloatText(p.x, p.y - 36, '👻 九幽索命鬼王！', '#e879f9', 14, true);
+        pushProcEvent('set_ghost_c', 'set5', '👻', '九幽索命鬼王', '4鬼+護盾', { sigil: true, x: p.x, y: p.y });
       }
       // 🪲 靈獸山【萬妖噬魂套裝】5 件：閃避召 4 隻強化噬金蟲王反咬 (1.5s ICD)
       if (hasSet5(p, 'spirit_c') && (p.setSpiritCCd || 0) <= 0) {
@@ -19519,9 +19961,9 @@
         const ts = findNearest(p.x, p.y, 500, 4);
         if (ts.length) {
           for (let bi = 0; bi < 4; bi++) {
-            state.summons.push({ kind: 'beetle', x: p.x + (bi - 1.5) * 14, y: p.y, target: ts[bi % ts.length], dmg: 58 + p.level * 2.4, sid: 'gold_beetles', bounces: 4, hitSet: new Set(), rehitCd: 0, life: 3.0, spd: 540, color: '#fde047', explodeR: 58 * p.aoeMult });
+            state.summons.push({ kind: 'beetle', x: p.x + (bi - 1.5) * 14, y: p.y, target: ts[bi % ts.length], dmg: getRealmProcBaseDmg(p) * 0.55 * getSet5Amp(p, 'spirit_c'), sid: 'gold_beetles', bounces: 4, hitSet: new Set(), rehitCd: 0, life: 3.0, spd: 540, color: '#fde047', explodeR: 58 * p.aoeMult, isProc: true });
           }
-          addFloatText(p.x, p.y - 36, '🐝 蟲王反噬！', '#fde047', 13, true);
+          pushProcEvent('set_spirit_c', 'set5', '🐝', '蟲王反噬', '4蟲王', { sigil: true, x: p.x, y: p.y });
         }
       }
       // 👑 上古＊暗金【五色孔雀玄羽袍】：閃避刷出【五色神光】清除周圍敵彈幕並 +25% 全傷 (4s)
@@ -19530,7 +19972,7 @@
         const pr = 195 * p.aoeMult;
         state.enemyProjs = state.enemyProjs.filter(ep => Math.hypot(ep.x - p.x, ep.y - p.y) > pr);
         state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: pr, color: '#2dd4bf', life: 0.34, maxLife: 0.34 });
-        addFloatText(p.x, p.y - 42, '🦚 五色神光・清彈幕！', '#5eead4', 14, true, false, { life: 1.4, priority: 2 });
+        pushProcEvent('anc_peacock', 'ancient', '🦚', '五色神光', '清彈幕 +25%', { sigil: true, x: p.x, y: p.y });
       }
       if (p.legPowers.has('leg_counter') && (p.legCounterCd || 0) <= 0) {
         // 真＊暗金【幻影反斬】: dodging fires 3 fanned spirit sword-waves (with multi-hit attenuation) + heals 1.5% HP (1.4s ICD)
@@ -19540,10 +19982,10 @@
         const castHitMap = new Map();
         for (const off of [-0.22, 0, 0.22]) {
           const a = baseA + off;
-          state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 560, vy: Math.sin(a) * 560, r: 8.5, dmg: 20 + p.level * 0.9, sid: 'bamboo_swords', pierce: 3, hitSet: new Set(), castHitMap, multiHitMult: 0.42, color: '#67e8f9', life: 0.85, isProc: true });
+          state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 560, vy: Math.sin(a) * 560, r: 8.5, dmg: getRealmProcBaseDmg(p) * 0.36, sid: 'bamboo_swords', pierce: 3, hitSet: new Set(), castHitMap, multiHitMult: 0.42, color: '#67e8f9', life: 0.85, isProc: true, useMaxCat: true });
         }
         healPlayer(Math.max(3, Math.round(p.maxHp * 0.015)), false);
-        addFloatText(p.x, p.y - 36, '⚔️ 幻影反斬！', '#67e8f9', 14, true);
+        pushProcEvent('leg_counter', 'misc', '⚔️', '幻影反斬');
       }
       if (!dodgeShown) addFloatText(p.x, p.y - 24, '閃避', '#5eead4', 13);
       return;
@@ -19582,7 +20024,7 @@
     const effStageForArmor = ((effDiffArmor === 'shura') ? (46 + state.stage.id * 1.8) : (effDiffArmor === 'mojie') ? (26 + state.stage.id * 1.0) : state.stage.id) + ((endInfoArmor && endInfoArmor.armorPenStage) || 0);
     const defMit = effArmor / (effArmor + 120 + effStageForArmor * 16);
     const bladeMissingTens = Math.floor(Math.max(0, 1 - p.hp / Math.max(1, p.maxHp)) * 10);
-    const bladeDr = p.sectId === 'blade' ? Math.min(hasSet5(p, 'blade_c') ? 0.36 : 0.24, bladeMissingTens * (hasSet5(p, 'blade_c') ? 0.06 : 0.03)) : 0;
+    const bladeDr = p.sectId === 'blade' ? Math.min(hasSet5(p, 'blade_c') ? (0.36 * getSet5Amp(p, 'blade_c')) : 0.24, bladeMissingTens * (hasSet5(p, 'blade_c') ? (0.03 + 0.03 * getSet5Amp(p, 'blade_c')) : 0.03)) : 0;
     const qiankunDr = Math.min(0.10, (p.ancQiankunStacks || 0) * 0.01);
     const aegisLowDr = (p.legAegisLowTimer || 0) > 0 ? 0.35 : 0;
     const totalDr = Math.min(aegisLowDr > 0 ? 0.78 : 0.62, p.dmgReduce + bladeDr + qiankunDr + aegisLowDr);
@@ -19605,10 +20047,11 @@
     // 🔪 刀門【不滅血魔套裝】5 件：氣血 ≤ 30% 觸發【血魔不滅】生成 50% 氣血護盾並重置全部刀技冷卻 (20s ICD)!
     if (p.hp > 0 && p.hp <= p.maxHp * 0.30 && hasSet5(p, 'blade_c') && (p.setBladeCCd || 0) <= 0) {
       p.setBladeCCd = 20.0;
-      grantPlayerShield(p.maxHp * 0.50);
+      const bcShPct = 0.50 * getSet5Amp(p, 'blade_c');
+      grantPlayerShield(p.maxHp * bcShPct);
       for (const sidKey of Object.keys(p.skillTimers || {})) p.skillTimers[sidKey] = 0;
       state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 125, color: '#ef4444', life: 0.42, maxLife: 0.42 });
-      addFloatText(p.x, p.y - 44, '🩸 血魔不滅！50%護盾+清冷卻', '#fb7185', 15, true, false, { life: 1.85, priority: 3 });
+      addFloatText(p.x, p.y - 44, `🩸 血魔不滅！${Math.round(bcShPct * 100)}%護盾+清冷卻`, '#fb7185', 15, true, false, { life: 1.85, priority: 3 }); pushProcEvent('set_blade_c', 'set5', '🩸', '血魔不滅', `${Math.round(bcShPct * 100)}%護盾`, { sigil: true, x: p.x, y: p.y });
     }
     // 真＊暗金【涅槃護心】: dropping below 35% HP grants 2.5s golden body (+35% DR & 4%/s regen; 25s ICD)
     if (p.hp > 0 && p.hp < p.maxHp * 0.35 && p.legPowers.has('leg_aegis_low') && (p.legAegisLowCd || 0) <= 0) {
@@ -19628,12 +20071,16 @@
     const legNovaReady = p.legPowers.has('leg_nova') && (p.legNovaCd || 0) <= 0;
     if (hasArt5Nova || hasTrNova || legNovaReady) {
       const r = 125 * p.aoeMult;
-      const novaDmg = (hasArt5Nova || hasTrNova)
-        ? (52 + p.level * 2.2) * (hasArt5Nova ? 1.45 : 1)
-        : (26 + p.level * 0.85);
+      const pBaseNova = getRealmProcBaseDmg(p);
+      const novaDmg = hasArt5Nova
+        ? (pBaseNova * 1.05 * getSet5Amp(p, 'artifact'))
+        : hasTrNova
+          ? (pBaseNova * 0.72)
+          : (pBaseNova * 0.42);
       if (legNovaReady) p.legNovaCd = 1.2;
+      if (hasArt5Nova) pushProcEvent('set_artifact', 'set5', '🛡️', '太古震盪靈波', '暈眩', { sigil: true, x: p.x, y: p.y });
       state.effects.push({ kind: 'ring', x: p.x, y: p.y, r, color: '#fde047', life: 0.3, maxLife: 0.3 });
-      for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) dealDamage(e, novaDmg, 'iron_shields', { isProc: true, stun: hasArt5Nova ? 0.7 : 0, knockback: 260, color: '#fde047' });
+      for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) dealDamage(e, novaDmg, 'iron_shields', { isProc: true, useMaxCat: true, stun: hasArt5Nova ? 0.7 : 0, knockback: 260, color: '#fde047' });
     }
     if (p.hp <= 0) {
       // 👑 上古＊暗金【梵聖真魔甲】：受致命傷鎖血觸發 3 秒無敵金身並回血 40% (60s CD)!
@@ -19643,7 +20090,7 @@
         p.invuln = 3.0; p.hitFlash = 0; state.shake = 12; sfx.breakthrough();
         state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 210, color: '#fb7185', life: 0.5, maxLife: 0.5 });
         spawnParticles(p.x, p.y, 18, '#fde047', { spd: 195, size: 3.8, life: 0.5 });
-        addFloatText(p.x, p.y - 44, '👑 梵聖真魔金身！無敵3秒+回血40%', '#fda4af', 16, true, false, { life: 2.0, priority: 3 });
+        addFloatText(p.x, p.y - 44, '👑 梵聖真魔金身！無敵3秒+回血40%', '#fda4af', 16, true, false, { life: 2.0, priority: 3 }); pushProcEvent('anc_fansheng', 'ancient', '👑', '梵聖真魔金身', '無敵3s', { sigil: true, x: p.x, y: p.y });
         return;
       }
       // Black Market Substitute Talisman (奇淵黑市替身保命符): revives with 50% HP + blasts nearby foes!
@@ -19681,7 +20128,7 @@
         const escAng = nearE ? Math.atan2(p.y - nearE.y, p.x - nearE.x) : Math.random() * Math.PI * 2;
         p.x += Math.cos(escAng) * 125; p.y += Math.sin(escAng) * 125;
         state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 78, color: '#e879f9', life: 0.42, maxLife: 0.42 });
-        addFloatText(p.x, p.y - 42, '👑 元嬰出竅！免死瞬移', '#fde047', 17, true, false, { life: 2.0, priority: 3 });
+        addFloatText(p.x, p.y - 42, '👑 元嬰出竅！免死瞬移', '#fde047', 17, true, false, { life: 2.0, priority: 3 }); pushProcEvent('realm_nascent_cheat', 'realm', '👑', '元嬰出竅', '免死', { sigil: true, x: p.x, y: p.y });
         showZoneToast('👑 元嬰出竅護主！', '回復 40% 氣血並瞬移脫險（每場限 1 次）');
         return;
       }
@@ -19708,8 +20155,8 @@
       const kr = 148 * p.aoeMult;
       state.effects.push({ kind: 'ring', x: ox, y: oy, r: kr, color: '#38bdf8', life: 0.36, maxLife: 0.36 });
       spawnParticles(ox, oy, 10, '#fde047', { spd: 165, size: 3.4, life: 0.35 });
-      for (const e of state.enemies) if (!e.dead && !e.isEventObj && Math.hypot(e.x - ox, e.y - oy) <= kr + e.r) dealDamage(e, 68 + p.level * 2.6, 'wind_dash', { isProc: true, stun: 0.45, slow: 1.5, color: '#7dd3fc' });
-      addFloatText(ox, oy - 30, '🦅 鯤鵬風雷殘影！+30%傷', '#7dd3fc', 14, true, false, { life: 1.4, priority: 2 });
+      for (const e of state.enemies) if (!e.dead && !e.isEventObj && Math.hypot(e.x - ox, e.y - oy) <= kr + e.r) dealDamage(e, getRealmProcBaseDmg(p) * 0.85, 'wind_dash', { isProc: true, stun: 0.45, slow: 1.5, color: '#7dd3fc' });
+      pushProcEvent('anc_kunpeng', 'ancient', '🦅', '鯤鵬風雷', '+30%傷', { sigil: true, x: ox, y: oy });
     }
     // Tier 2+ 築基期【御風縮地】: leaves a spiritual afterimage burst at origin slowing & staggering nearby foes!
     if ((p.realmTier || 0) >= 2) {
@@ -19719,14 +20166,14 @@
       spawnParticles(ox, oy, 8, col, { spd: 135, size: 3.2, life: 0.34 });
       for (const e of state.enemies) {
         if (!e.dead && Math.hypot(e.x - ox, e.y - oy) <= br + e.r) {
-          dealDamage(e, Math.round(26 + p.level * 1.0), 'wind_dash', { isProc: true, slow: 1.2, knockback: 90, color: col });
+          dealDamage(e, Math.round(getRealmProcBaseDmg(p) * 0.38), 'wind_dash', { isProc: true, slow: 1.2, knockback: 90, color: col });
         }
       }
     }
     // Riding Mount Signature Dash Special Effects (九大騎寵縮地神通!)
     const eqMount = getEquippedMount(saveData);
     if (eqMount) {
-      const mDmg = Math.round(32 + p.level * 1.45);
+      const mDmg = Math.round(getRealmProcBaseDmg(p) * 0.46);
       const baseAng = Math.atan2(p.dashDy, p.dashDx);
       if (eqMount.id === 'wind_boat') {
         const br = 108;
@@ -19742,7 +20189,7 @@
         for (let i = 0; i < 3; i++) {
           const tgt = ts[i % Math.max(1, ts.length)];
           const a = tgt ? Math.atan2(tgt.y - oy, tgt.x - ox) : (baseAng + (i - 1) * 0.36);
-          state.projectiles.push({ kind: 'fire_orb', x: ox, y: oy, vx: Math.cos(a) * 460, vy: Math.sin(a) * 460, r: 6.5, dmg: Math.round(mDmg * 0.85), sid: 'mount_dash', pierce: 1, hitSet: new Set(), color: '#f472b6', life: 1.05, homing: true });
+          state.projectiles.push({ kind: 'fire_orb', x: ox, y: oy, vx: Math.cos(a) * 460, vy: Math.sin(a) * 460, r: 6.5, dmg: Math.round(mDmg * 0.85), sid: 'mount_dash', pierce: 1, hitSet: new Set(), color: '#f472b6', life: 1.05, homing: true, isProc: true });
         }
         spawnParticles(ox, oy, 5, '#f472b6', { spd: 120, size: 2.8, life: 0.30 });
       } else if (eqMount.id === 'flame_lion') {
@@ -19770,14 +20217,14 @@
       } else if (eqMount.id === 'giant_sword') {
         for (let i = -1; i <= 1; i++) {
           const a = baseAng + i * 0.16;
-          state.projectiles.push({ kind: 'sword', x: ox, y: oy, vx: Math.cos(a) * 620, vy: Math.sin(a) * 620, r: 8.5, dmg: Math.round(mDmg * 0.95), sid: 'mount_dash', pierce: 4, hitSet: new Set(), color: '#38bdf8', life: 0.95 });
+          state.projectiles.push({ kind: 'sword', x: ox, y: oy, vx: Math.cos(a) * 620, vy: Math.sin(a) * 620, r: 8.5, dmg: Math.round(mDmg * 0.95), sid: 'mount_dash', pierce: 4, hitSet: new Set(), color: '#38bdf8', life: 0.95, isProc: true });
         }
       } else if (eqMount.id === 'golden_roc') {
         const ts = findNearest(ox, oy, 480, 5);
         for (let i = 0; i < 5; i++) {
           const tgt = ts[i % Math.max(1, ts.length)];
           const a = tgt ? Math.atan2(tgt.y - oy, tgt.x - ox) : (baseAng + (i - 2) * 0.22);
-          state.projectiles.push({ kind: 'feather', x: ox, y: oy, vx: Math.cos(a) * 580, vy: Math.sin(a) * 580, r: 7.0, dmg: Math.round(mDmg * 0.72), sid: 'mount_dash', pierce: 2, hitSet: new Set(), color: '#facc15', life: 1.0, homing: true, bossBonus: 1.20 });
+          state.projectiles.push({ kind: 'feather', x: ox, y: oy, vx: Math.cos(a) * 580, vy: Math.sin(a) * 580, r: 7.0, dmg: Math.round(mDmg * 0.72), sid: 'mount_dash', pierce: 2, hitSet: new Set(), color: '#facc15', life: 1.0, homing: true, bossBonus: 1.20, isProc: true });
         }
       } else if (eqMount.id === 'celestial_phoenix') {
         const clearR = 165;
@@ -20679,20 +21126,21 @@
         state.projectiles.push({
           kind: 'sword', x: p.x, y: p.y, vx: Math.cos(ba) * 600, vy: Math.sin(ba) * 600,
           r: 8.5, dmg: Math.max(24, baseDmg * 0.55), sid, pierce: 3, hitSet: new Set(),
-          color: '#fde047', life: 1.05, homing: true,
+          color: '#fde047', life: 1.05, homing: true, isProc: true,
         });
       });
       if (Math.random() < 0.35) {
-        addFloatText(p.x, p.y - 40, '🌈 質變靈韻重擊！', '#fde047', 13, true);
+        pushProcEvent('tr_echo', 'realm', '🌈', '質變靈韻重擊', '重放');
         castSkill(sid, rawLv, true);
       }
     }
     // ⚔️ 青元劍宗【青元劍訣套裝】5 件：每施放 2 次任意劍宗主動神通齊射 8 道追蹤金雷劍氣貫穿全場!
     if (!isEcho && hasSet5(p, 'sword') && sk.req === 'sword' && (++p.swordCastCounter % 2 === 0)) {
+      pushProcEvent('set_sword', 'set5', '⚔️', '青元劍訣', '8道金雷', { sigil: true, x: p.x, y: p.y });
       const s5Map = new Map();
       for (let k = 0; k < 8; k++) {
         const a = (k / 8) * Math.PI * 2;
-        state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 560, vy: Math.sin(a) * 560, r: 9.0, dmg: baseDmg * 0.90, sid, pierce: 5, hitSet: new Set(), castHitMap: s5Map, multiHitMult: 0.45, color: '#fde047', life: 1.10, homing: true, isProc: true });
+        state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 560, vy: Math.sin(a) * 560, r: 9.0, dmg: baseDmg * 0.90 * getSet5Amp(p, 'sword'), sid, pierce: 5, hitSet: new Set(), castHitMap: s5Map, multiHitMult: 0.45, color: '#fde047', life: 1.10, homing: true, isProc: true });
       }
     }
     // 🏮 黃楓法寶閣【鎮天古印套裝】5 件：每施放 3 次神通鎖定首領或最高血敵人天降【太古翻天巨印】(240% 重擊 + 1s 暈眩)!
@@ -20701,14 +21149,14 @@
       if (tgt) {
         const sr = 98 * aoe;
         state.effects.push({ kind: 'seal', x: tgt.x, y: tgt.y, r: sr, color: '#fde047', life: 0.45, maxLife: 0.45 });
-        addFloatText(tgt.x, tgt.y - tgt.r - 14, '🏮 太古翻天巨印！', '#fde047', 14, true);
-        for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - tgt.x, e.y - tgt.y) <= sr + e.r) dealDamage(e, baseDmg * 2.40, sid, { isProc: true, stun: 1.0, knockback: 220, color: '#fde047' });
+        pushProcEvent('set_artifact_c', 'set5', '🏮', '太古翻天巨印', '', { sigil: true, x: tgt.x, y: tgt.y });
+        for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - tgt.x, e.y - tgt.y) <= sr + e.r) dealDamage(e, baseDmg * 2.40 * getSet5Amp(p, 'artifact_c'), sid, { isProc: true, stun: 1.0, knockback: 220, color: '#fde047' });
       }
     }
     // Talisman Sect Innate Trait 【雙符連發】 + 【焚天火符套裝】 + 法寶【太乙朱砂天筆／太極萬符寶鑑】!
     const talEchoChance = 0.24 + (hasSet3(p, 'talisman_b') ? 0.15 : 0) + (tmCast.talEchoChance || 0);
     if (!isEcho && p.sectId === 'talisman' && sk.cat === 'magic' && Math.random() < talEchoChance) {
-      addFloatText(p.x, p.y - 36, '📜 雙符連發！', '#c4b5fd', 14, true);
+      pushProcEvent('sect_tal_echo', 'misc', '📜', '雙符連發');
       spawnParticles(p.x, p.y, 6, '#a5b4fc', { spd: 120, size: 3.4, life: 0.32 });
       if (tmCast.talEchoStack) {
         p.trTalEchoStacks = Math.min(5, (p.trTalEchoStacks || 0) + 1);
@@ -20717,7 +21165,7 @@
       if (hasSet5(p, 'talisman_b')) {
         p.setTalBTimer = 3.0;
         const ft = near || { x: p.x + Math.cos(aim) * 140, y: p.y + Math.sin(aim) * 140 };
-        state.zones.push({ kind: 'fire', x: ft.x, y: ft.y, r: 96 * aoe, dmg: baseDmg * 0.72 * hundunZoneDmg, sid, tick: 0.08, tickRate: 0.36, life: 4.0 + hundunZoneDur, maxLife: 4.0 + hundunZoneDur });
+        state.zones.push({ kind: 'fire', x: ft.x, y: ft.y, r: 96 * aoe, dmg: baseDmg * 0.72 * hundunZoneDmg * getSet5Amp(p, 'talisman_b'), sid, tick: 0.08, tickRate: 0.36, life: 4.0 + hundunZoneDur, maxLife: 4.0 + hundunZoneDur, isProc: true });
       }
       castSkill(sid, rawLv, true);
     }
@@ -20729,8 +21177,9 @@
         for (let i = 0; i < 5; i++) {
           const t = ts[i % ts.length];
           const a = Math.atan2(t.y - p.y, t.x - p.x) + (ts.length < 5 ? (i - 2) * 0.14 : 0);
-          state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 620, vy: Math.sin(a) * 620, r: 9.5, dmg: Math.max(42, baseDmg * 0.85), sid, pierce: 5, hitSet: new Set(), castHitMap, multiHitMult: 0.58, color: '#5eead4', life: 1.15, homing: true, bossBonus: 1.40, isProc: true });
+          state.projectiles.push({ kind: 'sword', x: p.x, y: p.y, vx: Math.cos(a) * 620, vy: Math.sin(a) * 620, r: 9.5, dmg: Math.max(42, baseDmg * 0.85) * getSet5Amp(p, 'rogue'), sid, pierce: 5, hitSet: new Set(), castHitMap, multiHitMult: 0.58, color: '#5eead4', life: 1.15, homing: true, bossBonus: 1.40, isProc: true });
         }
+        pushProcEvent('set_rogue', 'set5', '☯️', '百家歸一', '五行劍氣', { sigil: true, x: p.x, y: p.y });
         spawnParticles(p.x, p.y, 6, '#5eead4', { spd: 130, size: 3.2, life: 0.30 });
       }
     }
@@ -20745,7 +21194,7 @@
         if (dVal > bestD) { bestD = dVal; bestSid = kSid; bestLv = kLv; }
       }
       const _ztName = (SKILLS[bestSid] && SKILLS[bestSid].name) ? SKILLS[bestSid].name : '神通';
-      addFloatText(p.x, p.y - 46, `🍾 歲月逆轉・重放【${_ztName}】！`, '#fb7185', 15, true, false, { life: 1.65, priority: 2 });
+      pushProcEvent('anc_zhangtian', 'ancient', '🍾', '歲月逆轉', _ztName, { sigil: true, x: p.x, y: p.y });
       castSkill(bestSid, bestLv, true);
     }
   }
@@ -23068,9 +23517,12 @@
     if (p.spiritHaste > 0) p.spiritHaste = Math.max(0, p.spiritHaste - dt);
     // Expanded 真＊暗金 + 21綠套 + 12上古＊暗金 Power Timers & Periodic Procs
     if (p.legCdCritIcd > 0) p.legCdCritIcd = Math.max(0, p.legCdCritIcd - dt);
+    if (p.legThunderIcd > 0) p.legThunderIcd = Math.max(0, p.legThunderIcd - dt);
     if (p.legCounterCd > 0) p.legCounterCd = Math.max(0, p.legCounterCd - dt);
     if (p.legNovaCd > 0) p.legNovaCd = Math.max(0, p.legNovaCd - dt);
     if (p.legBurnBoomCd > 0) p.legBurnBoomCd = Math.max(0, p.legBurnBoomCd - dt);
+    if (p.setBladeBBoomCd > 0) p.setBladeBBoomCd = Math.max(0, p.setBladeBBoomCd - dt);
+    if (p.setArtBBoomCd > 0) p.setArtBBoomCd = Math.max(0, p.setArtBBoomCd - dt);
     if (p.poisonDetCd > 0) p.poisonDetCd = Math.max(0, p.poisonDetCd - dt);
     if (p.poisonSpreadCd > 0) p.poisonSpreadCd = Math.max(0, p.poisonSpreadCd - dt);
     if (p.legAegisLowCd > 0) p.legAegisLowCd = Math.max(0, p.legAegisLowCd - dt);
@@ -23084,6 +23536,7 @@
     if (p.setSpiritCCd > 0) p.setSpiritCCd = Math.max(0, p.setSpiritCCd - dt);
     if (p.setSpiritCTimer > 0) { p.setSpiritCTimer = Math.max(0, p.setSpiritCTimer - dt); if (p.setSpiritCTimer <= 0) p.setSpiritCStacks = 0; }
     if (p.setGhostBExplodeCd > 0) p.setGhostBExplodeCd = Math.max(0, p.setGhostBExplodeCd - dt);
+    if (p.setGhostCDodgeCd > 0) p.setGhostCDodgeCd = Math.max(0, p.setGhostCDodgeCd - dt);
     if (p.setGhostCBuffTimer > 0) p.setGhostCBuffTimer = Math.max(0, p.setGhostCBuffTimer - dt);
     if (p.setRogueCTimer > 0) p.setRogueCTimer = Math.max(0, p.setRogueCTimer - dt);
     if (p.ancZhangtianCd > 0) p.ancZhangtianCd = Math.max(0, p.ancZhangtianCd - dt);
@@ -23116,7 +23569,7 @@
         p.trCdTrimCd = 8.0;
         for (const sidKey of Object.keys(p.skillTimers || {})) if ((p.skillTimers[sidKey] || 0) > 0.1) p.skillTimers[sidKey] = Math.max(0.05, p.skillTimers[sidKey] - tmTick.periodicCdTrim);
         healPlayer(Math.max(8, Math.round(p.maxHp * 0.08)), false);
-        addFloatText(p.x, p.y - 36, '🌳 綠液灌頂！冷卻縮減+回血', '#4ade80', 13, true);
+        pushProcEvent('tr_green_liquid', 'misc', '🌳', '綠液灌頂', '減CD+回血');
       }
     }
     if (!state.stageCleared && (tmTick.periodicShieldPct || 0) > 0) {
@@ -23136,7 +23589,7 @@
           for (const pe of poisoned.slice(0, 12)) {
             dealDamage(pe, Math.max(40, (pe.poisonBaseDmg || 20) * (pe.poisonStacks || 1) * 2.2), 'venom_miasma', { isProc: true, color: '#4ade80' });
           }
-          addFloatText(p.x, p.y - 34, '🧪 萬毒共振！', '#4ade80', 13, true);
+          pushProcEvent('tr_poison_pulse', 'misc', '🧪', '萬毒共振');
         } else p.trPoisonPulseCd = 0.8;
       }
     }
@@ -23169,7 +23622,7 @@
               }
             }
           }
-          addFloatText(p.x, p.y - 34, isQL ? '🪷 青蓮護盾凝聚' : hasQiankunBelt ? '🎗️ 乾坤護盾・震退' : '🛡️ 玄天靈盾凝聚', isQL ? '#fda4af' : hasQiankunBelt ? '#6ee7b7' : '#fde047', 13.5, true, false, { life: (isQL || hasQiankunBelt) ? 1.4 : 1.2, priority: (isQL || hasQiankunBelt) ? 2 : 1 });
+          pushProcEvent(isQL ? 'anc_qinglian' : hasQiankunBelt ? 'anc_qiankun_belt' : 'leg_shield', (isQL || hasQiankunBelt) ? 'ancient' : 'misc', isQL ? '🪷' : hasQiankunBelt ? '🎗️' : '🛡️', isQL ? '青蓮護盾' : hasQiankunBelt ? '乾坤護盾' : '玄天靈盾', hasQiankunBelt ? '震退' : '', { sigil: isQL || hasQiankunBelt, x: p.x, y: p.y });
         }
       }
     } else if (!hasSet5(p, 'blade_c') && !hasSet5(p, 'ghost_c') && !hasPeriodicTrShield && !(p.rootMods && (p.rootMods.periodicShieldPct || 0) > 0)) {
@@ -23218,7 +23671,7 @@
             p.rootLightningCd = rmTick.lightningCd;
             const lFloor = (rmTick.lightningBase || 12) + p.level * (rmTick.lightningLv || 1.1);
             const ld = consumeRootPerDmg(rmTick.lightningFrac || 0.04, lFloor, 1);
-            dealDamage(tgt, ld, 'palm_thunder', { isProc: true, color: '#fde047', stun: 0.35 });
+            dealDamage(tgt, ld, 'palm_thunder', { isProc: true, useMaxCat: true, color: '#fde047', stun: 0.35 });
             state.effects.push({ kind: 'pillar', isRootFx: true, vfxAlpha: 0.90, x: tgt.x, y: tgt.y, r: 62, color: '#fde047', life: 0.34, maxLife: 0.34 });
             state.effects.push({ kind: 'root_lightning', isRootFx: true, vfxAlpha: 0.88, tierIdx: 2, x: tgt.x, y: tgt.y, r: 54, scale: 1.0, color: '#fde047', accent: '#c084fc', life: 0.38, maxLife: 0.38 });
             spawnParticles(tgt.x, tgt.y, lowPowerMode ? 5 : 10, '#fef08a', { spd: 145, size: 3.0, life: 0.30 });
@@ -23237,7 +23690,7 @@
             spawnParticles(p.x, p.y, lowPowerMode ? 6 : 12, '#bae6fd', { spd: 150, size: 3.2, life: 0.36 });
             const fFloor = (rmTick.frostBase || 8) + p.level * (rmTick.frostLv || 0.65);
             const fd = consumeRootPerDmg(rmTick.frostFrac || 0.03, fFloor, near.length);
-            for (const fe of near) dealDamage(fe, fd, 'spirit_shock', { isProc: true, slow: 2.5, freeze: rmTick.frostFreezeDur || 0.6, color: '#7dd3fc' });
+            for (const fe of near) dealDamage(fe, fd, 'spirit_shock', { isProc: true, useMaxCat: true, slow: 2.5, freeze: rmTick.frostFreezeDur || 0.6, color: '#7dd3fc' });
           } else p.rootFrostCd = 0.8;
         }
       }
@@ -23264,8 +23717,8 @@
           p.setSpiritBCd = 4.0;
           const a = Math.atan2(tgt.y - p.y, tgt.x - p.x);
           tgt.spiritBVulnTimer = 4.0;
-          state.projectiles.push({ kind: 'beam_wave', x: p.x, y: p.y, vx: Math.cos(a) * 680, vy: Math.sin(a) * 680, r: 28 * p.aoeMult, dmg: Math.round((85 + p.level * 3.8) * 2.2), sid: 'puppet_guardian', pierce: 14, hitSet: new Set(), color: '#34d399', life: 0.9, isProc: true, bossBonus: 1.25 });
-          addFloatText(p.x, p.y - 36, '🤖 大衍滅妖靈砲！', '#6ee7b7', 13, true);
+          state.projectiles.push({ kind: 'beam_wave', x: p.x, y: p.y, vx: Math.cos(a) * 680, vy: Math.sin(a) * 680, r: 28 * p.aoeMult, dmg: Math.round(getRealmProcBaseDmg(p) * 2.20 * getSet5Amp(p, 'spirit_b')), sid: 'puppet_guardian', pierce: 14, hitSet: new Set(), color: '#34d399', life: 0.9, isProc: true, bossBonus: 1.25 });
+          pushProcEvent('set_spirit_b', 'set5', '🤖', '大衍滅妖靈砲', '易傷+25%', { sigil: true, x: p.x, y: p.y });
         } else p.setSpiritBCd = 0.5;
       }
     }
@@ -23276,10 +23729,11 @@
         const ts = state.enemies.filter(e => !e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= 560).sort((a, b) => ((b.isBoss ? 1e9 : 0) + b.hp) - ((a.isBoss ? 1e9 : 0) + a.hp)).slice(0, 4);
         if (ts.length) {
           p.setGhostCCd = 3.0;
+          pushProcEvent('set_ghost_c', 'set5', '👻', '九幽索命鬼王', '4鬼', { sigil: true, x: p.x, y: p.y });
           for (let gi = 0; gi < 4; gi++) {
             const gt = ts[gi % ts.length];
             const ga = Math.atan2(gt.y - p.y, gt.x - p.x) + (gi - 1.5) * 0.14;
-            state.projectiles.push({ kind: 'soul', x: p.x, y: p.y, vx: Math.cos(ga) * 560, vy: Math.sin(ga) * 560, r: 10, dmg: 65 + p.level * 2.8, sid: 'soul_banner', pierce: 3, hitSet: new Set(), color: '#e879f9', life: 1.25, homing: true, bossBonus: 1.30, isProc: true, forceCrit: true });
+            state.projectiles.push({ kind: 'soul', x: p.x, y: p.y, vx: Math.cos(ga) * 560, vy: Math.sin(ga) * 560, r: 10, dmg: getRealmProcBaseDmg(p) * 0.58 * getSet5Amp(p, 'ghost_c'), sid: 'soul_banner', pierce: 3, hitSet: new Set(), color: '#e879f9', life: 1.25, homing: true, bossBonus: 1.30, isProc: true, forceCrit: true });
           }
         } else p.setGhostCCd = 0.5;
       }
@@ -23292,7 +23746,7 @@
         const pr = 195 * p.aoeMult;
         state.enemyProjs = state.enemyProjs.filter(ep => Math.hypot(ep.x - p.x, ep.y - p.y) > pr);
         state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: pr, color: '#2dd4bf', life: 0.34, maxLife: 0.34 });
-        addFloatText(p.x, p.y - 42, '🦚 五色神光・清彈幕！', '#5eead4', 13.5, true, false, { life: 1.35, priority: 2 });
+        pushProcEvent('anc_peacock', 'ancient', '🦚', '五色神光', '清彈幕 +25%', { sigil: true, x: p.x, y: p.y });
       }
     }
     // 👑 上古＊暗金【靈界通天靈寶佩】：每 6 秒鎖定首領／菁英降下 260% 必爆【通天混沌神雷】並破防 25% (4s)!
@@ -23304,14 +23758,14 @@
           p.ancTongtianCd = 6.0;
           tgt.ancTongtianShred = 4.0;
           state.effects.push({ kind: 'pillar', x: tgt.x, y: tgt.y, r: 92 * p.aoeMult, color: '#fb7185', life: 0.42, maxLife: 0.42 });
-          addFloatText(tgt.x, tgt.y - tgt.r - 16, '⚡ 通天混沌神雷！', '#fda4af', 15, true, false, { life: 1.5, priority: 2 });
-          dealDamage(tgt, Math.round((95 + p.level * 4.2) * 2.60), 'immortal_thunder', { isProc: true, forceCrit: true, stun: 0.7, color: '#fda4af' });
+          pushProcEvent('anc_tongtian', 'ancient', '⚡', '通天混沌神雷', '必爆破防', { sigil: true, x: tgt.x, y: tgt.y });
+          dealDamage(tgt, Math.round(getRealmProcBaseDmg(p) * 2.60), 'immortal_thunder', { isProc: true, useMaxCat: true, forceCrit: true, stun: 0.7, color: '#fda4af' });
         } else p.ancTongtianCd = 0.6;
       }
     }
     if (p.sectId === 'artifact' && !p.aegisReady) {
       p.aegisCd = (p.aegisCd || 0) - dt;
-      if (p.aegisCd <= 0) { p.aegisReady = true; p.aegisCd = 0; addFloatText(p.x, p.y - 34, '🛡️ 玄光護盾凝聚', '#fde047', 12.5, true, false, { life: 1.2, priority: 1 }); }
+      if (p.aegisCd <= 0) { p.aegisReady = true; p.aegisCd = 0; pushProcEvent('sect_aegis', 'misc', '🛡️', '玄光護盾就緒'); }
     }
     // Tier 1+ 煉氣期【護體靈光】18s recharge
     if ((p.realmTier || 0) >= 1 && !p.qiVeilReady) {
@@ -23339,7 +23793,7 @@
           p.jindanPulseCd = 9.5;
           state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: pr, color: '#f59e0b', life: 0.42, maxLife: 0.42 });
           spawnParticles(p.x, p.y, 10, '#fde047', { spd: 145, size: 3.0, life: 0.36 });
-          addFloatText(p.x, p.y - 36, '🌟 金丹靈壓破甲', '#fde047', 12, true);
+          pushProcEvent('realm_jindan', 'realm', '🌟', '金丹靈壓', '破甲');
         } else {
           p.jindanPulseCd = 0.6;
         }
@@ -23397,11 +23851,11 @@
           const hasNear = state.enemies.some(e => !e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= 380);
           if (hasNear) {
             p.huashenDomainTimer = 3.5;
-            p.huashenDomainCd = 10.0;
+            p.huashenDomainCd = 6.5; // 3.5s 持續 + 6.5s 間隔 = 精準 10.0s 總週期
             p.huashenHealTick = 0.5;
             state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 195, color: '#5eead4', life: 0.48, maxLife: 0.48 });
             state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 145, color: '#fde047', life: 0.42, maxLife: 0.42 });
-            addFloatText(p.x, p.y - 44, '🌌 天地元氣領域展開！', '#5eead4', 15, true, false, { life: 1.6, priority: 2 });
+            pushProcEvent('realm_huashen', 'realm', '🌌', '天地元氣領域', '3.5s', { sigil: true, x: p.x, y: p.y, r: 86 });
           } else {
             p.huashenDomainCd = 0.5;
           }
@@ -23442,8 +23896,8 @@
         p.ancKunpengMoveT = 0; p.ancKunpengTimer = 3.0;
         const kr = 140 * p.aoeMult;
         state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: kr, color: '#38bdf8', life: 0.34, maxLife: 0.34 });
-        addFloatText(p.x, p.y - 40, '🦅 鯤鵬風雷爆！+30%傷', '#7dd3fc', 14, true, false, { life: 1.4, priority: 2 });
-        for (const e of state.enemies) if (!e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= kr + e.r) dealDamage(e, 64 + p.level * 2.5, 'wind_dash', { isProc: true, slow: 1.4, color: '#7dd3fc' });
+        pushProcEvent('anc_kunpeng', 'ancient', '🦅', '鯤鵬風雷', '+30%傷', { sigil: true, x: p.x, y: p.y });
+        for (const e of state.enemies) if (!e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= kr + e.r) dealDamage(e, getRealmProcBaseDmg(p) * 0.80, 'wind_dash', { isProc: true, slow: 1.4, color: '#7dd3fc' });
       }
     }
     if (hasAnc(p, 'anc_qiankun') && !state.stageCleared) {
@@ -23454,8 +23908,8 @@
         p.ancQiankunStopCd = 3.5;
         const qr = 155 * p.aoeMult;
         state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: qr, color: '#fde047', life: 0.36, maxLife: 0.36 });
-        addFloatText(p.x, p.y - 40, '☁️ 步步生蓮・震暈！', '#fde047', 14, true, false, { life: 1.4, priority: 2 });
-        for (const e of state.enemies) if (!e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= qr + e.r) dealDamage(e, 58 + p.level * 2.4, 'wind_dash', { isProc: true, stun: 1.2, knockback: 180, color: '#fde047' });
+        pushProcEvent('anc_qiankun', 'ancient', '☁️', '步步生蓮', '震暈 1.2s', { sigil: true, x: p.x, y: p.y });
+        for (const e of state.enemies) if (!e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= qr + e.r) dealDamage(e, getRealmProcBaseDmg(p) * 0.80, 'wind_dash', { isProc: true, stun: 1.2, knockback: 180, color: '#fde047' });
         p.ancQiankunStacks = Math.max(0, p.ancQiankunStacks - 3);
       }
     }
@@ -23471,7 +23925,7 @@
         for (const e of state.enemies) {
           if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= ar + e.r) {
             hitCnt++;
-            dealDamage(e, Math.round((30 + p.level * 1.15) * auraMult), 'transmute_aura', { isProc: true, slow: 1.2, knockback: 95, color: '#fde047' });
+            dealDamage(e, Math.round(getRealmProcBaseDmg(p) * 0.52 * auraMult), 'transmute_aura', { isProc: true, slow: 1.2, knockback: 95, color: '#fde047' });
           }
         }
         if (hitCnt > 0) {
@@ -23486,7 +23940,7 @@
     }
 
     // Auto-cast Active Skills (+ Dynamic Set CDR from 焚天火符5件 / 萬妖噬魂5件 / 氣運奪天5件!)
-    const dynCdrExtra = ((p.setTalBTimer || 0) > 0 ? 0.12 : 0)
+    const dynCdrExtra = ((p.setTalBTimer || 0) > 0 ? (0.12 * getSet5Amp(p, 'talisman_b')) : 0)
       + ((p.setSpiritCTimer || 0) > 0 ? Math.min(0.18, (p.setSpiritCStacks || 0) * 0.015) : 0)
       + ((p.setRogueCTimer || 0) > 0 ? 0.12 : 0);
     const effCdrNow = Math.min(0.75, (p.cdr || 0) + dynCdrExtra);
@@ -23713,7 +24167,7 @@
           const rehitMult = s.everHit.has(s.target) ? 0.35 : 1.0;
           s.everHit.add(s.target);
           const sHitDmg = (((s.target.isBoss || s.target.isMiniBoss) && s.bossBonus) ? s.dmg * s.bossBonus : s.dmg) * rehitMult;
-          dealDamage(s.target, sHitDmg, s.sid, { fromSummon: true, knockback: s.kind === 'puppet' ? 180 : 60, stun: s.kind === 'puppet' && p.specId === 'sp_puppet' ? 0.5 : 0, poisonStacks: s.poisonOnHit || 0, color: s.color });
+          dealDamage(s.target, sHitDmg, s.sid, { isProc: !!s.isProc, fromSummon: true, knockback: s.kind === 'puppet' ? 180 : 60, stun: s.kind === 'puppet' && p.specId === 'sp_puppet' ? 0.5 : 0, poisonStacks: s.poisonOnHit || 0, color: s.color });
           if (s.explodeR) {
             state.effects.push({ kind: 'ring', x: s.target.x, y: s.target.y, r: s.explodeR, color: '#34d399', life: 0.25, maxLife: 0.25 });
             for (const o of state.enemies) if (o !== s.target && !o.dead && Math.hypot(o.x - s.target.x, o.y - s.target.y) <= s.explodeR + o.r) dealDamage(o, s.dmg * rehitMult * 0.55, s.sid, { isProc: true, fromSummon: true, color: '#6ee7b7' });
@@ -23743,7 +24197,7 @@
           }
           const hitDmg = (((e.isBoss || e.isMiniBoss) && pr.bossBonus) ? pr.dmg * pr.bossBonus : pr.dmg) * castMult;
           const projKb = pr.knockback != null ? pr.knockback : ((SKILLS[pr.sid] && SKILLS[pr.sid].req === 'sword') ? 0 : 30);
-          dealDamage(e, hitDmg, pr.sid, { isProc: !!pr.isProc, forceCrit: !!pr.forceCrit, knockback: projKb, stun: pr.stunOnHit || 0, freeze: pr.freezeOnHit || 0, slow: pr.slowOnHit || 0, poisonStacks: pr.poisonOnHit || 0, poisonBonusPct: pr.poisonBonus || 0, poisonDetonate: !!pr.poisonDetonate, color: pr.color });
+          dealDamage(e, hitDmg, pr.sid, { isProc: !!pr.isProc, useMaxCat: !!pr.useMaxCat, forceCrit: !!pr.forceCrit, knockback: projKb, stun: pr.stunOnHit || 0, freeze: pr.freezeOnHit || 0, slow: pr.slowOnHit || 0, poisonStacks: pr.poisonOnHit || 0, poisonBonusPct: pr.poisonBonus || 0, poisonDetonate: !!pr.poisonDetonate, color: pr.color });
           if (pr.leechOnce > 0) { healPlayer(Math.max(3, Math.round(p.maxHp * pr.leechOnce)), false); pr.leechOnce = 0; }
           if (pr.lotusBloomR) {
             state.effects.push({ kind: 'ring', x: pr.x, y: pr.y, r: pr.lotusBloomR, color: '#fef08a', life: 0.30, maxLife: 0.30 });
@@ -23868,6 +24322,7 @@
           zoneHits++;
           const zDmg = ((e.isBoss || e.isMiniBoss) && z.bossBonus) ? (z.dmg * z.bossBonus) : z.dmg;
           dealDamage(e, zDmg, z.sid, {
+            isProc: !!z.isProc,
             bonusCrit: ghostBonusCrit,
             poisonStacks: z.poison || (z.kind === 'poison' ? 1 : 0),
             poisonBonusPct: z.poisonBonus || 0,
@@ -23929,7 +24384,7 @@
         e.legBurnTick = (e.legBurnTick || 0.5) - dt;
         if (e.legBurnTick <= 0 && !e.dead) {
           e.legBurnTick += 0.5;
-          dealDamage(e, (e.legBurnDps || 2) * 0.5, e.legBurnSid || 'fireball', { isProc: true, color: '#fb923c' });
+          dealDamage(e, (e.legBurnDps || 2) * 0.5, e.legBurnSid || 'fire_orb', { isProc: true, useMaxCat: !e.legBurnSid, color: '#fb923c' });
           if (e.dead) continue;
         }
       }
@@ -26313,6 +26768,58 @@
           ctx.fillStyle = c5[k]; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.2;
           ctx.beginPath(); ctx.arc(fx.x + Math.cos(oa) * rr * 0.92, fx.y + Math.sin(oa) * rr * 0.54 - 8, 5.2 * a + 1.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         }
+      } else if (fx.kind === 'proc_sigil') {
+          const rr = (fx.r || 60) * (0.58 + inv * 0.56);
+          const isAnc = fx.style === 'ancient', isSet = fx.style === 'set5';
+          const mainRgb = isAnc ? '200,75,82' : isSet ? '82,178,130' : '176,130,200';
+          const mainCol = isAnc ? '#d4626a' : isSet ? '#58b484' : '#b488cc';
+          ctx.translate(fx.x, fx.y); ctx.scale(1, 0.54); ctx.lineJoin = 'round';
+          if (isSet) {
+            ctx.rotate(inv * 0.45);
+            const drawOct = (rad) => {
+              ctx.beginPath();
+              for (let k = 0; k < 8; k++) {
+                const oa = (k / 8) * Math.PI * 2 + Math.PI / 8;
+                const px = Math.cos(oa) * rad, py = Math.sin(oa) * rad;
+                if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+              }
+              ctx.closePath();
+            };
+            ctx.fillStyle = `rgba(${mainRgb},${(0.19 * a).toFixed(3)})`; drawOct(rr); ctx.fill();
+            ctx.strokeStyle = `rgba(${GB_INK_RGB},${(0.68 * a).toFixed(3)})`; ctx.lineWidth = 4.6; drawOct(rr); ctx.stroke();
+            ctx.strokeStyle = mainCol; ctx.lineWidth = 2.4; drawOct(rr); ctx.stroke();
+            if (!lowPowerMode) {
+              ctx.rotate(-inv * 0.9);
+              ctx.strokeStyle = `rgba(232,196,104,${(0.90 * a).toFixed(3)})`; ctx.lineWidth = 1.5; drawOct(rr * 0.72); ctx.stroke();
+              ctx.fillStyle = `rgba(${GB_IVORY_RGB},${(0.85 * a).toFixed(3)})`;
+              for (let k = 0; k < 4; k++) { const oa = (k / 4) * Math.PI * 2; ctx.beginPath(); ctx.arc(Math.cos(oa) * rr * 0.72, Math.sin(oa) * rr * 0.72, 2.2, 0, Math.PI * 2); ctx.fill(); }
+            }
+          } else {
+            ctx.fillStyle = `rgba(${mainRgb},${((isAnc ? 0.19 : 0.15) * a).toFixed(3)})`;
+            ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = `rgba(${GB_INK_RGB},${(0.68 * a).toFixed(3)})`; ctx.lineWidth = isAnc ? 4.8 : 4.2;
+            ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
+            ctx.strokeStyle = mainCol; ctx.lineWidth = isAnc ? 2.5 : 2.1;
+            ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
+            if (!lowPowerMode) {
+              ctx.rotate(isAnc ? inv * 0.8 : -inv * 0.5);
+              ctx.strokeStyle = `rgba(232,196,104,${(0.92 * a).toFixed(3)})`; ctx.lineWidth = 1.5;
+              ctx.beginPath(); ctx.arc(0, 0, rr * 0.74, 0, Math.PI * 2); ctx.stroke();
+              if (isAnc) {
+                for (let k = 0; k < 4; k++) {
+                  ctx.save(); ctx.rotate((k / 4) * Math.PI * 2); ctx.translate(rr, 0); ctx.rotate(Math.PI / 4);
+                  ctx.fillStyle = '#e8c468'; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.2;
+                  ctx.fillRect(-3.6, -3.6, 7.2, 7.2); ctx.strokeRect(-3.6, -3.6, 7.2, 7.2);
+                  ctx.restore();
+                }
+              } else {
+                for (let k = 0; k < 8; k++) {
+                  const ta = (k / 8) * Math.PI * 2;
+                  ctx.beginPath(); ctx.moveTo(Math.cos(ta) * rr * 0.84, Math.sin(ta) * rr * 0.84); ctx.lineTo(Math.cos(ta) * rr * 1.04, Math.sin(ta) * rr * 1.04); ctx.stroke();
+                }
+              }
+            }
+          }
       } else {
         const rr = fx.r * (0.30 + inv * 0.72);
         ctx.fillStyle = `rgba(${fRgb},0.10)`; ctx.beginPath(); ctx.arc(fx.x, fx.y, rr, 0, Math.PI * 2); ctx.fill();
@@ -32292,6 +32799,7 @@
     scene = 'town'; activeModal = saveLockedByRemoteEpoch ? 'forceReload' : null; state = null; townPlayer = { x: -22, y: 16, dir: 1, walkPhase: 0 };
     if (zoneToastTimer) { clearTimeout(zoneToastTimer); zoneToastTimer = null; }
     const ztc = document.getElementById('zoneToastContainer'); if (ztc) ztc.innerHTML = '';
+    clearProcHud();
     document.getElementById('hudLayer').classList.remove('hidden');
     document.getElementById('townTopBanner').classList.remove('hidden');
     const tsb = document.getElementById('townSocialBar'); if (tsb) tsb.classList.remove('hidden');
@@ -33290,6 +33798,7 @@
       bar.appendChild(es);
     }
     const strip = document.getElementById('hudSetStrip');
+    if (strip) { strip.innerHTML = ''; return; }
     const chips = [];
     for (const trSid of getTransmutedSkillIds()) {
       if (SKILLS[trSid]) {
@@ -33439,9 +33948,11 @@
 
     if (scene === 'town') {
       setHudStonesText(saveData.stones);
+      clearProcHud();
       return;
     }
-    if (scene !== 'combat' || !state) return;
+    if (scene !== 'combat' || !state) { clearProcHud(); return; }
+    updateProcHud(pObj, true);
     const rp = Math.min(100, ((pObj.runExp || 0) / Math.max(1, pObj.runExpToNext || 1)) * 100);
     document.getElementById('hudRunExpBar').style.width = `${rp}%`;
     document.getElementById('hudRunExpText').textContent = `局內 Lv.${pObj.runLevel || 1}`;
