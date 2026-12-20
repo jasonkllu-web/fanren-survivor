@@ -1032,6 +1032,12 @@
     border: 1px solid rgba(250,204,21,0.75); pointer-events: none;
   }
   .bag-tile.is-unid .bag-tile-lock { top: 14px; }
+  .bag-tile-sb {
+    position: absolute; top: 2px; left: 2px; font-size: 8px; font-weight: 900; line-height: 1;
+    color: #fbcfe8; background: rgba(74,4,46,0.92); border-radius: 3px; padding: 1px 2.5px;
+    border: 1px solid rgba(244,114,182,0.82); pointer-events: none;
+  }
+  .bag-tile.has-enh .bag-tile-sb { top: 14px; }
   .bag-tile-lv {
     position: absolute; bottom: 2px; left: 2px; font-size: 9px; font-weight: 900; line-height: 1;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -1073,6 +1079,8 @@
     .bag-tile-enh { font-size: 6.5px; padding: 0.5px 1.5px; top: 1px; left: 1px; }
   .bag-tile-lock { font-size: 6.5px; padding: 0 1px; top: 1px; right: 1px; }
   .bag-tile.is-unid .bag-tile-lock { top: 11px; }
+  .bag-tile-sb { font-size: 6.5px; padding: 0.5px 1.5px; top: 1px; left: 1px; }
+  .bag-tile.has-enh .bag-tile-sb { top: 11px; }
     .bag-tile-lv { font-size: 7px; padding: 0.5px 1.5px; bottom: 1px; left: 1px; }
     .bag-tile-socks { bottom: 1.5px; right: 1.5px; gap: 1.5px; }
     .bag-sock-pip { width: 3.5px; height: 3.5px; }
@@ -2777,6 +2785,146 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
   }
+
+  /* ==================== WANBAO MARKET (紫靈仙子・萬寶樓) ==================== */
+  .mkt-win { border-color: #d97706 !important; max-width: 960px; width: 100%; }
+  .mkt-hdr {
+    background: linear-gradient(90deg, #2d142c 0%, #4a1d3d 48%, #3b1c0c 100%);
+    border-bottom: 1.5px solid #f59e0b;
+    padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap;
+  }
+  .mkt-hdr-l { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; flex-wrap: wrap; }
+  .mkt-hdr-r { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .mkt-pill {
+    display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
+    border: 1px solid rgba(251,191,36,0.55); background: rgba(15,10,20,0.68); color: #fde68a;
+  }
+  .mkt-pill.is-season { border-color: rgba(192,132,252,0.72); background: rgba(59,7,100,0.72); color: #f3e8ff; }
+  .mkt-pill.is-eternal { border-color: rgba(45,212,191,0.65); background: rgba(17,58,56,0.72); color: #99f6e4; }
+  .mkt-tabs {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+    padding: 8px 12px; background: rgba(16,13,22,0.92); border-bottom: 1px solid rgba(245,158,11,0.22); flex-shrink: 0;
+  }
+  .mkt-tab-btn {
+    padding: 7px 6px; font-size: 12px; font-weight: 900; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; white-space: nowrap;
+    background: rgba(26,22,36,0.92); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.32); cursor: pointer;
+    transition: border-color 0.14s, background 0.14s, color 0.14s;
+  }
+  .mkt-tab-btn.active {
+    background: linear-gradient(180deg, rgba(146,64,14,0.94), rgba(92,35,9,0.96));
+    color: #fef3c7; border-color: #fbbf24; box-shadow: 0 0 10px rgba(245,158,11,0.24);
+  }
+  .mkt-tab-badge {
+    padding: 0 5px; border-radius: 999px; font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 900; background: #f59e0b; color: #1c1917; line-height: 1.45;
+  }
+  .mkt-body { padding: 10px 12px; overflow-y: auto; overflow-x: hidden; flex: 1; min-height: 0; }
+  .mkt-banner {
+    border-radius: 9px; padding: 8px 10px; font-size: 11.5px; line-height: 1.45; margin-bottom: 9px;
+    border: 1px solid rgba(245,158,11,0.45); background: rgba(45,25,12,0.75); color: #fde68a;
+  }
+  .mkt-banner.is-err { border-color: rgba(248,113,113,0.6); background: rgba(69,10,10,0.72); color: #fecaca; }
+  .mkt-banner.is-info { border-color: rgba(56,189,248,0.45); background: rgba(12,32,52,0.72); color: #bae6fd; }
+  .mkt-filters {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(140px, 1.4fr); gap: 6px;
+    margin-bottom: 10px;
+  }
+  .mkt-select, .mkt-input {
+    width: 100%; min-width: 0; padding: 6px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 700;
+    background: #101724; color: #f1f5f9; border: 1px solid rgba(148,163,184,0.38); outline: none; box-sizing: border-box;
+  }
+  .mkt-select:focus, .mkt-input:focus { border-color: #f59e0b; }
+  .mkt-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+  }
+  .mkt-card {
+    min-width: 0; border-radius: 10px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px;
+    background: linear-gradient(180deg, rgba(20,25,38,0.96), rgba(13,18,28,0.98));
+    border: 1px solid rgba(148,163,184,0.28); border-left-width: 4px;
+    box-sizing: border-box; overflow: hidden;
+  }
+  .mkt-card-top { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+  .mkt-card-meta { min-width: 0; flex: 1; }
+  .mkt-card-title { font-weight: 900; font-size: 13px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mkt-card-sub { font-size: 10.5px; color: #94a3b8; margin-top: 2px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .mkt-stats-box {
+    background: rgba(7,11,18,0.68); border: 1px solid rgba(148,163,184,0.16); border-radius: 7px;
+    padding: 5px 7px; font-size: 10.5px; line-height: 1.42; display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  }
+  .mkt-stat-row { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mkt-special {
+    font-size: 10px; line-height: 1.38; padding-top: 3px; margin-top: 2px; border-top: 1px dashed rgba(148,163,184,0.22);
+    word-break: break-word;
+  }
+  .mkt-card-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 5px;
+    border-top: 1px solid rgba(255,255,255,0.08); margin-top: auto; flex-wrap: wrap;
+  }
+  .mkt-price-tag {
+    display: inline-flex; align-items: center; gap: 3px; padding: 3px 8px; border-radius: 7px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 900; font-size: 13px;
+    background: rgba(67,20,7,0.85); border: 1px solid rgba(251,146,60,0.72); color: #fed7aa; white-space: nowrap;
+  }
+  .mkt-core-ico {
+    width: 38px; height: 38px; border-radius: 8px; flex-shrink: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 35% 30%, rgba(56,189,248,0.34), rgba(12,24,42,0.95));
+    border: 1.5px solid #38bdf8; font-weight: 900; line-height: 1.05;
+  }
+  .mkt-core-ico.is-boss {
+    background: radial-gradient(circle at 35% 30%, rgba(250,204,21,0.34), rgba(42,22,8,0.95));
+    border-color: #facc15;
+  }
+  .mkt-sell-layout {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 10px; align-items: start;
+  }
+  .mkt-sell-list {
+    display: flex; flex-direction: column; gap: 6px; max-height: 49vh; overflow-y: auto; padding-right: 2px; min-width: 0;
+  }
+  .mkt-pick-row {
+    display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 8px; cursor: pointer;
+    background: rgba(15,23,42,0.84); border: 1.5px solid rgba(148,163,184,0.28); text-align: left; width: 100%; min-width: 0;
+    box-sizing: border-box; transition: border-color 0.12s, background 0.12s;
+  }
+  .mkt-pick-row:hover { border-color: rgba(251,191,36,0.65); }
+  .mkt-pick-row.selected {
+    border-color: #f59e0b; background: rgba(69,32,12,0.58); box-shadow: 0 0 0 1px rgba(251,191,36,0.35);
+  }
+  .mkt-sell-panel {
+    border-radius: 10px; padding: 10px; background: rgba(15,20,32,0.95);
+    border: 1.5px solid rgba(245,158,11,0.48); display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  }
+  .mkt-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mkt-chip {
+    padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer;
+    background: rgba(30,41,59,0.92); color: #fde68a; border: 1px solid rgba(245,158,11,0.42);
+  }
+  .mkt-chip:hover { background: rgba(120,53,15,0.85); border-color: #fbbf24; }
+  .mkt-tax-box {
+    border-radius: 8px; padding: 7px 9px; background: rgba(8,12,20,0.78); border: 1px solid rgba(148,163,184,0.22);
+    font-size: 11.5px; display: flex; flex-direction: column; gap: 3px;
+  }
+  .mkt-tax-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mkt-sec-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-size: 12px; font-weight: 900; color: #fde68a; margin: 4px 0 6px;
+  }
+  .mkt-subtabs { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  @media (max-width: 720px) {
+    .mkt-hdr { padding: 8px 10px; }
+    .mkt-tabs { padding: 6px 8px; gap: 4px; }
+    .mkt-tab-btn { font-size: 11px; padding: 6px 3px; }
+    .mkt-body { padding: 8px; }
+    .mkt-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mkt-filters .mkt-search-wrap { grid-column: 1 / -1; }
+    .mkt-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .mkt-sell-layout { grid-template-columns: minmax(0, 1fr); }
+    .mkt-sell-list { max-height: 30vh; }
+    .mkt-pill { font-size: 10px; padding: 2px 6px; }
+    .mkt-card-title { font-size: 12.5px; }
+  }
 </style>
 </head>
 <body>
@@ -2966,6 +3114,7 @@
       <button id="dockStats" class="xian-btn town-dock-btn"><span class="town-dock-ico">☯️</span><span>仙資</span><span id="dockStatPtsBadge" class="hidden badge-pulse town-dock-badge">+0</span></button>
       <button id="dockAlchemy" class="xian-btn town-dock-btn"><span class="town-dock-ico">⚗️</span><span>煉丹</span></button>
       <button id="dockXutianTreasury" class="xian-btn town-dock-btn border-[#14b8a6] text-[#99f6e4]" title="凌玉靈・仙寶賞庫（賽季寶箱／虛天兌換／每日懸賞）"><span class="town-dock-ico">🏛️</span><span>賞庫</span><span id="dockXutianEssCount" class="town-dock-sub text-[#5eead4]">0✨</span><span id="dockTreasuryBadge" class="hidden badge-pulse town-dock-badge" style="background:#eab308;color:#1c1917;">0</span></button>
+      <button id="dockMarket" class="xian-btn town-dock-btn border-[#f59e0b] text-[#fef3c7]" title="紫靈仙子・萬寶樓（全服坊市・天外隕鐵寄賣）"><span class="town-dock-ico">🏮</span><span>萬寶樓</span><span id="dockMarketIron" class="town-dock-sub text-[#fdba74]">0☄️</span><span id="dockMarketBadge" class="hidden badge-pulse town-dock-badge" style="background:#f59e0b;color:#1c1917;">0</span></button>
       <button id="dockWardrobe" class="xian-btn town-dock-btn" style="border-color:#f472b6;color:#fbcfe8" title="霓裳・更衣櫃（紙娃娃＆賽季外觀）"><span class="town-dock-ico">🪞</span><span>外觀</span></button>
     </div>
   </div>
@@ -3640,6 +3789,29 @@
   </div>
 </div>
 
+<!-- ==================== WANBAO MARKET EXCHANGE MODAL (紫靈仙子・萬寶樓) ==================== -->
+<div id="marketOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
+  <div class="xian-window mkt-win overflow-hidden flex flex-col max-h-[92vh]">
+    <div class="mkt-hdr">
+      <div class="mkt-hdr-l">
+        <span class="font-brush font-black text-sm sm:text-base text-[#fef3c7] whitespace-nowrap">🏮 紫靈仙子・萬寶樓</span>
+        <span id="marketScopePill" class="mkt-pill is-season">🌸 坊市</span>
+        <span id="marketIronPill" class="mkt-pill">☄️ 0 隕鐵</span>
+      </div>
+      <div class="mkt-hdr-r">
+        <button type="button" id="btnRefreshMarket" class="xian-btn px-2 py-1 text-[11px] whitespace-nowrap">🔄 重整</button>
+        <button type="button" id="btnCloseMarket" class="xian-btn px-2.5 py-1 text-xs shrink-0">✕</button>
+      </div>
+    </div>
+    <div id="marketTabBar" class="mkt-tabs">
+      <button type="button" id="btnMktTabBrowse" data-mkttab="browse" class="mkt-tab-btn active"><span>🏪 逛坊市</span></button>
+      <button type="button" id="btnMktTabSell" data-mkttab="sell" class="mkt-tab-btn"><span>📦 我要寄賣</span></button>
+      <button type="button" id="btnMktTabMine" data-mkttab="mine" class="mkt-tab-btn"><span>💰 我的寄賣</span><span id="mktTabMineBadge" class="hidden mkt-tab-badge">0</span></button>
+    </div>
+    <div id="marketBody" class="mkt-body xian-scroll"></div>
+  </div>
+</div>
+
 <!-- ==================== UNIFIED REWARD & EXCHANGE HALL NPC MODAL (凌玉靈・仙寶賞庫) ==================== -->
 <div id="xutianOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
   <div class="xian-window w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]" style="border-color:#14b8a6;">
@@ -4119,7 +4291,8 @@
 
   // 獨立本命起手技（方案 B）：固定最高 Lv.5、不可強化／不質變、不佔 3 格主動神通，結丹以上依境界自動縮放威能！
   const INNATE_SKILL_LEVEL = 5;
-  const INNATE_REALM_DMG_MULT = { 0: 1.0, 1: 1.0, 2: 1.35, 3: 3.0, 4: 4.8, 5: 8.0 };
+  const INNATE_REALM_DMG_MULT = { 0: 1.0, 1: 1.0, 2: 1.15, 3: 2.50, 4: 4.10, 5: 7.40 };
+  const DRAFTED_ACTIVE_DMG_MULT = { 0: 1.25, 1: 1.30, 2: 1.55, 3: 1.60, 4: 1.65, 5: 1.70 };
   function getInnateSkillForChar(ch) {
     if (!ch) return 'mortal_slash';
     const tier = ch.realmTier || 0;
@@ -4930,7 +5103,7 @@
     green_sword_rain:   { id:'green_sword_rain',   name:'青元劍雨',     icon:'🌧️', color:'#5eead4', type:'active',  cat:'ranged', req:'sword',    minTier:2, maxLv:8, cd:1.95, dmg:78,  scale:0.21, learnable:true, desc:'於敵群上空召喚青碧劍雨連環降落轟擊範圍敵軍', castCfg:{ arch:'pillar', cnt:3, cntPer:3, r:56, rPer:3 } },
     dageng_array:       { id:'dageng_array',       name:'大庚劍陣',     icon:'✴️', color:'#38bdf8', type:'active',  cat:'ranged', req:'sword',    minTier:3, maxLv:8, cd:0.38, dmg:78,  scale:0.23, desc:'喚出金色劍氣光陣繞身飛旋，持續高速切割近身之敵（無擊退）' },
     golden_lotus_sword: { id:'golden_lotus_sword', name:'金蓮劍氣爆',   icon:'🪷', color:'#fef08a', type:'active',  cat:'ranged', req:'sword',    minTier:3, maxLv:8, cd:1.80, dmg:210, scale:0.22, learnable:true, desc:'擲出劍氣金蓮，命中炸開金蓮衝擊波並分裂成數道追蹤飛劍！' },
-    pierce_star_sword:  { id:'pierce_star_sword',  name:'破星寒劍光',   icon:'🌠', color:'#38bdf8', type:'active',  cat:'ranged', req:'sword',    minTier:3, maxLv:8, cd:1.75, dmg:112, scale:0.22, learnable:true, desc:'凝數十柄飛劍合一射出極速穿星劍束，專精單體破甲斬首！', castCfg:{ arch:'proj', pKind:'beam_wave', cnt:1, cntPer:5, spread:0.14, spd:650, pr:20, pierce:12, life:0.95, bossBonus:1.05 } },
+    pierce_star_sword:  { id:'pierce_star_sword',  name:'破星寒劍光',   icon:'🌠', color:'#38bdf8', type:'active',  cat:'ranged', req:'sword',    minTier:3, maxLv:8, cd:1.75, dmg:225, scale:0.22, learnable:true, desc:'凝數十柄飛劍合一射出極速穿星劍束，專精單體破甲斬首（對首領 +35%）！', castCfg:{ arch:'proj', pKind:'beam_wave', cnt:1, cntPer:5, spread:0.14, spd:650, pr:24, pierce:12, life:0.95, bossBonus:1.35 } },
     sword_chain_arc:    { id:'sword_chain_arc',    name:'辟邪劍雷閃',   icon:'⚡', color:'#fde047', type:'active',  cat:'ranged', req:'sword',    minTier:3, maxLv:8, cd:1.55, dmg:106, scale:0.22, learnable:true, desc:'金雷劍絲在敵陣中高速折射彈跳，麻痺並串燒敵潮', castCfg:{ arch:'chain', jumps:5, jumpsPer:2, range:225, stun:0.35, col:'#fde047' } },
     thunder_swords:     { id:'thunder_swords',     name:'萬劍天劫',     icon:'⚡', color:'#facc15', type:'active',  cat:'ranged', req:'sword',    minTier:4, maxLv:8, cd:2.20, dmg:230, scale:0.24, desc:'辟邪神雷加持！召喚漫天金雷巨劍轟落並附帶雷網麻痺' },
     immortal_sword_domain:{ id:'immortal_sword_domain',name:'萬劍歸宗域',icon:'⚜️', color:'#fde047', type:'active',  cat:'ranged', req:'sword',    minTier:4, maxLv:8, cd:3.50, dmg:150, scale:0.24, learnable:true, desc:'展開跟隨修士的青金八卦劍域，持續 3 秒絞殺並牽引範圍妖魔', castCfg:{ arch:'zone', zKind:'array', cnt:1, r:126, rPer:7, dur:3.0, follow:true, pull:true } },
@@ -4954,7 +5127,7 @@
     blood_eruption:     { id:'blood_eruption',     name:'血魔震獄斬',   icon:'🩸', color:'#dc2626', type:'active',  cat:'melee',  req:'blade',    minTier:3, maxLv:8, cd:2.05, dmg:195, scale:0.23, learnable:true, desc:'重刀砸地引爆血焰熔岩環，震暈敵群並吸取氣血' },
     shura_stomp:        { id:'shura_stomp',        name:'修羅霸體震',   icon:'💥', color:'#f43f5e', type:'active',  cat:'melee',  req:'blade',    minTier:3, maxLv:8, cd:1.95, dmg:184, scale:0.22, learnable:true, desc:'踏碎大地震出雙重猩紅霸氣環，重暈周圍並清退敵潮', castCfg:{ arch:'radial', fxKind:'ring', r:112, rPer:7, kb:250, stun:0.85, leech:0.02, bossBonus:1.25 } },
     crimson_meteor:     { id:'crimson_meteor',     name:'血獄斷嶽印',   icon:'☄️', color:'#b91c1c', type:'active',  cat:'melee',  req:'blade',    minTier:3, maxLv:8, cd:2.00, dmg:205, scale:0.22, learnable:true, desc:'鎖定敵群密集處轟落巨型血刃印記，對首領額外 +40% 破甲', castCfg:{ arch:'seal', r:92, rPer:6, stun:0.9, kb:210, bossBonus:1.40 } },
-    earth_splitter:     { id:'earth_splitter',     name:'天魔裂地斬',   icon:'🌋', color:'#b91c1c', type:'active',  cat:'melee',  req:'blade',    minTier:4, maxLv:8, cd:2.10, dmg:216, scale:0.24, desc:'劈出貫穿全場的多道血焰地裂波，對首領妖王 +40% 破甲' },
+    earth_splitter:     { id:'earth_splitter',     name:'天魔裂地斬',   icon:'🌋', color:'#b91c1c', type:'active',  cat:'melee',  req:'blade',    minTier:4, maxLv:8, cd:2.05, dmg:350, scale:0.24, desc:'劈出貫穿全場的多道寬幅血焰地裂波，對首領妖王 +40% 破甲' },
     blood_sea_cyclone:  { id:'blood_sea_cyclone',  name:'血海修羅域',   icon:'🩸', color:'#e11d48', type:'active',  cat:'melee',  req:'blade',    minTier:4, maxLv:8, cd:3.60, dmg:96,  scale:0.24, learnable:true, desc:'開啟跟隨自身的猩紅血刃修羅領域，持續 3 秒絞傷並汲取生機', castCfg:{ arch:'zone', zKind:'blood_domain', cnt:1, r:128, rPer:7, dur:3.2, follow:true } },
     blade_might:        { id:'blade_might',        name:'霸刀真意',     icon:'🔥', color:'#ef4444', type:'passive', req:'blade',    minTier:2, maxLv:8, bonuses:{ meleePct:0.04, critMult:0.05 },           desc:'每級：近戰刀傷 +4%、暴擊傷害 +5%' },
     blood_body:         { id:'blood_body',         name:'血魔鍛體',     icon:'❤️‍🩹', color:'#dc2626', type:'passive', req:'blade',    minTier:2, maxLv:8, bonuses:{ hpFlat:28, armor:3, dmgReduce:0.02 },     desc:'每級：最大氣血 +28、防禦 +3、減傷 +2%' },
@@ -4971,7 +5144,7 @@
     iron_shields:       { id:'iron_shields',       name:'玄鐵飛盾',     icon:'🛡️', color:'#eab308', type:'active',  cat:'magic',  req:'artifact', minTier:2, maxLv:8, cd:0.42, dmg:52,  scale:0.21, desc:'數面實體上古玄鐵盾繞身飛旋，重度擊退並碾壓近身敵人' },
     spirit_pagoda:      { id:'spirit_pagoda',      name:'金光鎮妖塔',   icon:'🗼', color:'#fbbf24', type:'active',  cat:'magic',  req:'artifact', minTier:2, maxLv:8, cd:2.75, dmg:36,  scale:0.21, learnable:true, desc:'祭出黃金玲瓏小塔鎮落敵群，持續 3 秒減速並金光轟壓' },
     golden_bell_shock:  { id:'golden_bell_shock',  name:'金剛魔鐘震',   icon:'🔔', color:'#fde047', type:'active',  cat:'magic',  req:'artifact', minTier:2, maxLv:8, cd:2.00, dmg:140, scale:0.21, learnable:true, desc:'敲響玄金法鐘蕩出巨環，擊碎敵方彈幕並重震擊退四周妖獸', castCfg:{ arch:'radial', fxKind:'ring', r:112, rPer:7, kb:240, stun:0.6, clearBullets:true } },
-    flying_ring_throw:  { id:'flying_ring_throw',  name:'朱雀神環擊',   icon:'⭕', color:'#f59e0b', type:'active',  cat:'magic',  req:'artifact', minTier:2, maxLv:8, cd:1.65, dmg:74,  scale:0.21, learnable:true, desc:'祭出旋轉熾金寶環高速穿陣，重度擊退並灼燒路徑妖獸', castCfg:{ arch:'proj', pKind:'blade_disc', cnt:2, cntPer:3, spread:0.22, spd:490, pr:12, pierce:6, life:1.1, kb:150 } },
+    flying_ring_throw:  { id:'flying_ring_throw',  name:'朱雀神環擊',   icon:'⭕', color:'#f59e0b', type:'active',  cat:'magic',  req:'artifact', minTier:2, maxLv:8, cd:1.65, dmg:92,  scale:0.21, learnable:true, desc:'祭出多枚旋轉熾金寶環廣角穿陣，命中爆炎重度擊退路徑妖獸', castCfg:{ arch:'proj', pKind:'blade_disc', cnt:3, cntPer:3, spread:0.55, spd:490, pr:16, pierce:6, life:1.1, kb:150, explodeR:52 } },
     sky_seal:           { id:'sky_seal',           name:'翻天寶印',     icon:'🏛️', color:'#f59e0b', type:'active',  cat:'magic',  req:'artifact', minTier:3, maxLv:8, cd:1.75, dmg:245, scale:0.22, desc:'自動鎖定敵人最密集處天降金光古印，大範圍重暈並對首領 +50% 鎮壓' },
     eight_ruler_wave:   { id:'eight_ruler_wave',   name:'八靈尺金光',   icon:'📏', color:'#fef08a', type:'active',  cat:'magic',  req:'artifact', minTier:3, maxLv:8, cd:2.00, dmg:142, scale:0.22, learnable:true, desc:'揮動古寶八靈尺射出 3～5 道粗幅穿甲金光洪流！' },
     purple_gourd_beam:  { id:'purple_gourd_beam',  name:'紫金葫蘆光',   icon:'🏺', color:'#fbbf24', type:'active',  cat:'magic',  req:'artifact', minTier:3, maxLv:8, cd:2.05, dmg:108, scale:0.22, learnable:true, desc:'祭起紫金寶葫噴吐熾烈穿甲靈光洪流，專精單體破甲斬首', castCfg:{ arch:'proj', pKind:'beam_wave', cnt:2, cntPer:4, spread:0.20, spd:590, pr:24, pierce:10, life:0.95, bossBonus:1.10 } },
@@ -4990,7 +5163,7 @@
     supreme_treasure_dao:{ id:'supreme_treasure_dao',name:'萬寶歸一體', icon:'💎', color:'#38bdf8', type:'passive', req:'artifact', minTier:4, maxLv:8, bonuses:{ magicPct:0.05, dmgReduce:0.02, cdr:0.02 }, desc:'每級：法寶傷 +5%、減傷 +2%、冷卻 -2%' },
 
     // ==================== 天符門 (talisman — 20 招: 10 主動 + 10 心法) ====================
-    fire_talisman:      { id:'fire_talisman',      name:'烈火爆裂符',   icon:'📜', color:'#f97316', type:'active',  cat:'magic',  req:'talisman', minTier:2, maxLv:8, cd:1.42, dmg:56,  scale:0.21, desc:'拋出多張朱砂烈火靈符，爆裂並留下持續灼燒火海' },
+    fire_talisman:      { id:'fire_talisman',      name:'烈火爆裂符',   icon:'📜', color:'#f97316', type:'active',  cat:'magic',  req:'talisman', minTier:2, maxLv:8, cd:1.42, dmg:50,  scale:0.21, desc:'拋出多張朱砂烈火靈符，爆裂並留下持續灼燒火海' },
     frost_talisman:     { id:'frost_talisman',     name:'玄冰鎮魂符',   icon:'❄️', color:'#7dd3fc', type:'active',  cat:'magic',  req:'talisman', minTier:2, maxLv:8, cd:1.65, dmg:66,  scale:0.21, learnable:true, desc:'拋出追蹤寒冰符籙，命中炸裂冰霜新星並冰凍周圍敵群' },
     wind_talisman:      { id:'wind_talisman',      name:'疾風青靈符',   icon:'🌪️', color:'#34d399', type:'active',  cat:'magic',  req:'talisman', minTier:2, maxLv:8, cd:1.50, dmg:56,  scale:0.21, learnable:true, desc:'甩出青風靈符化成 3～5 道穿透疾風月刃掃射敵群', castCfg:{ arch:'proj', pKind:'wind', cnt:3, cntPer:3, spread:0.16, spd:560, pr:13, pierce:4, life:1.05 } },
     earth_seal_talisman:{ id:'earth_seal_talisman',name:'巨岩鎮壓符',   icon:'🪨', color:'#eab308', type:'active',  cat:'magic',  req:'talisman', minTier:2, maxLv:8, cd:2.10, dmg:118, scale:0.21, learnable:true, desc:'擲出厚土鎮壓靈符，於最密集妖群降下巨岩符印重暈碾壓', castCfg:{ arch:'seal', r:86, rPer:5, stun:0.95, kb:180 } },
@@ -5012,15 +5185,15 @@
     talisman_sage:      { id:'talisman_sage',      name:'符道通玄',     icon:'🌌', color:'#a78bfa', type:'passive', req:'talisman', minTier:4, maxLv:8, bonuses:{ atkPct:0.04, cdr:0.02, critMult:0.07 },   desc:'每級：全傷害 +4%、冷卻 -2%、暴傷 +7%' },
 
     // ==================== 靈獸山 (spirit — 20 招: 10 主動 + 10 心法) ====================
-    gold_beetles:       { id:'gold_beetles',       name:'噬金蟲群',     icon:'🪲', color:'#facc15', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:8, cd:1.35, dmg:30,  scale:0.21, desc:'釋放自主尋敵撕咬的金色噬金蟲，咬殺後自動轉擊下個目標並引爆金芒濺射' },
+    gold_beetles:       { id:'gold_beetles',       name:'噬金蟲群',     icon:'🪲', color:'#facc15', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:8, cd:1.35, dmg:24,  scale:0.21, desc:'釋放自主尋敵撕咬的金色噬金蟲，咬殺後自動轉擊下個目標並引爆金芒濺射' },
     ice_phoenix_wing:   { id:'ice_phoenix_wing',   name:'銀翅靈禽羽',   icon:'🦅', color:'#6ee7b7', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:8, cd:1.60, dmg:44,  scale:0.21, learnable:true, desc:'召喚靈禽扇出翠銀寒羽齊射，單體破甲穿透並減速敵群' },
     blood_jade_spider_summon:{ id:'blood_jade_spider_summon',name:'血玉靈蛛群',icon:'🕷️', color:'#fb7185', type:'active', cat:'ranged', req:'spirit', minTier:2, maxLv:8, cd:1.60, dmg:25, scale:0.21, learnable:true, desc:'放出成群高速赤紅血玉靈蛛撲咬並緩速敵人', castCfg:{ arch:'summon', sKind:'beetle', cnt:2, cntPer:3, bounces:4, spd:460, life:2.8, slow:1.5, col:'#fb7185' } },
-    flame_crow_flock:   { id:'flame_crow_flock',   name:'三足火鴉群',   icon:'🐦', color:'#fb923c', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:8, cd:1.75, dmg:56,  scale:0.21, learnable:true, desc:'召喚追蹤敵群的三足金烏火鴉，命中後爆裂熾焰火浪', castCfg:{ arch:'proj', pKind:'fire_orb', cnt:2, cntPer:3, spread:0.22, spd:440, pr:8.5, pierce:1, life:1.3, homing:true, explodeR:56 } },
+    flame_crow_flock:   { id:'flame_crow_flock',   name:'三足火鴉群',   icon:'🐦', color:'#fb923c', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:8, cd:1.70, dmg:86,  scale:0.21, learnable:true, desc:'召喚成群追蹤敵陣的三足金烏火鴉，穿透命中並爆裂大範圍熾焰火浪', castCfg:{ arch:'proj', pKind:'fire_orb', cnt:3, cntPer:3, spread:0.38, spd:460, pr:9.5, pierce:2, life:1.3, homing:true, explodeR:76 } },
     puppet_guardian:    { id:'puppet_guardian',    name:'曲魂傀儡',     icon:'🤖', color:'#34d399', type:'active',  cat:'ranged', req:'spirit',   minTier:3, maxLv:8, cd:2.25, dmg:84,  scale:0.22, desc:'召喚上古機關傀儡（Lv.4 增至 2 尊）自主衝鋒並發射翡翠靈能爆破波' },
     tihun_howl:         { id:'tihun_howl',         name:'啼魂獸玄嚎',   icon:'🐺', color:'#a7f3d0', type:'active',  cat:'ranged', req:'spirit',   minTier:3, maxLv:8, cd:1.90, dmg:260, scale:0.23, learnable:true, desc:'喚出啼魂獸虛影發出震魂音波，暈眩周遭敵群並對首領 +30%' },
     steel_ape_smash:    { id:'steel_ape_smash',    name:'撼山巨猿踏',   icon:'🦍', color:'#4ade80', type:'active',  cat:'ranged', req:'spirit',   minTier:3, maxLv:8, cd:1.85, dmg:270, scale:0.22, learnable:true, desc:'喚出山嶽巨猿虛影重踏密集敵潮，造成大範圍震暈崩裂', castCfg:{ arch:'seal', r:100, rPer:6, stun:1.0, kb:240 } },
-    silver_wolf_pack:   { id:'silver_wolf_pack',   name:'銀月妖狼群',   icon:'🐺', color:'#38bdf8', type:'active',  cat:'ranged', req:'spirit',   minTier:3, maxLv:8, cd:2.35, dmg:76,  scale:0.22, learnable:true, desc:'召喚數頭銀月嘯天狼高速衝撞並炸開銀霜震波', castCfg:{ arch:'summon', sKind:'puppet', cnt:2, cntPer:4, bounces:4, spd:430, life:3.2, explodeR:62, col:'#7dd3fc' } },
-    beetle_swarm:       { id:'beetle_swarm',       name:'成熟蟲海',     icon:'🐝', color:'#fbbf24', type:'active',  cat:'ranged', req:'spirit',   minTier:4, maxLv:8, cd:2.25, dmg:33,  scale:0.24, desc:'漫天成熟體金紅噬金蟲王狂潮，高速連咬並濺射撕碎敵陣與首領' },
+    silver_wolf_pack:   { id:'silver_wolf_pack',   name:'銀月妖狼群',   icon:'🐺', color:'#38bdf8', type:'active',  cat:'ranged', req:'spirit',   minTier:3, maxLv:8, cd:2.35, dmg:76,  scale:0.22, learnable:true, desc:'召喚數頭銀月嘯天狼高速衝撞並炸開銀霜震波', castCfg:{ arch:'summon', sKind:'puppet', isBeast:true, cnt:2, cntPer:4, bounces:4, spd:430, life:3.2, explodeR:62, col:'#7dd3fc' } },
+    beetle_swarm:       { id:'beetle_swarm',       name:'成熟蟲海',     icon:'🐝', color:'#fbbf24', type:'active',  cat:'ranged', req:'spirit',   minTier:4, maxLv:8, cd:2.20, dmg:46,  scale:0.24, desc:'漫天成熟體金紅噬金蟲王狂潮，高速連咬並濺射撕碎敵陣與首領' },
     golden_roc_tempest: { id:'golden_roc_tempest', name:'金鵬扶搖斬',   icon:'🦅', color:'#fde047', type:'active',  cat:'ranged', req:'spirit',   minTier:4, maxLv:8, cd:1.80, dmg:225, scale:0.24, learnable:true, desc:'真靈金鵬振翅揮出大範圍金風羽刃扇掃，貫穿全場妖魔', castCfg:{ arch:'proj', pKind:'wave', cnt:4, cntPer:4, spread:0.24, spd:610, pr:44, pierce:12, life:0.98, kb:200, bossBonus:1.25 } },
     beast_bond:         { id:'beast_bond',         name:'神念御靈',     icon:'🪲', color:'#10b981', type:'passive', req:'spirit',   minTier:2, maxLv:8, bonuses:{ rangedPct:0.04, speedPct:0.02 },          desc:'每級：靈蟲傀儡傷害 +4%、移速 +2%' },
     spirit_hive:        { id:'spirit_hive',        name:'靈蟲育養',     icon:'🍯', color:'#34d399', type:'passive', req:'spirit',   minTier:2, maxLv:8, bonuses:{ cdr:0.02, dropPct:0.04, stonePct:0.04 },  desc:'每級：冷卻 -2%、掉寶 +4%、靈石 +4%' },
@@ -5036,7 +5209,7 @@
     // ==================== 鬼靈門 (ghost — 20 招: 10 主動 + 10 心法) ====================
     venom_miasma:       { id:'venom_miasma',       name:'腐骨碧毒霧',   icon:'🧪', color:'#22c55e', type:'active',  cat:'magic',  req:'ghost',    minTier:2, maxLv:8, cd:1.95, dmg:40,  scale:0.21, desc:'擲出魔道毒珠，爆開持續 2.8 秒的減速蝕骨碧綠毒潭（上限 2 潭、對首領 +25%）' },
     bone_spear:         { id:'bone_spear',         name:'幽冥白骨矛',   icon:'🦴', color:'#e2e8f0', type:'active',  cat:'magic',  req:'ghost',    minTier:2, maxLv:8, cd:1.40, dmg:48,  scale:0.21, learnable:true, desc:'激射多柄慘白穿透骨矛，單體破甲貫穿並施加減速蝕魂' },
-    ghost_claw_slash:   { id:'ghost_claw_slash',   name:'九幽鬼爪',     icon:'🐾', color:'#c084fc', type:'active',  cat:'magic',  req:'ghost',    minTier:2, maxLv:8, cd:1.30, dmg:74,  scale:0.21, learnable:true, desc:'向前撕裂出巨幅幽紫冥爪弧影，緩速並微吸敵人精血', castCfg:{ arch:'arc', r:92, rPer:5, spread:1.8, kb:130, slow:1.5, leech:0.01 } },
+    ghost_claw_slash:   { id:'ghost_claw_slash',   name:'九幽鬼爪',     icon:'🐾', color:'#c084fc', type:'active',  cat:'magic',  req:'ghost',    minTier:2, maxLv:8, cd:1.30, dmg:118, scale:0.21, learnable:true, desc:'向前撕裂出巨幅幽紫冥爪弧影，緩速並微吸敵人精血', castCfg:{ arch:'arc', r:112, rPer:6, spread:2.2, kb:130, slow:1.5, leech:0.01 } },
     wraith_fireballs:   { id:'wraith_fireballs',   name:'幽冥鬼火彈',   icon:'🟣', color:'#e879f9', type:'active',  cat:'magic',  req:'ghost',    minTier:2, maxLv:8, cd:1.75, dmg:64,  scale:0.21, learnable:true, desc:'釋放追蹤索命的紫炎鬼火球，命中炸開冥火重創周遭', castCfg:{ arch:'proj', pKind:'soul', cnt:2, cntPer:3, spread:0.20, spd:420, pr:9.5, pierce:1, life:1.35, homing:true, explodeR:54 } },
     soul_banner:        { id:'soul_banner',        name:'萬魂幡鬼影',   icon:'👻', color:'#c084fc', type:'active',  cat:'magic',  req:'ghost',    minTier:3, maxLv:8, cd:1.40, dmg:64,  scale:0.22, desc:'祭動萬魂幡釋放多道追蹤穿透怨靈，單體點殺強敵並微幅反哺氣血；命中疊加 1 層【劇毒蝕骨】，目標每層劇毒 +5% 傷害' },
     yin_frost_nova:     { id:'yin_frost_nova',     name:'玄陰寒冥爆',   icon:'❄️', color:'#a855f7', type:'active',  cat:'magic',  req:'ghost',    minTier:3, maxLv:8, cd:1.90, dmg:270, scale:0.23, learnable:true, desc:'引爆紫黑玄陰寒氣環，重度冰凍周遭敵潮並持續侵蝕' },
@@ -5077,7 +5250,7 @@
     // 結丹 (T3)
     sw_t3_shadow_flash:    { id:'sw_t3_shadow_flash',    name:'青竹劍影連閃', icon:'⚔️', color:'#38bdf8', type:'active',  cat:'ranged', req:'sword',    minTier:3, maxLv:7, cd:1.45, dmg:62,  scale:0.22, scope:'single', learnable:true, desc:'極速齊射 3 道追蹤青金穿甲劍影鎖定強敵連斬（對首領 +25%）', castCfg:{ arch:'proj', pKind:'sword', cnt:3, cntPer:3, spread:0.12, spd:650, pr:9, pierce:4, life:1.1, homing:true, targetHighest:true, multiHitMult:0.46, bossBonus:1.25 } },
     sw_t3_gengjin_pillar:  { id:'sw_t3_gengjin_pillar',  name:'庚金巨劍降',   icon:'🏛️', color:'#facc15', type:'active',  cat:'ranged', req:'sword',    minTier:3, maxLv:7, cd:1.95, dmg:142, scale:0.22, scope:'aoe',    learnable:true, desc:'於敵陣連降 3 柄庚金巨劍轟擊震暈，強力清場壓制', castCfg:{ arch:'pillar', cnt:3, cntPer:3, r:64, rPer:4, stun:0.55 } },
-    sw_t3_nine_star_wave:  { id:'sw_t3_nine_star_wave',  name:'九星劍罡波',   icon:'🌠', color:'#2dd4bf', type:'active',  cat:'ranged', req:'sword',    minTier:3, maxLv:7, cd:1.75, dmg:142, scale:0.22, scope:'aoe',    learnable:true, desc:'斬出 2 道寬幅青金劍罡巨浪貫穿並割裂整列妖潮', castCfg:{ arch:'proj', pKind:'wave', cnt:2, cntPer:4, spread:0.24, spd:570, pr:30, pierce:10, life:0.95, kb:0 } },
+    sw_t3_nine_star_wave:  { id:'sw_t3_nine_star_wave',  name:'九星劍罡波',   icon:'🌠', color:'#2dd4bf', type:'active',  cat:'ranged', req:'sword',    minTier:3, maxLv:7, cd:1.75, dmg:175, scale:0.22, scope:'aoe',    learnable:true, desc:'斬出 3 道寬幅青金劍罡巨浪貫穿並割裂整列妖潮', castCfg:{ arch:'proj', pKind:'wave', cnt:3, cntPer:4, spread:0.42, spd:570, pr:38, pierce:10, life:0.95, kb:0 } },
     sw_t3_thunder_seal:    { id:'sw_t3_thunder_seal',    name:'辟邪斬妖印',   icon:'⚡', color:'#fef08a', type:'active',  cat:'ranged', req:'sword',    minTier:3, maxLv:7, cd:1.85, dmg:195, scale:0.22, scope:'single', learnable:true, desc:'鎖定場上血量最高強敵降下辟邪劍雷古印重創麻痺（對首領 +30%）', castCfg:{ arch:'seal', r:84, rPer:5, stun:0.65, kb:30, targetHighest:true, bossBonus:1.30 } },
     sw_p3_pixie_art:       { id:'sw_p3_pixie_art',       name:'辟邪劍訣',     icon:'⚡', color:'#fde047', type:'passive', req:'sword',    minTier:3, maxLv:7, bonuses:{ rangedPct:0.04, critRate:0.02, speedPct:0.02 }, desc:'每級：飛劍傷害 +4%、暴擊率 +2%、移速 +2%' },
     sw_p3_sword_domain_qi: { id:'sw_p3_sword_domain_qi', name:'劍罡凝元',     icon:'💠', color:'#38bdf8', type:'passive', req:'sword',    minTier:3, maxLv:7, bonuses:{ atkPct:0.03, aoePct:0.03, armor:3 },         desc:'每級：全傷害 +3%、範圍 +3%、防禦 +3' },
@@ -5110,7 +5283,7 @@
     bl_p2_iron_charge:     { id:'bl_p2_iron_charge',     name:'霸刀破陣勢',   icon:'🛡️', color:'#fb923c', type:'passive', req:'blade',    minTier:2, maxLv:7, bonuses:{ aoePct:0.03, armor:3, speedPct:0.01 },       desc:'每級：範圍 +3%、防禦 +3、移速 +1%' },
     // 結丹 (T3)
     bl_t3_throat_cutter:   { id:'bl_t3_throat_cutter',   name:'血影斷喉斬',   icon:'🩸', color:'#dc2626', type:'active',  cat:'melee',  req:'blade',    minTier:3, maxLv:7, cd:1.40, dmg:168, scale:0.22, scope:'single', learnable:true, desc:'對近身強敵疾斬猩紅重刃，吸血 2.5% 並對首領 +35% 斬首重創', castCfg:{ arch:'arc', r:108, rPer:6, spread:1.45, kb:170, leech:0.025, bossBonus:1.35 } },
-    bl_t3_crimson_wheel:   { id:'bl_t3_crimson_wheel',   name:'赤煞輪迴刃',   icon:'🌀', color:'#f43f5e', type:'active',  cat:'melee',  req:'blade',    minTier:3, maxLv:7, cd:1.65, dmg:112, scale:0.22, scope:'aoe',    learnable:true, desc:'拋出 3 枚狂暴旋轉血焰巨輪貫穿敵潮並吸血續航', castCfg:{ arch:'proj', pKind:'blade_disc', cnt:3, cntPer:3, spread:0.24, spd:520, pr:14, pierce:7, life:1.1, kb:150, leech:0.02 } },
+    bl_t3_crimson_wheel:   { id:'bl_t3_crimson_wheel',   name:'赤煞輪迴刃',   icon:'🌀', color:'#f43f5e', type:'active',  cat:'melee',  req:'blade',    minTier:3, maxLv:7, cd:1.65, dmg:148, scale:0.22, scope:'aoe',    learnable:true, desc:'拋出 4 枚廣角旋轉血焰巨輪貫穿爆炎敵潮並吸血續航', castCfg:{ arch:'proj', pKind:'blade_disc', cnt:4, cntPer:3, spread:0.52, spd:520, pr:18, pierce:7, life:1.1, kb:150, leech:0.02, explodeR:48 } },
     bl_t3_demon_pillar:    { id:'bl_t3_demon_pillar',    name:'血魔刀獄柱',   icon:'🔥', color:'#b91c1c', type:'active',  cat:'melee',  req:'blade',    minTier:3, maxLv:7, cd:2.05, dmg:148, scale:0.22, scope:'aoe',    learnable:true, desc:'於敵群連轟 3 道炙烈血焰刀柱震暈清場（對首領 +25%）', castCfg:{ arch:'pillar', cnt:3, cntPer:3, r:68, rPer:4, stun:0.65, bossBonus:1.25 } },
     bl_t3_execution_beam:  { id:'bl_t3_execution_beam',  name:'修羅斷頭波',   icon:'⚔️', color:'#ef4444', type:'active',  cat:'melee',  req:'blade',    minTier:3, maxLv:7, cd:1.80, dmg:152, scale:0.22, scope:'single', learnable:true, desc:'鎖定最高血量妖王劈出極粗穿甲血芒洪流（對首領 +38%）', castCfg:{ arch:'proj', pKind:'beam_wave', cnt:1, cntPer:5, spread:0.14, spd:610, pr:28, pierce:10, life:0.95, kb:220, leech:0.02, targetHighest:true, bossBonus:1.38 } },
     bl_p3_blood_bone:      { id:'bl_p3_blood_bone',      name:'血煞淬骨',     icon:'🩸', color:'#dc2626', type:'passive', req:'blade',    minTier:3, maxLv:7, bonuses:{ meleePct:0.04, hpFlat:36, armor:3 },         desc:'每級：近戰刀傷 +4%、最大氣血 +36、防禦 +3' },
@@ -5128,7 +5301,7 @@
     bl_t5_world_ender:     { id:'bl_t5_world_ender',     name:'血獄滅世魔刀', icon:'🌋', color:'#f43f5e', type:'active',  cat:'melee',  req:'blade',    minTier:5, maxLv:7, cd:1.85, dmg:890, scale:0.26, scope:'aoe',    learnable:true, desc:'化神魔刀！360° 爆發毀天滅地血煞魔環，清場震暈、吸血 3% 並對首領 +40%', castCfg:{ arch:'radial', fxKind:'ring', r:152, rPer:8, kb:160, stun:0.95, leech:0.03, bossBonus:1.40 } },
     bl_t5_sky_rend_cleave: { id:'bl_t5_sky_rend_cleave', name:'天魔斷界斬',   icon:'🪓', color:'#b91c1c', type:'active',  cat:'melee',  req:'blade',    minTier:5, maxLv:7, cd:1.75, dmg:540, scale:0.26, scope:'single', learnable:true, desc:'鎖定最高血量妖王轟落化神血獄斬界印，超高破甲處決（對首領 +65%）並吸血 3%', castCfg:{ arch:'seal', r:76, rPer:4, stun:1.05, kb:190, targetHighest:true, leech:0.03, bossBonus:1.65 } },
     bl_t5_shura_blood_sea: { id:'bl_t5_shura_blood_sea', name:'無邊血海修羅域',icon:'🩸', color:'#e11d48', type:'active',  cat:'melee',  req:'blade',    minTier:5, maxLv:7, cd:3.40, dmg:215, scale:0.26, scope:'aoe',    learnable:true, desc:'展開 3.5 秒隨身化神修羅血海持續絞殺回血，並齊發 3 道血芒刀浪（對首領 +35%）', castCfg:{ arch:'zone', zKind:'blood_domain', cnt:1, r:152, rPer:8, dur:3.5, follow:true, pull:true, leech:0.008, bossBonus:1.35, bonusProjCnt:3, bonusProjKind:'wave' } },
-    bl_t5_crimson_apoc:    { id:'bl_t5_crimson_apoc',    name:'赤帝開天連波', icon:'🔥', color:'#ef4444', type:'active',  cat:'melee',  req:'blade',    minTier:5, maxLv:7, cd:1.80, dmg:415, scale:0.26, scope:'aoe',    learnable:true, desc:'齊斬 3 道貫穿全場的化神赤帝刀波，超強擊退破甲並吸血 3%（對首領 +38%）', castCfg:{ arch:'proj', pKind:'beam_wave', cnt:3, cntPer:4, spread:0.24, spd:650, pr:36, pierce:14, life:1.05, kb:210, leech:0.03, bossBonus:1.38 } },
+    bl_t5_crimson_apoc:    { id:'bl_t5_crimson_apoc',    name:'赤帝開天連波', icon:'🔥', color:'#ef4444', type:'active',  cat:'melee',  req:'blade',    minTier:5, maxLv:7, cd:1.80, dmg:510, scale:0.26, scope:'aoe',    learnable:true, desc:'齊斬 4 道寬幅貫穿全場的化神赤帝刀波，超強擊退破甲並吸血 3%（對首領 +38%）', castCfg:{ arch:'proj', pKind:'beam_wave', cnt:4, cntPer:4, spread:0.45, spd:650, pr:44, pierce:14, life:1.05, kb:210, leech:0.03, bossBonus:1.38 } },
     bl_p5_undying_asura:   { id:'bl_p5_undying_asura',   name:'血魔不滅真身', icon:'👑', color:'#f43f5e', type:'passive', req:'blade',    minTier:5, maxLv:7, bonuses:{ atkPct:0.05, hpFlat:75, dmgReduce:0.02, critMult:0.08 }, desc:'每級：全傷 +5%、氣血 +75、減傷 +2%、暴傷 +8%' },
     bl_p5_saber_emperor:   { id:'bl_p5_saber_emperor',   name:'斬天刀帝魂',   icon:'🔥', color:'#ef4444', type:'passive', req:'blade',    minTier:5, maxLv:7, bonuses:{ meleePct:0.06, bossPct:0.05, critRate:0.02 }, desc:'每級：近戰 +6%、對首領 +5%、暴擊 +2%' },
     bl_p5_crimson_domain:  { id:'bl_p5_crimson_domain',  name:'修羅殺界心法', icon:'🩸', color:'#dc2626', type:'passive', req:'blade',    minTier:5, maxLv:7, bonuses:{ meleePct:0.05, critMult:0.08, aoePct:0.05, cdr:0.03 }, desc:'每級：近戰刀傷 +5%、暴傷 +8%、範圍 +5%、冷卻 -3%' },
@@ -5144,7 +5317,7 @@
     ar_p2_treasure_scope:  { id:'ar_p2_treasure_scope',  name:'古寶拓界',     icon:'📐', color:'#fde047', type:'passive', req:'artifact', minTier:2, maxLv:7, bonuses:{ aoePct:0.03, cdr:0.02 },                     desc:'每級：範圍 +3%、冷卻 -2%' },
     // 結丹 (T3)
     ar_t3_qiankun_pagoda:  { id:'ar_t3_qiankun_pagoda',  name:'乾坤金塔壓',   icon:'🔔', color:'#f59e0b', type:'active',  cat:'magic',  req:'artifact', minTier:3, maxLv:7, cd:1.85, dmg:208, scale:0.22, scope:'single', learnable:true, desc:'鎖定最高血量首領／小王降下鎮魔金塔重暈破甲（對首領 +35%）', castCfg:{ arch:'seal', r:90, rPer:5, stun:0.95, kb:210, targetHighest:true, bossBonus:1.35 } },
-    ar_t3_sun_moon_wheel:  { id:'ar_t3_sun_moon_wheel',  name:'日月金輪盤',   icon:'⭕', color:'#fde047', type:'active',  cat:'magic',  req:'artifact', minTier:3, maxLv:7, cd:1.65, dmg:112, scale:0.22, scope:'aoe',    learnable:true, desc:'祭出 3 枚交錯旋轉的日月寶輪高速穿透並強力擊退妖群', castCfg:{ arch:'proj', pKind:'blade_disc', cnt:3, cntPer:3, spread:0.24, spd:520, pr:14, pierce:8, life:1.15, kb:170 } },
+    ar_t3_sun_moon_wheel:  { id:'ar_t3_sun_moon_wheel',  name:'日月金輪盤',   icon:'⭕', color:'#fde047', type:'active',  cat:'magic',  req:'artifact', minTier:3, maxLv:7, cd:1.65, dmg:150, scale:0.22, scope:'aoe',    learnable:true, desc:'祭出 4 枚廣角交錯旋轉的日月寶輪高速穿透爆破並強力擊退妖群', castCfg:{ arch:'proj', pKind:'blade_disc', cnt:4, cntPer:3, spread:0.55, spd:520, pr:18, pierce:8, life:1.15, kb:170, explodeR:54 } },
     ar_t3_bell_aegis_wave: { id:'ar_t3_bell_aegis_wave', name:'鎮魂玄鐘波',   icon:'🛡️', color:'#38bdf8', type:'active',  cat:'magic',  req:'artifact', minTier:3, maxLv:7, cd:1.90, dmg:255, scale:0.22, scope:'aoe',    learnable:true, desc:'震響古寶巨鐘蕩出金藍靈波，清碎彈幕、震暈敵群並回復 2.5% 氣血', castCfg:{ arch:'radial', fxKind:'ring', r:124, rPer:7, kb:250, stun:0.75, clearBullets:true, leech:0.025 } },
     ar_t3_flame_fan_ray:   { id:'ar_t3_flame_fan_ray',   name:'七焰寶扇光',   icon:'🪭', color:'#fb923c', type:'active',  cat:'magic',  req:'artifact', minTier:3, maxLv:7, cd:1.75, dmg:108, scale:0.22, scope:'single', learnable:true, desc:'揮動仿製七焰扇射出 2 道鎖定首領的炙烈穿甲炎束（對首領 +32%）', castCfg:{ arch:'proj', pKind:'beam_wave', cnt:2, cntPer:4, spread:0.18, spd:600, pr:24, pierce:10, life:0.95, targetHighest:true, multiHitMult:0.52, bossBonus:1.32 } },
     ar_p3_treasure_nurture:{ id:'ar_p3_treasure_nurture',name:'靈寶溫養訣',   icon:'🏮', color:'#fbbf24', type:'passive', req:'artifact', minTier:3, maxLv:7, bonuses:{ magicPct:0.04, armor:4, regen:3 },           desc:'每級：法術／法寶 +4%、防禦 +4、回血 +3/s' },
@@ -5204,14 +5377,14 @@
     // --- 🐝 靈獸山 (spirit) +16 主動 / +12 被動 ---
     // 築基 (T2)
     sp_t2_venom_bee_swarm: { id:'sp_t2_venom_bee_swarm', name:'碧尾毒蜂群',   icon:'🐝', color:'#4ade80', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:7, cd:1.65, dmg:14,  scale:0.21, scope:'single', learnable:true, desc:'放出高速碧尾靈蜂自主追咬 4 次並附帶減速壓制（對首領 +22%）', castCfg:{ arch:'summon', sKind:'beetle', cnt:2, cntPer:3, bounces:4, spd:480, life:2.9, slow:1.4, bossBonus:1.22, col:'#4ade80' } },
-    sp_t2_wind_roc_dive:   { id:'sp_t2_wind_roc_dive',   name:'青鵬裂風襲',   icon:'🦅', color:'#38bdf8', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:7, cd:1.50, dmg:76,  scale:0.21, scope:'aoe',    learnable:true, desc:'喚出外海妖鵬扇出 4 道青色裂風羽刃穿透敵潮', castCfg:{ arch:'proj', pKind:'feather', cnt:4, cntPer:3, spread:0.16, spd:570, pr:10, pierce:4, life:1.08 } },
+    sp_t2_wind_roc_dive:   { id:'sp_t2_wind_roc_dive',   name:'青鵬裂風襲',   icon:'🦅', color:'#38bdf8', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:7, cd:1.50, dmg:88,  scale:0.21, scope:'aoe',    learnable:true, desc:'喚出外海妖鵬廣角扇出 5 道青色裂風羽刃穿透爆風敵潮', castCfg:{ arch:'proj', pKind:'feather', cnt:5, cntPer:3, spread:0.36, spd:570, pr:14, pierce:4, life:1.08, explodeR:46 } },
     sp_t2_bear_roar_ring:  { id:'sp_t2_bear_roar_ring',  name:'玄熊撼地吼',   icon:'🐻', color:'#fbbf24', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:7, cd:1.85, dmg:135, scale:0.21, scope:'aoe',    learnable:true, desc:'喚出玄甲巨熊虛影狂吼震地，重度擊退並震暈周遭妖獸', castCfg:{ arch:'radial', fxKind:'ring', r:104, rPer:6, kb:220, stun:0.7 } },
     sp_t2_puppet_bolt:     { id:'sp_t2_puppet_bolt',     name:'機關破甲弩',   icon:'🤖', color:'#6ee7b7', type:'active',  cat:'ranged', req:'spirit',   minTier:2, maxLv:7, cd:1.45, dmg:42,  scale:0.21, scope:'single', learnable:true, desc:'機關傀儡連射 2 支追蹤翡翠破甲靈矢點殺首領（對首領 +25%）', castCfg:{ arch:'proj', pKind:'dart', cnt:2, cntPer:3, spread:0.12, spd:610, pr:8, pierce:3, life:1.1, homing:true, targetHighest:true, multiHitMult:0.46, bossBonus:1.25 } },
     sp_p2_tamer_mind:      { id:'sp_p2_tamer_mind',      name:'馭獸通靈訣',   icon:'🐾', color:'#10b981', type:'passive', req:'spirit',   minTier:2, maxLv:7, bonuses:{ rangedPct:0.04, cdr:0.015 },                 desc:'每級：飛劍／靈蟲 +4%、冷卻 -1.5%' },
     sp_p2_beast_hide:      { id:'sp_p2_beast_hide',      name:'妖甲護體',     icon:'🛡️', color:'#4ade80', type:'passive', req:'spirit',   minTier:2, maxLv:7, bonuses:{ hpFlat:26, armor:3, regen:1 },               desc:'每級：氣血 +26、防禦 +3、回血 +1/s' },
     sp_p2_hunt_mark:       { id:'sp_p2_hunt_mark',       name:'獵妖印記',     icon:'🎯', color:'#facc15', type:'passive', req:'spirit',   minTier:2, maxLv:7, bonuses:{ critRate:0.02, bossPct:0.02 },               desc:'每級：暴擊 +2%、對首領 +2%' },
     // 結丹 (T3)
-    sp_t3_ice_phoenix_fan: { id:'sp_t3_ice_phoenix_fan', name:'冰鳳霜羽陣',   icon:'🦅', color:'#7dd3fc', type:'active',  cat:'ranged', req:'spirit',   minTier:3, maxLv:7, cd:1.55, dmg:145, scale:0.22, scope:'aoe',    learnable:true, desc:'喚出冰鳳虛影扇形齊射 5 道穿透寒羽並冰凍敵潮', castCfg:{ arch:'proj', pKind:'feather', cnt:5, cntPer:3, spread:0.16, spd:590, pr:11, pierce:5, life:1.12, freeze:0.95 } },
+    sp_t3_ice_phoenix_fan: { id:'sp_t3_ice_phoenix_fan', name:'冰鳳霜羽陣',   icon:'🦅', color:'#7dd3fc', type:'active',  cat:'ranged', req:'spirit',   minTier:3, maxLv:7, cd:1.55, dmg:170, scale:0.22, scope:'aoe',    learnable:true, desc:'喚出冰鳳虛影廣角扇形齊射 6 道穿透寒羽爆霜並冰凍敵潮', castCfg:{ arch:'proj', pKind:'feather', cnt:6, cntPer:3, spread:0.38, spd:590, pr:15, pierce:5, life:1.12, freeze:0.95, explodeR:56 } },
     sp_t3_gold_spider_net: { id:'sp_t3_gold_spider_net', name:'金背妖螂斬',   icon:'🦗', color:'#facc15', type:'active',  cat:'ranged', req:'spirit',   minTier:3, maxLv:7, cd:1.50, dmg:152, scale:0.22, scope:'single', learnable:true, desc:'喚出金背妖螂虛影高速突襲彈跳連斬 5 次（對首領 +30%）', castCfg:{ arch:'chain', jumps:5, jumpsPer:2, range:225, slow:1.4, bossBonus:1.30, col:'#facc15' } },
     sp_t3_thunder_ape_p:   { id:'sp_t3_thunder_ape_p',   name:'雷猿裂空轟',   icon:'🦍', color:'#34d399', type:'active',  cat:'ranged', req:'spirit',   minTier:3, maxLv:7, cd:2.05, dmg:142, scale:0.22, scope:'aoe',    learnable:true, desc:'喚出雷紋巨猿連轟 3 道蒼翠震雷天柱，重暈清場', castCfg:{ arch:'pillar', cnt:3, cntPer:3, r:68, rPer:4, stun:0.7 } },
     sp_t3_puppet_swarm:    { id:'sp_t3_puppet_swarm',    name:'機關金甲衛隊', icon:'🤖', color:'#fde047', type:'active',  cat:'ranged', req:'spirit',   minTier:3, maxLv:7, cd:2.45, dmg:36,  scale:0.22, scope:'single', learnable:true, desc:'放出 2 尊金甲衝鋒傀儡高速連撞並引爆震波（對首領 +28%）', castCfg:{ arch:'summon', sKind:'puppet', cnt:2, cntPer:4, bounces:5, spd:460, life:3.4, explodeR:48, bossBonus:1.28, col:'#fde047' } },
@@ -5221,7 +5394,7 @@
     // 元嬰 (T4)
     sp_t4_ink_dragon_wave: { id:'sp_t4_ink_dragon_wave', name:'墨蛟翻海衝',   icon:'🐉', color:'#2dd4bf', type:'active',  cat:'ranged', req:'spirit',   minTier:4, maxLv:7, cd:1.90, dmg:195, scale:0.24, scope:'aoe',    learnable:true, desc:'召喚千年墨蛟虛影推出 3 道巨幅碧藍水龍波，貫穿擊退全場（對首領 +30%）', castCfg:{ arch:'proj', pKind:'wave', cnt:3, cntPer:4, spread:0.28, spd:600, pr:36, pierce:12, life:1.0, kb:220, slow:1.6, bossBonus:1.30 } },
     sp_t4_sky_puppet_ray:  { id:'sp_t4_sky_puppet_ray',  name:'天傀裂空砲',   icon:'🤖', color:'#34d399', type:'active',  cat:'ranged', req:'spirit',   minTier:4, maxLv:7, cd:1.80, dmg:190, scale:0.24, scope:'single', learnable:true, desc:'曲魂傀儡蓄能鎖定最高血量敵王轟出 2 道翡翠貫穿靈砲（對首領 +40%）', castCfg:{ arch:'proj', pKind:'beam_wave', cnt:2, cntPer:4, spread:0.16, spd:660, pr:28, pierce:12, life:1.0, targetHighest:true, multiHitMult:0.60, bossBonus:1.40 } },
-    sp_t4_soul_wolf_pack:  { id:'sp_t4_soul_wolf_pack',  name:'嘯月妖狼皇陣', icon:'🐺', color:'#7dd3fc', type:'active',  cat:'ranged', req:'spirit',   minTier:4, maxLv:7, cd:2.40, dmg:50,  scale:0.24, scope:'single', learnable:true, desc:'喚出 3 頭化形銀月妖狼皇高速 5 連撲殺並炸開寒霜衝擊（對首領 +30%）', castCfg:{ arch:'summon', sKind:'puppet', cnt:3, cntPer:4, bounces:5, spd:510, life:3.6, explodeR:52, bossBonus:1.30, col:'#7dd3fc' } },
+    sp_t4_soul_wolf_pack:  { id:'sp_t4_soul_wolf_pack',  name:'嘯月妖狼皇陣', icon:'🐺', color:'#7dd3fc', type:'active',  cat:'ranged', req:'spirit',   minTier:4, maxLv:7, cd:2.40, dmg:50,  scale:0.24, scope:'single', learnable:true, desc:'喚出 3 頭化形銀月妖狼皇高速 5 連撲殺並炸開寒霜衝擊（對首領 +30%）', castCfg:{ arch:'summon', sKind:'puppet', isBeast:true, cnt:3, cntPer:4, bounces:5, spd:510, life:3.6, explodeR:52, bossBonus:1.30, col:'#7dd3fc' } },
     sp_t4_beast_roar_seal: { id:'sp_t4_beast_roar_seal', name:'真靈獸皇踏',   icon:'🦍', color:'#fde047', type:'active',  cat:'ranged', req:'spirit',   minTier:4, maxLv:7, cd:1.85, dmg:395, scale:0.24, scope:'aoe',    learnable:true, desc:'喚出上古真靈巨獸踏碎密集敵陣，超大範圍重暈崩裂（對首領 +32%）', castCfg:{ arch:'seal', r:112, rPer:6, stun:1.1, kb:260, bossBonus:1.32 } },
     sp_p4_true_spirit_pct: { id:'sp_p4_true_spirit_pct', name:'真靈血契',     icon:'🐉', color:'#10b981', type:'passive', req:'spirit',   minTier:4, maxLv:7, bonuses:{ rangedPct:0.05, bossPct:0.04, cdr:0.02 },    desc:'每級：飛劍／靈蟲 +5%、對首領 +4%、冷卻 -2%' },
     sp_p4_swarm_dom:       { id:'sp_p4_swarm_dom',       name:'蟲海遮天訣',   icon:'🐝', color:'#fde047', type:'passive', req:'spirit',   minTier:4, maxLv:7, bonuses:{ aoePct:0.04, critMult:0.08, speedPct:0.02 }, desc:'每級：範圍 +4%、暴傷 +8%、移速 +2%' },
@@ -5237,7 +5410,7 @@
 
     // --- ☠️ 鬼靈門 (ghost) +16 主動 / +12 被動（Lv.60 結丹起全面強化【劇毒蝕骨】流派！）---
     // 築基 (T2 — 2 毒 + 2 魂)
-    gh_t2_venom_needles:   { id:'gh_t2_venom_needles',   name:'碧磷毒針雨',   icon:'🧪', color:'#4ade80', type:'active',  cat:'magic',  req:'ghost',    minTier:2, maxLv:7, cd:1.40, dmg:52,  scale:0.21, scope:'aoe',    learnable:true, desc:'扇形激射 3 枚淬毒碧磷銀針，穿透敵陣並施加【劇毒蝕骨】與緩速', castCfg:{ arch:'proj', pKind:'needle', cnt:3, cntPer:3, spread:0.18, spd:540, pr:7, pierce:3, life:1.05, slow:1.4, poison:1 } },
+    gh_t2_venom_needles:   { id:'gh_t2_venom_needles',   name:'碧磷毒針雨',   icon:'🧪', color:'#4ade80', type:'active',  cat:'magic',  req:'ghost',    minTier:2, maxLv:7, cd:1.40, dmg:64,  scale:0.21, scope:'aoe',    learnable:true, desc:'廣角激射 5 枚淬毒碧磷銀針，穿透爆毒敵陣並施加【劇毒蝕骨】與緩速', castCfg:{ arch:'proj', pKind:'needle', cnt:5, cntPer:3, spread:0.42, spd:540, pr:9, pierce:3, life:1.05, slow:1.4, poison:1, explodeR:46 } },
     gh_t2_poison_fang:     { id:'gh_t2_poison_fang',     name:'蝕骨毒牙噬',   icon:'🐍', color:'#22c55e', type:'active',  cat:'magic',  req:'ghost',    minTier:2, maxLv:7, cd:1.50, dmg:38,  scale:0.21, scope:'single', learnable:true, desc:'鎖定強敵齊發 2 道追蹤碧毒妖牙，疊加 2 層劇毒且對中毒敵人 +6%/層', castCfg:{ arch:'proj', pKind:'soul', cnt:2, cntPer:3, spread:0.14, spd:520, pr:8.5, pierce:2, life:1.15, homing:true, targetHighest:true, multiHitMult:0.46, slow:1.4, poison:2, poisonBonus:0.06 } },
     gh_t2_nether_chain:    { id:'gh_t2_nether_chain',    name:'幽魂索命鏈',   icon:'⛓️', color:'#c084fc', type:'active',  cat:'magic',  req:'ghost',    minTier:2, maxLv:7, cd:1.50, dmg:76,  scale:0.21, scope:'single', learnable:true, desc:'幽紫鬼鏈於 4 名敵人間連續穿刺，緩速蝕魂', castCfg:{ arch:'chain', jumps:4, jumpsPer:2, range:205, slow:1.5, col:'#c084fc' } },
     gh_t2_yin_ring:        { id:'gh_t2_yin_ring',        name:'陰風鬼嘯環',   icon:'👻', color:'#a855f7', type:'active',  cat:'magic',  req:'ghost',    minTier:2, maxLv:7, cd:1.90, dmg:126, scale:0.21, scope:'aoe',    learnable:true, desc:'震盪玄陰鬼嘯環擊退周遭妖潮並吸取 1.5% 氣血', castCfg:{ arch:'radial', fxKind:'ring', r:102, rPer:6, kb:185, slow:1.6, leech:0.015 } },
@@ -5248,7 +5421,7 @@
     gh_t3_venom_array:     { id:'gh_t3_venom_array',     name:'碧磷蝕骨毒陣', icon:'🧪', color:'#22c55e', type:'active',  cat:'magic',  req:'ghost',    minTier:3, maxLv:7, cd:3.05, dmg:64,  scale:0.22, scope:'aoe',    learnable:true, desc:'Lv.60 劇毒魔陣！展開 2 處持續 3.2 秒的碧磷毒潭，高頻疊加【劇毒蝕骨】破防並緩速（對首領 +25%）', castCfg:{ arch:'zone', zKind:'poison', cnt:2, cntPer:5, r:82, rPer:5, dur:3.2, poison:2, bossBonus:1.25 } },
     gh_t3_plague_chain:    { id:'gh_t3_plague_chain',    name:'萬毒蝕魂鏈',   icon:'🐍', color:'#4ade80', type:'active',  cat:'magic',  req:'ghost',    minTier:3, maxLv:7, cd:1.55, dmg:124, scale:0.22, scope:'single', learnable:true, desc:'翠綠劇毒魂鏈在 6 名敵人間高速串聯，每擊疊加 2 層劇毒且對中毒目標每層 +6% 傷害', castCfg:{ arch:'chain', jumps:6, jumpsPer:2, range:235, slow:1.8, poison:2, poisonBonus:0.06, bossBonus:1.25, col:'#4ade80' } },
     gh_t3_toxic_seal:      { id:'gh_t3_toxic_seal',      name:'腐骨毒印爆',   icon:'☠️', color:'#16a34a', type:'active',  cat:'magic',  req:'ghost',    minTier:3, maxLv:7, cd:2.15, dmg:128, scale:0.22, scope:'single', learnable:true, desc:'鎖定最高血量妖王降下碧毒古印，引爆目標【劇毒蝕骨】擴散傳染並造成每層 +7% 傷害（對首領 +30%）', castCfg:{ arch:'seal', r:90, rPer:5, stun:0.65, slow:2.0, kb:140, targetHighest:true, poison:2, poisonBonus:0.07, poisonDetonate:true, bossBonus:1.30 } },
-    gh_t3_wraith_barrage:  { id:'gh_t3_wraith_barrage',  name:'百鬼夜嚎波',   icon:'👻', color:'#e879f9', type:'active',  cat:'magic',  req:'ghost',    minTier:3, maxLv:7, cd:1.70, dmg:136, scale:0.22, scope:'aoe',    learnable:true, desc:'祭出幽冥鬼潮推出 2 道穿透紫炎冥波，緩速敵陣並吸血 2%', castCfg:{ arch:'proj', pKind:'wave', cnt:2, cntPer:4, spread:0.24, spd:540, pr:32, pierce:9, life:0.95, slow:1.8, leech:0.02 } },
+    gh_t3_wraith_barrage:  { id:'gh_t3_wraith_barrage',  name:'百鬼夜嚎波',   icon:'👻', color:'#e879f9', type:'active',  cat:'magic',  req:'ghost',    minTier:3, maxLv:7, cd:1.70, dmg:175, scale:0.22, scope:'aoe',    learnable:true, desc:'祭出幽冥鬼潮推出 3 道寬幅穿透紫炎冥波，緩速敵陣並吸血 2%', castCfg:{ arch:'proj', pKind:'wave', cnt:3, cntPer:4, spread:0.46, spd:540, pr:40, pierce:9, life:0.95, slow:1.8, leech:0.02 } },
     gh_p3_toxic_manual:    { id:'gh_p3_toxic_manual',    name:'腐骨毒經',     icon:'🧪', color:'#4ade80', type:'passive', req:'ghost',    minTier:3, maxLv:7, bonuses:{ magicPct:0.04, critRate:0.02, bossPct:0.02 }, desc:'每級：魔道法術 +4%、暴擊 +2%、對首領 +2%' },
     gh_p3_plague_mist:     { id:'gh_p3_plague_mist',     name:'瘴氣彌天訣',   icon:'🌫️', color:'#22c55e', type:'passive', req:'ghost',    minTier:3, maxLv:7, bonuses:{ aoePct:0.04, cdr:0.02, dodge:0.015 },        desc:'每級：範圍 +4%、冷卻 -2%、閃避 +1.5%' },
     gh_p3_nether_vital:    { id:'gh_p3_nether_vital',    name:'幽冥護心煞',   icon:'🛡️', color:'#c084fc', type:'passive', req:'ghost',    minTier:3, maxLv:7, bonuses:{ hpFlat:34, dmgReduce:0.015, critMult:0.05 }, desc:'每級：氣血 +34、減傷 +1.5%、暴傷 +5%' },
@@ -5440,7 +5613,7 @@
   }
   const SINGLE_TARGET_CUSTOM_SKILLS = new Set([
     'mortal_slash','throwing_dart','qi_needles','tiangang_strike','soul_clone_orb',
-    'dageng_array','iron_shields','chain_thunder','pierce_star_sword',
+    'dageng_array','chain_thunder','pierce_star_sword',
     'crimson_rush','ice_phoenix_wing','purple_gourd_beam','gold_needle_talisman','bone_spear','soul_banner',
     'heaven_wrath_talisman',
   ]);
@@ -5468,10 +5641,12 @@
     const meta = getSkillScopeMeta(sk) || SKILL_SCOPE_TUNING.aoe;
     const effScale = (sk.scale != null ? sk.scale : 0.22) + meta.scaleAdd;
     const effTr = !!isTr && !isInnate;
+    const t = Math.max(0, Math.min(MAX_REALM_TIER, Math.round(Number(realmTier) || 0)));
+    const roleMult = isInnate ? getInnateRealmDmgMult(t) : (DRAFTED_ACTIVE_DMG_MULT[t] || 1.55);
     return sk.dmg * meta.dmgMult * (1 + Math.max(0, rawLv - 1) * effScale)
       * (rawLv >= sk.maxLv && realmTier >= 4 && sk.req !== 'any' ? 1.2 : 1)
       * (effTr ? 1.65 : 1.0)
-      * (isInnate ? getInnateRealmDmgMult(realmTier) : 1.0);
+      * roleMult;
   }
   function renderSkillScopeBadge(sk, compact = false) {
     const meta = getSkillScopeMeta(sk);
@@ -5510,10 +5685,34 @@
   function isSkillAllowed(skillId, ch) {
     const sk = SKILLS[skillId]; if (!sk) return false;
     const tier = ch.realmTier || 0;
-    if (tier < (sk.minTier || 0)) return false;
-    if (ch.sectId === 'rogue') return true; // 散修：依當前境界可抽到全流派所有神通與心法！
+    if ((sk.minTier || 0) !== tier) return false; // 嚴格同境界技能池：僅抽選當前境界神通與心法
+    if (ch.sectId === 'rogue') return true; // 散修：依當前境界可抽到全流派當境神通與心法！
     if (sk.req === 'realm' || sk.req === 'any') return true;
     return !!(ch.sectId && sk.req === ch.sectId);
+  }
+  function seedCurrentRealmSkills(p, actLvs, pasLvs) {
+    if (!p) return;
+    const tier = p.realmTier || 0;
+    const sect = p.sectId ? SECTS[p.sectId] : null;
+    const sigOrder = (sect && sect.skills)
+      ? [sect.skills.huashen, sect.skills.yuanying, sect.skills.jiedan, sect.skills.zhuji].filter(Boolean)
+      : [];
+    const curSectActs = Object.keys(SKILLS).filter(id => SKILLS[id].type === 'active' && SKILLS[id].req === p.sectId && isSkillAllowed(id, p) && !isInnateSkill(id, p));
+    const curOtherActs = Object.keys(SKILLS).filter(id => SKILLS[id].type === 'active' && SKILLS[id].req !== p.sectId && isSkillAllowed(id, p) && !isInnateSkill(id, p));
+    const actCand = [...new Set([...sigOrder, ...curSectActs, ...curOtherActs])];
+    let ai = 0;
+    for (const sid of actCand) {
+      if (ai >= actLvs.length) break;
+      if (!isInnateSkill(sid, p) && !p.skills[sid] && isSkillAllowed(sid, p)) p.skills[sid] = actLvs[ai++];
+    }
+    const curSectPas = Object.keys(SKILLS).filter(id => SKILLS[id].type === 'passive' && SKILLS[id].req === p.sectId && isSkillAllowed(id, p));
+    const curOtherPas = Object.keys(SKILLS).filter(id => SKILLS[id].type === 'passive' && SKILLS[id].req !== p.sectId && isSkillAllowed(id, p));
+    const pasCand = [...new Set([...(sect && sect.passives ? sect.passives : []), ...curSectPas, ...curOtherPas])];
+    let pi = 0;
+    for (const pid of pasCand) {
+      if (pi >= pasLvs.length) break;
+      if (!p.skills[pid] && isSkillAllowed(pid, p)) p.skills[pid] = pasLvs[pi++];
+    }
   }
 
   // =========================================================================
@@ -7912,6 +8111,7 @@
       return `${m ? m.label : k} ${vals}`;
     }).join(' ＋ ');
   }
+  const MARKET_BIND_ON_BUY = false; // 暫不啟用買入交易綁定（裝備購入後仍可自由轉售）
   function normalizeItemSockets(it) {
     if (!it || typeof it !== 'object') return it;
     const sc = Math.max(0, Math.min(2, Math.round(Number(it.sockets) || 0)));
@@ -7932,6 +8132,7 @@
     it.preEnh = !!it.preEnh;
     it.playerEnhanced = !!it.playerEnhanced;
     it.locked = !!it.locked;
+    it.soulbound = MARKET_BIND_ON_BUY ? !!it.soulbound : false;
     if (it.enhHits && typeof it.enhHits === 'object' && !Array.isArray(it.enhHits)) {
       const cleanH = {};
       for (const [k, v] of Object.entries(it.enhHits)) {
@@ -7973,7 +8174,10 @@
     if (it.enhance > 0) o.enhance = it.enhance;
     if (it.preEnh) o.preEnh = true;
     if (it.playerEnhanced) o.playerEnhanced = true;
+    if (it.enhHits && typeof it.enhHits === 'object' && Object.keys(it.enhHits).length) o.enhHits = it.enhHits;
+    if (it.enhMult && typeof it.enhMult === 'object' && Object.keys(it.enhMult).length) o.enhMult = it.enhMult;
     if (it.locked) o.locked = true;
+    if (it.soulbound) o.soulbound = true;
     return o;
   }
   function serializeSaveData(sd) {
@@ -8377,7 +8581,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.64';
+  const CLIENT_BUILD = '1.0.68';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -10329,7 +10533,10 @@
   let fbSdkReady = false, fbAuthResolved = false, fbSignInSeq = 0, fbSignInInFlightUid = null;
   let fbSyncState = 'local'; // 'local' | 'synced' | 'syncing' | 'pending' | 'offline' | 'error'
   let fbSyncError = '', fbLastCloudAt = 0;
-  let fbPushTimer = null, fbWriteInFlight = false, fbWriteQueued = false, fbDirty = false;
+  const DEVICE_SESSION_ID = `dev_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+  let fbPushTimer = null, fbWriteInFlight = false, fbWritePromise = null, fbWriteQueued = false, fbDirty = false;
+  const fbQueuedSlots = new Set();
+  let fbLastLbPushAt = 0, fbLbPushInFlight = false, fbRemoteNewerNotice = null;
 
   function isFirebaseConfigured() {
     return !!(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.authDomain && FIREBASE_CONFIG.projectId);
@@ -10413,7 +10620,12 @@
         const avHtml = fbUser.photoURL
           ? `<img src="${escHtml(fbUser.photoURL)}" alt="" referrerpolicy="no-referrer" class="w-8 h-8 rounded-full border border-[#eab308] object-cover shrink-0" />`
           : `<div class="w-8 h-8 rounded-full border border-[#eab308] bg-[#1e293b] flex items-center justify-center text-sm shrink-0">☁️</div>`;
-        const syncNote = fbLastCloudAt ? `上次雲端同步：${new Date(fbLastCloudAt).toLocaleTimeString('zh-TW', { hour12: false })}` : (fbSyncError || '連線 Google Firestore 中');
+        const syncNote = (fbSyncState === 'error' || fbSyncState === 'offline') && fbSyncError
+          ? fbSyncError
+          : fbLastCloudAt
+            ? `上次雲端同步：${new Date(fbLastCloudAt).toLocaleTimeString('zh-TW', { hour12: false })}`
+            : (fbSyncError || '連線 Google Firestore 中');
+        const noteCls = (fbSyncState === 'error' || fbSyncState === 'offline') ? 'text-[#fca5a5] font-bold' : 'text-[#94a3b8]';
         strip.innerHTML = `
           <div class="flex items-center gap-2 min-w-0">
             ${avHtml}
@@ -10422,7 +10634,7 @@
                 <span class="font-black text-xs text-[#fef3c7] truncate">${escHtml(fbUser.displayName || 'Google 道友')}</span>
                 <span class="${badgeCfg.cls}">${badgeCfg.txt}</span>
               </div>
-              <div class="text-[10px] text-[#94a3b8] truncate">${escHtml(fbUser.email || '')} · ${escHtml(syncNote)}</div>
+              <div class="text-[10px] ${noteCls} break-words">${escHtml(fbUser.email || '')} · ${escHtml(syncNote)}</div>
             </div>
           </div>
           <button id="btnSaveSignOut" class="xian-btn px-2.5 py-1 text-[11px] shrink-0">🚪 登出切換</button>`;
@@ -10533,17 +10745,163 @@
     fbSdkReady = true;
     return true;
   }
-  async function fbPushCloudSave(slotOverride = null, sdOverride = null) {
-    if (!fbUser || !fbDb) return false;
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      fbSyncState = 'offline'; fbDirty = true; updateAccountSyncUI(); return false;
+  async function fbRecoverMobileTransport(err) {
+    const code = (err && err.code) || '';
+    try {
+      if ((code === 'unauthenticated' || code === 'permission-denied') && fbUser && typeof fbUser.getIdToken === 'function') {
+        await fbWithTimeout(fbUser.getIdToken(true), 6000, '更新登入憑證逾時');
+        return true;
+      }
+      if ((code === 'timeout' || code === 'unavailable' || code === 'deadline-exceeded') && fbDb && typeof fbDb.disableNetwork === 'function' && typeof fbDb.enableNetwork === 'function') {
+        await fbWithTimeout(fbDb.disableNetwork(), 2500, '重設連線逾時').catch(() => {});
+        await fbWithTimeout(fbDb.enableNetwork(), 2500, '重啟連線逾時').catch(() => {});
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+  async function fbSetWithRecovery(ref, data, timeoutMs, label) {
+    try {
+      return await fbWithTimeout(ref.set(data), timeoutMs, label);
+    } catch (err) {
+      const recovered = await fbRecoverMobileTransport(err);
+      if (recovered) {
+        return await fbWithTimeout(ref.set(data), timeoutMs, label);
+      }
+      throw err;
     }
-    if (saveLockedByRemoteEpoch) return false;
-    if (fbWriteInFlight) { fbWriteQueued = true; return true; }
+  }
+  async function fbGetWithRecovery(ref, timeoutMs, label) {
+    try {
+      return await fbWithTimeout(ref.get(), timeoutMs, label);
+    } catch (err) {
+      const recovered = await fbRecoverMobileTransport(err);
+      if (recovered) {
+        return await fbWithTimeout(ref.get(), timeoutMs, label);
+      }
+      throw err;
+    }
+  }
+  async function fbPushLeaderboardBackground(force = false) {
+    if (!fbUser || !fbDb || saveLockedByRemoteEpoch || fbLbPushInFlight) return;
+    const now = Date.now();
+    if (!force && now - fbLastLbPushAt < 25000) return;
+    fbLbPushInFlight = true;
+    fbLastLbPushAt = now;
+    try {
+      const srvTs = (window.firebase && firebase.firestore && firebase.firestore.FieldValue)
+        ? firebase.firestore.FieldValue.serverTimestamp() : Date.now();
+      const acctName = fbUser.displayName || 'Google 道友';
+      const best = computeBestAccountSummary(saveData);
+      const buildLbDoc = (meta, slotI) => ({
+        uid: fbUser.uid,
+        slot: slotI,
+        charId: meta.charId || `c_${meta.createdAt || Date.now()}_${slotI}`,
+        seasonId: getCharEffectiveSeason(meta),
+        originSeason: sanitizeOriginSeason(meta.originSeason) || '',
+        displayName: acctName,
+        charName: meta.name || getCharDisplayName({ name: '' }, slotI),
+        level: Number(meta.level) || 1,
+        paragon: Number(meta.paragon) || 0,
+        realmTier: Number(meta.realmTier) || 0,
+        sectId: meta.sectId || null,
+        unlockedStage: Number(meta.unlockedStage) || 1,
+        mojieCleared: Number(meta.mojieCleared) || 0,
+        shuraCleared: Number(meta.shuraCleared) || 0,
+        bestEndlessWave: Math.max(0, Math.min(ENDLESS_MAX_FLOOR, Number(meta.bestEndlessWave) || 0)),
+        combatPower: Number(meta.combatPower) || 100,
+        codexTreasures: Number(meta.codexTreasures) || 0,
+        codexPets: Number(meta.codexPets) || 0,
+        codexCores: Number(meta.codexCores) || 0,
+        codexTotal: Number(meta.codexTotal) || 0,
+        resetEpoch: SAVE_EPOCH,
+        updatedAt: srvTs,
+      });
+      let wroteAnySlotLb = false;
+      if (!fbLbMultiRuleDenied) {
+        const occSlots = [];
+        for (let si = 0; si < MAX_CHAR_SLOTS; si++) if (charRoster.slots[si]) occSlots.push(si);
+        let eternalLbDenied = false;
+        await Promise.all(occSlots.map(async (si) => {
+          if (pendingCloudDeletes[si]) { try { await fbWithTimeout(pendingCloudDeletes[si], 4000, '等待雲端刪除逾時'); } catch (_) {} }
+          const lbDoc = buildLbDoc(charRoster.slots[si], si);
+          try {
+            await fbWithTimeout(fbDb.collection('leaderboard').doc(getLbDocId(fbUser.uid, si)).set(lbDoc), 7000, '仙榜同步逾時');
+            wroteAnySlotLb = true;
+          } catch (lbErr) {
+            if (lbErr && lbErr.code === 'permission-denied' && !lockedByMaintenance) {
+              if (lbDoc.seasonId === ETERNAL_SEASON_ID) eternalLbDenied = true;
+            }
+          }
+        }));
+        if (!wroteAnySlotLb && eternalLbDenied) fbLbMultiRuleDenied = true;
+        if (!fbLbMultiRuleDenied && (wroteAnySlotLb || occSlots.length === 0)) {
+          try { await fbWithTimeout(fbDb.collection('leaderboard').doc(fbUser.uid).delete(), 5000, '清除舊仙榜逾時'); } catch (_) {}
+        }
+      }
+      if (fbLbMultiRuleDenied) {
+        try {
+          if (getOccupiedSlotCount() > 0) {
+            await fbWithTimeout(fbDb.collection('leaderboard').doc(fbUser.uid).set({
+              uid: fbUser.uid,
+              seasonId: ETERNAL_SEASON_ID,
+              displayName: acctName,
+              charName: best.name || '',
+              level: best.level,
+              paragon: best.paragon,
+              realmTier: best.realmTier,
+              sectId: best.sectId,
+              unlockedStage: best.unlockedStage,
+              mojieCleared: best.mojieCleared,
+              shuraCleared: best.shuraCleared,
+              bestEndlessWave: best.bestEndlessWave,
+              combatPower: best.combatPower,
+              codexTreasures: best.codexTreasures,
+              codexPets: best.codexPets,
+              codexCores: best.codexCores,
+              codexTotal: best.codexTotal,
+              resetEpoch: SAVE_EPOCH,
+              updatedAt: srvTs,
+            }), 7000, '仙榜同步逾時');
+          } else {
+            await fbWithTimeout(fbDb.collection('leaderboard').doc(fbUser.uid).delete(), 5000, '清除舊仙榜逾時');
+          }
+        } catch (_) {}
+      }
+    } catch (_) {
+    } finally {
+      fbLbPushInFlight = false;
+    }
+  }
+  async function fbPushCloudSave(slotOverride = null, sdOverride = null, opts = {}) {
+    if (!fbUser || !fbDb) {
+      fbSyncError = '尚未登入 Google 帳號';
+      return false;
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      fbSyncState = 'offline'; fbSyncError = '裝置目前為離線狀態'; fbDirty = true; updateAccountSyncUI(); return false;
+    }
+    if (saveLockedByRemoteEpoch) {
+      fbSyncState = 'error';
+      fbSyncError = lockedByMaintenance ? '伺服器停機維護中，已暫停上傳' : '已有新版網頁發布，請先重新整理網頁（本機進度已保留）';
+      updateAccountSyncUI();
+      return false;
+    }
+    const reqIdx = (typeof slotOverride === 'number') ? slotOverride : activeSlotIdx;
+    if (fbWriteInFlight) {
+      fbWriteQueued = true;
+      if (reqIdx >= 0) fbQueuedSlots.add(reqIdx);
+      if (opts && opts.wait && fbWritePromise) {
+        try { await fbWithTimeout(fbWritePromise, 16000, '等待前次上傳完成逾時'); } catch (_) {}
+        if (!fbWriteInFlight) return await fbPushCloudSave(slotOverride, sdOverride, { ...opts, wait: false });
+      }
+      return false;
+    }
     fbWriteInFlight = true; fbWriteQueued = false; fbDirty = false;
     fbSyncState = 'syncing'; fbSyncError = ''; updateAccountSyncUI();
+    const runTask = (async () => {
     try {
-      const idx = (typeof slotOverride === 'number') ? slotOverride : activeSlotIdx;
+      const idx = reqIdx;
       const targetSd = sdOverride || saveData;
       const srvTs = (window.firebase && firebase.firestore && firebase.firestore.FieldValue)
         ? firebase.firestore.FieldValue.serverTimestamp() : Date.now();
@@ -10555,10 +10913,14 @@
         charRoster.slots[idx] = buildSlotMeta(idx, targetSd, true);
         charRoster.activeSlot = activeSlotIdx;
         slotJson = serializeSaveData(targetSd);
+        const approxBytes = new TextEncoder().encode(slotJson).length;
+        if (approxBytes > 960000) {
+          throw new Error(`單一角色存檔體積過大 (${Math.round(approxBytes / 1024)} KB，接近 1MB 上限)，請先出售儲物袋／靈倉多餘裝備後再同步！`);
+        }
         if (!fbSlotsRuleDenied) {
           if (pendingCloudDeletes[idx]) { try { await fbWithTimeout(pendingCloudDeletes[idx], 4000, '等待雲端刪除逾時'); } catch (_) {} }
           try {
-            await fbWithTimeout(fbDb.collection('players').doc(fbUser.uid).collection('slots').doc(`slot_${idx}`).set({
+            await fbSetWithRecovery(fbDb.collection('players').doc(fbUser.uid).collection('slots').doc(`slot_${idx}`), {
               slotIndex: idx,
               seasonId: getCharEffectiveSeason(charRoster.slots[idx]),
               resetEpoch: SAVE_EPOCH,
@@ -10566,7 +10928,7 @@
               saveJson: slotJson,
               lastSavedAt: Number(targetSd.lastSavedAt) || Date.now(),
               updatedAt: srvTs,
-            }), 10000, '雲端角色存檔寫入逾時');
+            }, 15000, '雲端角色存檔寫入逾時');
             if (fbLastSlotDenied && fbLastSlotDenied.idx === idx) fbLastSlotDenied = null;
           } catch (subErr) {
             if (subErr && subErr.code === 'permission-denied') {
@@ -10602,13 +10964,14 @@
         codexTotal: best.codexTotal,
         stones: best.stones,
         activeSlot: activeSlotIdx,
+        lastDeviceId: DEVICE_SESSION_ID,
         slotsMeta: charRoster.slots.map(m => m || null),
         accountCosmetics: normalizeAccountCosmetics(charRoster.accountCosmetics),
         seasonChests: normalizeSeasonChests(charRoster.seasonChests),
         claimedSeasonRewards: normalizeClaimedSeasonRewards(charRoster.claimedSeasonRewards),
         participatedSeasons: normalizeParticipatedSeasons(charRoster.participatedSeasons),
         seasonMilestones: normalizeSeasonMilestones(charRoster.seasonMilestones),
-        lastSavedAt: Date.now(),
+        lastSavedAt: Number((targetSd && targetSd.lastSavedAt) || Date.now()),
         resetEpoch: SAVE_EPOCH,
         schemaVersion: 4,
         updatedAt: srvTs,
@@ -10616,115 +10979,59 @@
       // If Firestore subcollection rule isn't added yet, fall back to storing active slot JSON on root doc so no save is ever lost!
       if (fbSlotsRuleDenied && slotJson) payload.saveJson = slotJson;
       // Full overwrite (no merge) so stale pre-1.0 fields can never co-exist with 1.0+ saves!
-      await fbWithTimeout(fbDb.collection('players').doc(fbUser.uid).set(payload), 10000, '雲端帳號存檔寫入逾時');
+      await fbSetWithRecovery(fbDb.collection('players').doc(fbUser.uid), payload, 15000, '雲端帳號存檔寫入逾時');
       fbCloudDocConfirmed = true;
-      // Public Leaderboard: per-character doc (`${uid}__slot_${0..5}`) so each created character ranks independently!
-      const acctName = fbUser.displayName || 'Google 道友';
-      const buildLbDoc = (meta, slotI) => ({
-        uid: fbUser.uid,
-        slot: slotI,
-        charId: meta.charId || `c_${meta.createdAt || Date.now()}_${slotI}`,
-        seasonId: getCharEffectiveSeason(meta),
-        originSeason: sanitizeOriginSeason(meta.originSeason) || '',
-        displayName: acctName,
-        charName: meta.name || getCharDisplayName({ name: '' }, slotI),
-        level: Number(meta.level) || 1,
-        paragon: Number(meta.paragon) || 0,
-        realmTier: Number(meta.realmTier) || 0,
-        sectId: meta.sectId || null,
-        unlockedStage: Number(meta.unlockedStage) || 1,
-        mojieCleared: Number(meta.mojieCleared) || 0,
-        shuraCleared: Number(meta.shuraCleared) || 0,
-        bestEndlessWave: Math.max(0, Math.min(ENDLESS_MAX_FLOOR, Number(meta.bestEndlessWave) || 0)),
-        combatPower: Number(meta.combatPower) || 100,
-        codexTreasures: Number(meta.codexTreasures) || 0,
-        codexPets: Number(meta.codexPets) || 0,
-        codexCores: Number(meta.codexCores) || 0,
-        codexTotal: Number(meta.codexTotal) || 0,
-        resetEpoch: SAVE_EPOCH,
-        updatedAt: srvTs,
-      });
-      let wroteAnySlotLb = false;
-      if (!fbLbMultiRuleDenied) {
-        const occSlots = [];
-        for (let si = 0; si < MAX_CHAR_SLOTS; si++) if (charRoster.slots[si]) occSlots.push(si);
-        let eternalLbDenied = false;
-        for (const si of occSlots) {
-          if (pendingCloudDeletes[si]) { try { await fbWithTimeout(pendingCloudDeletes[si], 4000, '等待雲端刪除逾時'); } catch (_) {} }
-          const lbDoc = buildLbDoc(charRoster.slots[si], si);
-          try {
-            await fbWithTimeout(fbDb.collection('leaderboard').doc(getLbDocId(fbUser.uid, si)).set(lbDoc), 6000, '仙榜同步逾時');
-            wroteAnySlotLb = true;
-          } catch (lbErr) {
-            if (lbErr && lbErr.code === 'permission-denied' && !lockedByMaintenance) {
-              if (lbDoc.seasonId === ETERNAL_SEASON_ID) eternalLbDenied = true;
-            }
-          }
-        }
-        if (!wroteAnySlotLb && eternalLbDenied) fbLbMultiRuleDenied = true;
-        // Clean up legacy single-account leaderboard doc once per-slot write succeeds (or when all slots are gone)
-        if (!fbLbMultiRuleDenied && (wroteAnySlotLb || occSlots.length === 0)) {
-          try { await fbWithTimeout(fbDb.collection('leaderboard').doc(fbUser.uid).delete(), 5000, '清除舊仙榜逾時'); } catch (_) {}
-        }
-      }
-      if (fbLbMultiRuleDenied) {
-        try {
-          if (getOccupiedSlotCount() > 0) {
-            await fbWithTimeout(fbDb.collection('leaderboard').doc(fbUser.uid).set({
-              uid: fbUser.uid,
-              seasonId: ETERNAL_SEASON_ID,
-              displayName: acctName,
-              charName: best.name || '',
-              level: best.level,
-              paragon: best.paragon,
-              realmTier: best.realmTier,
-              sectId: best.sectId,
-              unlockedStage: best.unlockedStage,
-              mojieCleared: best.mojieCleared,
-              shuraCleared: best.shuraCleared,
-              bestEndlessWave: best.bestEndlessWave,
-              combatPower: best.combatPower,
-              codexTreasures: best.codexTreasures,
-              codexPets: best.codexPets,
-              codexCores: best.codexCores,
-              codexTotal: best.codexTotal,
-              resetEpoch: SAVE_EPOCH,
-              updatedAt: srvTs,
-            }), 6000, '仙榜同步逾時');
-          } else {
-            await fbWithTimeout(fbDb.collection('leaderboard').doc(fbUser.uid).delete(), 5000, '清除舊仙榜逾時');
-          }
-        } catch (_) {}
-      }
       if (slotWriteDenied && !lockedByMaintenance) {
         fbDirty = true;
         fbSyncState = 'error';
-        fbSyncError = `格位 ${SLOT_CN_NUMS[idx] || (idx + 1)} 雲端同步被規則拒絕（可能為離線新建且超過 Lv.10 的賽季角或跨季匯入），其餘格位仍可正常同步。`;
+        fbSyncError = `格位 ${SLOT_CN_NUMS[idx] || (idx + 1)} 雲端同步被規則拒絕（可能為離線新建且超過 Lv.10 的賽季角、登入憑證過期或跨季匯入），請重新登入後再試。`;
         updateAccountSyncUI();
         const csOv = document.getElementById('charSelectOverlay');
         if (csOv && !csOv.classList.contains('hidden')) renderCharSelectOverlay();
         return false;
       }
       fbLastCloudAt = Date.now();
-      fbSyncState = 'synced'; fbSyncError = '';
+      fbSyncState = 'synced'; fbSyncError = ''; fbRemoteNewerNotice = null;
       updateAccountSyncUI();
+      // Decoupled background leaderboard sync so slow leaderboard writes never block or delay character saves!
+      fbPushLeaderboardBackground(!!(opts && opts.forceLb));
       return true;
     } catch (e) {
       fbDirty = true;
       fbSyncState = (navigator.onLine === false) ? 'offline' : 'error';
-      fbSyncError = (e && e.code === 'permission-denied')
-        ? 'Firestore 權限被拒（請確認安全規則已發布）'
-        : ((e && e.message) || '雲端寫入失敗');
+      const code = (e && e.code) || '';
+      fbSyncError = code === 'permission-denied'
+        ? 'Firestore 權限被拒（請確認安全規則已發布或重新登入）'
+        : code === 'unauthenticated'
+          ? 'Google 登入憑證已過期，請重新整理或重新登入'
+          : code === 'invalid-argument'
+            ? '存檔格式或體積超過雲端限制，請清理部分背包裝備後重試'
+            : ((e && e.message) || '雲端寫入失敗');
       updateAccountSyncUI();
       return false;
     } finally {
       fbWriteInFlight = false;
+      fbWritePromise = null;
       if (fbWriteQueued) {
         fbWriteQueued = false;
-        const retryDelay = (fbSyncState === 'error' || fbSyncState === 'offline') ? 3000 : 150;
-        setTimeout(() => { fbPushCloudSave(); }, retryDelay);
+        const nextSlot = fbQueuedSlots.size ? Array.from(fbQueuedSlots).shift() : null;
+        if (nextSlot !== null) fbQueuedSlots.delete(nextSlot);
+        const retryDelay = (fbSyncState === 'error' || fbSyncState === 'offline') ? 3500 : 120;
+        setTimeout(() => {
+          if (nextSlot !== null && nextSlot !== activeSlotIdx) {
+            readLatestSlotLocal(nextSlot).then(lf => {
+              if (lf && lf.obj) fbPushCloudSave(nextSlot, lf.obj);
+              else fbPushCloudSave();
+            }).catch(() => fbPushCloudSave());
+          } else {
+            fbPushCloudSave();
+          }
+        }, retryDelay);
       }
     }
+    })();
+    fbWritePromise = runTask;
+    return await runTask;
   }
   async function fbDeleteCloudSlot(slotIdx) {
     if (!fbUser || !fbDb || saveLockedByRemoteEpoch) return;
@@ -10756,7 +11063,7 @@
   async function fbPullSlotCloud(uid, slotIdx) {
     if (!fbDb || !uid || fbSlotsRuleDenied) return null;
     try {
-      const snap = await fbDb.collection('players').doc(uid).collection('slots').doc(`slot_${slotIdx}`).get();
+      const snap = await fbGetWithRecovery(fbDb.collection('players').doc(uid).collection('slots').doc(`slot_${slotIdx}`), 10000, '讀取雲端角色存檔逾時');
       if (!snap || !snap.exists) return null;
       const d = snap.data();
       if (!d || (Number(d.resetEpoch) || 1) < SAVE_EPOCH) return null;
@@ -10777,7 +11084,7 @@
       const slotObj = await fbPullSlotCloud(uid, activeSlotIdx);
       if (slotObj) return slotObj;
     }
-    const snap = await fbDb.collection('players').doc(uid).get();
+    const snap = await fbGetWithRecovery(fbDb.collection('players').doc(uid), 10000, '讀取雲端帳號存檔逾時');
     if (!snap || !snap.exists) return null;
     const data = snap.data();
     if (!data) return null;
@@ -10840,6 +11147,7 @@
       const rootData = (rootSnap && rootSnap.exists) ? rootSnap.data() : null;
       let needsPush = false, migratedLegacy = false;
       const rolledExtraSlots = [];
+      const dirtyLocalSlots = new Set();
       const mergedSlotsData = Array(MAX_CHAR_SLOTS).fill(null);
       const mergedRoster = createEmptyRoster();
 
@@ -10914,7 +11222,7 @@
           const cObj = cloudSlots[i], lObj = localSlots[i];
           if (cObj && lObj) {
             const cTs = Number(cObj.lastSavedAt) || 0, lTs = Number(lObj.lastSavedAt) || 0;
-            if (lTs > cTs && hasMeaningfulProgress(lObj)) { mergedSlotsData[i] = lObj; needsPush = true; }
+            if (lTs > cTs && hasMeaningfulProgress(lObj)) { mergedSlotsData[i] = lObj; needsPush = true; dirtyLocalSlots.add(i); }
             else mergedSlotsData[i] = cObj;
           } else if (cObj) {
             mergedSlotsData[i] = cObj;
@@ -10924,7 +11232,7 @@
               deleteSlotLocal(i, user.uid);
             } else {
               mergedSlotsData[i] = lObj;
-              if (hasMeaningfulProgress(lObj)) needsPush = true;
+              if (hasMeaningfulProgress(lObj)) { needsPush = true; dirtyLocalSlots.add(i); }
             }
           }
         }
@@ -11069,21 +11377,23 @@
         needsPush = true;
       }
       saveRosterLocal(user.uid);
-      if (needsPush || !rootData || saveEpochWipedNotice || fbLastPullHadDupTreasures) {
+      if (needsPush || !rootData || saveEpochWipedNotice || fbLastPullHadDupTreasures || dirtyLocalSlots.size > 0) {
         setAuthGateStatus(`☁️ 已登入 ${acctLabel}，正在同步最新存檔…`, 'info');
         try {
-          await fbWithTimeout(fbPushCloudSave(activeSlotIdx, saveData), 5000, '雲端同步逾時');
+          const okMain = await fbWithTimeout(fbPushCloudSave(activeSlotIdx, saveData, { wait: true, forceLb: true }), 12000, '雲端同步逾時');
+          if (!okMain) { fbDirty = true; if (fbSyncState !== 'error') fbSyncState = 'pending'; updateAccountSyncUI(); }
         } catch (_) {
           fbDirty = true;
           fbSyncState = 'pending';
           updateAccountSyncUI();
         }
-        if (rolledExtraSlots.length > 0 && !fbSlotsRuleDenied && fbSignInSeq === mySeq) {
+        const extraPushSlots = Array.from(new Set([...rolledExtraSlots, ...dirtyLocalSlots])).filter(ri => ri !== activeSlotIdx && mergedSlotsData[ri]);
+        if (extraPushSlots.length > 0 && !fbSlotsRuleDenied && fbSignInSeq === mySeq) {
           (async () => {
-            for (const ri of rolledExtraSlots) {
+            for (const ri of extraPushSlots) {
               if (fbSignInSeq !== mySeq) return;
-              if (ri !== activeSlotIdx && mergedSlotsData[ri] && !fbSlotsRuleDenied) {
-                try { await fbWithTimeout(fbPushCloudSave(ri, mergedSlotsData[ri]), 6000, '跨季存檔同步逾時'); } catch (_) { fbDirty = true; }
+              if (mergedSlotsData[ri] && !fbSlotsRuleDenied) {
+                try { await fbWithTimeout(fbPushCloudSave(ri, mergedSlotsData[ri], { wait: true }), 12000, '多角色存檔同步逾時'); } catch (_) { fbDirty = true; fbQueuedSlots.add(ri); }
               }
             }
           })();
@@ -11092,7 +11402,7 @@
         fbCloudDocConfirmed = true;
         fbLastCloudAt = Date.now(); fbSyncState = 'synced';
       }
-      // Attach real-time Firestore listener so admin remote wipe (deleting doc or setting forceWipe:true) takes effect even on unclosed tabs!
+      // Attach real-time Firestore listener so admin remote wipe & cross-device updates take effect even on unclosed tabs!
       if (fbPlayerUnsub) { try { fbPlayerUnsub(); } catch (_) {} fbPlayerUnsub = null; }
       if (fbDb && user && user.uid) {
         try {
@@ -11107,6 +11417,16 @@
             const d = snap.data() || {};
             if (d.forceWipe === true || (Number(d.resetEpoch) || 1) > SAVE_EPOCH) {
               triggerForceReloadLock('⚠️ 存檔版本已重置', '偵測到伺服器端重置指令，已清除舊快取，請重新整理網頁繼續遊玩！', true);
+              return;
+            }
+            const remDev = typeof d.lastDeviceId === 'string' ? d.lastDeviceId : '';
+            const remTs = Number(d.lastSavedAt) || 0;
+            const locTs = Math.max(fbLastCloudAt || 0, Number((saveData && saveData.lastSavedAt) || 0));
+            if (remDev && remDev !== DEVICE_SESSION_ID && remTs > locTs + 2500) {
+              fbRemoteNewerNotice = { at: remTs, level: Number(d.level) || 1, charName: d.charName || '' };
+              if (runtimeReady && typeof showZoneToast === 'function' && document.visibilityState === 'visible') {
+                showZoneToast('☁️ 偵測到另一台裝置已更新存檔', '請點「💾 存檔 → 讀取雲端」或重新整理載入最新進度，避免舊分頁覆蓋！', 4800, { theme: 'warn' });
+              }
             }
           }, () => {});
         } catch (_) {}
@@ -11651,7 +11971,13 @@
     const ov = document.getElementById('peerInspectOverlay');
     if (ov) ov.classList.remove('hidden');
   }
-  window.addEventListener('pagehide', () => { stopTownPresence(true); });
+  window.addEventListener('pagehide', () => {
+    stopTownPresence(true);
+    if (saveLockedByRemoteEpoch) return;
+    if (state) syncPlayerToSave();
+    else if (saveData && saveData.lastSavedAt && fbDirty) writeLocalCacheOnly();
+    if (fbUser && fbDb && fbDirty) { clearTimeout(fbPushTimer); fbPushCloudSave(); }
+  });
 
   async function fbSignOut() {
     stopTownPresence(true);
@@ -11661,12 +11987,12 @@
       if (scene === 'combat' && state) syncPlayerToSave();
       if (fbUser && fbDb) {
         clearTimeout(fbPushTimer);
-        try { await Promise.race([fbPushCloudSave(), new Promise(r => setTimeout(r, 2500))]); } catch (_) {}
+        try { await Promise.race([fbPushCloudSave(null, null, { wait: true }), new Promise(r => setTimeout(r, 3500))]); } catch (_) {}
       }
     }
     try { if (fbAuth) await fbAuth.signOut(); } catch (_) {}
     fbSignInSeq++; fbSignInInFlightUid = null;
-    fbUser = null; fbSyncState = 'local'; fbLastCloudAt = 0; fbDirty = false; fbSlotsRuleDenied = false; fbLbMultiRuleDenied = false; fbLastSlotDenied = null;
+    fbUser = null; fbSyncState = 'local'; fbLastCloudAt = 0; fbDirty = false; fbSlotsRuleDenied = false; fbLbMultiRuleDenied = false; fbLastSlotDenied = null; fbRemoteNewerNotice = null; fbQueuedSlots.clear();
     Object.keys(pendingCloudDeletes).forEach(k => delete pendingCloudDeletes[k]);
     closeAllModals();
     scene = 'title'; state = null; activeModal = saveLockedByRemoteEpoch ? 'forceReload' : null;
@@ -11745,7 +12071,7 @@
         fbPushCloudSave();
       } else {
         if (fbSyncState !== 'syncing') { fbSyncState = 'pending'; updateAccountSyncUI(); }
-        fbPushTimer = setTimeout(() => { fbPushCloudSave(); }, 2500);
+        fbPushTimer = setTimeout(() => { fbPushCloudSave(); }, 1200);
       }
     }
     return res;
@@ -17615,6 +17941,7 @@
     { id:'pets',            charKey:'liuyu',       name:'柳玉・靈獸齋',     role:'靈寵召靈',           icon:'🐾', x:438,  y:-148, color:'#34d399', action:()=>openPetModal() },
     { id:'stats',           charKey:'mojuren',     name:'墨居仁・仙資靈根殿', role:'境界仙資',         icon:'☯️', x:432,  y:74,   color:'#2dd4bf', action:()=>openStatsModal() },
     { id:'alchemy',         charKey:'xinruyin',    name:'辛如音・煉丹坊',   role:'煉丹強化',           icon:'⚗️', x:256,  y:248,  color:'#60a5fa', action:()=>openAlchemyModal() },
+    { id:'market',          charKey:'ziling',      name:'紫靈仙子・萬寶樓', role:'全服坊市・隕鐵寄賣', icon:'🏮', x:-115, y:92,   color:'#f59e0b', action:()=>openMarketModal() },
     { id:'codex',           charKey:'dayan',       name:'大衍神君・圖鑑閣', role:'圖鑑共鳴',           icon:'📖', x:18,   y:272,  color:'#e879f9', action:()=>openCodexModal() },
   ];
 
@@ -17885,8 +18212,51 @@
     }
 
     const bob = Math.sin(time * 2.4 + npc.x * 0.02) * (ck === 'yinyue' ? 2.2 : 0.9);
-    const isFemale = ck === 'nangongwan' || ck === 'yinyue' || ck === 'xinruyin' || ck === 'liuyu' || ck === 'lingyuling';
+    const isFemale = ck === 'nangongwan' || ck === 'yinyue' || ck === 'xinruyin' || ck === 'liuyu' || ck === 'lingyuling' || ck === 'ziling';
     const hy = -16.8;
+    const _nSp = getInkSprite('npc_' + ck);
+    if (ck === 'ziling') {
+      // 紫靈仙子（萬寶樓閣主）: 3/4 工筆紙娃娃女修＋懸浮朱金萬寶靈燈（無虛線）
+      const lanBob = Math.sin(time * 2.8 + 0.6) * 2.6;
+      const lanX = -27, lanY = -20 + lanBob;
+      // Soft golden-violet trade aura behind Ziling
+      const zg = ctx.createRadialGradient(0, -10, 4, 0, -10, 34);
+      zg.addColorStop(0, 'rgba(251,191,36,0.22)');
+      zg.addColorStop(0.55, 'rgba(192,132,252,0.16)');
+      zg.addColorStop(1, 'rgba(192,132,252,0)');
+      ctx.fillStyle = zg; ctx.beginPath(); ctx.arc(0, -10, 34, 0, Math.PI * 2); ctx.fill();
+      // Floating crimson-gold Wanbao Palace Lantern
+      ctx.save();
+      ctx.translate(lanX, lanY);
+      const lg = ctx.createRadialGradient(0, 0, 2, 0, 0, 17);
+      lg.addColorStop(0, 'rgba(254,240,138,0.72)');
+      lg.addColorStop(0.5, 'rgba(245,158,11,0.34)');
+      lg.addColorStop(1, 'rgba(245,158,11,0)');
+      ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(0, 0, 17, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(0, -13); ctx.lineTo(0, -8); ctx.stroke();
+      const lBody = ctx.createRadialGradient(-2, -2, 1, 0, 0, 8.5);
+      lBody.addColorStop(0, '#fef08a'); lBody.addColorStop(0.55, '#ef4444'); lBody.addColorStop(1, '#7f1d1d');
+      ctx.fillStyle = lBody; ctx.strokeStyle = RO_INK; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.ellipse(0, 0, 7.2, 8.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath(); ctx.roundRect(-4.6, -9.5, 9.2, 2.4, 1); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-4.2, 7.2, 8.4, 2.2, 1); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(0, 9.4); ctx.quadraticCurveTo(Math.sin(time * 3.2) * 2.2, 14, Math.sin(time * 3.2) * 3.0, 17.5); ctx.stroke();
+      ctx.restore();
+      // Gongbi Chibi Fairy Avatar (clean realmTier:1 without distracting high-realm orbs)
+      const zilingCh = {
+        realmTier: 1, sectId: 'ghost', gender: 'female',
+        appearance: {
+          hairStyle: 'f_long', hairColor: 'plum', skinTone: 'porcelain', eyeColor: 'violet', faceMark: 'petal', outfitTone: 'violet',
+          pdFrontHair: 'side', pdBackHair: 'long', pdFaceShape: 'oval', pdExpr: 'smile', pdSkin: 'fair',
+          pdHairColor: 'wisteria', pdTop: 'lavender', pdBot: 'ivory', pdTopDye: 'default', pdBotDye: 'plum',
+          pdWeapon: 'whisk', pdWpnPose: 'none',
+        },
+      };
+      drawCultivator(ctx, 0, 12 + bob * 0.5, zilingCh, 1, 0, time, { scale: 1.18, noMount: true, noLev: true, noCosmetics: true });
+    } else {
     ctx.save(); ctx.translate(0, bob); ctx.scale(1.24, 1.24);
 
     // Classic RO Soft Elliptical Ground Contact Shadow
@@ -17894,7 +18264,6 @@
     sh.addColorStop(0, 'rgba(15,10,24,0.48)'); sh.addColorStop(1, 'rgba(15,10,24,0)');
     ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(0, 16.5, 14.2, 4.8, 0, 0, Math.PI * 2); ctx.fill();
 
-    const _nSp = getInkSprite('npc_' + ck);
     if (_nSp) {
       const dh = 62, dw = dh * (_nSp.w / _nSp.h);
       const faceDir = (npc.x > 80) ? -1 : 1; // face inward toward the central plaza!
@@ -18195,8 +18564,9 @@
     }
     }
     ctx.restore();
+    }
 
-    const _npcLblShift = _nSp ? -14 : 0;
+    const _npcLblShift = ck === 'ziling' ? -24 : (_nSp ? -14 : 0);
     // Classic RO NPC Floating Emote Bubble when approached!
     if (isNear) {
       const ebY = -71 + _npcLblShift + Math.sin(time * 5.2) * 2.6;
@@ -18232,6 +18602,19 @@
         ctx.fillStyle = '#fef08a';
         ctx.fillText(bTxt, 0, by - 1.5);
       }
+    }
+    // Floating 💰 payout notification pill above 紫靈仙子・萬寶樓 when unclaimed sales await!
+    if (npc.id === 'market' && typeof marketUnclaimedCount === 'number' && marketUnclaimedCount > 0) {
+      const by = -68 + _npcLblShift + Math.sin(time * 4.4) * 2.2;
+      const bTxt = `💰 待領貨款 ×${marketUnclaimedCount}`;
+      ctx.font = `900 10px ${CALLIG_FONT}`;
+      const bw = Math.max(66, ctx.measureText(bTxt).width + 14);
+      ctx.fillStyle = 'rgba(120,53,15,0.96)';
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(-bw / 2, by - 13, bw, 16, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fef08a';
+      ctx.fillText(bTxt, 0, by - 1.5);
     }
     ctx.restore();
   }
@@ -20508,23 +20891,7 @@
     const tier = startFloor >= 43 ? 3 : startFloor >= 31 ? 2 : startFloor >= 16 ? 1 : 0;
     const actLvs = [[4], [5, 4], [6, 5, 5], [7, 6, 6]][tier];
     const pasLvs = [[3], [4, 3], [5, 4], [6, 5]][tier];
-    if (sect && sect.skills) {
-      const order = [sect.skills.huashen, sect.skills.yuanying, sect.skills.jiedan, sect.skills.zhuji].filter(Boolean);
-      let ai = 0;
-      for (const sid of order) {
-        if (ai >= actLvs.length) break;
-        if (!isInnateSkill(sid, p) && !p.skills[sid] && isSkillAllowed(sid, p)) {
-          p.skills[sid] = actLvs[ai++];
-        }
-      }
-      let pi = 0;
-      for (const pid of (sect.passives || [])) {
-        if (pi >= pasLvs.length) break;
-        if (!p.skills[pid] && isSkillAllowed(pid, p)) {
-          p.skills[pid] = pasLvs[pi++];
-        }
-      }
-    }
+    seedCurrentRealmSkills(p, actLvs, pasLvs);
     p.runLevel = [9, 16, 23, 28][tier];
     p.runExpToNext = getRunExpToNext(p.runLevel);
     state.pendingLevelUps = [3, 4, 5, 6][tier];
@@ -22438,11 +22805,11 @@
       }
       case 'earth_splitter': {
         sfx.boom(); state.shake = Math.max(state.shake, 9);
-        const waves = lv >= 7 ? 3 : lv >= 4 ? 2 : 1;
+        const waves = lv >= 6 ? 4 : lv >= 3 ? 3 : 2;
         const castHitMap = new Map();
         for (let i = 0; i < waves; i++) {
-          const a = aim + (i - (waves - 1) / 2) * 0.24;
-          state.projectiles.push({ kind: 'wave', x: p.x, y: p.y, vx: Math.cos(a) * 530, vy: Math.sin(a) * 530, r: (36 + lv * 3) * aoe, dmg: baseDmg, sid, pierce: 99, hitSet: new Set(), castHitMap, multiHitMult: 0.48, color: '#ef4444', life: 0.88, knockback: 260, bossBonus: 1.40 });
+          const a = aim + (i - (waves - 1) / 2) * 0.36;
+          state.projectiles.push({ kind: 'wave', x: p.x, y: p.y, vx: Math.cos(a) * 530, vy: Math.sin(a) * 530, r: (42 + lv * 3) * aoe, dmg: baseDmg, sid, pierce: 99, hitSet: new Set(), castHitMap, multiHitMult: 0.48, color: '#ef4444', life: 0.88, knockback: 260, bossBonus: 1.40 });
         }
         break;
       }
@@ -22521,7 +22888,7 @@
         const cnt = Math.ceil(baseCnt * spSumMult) + spExtra;
         const ts = findNearest(p.x, p.y, 500, cnt + 1); if (!ts.length) return; sfx.slash();
         for (let i = 0; i < cnt; i++) {
-          state.summons.push({ kind: 'beetle', x: p.x, y: p.y, target: ts[i % ts.length], dmg: baseDmg, sid, bounces: (sid === 'beetle_swarm' ? 4 : 3) + spBounceSetB + (p.specId === 'sp_swarm' ? 2 : 0) + (tmCast.summonBounces || 0), hitSet: new Set(), rehitCd: 0, life: 3.2, spd: (p.specId === 'sp_swarm' ? 540 : 430) * spSpdMult, color: sid === 'beetle_swarm' ? '#fb923c' : '#facc15', explodeR: sid === 'beetle_swarm' ? 68 * aoe * (1 + (tmCast.puppetRad || 0)) : 64 * aoe });
+          state.summons.push({ kind: 'beetle', x: p.x, y: p.y, target: ts[i % ts.length], dmg: baseDmg, sid, bounces: (sid === 'beetle_swarm' ? 4 : 3) + spBounceSetB + (p.specId === 'sp_swarm' ? 2 : 0) + (tmCast.summonBounces || 0), hitSet: new Set(), rehitCd: 0, life: 3.2, spd: (p.specId === 'sp_swarm' ? 540 : 430) * spSpdMult, color: sid === 'beetle_swarm' ? '#fb923c' : '#facc15', explodeR: sid === 'beetle_swarm' ? 68 * aoe * (1 + (tmCast.puppetRad || 0)) : 56 * aoe, explodeMult: sid === 'gold_beetles' ? 0.42 : 0.65 });
         }
         break;
       }
@@ -22536,10 +22903,10 @@
       }
       case 'venom_miasma': {
         const ts = findNearest(p.x, p.y, 440, lv >= 6 ? 2 : 1); if (!ts.length) return; sfx.magic();
-        const tMult = (p.specId === 'gh_toxic' ? 1.28 : 1) * (isInnate ? 1.38 : 1) * (1 + ((p.tMods && p.tMods.toxicDmg) || 0)) * hundunZoneDmg;
+        const tMult = (p.specId === 'gh_toxic' ? 1.28 : 1) * (1 + ((p.tMods && p.tMods.toxicDmg) || 0)) * hundunZoneDmg;
         const zDur = 2.8 + hundunZoneDur;
         ts.forEach(t => {
-          state.zones.push({ kind: 'poison', x: t.x, y: t.y, r: (64 + lv * 4) * aoe, dmg: baseDmg * tMult, bossBonus: 1.25, sid, tick: 0, tickRate: (isTr ? 0.34 : isInnate ? 0.35 : 0.46) * zoneCdr, life: zDur, maxLife: zDur });
+          state.zones.push({ kind: 'poison', x: t.x, y: t.y, r: (64 + lv * 4) * aoe, dmg: baseDmg * tMult, bossBonus: 1.25, sid, tick: 0, tickRate: (isTr ? 0.34 : isInnate ? 0.40 : 0.46) * zoneCdr, life: zDur, maxLife: zDur });
         });
         const maxPoison = isTr ? 3 : 2;
         let pCnt = 0;
@@ -23166,7 +23533,7 @@
           }
           state.effects.push({ kind: 'lightning', pts, life: 0.30, maxLife: 0.30 });
         } else if (c.arch === 'summon') {
-          const isPup = (c.sKind === 'puppet');
+          const isPup = (c.sKind === 'puppet' && !c.isBeast);
           const specPupExtra = (isPup && p.specId === 'sp_puppet') ? 1 : 0;
           const cnt = Math.ceil(((c.cnt || 2) + (c.cntPer ? Math.floor((lv - 1) / c.cntPer) : 0) + specPupExtra) * spSumMult) + spExtra;
           const ts = findNearest(p.x, p.y, 520, cnt + 1); if (!ts.length) return;
@@ -26281,7 +26648,7 @@
           if (s.explodeR) {
             state.effects.push({ kind: 'ring', x: s.target.x, y: s.target.y, r: s.explodeR, color: '#34d399', life: 0.25, maxLife: 0.25 });
             for (const o of state.enemies) if (o !== s.target && !o.dead && Math.hypot(o.x - s.target.x, o.y - s.target.y) <= s.explodeR + o.r) {
-              const sExpDmg = (((o.isBoss || o.isMiniBoss) && s.bossBonus) ? s.dmg * s.bossBonus : s.dmg) * rehitMult * 0.65;
+              const sExpDmg = (((o.isBoss || o.isMiniBoss) && s.bossBonus) ? s.dmg * s.bossBonus : s.dmg) * rehitMult * (s.explodeMult != null ? s.explodeMult : 0.65);
               dealDamage(o, sExpDmg, s.sid, { isProc: true, fromSummon: true, slow: s.slowOnHit || 0, poisonStacks: s.poisonOnHit ? 1 : 0, color: '#6ee7b7' });
             }
           }
@@ -29250,7 +29617,7 @@
   let xutianTab = 'dungeon';
 
   function closeAllModals(runPending = true) {
-    ['stageOverlay','bagOverlay','vaultOverlay','xutianOverlay','xutianChoiceOverlay','xtRetreatConfirmOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','mountOverlay','codexOverlay','compareOverlay','dailyOverlay','leaderboardOverlay','wardrobeOverlay','charActionOverlay','seasonChestRevealOverlay','peerInspectOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    ['stageOverlay','bagOverlay','vaultOverlay','xutianOverlay','xutianChoiceOverlay','xtRetreatConfirmOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','petOverlay','mountOverlay','codexOverlay','compareOverlay','dailyOverlay','leaderboardOverlay','wardrobeOverlay','charActionOverlay','seasonChestRevealOverlay','peerInspectOverlay','marketOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     pendingDowngradeUid = null;
     pendingDowngradeSlot = null;
     socketPickerCtx = null;
@@ -29304,7 +29671,10 @@
         topEl.classList.add('hidden');
       }
     }
-    if (codeEl) codeEl.textContent = text || '';
+    if (codeEl) {
+      codeEl.textContent = isMobUI() ? (text || '') : '';
+      codeEl.style.color = isErr ? '#fca5a5' : '';
+    }
   }
 
   function renderSaveModal(statusText = '', isErr = false) {
@@ -29315,10 +29685,11 @@
     const petCnt = Object.keys(saveData.pets || {}).filter(id => saveData.pets[id] > 0 && PET_MAP[id]).length;
     const savedStr = saveData.lastSavedAt ? new Date(saveData.lastSavedAt).toLocaleString('zh-TW', { hour12: false }) : '尚未手動寫入';
     const slotTag = activeSlotIdx >= 0 ? `【格位${SLOT_CN_NUMS[activeSlotIdx]}】${getCharDisplayName(ch, activeSlotIdx)} · ` : '';
+    const saveKb = Math.max(1, Math.round(new TextEncoder().encode(serializeSaveData(saveData)).length / 1024));
     document.getElementById('saveSummaryBox').innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="font-black text-sm text-[#fde047]">👤 ${escHtml(slotTag)}${s ? s.name + '・' : ''}${r.name} Lv.${ch.level}${ch.paragon ? ` (+${ch.paragon}悟道)` : ''}</span>
-        <span class="text-[11px] font-mono text-[#94a3b8]">上次存檔：${savedStr}</span>
+        <span class="text-[11px] font-mono text-[#94a3b8]">上次存檔：${savedStr} · ${saveKb} KB · v${CLIENT_BUILD}</span>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 pt-1 text-center">
         <div class="bg-[#0e1520] rounded p-1.5 border border-[#334155]"><div class="text-[10px] text-[#94a3b8]">解鎖／通關秘境</div><div class="font-mono font-black text-[#5eead4]">${saveData.unlockedStage} / ${STAGES.length}（破${saveData.clearedStages.length}）</div></div>
@@ -29327,7 +29698,14 @@
         <div class="bg-[#0e1520] rounded p-1.5 border border-[#334155]"><div class="text-[10px] text-[#94a3b8]">法寶／靈寵</div><div class="font-mono font-black text-[#e879f9]">${trOwned}/${TREASURES.length} · ${petCnt}/${PETS.length}</div></div>
       </div>`;
     document.getElementById('saveCodeBox').value = encodeSaveCode(saveData);
-    setSaveStatus(statusText, isErr);
+    const autoDiag = statusText
+      ? { txt: statusText, err: isErr }
+      : (fbSyncState === 'error' || fbSyncState === 'offline') && fbSyncError
+        ? { txt: `⚠️ 上次雲端上傳失敗：${fbSyncError}`, err: true }
+        : fbRemoteNewerNotice
+          ? { txt: `☁️ 另一台裝置已有更新雲端紀錄（${new Date(fbRemoteNewerNotice.at).toLocaleTimeString('zh-TW', { hour12: false })}），建議先點「📥 讀取雲端」再繼續遊玩！`, err: true }
+          : { txt: '', err: false };
+    setSaveStatus(autoDiag.txt, autoDiag.err);
     updateAccountSyncUI();
     wipeConfirmArmed = false;
     document.getElementById('btnWipeSave').textContent = '🗑️ 清空目前角色';
@@ -29506,7 +29884,7 @@
     document.getElementById('saveOverlay').classList.remove('hidden');
   }
 
-  function applyImportedSave(newObj, sourceLabel, isInternal = false) {
+  function applyImportedSave(newObj, sourceLabel, isInternal = false, skipCloudPush = false) {
     if (activeSlotIdx < 0) activeSlotIdx = 0;
     selectedSlotIdx = activeSlotIdx;
     if (!newObj.char.name) newObj.char.name = getCharDisplayName(newObj.char, activeSlotIdx);
@@ -29523,7 +29901,14 @@
     charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
     charRoster.activeSlot = activeSlotIdx;
     lbLastFetchAt = 0;
-    writeSave(true);
+    if (skipCloudPush) {
+      writeLocalCacheOnly();
+      fbDirty = false;
+      fbRemoteNewerNotice = null;
+      fbSyncError = '';
+    } else {
+      writeSave(true);
+    }
     refreshTitleSummary();
     updateAccountSyncUI();
     const csOv = document.getElementById('charSelectOverlay');
@@ -32717,6 +33102,7 @@
         if (isShuraForgedItem(curItem)) flagTags.push(`<span class="bag-insp-tag" style="border-color:rgba(244,63,94,0.55);color:#fda4af">☠️ 修羅裝 +${SHURA_MAX_ENHANCE_LV}</span>`);
         if (curEnh > 0) flagTags.push(`<span class="bag-insp-tag" style="border-color:${curItem.preEnh && !curItem.playerEnhanced ? 'rgba(56,189,248,0.55)' : 'rgba(251,146,60,0.55)'};color:${curItem.preEnh && !curItem.playerEnhanced ? '#bae6fd' : '#fed7aa'}">☄️ +${curEnh}/${itemMaxEnh}${curItem.playerEnhanced ? '精煉' : curItem.preEnh ? '掉落' : ''}</span>`);
         if (skCount > 0) flagTags.push(`<span class="bag-insp-tag" style="border-color:rgba(56,189,248,0.5);color:#7dd3fc">${formatSocketPips(curItem)} ${skCount}洞</span>`);
+        if (curItem.soulbound) flagTags.push('<span class="bag-insp-tag" style="border-color:rgba(244,114,182,0.62);color:#fbcfe8" title="萬寶樓購入之裝備，不可再次上架轉賣">🔗 交易綁定</span>');
 
         const haveIron = saveData.meteorIron || 0;
         const haveStones = saveData.stones || 0;
@@ -32932,11 +33318,12 @@
         }
         const tile = document.createElement('div');
         const enhTag = (it.enhance || 0) > 0 ? `<span class="bag-tile-enh${it.preEnh && !it.playerEnhanced ? ' is-drop' : ''}">+${it.enhance}</span>` : '';
+        const sbTag = it.soulbound ? '<span class="bag-tile-sb" title="交易綁定（不可再上架）">綁</span>' : '';
         const lockTag = it.locked ? '<span class="bag-tile-lock">🔒</span>' : '';
         const lvTag = `<span class="bag-tile-lv">${mob ? `L${it.ilvl}` : `Lv${it.ilvl}`}</span>`;
-        tile.className = `bag-tile ${getItemRarityCss(it)}${!it.identified ? ' is-unid' : ''}${selectedBagUid === it.uid ? ' selected' : ''}`;
-        tile.title = `${it.locked ? '🔒 ' : ''}${it.identified ? getItemDisplayName(it) : `未鑑定・${getItemRarityLabel(it)}${slName}${(it.enhance || 0) > 0 ? ` +${it.enhance}` : ''}`} (Lv.${it.ilvl})`;
-        tile.innerHTML = `${getItemSvgIcon(it)}${enhTag}${!it.identified ? '<span class="bag-tile-unid">?</span>' : ''}${lockTag}${lvTag}${sockHtml}`;
+        tile.className = `bag-tile ${getItemRarityCss(it)}${!it.identified ? ' is-unid' : ''}${(it.enhance || 0) > 0 ? ' has-enh' : ''}${selectedBagUid === it.uid ? ' selected' : ''}`;
+        tile.title = `${it.locked ? '🔒 ' : ''}${it.soulbound ? '🔗[交易綁定] ' : ''}${it.identified ? getItemDisplayName(it) : `未鑑定・${getItemRarityLabel(it)}${slName}${(it.enhance || 0) > 0 ? ` +${it.enhance}` : ''}`} (Lv.${it.ilvl})`;
+        tile.innerHTML = `${getItemSvgIcon(it)}${enhTag}${sbTag}${!it.identified ? '<span class="bag-tile-unid">?</span>' : ''}${lockTag}${lvTag}${sockHtml}`;
         tile.onclick = () => { selectedBagUid = it.uid; selectedEquipSlot = null; if (mob) bagMobTab = 'inspect'; renderBagModal(); };
         grid.appendChild(tile);
       });
@@ -33208,11 +33595,12 @@
           }
           const tile = document.createElement('div');
           const enhTag = (it.enhance || 0) > 0 ? `<span class="bag-tile-enh${it.preEnh && !it.playerEnhanced ? ' is-drop' : ''}">+${it.enhance}</span>` : '';
+          const sbTag = it.soulbound ? '<span class="bag-tile-sb" title="交易綁定（不可再上架）">綁</span>' : '';
           const lockTag = it.locked ? '<span class="bag-tile-lock">🔒</span>' : '';
           const lvTag = `<span class="bag-tile-lv">${mob ? `L${it.ilvl}` : `Lv${it.ilvl}`}</span>`;
-          tile.className = `bag-tile ${getItemRarityCss(it)}${!it.identified ? ' is-unid' : ''}${selectedVaultUid === it.uid ? ' selected' : ''}`;
-          tile.title = `${it.locked ? '🔒 ' : ''}${it.identified ? getItemDisplayName(it) : `未鑑定・${getItemRarityLabel(it)}${slName}${(it.enhance || 0) > 0 ? ` +${it.enhance}` : ''}`} (Lv.${it.ilvl})`;
-          tile.innerHTML = `${getItemSvgIcon(it)}${enhTag}${!it.identified ? '<span class="bag-tile-unid">?</span>' : ''}${lockTag}${lvTag}${sockHtml}`;
+          tile.className = `bag-tile ${getItemRarityCss(it)}${!it.identified ? ' is-unid' : ''}${(it.enhance || 0) > 0 ? ' has-enh' : ''}${selectedVaultUid === it.uid ? ' selected' : ''}`;
+          tile.title = `${it.locked ? '🔒 ' : ''}${it.soulbound ? '🔗[交易綁定] ' : ''}${it.identified ? getItemDisplayName(it) : `未鑑定・${getItemRarityLabel(it)}${slName}${(it.enhance || 0) > 0 ? ` +${it.enhance}` : ''}`} (Lv.${it.ilvl})`;
+          tile.innerHTML = `${getItemSvgIcon(it)}${enhTag}${sbTag}${!it.identified ? '<span class="bag-tile-unid">?</span>' : ''}${lockTag}${lvTag}${sockHtml}`;
           tile.onclick = () => { selectedVaultUid = it.uid; if (mob) vaultMobTab = 'inspect'; renderVaultModal(); };
           grid.appendChild(tile);
         });
@@ -33299,6 +33687,7 @@
       const enhOriginTxt = curEnh > 0 ? (curItem.playerEnhanced ? '·親手精煉' : curItem.preEnh ? '·掉落自帶' : '') : '';
         const enhBadge = curEnh > 0 ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:${curItem.preEnh && !curItem.playerEnhanced ? '#082f49' : '#2c1408'};border:1px solid ${curItem.preEnh && !curItem.playerEnhanced ? '#38bdf8' : '#fb923c'};color:${curItem.preEnh && !curItem.playerEnhanced ? '#bae6fd' : '#fed7aa'}">☄️ +${curEnh}/${itemMaxEnh}${enhOriginTxt}</span>` : '';
       const shuraBadge = isShuraForgedItem(curItem) ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#3b0a18;border:1px solid #f43f5e;color:#fda4af">☠️ 修羅裝</span>` : '';
+      const sbBadge = curItem.soulbound ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#3b0724;border:1px solid #f472b6;color:#fbcfe8">🔗 交易綁定</span>` : '';
       const sectTag = isAncientSetItem(curItem)
         ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded" style="background:#064e3b;border:1px solid #fde047;color:#fde047">👑 上古＊綠套</span>`
         : curItem.rarity === 'ancient'
@@ -33327,7 +33716,7 @@
             <div class="flex items-center gap-1.5 min-w-0">${renderIconBox(curItem, curCol)}<span class="font-black text-xs sm:text-sm truncate" style="color:${curCol}">${getItemDisplayName(curItem)}</span></div>
             ${mobBackBtn}
           </div>
-          <div class="flex items-center gap-1 flex-wrap"><span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40" style="color:${curCol}">${getItemRarityLabel(curItem)}・${slName}</span>${sectTag}${shuraBadge}${enhBadge}${skBadge}</div>
+          <div class="flex items-center gap-1 flex-wrap"><span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/40" style="color:${curCol}">${getItemRarityLabel(curItem)}・${slName}</span>${sectTag}${shuraBadge}${enhBadge}${skBadge}${sbBadge}</div>
           <div class="bg-black/30 rounded p-2 space-y-0.5 text-[11px]">
             ${Object.entries(curItem.baseStats || {}).map(([k, v]) => `<div class="text-[#5eead4] flex items-center min-w-0"><span class="truncate">◆ ${formatStatLine(k, v)}</span>${renderStatEnhBadge(curItem, `b:${k}`, k)}</div>`).join('')}
             ${(curItem.affixes || []).map((a, ai) => `<div class="text-[#93c5fd] flex items-center min-w-0"><span class="truncate">• ${formatStatLine(a.key, a.val)}</span>${renderStatEnhBadge(curItem, `a:${ai}:${a.key}`, a.key)}</div>`).join('')}
@@ -34147,6 +34536,1133 @@
         cont.appendChild(el);
       });
     }
+  }
+
+  // =========================================================================
+  // 15M. WANBAO MARKET EXCHANGE (紫靈仙子・萬寶樓 — 全服天外隕鐵寄賣坊市)
+  // =========================================================================
+  const MARKET_MIN_REALM_TIER = 1; // 煉氣期 (Lv.10)
+  const MARKET_TAX_RATE = 0.05;    // 5% 無條件捨去 (19隕鐵以下免稅)
+  const MARKET_MAX_ACTIVE = 8;
+  const MARKET_PRICE_CAPS = {
+    legendary:  35,
+    set:        100,
+    ancient:    350,
+    ancientSet: 350,
+    core2:      35,
+    core3:      120,
+  };
+  let marketTab = 'browse';        // 'browse' | 'sell' | 'mine'
+  let marketSellSub = 'equip';     // 'equip' | 'core'
+  let marketFilterKind = 'all';    // 'all' | 'equip' | 'core'
+  let marketFilterTier = 'all';    // 'all' | 'ancientSet' | 'ancient' | 'set' | 'legendary' | 'core3' | 'core2'
+  let marketFilterSect = 'all';    // 'all' | 'univ' | sectId
+  let marketSort = 'newest';       // 'newest' | 'price_asc' | 'price_desc' | 'ilvl_desc'
+  let marketSearch = '';
+  let marketListings = [];         // active/fetched in current scope
+  let marketMyListings = [];       // sellerUid === fbUser.uid in current scope
+  let marketUnclaimedCount = 0;
+  let marketLoading = false;
+  let marketBusy = false;
+  let marketErrMsg = '';
+  let marketLastFetchAt = 0;
+  let marketLastSilentCheckAt = 0;
+  let marketConfirmBuyId = null;
+  let marketSellSelKey = null;     // 'eq:<uid>' or 'core:<coreId>:<tier>'
+  let marketSellPrice = 10;
+
+  function getMarketScope() {
+    return (saveData && typeof getCharEffectiveSeason === 'function')
+      ? getCharEffectiveSeason(saveData) : ETERNAL_SEASON_ID;
+  }
+  function getMarketScopeLabel(scope) {
+    if (!scope || scope === ETERNAL_SEASON_ID) return '🏛️ 永恆界坊市';
+    return `🌸 ${getSeasonDisplayName(scope)} 坊市`;
+  }
+  function getMarketMyDisplayName() {
+    const cname = (saveData && saveData.char && typeof saveData.char.name === 'string') ? saveData.char.name.trim() : '';
+    return cname || (fbUser && fbUser.displayName) || '無名道友';
+  }
+  function getMarketServerTs() {
+    return (window.firebase && firebase.firestore && firebase.firestore.FieldValue)
+      ? firebase.firestore.FieldValue.serverTimestamp() : Date.now();
+  }
+  function parseMarketTsMs(v) {
+    if (!v) return 0;
+    if (typeof v === 'number') return v;
+    if (typeof v.toMillis === 'function') return v.toMillis();
+    if (typeof v.seconds === 'number') return v.seconds * 1000;
+    return 0;
+  }
+  function fmtMarketRelTime(ms) {
+    if (!ms) return '剛剛';
+    const d = Math.max(0, Date.now() - ms);
+    if (d < 60000) return '剛剛';
+    if (d < 3600000) return `${Math.floor(d / 60000)} 分前`;
+    if (d < 86400000) return `${Math.floor(d / 3600000)} 小時前`;
+    return `${Math.floor(d / 86400000)} 天前`;
+  }
+  function calcMarketTax(price) {
+    const p = Math.max(1, Math.round(Number(price) || 1));
+    const tax = Math.floor(p * MARKET_TAX_RATE);
+    return { price: p, tax, payout: Math.max(1, p - tax) };
+  }
+  function getMarketEquipTierKey(it) {
+    if (!it) return null;
+    if (isAncientSetItem(it)) return 'ancientSet';
+    if (it.rarity === 'ancient') return 'ancient';
+    if (it.rarity === 'set') return 'set';
+    if (it.rarity === 'legendary') return 'legendary';
+    return null;
+  }
+  function getMarketItemPriceCap(it) {
+    const tk = getMarketEquipTierKey(it);
+    return tk ? (MARKET_PRICE_CAPS[tk] || 35) : 0;
+  }
+  function getMarketCorePriceCap(tier) {
+    return tier === 3 ? MARKET_PRICE_CAPS.core3 : tier === 2 ? MARKET_PRICE_CAPS.core2 : 0;
+  }
+  function canListBagItem(it) {
+    if (!it || !it.identified || it.locked || (MARKET_BIND_ON_BUY && it.soulbound)) return false;
+    return !!getMarketEquipTierKey(it);
+  }
+  function canTradeMarketNow() {
+    if (!fbUser || !fbDb) return { ok: false, reason: '離線模式僅供預覽，請先登入 Google 帳號以使用全服萬寶樓交易！' };
+    if (saveLockedByRemoteEpoch || lockedByMaintenance) return { ok: false, reason: '目前處於版本同步或維護狀態，暫停交易操作。' };
+    const rTier = (saveData && saveData.char) ? (saveData.char.realmTier || 0) : 0;
+    if (rTier < MARKET_MIN_REALM_TIER) return { ok: false, reason: '需達到【煉氣期 (Lv.10)】方可使用萬寶樓上架與購買（目前可先逛坊市預覽）。' };
+    return { ok: true, reason: '' };
+  }
+  function buildMarketItemPayload(it) {
+    const c = compactItemForSave(it);
+    delete c.socketed;
+    delete c.locked;
+    delete c.soulbound;
+    return JSON.parse(JSON.stringify(c));
+  }
+  function sanitizeMarketItem(raw, markSoulbound = false) {
+    if (!raw || typeof raw !== 'object') return null;
+    const validSlots = new Set(EQUIP_SLOTS.map(s => s.itemSlot));
+    const slot = validSlots.has(raw.slot) ? raw.slot : 'weapon';
+    const rarity = ['legendary', 'set', 'ancient'].includes(raw.rarity) ? raw.rarity : 'legendary';
+    const baseStats = {};
+    if (raw.baseStats && typeof raw.baseStats === 'object') {
+      for (const [k, v] of Object.entries(raw.baseStats)) {
+        const n = Number(v);
+        if (Number.isFinite(n) && n > 0) baseStats[k] = n;
+      }
+    }
+    const affixes = Array.isArray(raw.affixes)
+      ? raw.affixes.slice(0, 6).filter(a => a && typeof a.key === 'string' && Number.isFinite(Number(a.val)))
+        .map(a => ({ key: a.key, val: Number(a.val) }))
+      : [];
+    const item = {
+      uid: `mkt_${Date.now().toString(36)}_${nextItemUid++}_${Math.floor(Math.random() * 999)}`,
+      slot,
+      rarity,
+      ilvl: Math.max(1, Math.min(300, Math.round(Number(raw.ilvl) || 1))),
+      name: String(raw.name || '無名法寶').slice(0, 48),
+      icon: raw.icon || getItemSlotDef(slot).icon,
+      identified: true,
+      baseStats,
+      affixes,
+      sockets: Math.max(0, Math.min(2, Math.round(Number(raw.sockets) || 0))),
+      socketed: [],
+      enhance: Math.max(0, Math.min(MAX_ENHANCE_LV, Math.round(Number(raw.enhance) || 0))),
+      preEnh: !!raw.preEnh,
+      playerEnhanced: !!raw.playerEnhanced,
+      shuraDrop: !!raw.shuraDrop,
+      locked: false,
+      soulbound: !!markSoulbound,
+    };
+    if (raw.sectReq && SECTS[raw.sectReq]) item.sectReq = raw.sectReq;
+    if (raw.setId && getGreenSetDef(raw.setId)) item.setId = raw.setId;
+    if (raw.ancientSet && item.rarity === 'set') item.ancientSet = true;
+    if (raw.ancientId && ANCIENT_MAP[raw.ancientId]) item.ancientId = raw.ancientId;
+    if (raw.pre30) item.pre30 = true;
+    if (raw.pre30Kind) item.pre30Kind = String(raw.pre30Kind).slice(0, 16);
+    if (raw.pre30Tag) item.pre30Tag = String(raw.pre30Tag).slice(0, 28);
+    if (raw.legTag) item.legTag = String(raw.legTag).slice(0, 28);
+    if (raw.legPower && LEGENDARY_POWERS.some(l => l.id === raw.legPower)) item.legPower = raw.legPower;
+    if (raw.enhHits && typeof raw.enhHits === 'object') item.enhHits = raw.enhHits;
+    if (raw.enhMult && typeof raw.enhMult === 'object') item.enhMult = raw.enhMult;
+    return normalizeItemSockets(item);
+  }
+  async function flushMarketCloudSave() {
+    writeSave(true);
+    if (!fbUser || !fbDb) return false;
+    try { return await fbPushCloudSave(null, null, { wait: true }); } catch (_) { return false; }
+  }
+  function updateMarketUnclaimedCountFromMine() {
+    const scope = getMarketScope();
+    marketUnclaimedCount = marketMyListings.filter(x => x && x.scope === scope && x.status === 'sold' && !x.payoutClaimed).length;
+    const tabB = document.getElementById('mktTabMineBadge');
+    if (tabB) {
+      if (marketUnclaimedCount > 0) { tabB.textContent = marketUnclaimedCount; tabB.classList.remove('hidden'); }
+      else tabB.classList.add('hidden');
+    }
+    const dockB = document.getElementById('dockMarketBadge');
+    if (dockB) {
+      if (marketUnclaimedCount > 0) { dockB.textContent = marketUnclaimedCount; dockB.classList.remove('hidden'); }
+      else dockB.classList.add('hidden');
+    }
+    const dockI = document.getElementById('dockMarketIron');
+    if (dockI && saveData) {
+      dockI.textContent = marketUnclaimedCount > 0 ? `💰${marketUnclaimedCount}` : `${Math.max(0, Math.round(Number(saveData.meteorIron) || 0))}☄️`;
+    }
+  }
+  async function refreshMarketUnclaimedSilent(force = false) {
+    if (!fbUser || !fbDb || !saveData) return;
+    const now = Date.now();
+    if (!force && now - marketLastSilentCheckAt < 45000) return;
+    marketLastSilentCheckAt = now;
+    try {
+      const scope = getMarketScope();
+      const snap = await fbWithTimeout(
+        fbDb.collection('market').where('sellerUid', '==', fbUser.uid).limit(80).get(),
+        7000, '檢查萬寶樓貨款逾時'
+      );
+      const mine = [];
+      snap.forEach(doc => {
+        const d = doc.data() || {};
+        if (d.scope !== scope) return;
+        mine.push({
+          id: doc.id, ...d,
+          createdAtMs: parseMarketTsMs(d.createdAt),
+          soldAtMs: parseMarketTsMs(d.soldAt),
+        });
+      });
+      mine.sort((a, b) => (b.soldAtMs || b.createdAtMs) - (a.soldAtMs || a.createdAtMs));
+      marketMyListings = mine;
+      updateMarketUnclaimedCountFromMine();
+    } catch (_) {}
+  }
+  function openMarketModal(tab = null) {
+    if (scene !== 'town') {
+      showZoneToast('🏮 萬寶樓僅限主城使用', '請先返回黃楓谷仙坊再找紫靈仙子交易！');
+      return;
+    }
+    closeAllModals(false);
+    activeModal = 'market';
+    if (tab && ['browse', 'sell', 'mine'].includes(tab)) marketTab = tab;
+    else if (marketUnclaimedCount > 0) marketTab = 'mine';
+    else marketTab = 'browse';
+    marketConfirmBuyId = null;
+    document.getElementById('marketOverlay').classList.remove('hidden');
+    renderMarketModal();
+    fetchMarketListings(true);
+  }
+  async function fetchMarketListings(force = false) {
+    const now = Date.now();
+    if (!force && marketListings.length > 0 && now - marketLastFetchAt < 10000) {
+      renderMarketModal();
+      return;
+    }
+    if (!fbDb || !fbUser) {
+      marketLoading = false;
+      marketListings = [];
+      marketMyListings = [];
+      marketErrMsg = '';
+      updateMarketUnclaimedCountFromMine();
+      renderMarketModal();
+      return;
+    }
+    marketLoading = true;
+    marketErrMsg = '';
+    renderMarketModal();
+    try {
+      const scope = getMarketScope();
+      const [allSnap, mineSnap] = await Promise.all([
+        fbWithTimeout(fbDb.collection('market').where('scope', '==', scope).limit(150).get(), 10000, '讀取萬寶樓清單逾時'),
+        fbWithTimeout(fbDb.collection('market').where('sellerUid', '==', fbUser.uid).limit(80).get(), 10000, '讀取個人寄賣逾時'),
+      ]);
+      const activeList = [];
+      allSnap.forEach(doc => {
+        const d = doc.data() || {};
+        if (d.scope !== scope || d.status !== 'active') return;
+        activeList.push({
+          id: doc.id, ...d,
+          createdAtMs: parseMarketTsMs(d.createdAt),
+        });
+      });
+      const mineList = [];
+      mineSnap.forEach(doc => {
+        const d = doc.data() || {};
+        if (d.scope !== scope) return;
+        mineList.push({
+          id: doc.id, ...d,
+          createdAtMs: parseMarketTsMs(d.createdAt),
+          soldAtMs: parseMarketTsMs(d.soldAt),
+        });
+      });
+      mineList.sort((a, b) => (b.soldAtMs || b.createdAtMs) - (a.soldAtMs || a.createdAtMs));
+      marketListings = activeList;
+      marketMyListings = mineList;
+      marketLastFetchAt = Date.now();
+      marketLastSilentCheckAt = marketLastFetchAt;
+      updateMarketUnclaimedCountFromMine();
+    } catch (err) {
+      marketErrMsg = (err && err.code === 'permission-denied')
+        ? '⚠️ 尚未在 Firebase Firestore Rules 開通 `match /market/{listingId}` 安全規則！請將最新萬寶樓規則貼上並發布後即可啟用全服交易。'
+        : `⚠️ 暫時無法連線萬寶樓（${escHtml((err && err.message) || '網路異常')}），請點擊右上角「🔄 重整」重試。`;
+    } finally {
+      marketLoading = false;
+      if (activeModal === 'market') renderMarketModal();
+    }
+  }
+  function getMyActiveMarketCount() {
+    const scope = getMarketScope();
+    return marketMyListings.filter(x => x && x.scope === scope && x.status === 'active').length;
+  }
+  async function marketCreateEquipListing(bagUid, rawPrice) {
+    if (marketBusy) return false;
+    const gate = canTradeMarketNow();
+    if (!gate.ok) { sfx.hurt(); showZoneToast('🔒 無法上架', gate.reason); return false; }
+    const idx = saveData.bag.findIndex(x => x && x.uid === bagUid);
+    if (idx < 0) { sfx.hurt(); showZoneToast('⚠️ 找不到該裝備', '裝備可能已移動或出售。'); renderMarketModal(); return false; }
+    const origItem = saveData.bag[idx];
+    if (!canListBagItem(origItem)) {
+      sfx.hurt(); showZoneToast('⚠️ 此裝備不可寄賣', '僅限已鑑定、未鎖定之暗金／門派綠套／上古裝備。'); return false;
+    }
+    const cap = getMarketItemPriceCap(origItem);
+    const price = Math.round(Number(rawPrice) || 0);
+    if (!Number.isInteger(price) || price < 1 || price > cap) {
+      sfx.hurt(); showZoneToast('⚠️ 售價超出範圍', `此品階裝備售價須介於 1 ～ ${cap} ☄️ 隕鐵！`); return false;
+    }
+    if (getMyActiveMarketCount() >= MARKET_MAX_ACTIVE) {
+      sfx.hurt(); showZoneToast(`⚠️ 已達上架上限 (${MARKET_MAX_ACTIVE}/${MARKET_MAX_ACTIVE})`, '請先下架舊商品或等待成交後再上架！'); return false;
+    }
+
+    marketBusy = true;
+    renderMarketModal();
+    normalizeItemSockets(origItem);
+    const returnedCores = [];
+    if (Array.isArray(origItem.socketed)) {
+      for (const s of origItem.socketed) {
+        if (s && CORE_MAP[s.id]) returnedCores.push({ id: s.id, tier: s.tier || 1 });
+      }
+    }
+    const scope = getMarketScope();
+    const tierKey = getMarketEquipTierKey(origItem);
+    const { tax, payout } = calcMarketTax(price);
+    const itemPayload = buildMarketItemPayload(origItem);
+    const docId = `mkt_${fbUser.uid.slice(0, 8)}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    const nowMs = Date.now();
+    const docData = {
+      scope,
+      kind: 'equip',
+      status: 'active',
+      sellerUid: fbUser.uid,
+      sellerName: getMarketMyDisplayName(),
+      sellerSect: (saveData.char && saveData.char.sectId) || '',
+      price,
+      tax,
+      payout,
+      payoutClaimed: false,
+      title: getItemDisplayName(origItem),
+      rarity: tierKey,
+      slot: origItem.slot,
+      sectReq: origItem.sectReq || '',
+      ilvl: origItem.ilvl || 1,
+      enhance: origItem.enhance || 0,
+      itemData: itemPayload,
+      createdAt: getMarketServerTs(),
+      buyerUid: null,
+      buyerName: null,
+      soldAt: null,
+    };
+
+    // Optimistic local deduction with clean rollback on Firestore error
+    saveData.bag.splice(idx, 1);
+    for (const rc of returnedCores) addCoreToVault(rc.id, rc.tier, 1);
+    try {
+      await fbWithTimeout(fbDb.collection('market').doc(docId).set(docData), 10000, '上架寫入逾時，請重試');
+      await flushMarketCloudSave();
+      const localEntry = { id: docId, ...docData, createdAtMs: nowMs };
+      marketListings.unshift(localEntry);
+      marketMyListings.unshift(localEntry);
+      marketSellSelKey = null;
+      sfx.loot(true);
+      const coreNote = returnedCores.length > 0 ? `（已自動免費退還 ${returnedCores.length} 顆魔核至魔核庫！）` : '';
+      showZoneToast('🏮 萬寶樓上架成功！', `【${docData.title}】寄賣 ${price}☄️（成交實拿 ${payout}☄️）${coreNote}`, 3800, { theme: 'success' });
+      updateHud(1);
+      return true;
+    } catch (err) {
+      // Exact rollback so player never loses equipment or dupes cores
+      for (const rc of returnedCores) addCoreToVault(rc.id, rc.tier, -1);
+      saveData.bag.splice(Math.min(idx, saveData.bag.length), 0, origItem);
+      sfx.hurt();
+      const msg = (err && err.code === 'permission-denied')
+        ? 'Firestore 安全規則尚未開通萬寶樓上架權限（請確認已發布 match /market/{listingId} 規則）。'
+        : ((err && err.message) || '網路異常，裝備已退回儲物袋。');
+      showZoneToast('⚠️ 上架失敗', msg, 4000, { theme: 'danger' });
+      return false;
+    } finally {
+      marketBusy = false;
+      updateMarketUnclaimedCountFromMine();
+      if (activeModal === 'market') renderMarketModal();
+    }
+  }
+  async function marketCreateCoreListing(coreId, tier, rawPrice) {
+    if (marketBusy) return false;
+    const gate = canTradeMarketNow();
+    if (!gate.ok) { sfx.hurt(); showZoneToast('🔒 無法上架', gate.reason); return false; }
+    const cDef = CORE_MAP[coreId];
+    const t = Math.round(Number(tier) || 0);
+    if (!cDef || (t !== 2 && t !== 3)) {
+      sfx.hurt(); showZoneToast('⚠️ 僅限 2階／3階魔核', '1 階魔核不可上架寄賣。'); return false;
+    }
+    const counts = getCoreCounts(coreId);
+    if ((counts[t - 1] || 0) < 1) {
+      sfx.hurt(); showZoneToast('⚠️ 魔核數量不足', `背包內已無 ${t} 階【${cDef.name}】。`); renderMarketModal(); return false;
+    }
+    const cap = getMarketCorePriceCap(t);
+    const price = Math.round(Number(rawPrice) || 0);
+    if (!Number.isInteger(price) || price < 1 || price > cap) {
+      sfx.hurt(); showZoneToast('⚠️ 售價超出範圍', `${t} 階魔核售價須介於 1 ～ ${cap} ☄️ 隕鐵！`); return false;
+    }
+    if (getMyActiveMarketCount() >= MARKET_MAX_ACTIVE) {
+      sfx.hurt(); showZoneToast(`⚠️ 已達上架上限 (${MARKET_MAX_ACTIVE}/${MARKET_MAX_ACTIVE})`, '請先下架舊商品或等待成交後再上架！'); return false;
+    }
+
+    marketBusy = true;
+    renderMarketModal();
+    const scope = getMarketScope();
+    const { tax, payout } = calcMarketTax(price);
+    const docId = `mkt_${fbUser.uid.slice(0, 8)}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    const nowMs = Date.now();
+    const docData = {
+      scope,
+      kind: 'core',
+      status: 'active',
+      sellerUid: fbUser.uid,
+      sellerName: getMarketMyDisplayName(),
+      sellerSect: (saveData.char && saveData.char.sectId) || '',
+      price,
+      tax,
+      payout,
+      payoutClaimed: false,
+      title: `${t}階・${cDef.name}`,
+      rarity: t === 3 ? 'core3' : 'core2',
+      slot: 'core',
+      sectReq: '',
+      ilvl: t * 100,
+      enhance: 0,
+      coreId,
+      coreTier: t,
+      createdAt: getMarketServerTs(),
+      buyerUid: null,
+      buyerName: null,
+      soldAt: null,
+    };
+
+    addCoreToVault(coreId, t, -1);
+    try {
+      await fbWithTimeout(fbDb.collection('market').doc(docId).set(docData), 10000, '上架寫入逾時，請重試');
+      await flushMarketCloudSave();
+      const localEntry = { id: docId, ...docData, createdAtMs: nowMs };
+      marketListings.unshift(localEntry);
+      marketMyListings.unshift(localEntry);
+      if ((getCoreCounts(coreId)[t - 1] || 0) <= 0) marketSellSelKey = null;
+      sfx.loot(true);
+      showZoneToast('🏮 魔核上架成功！', `【${docData.title}】寄賣 ${price}☄️（成交實拿 ${payout}☄️）`, 3600, { theme: 'success' });
+      updateHud(1);
+      return true;
+    } catch (err) {
+      addCoreToVault(coreId, t, 1);
+      sfx.hurt();
+      const msg = (err && err.code === 'permission-denied')
+        ? 'Firestore 安全規則尚未開通萬寶樓上架權限。'
+        : ((err && err.message) || '網路異常，魔核已退回魔核庫。');
+      showZoneToast('⚠️ 上架失敗', msg, 4000, { theme: 'danger' });
+      return false;
+    } finally {
+      marketBusy = false;
+      updateMarketUnclaimedCountFromMine();
+      if (activeModal === 'market') renderMarketModal();
+    }
+  }
+  async function marketBuyListing(listingId) {
+    if (marketBusy) return false;
+    const gate = canTradeMarketNow();
+    if (!gate.ok) { sfx.hurt(); showZoneToast('🔒 無法購買', gate.reason); return false; }
+    const myScope = getMarketScope();
+    const cached = marketListings.find(x => x.id === listingId);
+    if (cached) {
+      if (cached.sellerUid === fbUser.uid) { sfx.hurt(); showZoneToast('⚠️ 無法自購', '不能購買自己上架的商品！'); return false; }
+      if ((saveData.meteorIron || 0) < cached.price) { sfx.hurt(); showZoneToast('☄️ 天外隕鐵不足', `購買此商品需 ${cached.price} ☄️ 隕鐵！`); return false; }
+      if (cached.kind === 'equip' && saveData.bag.length >= MAX_BAG_SLOTS) {
+        sfx.hurt(); showZoneToast(`🎒 儲物袋已滿 (${MAX_BAG_SLOTS}/${MAX_BAG_SLOTS})`, '請先清理儲物袋再購買裝備！'); return false;
+      }
+    }
+
+    marketBusy = true;
+    marketConfirmBuyId = null;
+    renderMarketModal();
+    try {
+      const purchased = await fbWithTimeout(fbDb.runTransaction(async (tx) => {
+        const ref = fbDb.collection('market').doc(listingId);
+        const snap = await tx.get(ref);
+        if (!snap.exists) throw new Error('此筆寄賣商品已不存在！');
+        const d = snap.data() || {};
+        if (d.status !== 'active') throw new Error('手慢一步，此商品剛剛已被其他道友買走或下架！');
+        if (d.scope !== myScope) throw new Error('跨賽季池商品無法購買！');
+        if (d.sellerUid === fbUser.uid) throw new Error('無法購買自己上架的商品！');
+        const p = Math.round(Number(d.price) || 0);
+        if (p < 1 || (saveData.meteorIron || 0) < p) throw new Error(`天外隕鐵不足（需 ${p} ☄️）！`);
+        if (d.kind === 'equip' && saveData.bag.length >= MAX_BAG_SLOTS) throw new Error(`儲物袋已滿 (${MAX_BAG_SLOTS}/${MAX_BAG_SLOTS})！`);
+        if (d.kind === 'core' && !CORE_MAP[d.coreId]) throw new Error('魔核資料異常，已中止交易！');
+        tx.update(ref, {
+          status: 'sold',
+          buyerUid: fbUser.uid,
+          buyerName: getMarketMyDisplayName(),
+          soldAt: getMarketServerTs(),
+          payoutClaimed: false,
+        });
+        return { id: listingId, ...d, price: p };
+      }), 12000, '萬寶樓購買逾時，請重整確認');
+
+      // Atomic transaction committed — now safely deduct iron and grant item/core
+      saveData.meteorIron = Math.max(0, (saveData.meteorIron || 0) - purchased.price);
+      let grantLabel = purchased.title || '商品';
+      if (purchased.kind === 'equip') {
+        const granted = sanitizeMarketItem(purchased.itemData, MARKET_BIND_ON_BUY);
+        if (granted) {
+          saveData.bag.push(granted);
+          grantLabel = MARKET_BIND_ON_BUY ? `${getItemDisplayName(granted)}（🔗 交易綁定）` : getItemDisplayName(granted);
+        }
+      } else if (purchased.kind === 'core') {
+        const ct = Math.max(2, Math.min(3, Math.round(Number(purchased.coreTier) || 2)));
+        addCoreToVault(purchased.coreId, ct, 1);
+        const cd = CORE_MAP[purchased.coreId];
+        grantLabel = `${ct}階・${cd ? cd.name : purchased.coreId}`;
+      }
+      await flushMarketCloudSave();
+      marketListings = marketListings.filter(x => x.id !== listingId);
+      sfx.loot(true);
+      showZoneToast('🎉 萬寶樓成交！', `消耗 ${purchased.price}☄️，已獲得【${grantLabel}】！`, 4200, { theme: 'success' });
+      updateHud(1);
+      return true;
+    } catch (err) {
+      sfx.hurt();
+      const msg = (err && err.code === 'permission-denied')
+        ? 'Firestore 安全規則拒絕購買（請確認已發布萬寶樓規則，且非購買自家商品）。'
+        : ((err && err.message) || '交易失敗，請重整清單。');
+      showZoneToast('⚠️ 購買未完成', msg, 4000, { theme: 'danger' });
+      // Refresh list if sold out
+      if (msg.includes('手慢一步') || msg.includes('不存在')) {
+        marketListings = marketListings.filter(x => x.id !== listingId);
+      }
+      return false;
+    } finally {
+      marketBusy = false;
+      if (activeModal === 'market') renderMarketModal();
+    }
+  }
+  async function marketCancelListing(listingId) {
+    if (marketBusy || !fbUser || !fbDb) return false;
+    const myScope = getMarketScope();
+    const cached = marketMyListings.find(x => x.id === listingId);
+    if (cached && cached.kind === 'equip' && saveData.bag.length >= MAX_BAG_SLOTS) {
+      sfx.hurt(); showZoneToast(`🎒 儲物袋已滿 (${MAX_BAG_SLOTS}/${MAX_BAG_SLOTS})`, '請先清出 1 格儲物袋空間再下架取回裝備！'); return false;
+    }
+    marketBusy = true;
+    renderMarketModal();
+    try {
+      const cancelled = await fbWithTimeout(fbDb.runTransaction(async (tx) => {
+        const ref = fbDb.collection('market').doc(listingId);
+        const snap = await tx.get(ref);
+        if (!snap.exists) throw new Error('此筆寄賣紀錄不存在！');
+        const d = snap.data() || {};
+        if (d.sellerUid !== fbUser.uid) throw new Error('無權下架他人的寄賣商品！');
+        if (d.scope !== myScope) throw new Error('請切換至對應賽季角色操作下架！');
+        if (d.status === 'sold') throw new Error('恭喜！此商品剛剛已成交，請點擊「領取貨款」領回天外隕鐵！');
+        if (d.status !== 'active') throw new Error('此筆寄賣已下架或結案。');
+        if (d.kind === 'equip' && saveData.bag.length >= MAX_BAG_SLOTS) throw new Error(`儲物袋已滿 (${MAX_BAG_SLOTS}/${MAX_BAG_SLOTS})！`);
+        tx.update(ref, { status: 'cancelled', cancelledAt: getMarketServerTs() });
+        return { id: listingId, ...d };
+      }), 12000, '下架操作逾時');
+
+      if (cancelled.kind === 'equip') {
+        const restored = sanitizeMarketItem(cancelled.itemData, false);
+        if (restored) saveData.bag.push(restored);
+      } else if (cancelled.kind === 'core' && CORE_MAP[cancelled.coreId]) {
+        addCoreToVault(cancelled.coreId, Math.max(2, Math.min(3, Math.round(Number(cancelled.coreTier) || 2))), 1);
+      }
+      await flushMarketCloudSave();
+      marketListings = marketListings.filter(x => x.id !== listingId);
+      marketMyListings = marketMyListings.map(x => x.id === listingId ? { ...x, status: 'cancelled' } : x);
+      sfx.gem();
+      showZoneToast('↩️ 已下架取回', `【${cancelled.title || '商品'}】已安全退回您的背包！`, 3400);
+      updateHud(1);
+      return true;
+    } catch (err) {
+      sfx.hurt();
+      const msg = (err && err.message) || '下架失敗，請重整確認。';
+      showZoneToast('⚠️ 下架中止', msg, 4000, { theme: 'danger' });
+      if (msg.includes('剛剛已成交')) fetchMarketListings(true);
+      return false;
+    } finally {
+      marketBusy = false;
+      updateMarketUnclaimedCountFromMine();
+      if (activeModal === 'market') renderMarketModal();
+    }
+  }
+  async function marketClaimPayout(listingId, silent = false) {
+    if (!fbUser || !fbDb) return 0;
+    if (!silent && marketBusy) return 0;
+    const myScope = getMarketScope();
+    if (!silent) { marketBusy = true; renderMarketModal(); }
+    try {
+      const net = await fbWithTimeout(fbDb.runTransaction(async (tx) => {
+        const ref = fbDb.collection('market').doc(listingId);
+        const snap = await tx.get(ref);
+        if (!snap.exists) throw new Error('查無此筆成交紀錄！');
+        const d = snap.data() || {};
+        if (d.sellerUid !== fbUser.uid) throw new Error('無權領取他人貨款！');
+        if (d.scope !== myScope) throw new Error('請切換至對應賽季角色領取貨款！');
+        if (d.status !== 'sold') throw new Error('此筆商品尚未成交！');
+        if (d.payoutClaimed) throw new Error('此筆貨款已經領取過了！');
+        const payoutVal = calcMarketTax(d.price).payout;
+        tx.update(ref, { payoutClaimed: true, claimedAt: getMarketServerTs() });
+        return payoutVal;
+      }), 12000, '領取貨款逾時');
+
+      saveData.meteorIron = (saveData.meteorIron || 0) + net;
+      marketMyListings = marketMyListings.map(x => x.id === listingId ? { ...x, payoutClaimed: true } : x);
+      if (!silent) {
+        await flushMarketCloudSave();
+        sfx.loot(true);
+        showZoneToast(`☄️ 貨款入袋 +${net} 天外隕鐵！`, `目前持有 ${(saveData.meteorIron || 0).toLocaleString()} ☄️ 天外隕鐵。`, 3600, { theme: 'success' });
+        updateHud(1);
+      }
+      return net;
+    } catch (err) {
+      if (!silent) {
+        sfx.hurt();
+        showZoneToast('⚠️ 領取失敗', (err && err.message) || '領取異常，請重整確認。', 3800, { theme: 'danger' });
+      }
+      return 0;
+    } finally {
+      if (!silent) {
+        marketBusy = false;
+        updateMarketUnclaimedCountFromMine();
+        if (activeModal === 'market') renderMarketModal();
+      }
+    }
+  }
+  async function marketClaimAllPayouts() {
+    if (marketBusy || !fbUser || !fbDb) return 0;
+    const scope = getMarketScope();
+    const pending = marketMyListings.filter(x => x && x.scope === scope && x.status === 'sold' && !x.payoutClaimed);
+    if (!pending.length) return 0;
+    marketBusy = true;
+    renderMarketModal();
+    let total = 0, cnt = 0;
+    try {
+      for (const row of pending) {
+        const g = await marketClaimPayout(row.id, true);
+        if (g > 0) { total += g; cnt++; }
+      }
+      if (total > 0) {
+        await flushMarketCloudSave();
+        sfx.loot(true);
+        showZoneToast(`☄️ 一鍵領取 ${cnt} 筆貨款！`, `共獲得 +${total} ☄️ 天外隕鐵（現有 ${(saveData.meteorIron || 0).toLocaleString()} ☄️）`, 4000, { theme: 'success' });
+        updateHud(1);
+      }
+      return total;
+    } finally {
+      marketBusy = false;
+      updateMarketUnclaimedCountFromMine();
+      if (activeModal === 'market') renderMarketModal();
+    }
+  }
+
+  function renderMarketItemStatsHtml(rawItem) {
+    if (!rawItem || typeof rawItem !== 'object') return '';
+    const it = normalizeItemSockets({ ...rawItem, identified: true });
+    const baseLines = Object.entries(it.baseStats || {}).map(([k, v]) =>
+      `<div class="mkt-stat-row text-[#5eead4]">◆ ${formatStatLine(k, v)}${renderStatEnhBadge(it, `b:${k}`, k)}</div>`
+    ).join('');
+    const affLines = (it.affixes || []).map((a, ai) =>
+      `<div class="mkt-stat-row text-[#93c5fd]">• ${formatStatLine(a.key, a.val)}${renderStatEnhBadge(it, `a:${ai}:${a.key}`, a.key)}</div>`
+    ).join('');
+    const ancObj = it.ancientId ? ANCIENT_MAP[it.ancientId] : null;
+    const legObj = it.legPower ? LEGENDARY_POWERS.find(l => l.id === it.legPower) : null;
+    const setObj = it.setId ? getGreenSetDef(it.setId) : null;
+    const specParts = [];
+    if (ancObj) specParts.push(`<div class="text-[#fda4af]"><b>👑【${escHtml(ancObj.powerName)}】</b>${escHtml(ancObj.desc)}</div>`);
+    else if (legObj) specParts.push(`<div class="text-[#d8b4fe]"><b>🟣【${escHtml(legObj.name)}】</b>${escHtml(legObj.desc)}</div>`);
+    if (setObj) {
+      const sCol = isAncientSetItem(it) ? '#2dd4bf' : '#4ade80';
+      specParts.push(`<div style="color:${sCol}"><b>${isAncientSetItem(it) ? '🩵 上古套裝' : '🟢 套裝'}・${escHtml(setObj.name)}</b>（${escHtml(setObj.role)}）</div>`);
+    }
+    const specHtml = specParts.length ? `<div class="mkt-special">${specParts.join('')}</div>` : '';
+    return `<div class="mkt-stats-box">${baseLines}${affLines}${specHtml}</div>`;
+  }
+  function getMarketListingAccent(row) {
+    if (row.kind === 'core') return row.coreTier === 3 ? '#facc15' : '#38bdf8';
+    if (row.rarity === 'ancientSet') return '#2dd4bf';
+    if (row.rarity === 'ancient') return '#fb7185';
+    if (row.rarity === 'set') return '#4ade80';
+    return '#c084fc';
+  }
+  function renderMarketCardVisual(row) {
+    if (row.kind === 'core') {
+      const cDef = CORE_MAP[row.coreId];
+      const isBoss = !!(cDef && cDef.isBoss);
+      const tCol = row.coreTier === 3 ? '#fde047' : '#7dd3fc';
+      return `<div class="mkt-core-ico${isBoss ? ' is-boss' : ''}">
+        <span style="font-size:15px">${isBoss ? '👑' : '💠'}</span>
+        <span style="font-size:9px;color:${tCol}">${row.coreTier || 2}階</span>
+      </div>`;
+    }
+    const it = row.itemData || { slot: row.slot || 'weapon', rarity: row.rarity === 'ancientSet' ? 'set' : (row.rarity || 'legendary'), ancientSet: row.rarity === 'ancientSet', ilvl: row.ilvl || 1, enhance: row.enhance || 0, identified: true };
+    const col = getItemRarityColor(it);
+    const enhEl = (it.enhance || 0) > 0 ? `<span class="eq-ico-enh">+${it.enhance}</span>` : '';
+    const lvEl = `<span class="eq-ico-lv">L${it.ilvl || 1}</span>`;
+    return `<span class="eq-ico-box" style="border-color:${col}">${getItemSvgIcon(it, col)}${enhEl}${lvEl}</span>`;
+  }
+  function getFilteredMarketListings() {
+    const q = marketSearch.trim().toLowerCase();
+    const list = marketListings.filter(row => {
+      if (!row || row.status !== 'active') return false;
+      if (marketFilterKind !== 'all' && row.kind !== marketFilterKind) return false;
+      if (marketFilterTier !== 'all' && row.rarity !== marketFilterTier) return false;
+      if (marketFilterSect !== 'all') {
+        if (marketFilterSect === 'univ') { if (row.sectReq) return false; }
+        else if (row.sectReq !== marketFilterSect) return false;
+      }
+      if (q) {
+        const hay = `${row.title || ''} ${row.sellerName || ''} ${row.coreId && CORE_MAP[row.coreId] ? CORE_MAP[row.coreId].name : ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    list.sort((a, b) => {
+      if (marketSort === 'price_asc') return (a.price - b.price) || (b.createdAtMs - a.createdAtMs);
+      if (marketSort === 'price_desc') return (b.price - a.price) || (b.createdAtMs - a.createdAtMs);
+      if (marketSort === 'ilvl_desc') return ((b.ilvl || 0) - (a.ilvl || 0)) || (a.price - b.price);
+      return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+    });
+    return list;
+  }
+  function renderMarketBrowseCardsHtml(list, gate) {
+    if (marketLoading) {
+      return '<div class="text-center py-8 text-xs font-bold text-[#fde68a]">🏮 紫靈仙子正在核對全服寄賣名錄…</div>';
+    }
+    if (!list.length) {
+      return `<div class="rounded-xl border border-dashed border-[#475569] bg-black/25 px-4 py-8 text-center text-xs text-[#94a3b8] space-y-1.5">
+        <div class="text-sm font-black text-[#fde68a]">🏮 目前尚無符合條件的寄賣商品</div>
+        <div>您可以調整篩選條件，或切至「📦 我要寄賣」上架全服第一件仙寶！</div>
+      </div>`;
+    }
+    const myUid = fbUser ? fbUser.uid : '';
+    const myIron = Math.max(0, Math.round(Number(saveData && saveData.meteorIron) || 0));
+    const bagFull = saveData && saveData.bag && saveData.bag.length >= MAX_BAG_SLOTS;
+    return `<div class="mkt-grid">${list.map(row => {
+      const acc = getMarketListingAccent(row);
+      const isSelf = !!(myUid && row.sellerUid === myUid);
+      const cDef = row.kind === 'core' ? CORE_MAP[row.coreId] : null;
+      const itObj = row.kind === 'equip' ? (row.itemData || {}) : null;
+      const slotTxt = row.kind === 'core'
+        ? `${cDef && cDef.isBoss ? '👑 首領魔核' : '💠 妖獸魔核'} · ${cDef ? (cDef.slot === 'belt' ? '萬用玄槽' : (SLOT_SHORT_MAP[cDef.slot] || cDef.slot)) : ''}`
+        : `${getItemRarityLabel(itObj)}・${getItemSlotDisplayName(row.slot)}${row.sectReq && SECTS[row.sectReq] ? ` · ${SECTS[row.sectReq].icon}${SECTS[row.sectReq].name.replace('黃楓・', '')}` : ''}${(itObj.sockets || 0) > 0 ? ` · ◇${itObj.sockets}洞` : ''}${itObj.shuraDrop ? ' · ☠️修羅' : ''}`;
+      const statsHtml = row.kind === 'core'
+        ? `<div class="mkt-stats-box"><div class="mkt-stat-row text-[#5eead4]">◆ ${cDef ? escHtml(formatCoreTierDesc(cDef, row.coreTier || 2, false)) : '魔核效果'}</div><div class="mkt-stat-row text-[#94a3b8]">• 可直接鑲嵌或於魔核閣三合一升階</div></div>`
+        : renderMarketItemStatsHtml(itObj);
+
+      let actHtml = '';
+      if (isSelf) {
+        actHtml = `<button type="button" data-mkt-goto-mine="1" class="xian-btn px-2.5 py-1 text-[11px] whitespace-nowrap" style="border-color:#a855f7;color:#e9d5ff;">🏷️ 我的寄賣</button>`;
+      } else if (!gate.ok) {
+        actHtml = `<button type="button" class="xian-btn px-2.5 py-1 text-[11px] opacity-55 whitespace-nowrap" disabled>🔒 煉氣解鎖</button>`;
+      } else if (myIron < row.price) {
+        actHtml = `<button type="button" class="xian-btn px-2.5 py-1 text-[11px] opacity-55 whitespace-nowrap" disabled>☄️ 隕鐵不足</button>`;
+      } else if (row.kind === 'equip' && bagFull) {
+        actHtml = `<button type="button" class="xian-btn px-2.5 py-1 text-[11px] opacity-55 whitespace-nowrap" disabled>🎒 儲物袋滿</button>`;
+      } else if (marketConfirmBuyId === row.id) {
+        actHtml = `<div class="flex items-center gap-1 flex-wrap justify-end">
+          <button type="button" data-mkt-buy-ok="${escHtml(row.id)}" class="xian-btn xian-btn-gold px-2.5 py-1 text-[11px] font-black whitespace-nowrap" ${marketBusy ? 'disabled' : ''}>✅ 確認買 (${row.price}☄️)</button>
+          <button type="button" data-mkt-buy-no="1" class="xian-btn px-2 py-1 text-[11px] whitespace-nowrap">取消</button>
+        </div>`;
+      } else {
+        actHtml = `<button type="button" data-mkt-buy-ask="${escHtml(row.id)}" class="xian-btn xian-btn-jade px-3 py-1 text-[11.5px] font-black whitespace-nowrap" ${marketBusy ? 'disabled' : ''}>🛒 購買</button>`;
+      }
+      const bindNote = (MARKET_BIND_ON_BUY && marketConfirmBuyId === row.id && row.kind === 'equip')
+        ? '<div class="text-[10px] text-[#f9a8d4] font-bold">⚠️ 裝備購入後將變為「🔗 交易綁定」，不可再次轉賣。</div>' : '';
+
+      return `<div class="mkt-card" style="border-left-color:${acc}">
+        <div class="mkt-card-top">
+          ${renderMarketCardVisual(row)}
+          <div class="mkt-card-meta">
+            <div class="mkt-card-title" style="color:${acc}">${escHtml(row.title || '仙寶')}</div>
+            <div class="mkt-card-sub">
+              <span class="truncate">${slotTxt}</span>
+              <span>· 賣家：<b>${escHtml(row.sellerName || '道友')}</b></span>
+              <span>· ${fmtMarketRelTime(row.createdAtMs)}</span>
+            </div>
+          </div>
+        </div>
+        ${statsHtml}
+        ${bindNote}
+        <div class="mkt-card-foot">
+          <span class="mkt-price-tag">☄️ ${row.price} 隕鐵</span>
+          ${actHtml}
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+  }
+  function bindMarketBrowseActions(container) {
+    if (!container) return;
+    container.querySelectorAll('[data-mkt-buy-ask]').forEach(b => {
+      b.onclick = () => { sfx.init(); marketConfirmBuyId = b.getAttribute('data-mkt-buy-ask'); renderMarketBrowseListOnly(); };
+    });
+    container.querySelectorAll('[data-mkt-buy-no]').forEach(b => {
+      b.onclick = () => { marketConfirmBuyId = null; renderMarketBrowseListOnly(); };
+    });
+    container.querySelectorAll('[data-mkt-buy-ok]').forEach(b => {
+      b.onclick = () => { sfx.init(); marketBuyListing(b.getAttribute('data-mkt-buy-ok')); };
+    });
+    container.querySelectorAll('[data-mkt-goto-mine]').forEach(b => {
+      b.onclick = () => { marketTab = 'mine'; renderMarketModal(); };
+    });
+  }
+  function renderMarketBrowseListOnly() {
+    const wrap = document.getElementById('mktBrowseGridWrap');
+    const cnt = document.getElementById('mktBrowseCountLbl');
+    if (!wrap) return;
+    const list = getFilteredMarketListings();
+    if (cnt) cnt.textContent = `顯示 ${list.length} / ${marketListings.length} 件寄賣中`;
+    wrap.innerHTML = renderMarketBrowseCardsHtml(list, canTradeMarketNow());
+    bindMarketBrowseActions(wrap);
+  }
+  function renderMarketModal() {
+    const scope = getMarketScope();
+    const isSeason = scope !== ETERNAL_SEASON_ID;
+    const scPill = document.getElementById('marketScopePill');
+    if (scPill) {
+      scPill.textContent = getMarketScopeLabel(scope);
+      scPill.className = `mkt-pill ${isSeason ? 'is-season' : 'is-eternal'}`;
+    }
+    const ironPill = document.getElementById('marketIronPill');
+    if (ironPill) ironPill.textContent = `☄️ ${Math.max(0, Math.round(Number(saveData && saveData.meteorIron) || 0)).toLocaleString()} 隕鐵`;
+    const refBtn = document.getElementById('btnRefreshMarket');
+    if (refBtn) refBtn.disabled = marketLoading || marketBusy;
+
+    document.querySelectorAll('#marketTabBar [data-mkttab]').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-mkttab') === marketTab);
+    });
+    updateMarketUnclaimedCountFromMine();
+
+    const body = document.getElementById('marketBody');
+    if (!body) return;
+    const gate = canTradeMarketNow();
+    const banners = [];
+    if (marketErrMsg) banners.push(`<div class="mkt-banner is-err">${marketErrMsg}</div>`);
+    if (!gate.ok) banners.push(`<div class="mkt-banner">${escHtml(gate.reason)}</div>`);
+
+    // ---- TAB 1: BROWSE ----
+    if (marketTab === 'browse') {
+      const list = getFilteredMarketListings();
+      const sectOpts = SECT_LIST.map(s => `<option value="${s.id}" ${marketFilterSect === s.id ? 'selected' : ''}>${s.icon} ${s.name.replace('黃楓・', '')}</option>`).join('');
+      body.innerHTML = `
+        ${banners.join('')}
+        <div class="mkt-filters">
+          <select id="mktSelKind" class="mkt-select">
+            <option value="all" ${marketFilterKind === 'all' ? 'selected' : ''}>全部類型</option>
+            <option value="equip" ${marketFilterKind === 'equip' ? 'selected' : ''}>⚔️ 高階裝備</option>
+            <option value="core" ${marketFilterKind === 'core' ? 'selected' : ''}>💠 2-3階魔核</option>
+          </select>
+          <select id="mktSelTier" class="mkt-select">
+            <option value="all" ${marketFilterTier === 'all' ? 'selected' : ''}>全部品階</option>
+            <option value="ancientSet" ${marketFilterTier === 'ancientSet' ? 'selected' : ''}>🩵 上古＊綠套</option>
+            <option value="ancient" ${marketFilterTier === 'ancient' ? 'selected' : ''}>👑 上古＊暗金</option>
+            <option value="set" ${marketFilterTier === 'set' ? 'selected' : ''}>🟢 門派綠套</option>
+            <option value="legendary" ${marketFilterTier === 'legendary' ? 'selected' : ''}>🟣 真＊暗金/暗金</option>
+            <option value="core3" ${marketFilterTier === 'core3' ? 'selected' : ''}>👑 3階魔核</option>
+            <option value="core2" ${marketFilterTier === 'core2' ? 'selected' : ''}>💠 2階魔核</option>
+          </select>
+          <select id="mktSelSect" class="mkt-select">
+            <option value="all" ${marketFilterSect === 'all' ? 'selected' : ''}>全部門派</option>
+            <option value="univ" ${marketFilterSect === 'univ' ? 'selected' : ''}>✨ 通用/魔核</option>
+            ${sectOpts}
+          </select>
+          <select id="mktSelSort" class="mkt-select">
+            <option value="newest" ${marketSort === 'newest' ? 'selected' : ''}>🕒 最新上架</option>
+            <option value="price_asc" ${marketSort === 'price_asc' ? 'selected' : ''}>☄️ 價格低→高</option>
+            <option value="price_desc" ${marketSort === 'price_desc' ? 'selected' : ''}>☄️ 價格高→低</option>
+            <option value="ilvl_desc" ${marketSort === 'ilvl_desc' ? 'selected' : ''}>⬆️ 裝等高→低</option>
+          </select>
+          <div class="mkt-search-wrap">
+            <input id="mktSearchInput" class="mkt-input" type="text" placeholder="🔍 搜尋裝備／魔核／賣家..." value="${escHtml(marketSearch)}">
+          </div>
+        </div>
+        <div class="mkt-sec-hdr">
+          <span>🏪 ${getMarketScopeLabel(scope)}・一口價直購</span>
+          <span id="mktBrowseCountLbl" class="text-[11px] text-[#94a3b8] font-mono">顯示 ${list.length} / ${marketListings.length} 件寄賣中</span>
+        </div>
+        <div id="mktBrowseGridWrap">${renderMarketBrowseCardsHtml(list, gate)}</div>`;
+      body.querySelector('#mktSelKind').onchange = (e) => { marketFilterKind = e.target.value; renderMarketBrowseListOnly(); };
+      body.querySelector('#mktSelTier').onchange = (e) => { marketFilterTier = e.target.value; renderMarketBrowseListOnly(); };
+      body.querySelector('#mktSelSect').onchange = (e) => { marketFilterSect = e.target.value; renderMarketBrowseListOnly(); };
+      body.querySelector('#mktSelSort').onchange = (e) => { marketSort = e.target.value; renderMarketBrowseListOnly(); };
+      body.querySelector('#mktSearchInput').oninput = (e) => { marketSearch = e.target.value; renderMarketBrowseListOnly(); };
+      bindMarketBrowseActions(body.querySelector('#mktBrowseGridWrap'));
+      return;
+    }
+
+    // ---- TAB 2: SELL ----
+    if (marketTab === 'sell') {
+      const activeCnt = getMyActiveMarketCount();
+      const bagEligible = (saveData.bag || []).filter(canListBagItem).sort((a, b) =>
+        (getItemTierRank(b) - getItemTierRank(a)) || ((b.ilvl || 0) - (a.ilvl || 0)) || ((b.enhance || 0) - (a.enhance || 0))
+      );
+      const coreEligible = [];
+      for (const c of MONSTER_CORES) {
+        const cnts = getCoreCounts(c.id);
+        if (cnts[2] > 0) coreEligible.push({ core: c, tier: 3, qty: cnts[2], key: `core:${c.id}:3` });
+        if (cnts[1] > 0) coreEligible.push({ core: c, tier: 2, qty: cnts[1], key: `core:${c.id}:2` });
+      }
+      coreEligible.sort((a, b) => (b.tier - a.tier) || ((b.core.isBoss ? 1 : 0) - (a.core.isBoss ? 1 : 0)));
+
+      let selEquip = null, selCore = null;
+      if (marketSellSub === 'equip') {
+        selEquip = bagEligible.find(it => `eq:${it.uid}` === marketSellSelKey) || bagEligible[0] || null;
+        if (selEquip) marketSellSelKey = `eq:${selEquip.uid}`;
+      } else {
+        selCore = coreEligible.find(x => x.key === marketSellSelKey) || coreEligible[0] || null;
+        if (selCore) marketSellSelKey = selCore.key;
+      }
+
+      const cap = selEquip ? getMarketItemPriceCap(selEquip) : (selCore ? getMarketCorePriceCap(selCore.tier) : 35);
+      if (!Number.isFinite(marketSellPrice) || marketSellPrice < 1 || marketSellPrice > cap) {
+        marketSellPrice = Math.min(cap, Math.max(1, selEquip ? Math.round(cap * 0.25) : Math.round(cap * 0.3)));
+      }
+      const taxInfo = calcMarketTax(marketSellPrice);
+
+      const listRowsHtml = marketSellSub === 'equip'
+        ? (bagEligible.length ? bagEligible.map(it => {
+            const col = getItemRarityColor(it);
+            const k = `eq:${it.uid}`;
+            const isSel = selEquip && selEquip.uid === it.uid;
+            const sockCnt = Array.isArray(it.socketed) ? it.socketed.filter(Boolean).length : 0;
+            const enhEl = (it.enhance || 0) > 0 ? `<span class="eq-ico-enh">+${it.enhance}</span>` : '';
+            const lvEl = `<span class="eq-ico-lv">L${it.ilvl}</span>`;
+            return `<button type="button" class="mkt-pick-row${isSel ? ' selected' : ''}" data-mkt-pick="${escHtml(k)}">
+              <span class="eq-ico-box" style="border-color:${col}">${getItemSvgIcon(it, col)}${enhEl}${lvEl}</span>
+              <div class="min-w-0 flex-1">
+                <div class="font-black text-xs truncate" style="color:${col}">${escHtml(getItemDisplayName(it))}</div>
+                <div class="text-[10px] text-[#94a3b8] truncate">${getItemRarityLabel(it)}・${getItemSlotDisplayName(it.slot)}${it.sectReq && SECTS[it.sectReq] ? ` · ${SECTS[it.sectReq].name.replace('黃楓・', '')}` : ''}${sockCnt > 0 ? ` · 💠含${sockCnt}魔核(將退還)` : ''}</div>
+              </div>
+              <span class="text-[10px] font-mono font-bold text-[#fde68a] shrink-0">上限 ${getMarketItemPriceCap(it)}☄️</span>
+            </button>`;
+          }).join('') : '<div class="rounded-lg border border-dashed border-[#475569] bg-black/25 p-5 text-center text-xs text-[#94a3b8]">儲物袋內目前沒有可寄賣的高階裝備。<br><span class="text-[10.5px]">（僅已鑑定、未鎖定之暗金／綠套／上古裝備可上架；穿戴中或靈倉內請先取回儲物袋）</span></div>')
+        : (coreEligible.length ? coreEligible.map(row => {
+            const isSel = selCore && selCore.key === row.key;
+            const col = row.tier === 3 ? '#fde047' : '#7dd3fc';
+            return `<button type="button" class="mkt-pick-row${isSel ? ' selected' : ''}" data-mkt-pick="${escHtml(row.key)}">
+              <div class="mkt-core-ico${row.core.isBoss ? ' is-boss' : ''}">
+                <span style="font-size:14px">${row.core.isBoss ? '👑' : '💠'}</span>
+                <span style="font-size:9px;color:${col}">${row.tier}階</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="font-black text-xs truncate" style="color:${col}">${row.tier}階・${escHtml(row.core.name)} <span class="text-[#cbd5e1] font-mono">×${row.qty}</span></div>
+                <div class="text-[10px] text-[#94a3b8] truncate">${escHtml(formatCoreTierDesc(row.core, row.tier, true))}</div>
+              </div>
+              <span class="text-[10px] font-mono font-bold text-[#fde68a] shrink-0">上限 ${getMarketCorePriceCap(row.tier)}☄️</span>
+            </button>`;
+          }).join('') : '<div class="rounded-lg border border-dashed border-[#475569] bg-black/25 p-5 text-center text-xs text-[#94a3b8]">魔核庫內目前沒有 2 階或 3 階魔核。<br><span class="text-[10.5px]">（可至齊雲霄・魔核閣將 1 階魔核三合一升階後再寄賣）</span></div>');
+
+      let panelHtml = '<div class="mkt-sell-panel text-center text-xs text-[#94a3b8] py-8">請於左側選擇欲寄賣之裝備或魔核</div>';
+      if (selEquip || selCore) {
+        const selTitle = selEquip ? getItemDisplayName(selEquip) : `${selCore.tier}階・${selCore.core.name}`;
+        const selCol = selEquip ? getItemRarityColor(selEquip) : (selCore.tier === 3 ? '#fde047' : '#7dd3fc');
+        const sockCnt = selEquip && Array.isArray(selEquip.socketed) ? selEquip.socketed.filter(Boolean).length : 0;
+        const previewStats = selEquip
+          ? renderMarketItemStatsHtml(selEquip)
+          : `<div class="mkt-stats-box"><div class="mkt-stat-row text-[#5eead4]">◆ ${escHtml(formatCoreTierDesc(selCore.core, selCore.tier, false))}</div><div class="mkt-stat-row text-[#94a3b8]">• 每次上架 1 顆（現有 ${selCore.qty} 顆）</div></div>`;
+        const sockWarn = sockCnt > 0
+          ? `<div class="mkt-banner is-info" style="margin-bottom:0">💠 此裝備鑲嵌了 <b>${sockCnt} 顆魔核</b>，上架時將免費自動拔除並退還至您的魔核庫！</div>` : '';
+        const canSubmit = gate.ok && !marketBusy && activeCnt < MARKET_MAX_ACTIVE;
+        panelHtml = `<div class="mkt-sell-panel">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-black text-sm truncate" style="color:${selCol}">${escHtml(selTitle)}</div>
+            <span class="text-[10.5px] font-mono text-[#94a3b8] shrink-0">1 ～ ${cap} ☄️</span>
+          </div>
+          ${previewStats}
+          ${sockWarn}
+          <div class="space-y-1.5">
+            <label class="text-[11px] font-bold text-[#fde68a] flex items-center justify-between">
+              <span>設定一口價（天外隕鐵）</span>
+              <span class="text-[10px] text-[#94a3b8]">上限 ${cap} ☄️</span>
+            </label>
+            <input id="mktPriceInput" class="mkt-input font-mono font-black text-sm" type="number" min="1" max="${cap}" step="1" value="${taxInfo.price}">
+            <div class="mkt-chips">
+              <button type="button" class="mkt-chip" data-mkt-add="1">+1</button>
+              <button type="button" class="mkt-chip" data-mkt-add="5">+5</button>
+              <button type="button" class="mkt-chip" data-mkt-add="10">+10</button>
+              <button type="button" class="mkt-chip" data-mkt-add="50">+50</button>
+              <button type="button" class="mkt-chip" data-mkt-set="${cap}">上限 ${cap}</button>
+            </div>
+          </div>
+          <div id="mktTaxPreview" class="mkt-tax-box">
+            <div class="mkt-tax-row"><span class="text-[#cbd5e1]">買家支付</span><b class="font-mono text-[#fed7aa]">${taxInfo.price} ☄️</b></div>
+            <div class="mkt-tax-row"><span class="text-[#94a3b8]">萬寶樓抽成 (5% 捨去)</span><span class="font-mono text-[#fda4af]">-${taxInfo.tax} ☄️</span></div>
+            <div class="mkt-tax-row pt-1 border-t border-white/10"><span class="font-black text-[#fde68a]">成交實拿</span><b class="font-mono text-sm text-[#4ade80]">+${taxInfo.payout} ☄️</b></div>
+          </div>
+          <button type="button" id="btnMktConfirmList" class="xian-btn xian-btn-gold w-full py-2 text-xs font-black" ${canSubmit ? '' : 'disabled'}>
+            ${activeCnt >= MARKET_MAX_ACTIVE ? `已達上限 (${activeCnt}/${MARKET_MAX_ACTIVE})` : !gate.ok ? '🔒 需煉氣期並登入 Google' : marketBusy ? '⏳ 上架中…' : `🏮 確認上架（實拿 ${taxInfo.payout} ☄️）`}
+          </button>
+        </div>`;
+      }
+
+      body.innerHTML = `
+        ${banners.join('')}
+        <div class="mkt-sec-hdr">
+          <span>📦 選擇上架仙寶（格位 ${activeCnt} / ${MARKET_MAX_ACTIVE}）</span>
+          <span class="text-[10.5px] text-[#94a3b8]">手續費 5%（19☄️ 以下免稅）· 自由寄賣轉售</span>
+        </div>
+        <div class="mkt-subtabs">
+          <button type="button" data-mktsellsub="equip" class="xian-btn ${marketSellSub === 'equip' ? 'xian-btn-gold' : ''} px-3 py-1 text-xs">⚔️ 裝備 (${bagEligible.length})</button>
+          <button type="button" data-mktsellsub="core" class="xian-btn ${marketSellSub === 'core' ? 'xian-btn-gold' : ''} px-3 py-1 text-xs">💠 2-3階魔核 (${coreEligible.length})</button>
+        </div>
+        <div class="mkt-sell-layout">
+          <div class="mkt-sell-list xian-scroll">${listRowsHtml}</div>
+          ${panelHtml}
+        </div>`;
+
+      body.querySelectorAll('[data-mktsellsub]').forEach(b => {
+        b.onclick = () => { marketSellSub = b.getAttribute('data-mktsellsub'); marketSellSelKey = null; renderMarketModal(); };
+      });
+      body.querySelectorAll('[data-mkt-pick]').forEach(b => {
+        b.onclick = () => { marketSellSelKey = b.getAttribute('data-mkt-pick'); renderMarketModal(); };
+      });
+      const pIn = body.querySelector('#mktPriceInput');
+      const syncTaxPreview = () => {
+        if (!pIn) return;
+        const clamped = Math.max(1, Math.min(cap, Math.round(Number(pIn.value) || 1)));
+        marketSellPrice = clamped;
+        const ti = calcMarketTax(clamped);
+        const tb = body.querySelector('#mktTaxPreview');
+        if (tb) {
+          tb.innerHTML = `
+            <div class="mkt-tax-row"><span class="text-[#cbd5e1]">買家支付</span><b class="font-mono text-[#fed7aa]">${ti.price} ☄️</b></div>
+            <div class="mkt-tax-row"><span class="text-[#94a3b8]">萬寶樓抽成 (5% 捨去)</span><span class="font-mono text-[#fda4af]">-${ti.tax} ☄️</span></div>
+            <div class="mkt-tax-row pt-1 border-t border-white/10"><span class="font-black text-[#fde68a]">成交實拿</span><b class="font-mono text-sm text-[#4ade80]">+${ti.payout} ☄️</b></div>`;
+        }
+        const subBtn = body.querySelector('#btnMktConfirmList');
+        if (subBtn && !subBtn.disabled) subBtn.textContent = `🏮 確認上架（實拿 ${ti.payout} ☄️）`;
+      };
+      if (pIn) {
+        pIn.oninput = syncTaxPreview;
+        pIn.onblur = () => { pIn.value = Math.max(1, Math.min(cap, Math.round(Number(pIn.value) || 1))); syncTaxPreview(); };
+      }
+      body.querySelectorAll('[data-mkt-add]').forEach(b => {
+        b.onclick = () => {
+          if (!pIn) return;
+          const nv = Math.max(1, Math.min(cap, (Math.round(Number(pIn.value) || 0)) + Number(b.getAttribute('data-mkt-add'))));
+          pIn.value = nv; syncTaxPreview();
+        };
+      });
+      body.querySelectorAll('[data-mkt-set]').forEach(b => {
+        b.onclick = () => { if (!pIn) return; pIn.value = Number(b.getAttribute('data-mkt-set')); syncTaxPreview(); };
+      });
+      const listBtn = body.querySelector('#btnMktConfirmList');
+      if (listBtn) {
+        listBtn.onclick = () => {
+          sfx.init();
+          const pVal = pIn ? Math.round(Number(pIn.value) || 1) : marketSellPrice;
+          if (selEquip) marketCreateEquipListing(selEquip.uid, pVal);
+          else if (selCore) marketCreateCoreListing(selCore.core.id, selCore.tier, pVal);
+        };
+      }
+      return;
+    }
+
+    // ---- TAB 3: MY LISTINGS & PAYOUTS ----
+    const unclaimed = marketMyListings.filter(x => x && x.status === 'sold' && !x.payoutClaimed);
+    const activeMine = marketMyListings.filter(x => x && x.status === 'active');
+    const history = marketMyListings.filter(x => x && x.status === 'sold' && x.payoutClaimed).slice(0, 10);
+    const totalPendingIron = unclaimed.reduce((s, x) => s + calcMarketTax(x.price).payout, 0);
+
+    const unclaimedHtml = unclaimed.length ? `
+      <div class="mkt-sec-hdr">
+        <span class="text-[#fde047]">💰 待領取貨款 (${unclaimed.length} 筆 · 共 +${totalPendingIron} ☄️)</span>
+        ${unclaimed.length >= 2 ? `<button type="button" id="btnMktClaimAll" class="xian-btn xian-btn-gold px-2.5 py-1 text-[11px] font-black" ${marketBusy ? 'disabled' : ''}>✨ 一鍵領取全部 (+${totalPendingIron}☄️)</button>` : ''}
+      </div>
+      <div class="mkt-grid mb-3">${unclaimed.map(row => {
+        const ti = calcMarketTax(row.price);
+        return `<div class="mkt-card" style="border-left-color:#fbbf24;background:linear-gradient(180deg,rgba(48,30,10,0.94),rgba(20,14,10,0.97))">
+          <div class="mkt-card-top">
+            ${renderMarketCardVisual(row)}
+            <div class="mkt-card-meta">
+              <div class="mkt-card-title text-[#fef08a]">${escHtml(row.title || '已售商品')}</div>
+              <div class="mkt-card-sub">
+                <span>買家：<b>${escHtml(row.buyerName || '道友')}</b></span>
+                <span>· 售價 ${ti.price}☄️（稅 -${ti.tax}☄️）</span>
+                <span>· ${fmtMarketRelTime(row.soldAtMs)}</span>
+              </div>
+            </div>
+          </div>
+          <div class="mkt-card-foot">
+            <span class="mkt-price-tag" style="border-color:#4ade80;color:#86efac">實拿 +${ti.payout} ☄️</span>
+            <button type="button" data-mkt-claim="${escHtml(row.id)}" class="xian-btn xian-btn-gold px-3 py-1 text-[11.5px] font-black whitespace-nowrap" ${marketBusy ? 'disabled' : ''}>💰 領取貨款</button>
+          </div>
+        </div>`;
+      }).join('')}</div>` : '';
+
+    const activeHtml = activeMine.length
+      ? `<div class="mkt-grid mb-3">${activeMine.map(row => {
+          const acc = getMarketListingAccent(row);
+          const ti = calcMarketTax(row.price);
+          return `<div class="mkt-card" style="border-left-color:${acc}">
+            <div class="mkt-card-top">
+              ${renderMarketCardVisual(row)}
+              <div class="mkt-card-meta">
+                <div class="mkt-card-title" style="color:${acc}">${escHtml(row.title || '寄賣商品')}</div>
+                <div class="mkt-card-sub">
+                  <span>成交實拿 +${ti.payout}☄️（稅 -${ti.tax}☄️）</span>
+                  <span>· ${fmtMarketRelTime(row.createdAtMs)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="mkt-card-foot">
+              <span class="mkt-price-tag">☄️ ${ti.price} 隕鐵</span>
+              <button type="button" data-mkt-cancel="${escHtml(row.id)}" class="xian-btn xian-btn-crimson px-2.5 py-1 text-[11px] font-black whitespace-nowrap" ${marketBusy ? 'disabled' : ''}>↩️ 下架取回</button>
+            </div>
+          </div>`;
+        }).join('')}</div>`
+      : '<div class="rounded-lg border border-dashed border-[#475569] bg-black/25 p-5 text-center text-xs text-[#94a3b8] mb-3">目前沒有寄賣中的商品，可切至「📦 我要寄賣」上架仙寶！</div>';
+
+    const histHtml = history.length ? `
+      <div class="mkt-sec-hdr"><span class="text-[#94a3b8]">📜 近期已結算紀錄</span></div>
+      <div class="space-y-1.5">${history.map(row => {
+        const ti = calcMarketTax(row.price);
+        return `<div class="rounded-lg bg-black/30 border border-white/10 px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px]">
+          <span class="truncate text-[#cbd5e1]">✅ <b>${escHtml(row.title || '商品')}</b> <span class="text-[#94a3b8]">售予 ${escHtml(row.buyerName || '道友')}</span></span>
+          <span class="font-mono font-bold text-[#4ade80] shrink-0">+${ti.payout}☄️</span>
+        </div>`;
+      }).join('')}</div>` : '';
+
+    body.innerHTML = `
+      ${banners.join('')}
+      ${unclaimedHtml}
+      <div class="mkt-sec-hdr">
+        <span>🏮 寄賣中 (${activeMine.length} / ${MARKET_MAX_ACTIVE})</span>
+        <span class="text-[10.5px] text-[#94a3b8]">下架立即退還裝備／魔核</span>
+      </div>
+      ${activeHtml}
+      ${histHtml}`;
+
+    const claimAllBtn = body.querySelector('#btnMktClaimAll');
+    if (claimAllBtn) claimAllBtn.onclick = () => { sfx.init(); marketClaimAllPayouts(); };
+    body.querySelectorAll('[data-mkt-claim]').forEach(b => {
+      b.onclick = () => { sfx.init(); marketClaimPayout(b.getAttribute('data-mkt-claim')); };
+    });
+    body.querySelectorAll('[data-mkt-cancel]').forEach(b => {
+      b.onclick = () => { sfx.init(); marketCancelListing(b.getAttribute('data-mkt-cancel')); };
+    });
   }
 
   // =========================================================================
@@ -35218,6 +36734,7 @@
     const _xtSalv = salvagePendingXutianLootOnTown();
     renderHudAvatar(); updateHud(1);
     startTownPresence();
+    if (typeof refreshMarketUnclaimedSilent === 'function') refreshMarketUnclaimedSilent(false);
     if (_xtSalv) {
       const sv = _xtSalv.salv;
       showZoneToast(`🏯 虛天殿斷線保底結算（上次已破 F${_xtSalv.floor}）`, `已自動搶救 50%（向上取整）：🐾碎片+${sv.shards} · 🎟️券+${sv.tickets} · ✨精魄+${sv.essence} · 💊補天丹+${sv.pills}`, 4200, { theme: 'success' });
@@ -35413,19 +36930,7 @@
     const tier = rt >= 5 ? 2 : rt >= 4 ? 1 : 0;
     const actLvs = [[4], [5, 4], [6, 5, 5]][tier];
     const pasLvs = [[3], [4, 3], [5, 4]][tier];
-    if (sect && sect.skills) {
-      const order = [sect.skills.huashen, sect.skills.yuanying, sect.skills.jiedan, sect.skills.zhuji].filter(Boolean);
-      let ai = 0;
-      for (const sid of order) {
-        if (ai >= actLvs.length) break;
-        if (!isInnateSkill(sid, p) && !p.skills[sid] && isSkillAllowed(sid, p)) p.skills[sid] = actLvs[ai++];
-      }
-      let pi = 0;
-      for (const pid of (sect.passives || [])) {
-        if (pi >= pasLvs.length) break;
-        if (!p.skills[pid] && isSkillAllowed(pid, p)) p.skills[pid] = pasLvs[pi++];
-      }
-    }
+    seedCurrentRealmSkills(p, actLvs, pasLvs);
     p.runLevel = [10, 16, 22][tier];
     p.runExpToNext = getRunExpToNext(p.runLevel);
     state.pendingLevelUps = [3, 4, 5][tier];
@@ -36574,6 +38079,13 @@
         dtb.classList.add('hidden');
       }
     }
+    const dmi = document.getElementById('dockMarketIron');
+    if (dmi) dmi.textContent = marketUnclaimedCount > 0 ? `💰${marketUnclaimedCount}` : `${Math.max(0, Math.round(Number(saveData.meteorIron) || 0))}☄️`;
+    const dmb = document.getElementById('dockMarketBadge');
+    if (dmb) {
+      if (marketUnclaimedCount > 0) { dmb.textContent = marketUnclaimedCount; dmb.classList.remove('hidden'); }
+      else dmb.classList.add('hidden');
+    }
     for (const id of ['hudPetTicketBadge','dockPetTicketBadge']) {
       const el = document.getElementById(id);
       if (el) { if (petTix > 0) { el.textContent = petTix; el.classList.remove('hidden'); } else el.classList.add('hidden'); }
@@ -36893,6 +38405,8 @@
   document.getElementById('dockAlchemy').onclick = () => { sfx.init(); openAlchemyModal(); };
   const dockXtTr = document.getElementById('dockXutianTreasury');
   if (dockXtTr) dockXtTr.onclick = () => { sfx.init(); openXutianTreasuryModal(); };
+  const dockMktEl = document.getElementById('dockMarket');
+  if (dockMktEl) dockMktEl.onclick = () => { sfx.init(); openMarketModal(); };
   const dockWdEl = document.getElementById('dockWardrobe');
   if (dockWdEl) dockWdEl.onclick = () => { sfx.init(); openWardrobeModal('base'); };
   document.getElementById('btnToggleTownDock').onclick = () => {
@@ -36968,7 +38482,12 @@
     }
     if (scene === 'town' && (ch.realmTier || 0) >= 2) { sfx.init(); openStageModal('trials'); }
   };
-  ['btnCloseStages','btnCloseBag','btnCloseVault','btnCloseXutian','btnCloseTreasure','btnCloseStats','btnCloseAlchemy','btnCloseSave','btnCloseCore','btnClosePet','btnCloseMount','btnCloseCodex','btnCloseDaily','btnCloseLb','btnCloseWardrobe','btnWdCancel','btnResume','btnClosePeerInspect'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = closeAllModals; });
+  ['btnCloseStages','btnCloseBag','btnCloseVault','btnCloseXutian','btnCloseTreasure','btnCloseStats','btnCloseAlchemy','btnCloseSave','btnCloseCore','btnClosePet','btnCloseMount','btnCloseCodex','btnCloseDaily','btnCloseLb','btnCloseWardrobe','btnWdCancel','btnResume','btnClosePeerInspect','btnCloseMarket'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = closeAllModals; });
+  const _btnRefMkt = document.getElementById('btnRefreshMarket');
+  if (_btnRefMkt) _btnRefMkt.onclick = () => { sfx.init(); fetchMarketListings(true); };
+  document.querySelectorAll('#marketTabBar [data-mkttab]').forEach(b => {
+    b.onclick = () => { sfx.init(); marketTab = b.getAttribute('data-mkttab'); marketConfirmBuyId = null; renderMarketModal(); };
+  });
   const _btnWdSave = document.getElementById('btnWdSave');
   if (_btnWdSave) _btnWdSave.onclick = () => { sfx.init(); saveWardrobeChanges(); };
   const _btnCloseChestRev = document.getElementById('btnCloseChestReveal');
@@ -37016,12 +38535,13 @@
     sfx.gem();
     const nowStr = new Date(saveData.lastSavedAt).toLocaleTimeString('zh-TW', { hour12: false });
     if (fbUser && fbDb) {
-      setSaveStatus('⏳ 正在上傳至 Google 雲端存檔…');
-      const ok = await fbPushCloudSave();
+      clearTimeout(fbPushTimer);
+      setSaveStatus('⏳ 正在上傳至 Google 雲端存檔（請稍候確認寫入）…');
+      const ok = await fbPushCloudSave(null, null, { wait: true, forceLb: true });
       if (ok) {
-        renderSaveModal(`✅ 已同步至 Google 雲端！（${nowStr} · Lv.${saveData.char.level} · 帳號：${fbUser.email || fbUser.displayName || 'Google'}）`);
+        renderSaveModal(`✅ 已確認寫入 Google 雲端！（${nowStr} · Lv.${saveData.char.level} · 帳號：${fbUser.email || fbUser.displayName || 'Google'}）`);
       } else {
-        renderSaveModal(`⚠️ 雲端暫時無法連線（${fbSyncError || '離線'}），已先保存於本機快取，恢復連線後將自動上傳！`, true);
+        renderSaveModal(`❌ 雲端上傳失敗：${fbSyncError || '網路逾時或離線'}（本機已安全保存，恢復連線後可再點「💾 立即存檔」）`, true);
       }
       return;
     }
@@ -37043,9 +38563,9 @@
       try {
         const cloudObj = await fbPullCloudSave(fbUser.uid);
         if (cloudObj) {
-          fbLastCloudAt = Date.now(); fbSyncState = 'synced';
+          fbLastCloudAt = Date.now(); fbSyncState = 'synced'; fbRemoteNewerNotice = null; fbSyncError = '';
           sfx.breakthrough();
-          applyImportedSave(cloudObj, `Google 雲端・${fbUser.email || fbUser.displayName || '帳號'}`, true);
+          applyImportedSave(cloudObj, `Google 雲端・${fbUser.email || fbUser.displayName || '帳號'}`, true, true);
           return;
         }
         setSaveStatus('⚠️ 您的 Google 帳號尚無雲端存檔！請先點「💾 立即存檔」建立紀錄。', true);
@@ -37196,17 +38716,66 @@
       location.reload();
     }
   };
+  let lastCrossDeviceCheckAt = 0;
+  async function checkCrossDeviceCloudFreshness() {
+    if (!fbUser || !fbDb || saveLockedByRemoteEpoch || fbWriteInFlight) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    const now = Date.now();
+    if (now - lastCrossDeviceCheckAt < 6000) return;
+    lastCrossDeviceCheckAt = now;
+    try {
+      const snap = await fbGetWithRecovery(fbDb.collection('players').doc(fbUser.uid), 8000, '檢查雲端新進度逾時');
+      if (!snap || !snap.exists) {
+        if (fbDirty) fbPushCloudSave();
+        return;
+      }
+      const d = snap.data() || {};
+      const remDev = typeof d.lastDeviceId === 'string' ? d.lastDeviceId : '';
+      const remTs = Number(d.lastSavedAt) || 0;
+      const locTs = Number((saveData && saveData.lastSavedAt) || 0);
+      if (remDev && remDev !== DEVICE_SESSION_ID && remTs > locTs + 2500) {
+        fbRemoteNewerNotice = { at: remTs, level: Number(d.level) || 1, charName: d.charName || '' };
+        if (!fbDirty && scene !== 'combat' && activeSlotIdx >= 0) {
+          const newerObj = await fbPullCloudSave(fbUser.uid);
+          if (newerObj && (Number(newerObj.lastSavedAt) || 0) > locTs) {
+            fbRemoteNewerNotice = null;
+            fbLastCloudAt = Date.now(); fbSyncState = 'synced'; fbSyncError = '';
+            saveData = newerObj;
+            charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
+            writeSlotLocal(activeSlotIdx, saveData, fbUser.uid);
+            saveRosterLocal(fbUser.uid);
+            refreshTitleSummary(); updateAccountSyncUI();
+            if (scene === 'town') { renderHudAvatar(); updateHud(1); }
+            showZoneToast('☁️ 已自動同步另一台裝置的最新存檔！', `${REALMS[saveData.char.realmTier || 0].name} Lv.${saveData.char.level} 已無縫接軌`, 3600, { theme: 'success' });
+            return;
+          }
+        }
+        updateAccountSyncUI();
+        showZoneToast('☁️ 偵測到另一台裝置有更新存檔', '請點「💾 存檔 → 讀取雲端」或重新整理載入最新進度！', 4500, { theme: 'warn' });
+        return;
+      }
+      if (fbDirty) fbPushCloudSave();
+    } catch (_) {
+      if (fbDirty) fbPushCloudSave();
+    }
+  }
   window.addEventListener('online', () => { if (!saveLockedByRemoteEpoch && fbUser && fbDb && fbDirty) fbPushCloudSave(); });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
       if (!saveLockedByRemoteEpoch) {
         if (state) syncPlayerToSave();
-        if (fbUser && fbDb && fbDirty) fbPushCloudSave();
+        if (fbUser && fbDb && fbDirty) { clearTimeout(fbPushTimer); fbPushCloudSave(); }
       }
     } else if (document.visibilityState === 'visible') {
       checkLiveServerVersion();
+      checkCrossDeviceCloudFreshness();
     }
   });
+  setInterval(() => {
+    if (!saveLockedByRemoteEpoch && fbUser && fbDb && fbDirty && !fbWriteInFlight && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+      fbPushCloudSave();
+    }
+  }, 15000);
   window.addEventListener('beforeunload', () => {
     if (typeof disposeBgWorker === 'function') disposeBgWorker();
     if (saveLockedByRemoteEpoch) return;
