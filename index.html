@@ -8581,7 +8581,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.68';
+  const CLIENT_BUILD = '1.0.69';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -10536,7 +10536,7 @@
   const DEVICE_SESSION_ID = `dev_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
   let fbPushTimer = null, fbWriteInFlight = false, fbWritePromise = null, fbWriteQueued = false, fbDirty = false;
   const fbQueuedSlots = new Set();
-  let fbLastLbPushAt = 0, fbLbPushInFlight = false, fbRemoteNewerNotice = null;
+  let fbLastLbPushAt = 0, fbLbPushInFlight = false, fbRemoteNewerNotice = null, fbPreferRestTransport = false;
 
   function isFirebaseConfigured() {
     return !!(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.authDomain && FIREBASE_CONFIG.projectId);
@@ -10740,10 +10740,198 @@
     fbAuth = firebase.auth(fbApp);
     fbDb = firebase.firestore(fbApp);
     try {
-      if (fbDb && typeof fbDb.settings === 'function') fbDb.settings({ experimentalAutoDetectLongPolling: true });
-    } catch (_) {}
+      if (fbDb && typeof fbDb.settings === 'function') {
+        fbDb.settings({ experimentalForceLongPolling: true, useFetchStreams: false });
+      }
+    } catch (_) {
+      try {
+        if (fbDb && typeof fbDb.settings === 'function') fbDb.settings({ experimentalAutoDetectLongPolling: true });
+      } catch (__) {}
+    }
     fbSdkReady = true;
     return true;
+  }
+  function fbIsTransportStall(err) {
+    const code = (err && err.code) || '';
+    return code === 'timeout' || code === 'unavailable' || code === 'deadline-exceeded' || code === 'cancelled';
+  }
+  function fbCanUseRest(allowAnon = false) {
+    if (typeof fetch !== 'function' || !FIREBASE_CONFIG || !FIREBASE_CONFIG.projectId) return false;
+    if (allowAnon) return true;
+    return !!(fbUser && typeof fbUser.getIdToken === 'function');
+  }
+  function fbToRestValue(v) {
+    if (v === null || v === undefined) return { nullValue: null };
+    if (typeof v === 'boolean') return { booleanValue: v };
+    if (typeof v === 'number') {
+      if (!Number.isFinite(v)) return { integerValue: '0' };
+      if (Number.isInteger(v) && v >= -9007199254740991 && v <= 9007199254740991) return { integerValue: String(v) };
+      return { doubleValue: v };
+    }
+    if (typeof v === 'string') return { stringValue: v };
+    if (Array.isArray(v)) return { arrayValue: v.length ? { values: v.map(fbToRestValue) } : {} };
+    if (typeof v === 'object') {
+      const fields = {};
+      for (const [k, val] of Object.entries(v)) {
+        if (val === undefined) continue;
+        fields[k] = fbToRestValue(val);
+      }
+      return { mapValue: { fields } };
+    }
+    return { stringValue: String(v) };
+  }
+  function fbToRestFields(obj, skipSet = null) {
+    const fields = {};
+    if (!obj || typeof obj !== 'object') return fields;
+    for (const [k, val] of Object.entries(obj)) {
+      if (val === undefined || (skipSet && skipSet.has(k))) continue;
+      fields[k] = fbToRestValue(val);
+    }
+    return fields;
+  }
+  function fbFromRestValue(val) {
+    if (!val || typeof val !== 'object') return null;
+    if ('nullValue' in val) return null;
+    if ('booleanValue' in val) return Boolean(val.booleanValue);
+    if ('integerValue' in val) return Number(val.integerValue);
+    if ('doubleValue' in val) return Number(val.doubleValue);
+    if ('stringValue' in val) return String(val.stringValue);
+    if ('timestampValue' in val) return Date.parse(val.timestampValue) || 0;
+    if ('arrayValue' in val) return Array.isArray(val.arrayValue && val.arrayValue.values) ? val.arrayValue.values.map(fbFromRestValue) : [];
+    if ('mapValue' in val) return fbFromRestFields(val.mapValue && val.mapValue.fields);
+    return null;
+  }
+  function fbFromRestFields(fields) {
+    const out = {};
+    if (!fields || typeof fields !== 'object') return out;
+    for (const [k, v] of Object.entries(fields)) out[k] = fbFromRestValue(v);
+    return out;
+  }
+  async function fbFetchWithTimeout(url, init, timeoutMs, label) {
+    const ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+    const reqInit = ctrl ? { ...init, signal: ctrl.signal } : init;
+    let tid = null;
+    try {
+      const p = fetch(url, reqInit);
+      return await new Promise((resolve, reject) => {
+        let settled = false;
+        tid = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          try { if (ctrl) ctrl.abort(); } catch (_) {}
+          const err = new Error(label || 'HTTPS 雲端連線逾時');
+          err.code = 'timeout';
+          reject(err);
+        }, timeoutMs);
+        p.then(
+          (res) => { if (!settled) { settled = true; clearTimeout(tid); resolve(res); } },
+          (err) => {
+            if (!settled) {
+              settled = true; clearTimeout(tid);
+              if (err && err.name === 'AbortError') {
+                const te = new Error(label || 'HTTPS 雲端連線逾時'); te.code = 'timeout'; reject(te);
+              } else {
+                reject(err);
+              }
+            }
+          }
+        );
+      });
+    } finally {
+      if (tid) clearTimeout(tid);
+    }
+  }
+  async function fbRestMakeError(resp, fallbackMsg) {
+    let body = null;
+    try { body = await resp.json(); } catch (_) {}
+    const eObj = (body && body.error) || (Array.isArray(body) && body[0] && body[0].error) || null;
+    const status = (eObj && eObj.status) || '';
+    const msg = (eObj && eObj.message) || `${fallbackMsg} (HTTP ${resp.status})`;
+    const err = new Error(msg);
+    if (resp.status === 403 || status === 'PERMISSION_DENIED') err.code = 'permission-denied';
+    else if (resp.status === 401 || status === 'UNAUTHENTICATED') err.code = 'unauthenticated';
+    else if (resp.status === 400 || status === 'INVALID_ARGUMENT') err.code = 'invalid-argument';
+    else if (resp.status === 429 || status === 'RESOURCE_EXHAUSTED') err.code = 'resource-exhausted';
+    else if (resp.status >= 500 || status === 'UNAVAILABLE') err.code = 'unavailable';
+    else err.code = `http-${resp.status}`;
+    return err;
+  }
+  async function fbRestCommitDoc(docPath, data, timeoutMs = 10000, serverTsFields = ['updatedAt']) {
+    if (!fbCanUseRest(false)) throw new Error('HTTPS 雲端直連無法使用');
+    const pid = FIREBASE_CONFIG.projectId;
+    const docName = `projects/${pid}/databases/(default)/documents/${docPath}`;
+    const skipSet = new Set(Array.isArray(serverTsFields) ? serverTsFields : []);
+    const writeObj = { update: { name: docName, fields: fbToRestFields(data, skipSet) } };
+    if (skipSet.size > 0) {
+      writeObj.updateTransforms = Array.from(skipSet).map(fp => ({ fieldPath: fp, setToServerValue: 'REQUEST_TIME' }));
+    }
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(pid)}/databases/(default)/documents:commit`;
+    const bodyStr = JSON.stringify({ writes: [writeObj] });
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const tok = await fbWithTimeout(fbUser.getIdToken(attempt > 0), 6000, '取得登入憑證逾時');
+      const resp = await fbFetchWithTimeout(url, {
+        method: 'POST',
+        cache: 'no-store',
+        headers: { 'Authorization': `Bearer ${tok}`, 'Content-Type': 'application/json' },
+        body: bodyStr,
+      }, timeoutMs, 'HTTPS 雲端直連寫入逾時');
+      if (resp.ok) return true;
+      if (resp.status === 401 && attempt === 0) continue;
+      throw await fbRestMakeError(resp, 'HTTPS 雲端寫入失敗');
+    }
+    return true;
+  }
+  async function fbRestGetDoc(docPath, timeoutMs = 9000, allowAnon = false) {
+    if (!fbCanUseRest(allowAnon)) throw new Error('HTTPS 雲端讀取無法使用');
+    const pid = FIREBASE_CONFIG.projectId;
+    const encPath = docPath.split('/').map(encodeURIComponent).join('/');
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(pid)}/databases/(default)/documents/${encPath}`;
+    const docId = docPath.split('/').pop() || '';
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const headers = {};
+      if (fbUser && typeof fbUser.getIdToken === 'function') {
+        const tok = await fbWithTimeout(fbUser.getIdToken(attempt > 0), 6000, '取得登入憑證逾時');
+        headers['Authorization'] = `Bearer ${tok}`;
+      }
+      const resp = await fbFetchWithTimeout(url, { method: 'GET', cache: 'no-store', headers }, timeoutMs, 'HTTPS 雲端讀取逾時');
+      if (resp.status === 404) return { id: docId, exists: false, data: () => undefined };
+      if (resp.ok) {
+        const json = await resp.json();
+        const obj = fbFromRestFields(json && json.fields);
+        return { id: docId, exists: true, data: () => obj };
+      }
+      if (resp.status === 401 && attempt === 0 && fbUser && typeof fbUser.getIdToken === 'function') continue;
+      throw await fbRestMakeError(resp, 'HTTPS 雲端讀取失敗');
+    }
+    return { id: docId, exists: false, data: () => undefined };
+  }
+  async function fbRestListCollection(colPath, timeoutMs = 9000) {
+    if (!fbCanUseRest(false)) throw new Error('HTTPS 雲端列表無法使用');
+    const pid = FIREBASE_CONFIG.projectId;
+    const encPath = colPath.split('/').map(encodeURIComponent).join('/');
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(pid)}/databases/(default)/documents/${encPath}?pageSize=20`;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const tok = await fbWithTimeout(fbUser.getIdToken(attempt > 0), 6000, '取得登入憑證逾時');
+      const resp = await fbFetchWithTimeout(url, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: { 'Authorization': `Bearer ${tok}` },
+      }, timeoutMs, 'HTTPS 雲端角色列表逾時');
+      if (resp.status === 404) return { docs: [], forEach: () => {} };
+      if (resp.ok) {
+        const json = await resp.json();
+        const rawDocs = Array.isArray(json && json.documents) ? json.documents : [];
+        const docs = rawDocs.map((d) => {
+          const id = (typeof d.name === 'string') ? d.name.split('/').pop() : '';
+          const obj = fbFromRestFields(d && d.fields);
+          return { id, exists: true, data: () => obj };
+        });
+        return { docs, forEach: (fn) => docs.forEach(fn) };
+      }
+      if (resp.status === 401 && attempt === 0) continue;
+      throw await fbRestMakeError(resp, 'HTTPS 雲端列表失敗');
+    }
+    return { docs: [], forEach: () => {} };
   }
   async function fbRecoverMobileTransport(err) {
     const code = (err && err.code) || '';
@@ -10752,7 +10940,7 @@
         await fbWithTimeout(fbUser.getIdToken(true), 6000, '更新登入憑證逾時');
         return true;
       }
-      if ((code === 'timeout' || code === 'unavailable' || code === 'deadline-exceeded') && fbDb && typeof fbDb.disableNetwork === 'function' && typeof fbDb.enableNetwork === 'function') {
+      if (fbIsTransportStall(err) && fbDb && typeof fbDb.disableNetwork === 'function' && typeof fbDb.enableNetwork === 'function') {
         await fbWithTimeout(fbDb.disableNetwork(), 2500, '重設連線逾時').catch(() => {});
         await fbWithTimeout(fbDb.enableNetwork(), 2500, '重啟連線逾時').catch(() => {});
         return true;
@@ -10760,24 +10948,86 @@
     } catch (_) {}
     return false;
   }
-  async function fbSetWithRecovery(ref, data, timeoutMs, label) {
+  async function fbSetWithRecovery(ref, data, timeoutMs, label, docPath = null, serverTsFields = ['updatedAt']) {
+    const path = docPath || (ref && ref.path) || null;
+    if (fbPreferRestTransport && path && fbCanUseRest(false)) {
+      return await fbRestCommitDoc(path, data, Math.max(timeoutMs, 10000), serverTsFields);
+    }
+    const isMobUa = typeof navigator !== 'undefined' && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent || '');
+    const sdkTimeout = (path && fbCanUseRest(false)) ? Math.min(timeoutMs, isMobUa ? 4500 : 6500) : timeoutMs;
     try {
-      return await fbWithTimeout(ref.set(data), timeoutMs, label);
+      return await fbWithTimeout(ref.set(data), sdkTimeout, label);
     } catch (err) {
+      if (fbIsTransportStall(err) && path && fbCanUseRest(false)) {
+        const ok = await fbRestCommitDoc(path, data, Math.max(timeoutMs, 10000), serverTsFields);
+        fbPreferRestTransport = true;
+        return ok;
+      }
       const recovered = await fbRecoverMobileTransport(err);
       if (recovered) {
-        return await fbWithTimeout(ref.set(data), timeoutMs, label);
+        try {
+          return await fbWithTimeout(ref.set(data), sdkTimeout, label);
+        } catch (err2) {
+          if (fbIsTransportStall(err2) && path && fbCanUseRest(false)) {
+            const ok = await fbRestCommitDoc(path, data, Math.max(timeoutMs, 10000), serverTsFields);
+            fbPreferRestTransport = true;
+            return ok;
+          }
+          throw err2;
+        }
       }
       throw err;
     }
   }
-  async function fbGetWithRecovery(ref, timeoutMs, label) {
+  async function fbGetWithRecovery(ref, timeoutMs, label, docPath = null, allowAnon = false) {
+    const path = docPath || (ref && ref.path) || null;
+    if (fbPreferRestTransport && path && fbCanUseRest(allowAnon)) {
+      return await fbRestGetDoc(path, Math.max(timeoutMs, 9000), allowAnon);
+    }
+    const isMobUa = typeof navigator !== 'undefined' && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent || '');
+    const sdkTimeout = (path && fbCanUseRest(allowAnon)) ? Math.min(timeoutMs, isMobUa ? 4500 : 6500) : timeoutMs;
     try {
-      return await fbWithTimeout(ref.get(), timeoutMs, label);
+      return await fbWithTimeout(ref.get(), sdkTimeout, label);
     } catch (err) {
+      if (fbIsTransportStall(err) && path && fbCanUseRest(allowAnon)) {
+        const snap = await fbRestGetDoc(path, Math.max(timeoutMs, 9000), allowAnon);
+        fbPreferRestTransport = true;
+        return snap;
+      }
       const recovered = await fbRecoverMobileTransport(err);
       if (recovered) {
-        return await fbWithTimeout(ref.get(), timeoutMs, label);
+        try {
+          return await fbWithTimeout(ref.get(), sdkTimeout, label);
+        } catch (err2) {
+          if (fbIsTransportStall(err2) && path && fbCanUseRest(allowAnon)) {
+            const snap = await fbRestGetDoc(path, Math.max(timeoutMs, 9000), allowAnon);
+            fbPreferRestTransport = true;
+            return snap;
+          }
+          throw err2;
+        }
+      }
+      throw err;
+    }
+  }
+  async function fbListCollectionWithRecovery(colRef, timeoutMs, label, colPath = null) {
+    const path = colPath || (colRef && colRef.path) || null;
+    if (fbPreferRestTransport && path && fbCanUseRest(false)) {
+      return await fbRestListCollection(path, Math.max(timeoutMs, 9000));
+    }
+    const isMobUa = typeof navigator !== 'undefined' && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent || '');
+    const sdkTimeout = (path && fbCanUseRest(false)) ? Math.min(timeoutMs, isMobUa ? 4500 : 6500) : timeoutMs;
+    try {
+      return await fbWithTimeout(colRef.get(), sdkTimeout, label);
+    } catch (err) {
+      if (fbIsTransportStall(err) && path && fbCanUseRest(false)) {
+        const snap = await fbRestListCollection(path, Math.max(timeoutMs, 9000));
+        fbPreferRestTransport = true;
+        return snap;
+      }
+      const recovered = await fbRecoverMobileTransport(err);
+      if (recovered) {
+        return await fbWithTimeout(colRef.get(), sdkTimeout, label);
       }
       throw err;
     }
@@ -10826,7 +11076,8 @@
           if (pendingCloudDeletes[si]) { try { await fbWithTimeout(pendingCloudDeletes[si], 4000, '等待雲端刪除逾時'); } catch (_) {} }
           const lbDoc = buildLbDoc(charRoster.slots[si], si);
           try {
-            await fbWithTimeout(fbDb.collection('leaderboard').doc(getLbDocId(fbUser.uid, si)).set(lbDoc), 7000, '仙榜同步逾時');
+            const lbId = getLbDocId(fbUser.uid, si);
+            await fbSetWithRecovery(fbDb.collection('leaderboard').doc(lbId), lbDoc, 7000, '仙榜同步逾時', `leaderboard/${lbId}`, ['updatedAt']);
             wroteAnySlotLb = true;
           } catch (lbErr) {
             if (lbErr && lbErr.code === 'permission-denied' && !lockedByMaintenance) {
@@ -10892,7 +11143,7 @@
       fbWriteQueued = true;
       if (reqIdx >= 0) fbQueuedSlots.add(reqIdx);
       if (opts && opts.wait && fbWritePromise) {
-        try { await fbWithTimeout(fbWritePromise, 16000, '等待前次上傳完成逾時'); } catch (_) {}
+        try { await fbWithTimeout(fbWritePromise, 18000, '等待前次上傳完成逾時'); } catch (_) {}
         if (!fbWriteInFlight) return await fbPushCloudSave(slotOverride, sdOverride, { ...opts, wait: false });
       }
       return false;
@@ -10920,15 +11171,22 @@
         if (!fbSlotsRuleDenied) {
           if (pendingCloudDeletes[idx]) { try { await fbWithTimeout(pendingCloudDeletes[idx], 4000, '等待雲端刪除逾時'); } catch (_) {} }
           try {
-            await fbSetWithRecovery(fbDb.collection('players').doc(fbUser.uid).collection('slots').doc(`slot_${idx}`), {
-              slotIndex: idx,
-              seasonId: getCharEffectiveSeason(charRoster.slots[idx]),
-              resetEpoch: SAVE_EPOCH,
-              meta: charRoster.slots[idx],
-              saveJson: slotJson,
-              lastSavedAt: Number(targetSd.lastSavedAt) || Date.now(),
-              updatedAt: srvTs,
-            }, 15000, '雲端角色存檔寫入逾時');
+            await fbSetWithRecovery(
+              fbDb.collection('players').doc(fbUser.uid).collection('slots').doc(`slot_${idx}`),
+              {
+                slotIndex: idx,
+                seasonId: getCharEffectiveSeason(charRoster.slots[idx]),
+                resetEpoch: SAVE_EPOCH,
+                meta: charRoster.slots[idx],
+                saveJson: slotJson,
+                lastSavedAt: Number(targetSd.lastSavedAt) || Date.now(),
+                updatedAt: srvTs,
+              },
+              14000,
+              '雲端角色存檔寫入逾時',
+              `players/${fbUser.uid}/slots/slot_${idx}`,
+              ['updatedAt']
+            );
             if (fbLastSlotDenied && fbLastSlotDenied.idx === idx) fbLastSlotDenied = null;
           } catch (subErr) {
             if (subErr && subErr.code === 'permission-denied') {
@@ -10979,7 +11237,7 @@
       // If Firestore subcollection rule isn't added yet, fall back to storing active slot JSON on root doc so no save is ever lost!
       if (fbSlotsRuleDenied && slotJson) payload.saveJson = slotJson;
       // Full overwrite (no merge) so stale pre-1.0 fields can never co-exist with 1.0+ saves!
-      await fbSetWithRecovery(fbDb.collection('players').doc(fbUser.uid), payload, 15000, '雲端帳號存檔寫入逾時');
+      await fbSetWithRecovery(fbDb.collection('players').doc(fbUser.uid), payload, 14000, '雲端帳號存檔寫入逾時', `players/${fbUser.uid}`, ['updatedAt']);
       fbCloudDocConfirmed = true;
       if (slotWriteDenied && !lockedByMaintenance) {
         fbDirty = true;
@@ -10993,6 +11251,13 @@
       fbLastCloudAt = Date.now();
       fbSyncState = 'synced'; fbSyncError = ''; fbRemoteNewerNotice = null;
       updateAccountSyncUI();
+      const saveOv = document.getElementById('saveOverlay');
+      if (saveOv && !saveOv.classList.contains('hidden')) {
+        const topEl = document.getElementById('saveTopStatus');
+        if (topEl && !topEl.classList.contains('hidden') && (topEl.textContent.includes('失敗') || topEl.textContent.includes('逾時'))) {
+          setSaveStatus(`✅ 雲端存檔已自動同步完成！${fbPreferRestTransport ? '（HTTPS 直連）' : ''}`);
+        }
+      }
       // Decoupled background leaderboard sync so slow leaderboard writes never block or delay character saves!
       fbPushLeaderboardBackground(!!(opts && opts.forceLb));
       return true;
@@ -11000,13 +11265,16 @@
       fbDirty = true;
       fbSyncState = (navigator.onLine === false) ? 'offline' : 'error';
       const code = (e && e.code) || '';
+      const rawMsg = (e && e.message) || '';
       fbSyncError = code === 'permission-denied'
         ? 'Firestore 權限被拒（請確認安全規則已發布或重新登入）'
         : code === 'unauthenticated'
           ? 'Google 登入憑證已過期，請重新整理或重新登入'
           : code === 'invalid-argument'
-            ? '存檔格式或體積超過雲端限制，請清理部分背包裝備後重試'
-            : ((e && e.message) || '雲端寫入失敗');
+            ? `存檔格式或體積超過雲端限制（${rawMsg || '請清理部分背包裝備後重試'}）`
+            : /Failed to fetch|NetworkError|Load failed/i.test(rawMsg)
+              ? '無法連線 Google Firestore（請檢查是否開啟 VPN／廣告攔截／私人 DNS，或切換 4G／Wi-Fi 後重試）'
+              : (rawMsg || '雲端寫入失敗');
       updateAccountSyncUI();
       return false;
     } finally {
@@ -11063,7 +11331,12 @@
   async function fbPullSlotCloud(uid, slotIdx) {
     if (!fbDb || !uid || fbSlotsRuleDenied) return null;
     try {
-      const snap = await fbGetWithRecovery(fbDb.collection('players').doc(uid).collection('slots').doc(`slot_${slotIdx}`), 10000, '讀取雲端角色存檔逾時');
+      const snap = await fbGetWithRecovery(
+        fbDb.collection('players').doc(uid).collection('slots').doc(`slot_${slotIdx}`),
+        10000,
+        '讀取雲端角色存檔逾時',
+        `players/${uid}/slots/slot_${slotIdx}`
+      );
       if (!snap || !snap.exists) return null;
       const d = snap.data();
       if (!d || (Number(d.resetEpoch) || 1) < SAVE_EPOCH) return null;
@@ -11084,7 +11357,7 @@
       const slotObj = await fbPullSlotCloud(uid, activeSlotIdx);
       if (slotObj) return slotObj;
     }
-    const snap = await fbGetWithRecovery(fbDb.collection('players').doc(uid), 10000, '讀取雲端帳號存檔逾時');
+    const snap = await fbGetWithRecovery(fbDb.collection('players').doc(uid), 10000, '讀取雲端帳號存檔逾時', `players/${uid}`);
     if (!snap || !snap.exists) return null;
     const data = snap.data();
     if (!data) return null;
@@ -11132,7 +11405,7 @@
       fbPullForceWiped = false;
       if (!serverConfigLoaded && fbDb) {
         try {
-          const cSnap = await fbWithTimeout(fbDb.collection('config').doc('game').get(), 4500, '讀取伺服器設定逾時');
+          const cSnap = await fbGetWithRecovery(fbDb.collection('config').doc('game'), 4500, '讀取伺服器設定逾時', 'config/game', true);
           if (fbSignInSeq !== mySeq) return;
           applyRemoteServerConfig((cSnap && cSnap.exists) ? (cSnap.data() || {}) : { maintenance: false });
         } catch (_) {}
@@ -11142,7 +11415,7 @@
           return;
         }
       }
-      const rootSnap = await fbWithTimeout(fbDb.collection('players').doc(user.uid).get(), 8000, '讀取雲端角色名單逾時');
+      const rootSnap = await fbGetWithRecovery(fbDb.collection('players').doc(user.uid), 10000, '讀取雲端角色名單逾時', `players/${user.uid}`);
       if (fbSignInSeq !== mySeq) return;
       const rootData = (rootSnap && rootSnap.exists) ? rootSnap.data() : null;
       let needsPush = false, migratedLegacy = false;
@@ -11176,7 +11449,7 @@
         if (cloudValid) {
           setAuthGateStatus(`☁️ 已登入 ${acctLabel}，正在讀取雲端角色存檔…`, 'info');
           try {
-            const sSnap = await fbWithTimeout(fbDb.collection('players').doc(user.uid).collection('slots').get(), 8000, '讀取雲端角色存檔逾時');
+            const sSnap = await fbListCollectionWithRecovery(fbDb.collection('players').doc(user.uid).collection('slots'), 10000, '讀取雲端角色存檔逾時', `players/${user.uid}/slots`);
             if (fbSignInSeq !== mySeq) return;
             sSnap.forEach(d => {
               const sd = d.data();
@@ -11380,7 +11653,7 @@
       if (needsPush || !rootData || saveEpochWipedNotice || fbLastPullHadDupTreasures || dirtyLocalSlots.size > 0) {
         setAuthGateStatus(`☁️ 已登入 ${acctLabel}，正在同步最新存檔…`, 'info');
         try {
-          const okMain = await fbWithTimeout(fbPushCloudSave(activeSlotIdx, saveData, { wait: true, forceLb: true }), 12000, '雲端同步逾時');
+          const okMain = await fbWithTimeout(fbPushCloudSave(activeSlotIdx, saveData, { wait: true, forceLb: true }), 18000, '雲端同步逾時');
           if (!okMain) { fbDirty = true; if (fbSyncState !== 'error') fbSyncState = 'pending'; updateAccountSyncUI(); }
         } catch (_) {
           fbDirty = true;
@@ -11393,7 +11666,7 @@
             for (const ri of extraPushSlots) {
               if (fbSignInSeq !== mySeq) return;
               if (mergedSlotsData[ri] && !fbSlotsRuleDenied) {
-                try { await fbWithTimeout(fbPushCloudSave(ri, mergedSlotsData[ri], { wait: true }), 12000, '多角色存檔同步逾時'); } catch (_) { fbDirty = true; fbQueuedSlots.add(ri); }
+                try { await fbWithTimeout(fbPushCloudSave(ri, mergedSlotsData[ri], { wait: true }), 18000, '多角色存檔同步逾時'); } catch (_) { fbDirty = true; fbQueuedSlots.add(ri); }
               }
             }
           })();
@@ -38539,7 +38812,7 @@
       setSaveStatus('⏳ 正在上傳至 Google 雲端存檔（請稍候確認寫入）…');
       const ok = await fbPushCloudSave(null, null, { wait: true, forceLb: true });
       if (ok) {
-        renderSaveModal(`✅ 已確認寫入 Google 雲端！（${nowStr} · Lv.${saveData.char.level} · 帳號：${fbUser.email || fbUser.displayName || 'Google'}）`);
+        renderSaveModal(`✅ 已確認寫入 Google 雲端！${fbPreferRestTransport ? '（HTTPS 直連）' : ''}（${nowStr} · Lv.${saveData.char.level} · 帳號：${fbUser.email || fbUser.displayName || 'Google'}）`);
       } else {
         renderSaveModal(`❌ 雲端上傳失敗：${fbSyncError || '網路逾時或離線'}（本機已安全保存，恢復連線後可再點「💾 立即存檔」）`, true);
       }
@@ -38724,7 +38997,7 @@
     if (now - lastCrossDeviceCheckAt < 6000) return;
     lastCrossDeviceCheckAt = now;
     try {
-      const snap = await fbGetWithRecovery(fbDb.collection('players').doc(fbUser.uid), 8000, '檢查雲端新進度逾時');
+      const snap = await fbGetWithRecovery(fbDb.collection('players').doc(fbUser.uid), 9000, '檢查雲端新進度逾時', `players/${fbUser.uid}`);
       if (!snap || !snap.exists) {
         if (fbDirty) fbPushCloudSave();
         return;
