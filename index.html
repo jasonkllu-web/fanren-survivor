@@ -5947,7 +5947,7 @@
   };
   const ENDLESS_REQ_REALM_TIER = 0;   // 已解除境界限制，凡人期 Lv.1 即可進入鎮魔塔
   const ENDLESS_MAX_FLOOR = 50;       // 50 層闖關清怪塔，每週一 00:00 重置（當週已通關樓層不可重複挑戰）
-  const ENDLESS_DIFF_MULT = 1.08;     // 鎮魔塔普通高段上限倍率
+  const ENDLESS_DIFF_MULT = 1.00;     // v1.0.70 方案 A：鎮魔塔普通高段對齊普通 S20 (1.00×)，確保 F15→F16 嚴格遞增無倒掛
   const ENDLESS_FLOOR_TIME_LIMIT = 90;// 每層獨立限時 90 秒（超時失敗，保留已通關獎勵並可續戰本層）
   const ENDLESS_SWEEP_BUFFER = 10;    // 每週一鍵掃蕩上限＝歷史最高層 − 10 層（歷史達 11 層解鎖）
   const ENDLESS_ARENA_R = 480;        // 封閉圓形鎮魔古陣塔室半徑（中心 0, 0）
@@ -6095,9 +6095,9 @@
     { floor:4, zone:'中殿・古傀廊',   bossName:'上古金剛魔傀',   diff:'mojie',  stageId:3,  affixCnt:1, shards:12, tixFix:0, tixP:0.12, essFix:0, essP:0.07, pillP:0.010, hpEase:0.272, dmgEase:0.645, bench:'魔劫 S3 · 平滑調校'  },
     { floor:5, zone:'中殿・血煞壇',   bossName:'血玉蜘蛛古魔',   diff:'mojie',  stageId:9,  affixCnt:1, shards:15, tixFix:0, tixP:0.14, essFix:0, essP:0.09, pillP:0.014, hpEase:0.443, dmgEase:0.815, bench:'魔劫 S9 · 平滑調校'  },
     { floor:6, zone:'中殿・極陰陣',   bossName:'天都屍王魔尊',   diff:'mojie',  stageId:16, affixCnt:1, shards:17, tixFix:1, tixP:0.10, essFix:0, essP:0.12, pillP:0.020, hpEase:0.500, dmgEase:0.940, bench:'魔劫 S16 · 平滑調校' },
-    { floor:7, zone:'內殿・玄冰梯',   bossName:'乾藍冰焰古魔',   diff:'shura',  stageId:2,  affixCnt:2, shards:18, tixFix:0, tixP:0.16, essFix:0, essP:0.14, pillP:0.025, hpEase:0.549, dmgEase:0.947, bench:'修羅 S2 · 平滑調校'  },
-    { floor:8, zone:'內殿・蠻胡臺',   bossName:'蠻胡托天魔影',   diff:'shura',  stageId:8,  affixCnt:2, shards:21, tixFix:0, tixP:0.22, essFix:0, essP:0.18, pillP:0.035, hpEase:0.853, dmgEase:0.878, bench:'修羅 S8 · 平滑調校'  },
-    { floor:9, zone:'頂層・虛天寶鼎', bossName:'虛天古魔・鼎靈', diff:'shura',  stageId:15, affixCnt:2, shards:30, tixFix:1, tixP:0.18, essFix:1, essP:0.00, pillP:0.060, hpEase:0.726, dmgEase:0.582, bench:'修羅 S15 · 平滑調校' },
+    { floor:7, zone:'內殿・玄冰梯',   bossName:'乾藍冰焰古魔',   diff:'shura',  stageId:2,  affixCnt:2, shards:18, tixFix:0, tixP:0.16, essFix:0, essP:0.14, pillP:0.025, hpEase:0.494, dmgEase:0.865, bench:'修羅 S2 · 平滑調校'  },
+    { floor:8, zone:'內殿・蠻胡臺',   bossName:'蠻胡托天魔影',   diff:'shura',  stageId:8,  affixCnt:2, shards:21, tixFix:0, tixP:0.22, essFix:0, essP:0.18, pillP:0.035, hpEase:0.768, dmgEase:0.802, bench:'修羅 S8 · 平滑調校'  },
+    { floor:9, zone:'頂層・虛天寶鼎', bossName:'虛天古魔・鼎靈', diff:'shura',  stageId:15, affixCnt:2, shards:30, tixFix:1, tixP:0.18, essFix:1, essP:0.00, pillP:0.060, hpEase:0.653, dmgEase:0.531, bench:'修羅 S15 · 平滑調校' },
   ];
   // v1.0.48 獨立乘區＋破上限虛天秘寶（後期滿裝依然極具存在感，僅於虛天殿局內生效！）
   const XUTIAN_RELICS = [
@@ -6260,7 +6260,7 @@
       const sId = Math.min(20, Math.round(1 + ((w - 1) / 14) * 19)); // F1 = S1(凡塵) -> F15 = S20(結丹) 平滑起步
       const label = w <= 3 ? '🌱 凡塵試劍層' : w <= 7 ? '🌱 煉氣初試層' : w <= 11 ? '🌿 築基破陣層' : '🍃 結丹淬煉層';
       const short = w <= 3 ? '🌱凡塵' : w <= 7 ? '🌱煉氣' : w <= 11 ? '🌿築基' : '🍃結丹';
-      const normalMult = w <= 3 ? 0.90 : w <= 7 ? 0.98 : w <= 11 ? 1.04 : ENDLESS_DIFF_MULT;
+      const normalMult = w <= 3 ? 0.86 : w <= 7 ? 0.92 : w <= 11 ? 0.96 : ENDLESS_DIFF_MULT;
       return {
         tier:'normal', label, short, diff:'normal', stageId: sId, normalMult,
         affixCnt: 0, enragePct: 0.25, overW: 0, armorPenStage: 0, spdBonus: 0, healShieldPen: 0,
@@ -8581,7 +8581,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.69';
+  const CLIENT_BUILD = '1.0.70';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -10537,6 +10537,12 @@
   let fbPushTimer = null, fbWriteInFlight = false, fbWritePromise = null, fbWriteQueued = false, fbDirty = false;
   const fbQueuedSlots = new Set();
   let fbLastLbPushAt = 0, fbLbPushInFlight = false, fbRemoteNewerNotice = null, fbPreferRestTransport = false;
+  let fbQuotaBackoffUntil = 0, fbLastCloudAttemptAt = 0, fbLegacyLbCleaned = false;
+  const fbLastLbHashBySlot = {};
+  const CLOUD_COMBAT_SYNC_MS = 45000;
+  const CLOUD_TOWN_SYNC_MS = 20000;
+  const CLOUD_LB_MIN_INTERVAL_MS = 180000;
+  const CLOUD_QUOTA_BACKOFF_MS = 300000;
 
   function isFirebaseConfigured() {
     return !!(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.authDomain && FIREBASE_CONFIG.projectId);
@@ -10769,7 +10775,7 @@
       return { doubleValue: v };
     }
     if (typeof v === 'string') return { stringValue: v };
-    if (Array.isArray(v)) return { arrayValue: v.length ? { values: v.map(fbToRestValue) } : {} };
+    if (Array.isArray(v)) return { arrayValue: { values: v.map(fbToRestValue) } };
     if (typeof v === 'object') {
       const fields = {};
       for (const [k, val] of Object.entries(v)) {
@@ -11035,7 +11041,8 @@
   async function fbPushLeaderboardBackground(force = false) {
     if (!fbUser || !fbDb || saveLockedByRemoteEpoch || fbLbPushInFlight) return;
     const now = Date.now();
-    if (!force && now - fbLastLbPushAt < 25000) return;
+    if (now < fbQuotaBackoffUntil) return;
+    if (!force && now - fbLastLbPushAt < CLOUD_LB_MIN_INTERVAL_MS) return;
     fbLbPushInFlight = true;
     fbLastLbPushAt = now;
     try {
@@ -11067,26 +11074,39 @@
         resetEpoch: SAVE_EPOCH,
         updatedAt: srvTs,
       });
+      const lbSig = (d) => `${d.seasonId}|${d.charName}|${d.level}|${d.paragon}|${d.realmTier}|${d.sectId}|${d.unlockedStage}|${d.mojieCleared}|${d.shuraCleared}|${d.bestEndlessWave}|${d.combatPower}|${d.codexTotal}`;
       let wroteAnySlotLb = false;
       if (!fbLbMultiRuleDenied) {
-        const occSlots = [];
-        for (let si = 0; si < MAX_CHAR_SLOTS; si++) if (charRoster.slots[si]) occSlots.push(si);
+        // Quota-saving: routine updates only sync the active slot; force syncs all changed slots!
+        const targetSlots = [];
+        if (force) {
+          for (let si = 0; si < MAX_CHAR_SLOTS; si++) if (charRoster.slots[si]) targetSlots.push(si);
+        } else if (activeSlotIdx >= 0 && charRoster.slots[activeSlotIdx]) {
+          targetSlots.push(activeSlotIdx);
+        }
         let eternalLbDenied = false;
-        await Promise.all(occSlots.map(async (si) => {
+        await Promise.all(targetSlots.map(async (si) => {
           if (pendingCloudDeletes[si]) { try { await fbWithTimeout(pendingCloudDeletes[si], 4000, '等待雲端刪除逾時'); } catch (_) {} }
           const lbDoc = buildLbDoc(charRoster.slots[si], si);
+          const sig = lbSig(lbDoc);
+          if (fbLastLbHashBySlot[si] === sig) return;
           try {
             const lbId = getLbDocId(fbUser.uid, si);
             await fbSetWithRecovery(fbDb.collection('leaderboard').doc(lbId), lbDoc, 7000, '仙榜同步逾時', `leaderboard/${lbId}`, ['updatedAt']);
+            fbLastLbHashBySlot[si] = sig;
             wroteAnySlotLb = true;
           } catch (lbErr) {
-            if (lbErr && lbErr.code === 'permission-denied' && !lockedByMaintenance) {
+            if (lbErr && (lbErr.code === 'resource-exhausted' || /Quota exceeded/i.test((lbErr && lbErr.message) || ''))) {
+              fbQuotaBackoffUntil = Date.now() + CLOUD_QUOTA_BACKOFF_MS;
+            } else if (lbErr && lbErr.code === 'permission-denied' && !lockedByMaintenance) {
               if (lbDoc.seasonId === ETERNAL_SEASON_ID) eternalLbDenied = true;
             }
           }
         }));
         if (!wroteAnySlotLb && eternalLbDenied) fbLbMultiRuleDenied = true;
-        if (!fbLbMultiRuleDenied && (wroteAnySlotLb || occSlots.length === 0)) {
+        // Clean legacy single-doc leaderboard entry AT MOST ONCE per session (avoids burning 1 delete write every push!)
+        if (!fbLbMultiRuleDenied && !fbLegacyLbCleaned && (wroteAnySlotLb || getOccupiedSlotCount() === 0)) {
+          fbLegacyLbCleaned = true;
           try { await fbWithTimeout(fbDb.collection('leaderboard').doc(fbUser.uid).delete(), 5000, '清除舊仙榜逾時'); } catch (_) {}
         }
       }
@@ -11138,6 +11158,10 @@
       updateAccountSyncUI();
       return false;
     }
+    if (!(opts && opts.manual) && Date.now() < fbQuotaBackoffUntil) {
+      fbDirty = true;
+      return false;
+    }
     const reqIdx = (typeof slotOverride === 'number') ? slotOverride : activeSlotIdx;
     if (fbWriteInFlight) {
       fbWriteQueued = true;
@@ -11149,6 +11173,7 @@
       return false;
     }
     fbWriteInFlight = true; fbWriteQueued = false; fbDirty = false;
+    fbLastCloudAttemptAt = Date.now();
     fbSyncState = 'syncing'; fbSyncError = ''; updateAccountSyncUI();
     const runTask = (async () => {
     try {
@@ -11249,12 +11274,13 @@
         return false;
       }
       fbLastCloudAt = Date.now();
+      fbQuotaBackoffUntil = 0;
       fbSyncState = 'synced'; fbSyncError = ''; fbRemoteNewerNotice = null;
       updateAccountSyncUI();
       const saveOv = document.getElementById('saveOverlay');
       if (saveOv && !saveOv.classList.contains('hidden')) {
         const topEl = document.getElementById('saveTopStatus');
-        if (topEl && !topEl.classList.contains('hidden') && (topEl.textContent.includes('失敗') || topEl.textContent.includes('逾時'))) {
+        if (topEl && !topEl.classList.contains('hidden') && (topEl.textContent.includes('失敗') || topEl.textContent.includes('逾時') || topEl.textContent.includes('配額'))) {
           setSaveStatus(`✅ 雲端存檔已自動同步完成！${fbPreferRestTransport ? '（HTTPS 直連）' : ''}`);
         }
       }
@@ -11266,21 +11292,25 @@
       fbSyncState = (navigator.onLine === false) ? 'offline' : 'error';
       const code = (e && e.code) || '';
       const rawMsg = (e && e.message) || '';
-      fbSyncError = code === 'permission-denied'
-        ? 'Firestore 權限被拒（請確認安全規則已發布或重新登入）'
-        : code === 'unauthenticated'
-          ? 'Google 登入憑證已過期，請重新整理或重新登入'
-          : code === 'invalid-argument'
-            ? `存檔格式或體積超過雲端限制（${rawMsg || '請清理部分背包裝備後重試'}）`
-            : /Failed to fetch|NetworkError|Load failed/i.test(rawMsg)
-              ? '無法連線 Google Firestore（請檢查是否開啟 VPN／廣告攔截／私人 DNS，或切換 4G／Wi-Fi 後重試）'
-              : (rawMsg || '雲端寫入失敗');
+      const isQuota = code === 'resource-exhausted' || /Quota exceeded/i.test(rawMsg);
+      if (isQuota) fbQuotaBackoffUntil = Date.now() + CLOUD_QUOTA_BACKOFF_MS;
+      fbSyncError = isQuota
+        ? 'Firebase 今日免費雲端寫入配額已滿（台灣時間每日 16:00 重置，或升級 Blaze 即刻恢復；本機進度已完整保留）'
+        : code === 'permission-denied'
+          ? 'Firestore 權限被拒（請確認安全規則已發布或重新登入）'
+          : code === 'unauthenticated'
+            ? 'Google 登入憑證已過期，請重新整理或重新登入'
+            : code === 'invalid-argument'
+              ? `存檔格式或體積超過雲端限制（${rawMsg || '請清理部分背包裝備後重試'}）`
+              : /Failed to fetch|NetworkError|Load failed/i.test(rawMsg)
+                ? '無法連線 Google Firestore（請檢查是否開啟 VPN／廣告攔截／私人 DNS，或切換 4G／Wi-Fi 後重試）'
+                : (rawMsg || '雲端寫入失敗');
       updateAccountSyncUI();
       return false;
     } finally {
       fbWriteInFlight = false;
       fbWritePromise = null;
-      if (fbWriteQueued) {
+      if (fbWriteQueued && Date.now() >= fbQuotaBackoffUntil) {
         fbWriteQueued = false;
         const nextSlot = fbQueuedSlots.size ? Array.from(fbQueuedSlots).shift() : null;
         if (nextSlot !== null) fbQueuedSlots.delete(nextSlot);
@@ -12249,7 +12279,7 @@
     if (saveLockedByRemoteEpoch) return;
     if (state) syncPlayerToSave();
     else if (saveData && saveData.lastSavedAt && fbDirty) writeLocalCacheOnly();
-    if (fbUser && fbDb && fbDirty) { clearTimeout(fbPushTimer); fbPushCloudSave(); }
+    if (fbUser && fbDb && fbDirty) { clearTimeout(fbPushTimer); fbPushTimer = null; fbPushCloudSave(); }
   });
 
   async function fbSignOut() {
@@ -12265,7 +12295,7 @@
     }
     try { if (fbAuth) await fbAuth.signOut(); } catch (_) {}
     fbSignInSeq++; fbSignInInFlightUid = null;
-    fbUser = null; fbSyncState = 'local'; fbLastCloudAt = 0; fbDirty = false; fbSlotsRuleDenied = false; fbLbMultiRuleDenied = false; fbLastSlotDenied = null; fbRemoteNewerNotice = null; fbQueuedSlots.clear();
+    fbUser = null; fbSyncState = 'local'; fbLastCloudAt = 0; fbDirty = false; fbSlotsRuleDenied = false; fbLbMultiRuleDenied = false; fbLastSlotDenied = null; fbRemoteNewerNotice = null; fbQuotaBackoffUntil = 0; fbLegacyLbCleaned = false; fbQueuedSlots.clear(); Object.keys(fbLastLbHashBySlot).forEach(k => delete fbLastLbHashBySlot[k]);
     Object.keys(pendingCloudDeletes).forEach(k => delete pendingCloudDeletes[k]);
     closeAllModals();
     scene = 'title'; state = null; activeModal = saveLockedByRemoteEpoch ? 'forceReload' : null;
@@ -12339,12 +12369,23 @@
     const res = writeLocalCacheOnly();
     if (fbUser && fbDb) {
       fbDirty = true;
-      clearTimeout(fbPushTimer);
       if (immediateCloud) {
+        clearTimeout(fbPushTimer);
+        fbPushTimer = null;
         fbPushCloudSave();
       } else {
-        if (fbSyncState !== 'syncing') { fbSyncState = 'pending'; updateAccountSyncUI(); }
-        fbPushTimer = setTimeout(() => { fbPushCloudSave(); }, 1200);
+        if (fbSyncState !== 'syncing' && fbSyncState !== 'error') { fbSyncState = 'pending'; updateAccountSyncUI(); }
+        if (Date.now() < fbQuotaBackoffUntil) return res;
+        // Quota-saving cloud batching: localStorage updates immediately (0ms), while routine cloud pushes batch every 45s in combat / 20s in town!
+        const minGap = (scene === 'combat') ? CLOUD_COMBAT_SYNC_MS : CLOUD_TOWN_SYNC_MS;
+        const elapsed = Date.now() - Math.max(fbLastCloudAt || 0, fbLastCloudAttemptAt || 0);
+        const delay = elapsed >= minGap ? 4000 : Math.max(4000, minGap - elapsed);
+        if (!fbPushTimer) {
+          fbPushTimer = setTimeout(() => {
+            fbPushTimer = null;
+            if (fbDirty) fbPushCloudSave();
+          }, delay);
+        }
       }
     }
     return res;
@@ -23988,24 +24029,24 @@
   function getBossSkillKit(e) {
     return (e && e.name && BOSS_SKILL_KITS[e.name]) ? BOSS_SKILL_KITS[e.name] : DEFAULT_BOSS_SKILL_KIT;
   }
-  const BOSS_ENRAGE_TIME = 180;     // 首領登場後 3 分鐘（180 秒）進入第一階段暴走
+  const BOSS_ENRAGE_TIME = 240;     // v1.0.70 方案 A：首領登場後 4 分鐘（240 秒）進入第一階段暴走
   const BOSS_ENRAGE_WARN_SEC = 30;  // 每個暴走階段前 30 秒顯示警告與倒數
-  // 首領三階段分階暴走（依《凡人修仙傳》修仙意象命名：3分 30% / 4分 70% / 5分 100%）
+  // 首領三階段分階暴走（依《凡人修仙傳》修仙意象命名：4分 30% / 5分 70% / 6分 100%）
   const BOSS_ENRAGE_STAGES = [
     {
-      stage: 1, time: 180, pct: 30, name: '煞氣翻湧', short: '煞湧', icon: '🔥',
+      stage: 1, time: 240, pct: 30, name: '煞氣翻湧', short: '煞湧', icon: '🔥',
       color: '#fb923c', border: '#f97316', bg: 'rgba(124,45,18,0.92)',
       dmgMult: 1.30, atkMult: 1.30, spdMult: 1.85, walkFloor: 1.02, dashAvgFloor: 0, dashBoost: 1.18,
       cc: { stun: 0.48, freeze: 0.68, slow: 0.80 }, blinkDist: 0, blinkCd: 0, extraPatterns: false,
     },
     {
-      stage: 2, time: 240, pct: 70, name: '魔血焚元', short: '焚元', icon: '🩸',
+      stage: 2, time: 300, pct: 70, name: '魔血焚元', short: '焚元', icon: '🩸',
       color: '#f43f5e', border: '#ef4444', bg: 'rgba(136,19,55,0.94)',
       dmgMult: 1.70, atkMult: 1.70, spdMult: 3.10, walkFloor: 1.25, dashAvgFloor: 0.96, dashBoost: 1.42,
       cc: { stun: 0.75, freeze: 0.85, slow: 0.92 }, blinkDist: 400, blinkCd: 6.0, extraPatterns: true,
     },
     {
-      stage: 3, time: 300, pct: 100, name: '天魔噬魂', short: '噬魂', icon: '☠️',
+      stage: 3, time: 360, pct: 100, name: '天魔噬魂', short: '噬魂', icon: '☠️',
       color: '#e879f9', border: '#d946ef', bg: 'rgba(88,28,135,0.95)',
       dmgMult: 2.00, atkMult: 2.00, spdMult: 4.50, walkFloor: 1.45, dashAvgFloor: 1.12, dashBoost: 1.60,
       cc: { stun: 1.0, freeze: 1.0, slow: 1.0 }, blinkDist: 360, blinkCd: 4.0, extraPatterns: true,
@@ -24174,9 +24215,14 @@
               ? miniDmg
               : Math.round(14500 * Math.pow(7.2, uD) * dmgWaveMult);
       }
-      // 魔劫與修羅全域同步倍率（與鎮魔塔對齊不重複疊加）
-      hp = Math.round(hp * 1.20);
-      dmg = Math.round(dmg * 1.15);
+      // v1.0.70 方案 A：魔劫額外倍率下調 (1.20/1.15 -> 1.08/1.05) 助大眾穩升化神；修羅保留額外倍率 (僅吃全域降幅) 維持修羅 20 競速張力
+      if (diff === 'mojie') {
+        hp = Math.round(hp * 1.08);
+        dmg = Math.round(dmg * 1.05);
+      } else {
+        hp = Math.round(hp * 1.20);
+        dmg = Math.round(dmg * 1.15);
+      }
     } else {
       // v1.0.18 普通 S1–S20 分境界「前鬆後陡」曲線（凡人 S1-2 / 煉氣 S3-6 / 築基 S7-12 / 結丹 S13-20）
       const trMobHp = trDef ? (trDef.mobHpMult || 1.0) : 1.0;
@@ -24239,9 +24285,13 @@
         if (ewRule.enemyDmgMult) dmg = Math.round(dmg * ewRule.enemyDmgMult);
       }
     }
-    // Global Stage Difficulty Rebalance (+16% HP, +14% DMG across ALL stages, trials, 魔劫, 修羅 & 無盡塔!)
-    hp = Math.max(1, Math.round(hp * 1.16));
-    dmg = Math.max(1, Math.round(dmg * 1.14));
+    // v1.0.70 方案 A：全服整體難度降一檔（血量 1.16->0.90 實降 -22.4% / 傷害 1.14->0.85 實降 -25.4%，涵蓋普通、副本、魔劫、修羅、鎮魔塔與虛天殿）
+    hp = Math.max(1, Math.round(hp * 0.90));
+    dmg = Math.max(1, Math.round(dmg * 0.85));
+    // 新手期額外護航：普通 S1–S12（凡人～築基）與 6 座破境副本怪物傷害再減 10%
+    if (!isEnd && !isXt && !isEndgameDiff && (isTr || stg.id <= 12)) {
+      dmg = Math.max(1, Math.round(dmg * 0.90));
+    }
     // 🏯 虛天殿九層：以對應基準關卡套用日常調和係數 (hpEase/dmgEase) × XUTIAN_DIFF_MULT × 契約倍率，維持日常 9 連王可刷節奏！
     if (isXt) {
       const conHp = (xtCon && xtCon.hpMult) ? xtCon.hpMult : 1.0;
@@ -38809,8 +38859,9 @@
     const nowStr = new Date(saveData.lastSavedAt).toLocaleTimeString('zh-TW', { hour12: false });
     if (fbUser && fbDb) {
       clearTimeout(fbPushTimer);
+      fbPushTimer = null;
       setSaveStatus('⏳ 正在上傳至 Google 雲端存檔（請稍候確認寫入）…');
-      const ok = await fbPushCloudSave(null, null, { wait: true, forceLb: true });
+      const ok = await fbPushCloudSave(null, null, { wait: true, forceLb: true, manual: true });
       if (ok) {
         renderSaveModal(`✅ 已確認寫入 Google 雲端！${fbPreferRestTransport ? '（HTTPS 直連）' : ''}（${nowStr} · Lv.${saveData.char.level} · 帳號：${fbUser.email || fbUser.displayName || 'Google'}）`);
       } else {
@@ -38994,7 +39045,8 @@
     if (!fbUser || !fbDb || saveLockedByRemoteEpoch || fbWriteInFlight) return;
     if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
     const now = Date.now();
-    if (now - lastCrossDeviceCheckAt < 6000) return;
+    if (now < fbQuotaBackoffUntil) return;
+    if (now - lastCrossDeviceCheckAt < 30000) return;
     lastCrossDeviceCheckAt = now;
     try {
       const snap = await fbGetWithRecovery(fbDb.collection('players').doc(fbUser.uid), 9000, '檢查雲端新進度逾時', `players/${fbUser.uid}`);
@@ -39037,7 +39089,7 @@
     if (document.visibilityState === 'hidden') {
       if (!saveLockedByRemoteEpoch) {
         if (state) syncPlayerToSave();
-        if (fbUser && fbDb && fbDirty) { clearTimeout(fbPushTimer); fbPushCloudSave(); }
+        if (fbUser && fbDb && fbDirty) { clearTimeout(fbPushTimer); fbPushTimer = null; fbPushCloudSave(); }
       }
     } else if (document.visibilityState === 'visible') {
       checkLiveServerVersion();
@@ -39045,10 +39097,14 @@
     }
   });
   setInterval(() => {
+    const now = Date.now();
+    if (now < fbQuotaBackoffUntil) return;
     if (!saveLockedByRemoteEpoch && fbUser && fbDb && fbDirty && !fbWriteInFlight && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
-      fbPushCloudSave();
+      if (fbSyncState === 'error' || fbSyncState === 'offline' || (now - fbLastCloudAttemptAt >= CLOUD_COMBAT_SYNC_MS)) {
+        fbPushCloudSave();
+      }
     }
-  }, 15000);
+  }, 45000);
   window.addEventListener('beforeunload', () => {
     if (typeof disposeBgWorker === 'function') disposeBgWorker();
     if (saveLockedByRemoteEpoch) return;
@@ -39488,7 +39544,7 @@
         if (!saveLockedByRemoteEpoch && state) syncPlayerToSave(true);
       }
       stopBgCombatLoop();
-    } else if (!saveLockedByRemoteEpoch && state && (now - bgLastSaveTs) >= 15000) {
+    } else if (!saveLockedByRemoteEpoch && state && (now - bgLastSaveTs) >= 30000) {
       bgLastSaveTs = now;
       syncPlayerToSave(false);
     }
