@@ -4396,7 +4396,7 @@
   </div>
 </div>
 
-<script src="sprites.js?v=1.0.74"></script>
+<script src="sprites.js?v=1.0.75"></script>
 <script>
 (() => {
   'use strict';
@@ -8872,7 +8872,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.74';
+  const CLIENT_BUILD = '1.0.75';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -20076,9 +20076,9 @@
   const PERF_STORAGE_KEY = 'frxx_low_power_v1';
   const VFX_STORAGE_KEY = 'frxx_vfx_quality_v1';
   const VFX_PROFILES = {
-    high:     { id: 'high',     label: '華麗', icon: '🌟', color: '#fde047', border: '#eab308', alphaBoost: 0.98, zoneAlpha: 0.94, projAlphaMin: 0.96, glow: 0.95, hitFx: 0.92, maxFx: 58, maxHitFx: 20, maxP: 110, pScale: 1.20, manifestScale: 1.04, manifestDur: 1.15, desc: '全開手繪流光＋華麗地紋陣法與密集受擊星芒！' },
-    standard: { id: 'standard', label: '標準', icon: '✨', color: '#5eead4', border: '#14b8a6', alphaBoost: 0.90, zoneAlpha: 0.86, projAlphaMin: 0.92, glow: 0.72, hitFx: 0.76, maxFx: 46, maxHitFx: 14, maxP: 78,  pScale: 0.92, manifestScale: 0.94, manifestDur: 1.08, desc: 'B+C+D 手繪低遮擋特效：貼地陣紋＋空靈流光＋精緻御器實物，人物怪物零遮擋！' },
-    minimal:  { id: 'minimal',  label: '精簡', icon: '🔹', color: '#93c5fd', border: '#3b82f6', alphaBoost: 0.72, zoneAlpha: 0.64, projAlphaMin: 0.82, glow: 0.35, hitFx: 0.42, maxFx: 30, maxHitFx: 8,  maxP: 40,  pScale: 0.60, manifestScale: 0.80, manifestDur: 0.92, desc: '極致清爽視野、收斂地紋與火星，高層秘境閃避紅圈首選！' },
+    high:     { id: 'high',     label: '華麗', icon: '🌟', color: '#fde047', border: '#eab308', alphaBoost: 0.96, zoneAlpha: 0.88, projAlphaMin: 0.95, glow: 0.92, hitFx: 0.78, maxFx: 48, maxHitFx: 12, maxP: 82, maxDmgNums: 26, floorCap: 5, pScale: 1.05, manifestScale: 1.06, manifestDur: 1.25, desc: '常駐真靈護法＋手繪御器載體＋流光與完整陣紋！' },
+    standard: { id: 'standard', label: '標準', icon: '✨', color: '#5eead4', border: '#14b8a6', alphaBoost: 0.90, zoneAlpha: 0.80, projAlphaMin: 0.92, glow: 0.68, hitFx: 0.58, maxFx: 36, maxHitFx: 8,  maxP: 54, maxDmgNums: 20, floorCap: 3, pScale: 0.82, manifestScale: 1.00, manifestDur: 1.18, desc: '常駐金剛／鳳凰護法與懸浮法寶，清除高頻閃爍雜訊並自動合併跳字！' },
+    minimal:  { id: 'minimal',  label: '精簡', icon: '🔹', color: '#93c5fd', border: '#3b82f6', alphaBoost: 0.74, zoneAlpha: 0.58, projAlphaMin: 0.84, glow: 0.30, hitFx: 0.32, maxFx: 24, maxHitFx: 4,  maxP: 28, maxDmgNums: 14, floorCap: 2, pScale: 0.52, manifestScale: 0.88, manifestDur: 1.00, desc: '極致清爽視野：保留常駐護法與法寶實物，大幅收斂地紋與跳字！' },
   };
   let vfxQuality = (() => {
     try {
@@ -20629,7 +20629,7 @@
       nemesis2Enabled: !trialObj && !isEndless && !isXutian && diff === 'shura' && Math.random() < 0.30,
       nemesisWave2: nemWave2,
       nemesis2Spawned: false,
-      enemies: [], projectiles: [], enemyProjs: [], zones: [], effects: [], particles: [], pickups: [], floatTexts: [], summons: [],
+      enemies: [], projectiles: [], enemyProjs: [], zones: [], effects: [], particles: [], pickups: [], floatTexts: [], summons: [], guardians: [], procTotems: [], vfxThrottle: Object.create(null),
       orbitAngle: 0, spawnTimer: 0, hordeCd: 18 + Math.random() * 14, pendingRealms: [], pendingLevelUps: 0, lastPts: 0, shake: 0,
       eventBuffs: { altarAtkPct:0, altarLootPct:0, altarStonePct:0, altarRiskTimer:0, springCdrTimer:0, bountyCritTimer:0, merchantShield:0, mistTimer:0, tideTimer:0 },
       trialMech: trialObj ? initTrialMechanic(trialObj) : null,
@@ -21779,12 +21779,43 @@
     _procFlashMap[badgeKey] = now;
     if (opts && opts.sigil && state.effects) {
       const lastS = _procSigilCd[key] || 0;
-      if (now - lastS >= 450) {
+      const minGapMs = tier === 'ancient' ? 2200 : tier === 'set5' ? 1800 : 1600;
+      if (now - lastS >= minGapMs) {
         _procSigilCd[key] = now;
         const sx = (opts.x != null) ? opts.x : (state.player ? state.player.x : 0);
         const sy = (opts.y != null) ? opts.y : (state.player ? state.player.y : 0);
-        const sr = opts.r || (tier === 'ancient' ? 58 : tier === 'set5' ? 62 : 76);
-        state.effects.push({ kind: 'proc_sigil', style: tier === 'ancient' ? 'ancient' : tier === 'set5' ? 'set5' : 'realm', x: sx, y: sy, r: sr, life: 0.56, maxLife: 0.56 });
+        const sr = opts.r || (tier === 'ancient' ? 86 : tier === 'set5' ? 82 : 96);
+        const dur = tier === 'ancient' ? 1.45 : tier === 'set5' ? 1.25 : 1.30;
+        const style = tier === 'ancient' ? 'ancient' : tier === 'set5' ? 'set5' : 'realm';
+        state.effects.push({ kind: 'proc_sigil', protected: true, key, style, x: sx, y: sy, r: sr, life: dur, maxLife: dur });
+        // v1.0.75 Plan A: Also float a calm, unmistakable miniature Relic / Set / Realm crest beside Han Li (max 2 active!)
+        if (!state.procTotems) state.procTotems = [];
+        const ANC_TOTEM_SP = {
+          anc_zhangtian: 'vfx_art_gourd', anc_zhanling: 'vfx_art_bamboo_sword',
+          anc_peacock: 'vfx_guard_fire_phoenix', anc_kunpeng: 'vfx_guard_ice_phoenix',
+          anc_qiankun: 'mount_golden_lotus', anc_qinglian: 'mount_golden_lotus',
+          anc_tongtian: 'vfx_art_pagoda', anc_fansheng: 'vfx_art_bell',
+          anc_qiankun_belt: 'vfx_art_cauldron', anc_hundun_belt: 'vfx_guard_jade_dragon',
+        };
+        const SET_TOTEM_SP = {
+          set_sword: 'vfx_art_bamboo_sword', set_sword_b: 'mount_golden_lotus', set_sword_c: 'vfx_art_bamboo_sword',
+          set_blade: 'vfx_art_blood_saber', set_blade_c: 'vfx_art_blood_saber',
+          set_artifact: 'vfx_art_pagoda', set_artifact_c: 'vfx_art_jade_seal',
+          set_talisman_c: 'vfx_art_talisman_fire',
+          set_spirit_b: 'vfx_guard_vajra_ape', set_spirit_c: 'vfx_guard_jade_dragon',
+          set_ghost_b: 'vfx_art_cauldron', set_ghost_c: 'mount_bone_dragon',
+          set_rogue: 'vfx_art_jade_seal', set_rogue_c: 'mount_golden_lotus',
+        };
+        const tSp = style === 'ancient' ? (ANC_TOTEM_SP[key] || 'vfx_art_jade_seal')
+          : style === 'set5' ? (SET_TOTEM_SP[key] || 'vfx_art_jade_seal')
+          : (key === 'root_chaos' ? 'mount_golden_lotus' : 'vfx_art_pagoda');
+        const exIdx = state.procTotems.findIndex(t => t.key === key);
+        const tObj = { key, style, sp: tSp, title: title || '', life: 1.15, maxLife: 1.15, side: (state.procTotems.length % 2 === 0 ? -1 : 1) };
+        if (exIdx >= 0) state.procTotems[exIdx] = tObj;
+        else {
+          if (state.procTotems.length >= 2) state.procTotems.shift();
+          state.procTotems.push(tObj);
+        }
       }
     }
     if (opts && opts.noFeed) { _procHudDirty = true; return; }
@@ -22008,13 +22039,34 @@
 
   function addFloatText(x, y, text, color = '#fff', size = 14, isCrit = false, isDmg = false, opts = null) {
     if (!state || bgInTick) return;
-    const maxF = lowPowerMode ? 24 : 56;
+    const vc = getVfxCfg();
+    const maxF = lowPowerMode ? Math.min(18, vc.maxDmgNums || 18) : (vc.maxDmgNums || 22);
     const pri = !isDmg ? ((opts && opts.priority) ? opts.priority : (isCrit ? 1 : 0)) : 0;
-    if (lowPowerMode && isDmg && !isCrit && state.floatTexts.length >= 14) return;
+    // v1.0.75 Smart Same-Target Damage Coalescing: merge rapid hits on the same monster within 0.28s so damage numbers NEVER bury guardians & artifacts!
+    if (isDmg && opts && opts.target) {
+      const rawNum = Number(opts.rawDmg != null ? opts.rawDmg : String(text || '').replace(/[^\d.-]/g, '')) || 0;
+      for (let i = state.floatTexts.length - 1; i >= 0; i--) {
+        const ef = state.floatTexts[i];
+        if (ef.isDmg && ef.target === opts.target && (ef.maxLife - ef.life) < 0.28) {
+          ef.rawDmg = (ef.rawDmg || 0) + rawNum;
+          ef.text = Math.round(ef.rawDmg).toLocaleString();
+          if (isCrit && !ef.isCrit) {
+            ef.isCrit = true;
+            ef.color = '#fef08a';
+            ef.size = Math.max(ef.size, 16.5);
+          }
+          ef.life = Math.min(ef.maxLife, ef.life + 0.16);
+          ef.vy = Math.min(ef.vy, ef.isCrit ? -115 : -88);
+          return;
+        }
+      }
+    }
+    if (lowPowerMode && isDmg && !isCrit && state.floatTexts.length >= 12) return;
     if (state.floatTexts.length >= maxF) {
-      const dmgIdx = state.floatTexts.findIndex(f => f.isDmg);
-      if (dmgIdx >= 0) {
-        state.floatTexts.splice(dmgIdx, 1);
+      const dmgIdx = state.floatTexts.findIndex(f => f.isDmg && !f.isCrit);
+      const anyDmgIdx = dmgIdx >= 0 ? dmgIdx : state.floatTexts.findIndex(f => f.isDmg);
+      if (anyDmgIdx >= 0) {
+        state.floatTexts.splice(anyDmgIdx, 1);
       } else if (pri > 0) {
         const lowIdx = state.floatTexts.findIndex(f => (f.priority || 0) < pri);
         if (lowIdx >= 0) state.floatTexts.splice(lowIdx, 1);
@@ -22026,14 +22078,18 @@
       }
     }
     if (isDmg) {
-      const life = isCrit ? 0.82 : 0.64;
+      const life = isCrit ? 0.72 : 0.52;
+      const rawNum = Number((opts && opts.rawDmg != null) ? opts.rawDmg : String(text || '').replace(/[^\d.-]/g, '')) || 0;
       state.floatTexts.push({
-        x: x + (Math.random() - 0.5) * 10, y: y - 10,
-        vx: (Math.random() - 0.5) * (isCrit ? 86 : 58),
-        vy: isCrit ? -158 : -120,
-        grav: 380,
-        text, color,
-        size: isCrit ? Math.max(17, Math.min(21, size + 2.5)) : Math.max(12.5, Math.min(15, size + 0.5)),
+        x: x + (Math.random() - 0.5) * 12, y: y - 12,
+        vx: (Math.random() - 0.5) * (isCrit ? 68 : 42),
+        vy: isCrit ? -138 : -102,
+        grav: 360,
+        text: rawNum > 0 ? Math.round(rawNum).toLocaleString() : text,
+        rawDmg: rawNum,
+        target: (opts && opts.target) || null,
+        color,
+        size: isCrit ? Math.max(15.5, Math.min(18.5, size + 1.2)) : Math.max(11.0, Math.min(13.0, size - 0.8)),
         isCrit, isDmg: true, priority: 0, life, maxLife: life
       });
     } else {
@@ -22555,14 +22611,14 @@
     if (opts.leech) healPlayer(Math.max(2, Math.round(p.maxHp * opts.leech)), false);
 
     sfx.hit(isCrit);
-    addFloatText(enemy.x, enemy.y - enemy.r * 0.6, `${dmg}`, isCrit ? '#fef08a' : (opts.color || '#ffffff'), isCrit ? 16 : 12.5, isCrit, true);
-    // v1.0.74 Crisp Hit Impact Slash / Elemental Flash + Mineral Sparks (throttled cleanly per target!)
+    addFloatText(enemy.x, enemy.y - enemy.r * 0.6, `${dmg}`, isCrit ? '#fef08a' : (opts.color || '#ffffff'), isCrit ? 15.5 : 12.0, isCrit, true, { target: enemy, rawDmg: dmg });
+    // v1.0.75 Crisp Restrained Hit Impact Star (tighter budget so combat never turns noisy!)
     if (!bgInTick && state && state.effects) {
       const vc = getVfxCfg();
       const hitCol = isCrit ? '#fde047' : (opts.color || (sk && sk.color) || '#5eead4');
       const nowT = state.time || 0;
-      const minGap = isCrit ? 0.07 : (vc.id === 'minimal' ? 0.24 : 0.14);
-      if ((nowT - (enemy._lastHitFxT || -9)) >= minGap && Math.random() <= (isCrit ? 1.0 : vc.hitFx)) {
+      const minGap = isCrit ? 0.14 : (vc.id === 'minimal' ? 0.34 : 0.24);
+      if ((nowT - (enemy._lastHitFxT || -9)) >= minGap && Math.random() <= (isCrit ? 0.92 : vc.hitFx)) {
         enemy._lastHitFxT = nowT;
         let hitFxCnt = 0;
         for (let hi = 0; hi < state.effects.length; hi++) if (state.effects[hi].kind === 'hit_impact') hitFxCnt++;
@@ -22571,18 +22627,18 @@
           state.effects.push({
             kind: 'hit_impact',
             sect: (sk && sk.req) || p.sectId || 'realm',
-            x: enemy.x + (Math.random() - 0.5) * (enemy.r * 0.55),
-            y: enemy.y - enemy.r * 0.18 + (Math.random() - 0.5) * (enemy.r * 0.45),
+            x: enemy.x + (Math.random() - 0.5) * (enemy.r * 0.48),
+            y: enemy.y - enemy.r * 0.16 + (Math.random() - 0.5) * (enemy.r * 0.40),
             ang: hitAng,
-            r: (isCrit ? 34 : 21) * (enemy.isBoss ? 1.22 : 1.0),
+            r: (isCrit ? 24 : 16) * (enemy.isBoss ? 1.18 : 1.0),
             isCrit: !!isCrit,
             color: hitCol,
-            life: isCrit ? 0.24 : 0.18,
-            maxLife: isCrit ? 0.24 : 0.18,
+            life: isCrit ? 0.20 : 0.15,
+            maxLife: isCrit ? 0.20 : 0.15,
           });
         }
-        spawnParticles(enemy.x, enemy.y - enemy.r * 0.15, isCrit ? 5 : 2, hitCol, { spd: isCrit ? 155 : 95, size: isCrit ? 3.6 : 2.6, life: isCrit ? 0.34 : 0.26 });
-        if (isCrit && vc.id === 'high') state.shake = Math.max(state.shake || 0, 2.0);
+        spawnParticles(enemy.x, enemy.y - enemy.r * 0.15, isCrit ? 3 : 1, hitCol, { spd: isCrit ? 130 : 82, size: isCrit ? 3.0 : 2.2, life: isCrit ? 0.28 : 0.22 });
+        if (isCrit && vc.id === 'high') state.shake = Math.max(state.shake || 0, 1.5);
       }
     }
 
@@ -23600,18 +23656,175 @@
     // 🌀 散修 / 境界通用
     huashen_time_domain:     { mode: 'roar',       sp: 'mount_golden_lotus',      size: 78,  col: '#5eead4', dur: 0.62, onPlayer: true },
   };
+  // =========================================================================
+  // v1.0.75 Plan A: Persistent Guardian Beasts & Floating Artifact Carriers!
+  // Living, unmistakable allies (Vajra Ape, Ice/Fire Phoenix, Jade Dragon, Pagoda,
+  // Cauldron, Jade Seal, Blood Saber, Bamboo Swords, Floating Talismans) — NEVER
+  // evicted by hit sparks, calmly animating on beat even at 80% CDR!
+  // =========================================================================
+  const GUARDIAN_SPECS = [
+    // 🐾 靈獸山 4 尊專屬常駐真靈護法（四象均勻分位永不重疊＋比小怪大 1.6 倍＋翠金我方底圈！）
+    { id: 'guard_vajra_ape',    sp: 'vfx_guard_vajra_ape',    size: 94, role: 'front_bruiser', ox: -116, oy: 48,   ring: '#fde047', ring2: '#5eead4', actionDur: 0.95,
+      skills: ['steel_ape_smash','sp_t3_thunder_ape_p','sp_t4_beast_roar_seal','sp_t2_bear_roar_ring'] },
+    { id: 'guard_ice_phoenix',  sp: 'vfx_guard_ice_phoenix',  size: 82, role: 'orbit_flyer',   r: 152, spd: 0.30,  ph: -2.18, ring: '#7dd3fc', ring2: '#5eead4', actionDur: 0.90,
+      skills: ['ice_phoenix_wing','sp_t3_ice_phoenix_fan'] },
+    { id: 'guard_fire_phoenix', sp: 'vfx_guard_fire_phoenix', size: 84, role: 'orbit_flyer',   r: 156, spd: 0.30,  ph: -0.42, ring: '#fb923c', ring2: '#fde047', actionDur: 0.92,
+      skills: ['sp_t5_heaven_phoenix','golden_roc_tempest','flame_crow_flock','sp_t2_wind_roc_dive','phoenix_fire_talisman','ta_t4_crimson_sun_arr'] },
+    { id: 'guard_jade_dragon',  sp: 'vfx_guard_jade_dragon',  size: 80, role: 'orbit_flyer',   r: 138, spd: 0.30,  ph: 0.92,  ring: '#34d399', ring2: '#fde047', actionDur: 0.90,
+      skills: ['sp_t5_celestial_dragon','sp_t4_ink_dragon_wave','sp_t5_myriad_beast_zm','tihun_howl','huashen_golden_emperor'] },
+    // 🏮 法寶閣常駐懸浮法寶載體（玲瓏寶塔／虛天鼎／翻天玉印／金剛魔鐘／斬仙葫蘆）
+    { id: 'guard_pagoda',       sp: 'vfx_art_pagoda',         size: 58, role: 'flank_relic',   ox: 92,  oy: -42,  ring: '#fde047', ring2: '#5eead4', actionDur: 0.85,
+      skills: ['spirit_pagoda','ar_t3_qiankun_pagoda','ar_t4_gold_pagoda_zone'] },
+    { id: 'guard_cauldron',     sp: 'vfx_art_cauldron',       size: 56, role: 'flank_relic',   ox: -92, oy: -42,  ring: '#7dd3fc', ring2: '#5eead4', actionDur: 0.85,
+      skills: ['xutian_cauldron','ar_t5_xuantian_seal'] },
+    { id: 'guard_jade_seal',    sp: 'vfx_art_jade_seal',      size: 52, role: 'flank_relic',   ox: -76, oy: 58,   ring: '#5eead4', ring2: '#fde047', actionDur: 0.88,
+      skills: ['sky_seal','ancient_seal_rain'] },
+    { id: 'guard_bell',         sp: 'vfx_art_bell',           size: 52, role: 'flank_relic',   ox: 78,  oy: 56,   ring: '#facc15', ring2: '#5eead4', actionDur: 0.82,
+      skills: ['golden_bell_shock','ar_t3_bell_aegis_wave','ar_t5_celestial_bell'] },
+    { id: 'guard_gourd',        sp: 'vfx_art_gourd',          size: 50, role: 'flank_relic',   ox: 76,  oy: 56,   ring: '#fde047', ring2: '#34d399', actionDur: 0.82,
+      skills: ['ar_t5_gourd_heavenray'] },
+    // ⚔️ 青元劍宗常駐青竹飛劍護陣（穩態公轉＋施法齊射前突，零亂閃！）
+    { id: 'guard_sword_halo',   sp: 'vfx_art_bamboo_sword',   size: 40, role: 'sword_halo',    r: 96,  spd: 0.82, cnt: 6, ring: '#5eead4', ring2: '#fde047', actionDur: 0.72,
+      skills: ['bamboo_swords','green_sword_rain','sw_t3_gengjin_pillar','sw_t4_taixu_slayer','thunder_swords','sw_t5_gengjin_trib','sw_t5_star_sword_nova','huashen_sword_domain','immortal_sword_domain','golden_lotus_sword','huashen_xuantian_blade'] },
+    // 🔪 血焰刀門常駐懸浮血焰魔刀（蓄力順暢外揮，醒目金紅光環，零頻閃！）
+    { id: 'guard_blood_saber',  sp: 'vfx_art_blood_saber',    size: 82, role: 'flank_weapon',  ox: 82,  oy: -28,  ring: '#fde047', ring2: '#fb7185', actionDur: 0.78,
+      skills: ['blood_cleave','blood_sea_cyclone','earth_splitter','blood_eruption','shura_stomp','crimson_meteor','bl_t4_demon_sever','bl_t5_sky_rend_cleave','bl_t5_world_ender','huashen_shura_cleave'] },
+    // 📜 天符門常駐四方飄浮朱砂靈符
+    { id: 'guard_talisman_q',   sp: 'vfx_art_talisman_fire',  size: 28, role: 'talisman_quad', r: 86,  spd: 0.52, cnt: 4, ring: '#c4b5fd', ring2: '#fde047', actionDur: 0.74,
+      skills: ['fire_talisman','five_thunder_array','chain_thunder','heaven_wrath_talisman','ta_t3_thunder_seal_f','ta_t5_void_seal_boom','ta_t5_myriad_trib','huashen_nine_tribulation'] },
+    // 👻 鬼靈門常駐幽冥魔龍護法
+    { id: 'guard_ghost_dragon', sp: 'mount_bone_dragon',      size: 84, role: 'orbit_flyer',   r: 132, spd: 0.34,  ph: 2.35, ring: '#5eead4', ring2: '#e879f9', actionDur: 0.88,
+      skills: ['ghost_claw_slash','gh_t2_yin_ring','corpse_explosion_wave','gh_t3_wraith_barrage','nether_gate_rift','gh_t4_plague_detonate','gh_t4_toxic_pillars','gh_t5_nether_devour','gh_t5_plague_apoc','huashen_six_extremes','blood_domain','gh_t4_venom_dragon','wraith_fireballs'] },
+    // 🌀 散修／化神金蓮道台
+    { id: 'guard_lotus',        sp: 'mount_golden_lotus',     size: 56, role: 'flank_relic',   ox: 0,   oy: -82,  ring: '#5eead4', ring2: '#fde047', actionDur: 0.82,
+      skills: ['huashen_time_domain','ar_t4_chaos_wheels'] },
+  ];
+  const _GUARDIAN_BY_SKILL = Object.create(null);
+  for (const gs of GUARDIAN_SPECS) for (const sid of gs.skills) _GUARDIAN_BY_SKILL[sid] = gs;
+
+  function syncCombatGuardians() {
+    if (!state || !state.player) return;
+    if (!state.guardians) state.guardians = [];
+    const p = state.player, pSkills = p.skills || {};
+    const wanted = [];
+    const seen = new Set();
+    for (const gs of GUARDIAN_SPECS) {
+      if (seen.has(gs.id)) continue;
+      if (gs.skills.some(sid => (pSkills[sid] || 0) > 0)) {
+        seen.add(gs.id);
+        wanted.push(gs);
+        if (wanted.length >= 4) break;
+      }
+    }
+    const wantIds = new Set(wanted.map(g => g.id));
+    state.guardians = state.guardians.filter(g => wantIds.has(g.id));
+    for (const spec of wanted) {
+      if (!state.guardians.some(g => g.id === spec.id)) {
+        const initX = p.x + (spec.ox != null ? spec.ox : Math.cos(spec.ph || 0) * (spec.r || 120));
+        const initY = p.y + (spec.oy != null ? spec.oy : Math.sin(spec.ph || 0) * (spec.r || 100) * 0.78);
+        state.guardians.push({
+          id: spec.id, spec,
+          x: initX, y: initY,
+          homeX: initX, homeY: initY,
+          tx: initX, ty: initY,
+          ang: spec.ph || 0,
+          facing: 1,
+          actionT: 0, actionMax: spec.actionDur || 0.88,
+          castAng: 0, lastBeamT: -9, beamTo: null,
+        });
+      }
+    }
+  }
+
+  function triggerGuardianAction(sid, near, aim) {
+    if (!state || !state.player) return false;
+    syncCombatGuardians();
+    const spec = _GUARDIAN_BY_SKILL[sid];
+    if (!spec) return false;
+    const g = (state.guardians || []).find(it => it.id === spec.id);
+    if (!g) return false;
+    const nowT = state.time || 0;
+    // Calm visual action cadence: don't re-restart animation faster than every 0.85s!
+    if (g.actionT > g.actionMax * 0.35) return true;
+    g.actionMax = spec.actionDur || 0.88;
+    g.actionT = g.actionMax;
+    g.castAng = near ? Math.atan2(near.y - g.y, near.x - g.x) : aim;
+    g.tx = near ? near.x : (state.player.x + Math.cos(aim) * 145);
+    g.ty = near ? near.y : (state.player.y + Math.sin(aim) * 145);
+    g.beamTo = near ? { x: near.x, y: near.y } : { x: g.tx, y: g.ty };
+    g.lastBeamT = nowT;
+    if (g.tx < g.x - 8) g.facing = -1;
+    else if (g.tx > g.x + 8) g.facing = 1;
+    return true;
+  }
+
+  function updateCombatGuardians(dt) {
+    if (!state || !state.player) return;
+    syncCombatGuardians();
+    const p = state.player;
+    const smooth = 1 - Math.exp(-dt * 5.2);
+    for (const g of state.guardians) {
+      const sp = g.spec;
+      if (g.actionT > 0) g.actionT = Math.max(0, g.actionT - dt);
+      if (sp.role === 'orbit_flyer' || sp.role === 'sword_halo' || sp.role === 'talisman_quad') {
+        g.ang += dt * (sp.spd || 0.42);
+        const rad = sp.r || 135;
+        g.homeX = p.x + Math.cos(g.ang) * rad;
+        g.homeY = p.y + Math.sin(g.ang) * rad * 0.78;
+        g.x += (g.homeX - g.x) * smooth;
+        g.y += (g.homeY - g.y) * smooth;
+        if (sp.role === 'orbit_flyer' && g.actionT <= 0) {
+          const tangX = -Math.sin(g.ang) * (sp.spd >= 0 ? 1 : -1);
+          if (Math.abs(tangX) > 0.15) g.facing = tangX >= 0 ? 1 : -1;
+        }
+      } else if (sp.role === 'front_bruiser') {
+        g.homeX = p.x + (sp.ox || -116);
+        g.homeY = p.y + (sp.oy || 48);
+        let goalX = g.homeX, goalY = g.homeY;
+        if (g.actionT > 0) {
+          // Step cleanly forward on the clear left-front flank so Vajra Ape is NEVER covered by enemy clusters or slashes!
+          const dx = g.tx - p.x, dy = g.ty - p.y, d = Math.hypot(dx, dy) || 1;
+          const clampD = Math.min(118, Math.max(82, d * 0.48));
+          goalX = p.x + (dx / d) * clampD;
+          goalY = p.y + (dy / d) * clampD;
+        }
+        g.x += (goalX - g.x) * (1 - Math.exp(-dt * (g.actionT > 0 ? 7.5 : 4.6)));
+        g.y += (goalY - g.y) * (1 - Math.exp(-dt * (g.actionT > 0 ? 7.5 : 4.6)));
+      } else {
+        // flank_relic / flank_weapon: calm serene hover flanking Han Li!
+        g.homeX = p.x + (sp.ox || 84);
+        g.homeY = p.y + (sp.oy || -38);
+        g.x += (g.homeX - g.x) * smooth;
+        g.y += (g.homeY - g.y) * smooth;
+      }
+    }
+    if (state.procTotems && state.procTotems.length) {
+      for (let i = state.procTotems.length - 1; i >= 0; i--) {
+        state.procTotems[i].life -= dt;
+        if (state.procTotems[i].life <= 0) state.procTotems.splice(i, 1);
+      }
+    }
+  }
+
   function spawnSkillManifest(sid, p, near, aim, aoe) {
+    // Plan A: If a living persistent Guardian/Carrier ALREADY represents this skill, trigger its heroic cast animation instead of spawning a short flickering ghost!
+    if (triggerGuardianAction(sid, near, aim)) return;
     const cfg = SKILL_MANIFEST_MAP[sid];
     if (!cfg || !state) return;
+    if (!state.vfxThrottle) state.vfxThrottle = Object.create(null);
+    const nowT = state.time || 0;
+    const thKey = 'man_' + sid;
+    if (nowT - (state.vfxThrottle[thKey] || -9) < 2.2) return;
+    state.vfxThrottle[thKey] = nowT;
     const vc = getVfxCfg();
-    if (state.effects.length > vc.maxFx + 6) return;
     const tgt = near || { x: p.x + Math.cos(aim) * 145, y: p.y + Math.sin(aim) * 145 };
     const ang = near ? Math.atan2(near.y - p.y, near.x - p.x) : aim;
     const tx = cfg.onPlayer ? p.x : tgt.x;
     const ty = cfg.onPlayer ? p.y : tgt.y;
-    const dur = (cfg.dur || 0.58) * vc.manifestDur;
+    const dur = Math.max(0.95, (cfg.dur || 0.65) * 1.45) * vc.manifestDur;
     state.effects.push({
       kind: 'manifest',
+      protected: true,
       sid,
       sect: (SKILLS[sid] && SKILLS[sid].req) || (p && p.sectId) || 'realm',
       onPlayer: !!cfg.onPlayer,
@@ -24495,14 +24708,29 @@
       }
     }
 
-    // v1.0.74: Tag every effect emitted by this skill with sid & sect so ring/pop/arc/pillar render true 7-sect art!
+    // v1.0.75 Plan A: Tag cast effects cleanly, throttle floor arrays per skill so high CDR NEVER strobes, and trigger persistent Guardians!
     const _tagSect = sk.req || p.sectId || 'realm';
+    if (!state.vfxThrottle) state.vfxThrottle = Object.create(null);
+    const _nowT = state.time || 0;
+    const _floorKey = 'fl_' + sid;
+    const _allowFloor = !isEcho && (_nowT - (state.vfxThrottle[_floorKey] || -9) >= 0.95);
+    let _didMarkFloor = false;
     for (let _fi = _fxStartIdx; _fi < state.effects.length; _fi++) {
       const _ef = state.effects[_fi];
       if (!_ef.sid) _ef.sid = sid;
       if (!_ef.sect) _ef.sect = _tagSect;
+      if (_ef.kind === 'seal' || _ef.kind === 'pillar' || _ef.kind === 'ring') {
+        if (_allowFloor && !_didMarkFloor && (_ef.kind === 'seal' || (_ef.r || 0) >= 68)) {
+          _ef.major = true;
+          _ef.protected = (_ef.kind === 'seal');
+          // Give primary floor seals/impacts a calm, readable lifetime instead of rapid 0.3s flicker
+          if (_ef.kind === 'seal' && _ef.maxLife < 0.85) { _ef.life = 0.85; _ef.maxLife = 0.85; }
+          _didMarkFloor = true;
+        }
+      }
     }
-    // v1.0.71: Materialize sect beasts, weapons, treasures, talismans & ghosts!
+    if (_didMarkFloor) state.vfxThrottle[_floorKey] = _nowT;
+    // Plan A: Drive living persistent Guardian Beasts / Floating Artifacts (or throttled manifest)!
     if (!isEcho) spawnSkillManifest(sid, p, near, aim, aoe);
 
     // Lv.7 Active Skill Transmutation Bonus: Clean Homing Dao Bolts + 35% Resonance Echo!
@@ -27492,6 +27720,7 @@
       }
     }
     updateOrbitingSkills(dt);
+    updateCombatGuardians(dt);
     if (state.isTrial) updateTrialMechanic(dt);
     if (!state.isEndless && !state.isTrial) updateStageEvents(dt);
     if (isCombatPausedModal()) return;
@@ -29147,11 +29376,24 @@
       drawStageBiomeFloor(ctx, state.stage, camX, camY, visW, visH, state.time);
     }
 
-    // v1.0.74 Hand-Painted B+C+D VFX Sprite Helper & Strict 2-Pass Floor Formations + Boss Telegraphs!
+    // v1.0.75 Plan A: Priority-Protected Effect Trimming (hit sparks & minor pops NEVER evict heroic seals/manifests/proc sigils!)
     const vc = getVfxCfg();
     const cullX = visW * 0.58 + 80, cullY = visH * 0.58 + 80;
-    const maxFx = lowPowerMode ? Math.max(26, Math.round(vc.maxFx * 0.78)) : vc.maxFx;
-    if (state.effects.length > maxFx) state.effects.splice(0, state.effects.length - maxFx);
+    const maxFx = lowPowerMode ? Math.max(22, Math.round(vc.maxFx * 0.78)) : vc.maxFx;
+    if (state.effects.length > maxFx) {
+      let over = state.effects.length - maxFx;
+      for (let ei = 0; ei < state.effects.length && over > 0; ) {
+        const ef = state.effects[ei];
+        if (!ef.protected && (ef.kind === 'hit_impact' || (!ef.major && (ef.kind === 'pop' || ef.kind === 'ring')))) {
+          state.effects.splice(ei, 1); over--;
+        } else ei++;
+      }
+      for (let ei = 0; ei < state.effects.length && over > 0; ) {
+        if (!state.effects[ei].protected) { state.effects.splice(ei, 1); over--; }
+        else ei++;
+      }
+      if (over > 0) state.effects.splice(0, over);
+    }
     const _hexRgb = (hex, fb = '184,66,54') => _gbSoftRgb(hex, fb, 0.28);
     const _drawSealTicks = (r, cnt, len, rot, col, lw = 1.4) => {
       ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
@@ -29181,9 +29423,12 @@
     const _vfxBlend = vc.glow > 0.45 ? 'screen' : 'source-over';
     for (let _zPass = 0; _zPass < 2; _zPass++) {
       // Pass 0.5 (Right AFTER Player Domains and STRICTLY BEFORE Boss Red Telegraphs & Characters):
-      // Style D Grounded Floor Decals for ALL Seals (印), Ground Bursts (ring/pop) & Pillar Impact Craters!
+      // v1.0.75 Plan A Calm Floor Decals: ONLY major seals/pillars/Set/Ancient/Realm/Root ground runes — NEVER minor bullet/death pop spam!
       if (_zPass === 1) {
-        for (const fx of state.effects) {
+        let _floorDrawn = 0;
+        const _floorCap = lowPowerMode ? Math.max(2, (vc.floorCap || 3) - 1) : (vc.floorCap || 3);
+        for (let fi = state.effects.length - 1; fi >= 0; fi--) {
+          const fx = state.effects[fi];
           if (Math.abs((fx.x || 0) - p.x) > cullX + (fx.r || 120) || Math.abs((fx.y || 0) - p.y) > cullY + (fx.r || 120)) continue;
           const a = Math.max(0, Math.min(1, (Number(fx.life) || 0) / (Number(fx.maxLife) || 1))), inv = 1 - a;
           const holdA = _fxHoldAlpha(a);
@@ -29191,34 +29436,74 @@
           const isIceCol = /frost|ice|cold|xutian_cauldron|han|冰|霜|寒/i.test(fx.sid || '')
             || (sSect !== 'sword' && sSect !== 'talisman' && /7dd3fc|bae6fd/i.test(fx.color || ''));
           const isFireCol = /f97316|fb923c|ef4444|f43f5e|dc2626/i.test(fx.color || '');
-          const floorDamp = state.effects.length > 26 ? 0.80 : 1.0;
+          if (fx.kind === 'proc_sigil') {
+            // v1.0.75 Calm Grounded Green Set (set5), Ancient Gear (ancient), & Realm (realm) Floor Sigils!
+            const rr = Math.max(58, (fx.r || 84) * (0.78 + inv * 0.28));
+            const isAnc = fx.style === 'ancient', isSet = fx.style === 'set5';
+            const al = Math.min(0.82, holdA * vc.zoneAlpha * (isAnc ? 0.90 : 0.80));
+            if (isAnc) {
+              _drawVfxSp('vfx_arr_artifact', fx.x, fx.y + 4, rr * 2.18, rr * 2.18, inv * 0.52, al, _vfxBlend, false, 0.70);
+              _drawVfxSp('vfx_crack_magma', fx.x, fx.y + 5, rr * 1.48, rr * 1.48, -inv * 0.25, al * 0.56, _vfxBlend, false, 0.70);
+            } else if (isSet) {
+              _drawVfxSp('vfx_arr_spirit', fx.x, fx.y + 4, rr * 2.12, rr * 2.12, inv * 0.45, al, _vfxBlend, false, 0.70);
+              ctx.save(); ctx.translate(fx.x, fx.y + 4); ctx.scale(1, 0.70);
+              ctx.strokeStyle = `rgba(110,231,183,${(0.56 * al).toFixed(3)})`; ctx.lineWidth = 1.8;
+              ctx.beginPath(); ctx.arc(0, 0, rr * 0.96, 0, Math.PI * 2); ctx.stroke();
+              ctx.restore();
+            } else {
+              _drawVfxSp('vfx_arr_sword', fx.x, fx.y + 4, rr * 2.14, rr * 2.14, inv * 0.42, al, _vfxBlend, false, 0.70);
+              _drawVfxSp('vfx_arr_artifact', fx.x, fx.y + 4, rr * 1.65, rr * 1.65, -inv * 0.55, al * 0.52, _vfxBlend, false, 0.70);
+            }
+            continue;
+          }
+          if (fx.isRootFx && fx.kind && fx.kind.startsWith('root_')) {
+            if (_floorDrawn >= _floorCap + 1) continue;
+            _floorDrawn++;
+            const rr = Math.max(40, (fx.r || 64) * (0.68 + inv * 0.36));
+            const al = Math.min(0.76, holdA * vc.zoneAlpha * 0.80);
+            const rSp = fx.kind === 'root_earth' ? 'vfx_seal_jade'
+              : fx.kind === 'root_lightning' ? 'vfx_seal_thunder'
+              : fx.kind === 'root_ice' || fx.kind === 'root_water' ? 'vfx_crack_frost'
+              : fx.kind === 'root_fire' ? 'vfx_burst_fire'
+              : fx.kind === 'root_wood' ? 'vfx_arr_spirit'
+              : fx.kind === 'root_dark' ? 'vfx_arr_ghost'
+              : fx.kind === 'root_chaos_burst' ? 'vfx_arr_artifact'
+              : 'vfx_arr_sword';
+            const rMul = (rSp === 'vfx_burst_fire' || rSp === 'vfx_crack_frost') ? 0.62 : 0.92;
+            _drawVfxSp(rSp, fx.x, fx.y + 4, rr * 2.02, rr * 2.02, inv * 0.40, al * rMul, _vfxBlend, false, 0.70);
+            if (fx.kind === 'root_chaos_burst') {
+              _drawVfxSp('vfx_arr_sword', fx.x, fx.y + 4, rr * 1.56, rr * 1.56, -inv * 0.65, al * 0.68, _vfxBlend, false, 0.70);
+            }
+            continue;
+          }
           if (fx.kind === 'seal') {
-            // Redesigned Style D Grounded Hollow Seal Stamp (ZERO giant opaque red boxes over monsters!)
-            const rr = Math.max(46, (fx.r || 88) * (0.76 + inv * 0.30));
-            const al = Math.min(0.88, holdA * vc.zoneAlpha * 0.94 * floorDamp);
+            if (_floorDrawn >= _floorCap) continue;
+            _floorDrawn++;
+            const rr = Math.max(48, (fx.r || 88) * (0.80 + inv * 0.24));
+            const al = Math.min(0.84, holdA * vc.zoneAlpha * 0.88);
             const spKey = sSect === 'talisman' ? 'vfx_seal_thunder'
               : sSect === 'blade' ? 'vfx_crack_magma'
-              : sSect === 'spirit' ? 'vfx_arr_spirit'
+              : sSect === 'spirit' ? 'vfx_crack_magma'
               : sSect === 'ghost' ? 'vfx_arr_ghost'
               : 'vfx_seal_jade';
-            _drawVfxSp(spKey, fx.x, fx.y + 4, rr * 2.15, rr * 2.15, sSect === 'spirit' || sSect === 'ghost' ? inv * 0.45 : 0, al, _vfxBlend, false, 0.72);
-            if (sSect === 'spirit') {
-              _drawVfxSp('vfx_crack_magma', fx.x, fx.y + 6, rr * 1.45, rr * 1.45, 0.4, al * 0.48, 'source-over', false, 0.68);
-            }
-          } else if (fx.kind === 'pillar') {
-            const rr = Math.max(36, (fx.r || 62) * (0.70 + inv * 0.32));
-            const al = Math.min(0.82, holdA * vc.zoneAlpha * 0.88 * floorDamp);
+            _drawVfxSp(spKey, fx.x, fx.y + 4, rr * 2.05, rr * 2.05, sSect === 'ghost' ? inv * 0.35 : 0, al, _vfxBlend, false, 0.70);
+          } else if (fx.kind === 'pillar' && fx.major) {
+            if (_floorDrawn >= _floorCap) continue;
+            _floorDrawn++;
+            const rr = Math.max(36, (fx.r || 62) * (0.74 + inv * 0.28));
+            const al = Math.min(0.76, holdA * vc.zoneAlpha * 0.80);
             const spKey = isIceCol ? 'vfx_crack_frost'
               : (sSect === 'blade' || isFireCol) ? 'vfx_burst_fire'
               : sSect === 'sword' ? 'vfx_arr_sword'
               : sSect === 'ghost' ? 'vfx_arr_ghost'
               : 'vfx_burst_thunder';
-            const pScale = spKey === 'vfx_burst_fire' ? 0.68 : (spKey === 'vfx_crack_frost' ? 0.72 : 1.0);
-            _drawVfxSp(spKey, fx.x, fx.y + 4, rr * 1.88, rr * 1.88, inv * 0.35, al * pScale, _vfxBlend, false, 0.68);
-          } else if (fx.kind === 'ring' || fx.kind === 'pop' || (!fx.kind)) {
-            // All 88+ ring/pop ground bursts live cleanly UNDER characters on the stone floor!
-            const rr = Math.max(28, (fx.r || 64) * (0.58 + inv * 0.46));
-            const al = Math.min(0.76, holdA * vc.zoneAlpha * 0.84 * floorDamp);
+            const pScale = spKey === 'vfx_burst_fire' ? 0.58 : (spKey === 'vfx_crack_frost' ? 0.60 : 0.88);
+            _drawVfxSp(spKey, fx.x, fx.y + 4, rr * 1.78, rr * 1.78, inv * 0.30, al * pScale, _vfxBlend, false, 0.68);
+          } else if ((fx.kind === 'ring' || fx.kind === 'pop') && fx.major) {
+            if (_floorDrawn >= _floorCap) continue;
+            _floorDrawn++;
+            const rr = Math.max(36, (fx.r || 72) * (0.64 + inv * 0.38));
+            const al = Math.min(0.72, holdA * vc.zoneAlpha * 0.76);
             const spKey = sSect === 'sword' ? 'vfx_arr_sword'
               : sSect === 'blade' ? 'vfx_crack_magma'
               : sSect === 'spirit' ? 'vfx_arr_spirit'
@@ -29226,8 +29511,8 @@
               : sSect === 'artifact' ? (isIceCol ? 'vfx_crack_frost' : 'vfx_arr_artifact')
               : sSect === 'talisman' ? (isIceCol ? 'vfx_crack_frost' : isFireCol ? 'vfx_burst_fire' : 'vfx_burst_thunder')
               : (isIceCol ? 'vfx_crack_frost' : isFireCol ? 'vfx_burst_fire' : 'vfx_arr_artifact');
-            const rScale = spKey === 'vfx_burst_fire' ? 0.66 : (spKey === 'vfx_crack_frost' ? 0.68 : 1.0);
-            _drawVfxSp(spKey, fx.x, fx.y + 4, rr * 1.98, rr * 1.98, inv * 0.55, al * rScale, _vfxBlend, false, 0.72);
+            const rScale = spKey === 'vfx_burst_fire' ? 0.56 : (spKey === 'vfx_crack_frost' ? 0.58 : 0.86);
+            _drawVfxSp(spKey, fx.x, fx.y + 4, rr * 1.92, rr * 1.92, inv * 0.42, al * rScale, _vfxBlend, false, 0.70);
           }
         }
       }
@@ -29442,77 +29727,45 @@
         ctx.fill(); ctx.stroke();
         ctx.restore();
       } else if (z.kind === 'ice_flame') {
-        // Style D: Delicate Crystalline Frost Snowflake Floor Carving (crisp, never blinding!)
-        _drawVfxSp('vfx_crack_frost', 0, 0, z.r * 2.02, z.r * 2.02, state.time * 0.22, 0.56, _vfxBlend);
-        _drawVfxSp('vfx_arr_artifact', 0, 0, z.r * 1.98, z.r * 1.98, -state.time * 0.35, 0.36, _vfxBlend);
+        // Plan A: Calm slow-drifting crystalline frost carving (zero blinding glare!)
+        _drawVfxSp('vfx_crack_frost', 0, 0, z.r * 1.98, z.r * 1.98, state.time * 0.14, 0.48, _vfxBlend);
       } else if (z.kind === 'pagoda') {
-        // Style D: Hand-painted Open-Center Golden Lotus & Bell Formation
-        _drawVfxSp('vfx_arr_artifact', 0, 0, z.r * 2.10, z.r * 2.10, state.time * 0.38, 0.88, _vfxBlend);
+        _drawVfxSp('vfx_arr_artifact', 0, 0, z.r * 2.04, z.r * 2.04, state.time * 0.20, 0.78, _vfxBlend);
       } else if (z.kind === 'array') {
         const isSpiritZ = z.sid && (z.sid === 'sp_t5_myriad_beast_zm' || z.sid.startsWith('sp_'));
-        _drawVfxSp(isSpiritZ ? 'vfx_arr_spirit' : 'vfx_arr_sword', 0, 0, z.r * 2.10, z.r * 2.10, state.time * 0.40, 0.88, _vfxBlend);
+        _drawVfxSp(isSpiritZ ? 'vfx_arr_spirit' : 'vfx_arr_sword', 0, 0, z.r * 2.06, z.r * 2.06, state.time * 0.22, 0.80, _vfxBlend);
       } else if (z.kind === 'void_rift') {
-        _drawVfxSp('vfx_arr_ghost', 0, 0, z.r * 2.08, z.r * 2.08, state.time * 0.95, 0.88, _vfxBlend);
+        _drawVfxSp('vfx_arr_ghost', 0, 0, z.r * 2.04, z.r * 2.04, state.time * 0.35, 0.78, _vfxBlend);
       } else if (z.kind === 'time_domain') {
-        _drawVfxSp('vfx_arr_sword', 0, 0, z.r * 2.08, z.r * 2.08, state.time * 0.35, 0.76, _vfxBlend);
-        _drawVfxSp('vfx_arr_artifact', 0, 0, z.r * 1.72, z.r * 1.72, -state.time * 0.48, 0.66, _vfxBlend);
+        _drawVfxSp('vfx_arr_sword', 0, 0, z.r * 2.04, z.r * 2.04, state.time * 0.20, 0.70, _vfxBlend);
+        _drawVfxSp('vfx_arr_artifact', 0, 0, z.r * 1.66, z.r * 1.66, -state.time * 0.26, 0.56, _vfxBlend);
       } else if (z.kind === 'six_extremes') {
-        _drawVfxSp('vfx_arr_ghost', 0, 0, z.r * 2.12, z.r * 2.12, -state.time * 0.42, 0.90, _vfxBlend);
+        _drawVfxSp('vfx_arr_ghost', 0, 0, z.r * 2.08, z.r * 2.08, -state.time * 0.22, 0.82, _vfxBlend);
       } else if (z.kind === 'blood_domain') {
-        // Style D: Grounded Molten Crimson Floor Fissures + subtle hollow blood rim!
-        _drawVfxSp('vfx_crack_magma', 0, 0, z.r * 2.06, z.r * 2.06, state.time * 0.08, 0.86, _vfxBlend);
-        ctx.strokeStyle = 'rgba(244,63,94,0.58)'; ctx.lineWidth = 1.8;
-        ctx.beginPath(); ctx.arc(0, 0, z.r * 0.95, 0, Math.PI * 2); ctx.stroke();
+        _drawVfxSp('vfx_crack_magma', 0, 0, z.r * 2.02, z.r * 2.02, state.time * 0.06, 0.76, _vfxBlend);
+        ctx.strokeStyle = 'rgba(244,63,94,0.48)'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(0, 0, z.r * 0.94, 0, Math.PI * 2); ctx.stroke();
       } else if (z.kind === 'poison') {
-        _drawVfxSp('vfx_arr_ghost', 0, 0, z.r * 2.04, z.r * 2.04, state.time * 0.32, 0.76, _vfxBlend);
-        ctx.strokeStyle = 'rgba(74,222,128,0.62)'; ctx.lineWidth = 1.8;
+        _drawVfxSp('vfx_arr_ghost', 0, 0, z.r * 2.00, z.r * 2.00, state.time * 0.18, 0.68, _vfxBlend);
+        ctx.strokeStyle = 'rgba(74,222,128,0.52)'; ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.arc(0, 0, z.r * 0.92, 0, Math.PI * 2); ctx.stroke();
       } else {
-        // Style D/B: Swirling Hollow Phoenix Flame Ring (balanced alpha so stacked zones stay crystal clear!)
-        const zStackDamp = state.zones.length >= 3 ? 0.76 : 1.0;
-        _drawVfxSp('vfx_burst_fire', 0, 0, z.r * 2.06, z.r * 2.06, state.time * 0.55, 0.58 * zStackDamp, _vfxBlend);
+        const zStackDamp = state.zones.length >= 3 ? 0.64 : 1.0;
+        _drawVfxSp('vfx_burst_fire', 0, 0, z.r * 1.98, z.r * 1.98, state.time * 0.28, 0.48 * zStackDamp, _vfxBlend);
       }
-      // v1.0.74 Style C Compact Outer-Rim Physical Zone Artifacts & Beasts (NEVER occluding the center!)
-      if (!isTele && !isHostileZone) {
-        ctx.globalAlpha = Math.min(1, fade * 0.94);
-        if (z.sid === 'sp_t5_myriad_beast_zm') {
-          // 4 Primordial Beasts cruising gracefully along the OUTER rim so center stays 100% clear!
-          const beasts4 = ['mount_celestial_phoenix', 'mount_ancient_dragon', 'mount_golden_roc', 'pet_chaos_ape'];
-          for (let k = 0; k < 4; k++) {
-            const bSp = getInkSprite(beasts4[k]);
-            if (!bSp) continue;
-            const ba = state.time * 1.1 + (k * Math.PI) * 0.5;
-            const bx = Math.cos(ba) * z.r * 0.86, by = Math.sin(ba) * z.r * 0.76;
-            const dh = 40, dw = dh * (bSp.w / bSp.h);
-            ctx.save(); ctx.translate(bx, by + Math.sin(state.time * 5 + k) * 3);
-            if (Math.sin(ba) > 0) ctx.scale(-1, 1);
-            ctx.drawImage(bSp.im, -dw * 0.5, -dh * 0.55, dw, dh);
-            ctx.restore();
-          }
-        } else if (z.kind === 'pagoda' || z.kind === 'ice_flame') {
-          // Pagoda & Cauldron physical Style C totems are pushed to yEntities below so they Y-sort cleanly above the floor!
-        } else if (z.kind === 'six_extremes' || z.kind === 'blood_domain' || z.kind === 'void_rift' || (z.kind === 'poison' && z.sid && z.sid.startsWith('gh'))) {
+      // v1.0.75 Plan A: Persistent Guardians (state.guardians) already render heroic Beasts, Pagoda, Cauldron, Bamboo Swords, Talismans & Dragons cleanly in yEntities — avoid duplicate orbiting clutter here!
+      if (!isTele && !isHostileZone && (!state.guardians || state.guardians.length === 0)) {
+        ctx.globalAlpha = Math.min(1, fade * 0.90);
+        if (z.kind === 'six_extremes' || z.kind === 'blood_domain' || z.kind === 'void_rift') {
           const wSp = getInkSprite(z.kind === 'six_extremes' ? 'mob_abyss_skull' : 'mob_soul_wraith');
           if (wSp) {
-            for (let k = 0; k < 3; k++) {
-              const ba = -state.time * 1.25 + (k * Math.PI * 2) / 3;
-              const dh = 30, dw = dh * (wSp.w / wSp.h);
+            for (let k = 0; k < 2; k++) {
+              const ba = -state.time * 0.75 + k * Math.PI;
+              const dh = 28, dw = dh * (wSp.w / wSp.h);
               ctx.save(); ctx.translate(Math.cos(ba) * z.r * 0.84, Math.sin(ba) * z.r * 0.76);
               ctx.drawImage(wSp.im, -dw * 0.5, -dh * 0.5, dw, dh);
               ctx.restore();
             }
-          }
-        } else if (z.kind === 'array' && z.sid && (z.sid.includes('sword') || z.sid.startsWith('sw_'))) {
-          // 6 Hand-Painted Miniature Green-Bamboo Swords planted cleanly around the outer perimeter!
-          for (let k = 0; k < 6; k++) {
-            const ba = state.time * 0.40 + (k * Math.PI * 2) / 6;
-            _drawVfxSp('vfx_art_bamboo_sword', Math.cos(ba) * z.r * 0.88, Math.sin(ba) * z.r * 0.82 - 6, 30, 0, Math.PI * 0.5, 0.94);
-          }
-        } else if (z.kind === 'fire' || (z.sid && (z.sid.includes('talisman') || z.sid.startsWith('ta_')))) {
-          // 4 Fluttering Hand-Painted Cinnabar Paper Talismans orbiting the outer rim!
-          for (let k = 0; k < 4; k++) {
-            const ba = state.time * 1.45 + (k * Math.PI) * 0.5;
-            _drawVfxSp('vfx_art_talisman_fire', Math.cos(ba) * z.r * 0.84, Math.sin(ba) * z.r * 0.76 + Math.sin(state.time * 6 + k) * 3, 20, 0, Math.sin(state.time * 4 + k) * 0.25, 0.95);
           }
         }
       }
@@ -29671,17 +29924,11 @@
 
     // Ground Rings & Dash Previews beneath 2.5D Y-Sorted Entities
     if ((p.huashenDomainTimer || 0) > 0) {
+      // v1.0.75 Plan A: Calm Hand-Painted Open-Center Huashen Heaven-Earth Realm Formation (zero murky radial fill!)
       const hFade = Math.min(1, p.huashenDomainTimer / 0.45);
-      ctx.save(); ctx.translate(p.x, p.y); ctx.globalAlpha = Math.min(0.92, hFade * 0.78 * vc.zoneAlpha);
-      const hg = ctx.createRadialGradient(0, 0, 26, 0, 0, 195);
-      hg.addColorStop(0, 'rgba(94,234,212,0.24)'); hg.addColorStop(0.68, 'rgba(250,204,21,0.20)'); hg.addColorStop(1, 'rgba(192,132,252,0)');
-      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, 195, 0, Math.PI * 2); ctx.fill();
-      ctx.rotate(state.time * 0.55);
-      ctx.strokeStyle = `rgba(${GB_INK_RGB},0.62)`; ctx.lineWidth = 4.6; ctx.beginPath(); ctx.arc(0, 0, 196.5, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = '#5eead4'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(0, 0, 195, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(254,240,138,0.85)'; ctx.lineWidth = 1.65; ctx.beginPath(); ctx.arc(0, 0, 174, 0, Math.PI * 2); ctx.stroke();
-      _drawSealTicks(195, 8, 22, 0, 'rgba(232,121,249,0.88)', 1.8);
-      ctx.restore();
+      const hAl = Math.min(0.84, hFade * 0.76 * vc.zoneAlpha);
+      _drawVfxSp('vfx_arr_sword', p.x, p.y + 4, 388, 388, state.time * 0.24, hAl, _vfxBlend, false, 0.72);
+      _drawVfxSp('vfx_arr_artifact', p.x, p.y + 4, 332, 332, -state.time * 0.30, hAl * 0.62, _vfxBlend, false, 0.72);
     }
     if (autoHunt) {
       ctx.save(); ctx.translate(p.x, p.y + 13); ctx.scale(1, 0.5); ctx.rotate(state.time * 2.2);
@@ -30010,21 +30257,138 @@
       ctx.beginPath(); ctx.arc(0, 0, s * 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     };
 
-    // v1.0.74 Y-Sorted Style C Miniature Pagoda & Xutian Cauldron Zone Treasures (hovering cleanly on outer north rim!)
-    for (const z of state.zones) {
-      if (z.kind !== 'pagoda' && z.kind !== 'ice_flame') continue;
-      if (Math.abs(z.x - p.x) > cullX + (z.r || 120) || Math.abs(z.y - p.y) > cullY + (z.r || 120)) continue;
-      const zFade = Math.min(1, z.life / 0.35);
-      const tx = z.x + (z.kind === 'pagoda' ? z.r * 0.42 : -z.r * 0.40);
-      const ty = z.y - z.r * 0.54;
+    // v1.0.75 Plan A: Y-Sorted Persistent Guardian Beasts & Floating Artifact Carriers (NEVER evicted, unmistakable emerald-gold allied rings!)
+    syncCombatGuardians();
+    const _drawAlliedRing = (rx, ry, rad, c1, c2, actPulse = 0) => {
+      ctx.save(); ctx.translate(rx, ry); ctx.scale(1, 0.54);
+      const rr = rad * (1 + actPulse * 0.14);
+      ctx.strokeStyle = `rgba(${GB_INK_RGB},0.48)`; ctx.lineWidth = 4.2;
+      ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = c1 || '#5eead4'; ctx.lineWidth = 2.1 + actPulse * 0.9;
+      ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = c2 || '#fde047'; ctx.lineWidth = 1.1;
+      ctx.globalAlpha *= 0.78;
+      ctx.beginPath(); ctx.arc(0, 0, rr * 0.74, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    };
+    for (const g of (state.guardians || [])) {
+      const sp = g.spec;
+      const actProg = g.actionT > 0 ? (1 - g.actionT / Math.max(0.1, g.actionMax)) : -1;
+      const actPulse = actProg >= 0 ? Math.sin(actProg * Math.PI) : 0;
+      if (sp.role === 'sword_halo' || sp.role === 'talisman_quad') {
+        const cnt = sp.cnt || 4, rad = sp.r || 90;
+        const isSw = sp.role === 'sword_halo';
+        for (let k = 0; k < cnt; k++) {
+          const ka = g.ang + (k / cnt) * Math.PI * 2;
+          const lunge = actPulse * (isSw ? 16 : 8);
+          const gx = p.x + Math.cos(ka) * (rad + lunge);
+          const gy = p.y + Math.sin(ka) * (rad * 0.80 + lunge * 0.8);
+          yEntities.push({
+            y: gy + 10,
+            fn: () => {
+              const bob = Math.sin(state.time * 4.5 + k * 1.4) * 3.0;
+              ctx.save();
+              if (isSw) {
+                const tang = ka + Math.PI * 0.5;
+                ctx.strokeStyle = `rgba(94,234,212,${(0.32 + actPulse * 0.35).toFixed(2)})`;
+                ctx.lineWidth = 1.8; ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.arc(p.x, p.y, rad + lunge, ka - 0.38, ka); ctx.stroke();
+                _drawVfxSp(sp.sp, gx, gy - 8 + bob, sp.size * (1 + actPulse * 0.14), 0, tang, 0.96);
+              } else {
+                _drawVfxSp(sp.sp, gx, gy - 12 + bob, sp.size * (1 + actPulse * 0.16), 0, Math.sin(state.time * 3.5 + k) * 0.18, 0.96);
+              }
+              ctx.restore();
+            }
+          });
+        }
+        continue;
+      }
       yEntities.push({
-        y: ty + 16,
+        y: g.y + (sp.role === 'front_bruiser' ? 22 : 16),
         fn: () => {
-          const bob = Math.sin(state.time * 4.2 + z.x * 0.05) * 3.5;
+          const gSp = getInkSprite(sp.sp);
+          if (!gSp) return;
+          const bob = Math.sin(state.time * (sp.role === 'orbit_flyer' ? 4.4 : 3.2) + (sp.ph || 0)) * (sp.role === 'orbit_flyer' ? 5.0 : 3.0);
+          let lift = 0, sc = 1.0, rot = 0;
+          if (sp.role === 'front_bruiser' && actProg >= 0) {
+            // Iconic Vajra Mountain Ape 2-beat slam: 0..0.24 raise high -> 0.24..1.0 heroic earth-shattering slam!
+            if (actProg < 0.24) {
+              const up = actProg / 0.24;
+              lift = -26 * Math.sin(up * Math.PI * 0.5);
+              sc = 1.0 + 0.18 * up;
+            } else {
+              const dn = (actProg - 0.24) / 0.76;
+              lift = -26 * Math.pow(Math.max(0, 1 - dn * 3.8), 2);
+              sc = 1.18 - 0.18 * dn;
+            }
+          } else if (sp.role === 'flank_weapon' && actProg >= 0) {
+            rot = Math.sin(actProg * Math.PI * 1.4) * 0.85;
+            sc = 1.0 + actPulse * 0.20;
+          } else if (actProg >= 0) {
+            lift = -10 * actPulse;
+            sc = 1.0 + actPulse * 0.16;
+          }
           ctx.save();
-          ctx.fillStyle = 'rgba(20,14,10,0.34)';
-          ctx.beginPath(); ctx.ellipse(tx, ty + 20, 16, 6, 0, 0, Math.PI * 2); ctx.fill();
-          _drawVfxSp(z.kind === 'pagoda' ? 'vfx_art_pagoda' : 'vfx_art_cauldron', tx, ty + bob, z.kind === 'pagoda' ? 54 : 52, 0, 0, Math.min(1, zFade * 0.96));
+          // Ground Allied Ring (unmistakable friendly marker, flat on stone tiles!)
+          const ringR = sp.role === 'front_bruiser' ? 36 : (sp.role === 'orbit_flyer' ? 30 : 22);
+          const footY = g.y + (sp.role === 'front_bruiser' ? 24 : 20);
+          _drawAlliedRing(g.x, footY, ringR, sp.ring, sp.ring2, actPulse);
+          // On Vajra Ape slam beat, draw ONE crisp golden ground crack right under its fists!
+          if (sp.role === 'front_bruiser' && actProg >= 0.20 && actProg <= 0.82) {
+            const crFade = Math.sin(((actProg - 0.20) / 0.62) * Math.PI);
+            _drawVfxSp('vfx_crack_magma', g.x, footY + 4, 152, 152, 0.2, 0.72 * crFade, _vfxBlend, false, 0.65);
+          }
+          // Subtle thin elemental launch ray from Phoenix/Dragon/Relic on cast beat (never muddy!)
+          if (g.beamTo && actProg >= 0.10 && actProg <= 0.52 && sp.role !== 'front_bruiser') {
+            const bFade = Math.sin(((actProg - 0.10) / 0.42) * Math.PI);
+            const dx = g.beamTo.x - g.x, dy = g.beamTo.y - (g.y - 6 + bob + lift);
+            if (Math.hypot(dx, dy) < 420) {
+              ctx.save();
+              ctx.globalAlpha = 0.68 * bFade;
+              ctx.strokeStyle = sp.ring || '#7dd3fc'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+              ctx.beginPath(); ctx.moveTo(g.x, g.y - 6 + bob + lift); ctx.lineTo(g.beamTo.x, g.beamTo.y); ctx.stroke();
+              ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2;
+              ctx.beginPath(); ctx.moveTo(g.x, g.y - 6 + bob + lift); ctx.lineTo(g.beamTo.x, g.beamTo.y); ctx.stroke();
+              ctx.restore();
+            }
+          }
+          // Soft dark grounding shadow
+          ctx.fillStyle = 'rgba(12,16,18,0.34)';
+          ctx.beginPath(); ctx.ellipse(g.x, footY, ringR * 0.64, ringR * 0.26, 0, 0, Math.PI * 2); ctx.fill();
+          if (sp.role === 'flank_weapon') {
+            _drawVfxSp('vfx_hit_star', g.x, g.y - 6 + bob + lift, 58, 58, state.time * 0.9, 0.44 + actPulse * 0.42, _vfxBlend);
+          }
+          // Draw crisp hand-painted Guardian Sprite!
+          const fit = (sp.size * sc) / Math.max(gSp.w, gSp.h);
+          const dw = gSp.w * fit, dh = gSp.h * fit;
+          ctx.translate(g.x, g.y - 6 + bob + lift);
+          if (rot) ctx.rotate(rot);
+          if (sp.role === 'orbit_flyer' && g.facing < 0) ctx.scale(-1, 1);
+          ctx.drawImage(gSp.im, -dw * 0.5, -dh * 0.52, dw, dh);
+          ctx.restore();
+        }
+      });
+    }
+    // v1.0.75 Plan A: Calm Miniature Relic / Green-Set / Realm Proc Totems rising gently beside Han Li!
+    for (const pt of (state.procTotems || [])) {
+      const a = Math.max(0, Math.min(1, pt.life / Math.max(0.1, pt.maxLife))), inv = 1 - a;
+      const holdA = _fxHoldAlpha(a);
+      const tx = p.x + pt.side * 56, ty = p.y - 26 - inv * 18;
+      yEntities.push({
+        y: p.y + 18,
+        fn: () => {
+          const sp = getInkSprite(pt.sp);
+          if (!sp) return;
+          const isAnc = pt.style === 'ancient', isSet = pt.style === 'set5';
+          const haloCol = isAnc ? '#f43f5e' : isSet ? '#34d399' : '#38bdf8';
+          const fit = 44 / Math.max(sp.w, sp.h);
+          const dw = sp.w * fit, dh = sp.h * fit;
+          ctx.save();
+          ctx.globalAlpha = Math.min(0.95, holdA * 0.94);
+          ctx.translate(tx, ty);
+          ctx.strokeStyle = haloCol; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(0, 0, 23 + inv * 5, 0, Math.PI * 2); ctx.stroke();
+          ctx.drawImage(sp.im, -dw * 0.5, -dh * 0.5, dw, dh);
           ctx.restore();
         }
       });
@@ -30295,8 +30659,11 @@
             _drawVfxSp('vfx_art_talisman_fire', fx.x + Math.cos(ta) * rr * 0.82, fx.y + Math.sin(ta) * rr * 0.56 - 6, 18, 0, Math.sin(ta) * 0.4, 0.92 * a);
           }
         } else if (fxSect === 'spirit') {
-          // Razor glowing triple beast claw arc across impact!
-          _drawVfxSp('vfx_slash_claw', fx.x, fx.y - 4, rr * 0.95, rr * 1.35, -0.42, 0.94, _vfxBlend);
+          // Sleek restrained claw accent offset from Vajra Ape so our Heroic Guardian Ape stays 100% unobstructed!
+          const hasApe = (state.guardians || []).some(g => g.id === 'guard_vajra_ape' && Math.hypot(g.x - fx.x, g.y - fx.y) < 95);
+          if (!hasApe) {
+            _drawVfxSp('vfx_slash_claw', fx.x, fx.y - 4, rr * 0.68, rr * 0.96, -0.42, 0.72 * a, _vfxBlend);
+          }
         } else if (fxSect === 'ghost') {
           _drawVfxSp('vfx_slash_ghost', fx.x + rr * 0.16, fx.y, rr * 0.92, rr * 1.42, inv * 0.6, 0.92, _vfxBlend);
         } else {
@@ -30337,135 +30704,26 @@
         for (let i = 1; i < fx.pts.length; i++) {
           _drawVfxSp('vfx_hit_star', fx.pts[i].x, fx.pts[i].y, 30, 30, i * 0.7, 0.90, _vfxBlend);
         }
-      } else if (fx.kind === 'root_gold') {
-        const rr = fx.r * (0.45 + inv * 0.65), blades = (fx.tierIdx || 0) >= 1 && !lowPowerMode ? 4 : 2;
-        ctx.translate(fx.x, fx.y);
-        ctx.strokeStyle = 'rgba(218,176,78,0.42)'; ctx.lineWidth = 4.0; ctx.beginPath(); ctx.arc(0, 0, rr * 0.68, 0, Math.PI * 2); ctx.stroke();
-        for (let k = 0; k < blades; k++) {
-          ctx.save(); ctx.rotate(k * (Math.PI / blades) + 0.28 + inv * 0.12);
-          const len = rr * (k < 2 ? 1.18 : 0.88), w = Math.max(2.2, (k < 2 ? 7.2 : 4.6) * a);
-          ctx.fillStyle = k < 2 ? 'rgba(228,186,78,0.84)' : 'rgba(242,214,122,0.72)'; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.0;
-          ctx.beginPath(); ctx.moveTo(-len, 0); ctx.quadraticCurveTo(0, -w, len, 0); ctx.quadraticCurveTo(0, w, -len, 0); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = GB_IVORY;
-          ctx.beginPath(); ctx.moveTo(-len * 0.78, 0); ctx.quadraticCurveTo(0, -w * 0.34, len * 0.78, 0); ctx.quadraticCurveTo(0, w * 0.34, -len * 0.78, 0); ctx.fill();
-          ctx.restore();
-        }
-      } else if (fx.kind === 'root_wood') {
-        const rr = fx.r * (0.38 + inv * 0.68), arms = (fx.tierIdx || 0) >= 1 ? 4 : 3;
-        ctx.translate(fx.x, fx.y);
-        ctx.save(); ctx.scale(1, 0.64);
-        ctx.strokeStyle = `rgba(${GB_INK_RGB},0.36)`; ctx.lineWidth = 4.4; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = 'rgba(102,184,122,0.72)'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = '#cfead2'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.arc(0, 0, rr * 0.72, 0, Math.PI * 2); ctx.stroke();
-        ctx.restore();
-        ctx.rotate(inv * 2.0);
-        for (let k = 0; k < arms; k++) {
-          ctx.save(); ctx.rotate((k / arms) * Math.PI * 2);
-          ctx.strokeStyle = '#4e9c68'; ctx.lineWidth = 2.8; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(rr * 0.16, 0); ctx.quadraticCurveTo(rr * 0.56, -rr * 0.34, rr * 0.92, -rr * 0.08); ctx.stroke();
-          ctx.fillStyle = '#92d2a2'; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.0;
-          ctx.beginPath(); ctx.ellipse(rr * 0.88, -rr * 0.10, 6.2 * (fx.scale || 1), 2.9 * (fx.scale || 1), -0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.restore();
-        }
-      } else if (fx.kind === 'root_water') {
-        const rr = fx.r * (0.35 + inv * 0.72);
-        ctx.translate(fx.x, fx.y);
-        ctx.save(); ctx.scale(1, 0.58);
-        ctx.fillStyle = 'rgba(82,158,194,0.18)'; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = `rgba(${GB_INK_RGB},0.36)`; ctx.lineWidth = 5.4; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = 'rgba(108,182,216,0.82)'; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = '#e0f0f6'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, 0, rr * 0.66, 0, Math.PI * 2); ctx.stroke();
-        ctx.restore();
-        const drops = lowPowerMode ? 4 : 6;
-        for (let k = 0; k < drops; k++) {
-          const da = (k / drops) * Math.PI * 2 + 0.3;
-          ctx.fillStyle = '#c2e4f2'; ctx.strokeStyle = GB_INK; ctx.lineWidth = 0.95;
-          ctx.beginPath(); ctx.ellipse(Math.cos(da) * rr * 0.62, Math.sin(da) * rr * 0.34 - Math.sin(inv * Math.PI) * rr * 0.42, 2.8, 5.2, Math.cos(da) * 0.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        }
-      } else if (fx.kind === 'root_fire') {
-        const rr = fx.r * (0.36 + inv * 0.70), petals = (fx.tierIdx || 0) >= 2 && !lowPowerMode ? 8 : 6;
-        ctx.translate(fx.x, fx.y);
-        ctx.fillStyle = 'rgba(208,112,56,0.18)'; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.fill();
-        ctx.rotate(inv * 1.4);
-        for (let k = 0; k < petals; k++) {
-          ctx.save(); ctx.rotate((k / petals) * Math.PI * 2);
-          ctx.fillStyle = k % 2 === 0 ? 'rgba(204,78,66,0.82)' : 'rgba(224,138,68,0.82)'; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.1;
-          ctx.beginPath(); ctx.moveTo(0, -rr * 0.12); ctx.quadraticCurveTo(rr * 0.34, -rr * 0.56, 0, -rr * 1.02); ctx.quadraticCurveTo(-rr * 0.34, -rr * 0.56, 0, -rr * 0.12); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#f6df98';
-          ctx.beginPath(); ctx.moveTo(0, -rr * 0.16); ctx.quadraticCurveTo(rr * 0.15, -rr * 0.44, 0, -rr * 0.68); ctx.quadraticCurveTo(-rr * 0.15, -rr * 0.44, 0, -rr * 0.16); ctx.fill();
-          ctx.restore();
-        }
-      } else if (fx.kind === 'root_earth') {
-        const rr = fx.r * (0.48 + inv * 0.56), fall = Math.pow(a, 2.0) * 44 * (fx.scale || 1);
-        _drawVfxSp('vfx_seal_jade', fx.x, fx.y + 4, rr * 2.05, rr * 2.05, 0, 0.82 * a, _vfxBlend, false, 0.70);
-        if (inv < 0.65) {
-          const sFade = inv < 0.38 ? 1.0 : Math.max(0, 1 - (inv - 0.38) / 0.27);
-          _drawVfxSp('vfx_art_jade_seal', fx.x - rr * 0.36, fx.y - rr * 0.28 - fall, 38, 0, 0, 0.92 * sFade);
-        }
-      } else if (fx.kind === 'root_lightning') {
-        const rr = fx.r * (0.40 + inv * 0.68), rays = lowPowerMode ? 6 : 8;
-        ctx.translate(fx.x, fx.y);
-        ctx.save(); ctx.scale(1, 0.58);
-        ctx.strokeStyle = `rgba(${GB_INK_RGB},0.46)`; ctx.lineWidth = 5.8; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = 'rgba(176,128,208,0.82)'; ctx.lineWidth = 3.8; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = '#f4dc8a'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, rr * 0.74, 0, Math.PI * 2); ctx.stroke();
-        ctx.restore();
-        for (let k = 0; k < rays; k++) {
-          const ra = (k / rays) * Math.PI * 2 + inv * 0.8;
-          ctx.strokeStyle = k % 2 === 0 ? '#f0cf72' : '#c496dc'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ra + 0.18) * rr * 0.52, Math.sin(ra + 0.18) * rr * 0.36); ctx.lineTo(Math.cos(ra) * rr * 0.96, Math.sin(ra) * rr * 0.62); ctx.stroke();
-        }
-      } else if (fx.kind === 'root_wind') {
-        const rr = fx.r * (0.40 + inv * 0.68), arcs = (fx.tierIdx || 0) >= 1 ? 4 : 3;
-        ctx.translate(fx.x, fx.y); ctx.rotate(inv * Math.PI * 3.2); ctx.lineCap = 'round';
-        for (let k = 0; k < arcs; k++) {
-          const sa = (k / arcs) * Math.PI * 2;
-          ctx.strokeStyle = `rgba(${GB_INK_RGB},0.42)`; ctx.lineWidth = 6.8; ctx.beginPath(); ctx.arc(0, 0, rr * 0.86, sa, sa + 1.05); ctx.stroke();
-          ctx.strokeStyle = '#6ec2aa'; ctx.lineWidth = 3.0; ctx.beginPath(); ctx.arc(0, 0, rr * 0.84, sa + 0.06, sa + 0.98); ctx.stroke();
-          ctx.strokeStyle = GB_IVORY; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, rr * 0.56, sa + 0.2, sa + 0.85); ctx.stroke();
-        }
-      } else if (fx.kind === 'root_ice') {
-        const rr = fx.r * (0.42 + inv * 0.64);
-        ctx.translate(fx.x, fx.y); ctx.rotate(inv * 0.65);
-        ctx.fillStyle = 'rgba(116,184,214,0.18)'; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = `rgba(${GB_INK_RGB},0.42)`; ctx.lineWidth = 4.0;
-        ctx.beginPath(); for (let k = 0; k < 6; k++) { const ca = (k / 6) * Math.PI * 2; if (k === 0) ctx.moveTo(Math.cos(ca) * rr, Math.sin(ca) * rr); else ctx.lineTo(Math.cos(ca) * rr, Math.sin(ca) * rr); } ctx.closePath(); ctx.stroke();
-        ctx.strokeStyle = '#a8d8ec'; ctx.lineWidth = 2.0; ctx.stroke();
-        for (let k = 0; k < 6; k++) {
-          ctx.save(); ctx.rotate((k / 6) * Math.PI * 2);
-          ctx.strokeStyle = '#e4f2f8'; ctx.lineWidth = 2.0; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(rr * 0.96, 0); ctx.stroke();
-          if (!lowPowerMode) { ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(rr * 0.55, 0); ctx.lineTo(rr * 0.74, -rr * 0.18); ctx.moveTo(rr * 0.55, 0); ctx.lineTo(rr * 0.74, rr * 0.18); ctx.stroke(); }
-          ctx.restore();
-        }
-      } else if (fx.kind === 'root_dark') {
-        const rr = fx.r * (0.44 + inv * 0.62), w = Math.max(3, rr * 0.24 * a);
-        ctx.translate(fx.x, fx.y); ctx.rotate(-0.48);
-        ctx.fillStyle = 'rgba(132,84,166,0.34)';
-        ctx.beginPath(); ctx.moveTo(-rr * 1.15, 0); ctx.quadraticCurveTo(0, -w * 1.9, rr * 1.15, 0); ctx.quadraticCurveTo(0, w * 1.9, -rr * 1.15, 0); ctx.fill();
-        ctx.fillStyle = '#281834'; ctx.strokeStyle = '#c496dc'; ctx.lineWidth = 2.2;
-        ctx.beginPath(); ctx.moveTo(-rr, 0); ctx.quadraticCurveTo(0, -w, rr, 0); ctx.quadraticCurveTo(0, w, -rr, 0); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = `rgba(${GB_IVORY_RGB},0.82)`; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(-rr * 0.65, 0); ctx.lineTo(rr * 0.65, 0); ctx.stroke();
-        ctx.strokeStyle = 'rgba(168,124,196,0.56)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, rr * 0.68, 0, Math.PI * 2); ctx.stroke();
-      } else if (fx.kind === 'root_chaos_burst') {
-        const rr = fx.r * (0.40 + inv * 0.66), c5 = ['#e6be58', '#68b0d4', '#68be86', '#df8852', '#ccb07e'];
-        ctx.save(); ctx.translate(fx.x, fx.y); ctx.scale(1, 0.60); ctx.rotate(inv * 1.2);
-        ctx.fillStyle = 'rgba(208,132,162,0.18)'; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = `rgba(${GB_INK_RGB},0.48)`; ctx.lineWidth = 4.6;
-        ctx.beginPath(); for (let k = 0; k < 8; k++) { const oa = (k / 8) * Math.PI * 2; if (k === 0) ctx.moveTo(Math.cos(oa) * rr, Math.sin(oa) * rr); else ctx.lineTo(Math.cos(oa) * rr, Math.sin(oa) * rr); } ctx.closePath(); ctx.stroke();
-        ctx.strokeStyle = '#d892b0'; ctx.lineWidth = 2.4; ctx.stroke();
-        for (let k = 0; k < 5; k++) {
-          const a0 = (k / 5) * Math.PI * 2, a1 = a0 + (Math.PI * 2) / 5 - 0.14;
-          ctx.strokeStyle = c5[k]; ctx.lineWidth = 4.8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, rr * 0.84, a0, a1); ctx.stroke();
-          ctx.strokeStyle = `rgba(${GB_IVORY_RGB},0.78)`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a0) * rr * 0.78, Math.sin(a0) * rr * 0.78); ctx.stroke();
-        }
-        ctx.strokeStyle = '#f2d680'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(0, 0, rr * 0.44, 0, Math.PI * 2); ctx.stroke();
-        ctx.restore();
-        _gbDrawMistBeam(ctx, fx.x, fx.y + 6, 235, Math.max(4, fx.r * 0.24 * a), '208,132,162', 0.72, '228,192,98');
-        for (let k = 0; k < 5; k++) {
-          const oa = (k / 5) * Math.PI * 2 + inv * 2.2;
-          ctx.fillStyle = c5[k]; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.2;
-          ctx.beginPath(); ctx.arc(fx.x + Math.cos(oa) * rr * 0.92, fx.y + Math.sin(oa) * rr * 0.54 - 8, 5.2 * a + 1.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (fx.kind === 'root_gold' || fx.kind === 'root_wood' || fx.kind === 'root_water' || fx.kind === 'root_fire' || fx.kind === 'root_earth' || fx.kind === 'root_lightning' || fx.kind === 'root_wind' || fx.kind === 'root_ice' || fx.kind === 'root_dark' || fx.kind === 'root_chaos_burst') {
+        // v1.0.75 Plan A: All 10 Spirit Root Resonance floor halos are ALREADY drawn cleanly on Pass 0.5 Floor Layer!
+        // Here we add only a crisp, restrained hand-painted accent so Spirit Roots feel refined, never noisy!
+        const rr = Math.max(28, (fx.r || 56) * (0.62 + inv * 0.36));
+        if (fx.kind === 'root_gold' || fx.kind === 'root_wind') {
+          _drawVfxSp('vfx_slash_sword', fx.x, fx.y - 2, Math.min(78, rr * 0.85), Math.min(115, rr * 1.25), -0.35 + inv * 0.45, 0.72 * a, _vfxBlend);
+        } else if (fx.kind === 'root_dark') {
+          _drawVfxSp('vfx_slash_ghost', fx.x, fx.y - 2, Math.min(76, rr * 0.82), Math.min(110, rr * 1.22), -0.45, 0.76 * a, _vfxBlend);
+        } else if (fx.kind === 'root_earth' && inv < 0.62) {
+          const sFade = inv < 0.36 ? 1.0 : Math.max(0, 1 - (inv - 0.36) / 0.26);
+          _drawVfxSp('vfx_art_jade_seal', fx.x - rr * 0.34, fx.y - rr * 0.24 - Math.pow(a, 2) * 32, 34, 0, 0, 0.88 * sFade);
+        } else if (fx.kind === 'root_chaos_burst') {
+          const c5 = ['#e6be58', '#68b0d4', '#68be86', '#df8852', '#ccb07e'];
+          for (let k = 0; k < 5; k++) {
+            const oa = (k / 5) * Math.PI * 2 + inv * 2.0;
+            ctx.fillStyle = c5[k]; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.1;
+            ctx.beginPath(); ctx.arc(fx.x + Math.cos(oa) * rr * 0.88, fx.y + Math.sin(oa) * rr * 0.52 - 6, 4.2 * a + 1.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+        } else {
+          _drawVfxSp('vfx_hit_star', fx.x, fx.y - 2, Math.min(44, rr * 0.62), Math.min(44, rr * 0.62), inv * 0.4, 0.65 * a, _vfxBlend);
         }
       } else if (fx.kind === 'manifest') {
         // v1.0.74 Airy Style B/C Spirit Phantoms & Compact Hand-Painted Artifacts (ZERO opaque glow disks or center walls!)
@@ -30528,73 +30786,24 @@
         }
         ctx.restore();
       } else if (fx.kind === 'proc_sigil') {
-          const rr = (fx.r || 60) * (0.58 + inv * 0.56);
-          const isAnc = fx.style === 'ancient', isSet = fx.style === 'set5';
-          const mainRgb = isAnc ? '200,75,82' : isSet ? '82,178,130' : '176,130,200';
-          const mainCol = isAnc ? '#d4626a' : isSet ? '#58b484' : '#b488cc';
-          ctx.translate(fx.x, fx.y); ctx.scale(1, 0.54); ctx.lineJoin = 'round';
-          if (isSet) {
-            ctx.rotate(inv * 0.45);
-            const drawOct = (rad) => {
-              ctx.beginPath();
-              for (let k = 0; k < 8; k++) {
-                const oa = (k / 8) * Math.PI * 2 + Math.PI / 8;
-                const px = Math.cos(oa) * rad, py = Math.sin(oa) * rad;
-                if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-              }
-              ctx.closePath();
-            };
-            ctx.fillStyle = `rgba(${mainRgb},${(0.19 * a).toFixed(3)})`; drawOct(rr); ctx.fill();
-            ctx.strokeStyle = `rgba(${GB_INK_RGB},${(0.68 * a).toFixed(3)})`; ctx.lineWidth = 4.6; drawOct(rr); ctx.stroke();
-            ctx.strokeStyle = mainCol; ctx.lineWidth = 2.4; drawOct(rr); ctx.stroke();
-            if (!lowPowerMode) {
-              ctx.rotate(-inv * 0.9);
-              ctx.strokeStyle = `rgba(232,196,104,${(0.90 * a).toFixed(3)})`; ctx.lineWidth = 1.5; drawOct(rr * 0.72); ctx.stroke();
-              ctx.fillStyle = `rgba(${GB_IVORY_RGB},${(0.85 * a).toFixed(3)})`;
-              for (let k = 0; k < 4; k++) { const oa = (k / 4) * Math.PI * 2; ctx.beginPath(); ctx.arc(Math.cos(oa) * rr * 0.72, Math.sin(oa) * rr * 0.72, 2.2, 0, Math.PI * 2); ctx.fill(); }
-            }
-          } else {
-            ctx.fillStyle = `rgba(${mainRgb},${((isAnc ? 0.19 : 0.15) * a).toFixed(3)})`;
-            ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = `rgba(${GB_INK_RGB},${(0.68 * a).toFixed(3)})`; ctx.lineWidth = isAnc ? 4.8 : 4.2;
-            ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
-            ctx.strokeStyle = mainCol; ctx.lineWidth = isAnc ? 2.5 : 2.1;
-            ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
-            if (!lowPowerMode) {
-              ctx.rotate(isAnc ? inv * 0.8 : -inv * 0.5);
-              ctx.strokeStyle = `rgba(232,196,104,${(0.92 * a).toFixed(3)})`; ctx.lineWidth = 1.5;
-              ctx.beginPath(); ctx.arc(0, 0, rr * 0.74, 0, Math.PI * 2); ctx.stroke();
-              if (isAnc) {
-                for (let k = 0; k < 4; k++) {
-                  ctx.save(); ctx.rotate((k / 4) * Math.PI * 2); ctx.translate(rr, 0); ctx.rotate(Math.PI / 4);
-                  ctx.fillStyle = '#e8c468'; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.2;
-                  ctx.fillRect(-3.6, -3.6, 7.2, 7.2); ctx.strokeRect(-3.6, -3.6, 7.2, 7.2);
-                  ctx.restore();
-                }
-              } else {
-                for (let k = 0; k < 8; k++) {
-                  const ta = (k / 8) * Math.PI * 2;
-                  ctx.beginPath(); ctx.moveTo(Math.cos(ta) * rr * 0.84, Math.sin(ta) * rr * 0.84); ctx.lineTo(Math.cos(ta) * rr * 1.04, Math.sin(ta) * rr * 1.04); ctx.stroke();
-                }
-              }
-            }
-          }
+        // v1.0.75 Plan A: Hand-painted Green Set / Ancient / Realm floor sigils are ALREADY rendered on Floor Layer (Pass 0.5)
+        // and miniature Relic/Set crests hover calmly in yEntities (state.procTotems)! Zero over-character circle clutter!
       } else {
-        // v1.0.74 Low-Occlusion Over-Layer Accent for ring/pop (Floor Formation / Magma / Frost / Thunder Decal ALREADY drawn under characters on Floor Layer D!)
-        const rr = Math.max(24, (fx.r || 60) * (0.55 + inv * 0.45));
-        if (fxSect === 'spirit') {
-          // 🐾 靈獸山：俐落三道流光獸爪斜斬！
-          _drawVfxSp('vfx_slash_claw', fx.x, fx.y - 4, Math.min(115, rr * 0.92), Math.min(165, rr * 1.38), -0.42, 0.92 * a, _vfxBlend);
+        // v1.0.75 Plan A Noise Purge: Minor bullet/death rings emit ONLY a whisper-clean hit star glint!
+        // Only primary (fx.major) AoE skill casts draw a crisp, restrained sect silk slash!
+        const rr = Math.max(20, (fx.r || 54) * (0.55 + inv * 0.40));
+        if (!fx.major) {
+          _drawVfxSp('vfx_hit_star', fx.x, fx.y, Math.min(34, rr * 0.48), Math.min(34, rr * 0.48), inv * 0.4, 0.46 * a, _vfxBlend);
+        } else if (fxSect === 'spirit') {
+          _drawVfxSp('vfx_slash_claw', fx.x, fx.y - 4, Math.min(96, rr * 0.84), Math.min(136, rr * 1.22), -0.42, 0.84 * a, _vfxBlend);
         } else if (fxSect === 'blade') {
-          // 🔪 血焰刀門：俐落空心赤焰月牙外緣掃過！
-          _drawVfxSp('vfx_slash_blade', fx.x + rr * 0.22, fx.y, Math.min(110, rr * 0.88), Math.min(175, rr * 1.48), 0.35 + inv * 0.45, 0.88 * a, _vfxBlend);
+          _drawVfxSp('vfx_slash_blade', fx.x + rr * 0.20, fx.y, Math.min(96, rr * 0.82), Math.min(148, rr * 1.32), 0.35 + inv * 0.45, 0.84 * a, _vfxBlend);
         } else if (fxSect === 'ghost') {
-          _drawVfxSp('vfx_slash_ghost', fx.x + rr * 0.14, fx.y, Math.min(100, rr * 0.84), Math.min(155, rr * 1.35), -0.35 - inv * 0.4, 0.84 * a, _vfxBlend);
+          _drawVfxSp('vfx_slash_ghost', fx.x + rr * 0.14, fx.y, Math.min(88, rr * 0.78), Math.min(134, rr * 1.20), -0.35 - inv * 0.4, 0.78 * a, _vfxBlend);
         } else if (fxSect === 'sword') {
-          _drawVfxSp('vfx_slash_sword', fx.x + rr * 0.16, fx.y, Math.min(105, rr * 0.86), Math.min(160, rr * 1.40), -0.25 + inv * 0.4, 0.85 * a, _vfxBlend);
+          _drawVfxSp('vfx_slash_sword', fx.x + rr * 0.16, fx.y, Math.min(92, rr * 0.80), Math.min(140, rr * 1.24), -0.25 + inv * 0.4, 0.80 * a, _vfxBlend);
         } else {
-          // Talisman / Artifact / Realm: clean crisp impact glint only (zero extra circle over monsters!)
-          _drawVfxSp('vfx_hit_star', fx.x, fx.y, Math.min(54, rr * 0.65), Math.min(54, rr * 0.65), inv * 0.5, 0.78 * a, _vfxBlend);
+          _drawVfxSp('vfx_hit_star', fx.x, fx.y, Math.min(46, rr * 0.56), Math.min(46, rr * 0.56), inv * 0.5, 0.72 * a, _vfxBlend);
         }
       }
       if (fx.chaosRim) {
@@ -30673,14 +30882,15 @@
       const popSc = f.isDmg ? (el < 0.11 ? 1.42 - (el / 0.11) * 0.42 : 1.0) : (f.priority >= 2 && el < 0.12 ? 1.18 - (el / 0.12) * 0.18 : 1.0);
       ctx.save();
       const _fadeFrac = (!f.isDmg && (f.priority || f.isCrit)) ? 0.22 : 0.36;
-      ctx.globalAlpha = Math.min(1, f.life / (f.maxLife * _fadeFrac));
+      const _dmgDamp = (f.isDmg && !f.isCrit) ? 0.80 : (f.isDmg ? 0.94 : 1.0);
+      ctx.globalAlpha = Math.min(1, f.life / (f.maxLife * _fadeFrac)) * _dmgDamp;
       ctx.translate(f.x, f.y);
       ctx.scale(popSc, popSc);
       ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-      // Iconic RO Spiky Crimson-Gold CRIT Starburst Bubble behind Critical Damage!
+      // Sleeker RO Spiky Crimson-Gold CRIT Starburst Bubble behind Critical Damage (never buries Guardians!)
       if (f.isDmg && f.isCrit) {
-        const spikes = lowPowerMode ? 8 : 12;
-        const rx = Math.max(22, f.text.length * 5.8 + 11), ry = 14.5;
+        const spikes = lowPowerMode ? 8 : 10;
+        const rx = Math.max(18, f.text.length * 4.8 + 8), ry = 11.8;
         if (lowPowerMode) {
           ctx.fillStyle = '#ea580c';
         } else {
