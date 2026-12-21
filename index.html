@@ -3247,6 +3247,7 @@
           <button id="btnToggleMute" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="音效">🔊</button>
           <button id="btnTogglePerf" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="省電降溫模式（手機建議開啟：鎖 30FPS＋1.75×高清解析度＋貼圖快取＋關閉濾鏡大幅降低發燙）">🔋<span class="hud-desktop-only"> 省電</span></button>
           <button id="btnToggleVfx" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="技能特效強度（切換：✨ 標準 ／ 🌟 華麗 ／ 🔹 精簡）">✨<span class="hud-desktop-only"> 標準</span></button>
+          <button id="btnToggleDmg" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="開啟／關閉戰鬥傷害數字（保留重要破防、套裝與事件提示）">💥<span class="hud-desktop-only"> 傷字</span></button>
           <button id="btnHudChars" class="hidden desktop-inline-flex hud-ctrl-btn xian-btn px-2 py-1 text-xs items-center gap-1 border-[#eab308]/80 text-[#fde68a]" title="切換／管理 6 個角色格">👥<span class="hud-desktop-only"> 角色</span></button>
           <button id="btnHudSave" class="hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="存檔與 Google 雲端同步">💾<span class="hud-desktop-only"> 存檔</span><span id="hudCloudDot" class="hidden inline-block w-2 h-2 rounded-full ml-0.5 align-middle"></span></button>
           <button id="btnToggleAuto" class="hidden hud-ctrl-btn xian-btn px-2 py-1 text-xs" title="自動巡獵（熟練玩家級走位閃避、避開紅圈與蓄力衝刺、殘血優先回血，傷害100%；極限高難王手操仍更穩）＋自動選取推薦功法 [G]">🤖<span class="hud-desktop-only"> 巡獵</span></button>
@@ -3850,6 +3851,7 @@
         <button id="btnPauseStats" class="xian-btn px-2.5 py-2 text-xs">☯️ 仙資</button>
         <button id="btnPausePerf" class="xian-btn px-2.5 py-2 text-xs">🔋 省電</button>
         <button id="btnPauseVfx" class="xian-btn px-2.5 py-2 text-xs">✨ 特效：標準</button>
+        <button id="btnPauseDmg" class="xian-btn px-2.5 py-2 text-xs">💥 傷害數字：開</button>
         <button id="btnPauseChars" class="xian-btn px-2.5 py-2 text-xs border-[#eab308]/80 text-[#fde68a]">👥 換角</button>
         <button id="btnPauseSave" class="xian-btn px-2.5 py-2 text-xs">💾 存檔</button>
         <button id="btnPauseReturn" class="xian-btn px-2.5 py-2 text-xs">🌀 坊市</button>
@@ -8872,7 +8874,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.75';
+  const CLIENT_BUILD = '1.0.76';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -20075,6 +20077,43 @@
   const canvas = document.getElementById('gameCanvas'), ctx = canvas.getContext('2d', { alpha: false });
   const PERF_STORAGE_KEY = 'frxx_low_power_v1';
   const VFX_STORAGE_KEY = 'frxx_vfx_quality_v1';
+  const DMG_NUM_STORAGE_KEY = 'frxx_show_dmg_num_v1';
+  let showDmgNums = (() => {
+    try {
+      const saved = localStorage.getItem(DMG_NUM_STORAGE_KEY);
+      if (saved === '0') return false;
+      if (saved === '1') return true;
+    } catch (_) {}
+    return true;
+  })();
+  function updateDmgNumUI() {
+    const b = document.getElementById('btnToggleDmg');
+    if (b) {
+      b.innerHTML = showDmgNums ? '💥<span class="hud-desktop-only"> 傷字</span>' : '🚫<span class="hud-desktop-only"> 關傷字</span>';
+      b.style.borderColor = showDmgNums ? '#eab308' : '#64748b';
+      b.style.color = showDmgNums ? '#fef08a' : '#94a3b8';
+    }
+    const bp = document.getElementById('btnPauseDmg');
+    if (bp) {
+      bp.textContent = showDmgNums ? '💥 傷害數字：開' : '🚫 傷害數字：關';
+      bp.style.borderColor = showDmgNums ? '#eab308' : '#64748b';
+      bp.style.color = showDmgNums ? '#fef08a' : '#cbd5e1';
+    }
+  }
+  function setShowDmgNums(on, showToast = false) {
+    showDmgNums = !!on;
+    try { localStorage.setItem(DMG_NUM_STORAGE_KEY, showDmgNums ? '1' : '0'); } catch (_) {}
+    if (!showDmgNums && state && Array.isArray(state.floatTexts)) {
+      state.floatTexts = state.floatTexts.filter(f => !f.isDmg);
+    }
+    updateDmgNumUI();
+    if (showToast) {
+      showZoneToast(
+        showDmgNums ? '💥 傷害數字：已開啟' : '🚫 傷害數字：已關閉',
+        showDmgNums ? '已恢復顯示戰鬥傷害跳字（同目標連擊自動合併）。' : '已隱藏戰鬥傷害跳字，釋放戰場視野（重要狀態與事件提示照常顯示）。'
+      );
+    }
+  }
   const VFX_PROFILES = {
     high:     { id: 'high',     label: '華麗', icon: '🌟', color: '#fde047', border: '#eab308', alphaBoost: 0.96, zoneAlpha: 0.88, projAlphaMin: 0.95, glow: 0.92, hitFx: 0.78, maxFx: 48, maxHitFx: 12, maxP: 82, maxDmgNums: 26, floorCap: 5, pScale: 1.05, manifestScale: 1.06, manifestDur: 1.25, desc: '常駐真靈護法＋手繪御器載體＋流光與完整陣紋！' },
     standard: { id: 'standard', label: '標準', icon: '✨', color: '#5eead4', border: '#14b8a6', alphaBoost: 0.90, zoneAlpha: 0.80, projAlphaMin: 0.92, glow: 0.68, hitFx: 0.58, maxFx: 36, maxHitFx: 8,  maxP: 54, maxDmgNums: 20, floorCap: 3, pScale: 0.82, manifestScale: 1.00, manifestDur: 1.18, desc: '常駐金剛／鳳凰護法與懸浮法寶，清除高頻閃爍雜訊並自動合併跳字！' },
@@ -20177,7 +20216,7 @@
   window.addEventListener('resize', resizeCanvas);
   window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 80));
   if (window.visualViewport) window.visualViewport.addEventListener('resize', resizeCanvas);
-  updatePerfModeUI(); updateVfxQualityUI(); resizeCanvas();
+  updatePerfModeUI(); updateVfxQualityUI(); updateDmgNumUI(); resizeCanvas();
 
   let scene = 'title', townTime = 0, activeModal = null, state = null;
   let bagPendingNewLoot = 0, _bagLiveLastHudTs = 0;
@@ -22039,6 +22078,7 @@
 
   function addFloatText(x, y, text, color = '#fff', size = 14, isCrit = false, isDmg = false, opts = null) {
     if (!state || bgInTick) return;
+    if (isDmg && !showDmgNums) return;
     const vc = getVfxCfg();
     const maxF = lowPowerMode ? Math.min(18, vc.maxDmgNums || 18) : (vc.maxDmgNums || 22);
     const pri = !isDmg ? ((opts && opts.priority) ? opts.priority : (isCrit ? 1 : 0)) : 0;
@@ -30878,6 +30918,7 @@
     // Classic RO Bouncing Parabolic Damage Numbers + Spiky Crimson-Gold CRIT Starburst!
     for (let _ftPass = 0; _ftPass < 2; _ftPass++) for (const f of state.floatTexts) {
       if ((_ftPass === 0) !== !!f.isDmg) continue;
+      if (f.isDmg && !showDmgNums) continue;
       const el = f.maxLife - f.life;
       const popSc = f.isDmg ? (el < 0.11 ? 1.42 - (el / 0.11) * 0.42 : 1.0) : (f.priority >= 2 && el < 0.12 ? 1.18 - (el / 0.12) * 0.18 : 1.0);
       ctx.save();
@@ -38305,7 +38346,7 @@
     document.getElementById('townBottomBar').classList.add('hidden');
     const _hlsT = document.getElementById('hudLeftShortcuts'); if (_hlsT) _hlsT.classList.add('hidden');
     const _twf = document.getElementById('townWarpFab'); if (_twf) _twf.classList.remove('hidden');
-    ['btnToggleMute','btnTogglePerf','btnToggleVfx','btnHudSave'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('hud-combat-hide-mob'); });
+    ['btnToggleMute','btnTogglePerf','btnToggleVfx','btnToggleDmg','btnHudSave'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('hud-combat-hide-mob'); });
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause','hudLvPenalty'].forEach(id => document.getElementById(id).classList.add('hidden'));
     const _xtSalv = salvagePendingXutianLootOnTown();
     renderHudAvatar(); updateHud(1);
@@ -38336,7 +38377,7 @@
     state = createCombatState(stageId, null, false, curDiff); recalcStats(); state.player.hp = state.player.maxHp;
     ['townTopBanner','townSocialBar','townBottleneckBanner','townBottomBar','townNearbyHint','townWarpFab'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     const _hlsC = document.getElementById('hudLeftShortcuts'); if (_hlsC) _hlsC.classList.remove('hidden');
-    ['btnToggleMute','btnTogglePerf','btnToggleVfx','btnHudSave'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hud-combat-hide-mob'); });
+    ['btnToggleMute','btnTogglePerf','btnToggleVfx','btnToggleDmg','btnHudSave'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hud-combat-hide-mob'); });
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
     const dCfg = STAGE_DIFFICULTIES[curDiff];
@@ -38361,7 +38402,7 @@
     state = createCombatState(tr.id, tr); recalcStats(); state.player.hp = state.player.maxHp;
     ['townTopBanner','townSocialBar','townBottleneckBanner','townBottomBar','townNearbyHint','townWarpFab'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     const _hlsC = document.getElementById('hudLeftShortcuts'); if (_hlsC) _hlsC.classList.remove('hidden');
-    ['btnToggleMute','btnTogglePerf','btnToggleVfx','btnHudSave'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hud-combat-hide-mob'); });
+    ['btnToggleMute','btnTogglePerf','btnToggleVfx','btnToggleDmg','btnHudSave'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hud-combat-hide-mob'); });
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
     const tok = TRIAL_TOKEN_MAP[tr.tokenId];
@@ -38393,7 +38434,7 @@
     recalcStats(); state.player.hp = state.player.maxHp;
     ['townTopBanner','townSocialBar','townBottleneckBanner','townBottomBar','townNearbyHint','townWarpFab'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     const _hlsC = document.getElementById('hudLeftShortcuts'); if (_hlsC) _hlsC.classList.remove('hidden');
-    ['btnToggleMute','btnTogglePerf','btnToggleVfx','btnHudSave'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hud-combat-hide-mob'); });
+    ['btnToggleMute','btnTogglePerf','btnToggleVfx','btnToggleDmg','btnHudSave'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hud-combat-hide-mob'); });
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
     const etInfo = getEndlessTierInfo(effStart);
@@ -38518,7 +38559,7 @@
     recalcStats(); state.player.hp = state.player.maxHp;
     ['townTopBanner','townSocialBar','townBottleneckBanner','townBottomBar','townNearbyHint','townWarpFab'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     const _hlsC = document.getElementById('hudLeftShortcuts'); if (_hlsC) _hlsC.classList.remove('hidden');
-    ['btnToggleMute','btnTogglePerf','btnToggleVfx','btnHudSave'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hud-combat-hide-mob'); });
+    ['btnToggleMute','btnTogglePerf','btnToggleVfx','btnToggleDmg','btnHudSave'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hud-combat-hide-mob'); });
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause'].forEach(id => document.getElementById(id).classList.remove('hidden'));
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
     const costNote = st.isFree ? '（今日免費場）' : `（消耗 ${st.nextCost.toLocaleString()} 💎）`;
@@ -41083,6 +41124,10 @@
   if (btnToggleVfxEl) btnToggleVfxEl.onclick = () => { sfx.init(); cycleVfxQuality(); };
   const btnPauseVfxEl = document.getElementById('btnPauseVfx');
   if (btnPauseVfxEl) btnPauseVfxEl.onclick = () => { sfx.init(); cycleVfxQuality(); };
+  const btnToggleDmgEl = document.getElementById('btnToggleDmg');
+  if (btnToggleDmgEl) btnToggleDmgEl.onclick = () => { sfx.init(); setShowDmgNums(!showDmgNums, true); };
+  const btnPauseDmgEl = document.getElementById('btnPauseDmg');
+  if (btnPauseDmgEl) btnPauseDmgEl.onclick = () => { sfx.init(); setShowDmgNums(!showDmgNums, true); };
   const btnPauseMountsEl = document.getElementById('btnPauseMounts');
   if (btnPauseMountsEl) btnPauseMountsEl.onclick = () => { sfx.init(); openMountModal(); };
 
