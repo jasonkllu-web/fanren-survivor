@@ -4470,7 +4470,7 @@
     { tier: 1, name: '煉氣期', short: '煉氣', minLv: 10,  color: '#0d9488', hpBonus: 70,   atkBonus: 0.22, perkName: '靈識初開・護體靈光', perkDesc: '法寶溫養上限增至 3 件；神通冷卻 -5%、移速 +5%；每 18 秒自動凝聚【護體靈光】抵擋 1 次小怪受擊（首領／小王減傷 25%）', desc: '引氣入體！解鎖 28 招煉氣期修仙法術與長春心法，法寶溫養增至 3 件' },
     { tier: 2, name: '築基期', short: '築基', minLv: 30,  color: '#2563eb', hpBonus: 180,  atkBonus: 0.52, perkName: '御風縮地・築基靈感', perkDesc: '法寶溫養上限增至 4 件；瞬移冷卻 -15% 且原地殘留靈爆緩速敵人；每次局內選功法重骰次數增至 2 次', desc: '大道築基！擇一踏入七大流派、解鎖築基神通與破境副本，法寶溫養增至 4 件！' },
     { tier: 3, name: '結丹期', short: '結丹', minLv: 60,  color: '#d97706', hpBonus: 390,  atkBonus: 0.96, perkName: '金丹靈壓・丹紋破甲', perkDesc: '法寶溫養上限增至 5 件；每 9.5 秒自動綻放金丹靈壓震退周圍小怪，並施加 3 秒【破甲】（降防 35%、受傷害 +6%）', desc: '凝結金丹！解鎖結丹神通與宗門結丹絕學，法寶溫養增至 5 件！' },
-    { tier: 4, name: '元嬰期', short: '元嬰', minLv: 100, color: '#9333ea', hpBonus: 720,  atkBonus: 1.66, perkName: '元嬰法相協戰・出竅保命', perkDesc: '等級上限突破至 Lv.150、法寶溫養上限增至 6 件；元嬰法相每 3.0 秒降下金色天雷協戰（化神期升格雙雷並吃最高系別傷）；每場限 1 次瀕死【元嬰出竅】回 40% 血並瞬移脫險', desc: '碎丹成嬰！等級上限提升至 Lv.150，解鎖元嬰大道與宗門終極神通，達 Lv.150 並集齊兩枚魔劫信物即可突破化神！' },
+    { tier: 4, name: '元嬰期', short: '元嬰', minLv: 100, color: '#9333ea', hpBonus: 720,  atkBonus: 1.66, perkName: '元嬰法相協戰・出竅保命', perkDesc: '等級上限突破至 Lv.150、法寶溫養上限增至 6 件；元嬰法相依冷卻每 1.5～2.7 秒降下高威金色天雷協戰並施加 3 秒破甲（化神期升格雙雷、吃最高系別傷）；每場限 1 次瀕死【元嬰出竅】回 40% 血並瞬移脫險', desc: '碎丹成嬰！等級上限提升至 Lv.150，解鎖元嬰大道與宗門終極神通，達 Lv.150 並集齊兩枚魔劫信物即可突破化神！' },
     { tier: 5, name: '化神期', short: '化神', minLv: 150, color: '#e879f9', hpBonus: 1650, atkBonus: 2.90, perkName: '天地元氣領域・乾坤玉帶', perkDesc: '等級上限突破至 Lv.200、解鎖第 8 裝備位【🎗️ 乾坤玉帶】（修羅限定掉落・萬用魔核玄槽）、仙資單項上限 100、法寶溫養增至 7 件、每場可雙神通質變；每 10 秒展開 3.5 秒【天地元氣領域】（全場敵傷 -20%、領域內受我方傷害 +25%、自身每秒回血 4%）', desc: '溝通天地元氣！等級上限達 Lv.200，解鎖第 8 裝備位【乾坤玉帶】、雙神通質變與七大宗門化神鎮界絕學！' },
   ];
   const REALM_THRESHOLDS = { 1: 10, 2: 30, 3: 60, 4: 100, 5: 150 };
@@ -5164,8 +5164,8 @@
       set2Desc: '靈蟲與傀儡全神通傷害 +36%、移速 +16%、冷卻 -10%',
       set4Desc: '3大流派套裝（百蟲御靈／大衍神機／萬妖噬魂），3件共鳴・5件大道質變！',
       specs: [
-        { id: 'sp_swarm', name: '噬金蟲王流', icon: '🐝', desc: '所有靈蟲／妖獸召喚物連咬次數 +2、追擊速度 +25%，且全靈獸山神通傷害 +16%' },
-        { id: 'sp_puppet', name: '大衍傀儡流', icon: '🤖', desc: '所有傀儡召喚技額外 +1 尊傀儡，砲擊附帶爆裂暈眩，且傀儡與靈砲神通傷害 +22%' },
+        { id: 'sp_swarm', name: '噬金蟲王流', icon: '🐝', desc: '所有靈蟲／妖獸召喚物連咬次數 +2、追擊速度 +25%（同步縮短打王重咬間隔），且全靈獸山神通傷害 +16%' },
+        { id: 'sp_puppet', name: '大衍傀儡流', icon: '🤖', desc: '主角左右常駐 2 尊大衍金甲傀儡！全靈獸山神通對首領 +28% 傷，每施放 2 次任意靈獸山神通雙傀儡齊轟巨型靈能大砲貫穿引爆暈眩；傀儡／靈砲本體再 +25% 傷、+1 尊傀儡、爆徑 +20% 並附爆裂暈眩' },
       ],
     },
     ghost: {
@@ -5182,7 +5182,7 @@
       set2Desc: '魔道法術傷害 +34%、閃避 +10%、暴傷 +30%',
       set4Desc: '3大流派套裝（幽冥血魂／萬毒蝕骨／鬼影索命），3件共鳴・5件大道質變！',
       specs: [
-        { id: 'gh_soul', name: '百鬼夜行道', icon: '👻', desc: '萬魂幡／六極冥神怨靈 +2、其餘鬼魂神通 +1 且全怨靈穿透 +1，專精怨靈點殺首領' },
+        { id: 'gh_soul', name: '百鬼夜行道', icon: '👻', desc: '全鬼靈門神通對首領 +22% 傷，每施放 2 次任意鬼靈神通額外喚出 2 縷追蹤怨靈點殺；萬魂幡／六極冥神怨靈 +2、其餘怨靈技 +1 且全怨靈穿透 +1' },
         { id: 'gh_toxic', name: '萬毒冥域道', icon: '🧪', desc: '毒潭與血靈冥域半徑 +22%，持續腐蝕傷害 +28%' },
       ],
     },
@@ -5763,7 +5763,11 @@
     const tags = [];
     if (sk.type === 'active') {
       const livePct = (k) => (p && typeof p[k] === 'number') ? ` ${Math.round(p[k] * 100)}%` : '';
-      if (sk.cat === 'melee') {
+      const isOmniRealmSk = (sk.req === 'realm' && (sk.minTier || 0) >= 3);
+      if (isOmniRealmSk) {
+        const bestM = p ? ` ${Math.round(Math.max(p.meleeMult || 1, p.rangedMult || 1, p.magicMult || 1) * 100)}%` : '';
+        tags.push({ text: `🌟全系最高${bestM}`, primary: true, bg: 'rgba(120,53,15,0.85)', bd: '#fde047', fg: '#fef08a' });
+      } else if (sk.cat === 'melee') {
         tags.push({ text: `🔪近戰·體魄${livePct('meleeMult')}`, primary: true, bg: 'rgba(127,29,29,0.82)', bd: '#f87171', fg: '#fecaca' });
       } else if (sk.cat === 'ranged') {
         const lbl = sk.req === 'spirit' ? '🏹飛劍/靈蟲·神識' : '🏹飛劍·神識';
@@ -5887,6 +5891,178 @@
     const fxPart = (tierLbl && fm) ? ` · ${tierLbl}【${fm.fxName}・${fm.short}】${isChaos ? '（5次歸元劫）' : ''}` : '';
     const bd = isChaos ? '#f472b6' : (fm ? fm.bd : '#5eead4');
     return `<div class="mt-1 rounded px-1.5 py-0.5 text-[9.5px] sm:text-[10px] font-black truncate" style="background:${fm ? fm.bg : 'rgba(15,23,42,0.8)'};border:1px solid ${bd};color:${fm ? fm.fg : '#fef08a'}">${isChaos ? '🌈' : '✨'} 靈根共鳴：傷 +${Math.round(res.dmgPct * 100)}% · 冷卻 -${Math.round(res.cdrPct * 100)}%${fxPart}</div>`;
+  }
+
+  // ===== v1.0.86 元嬰道果專精契合偵測（全 14 專精精準對應，升級選技／暫停／快捷欄／專精選擇共用） =====
+  const SP_PUPPET_SUMMON_IDS = new Set(['puppet_guardian', 'sp_t3_puppet_swarm', 'sp_t5_emperor_puppets']);
+  const SP_PUPPET_RAY_IDS    = new Set(['sp_t2_puppet_bolt', 'sp_t4_sky_puppet_ray']);
+  const BL_VAMP_CUSTOM_IDS   = new Set(['blood_cleave', 'blood_chain_chop', 'blood_eruption', 'crimson_meteor', 'huashen_shura_cleave']);
+  const SW_RAIN_CUSTOM_IDS   = new Set(['bamboo_swords', 'qingyuan_wave', 'golden_lotus_sword', 'huashen_sword_domain']);
+  const AR_CAULDRON_CORE_IDS = new Set(['xutian_cauldron', 'sky_seal']);
+  const GH_SOUL_CORE_IDS     = new Set(['soul_banner', 'huashen_six_extremes']);
+  const GH_TOXIC_CORE_IDS    = new Set(['venom_miasma', 'blood_domain']);
+
+  function getSpecDefById(specId) {
+    if (!specId) return null;
+    for (const sect of Object.values(SECTS)) {
+      if (sect && Array.isArray(sect.specs)) {
+        const hit = sect.specs.find(x => x.id === specId);
+        if (hit) return hit;
+      }
+    }
+    return null;
+  }
+
+  function getSkillSpecSynergy(sk, pOrSpecId = null) {
+    if (!sk) return null;
+    const specId = typeof pOrSpecId === 'string'
+      ? pOrSpecId
+      : ((pOrSpecId && pOrSpecId.specId) || (saveData && saveData.char && saveData.char.specId) || null);
+    if (!specId) return null;
+    const sp = getSpecDefById(specId);
+    if (!sp) return null;
+    const sid = sk.id;
+    const c = sk.castCfg || null;
+    const isAct = sk.type === 'active';
+    const mk = (tier, short, badge) => ({ specId, spec: sp, tier, short, badge: badge || (tier === 'core' ? '👑專精核心' : '⭐吃專精') });
+
+    if (specId === 'ro_omni') {
+      return mk('global', '散修全主動＆心法加成升至 +48%', '⭐吃專精');
+    }
+    if (!isAct) return null;
+
+    switch (specId) {
+      case 'sp_swarm': {
+        if (sk.req !== 'spirit') return null;
+        const isBeastSummon = sid === 'gold_beetles' || sid === 'beetle_swarm' || sid === 'huashen_golden_emperor'
+          || !!(c && c.arch === 'summon' && !(c.sKind === 'puppet' && !c.isBeast));
+        if (isBeastSummon) return mk('core', '連咬 +2 · 追速 +25%（縮短打王重咬） · 靈獸全技 +16% 傷');
+        return mk('sub', '全靈獸山神通 +16% 傷');
+      }
+      case 'sp_puppet': {
+        if (SP_PUPPET_SUMMON_IDS.has(sid)) return mk('core', '+1 尊傀儡 · 雙金甲巨砲齊轟 · 爆徑 +20% · 本體 +25% · 首領再 +28%');
+        if (SP_PUPPET_RAY_IDS.has(sid)) return mk('core', '靈砲 +25% 傷 · 雙金甲巨砲齊轟 · 附爆裂暈眩 · 首領再 +28%');
+        if (sk.req === 'spirit') return mk('sub', '對首領 +28% 傷 · 每 2 次施法雙金甲傀儡齊轟靈能巨砲');
+        return null;
+      }
+      case 'sw_rain': {
+        if (sid === 'dageng_array') return mk('core', '大庚劍陣 +2 劍 · 全技冷卻 -15%');
+        if (sk.req === 'sword' && (SW_RAIN_CUSTOM_IDS.has(sid) || (c && c.arch === 'proj'))) {
+          return mk('core', '飛劍投射 +40% · 冷卻 -15%');
+        }
+        return mk('global', '全神通冷卻 -15%');
+      }
+      case 'sw_thunder':
+        return mk('global', '全神通暴率 +18% · 對首領 +35% 傷');
+      case 'bl_vamp': {
+        if (sk.req === 'blade' && (BL_VAMP_CUSTOM_IDS.has(sid) || !!(c && c.leech > 0))) {
+          return mk('core', '刀技吸血翻倍');
+        }
+        return null;
+      }
+      case 'bl_crit':
+        return skillUsesAoe(sk)
+          ? mk('core', '暴傷 +60% · 技能範圍 +35%')
+          : mk('global', '全神通暴傷 +60%');
+      case 'ar_orbit': {
+        if (sid === 'iron_shields') return mk('core', '飛盾 +3 面 · 碰撞 +45% · 全法寶 +22% 傷');
+        if (sk.req === 'artifact') return mk('sub', '全法寶閣神通 +22% 傷');
+        return null;
+      }
+      case 'ar_cauldron': {
+        if (AR_CAULDRON_CORE_IDS.has(sid)) return mk('core', '威能 +45% · 冰凍延長 · 對受控敵 +26% 傷');
+        if (sk.req === 'artifact') {
+          const appliesChill = sid === 'huashen_xuantian_blade' || !!(c && (c.arch === 'seal' || c.arch === 'pillar' || c.arch === 'zone'));
+          return appliesChill
+            ? mk('core', '命中附 1.8s 冰緩 · 對受控敵 +26% 傷')
+            : mk('sub', '對緩速／冰凍／暈眩敵人 +26% 傷');
+        }
+        return null;
+      }
+      case 'ta_chain': {
+        if (sid === 'chain_thunder' || (sk.req === 'talisman' && c && c.arch === 'chain')) {
+          return mk('core', '彈跳 +6 次 · 暴率 +12% · 暴傷 +25% · 冷卻 -8%');
+        }
+        return mk('global', '全神通暴率 +12% · 暴傷 +25% · 冷卻 -8%');
+      }
+      case 'ta_array': {
+        if (sid === 'fire_talisman' || (c && c.arch === 'zone' && c.zKind === 'fire')) {
+          return mk('core', '符陣範圍 +35% · 火海持續傷 +40%');
+        }
+        if (skillUsesAoe(sk)) return mk('sub', '爆炸與陣法範圍 +35%');
+        return null;
+      }
+      case 'gh_soul': {
+        if (GH_SOUL_CORE_IDS.has(sid)) return mk('core', '怨靈 +2 · 穿透 +1 · 對首領 +22% · 每2施法喚2追蹤怨靈');
+        if (sk.req === 'ghost' && c && c.arch === 'proj' && c.pKind === 'soul') return mk('core', '怨靈 +1 · 穿透 +1 · 對首領 +22% · 每2施法喚2追蹤怨靈');
+        if (sk.req === 'ghost') return mk('sub', '對首領 +22% 傷 · 每 2 次施法自動喚出 2 縷追蹤怨靈');
+        return null;
+      }
+      case 'gh_toxic': {
+        if (GH_TOXIC_CORE_IDS.has(sid) || (c && c.arch === 'zone' && (c.zKind === 'poison' || (c.poison || 0) > 0))) {
+          return mk('core', '毒域半徑 +22% · 持續毒傷 +28%');
+        }
+        if (sid === 'huashen_six_extremes') return mk('sub', '冥神毒域 +24% 傷');
+        if (skillUsesAoe(sk)) return mk('sub', '技能範圍 +22%');
+        return null;
+      }
+      case 'ro_free':
+        return mk('global', '全神通傷 +12% · 冷卻 -12% · 暴率 +6%');
+      default:
+        return null;
+    }
+  }
+
+  function renderSkillSpecBadge(sk, p = null, compact = false, includeGlobal = false) {
+    const syn = getSkillSpecSynergy(sk, p);
+    if (!syn) return '';
+    if (syn.tier === 'global' && !includeGlobal) return '';
+    const isCore = syn.tier === 'core';
+    const bg = isCore ? 'linear-gradient(90deg,rgba(88,28,135,0.92),rgba(146,64,14,0.88))' : 'rgba(59,7,100,0.82)';
+    const bd = isCore ? '#fde047' : '#c084fc';
+    const fg = isCore ? '#fef08a' : '#f5d0fe';
+    const lbl = compact ? (isCore ? `${syn.spec.icon}專精` : '⭐專精') : `${syn.spec.icon}${isCore ? '專精核心' : '吃專精'}`;
+    return `<span class="font-black rounded shrink-0" title="${syn.spec.name}：${syn.short}" style="background:${bg};border:1px solid ${bd};color:${fg};${isCore ? 'box-shadow:0 0 6px rgba(253,224,71,0.35);' : ''}padding:${compact ? '0 4px' : '1px 5px'};font-size:${compact ? '9px' : '10px'};line-height:1.25;display:inline-flex;align-items:center;gap:2px">${lbl}</span>`;
+  }
+
+  function renderSkillSpecLine(sk, p = null) {
+    const syn = getSkillSpecSynergy(sk, p);
+    if (!syn) return '';
+    const isCore = syn.tier === 'core';
+    const bg = isCore ? 'linear-gradient(90deg,rgba(88,28,135,0.78),rgba(120,53,15,0.72))' : 'rgba(59,7,100,0.58)';
+    const bd = isCore ? '#fde047' : '#a855f7';
+    const fg = isCore ? '#fef08a' : '#e9d5ff';
+    const tag = isCore ? '專精核心' : (syn.tier === 'global' ? '全局專精' : '專精受惠');
+    return `<div class="mt-1 rounded px-1.5 py-0.5 text-[9.5px] sm:text-[10px] font-black leading-snug" style="background:${bg};border:1px solid ${bd};color:${fg}">${syn.spec.icon} ${syn.spec.name}（${tag}）：${syn.short}</div>`;
+  }
+
+  function getSpecBoostedSkillNames(specId, sectId) {
+    const cores = [];
+    let hasSub = false;
+    let hasGlobal = false;
+    for (const sk of Object.values(SKILLS)) {
+      if (!sk || sk.type !== 'active') continue;
+      if (sectId && sectId !== 'rogue' && sk.req !== sectId) continue;
+      const syn = getSkillSpecSynergy(sk, specId);
+      if (!syn) continue;
+      if (syn.tier === 'core') cores.push(sk.name);
+      else if (syn.tier === 'sub') hasSub = true;
+      else if (syn.tier === 'global') hasGlobal = true;
+    }
+    if (specId === 'ro_omni') return '全部主動神通與心法被動（不挑招）';
+    if (specId === 'ro_free' || specId === 'sw_thunder') return '全部主動神通皆受惠（不挑招）';
+    if (specId === 'bl_crit') return '全部範圍神通（+35% 範圍）與全神通暴傷 +60%';
+    if (specId === 'ar_orbit') return '核心：玄鐵飛盾 ｜ 泛用：全法寶閣神通 +22% 傷';
+    if (specId === 'sp_swarm') return `核心召喚：${cores.slice(0, 6).join('、')}${cores.length > 6 ? ' 等' : ''} ｜ 泛用：全靈獸山神通 +16% 傷`;
+    if (specId === 'sp_puppet') return `核心傀儡／靈砲：${cores.join('、')} ｜ 泛用：全靈獸山神通對首領 +28% 並驅動主角兩側雙金甲傀儡齊轟靈能巨砲`;
+    if (specId === 'gh_soul') return `核心怨靈：${cores.slice(0, 6).join('、')} ｜ 泛用：全鬼靈門神通對首領 +22% 並喚出追蹤怨靈協戰`;
+    if (cores.length) {
+      const listTxt = cores.length > 6 ? `${cores.slice(0, 6).join('、')} 等 ${cores.length} 招` : cores.join('、');
+      if (hasGlobal) return `核心：${listTxt}（其餘神通享全局屬性）`;
+      if (hasSub) return `核心：${listTxt}（其餘相關神通亦受惠）`;
+      return `核心招式：${listTxt}`;
+    }
+    return hasGlobal ? '全部主動神通皆受惠' : '依門派對應神通生效';
   }
 
   function isSkillAllowed(skillId, ch) {
@@ -7966,7 +8142,7 @@
   // =========================================================================
   // 6B. 66 CELESTIAL TREASURES (通天法寶 — BASE 0.005% UNIQUE DROP!)
   // =========================================================================
-  const TREASURE_DROP_RATE = 0.0000045; // 0.00045% base (v1.0.81; Normal S1 ~149 runs, Shura S20 ~31 runs) before rareEff × rareLootFactor (1.5x on Nemesis; never duplicates; complements Xutian Hall!)
+  const TREASURE_DROP_RATE = 0.00000585; // 0.000585% base (v1.0.85; +30% boost from v1.0.81) before rareEff × rareLootFactor (1.5x on Nemesis; never duplicates; complements Xutian Hall!)
   const BASE_EQUIPPED_TREASURES = 2;  // 凡人 2 件，每升一階多穿 1 件（凡人2 / 煉氣3 / 築基4 / 結丹5 / 元嬰6 / 化神7）
   const MAX_TREASURE_LEVEL = 5;       // 靈石溫養祭煉上限 Lv.1 → Lv.5（唯一不重複掉落，透過靈石升階！）
   const MAX_TREASURE_REFINE = MAX_TREASURE_LEVEL;
@@ -8492,7 +8668,7 @@
   // =========================================================================
   // 6D. 90 SPIRIT PETS (10 FAMILIES x 9 TIERS — 0.01% TICKET DROP + 4-TO-1 SYNTHESIS FOR T5..T9!)
   // =========================================================================
-  const PET_TICKET_DROP_RATE = 0.000028; // 0.0028% base (v1.0.81; Normal S1 ~24 runs, Shura S20 ~5.0 runs) before rareEff × rareLootFactor (1.5x on Nemesis; preserves Xutian Hall ticket value!)
+  const PET_TICKET_DROP_RATE = 0.00028; // 0.028% base (v1.0.84; 10x boost from v1.0.81) before rareEff × rareLootFactor (1.5x on Nemesis)
   const PET_SHARD_TICKET_COST = 20;    // 20 靈寵碎片 -> 1 張召靈券
   const PET_GACHA_MAX_TIER = 4;        // Tiers 1..4 obtainable via gacha & shard craft; Tiers 5..9 SYNTHESIS ONLY!
   const PET_SYNTH_COST = 4;            // 同階任意 4 隻靈寵 -> 合成高 1 階靈寵（不限同種）
@@ -8909,7 +9085,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.83';
+  const CLIENT_BUILD = '1.0.89';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -22440,7 +22616,7 @@
   function dealDamage(enemy, rawDmg, skillId, opts = {}) {
     if (!enemy || enemy.dead) return 0;
     const p = state.player, sk = SKILLS[skillId];
-    const useMaxCat = !!opts.useMaxCat || skillId === 'nascent_soul' || skillId === 'transmute_aura' || skillId === 'wind_dash' || skillId === 'mount_dash' || (skillId === 'spirit_shock' && p.sectId === 'rogue');
+    const useMaxCat = !!opts.useMaxCat || skillId === 'nascent_soul' || skillId === 'sp_puppet_assist' || skillId === 'gh_soul_assist' || skillId === 'transmute_aura' || skillId === 'wind_dash' || skillId === 'mount_dash' || (skillId === 'spirit_shock' && p.sectId === 'rogue') || !!(sk && sk.req === 'realm' && (sk.minTier || 0) >= 3);
     const maxPhysCat = Math.max(p.meleeMult || 1, p.rangedMult || 1);
     const maxMagicCat = p.magicMult || 1;
     let catMult = 1;
@@ -22498,11 +22674,13 @@
     const hasNegStatus = (enemy.slowTimer || 0) > 0 || (enemy.freezeTimer || 0) > 0 || (enemy.stunTimer || 0) > 0 || (enemy.poisonStacks || 0) > 0 || (enemy.legBurnTimer || 0) > 0 || (enemy.setBladeBurnTimer || 0) > 0;
     if (hasAnc(p, 'anc_hundun') && hasNegStatus) dynMult *= 1.15;
     if ((rm.negStatusDmgPct || 0) > 0 && hasNegStatus) dynMult *= (1 + rm.negStatusDmgPct);
-    // 元嬰雙專精全門派神通覆蓋（法寶閣／靈獸山確保元嬰＋化神全技能都能受惠）
+    // 元嬰雙專精全門派神通覆蓋（法寶閣／靈獸山／鬼靈門確保元嬰＋化神全技能都能受惠）
     if (p.specId === 'ar_orbit' && sk && sk.req === 'artifact') dynMult *= 1.22;
     if (p.specId === 'ar_cauldron' && sk && sk.req === 'artifact' && ((enemy.slowTimer || 0) > 0 || (enemy.freezeTimer || 0) > 0 || (enemy.stunTimer || 0) > 0)) dynMult *= 1.26;
     if (p.specId === 'sp_swarm' && sk && sk.req === 'spirit') dynMult *= 1.16;
-    if (p.specId === 'sp_puppet' && sk && (skillId === 'puppet_guardian' || skillId === 'sp_t2_puppet_bolt' || skillId === 'sp_t3_puppet_swarm' || skillId === 'sp_t4_sky_puppet_ray' || skillId === 'sp_t5_emperor_puppets')) dynMult *= 1.22;
+    if (p.specId === 'sp_puppet' && ((sk && sk.req === 'spirit') || skillId === 'sp_puppet_assist') && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis)) dynMult *= 1.28;
+    if (p.specId === 'sp_puppet' && ((sk && (SP_PUPPET_SUMMON_IDS.has(skillId) || SP_PUPPET_RAY_IDS.has(skillId))) || skillId === 'sp_puppet_assist')) dynMult *= 1.25;
+    if (p.specId === 'gh_soul' && ((sk && sk.req === 'ghost') || skillId === 'gh_soul_assist') && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis)) dynMult *= 1.22;
     // 66-Treasure Independent Multiplier & Sect-Wide Mechanics (never diluted at Lv.100..210!)
     const tm = p.tMods || {};
     dynMult *= (p.treasureFinalMult || 1.0);
@@ -23686,6 +23864,7 @@
     sp_t4_soul_wolf_pack:    { sp: 'boss_s04',          size: 60, aura: '186,230,253', bob: 2.0, crown: true },
     puppet_guardian:         { sp: 'mob_mo_iron_puppet',size: 58, aura: '52,211,153',  bob: 1.2 },
     sp_t3_puppet_swarm:      { sp: 'mob_xutian_guard',  size: 62, aura: '253,224,71',  bob: 1.4 },
+    sp_puppet_assist:        { sp: 'mob_xutian_guard',  size: 62, aura: '253,224,71',  bob: 1.4 },
     sp_t5_emperor_puppets:   { sp: 'mob_sea_crab',      size: 66, aura: '253,224,71',  bob: 1.6, crown: true },
   };
   const PROJ_SPRITE_MAP = {
@@ -23782,6 +23961,10 @@
   // Phoenixes hover on upper flanks; ONLY Vajra Ape leaps & slams; all 7 sects tailored to lore!
   // =========================================================================
   const GUARDIAN_SPECS = [
+    // 🤖 靈獸山・大衍雙金甲傀儡（常駐主角左右兩側護衛 → 傀儡技與大衍協戰時雙傀儡架砲蓄能齊轟巨型靈能大砲！）
+    { id: 'guard_twin_puppets', sp: 'mob_xutian_guard',       size: 78,  role: 'twin_flank',     actionStyle: 'twin_puppet_cannon',     ox: 74,   oy: 12,   ring: '#fde047', ring2: '#34d399', actionDur: 0.88,
+      requireSpec: 'sp_puppet',
+      skills: ['sp_puppet_assist','puppet_guardian','sp_t2_puppet_bolt','sp_t3_puppet_swarm','sp_t4_sky_puppet_ray','sp_t5_emperor_puppets'] },
     // 🐾 靈獸山 4 尊常駐真靈護法（全體比主角大 54%～80%：青龍盤踞頭頂吐息／雙鳳高空駐翼施法／僅金剛巨猿躍擊砸地）
     { id: 'guard_vajra_ape',    sp: 'vfx_guard_vajra_ape',    size: 132, role: 'front_bruiser',  actionStyle: 'ape_leap_slam',          naturalFace: 1,  ox: -124, oy: 52,   ring: '#fde047', ring2: '#5eead4', actionDur: 0.92,
       skills: ['steel_ape_smash','sp_t3_thunder_ape_p','sp_t4_beast_roar_seal','sp_t2_bear_roar_ring'] },
@@ -23844,10 +24027,10 @@
         // Non-rogue sects only spawn the Five-Element Lotus if they specifically drafted Huashen Time Domain / Chaos Wheels and still have room
         if (!((pSkills.huashen_time_domain || 0) > 0 || (pSkills.ar_t4_chaos_wheels || 0) > 0)) continue;
       }
-      if (gs.skills.some(sid => (pSkills[sid] || 0) > 0)) {
+      if ((gs.requireSpec && p.specId === gs.requireSpec) || gs.skills.some(sid => (pSkills[sid] || 0) > 0)) {
         seen.add(gs.id);
         wanted.push(gs);
-        if (wanted.length >= 4) break;
+        if (wanted.length >= (seen.has('guard_twin_puppets') ? 5 : 4)) break;
       }
     }
     const wantIds = new Set(wanted.map(g => g.id));
@@ -23945,6 +24128,10 @@
         const tNow = (state.time || 0) + (sp.ph || 0);
         g.homeX = p.x + (sp.ox != null ? sp.ox : 128) + Math.sin(tNow * 1.85) * 10;
         g.homeY = p.y + (sp.oy != null ? sp.oy : -66) + Math.cos(tNow * 2.5) * 7;
+      } else if (sp.role === 'twin_flank') {
+        // 🤖 Twin Golden-Armored Puppets march steadily right beside Han Li's left & right flanks!
+        g.homeX = p.x;
+        g.homeY = p.y;
       } else {
         g.homeX = p.x + (sp.ox != null ? sp.ox : 96);
         g.homeY = p.y + (sp.oy != null ? sp.oy : -44);
@@ -23966,7 +24153,31 @@
           }
         };
 
-        if (style === 'ape_leap_slam') {
+        if (style === 'twin_puppet_cannon') {
+          // 🤖 Twin Flanking Golden Puppets: 0..0.24 brace & charge arm cannons -> 0.24..0.74 recoil-kick & fire TWIN GIANT CANNONS -> 0.74..1.0 recover!
+          g.x = lerp(g.x, p.x, 0.35);
+          g.y = lerp(g.y, p.y, 0.35);
+          g.facing = g.tx < p.x ? -1 : 1;
+          if (u < 0.24) {
+            const t = easeOut(u / 0.24);
+            g.liftCur = -4 * t;
+            g.scaleX = 1 + 0.12 * t; g.scaleY = 1 - 0.08 * t;
+          } else if (u < 0.74) {
+            const t = (u - 0.24) / 0.50;
+            const kick = Math.exp(-t * 5.0);
+            g.liftCur = -4 - 4 * kick;
+            g.scaleX = 1.06 + 0.14 * kick; g.scaleY = 1.02 - 0.08 * kick;
+            if (!g.impactFired) {
+              g.impactFired = true;
+              spawnParticles(g.tx, g.ty, 9, '#fde047', { spd: 165, size: 3.3, life: 0.34 });
+              if (!lowPowerMode) state.shake = Math.max(state.shake || 0, 2.8);
+            }
+          } else {
+            const t = easeOut((u - 0.74) / 0.26);
+            g.liftCur = -4 * (1 - t);
+            g.scaleX = 1.06 - 0.06 * t; g.scaleY = 1.02 - 0.02 * t;
+          }
+        } else if (style === 'ape_leap_slam') {
           // 🦍 4-Phase Leap-Slam: 0..0.18 crouch -> 0.18..0.46 parabolic leap -> 0.46..0.76 earth-shatter slam -> 0.76..1.0 return!
           if (u < 0.18) {
             const t = u / 0.18;
@@ -25006,13 +25217,20 @@
           const pierce = (c.pierce || 1) + (sk.cat === 'ranged' ? swPierce : 0) + (p.specId === 'gh_soul' && sk.req === 'ghost' && c.pKind === 'soul' ? 1 : 0);
           const castHitMap = cnt > 1 ? new Map() : null;
           const projLeech = calcBladeLeech(c.leech);
+          const isPupRayBoost = (p.specId === 'sp_puppet' && SP_PUPPET_RAY_IDS.has(sid));
+          const isPupProjSkill = SP_PUPPET_RAY_IDS.has(sid);
+          const twinG = isPupProjSkill ? (state.guardians || []).find(it => it.id === 'guard_twin_puppets') : null;
           for (let i = 0; i < cnt; i++) {
-            const a = aimUse + (i - (cnt - 1) / 2) * sp;
+            const sideSign = (i % 2 === 0) ? -1 : 1;
+            const px0 = twinG ? (twinG.x + sideSign * (twinG.spec.ox || 74)) : gOrg.x;
+            const py0 = twinG ? (twinG.y + (twinG.spec.oy || 12) - 8) : gOrg.y;
+            const baseA = twinG ? Math.atan2(tgt0.y - py0, tgt0.x - px0) : aimUse;
+            const a = baseA + (cnt > 2 ? (i - (cnt - 1) / 2) * (twinG ? sp * 0.45 : sp) : (twinG ? 0 : (i - (cnt - 1) / 2) * sp));
             state.projectiles.push({
-              kind: c.pKind || 'needle', x: gOrg.x, y: gOrg.y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+              kind: c.pKind || 'needle', x: px0, y: py0, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
               r: prR, dmg: baseDmg, sid, pierce, hitSet: new Set(), castHitMap, multiHitMult: c.multiHitMult || 0.45, color: col, life: c.life || 1.05,
-              homing: !!c.homing, explodeR: c.explodeR ? (c.explodeR + lv * 3) * aoe : 0,
-              slowOnHit: c.slow || 0, freezeOnHit: c.freeze || 0, stunOnHit: c.stun || 0,
+              homing: !!c.homing, explodeR: Math.max(c.explodeR ? (c.explodeR + lv * 3) * aoe : 0, isPupRayBoost ? 58 * aoe : 0),
+              slowOnHit: c.slow || 0, freezeOnHit: c.freeze || 0, stunOnHit: Math.max(c.stun || 0, isPupRayBoost ? 0.55 : 0),
               poisonOnHit: scaleOverflow(c.poison || 0), poisonBonus: c.poisonBonus || 0, poisonDetonate: !!c.poisonDetonate,
               leechOnce: i === 0 ? projLeech : 0, splitCount: c.splitCount || 0,
               knockback: c.kb != null ? c.kb : (sk && sk.req === 'sword' ? 0 : 40), bossBonus: c.bossBonus || 1,
@@ -25170,6 +25388,57 @@
     if (_didMarkFloor) state.vfxThrottle[_floorKey] = _nowT;
     // Plan A: Drive living persistent Guardian Beasts / Floating Artifacts (or throttled manifest)!
     if (!isEcho) spawnSkillManifest(sid, p, near, aim, aoe);
+
+    // v1.0.89 元嬰專精協戰機制：大衍傀儡流（主角左右 2 尊金甲傀儡每 2 次任意靈獸神通齊轟巨型靈能大砲！）＋ 百鬼夜行道（每 2 次鬼靈神通喚 2 追蹤怨靈）
+    if (!isEcho && p.specId === 'sp_puppet' && sk.req === 'spirit') {
+      p.spPuppetCastCnt = (p.spPuppetCastCnt || 0) + 1;
+      if (p.spPuppetCastCnt >= 2 && (p.spPuppetAssistCd || 0) <= 0) {
+        const assistTgt = state.enemies.filter(e => !e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= 560).sort((a, b) => ((b.isBoss ? 1e9 : b.isMiniBoss ? 5e8 : 0) + b.hp) - ((a.isBoss ? 1e9 : a.isMiniBoss ? 5e8 : 0) + a.hp))[0] || near;
+        if (assistTgt) {
+          p.spPuppetCastCnt = 0;
+          p.spPuppetAssistCd = 0.55;
+          const aAng = Math.atan2(assistTgt.y - p.y, assistTgt.x - p.x);
+          triggerGuardianAction('sp_puppet_assist', assistTgt, aAng);
+          const twinG = (state.guardians || []).find(it => it.id === 'guard_twin_puppets');
+          const oxP = (twinG && twinG.spec.ox) || 74, oyP = (twinG && twinG.spec.oy) || 12;
+          const bx = twinG ? twinG.x : p.x, by = twinG ? twinG.y : p.y;
+          const aDmg = getRealmProcBaseDmg(p) * 1.95 * overflowMult;
+          const cMap = new Map();
+          for (const side of [-1, 1]) {
+            const sx = bx + side * oxP, sy = by + oyP - 8;
+            const ca = Math.atan2(assistTgt.y - sy, assistTgt.x - sx);
+            state.projectiles.push({
+              kind: 'beam_wave', x: sx, y: sy, vx: Math.cos(ca) * 700, vy: Math.sin(ca) * 700,
+              r: 26 * aoe, dmg: aDmg, sid: 'sp_puppet_assist', isProc: true, pierce: 12,
+              hitSet: new Set(), castHitMap: cMap, multiHitMult: 0.72, color: '#fde047',
+              life: 0.95, explodeR: 62 * aoe * (1 + (tmCast.puppetRad || 0)), stunOnHit: 0.55,
+              knockback: 110, bossBonus: 1.32,
+            });
+          }
+        }
+      }
+    }
+    if (!isEcho && p.specId === 'gh_soul' && sk.req === 'ghost') {
+      p.ghSoulCastCnt = (p.ghSoulCastCnt || 0) + 1;
+      if (p.ghSoulCastCnt >= 2 && (p.ghSoulAssistCd || 0) <= 0) {
+        const sTargets = state.enemies.filter(e => !e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= 560).sort((a, b) => ((b.isBoss ? 1e9 : b.isMiniBoss ? 5e8 : 0) + b.hp) - ((a.isBoss ? 1e9 : a.isMiniBoss ? 5e8 : 0) + a.hp));
+        if (sTargets.length) {
+          p.ghSoulCastCnt = 0;
+          p.ghSoulAssistCd = 0.50;
+          const sMap = new Map();
+          const sDmg = getRealmProcBaseDmg(p) * 1.25 * overflowMult;
+          for (let gi = 0; gi < 2; gi++) {
+            const gt = sTargets[gi % sTargets.length];
+            const ga = Math.atan2(gt.y - p.y, gt.x - p.x) + (gi === 0 ? -0.18 : 0.18);
+            state.projectiles.push({
+              kind: 'soul', x: p.x, y: p.y, vx: Math.cos(ga) * 560, vy: Math.sin(ga) * 560,
+              r: 10, dmg: sDmg, sid: 'gh_soul_assist', isProc: true, pierce: 4, hitSet: new Set(),
+              castHitMap: sMap, multiHitMult: 0.62, color: '#c084fc', life: 1.35, homing: true, bossBonus: 1.30,
+            });
+          }
+        }
+      }
+    }
 
     // Lv.7 Active Skill Transmutation Bonus: Clean Homing Dao Bolts + 35% Resonance Echo!
     if (!isEcho && isTr) {
@@ -25954,6 +26223,8 @@
       if (sk.minTier === (p.realmTier || 0)) w += 0.90; // Strongly surface newly unlocked realm tier skills!
       if (p.sectId === 'rogue' && sk.req !== 'realm' && sk.req !== 'any') w += 0.52; // 散修均衡混抽全流派神通與心法！
       else if (p.sectId && sk.req === p.sectId) w += 0.72; // Surface chosen sect's 20 exclusive skills!
+      const synRoll = getSkillSpecSynergy(sk, p);
+      if (synRoll) w += (synRoll.tier === 'core' ? 0.48 : (synRoll.tier === 'sub' ? 0.18 : 0)); // Surface Nascent Soul Spec core skills!
       if (cur > 0) w += 0.65;                           // A-lite: reliably focus & rank up chosen build skills toward Lv.7!
       else if (sk.type === 'active') w += 0.28;         // Encourage discovering fresh active skills!
       return w;
@@ -26016,9 +26287,19 @@
     if (p.sectId && p.sectId !== 'rogue' && sk.req === p.sectId) score += 38;
     else if (p.sectId === 'rogue' && sk.req !== 'realm' && sk.req !== 'any') score += 16;
 
+    // 2.5 Nascent Soul Specialization priority (Auto-Hunt bot & ⭐推薦 strongly favor active Spec core skills!)
+    const specSyn = getSkillSpecSynergy(sk, p);
+    if (specSyn) {
+      if (specSyn.tier === 'core') score += 52;
+      else if (specSyn.tier === 'sub') score += 22;
+      else if (specSyn.tier === 'global') score += 8;
+    }
+
     // 3. Active vs Passive synergy & build-filling strategy
     if (sk.type === 'active') {
-      if (sk.cat === domCat) score += 24 + Math.min(22, Math.max(0, (mults[sk.cat] - 1) * 14));
+      const isOmniRealm = (sk.req === 'realm' && (sk.minTier || 0) >= 3);
+      if (isOmniRealm) score += 22 + Math.min(20, Math.max(0, (Math.max(mults.melee, mults.magic, mults.ranged) - 1) * 12));
+      else if (sk.cat === domCat) score += 24 + Math.min(22, Math.max(0, (mults[sk.cat] - 1) * 14));
       else if (p.sectId && p.sectId !== 'rogue' && sk.cat && sk.cat !== domCat) score -= 10;
       if (curLv === 0 && actCnt < maxAct) {
         score += actCnt < Math.min(3, maxAct) ? 28 : 18;
@@ -26051,11 +26332,29 @@
         stonePct: 5,
         pickup: 4,
       };
+      const specPasBonus = {
+        sp_puppet: ['bossPct', 'critMult', 'aoePct'],
+        sp_swarm:  ['rangedPct', 'atkPct', 'cdr'],
+        sw_rain:   ['rangedPct', 'cdr', 'critRate'],
+        sw_thunder:['critRate', 'critMult', 'bossPct'],
+        bl_vamp:   ['hpPct', 'dmgReduce', 'regenPct', 'meleePct'],
+        bl_crit:   ['critMult', 'critRate', 'aoePct'],
+        ar_orbit:  ['armorPct', 'magicPct', 'dmgReduce'],
+        ar_cauldron:['magicPct', 'aoePct', 'cdr'],
+        ta_chain:  ['critRate', 'critMult', 'cdr'],
+        ta_array:  ['aoePct', 'magicPct', 'atkPct'],
+        gh_soul:   ['bossPct', 'magicPct', 'critRate'],
+        gh_toxic:  ['aoePct', 'magicPct', 'cdr'],
+        ro_omni:   ['atkPct', 'critMult', 'cdr'],
+        ro_free:   ['cdr', 'speedPct', 'dodge', 'critRate'],
+      }[p.specId] || [];
       for (const k of Object.keys(bn)) {
-        if (k in statWeights) score += statWeights[k];
+        if (k in statWeights) score += statWeights[k] + (specPasBonus.includes(k) ? 12 : 0);
         else if (k === 'meleePct' || k === 'magicPct' || k === 'rangedPct') {
           if (p.sectId && p.sectId !== 'rogue' && k !== (domCat + 'Pct')) score -= 30;
-          else score += 8;
+          else score += 8 + (specPasBonus.includes(k) ? 10 : 0);
+        } else if (specPasBonus.includes(k)) {
+          score += 12;
         }
       }
       if (curLv === 0 && pasCnt < MAX_PASSIVE_SKILLS) {
@@ -26207,7 +26506,7 @@
                 <span class="lvl-card-ico text-xl shrink-0">${sk.icon}</span>
                 <div class="min-w-0">
                   <div class="lvl-card-title font-brush font-black text-sm sm:text-base text-[#fef3c7] truncate">${sk.name}</div>
-                  <div class="flex items-center gap-1 flex-wrap mt-0.5"><span class="text-[10px] font-bold text-[#5eead4] leading-none">${reqLabel}${sk.type === 'active' ? '神通' : '心法'}</span>${renderSkillElemBadge(sk, p, false)}${renderSkillScopeBadge(sk, false)}${renderSkillDmgBadge(sk, false)}</div>
+                  <div class="flex items-center gap-1 flex-wrap mt-0.5"><span class="text-[10px] font-bold text-[#5eead4] leading-none">${reqLabel}${sk.type === 'active' ? '神通' : '心法'}</span>${renderSkillElemBadge(sk, p, false)}${renderSkillScopeBadge(sk, false)}${renderSkillDmgBadge(sk, false)}${renderSkillSpecBadge(sk, p, false, false)}</div>
                 </div>
               </div>
               <div class="flex flex-col items-end gap-0.5 shrink-0">
@@ -26217,6 +26516,7 @@
             </div>
             <p class="lvl-card-desc text-xs text-[#cbd5e1] mt-1.5">${sk.desc}</p>
             ${renderSkillResonanceLine(sk, p)}
+            ${renderSkillSpecLine(sk, p)}
             ${renderSkillScalingRow(sk, p)}
             ${showDelta ? `<div class="lvl-card-delta mt-1.5 rounded bg-[#0f1622] border border-[#475569] px-2 py-1 text-[11px] text-[#93c5fd]">${deltaTxt}</div>` : ''}
             ${transmuteHintHtml}
@@ -26561,7 +26861,7 @@
           b.className = `xian-card ${mob ? 'p-2.5' : 'p-4'} text-left flex flex-col justify-between gap-1.5 sm:gap-2 transition`;
           b.style.borderColor = picked ? '#4ade80' : '#eab308';
           b.style.boxShadow = picked ? '0 0 0 2px rgba(74,222,128,0.48), 0 0 18px rgba(74,222,128,0.22)' : '';
-          b.innerHTML = `<div><div class="flex items-center justify-between gap-1.5"><div class="flex items-center gap-1.5"><span class="${mob ? 'text-lg' : 'text-2xl'}">${sp.icon}</span><div class="font-black text-sm sm:text-base text-[#fde047]">${sp.name}</div></div><span class="text-[9.5px] px-1.5 py-0.5 rounded font-black" style="background:${picked ? '#14532d' : 'rgba(113,63,18,0.6)'};color:${picked ? '#bbf7d0' : '#fef08a'}">${picked ? '✓ 已選中' : '二選一'}</span></div><p class="text-[11px] sm:text-xs text-[#cbd5e1] mt-1">${sp.desc}</p></div><div class="xian-btn ${picked ? 'xian-btn-jade' : ''} text-center py-1.5 text-xs">${picked ? `✓ 已選定【${sp.name}】` : `點選【${sp.name}】`}</div>`;
+          b.innerHTML = `<div><div class="flex items-center justify-between gap-1.5"><div class="flex items-center gap-1.5"><span class="${mob ? 'text-lg' : 'text-2xl'}">${sp.icon}</span><div class="font-black text-sm sm:text-base text-[#fde047]">${sp.name}</div></div><span class="text-[9.5px] px-1.5 py-0.5 rounded font-black" style="background:${picked ? '#14532d' : 'rgba(113,63,18,0.6)'};color:${picked ? '#bbf7d0' : '#fef08a'}">${picked ? '✓ 已選中' : '二選一'}</span></div><p class="text-[11px] sm:text-xs text-[#cbd5e1] mt-1">${sp.desc}</p><div class="mt-1.5 rounded bg-black/35 border border-[#c084fc]/45 px-2 py-1 text-[10px] sm:text-[10.5px] text-[#e9d5ff] leading-snug"><b class="text-[#fde047]">📌 受惠招式：</b>${getSpecBoostedSkillNames(sp.id, s.id)}</div></div><div class="xian-btn ${picked ? 'xian-btn-jade' : ''} text-center py-1.5 text-xs">${picked ? `✓ 已選定【${sp.name}】` : `點選【${sp.name}】`}</div>`;
           b.onclick = () => {
             if (selectedSpecId !== sp.id) { sfx.gem(); selectedSpecId = sp.id; renderSpecCards(); }
           };
@@ -27794,6 +28094,8 @@
     if (p.setSpiritCCd > 0) p.setSpiritCCd = Math.max(0, p.setSpiritCCd - dt);
     if (p.setSpiritCTimer > 0) { p.setSpiritCTimer = Math.max(0, p.setSpiritCTimer - dt); if (p.setSpiritCTimer <= 0) p.setSpiritCStacks = 0; }
     if ((p.setSpiritCHitCd || 0) > 0) p.setSpiritCHitCd = Math.max(0, p.setSpiritCHitCd - dt);
+    if ((p.spPuppetAssistCd || 0) > 0) p.spPuppetAssistCd = Math.max(0, p.spPuppetAssistCd - dt);
+    if ((p.ghSoulAssistCd || 0) > 0) p.ghSoulAssistCd = Math.max(0, p.ghSoulAssistCd - dt);
     if (p.setGhostBExplodeCd > 0) p.setGhostBExplodeCd = Math.max(0, p.setGhostBExplodeCd - dt);
     if (p.setGhostCDodgeCd > 0) p.setGhostCDodgeCd = Math.max(0, p.setGhostCDodgeCd - dt);
     if (p.setGhostCBuffTimer > 0) p.setGhostCBuffTimer = Math.max(0, p.setGhostCBuffTimer - dt);
@@ -28072,11 +28374,11 @@
           if (pri > bestPri || (pri === bestPri && dist < bestD)) { bestPri = pri; bestD = dist; tgt = e; }
         }
         if (tgt) {
-          p.nascentFireCd = 3.0;
+          p.nascentFireCd = Math.max(1.5, 2.7 * (1 - (p.cdr || 0) * 0.55));
           const nx = p.x - p.dir * 21, ny = p.y - 35;
           const isHs = (p.realmTier || 0) >= 5;
           const bolts = isHs ? 2 : 1;
-          const nsBase = (isHs ? 920 : 420) + p.level * 6.5;
+          const nsBase = getRealmProcBaseDmg(p) * (isHs ? 7.2 : 5.6);
           const cands = [tgt];
           if (bolts > 1) {
             for (const e of state.enemies) {
@@ -28086,10 +28388,11 @@
           for (let bi = 0; bi < bolts; bi++) {
             const bt = cands[bi % cands.length];
             if (!bt || bt.dead) continue;
-            const nsDmg = Math.round(nsBase * ((bt.isBoss || bt.isMiniBoss) ? 1.5 : 1.0));
+            const nsDmg = Math.round(nsBase * ((bt.isBoss || bt.isMiniBoss) ? 1.75 : 1.0));
+            bt.sunderTimer = Math.max(bt.sunderTimer || 0, 3.0);
             state.effects.push({ kind: 'lightning', pts: [{ x: nx + (bi === 1 ? 6 : 0), y: ny }, { x: bt.x, y: bt.y }], color: bi === 1 ? '#fef08a' : '#fde047', life: 0.24, maxLife: 0.24 });
             spawnParticles(bt.x, bt.y, 5, '#fde047', { spd: 110, size: 3.0, life: 0.28 });
-            dealDamage(bt, nsDmg, 'nascent_soul', { isProc: true, color: '#fde047' });
+            dealDamage(bt, nsDmg, 'nascent_soul', { isProc: true, useMaxCat: true, color: '#fde047' });
           }
         } else {
           p.nascentFireCd = 0.45;
@@ -28505,7 +28808,7 @@
               const oldIdx = state.effects.findIndex(ef => ef.kind === 'puppet_boom');
               if (oldIdx >= 0) state.effects.splice(oldIdx, 1);
             }
-            const boomCol = s.sid === 'sp_t3_puppet_swarm' ? '#fde047' : (s.color || '#34d399');
+            const boomCol = (s.sid === 'sp_t3_puppet_swarm' || s.sid === 'sp_puppet_assist') ? '#fde047' : (s.color || '#34d399');
             const isFrostBoom = (s.sid === 'silver_wolf_pack' || s.sid === 'sp_t4_soul_wolf_pack');
             state.effects.push({ kind: 'puppet_boom', x: s.target.x, y: s.target.y, r: Math.max(52, s.explodeR), color: boomCol, isFrost: isFrostBoom, life: 0.30, maxLife: 0.30 });
             spawnParticles(s.target.x, s.target.y, 5, boomCol, { spd: 145, size: 2.8, life: 0.28 });
@@ -28514,7 +28817,8 @@
               dealDamage(o, sExpDmg, s.sid, { isProc: true, fromSummon: true, slow: s.slowOnHit || 0, poisonStacks: s.poisonOnHit ? 1 : 0, color: boomCol });
             }
           }
-          s.hitSet.add(s.target); s.rehitCd = 0.40; s.target = null; if (--s.bounces <= 0) state.summons.splice(i, 1);
+          // v1.0.87 Chase speed proportionally shortens single-target rehitCd (0.40s base down to 0.16s floor) so +25% chase speed boosts Boss DPS too!
+          s.hitSet.add(s.target); s.rehitCd = Math.max(0.16, 0.40 / Math.max(1, (s.spd || 440) / 440)); s.target = null; if (--s.bounces <= 0) state.summons.splice(i, 1);
         }
       }
     }
@@ -28553,8 +28857,18 @@
             }
           }
           if (pr.explodeR) {
-            const expCol = pr.poisonOnHit ? '#4ade80' : (pr.freezeOnHit ? '#7dd3fc' : '#fb923c');
-            state.effects.push({ kind: 'ring', x: pr.x, y: pr.y, r: pr.explodeR, color: expCol, life: 0.25, maxLife: 0.25 });
+            const expCol = pr.poisonOnHit ? '#4ade80' : (pr.freezeOnHit ? '#7dd3fc' : ((pr.sid === 'sp_puppet_assist' || SP_PUPPET_RAY_IDS.has(pr.sid)) ? '#fde047' : '#fb923c'));
+            if (pr.sid === 'sp_puppet_assist' || SP_PUPPET_RAY_IDS.has(pr.sid)) {
+              let pbCnt = 0;
+              for (let ei = 0; ei < state.effects.length; ei++) if (state.effects[ei].kind === 'puppet_boom') pbCnt++;
+              if (pbCnt >= 3) {
+                const oldIdx = state.effects.findIndex(ef => ef.kind === 'puppet_boom');
+                if (oldIdx >= 0) state.effects.splice(oldIdx, 1);
+              }
+              state.effects.push({ kind: 'puppet_boom', x: pr.x, y: pr.y, r: Math.max(52, pr.explodeR), color: expCol, isFrost: false, life: 0.30, maxLife: 0.30 });
+            } else {
+              state.effects.push({ kind: 'ring', x: pr.x, y: pr.y, r: pr.explodeR, color: expCol, life: 0.25, maxLife: 0.25 });
+            }
             for (const o of state.enemies) if (o !== e && !o.dead && Math.hypot(o.x - pr.x, o.y - pr.y) <= pr.explodeR + o.r) {
               if (pr.poisonOnHit > 0) applyGhostPoison(o, 1, pr.dmg * 0.75, pr.sid, p);
               const expBoss = ((o.isBoss || o.isMiniBoss) && pr.bossBonus) ? pr.bossBonus : 1.0;
@@ -30108,7 +30422,8 @@
               : sSect === 'spirit' ? 'vfx_crack_magma'
               : sSect === 'ghost' ? 'vfx_arr_ghost'
               : 'vfx_seal_jade';
-            _drawVfxSp(spKey, fx.x, fx.y + 4, rr * 2.05, rr * 2.05, sSect === 'ghost' ? inv * 0.35 : 0, al, _vfxBlend, false, 0.70);
+            const sealAl = spKey === 'vfx_seal_jade' ? al * 0.44 : al;
+            _drawVfxSp(spKey, fx.x, fx.y + 4, rr * 2.05, rr * 2.05, sSect === 'ghost' ? inv * 0.35 : 0, sealAl, _vfxBlend, false, 0.70);
           } else if (fx.kind === 'pillar' && fx.major) {
             if (_floorDrawn >= _floorCap) continue;
             _floorDrawn++;
@@ -30951,7 +31266,7 @@
           // Delicate sheer wind silk ribbon behind dashing beast/puppet (zero glowing ground circles!)
           if (spdLen > 45) {
             const ang = Math.atan2(svy, svx);
-            const isGoldPup = (s.sid === 'sp_t3_puppet_swarm' || s.sid === 'sp_t5_emperor_puppets');
+            const isGoldPup = (s.sid === 'sp_t3_puppet_swarm' || s.sid === 'sp_puppet_assist' || s.sid === 'sp_t5_emperor_puppets');
             ctx.save(); ctx.rotate(ang);
             const trLen = Math.min(isGoldPup ? 52 : 38, sCfg.size * 0.90);
             const tg = ctx.createLinearGradient(-trLen, 0, 2, 0);
@@ -31303,6 +31618,111 @@
         continue;
       }
 
+      // ---- 🤖 靈獸山・大衍雙金甲傀儡（左右護側常駐 → 施放傀儡技／協戰時雙傀儡蓄能齊轟巨型靈能大砲！） ----
+      if (sp.role === 'twin_flank') {
+        const gSp = getInkSprite(sp.sp);
+        if (gSp) {
+          const oxP = sp.ox || 74, oyP = sp.oy || 12;
+          const bobL = actProg >= 0 ? 0 : Math.sin(state.time * 3.8) * 3.2;
+          const bobR = actProg >= 0 ? 0 : Math.sin(state.time * 3.8 + Math.PI) * 3.2;
+          const aimX = actProg >= 0 ? g.tx : (p.x + p.dir * 160);
+          const aimY = actProg >= 0 ? g.ty : p.y;
+          const fireKick = (actProg >= 0.24 && actProg <= 0.74) ? Math.exp(-((actProg - 0.24) / 0.50) * 5.2) * 14 : (actProg >= 0 && actProg < 0.24 ? -(actProg / 0.24) * 5 : 0);
+          const scX = g.scaleX || 1, scY = g.scaleY || 1;
+          const fit = sp.size / Math.max(gSp.w, gSp.h);
+          const dw = gSp.w * fit, dh = gSp.h * fit;
+          const puppetPos = [-1, 1].map((side) => {
+            const idleX = g.x + side * oxP;
+            const idleY = g.y + oyP + (side < 0 ? bobL : bobR);
+            let bx = idleX, by = idleY;
+            if (actProg >= 0) {
+              // Brace symmetrically on BOTH sides perpendicular to firing angle so twin giant cannons form a clean V-beam and NEVER shoot across Han Li!
+              const aAim = Math.atan2(aimY - g.y, aimX - g.x);
+              const fBlend = actProg < 0.20 ? (actProg / 0.20) : (actProg > 0.78 ? (1 - (actProg - 0.78) / 0.22) : 1);
+              const atkX = g.x + Math.cos(aAim) * 26 - Math.sin(aAim) * (side * 52);
+              const atkY = g.y + Math.sin(aAim) * 18 + Math.cos(aAim) * (side * 42);
+              bx = idleX + (atkX - idleX) * fBlend;
+              by = idleY + (atkY - idleY) * fBlend + (g.liftCur || 0);
+            }
+            const ca = Math.atan2(aimY - by, aimX - bx);
+            const rx = bx - Math.cos(ca) * fireKick, ry = by - Math.sin(ca) * fireKick * 0.65;
+            const face = aimX < rx ? -1 : 1;
+            const mx = rx + Math.cos(ca) * 26, my = ry - 8 + Math.sin(ca) * 18;
+            return { side, x: rx, y: ry, ca, face, mx, my };
+          });
+          // Draw each flanking golden puppet cleanly with subtle shadow (zero noisy ground rings!)
+          for (const pp of puppetPos) {
+            yEntities.push({
+              y: pp.y + 22,
+              fn: () => {
+                ctx.save();
+                ctx.fillStyle = 'rgba(10,14,16,0.38)';
+                ctx.beginPath(); ctx.ellipse(pp.x, pp.y + 26, 20, 8, 0, 0, Math.PI * 2); ctx.fill();
+                // Arm-cannon charge orb during windup (0.04..0.30)
+                if (actProg >= 0.04 && actProg <= 0.30) {
+                  const chU = Math.min(1, (actProg - 0.04) / 0.22);
+                  ctx.save(); ctx.translate(pp.mx, pp.my); ctx.globalCompositeOperation = _vfxBlend;
+                  const cg = ctx.createRadialGradient(0, 0, 2, 0, 0, 14 + chU * 14);
+                  cg.addColorStop(0, '#ffffff'); cg.addColorStop(0.45, 'rgba(253,224,71,0.85)'); cg.addColorStop(1, 'rgba(52,211,153,0)');
+                  ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, 14 + chU * 14, 0, Math.PI * 2); ctx.fill();
+                  ctx.restore();
+                }
+                ctx.save();
+                ctx.translate(pp.x, pp.y - 6);
+                ctx.scale((pp.face < 0 ? -1 : 1) * scX, scY);
+                ctx.drawImage(gSp.im, -dw * 0.5, -dh * 0.52, dw, dh);
+                ctx.restore();
+                ctx.restore();
+              }
+            });
+          }
+          // Twin Giant Golden-Emerald Spirit Cannons converging on target during 0.22..0.76!
+          if (actProg >= 0.22 && actProg <= 0.76) {
+            const bFade = Math.sin(((actProg - 0.22) / 0.54) * Math.PI);
+            const reach = Math.min(1, (actProg - 0.22) / 0.14);
+            yEntities.push({
+              y: Math.max(g.y, g.ty, p.y) + 60,
+              fn: () => {
+                ctx.save();
+                ctx.globalCompositeOperation = _vfxBlend;
+                for (const pp of puppetPos) {
+                  const dx = g.tx - pp.mx, dy = g.ty - pp.my;
+                  const bLen = Math.min(340, Math.max(96, Math.hypot(dx, dy) + 18)) * reach;
+                  const bAng = Math.atan2(dy, dx);
+                  ctx.save(); ctx.translate(pp.mx, pp.my); ctx.rotate(bAng);
+                  // Wide emerald-gold giant spirit cannon beam!
+                  ctx.globalAlpha = 0.42 * bFade; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 26 * bFade + 6; ctx.lineCap = 'round';
+                  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(bLen, 0); ctx.stroke();
+                  ctx.globalAlpha = 0.80 * bFade; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 12 * bFade + 3;
+                  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(bLen, 0); ctx.stroke();
+                  ctx.globalAlpha = 0.96 * bFade; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4.2 * bFade + 1.2;
+                  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(bLen, 0); ctx.stroke();
+                  // Muzzle recoil ring + traveling plasma pulse rings!
+                  ctx.globalAlpha = 0.78 * bFade; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2.0;
+                  ctx.beginPath(); ctx.ellipse(4, 0, 5, 16, 0, 0, Math.PI * 2); ctx.stroke();
+                  for (let qr = 0; qr < 3; qr++) {
+                    const qx = ((state.time * 380 + qr * 78) % Math.max(24, bLen));
+                    ctx.globalAlpha = 0.65 * bFade; ctx.strokeStyle = '#6ee7b7'; ctx.lineWidth = 1.8;
+                    ctx.beginPath(); ctx.ellipse(qx, 0, 4, 13, 0, 0, Math.PI * 2); ctx.stroke();
+                  }
+                  ctx.restore();
+                }
+                // Converged cannon blast flash + single crisp shockwave at target!
+                if (reach >= 0.80) {
+                  _drawVfxSp('vfx_burst_fire', g.tx, g.ty, 94 * bFade, 94 * bFade, state.time * 4, 0.76 * bFade, _vfxBlend);
+                  ctx.save(); ctx.translate(g.tx, g.ty); ctx.scale(1, 0.62);
+                  ctx.globalAlpha = 0.72 * bFade; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.6;
+                  ctx.beginPath(); ctx.arc(0, 0, 26 + (1 - bFade) * 44, 0, Math.PI * 2); ctx.stroke();
+                  ctx.restore();
+                }
+                ctx.restore();
+              }
+            });
+          }
+        }
+        continue;
+      }
+
       // ---- 🐾 靈獸山 · 🏮 法寶閣 · 🔪 血焰刀門 · 👻 鬼靈門 (v1.0.81 Proportional & Sect-Authentic Guardians!) ----
       const isOverhead = sp.role === 'overhead_crown';
       const isAerial = sp.role === 'aerial_flank';
@@ -31343,7 +31763,8 @@
             _drawAlliedRing(0, 18, Math.round(sp.size * 0.36), sp.ring, sp.ring2, actPulse);
             ctx.restore();
           } else {
-            const groundFade = Math.max(0.28, (isAerial ? 0.62 : 1.0) - Math.abs(liftCur) / 145);
+            const isSoftArt = (sp.id === 'guard_bell' || sp.id === 'guard_jade_seal');
+            const groundFade = Math.max(0.28, (isAerial ? 0.62 : 1.0) - Math.abs(liftCur) / 145) * (isSoftArt ? 0.36 : 1.0);
             ctx.save(); ctx.globalAlpha = groundFade;
             _drawAlliedRing(g.x, footY, ringR, sp.ring, sp.ring2, actPulse);
             ctx.fillStyle = 'rgba(12,16,18,0.34)';
@@ -31386,7 +31807,7 @@
           }
           if (style === 'seal_sky_drop' && actProg >= 0.25 && actProg <= 0.46) {
             const dFade = Math.sin(((actProg - 0.25) / 0.21) * Math.PI);
-            ctx.save(); ctx.globalAlpha = 0.80 * dFade; ctx.strokeStyle = '#99f6e4'; ctx.lineWidth = 2.6;
+            ctx.save(); ctx.globalAlpha = 0.28 * dFade; ctx.strokeStyle = '#99f6e4'; ctx.lineWidth = 1.5;
             for (let sl = -2; sl <= 2; sl++) {
               ctx.beginPath(); ctx.moveTo(g.tx + sl * 15, bodyYCur - 68); ctx.lineTo(g.tx + sl * 15, bodyYCur + 18); ctx.stroke();
             }
@@ -31395,22 +31816,23 @@
           if (style === 'seal_sky_drop' && actProg >= 0.42 && actProg <= 0.88) {
             const stU = (actProg - 0.42) / 0.46;
             const stFade = stU < 0.7 ? 1.0 : (1 - (stU - 0.7) / 0.3);
-            _drawVfxSp('vfx_seal_jade', g.tx, g.ty + 18, 186, 186, 0, 0.90 * stFade, _vfxBlend, false, 0.64);
+            _drawVfxSp('vfx_seal_jade', g.tx, g.ty + 18, 176, 176, 0, 0.32 * stFade, _vfxBlend, false, 0.64);
             ctx.save(); ctx.translate(g.tx, g.ty + 18); ctx.scale(1, 0.58);
-            ctx.globalAlpha = 0.92 * stFade;
-            ctx.strokeStyle = '#5eead4'; ctx.lineWidth = 3.2;
+            ctx.globalAlpha = 0.36 * stFade;
+            ctx.strokeStyle = '#5eead4'; ctx.lineWidth = 1.8;
             ctx.strokeRect(-54, -54, 108, 108);
-            ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2.0;
+            ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.2;
             ctx.beginPath(); ctx.arc(0, 0, 40 + stU * 84, 0, Math.PI * 2); ctx.stroke();
             ctx.restore();
           }
 
           // Motion-Blur Afterimages (Ape leap, Saber sweep, Pagoda glide, Seal drop)
+          const isSoftArtifact = (sp.id === 'guard_bell' || sp.id === 'guard_jade_seal');
           if (g.trail && g.trail.length && !lowPowerMode) {
             const fitBase = sp.size / Math.max(gSp.w, gSp.h);
             for (const tr of g.trail) {
               ctx.save();
-              ctx.globalAlpha = Math.max(0, Math.min(0.36, tr.a * 0.78));
+              ctx.globalAlpha = Math.max(0, Math.min(0.36, tr.a * 0.78)) * (isSoftArtifact ? 0.38 : 1.0);
               ctx.translate(tr.x, tr.y - 6 + (tr.lift || 0));
               if (tr.rot) ctx.rotate(tr.rot);
               const flipT = canFlip && (tr.facing !== natFace) ? -1 : 1;
@@ -31425,6 +31847,7 @@
           const fit = sp.size / Math.max(gSp.w, gSp.h);
           const dw = gSp.w * fit, dh = gSp.h * fit;
           ctx.save();
+          if (isSoftArtifact) ctx.globalAlpha *= (actPulse > 0.05 ? 0.48 : 0.34);
           ctx.translate(g.x, bodyYCur);
           if (rotCur) ctx.rotate(rotCur);
           const flipX = canFlip && (g.facing !== natFace) ? -1 : 1;
@@ -31456,19 +31879,19 @@
               }
             }
 
-            // 2. 🔔 金剛魔鐘: 3 Bold Staggered Golden-Ivory Sonic Shockwave Rings!
+            // 2. 🔔 金剛魔鐘: 2 Airy Translucent Golden Sonic Ripples (v1.0.88 softened so mobs stay crisp & uncluttered!)
             if (style === 'bell_sonic_ring' && actProg >= 0.16 && actProg <= 0.84) {
               const bU = (actProg - 0.16) / 0.68;
               ctx.save(); ctx.translate(g.x, g.y + 18); ctx.scale(1, 0.56);
               ctx.globalCompositeOperation = _vfxBlend;
-              for (let ri = 0; ri < 3; ri++) {
-                const rProg = (bU * 1.25 - ri * 0.22 + 0.18) % 1.0;
+              for (let ri = 0; ri < 2; ri++) {
+                const rProg = (bU * 1.15 - ri * 0.30 + 0.15) % 1.0;
                 const env = Math.sin(bU * Math.PI) * Math.sin(rProg * Math.PI);
                 if (env <= 0.04) continue;
-                const rr = 26 + rProg * 124;
-                ctx.globalAlpha = 0.50 * env; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 8.5 - rProg * 3.0;
+                const rr = 26 + rProg * 116;
+                ctx.globalAlpha = 0.20 * env; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3.6 - rProg * 1.2;
                 ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
-                ctx.globalAlpha = 0.95 * env; ctx.strokeStyle = ri % 2 === 0 ? '#fef08a' : '#ffffff'; ctx.lineWidth = 3.0 - rProg * 1.0;
+                ctx.globalAlpha = 0.34 * env; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.4 - rProg * 0.4;
                 ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
               }
               ctx.restore();
@@ -31637,7 +32060,8 @@
           const sc = inv < 0.18 ? (0.76 + (inv / 0.18) * 0.28) : (1.04 - (inv - 0.18) * 0.08);
           const mSp = fx.sp ? getInkSprite(fx.sp) : null;
           ctx.save();
-          ctx.globalAlpha = Math.min(0.76, holdA * vc.alphaBoost * 0.74);
+          const isSoftM = (fx.shape === 'bell' || fx.shape === 'jade_seal');
+          ctx.globalAlpha = Math.min(0.76, holdA * vc.alphaBoost * (isSoftM ? 0.38 : 0.74));
           ctx.translate(dx, dy); ctx.scale(sc, sc);
           if (mSp) {
             const fit = sz / Math.max(mSp.w, mSp.h);
@@ -31929,11 +32353,11 @@
         } else if (fxSect === 'ghost') {
           _drawVfxSp('vfx_slash_ghost', fx.x + rr * 0.16, fx.y, rr * 0.92, rr * 1.42, inv * 0.6, 0.92, _vfxBlend);
         } else {
-          // Artifact / Realm: Exquisite miniature celadon-jade Dragon Seal briefly descending at the upper-left corner, dissolving swiftly!
+          // Artifact / Realm: Translucent celadon-jade Dragon Seal briefly descending at the upper-left corner, dissolving swiftly!
           if (inv < 0.68) {
             const sFade = inv < 0.42 ? 1.0 : Math.max(0, 1 - (inv - 0.42) / 0.26);
             const dropY = Math.pow(Math.max(0, 1 - inv * 3.4), 2) * 52;
-            _drawVfxSp('vfx_art_jade_seal', fx.x - rr * 0.42, fx.y - rr * 0.34 - dropY, 44, 0, 0, 0.94 * sFade);
+            _drawVfxSp('vfx_art_jade_seal', fx.x - rr * 0.42, fx.y - rr * 0.34 - dropY, 44, 0, 0, 0.40 * sFade);
           }
         }
       } else if (fx.kind === 'spin') {
@@ -32033,7 +32457,9 @@
         ctx.translate(dx, dy);
         if (rot) ctx.rotate(rot);
         ctx.scale(flip ? -sc : sc, sc);
-        if (fx.phantom) {
+        if (fx.shape === 'bell' || fx.shape === 'jade_seal') {
+          ctx.globalAlpha *= 0.42;
+        } else if (fx.phantom) {
           ctx.globalCompositeOperation = _vfxBlend;
           ctx.globalAlpha *= 0.68;
         } else if (fx.mode === 'swoop' || fx.mode === 'stomp') {
@@ -36776,6 +37202,7 @@
                 <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#0f2b1e] border border-[#22c55e]/80 text-[#86efac]">100% 成功・即時生效</span>
               </div>
               <div class="text-[10.5px] text-[#e2e8f0] leading-snug">${otherSpec.desc}</div>
+              <div class="text-[10px] text-[#e9d5ff] bg-[#3b0764]/45 border border-[#c084fc]/45 rounded px-2 py-1 leading-snug"><b class="text-[#fde047]">📌 受惠招式：</b>${getSpecBoostedSkillNames(otherSpec.id, sect.id)}</div>
               <div class="text-[10px] text-[#fcd34d]">※ 消耗材料立即切換為【${otherSpec.name}】並重新計算屬性，所有裝備、神通與修為完全保留。</div>
               <div class="flex flex-wrap gap-1 items-center justify-between pt-0.5">
                 <div class="flex flex-wrap gap-1 items-center">${spCosts}</div>
@@ -36796,6 +37223,7 @@
                   <span class="text-[10px] font-bold text-[#a7f3d0] bg-black/35 border border-white/15 rounded px-1.5 py-0.5">${sect.icon}${sect.name}</span>
                 </div>
                 <div class="text-[10.5px] sm:text-xs text-[#e2e8f0] mt-1 leading-snug">${curSpec.desc}</div>
+                <div class="text-[10px] text-[#e9d5ff] mt-1 leading-snug"><b class="text-[#fde047]">📌 受惠招式：</b>${getSpecBoostedSkillNames(curSpec.id, sect.id)}</div>
               </div>
               ${respecBtnHtml}
             </div>
@@ -40595,7 +41023,8 @@
       const rightTxt = sk.type === 'passive' ? (isTr ? '心法2×＋道韻' : '心法被動') : (d > 0 ? (mob && d >= 100000 ? `傷 ${d >= 1e8 ? (d/1e8).toFixed(2)+'億' : Math.round(d/1e4)+'萬'}` : `傷害 ${d.toLocaleString()}`) : (isTr ? '神通質變' : '傷害 0'));
       const rowCls = isInnate ? 'bg-[#0d2827] border-[#2dd4bf]/60' : (isTr ? 'bg-[#261438] border-[#fde047]' : 'bg-[#141c28] border-[#334155]');
       const lvTxt = isInnate ? (mob ? `Lv.${INNATE_SKILL_LEVEL}` : `固定 Lv.${INNATE_SKILL_LEVEL}`) : (isTr ? '✦Lv.7' : `Lv.${lv}`);
-      return `<div class="flex justify-between items-center gap-1 ${rowCls} border rounded px-2 py-1 sm:px-2.5 sm:py-1.5"><span class="inline-flex items-center gap-1 min-w-0 truncate"><b class="truncate">${sk.icon} ${isTr ? trMeta.evoName : sk.name}</b> ${tagBadge}${mob && isInnate ? '' : renderSkillDmgBadge(sk, true)} <span class="text-[#5eead4] font-mono shrink-0">${lvTxt}</span></span><span class="font-mono text-[#94a3b8] shrink-0">${rightTxt}</span></div>`;
+      const specBadgePause = renderSkillSpecBadge(sk, p, true, false);
+      return `<div class="flex justify-between items-center gap-1 ${rowCls} border rounded px-2 py-1 sm:px-2.5 sm:py-1.5"><span class="inline-flex items-center gap-1 min-w-0 truncate"><b class="truncate">${sk.icon} ${isTr ? trMeta.evoName : sk.name}</b> ${tagBadge}${specBadgePause}${mob && isInnate ? '' : renderSkillDmgBadge(sk, true)} <span class="text-[#5eead4] font-mono shrink-0">${lvTxt}</span></span><span class="font-mono text-[#94a3b8] shrink-0">${rightTxt}</span></div>`;
     }).join('');
     const pg = document.getElementById('pauseMobPager');
     if (pg) {
@@ -40751,7 +41180,9 @@
       : '<span class="text-[#64748b]">本場尚未拾獲裝備、魔核或法寶</span>';
     }
     const specialLabels = {
-      nascent_soul:   { icon:'👑', name:'元嬰法相天雷', color:'#fde047' },
+      nascent_soul:     { icon:'👑', name:'元嬰法相天雷', color:'#fde047' },
+      sp_puppet_assist: { icon:'🤖', name:'大衍協戰傀儡', color:'#fde047' },
+      gh_soul_assist:   { icon:'👻', name:'百鬼協戰怨靈', color:'#c084fc' },
       wind_dash:      { icon:'🌬️', name:'築基御風殘影', color:'#38bdf8' },
       mount_dash:     { icon:'🐎', name:'騎寵縮地神通', color:'#facc15' },
       transmute_aura: { icon:'🌈', name:'心法質變道韻環', color:'#e879f9' },
@@ -40881,16 +41312,18 @@
       const scInfo = getSkillScalingInfo(isk, p);
       const sElem = getSkillElem(isk), sEm = sElem ? SPIRIT_ROOT_ELEMS[sElem] : null, sFm = sElem ? SPIRIT_ROOT_RES_FX_META[sElem] : null;
       const sRes = getSkillResonance(isk, p);
+      const sSpecI = getSkillSpecSynergy(isk, p);
+      const specTipI = sSpecI ? ` · ${sSpecI.spec.icon}${sSpecI.spec.name}：${sSpecI.short}` : '';
       const resTip = sRes ? ` · ${sRes.kind === 'chaos_awakened' ? '🌈' : '✨'}靈根共鳴 +${Math.round(sRes.dmgPct * 100)}%傷/-${Math.round(sRes.cdrPct * 100)}%CD${sRes.vfxTier !== 'none' && sFm ? ` [${sFm.fxName}・${sFm.short}]` : ''}` : '';
       const elemTip = sEm ? `${sEm.icon}${sEm.name}·` : '';
       const rMult = getInnateRealmDmgMult(p.realmTier || 0);
       const rName = (REALMS[p.realmTier || 0] && REALMS[p.realmTier || 0].name) || '凡人';
       const islot = document.createElement('div');
       islot.className = 'hotbar-slot innate';
-      islot.title = `🔒【本命起手技・不可強化／不質變】${isk.name} 固定 Lv.${INNATE_SKILL_LEVEL}${rMult > 1 ? `（${rName}威能 ×${rMult}）` : ''} · 不佔主動神通格（${elemTip}${scInfo.prefix}：${scInfo.plain}${resTip}）— ${isk.desc}`;
+      islot.title = `🔒【本命起手技・不可強化／不質變】${isk.name} 固定 Lv.${INNATE_SKILL_LEVEL}${rMult > 1 ? `（${rName}威能 ×${rMult}）` : ''} · 不佔主動神通格（${elemTip}${scInfo.prefix}：${scInfo.plain}${resTip}${specTipI}）— ${isk.desc}`;
       const elemCorner = sEm ? `<span class="absolute top-0 right-0 leading-none pointer-events-none" style="font-size:8px;padding:1px 1.5px;border-bottom-left-radius:4px;background:${sRes ? (sRes.kind === 'chaos_awakened' ? '#831843e6' : sFm.bg) : 'rgba(15,23,42,0.72)'}">${sEm.icon}</span>` : '';
       islot.innerHTML = `<span class="absolute top-0 left-0 font-black px-1 rounded-br leading-none" style="background:#0f766e;color:#ecfdf5;font-size:8px;border-right:1px solid #5eead4;border-bottom:1px solid #5eead4">本命</span>${elemCorner}<span class="text-lg leading-none">${isk.icon}</span><div class="cd-mask absolute inset-x-0 bottom-0 bg-black/55 pointer-events-none" data-skill="${innateSid}" style="height:0%"></div><span class="absolute bottom-0 right-0 text-[9px] font-mono font-black px-1 bg-[#0f3330] text-[#5eead4] rounded-tl">Lv${INNATE_SKILL_LEVEL}</span>`;
-      islot.onclick = (e) => { e.stopPropagation(); showZoneToast(`🔒 本命・${isk.icon} ${isk.name}（固定 Lv.${INNATE_SKILL_LEVEL}${rMult > 1 ? ` ×${rMult}` : ''}）`, `${isk.desc}${resTip}`); };
+      islot.onclick = (e) => { e.stopPropagation(); showZoneToast(`🔒 本命・${isk.icon} ${isk.name}（固定 Lv.${INNATE_SKILL_LEVEL}${rMult > 1 ? ` ×${rMult}` : ''}）`, `${isk.desc}${resTip}${specTipI}`); };
       bar.appendChild(islot);
       const sep = document.createElement('div'); sep.className = 'hotbar-sep';
       bar.appendChild(sep);
@@ -40904,11 +41337,13 @@
       const scInfo = getSkillScalingInfo(sk, p);
       const sElem = getSkillElem(sk), sEm = sElem ? SPIRIT_ROOT_ELEMS[sElem] : null, sFm = sElem ? SPIRIT_ROOT_RES_FX_META[sElem] : null;
       const sRes = getSkillResonance(sk, p);
+      const sSpecA = getSkillSpecSynergy(sk, p);
+      const specTipA = sSpecA ? ` · ${sSpecA.spec.icon}${sSpecA.spec.name}：${sSpecA.short}` : '';
       const resTip = sRes ? ` · ${sRes.kind === 'chaos_awakened' ? '🌈' : '✨'}靈根共鳴 +${Math.round(sRes.dmgPct * 100)}%傷/-${Math.round(sRes.cdrPct * 100)}%CD${sRes.vfxTier !== 'none' && sFm ? ` [${sFm.fxName}・${sFm.short}]` : ''}` : '';
       const elemTip = sEm ? `${sEm.icon}${sEm.name}·` : '';
       s.title = isTr
-        ? `🌈【質變覺醒】${trMeta.evoName} Lv.${lv}（${elemTip}${scInfo.prefix}：${scInfo.plain}${resTip}）— ${trMeta.summary}`
-        : `[${elemTip}${dInfo.label}] ${sk.name} Lv.${lv}/${MAX_SKILL_LEVEL}（${scInfo.prefix}：${scInfo.plain}${resTip}）— ${sk.desc}`;
+        ? `🌈【質變覺醒】${trMeta.evoName} Lv.${lv}（${elemTip}${scInfo.prefix}：${scInfo.plain}${resTip}${specTipA}）— ${trMeta.summary}`
+        : `[${elemTip}${dInfo.label}] ${sk.name} Lv.${lv}/${MAX_SKILL_LEVEL}（${scInfo.prefix}：${scInfo.plain}${resTip}${specTipA}）— ${sk.desc}`;
       if (!isTr) {
         if (sRes && sFm) {
           const rCol = sRes.kind === 'chaos_awakened' ? '#f472b6' : sFm.bd;
@@ -40924,7 +41359,7 @@
         e.stopPropagation();
         showZoneToast(
           isTr ? `🌈 質變・${sk.icon} ${trMeta.evoName} (✦Lv.7)` : `${sk.icon} ${sk.name} (Lv.${lv}/${MAX_SKILL_LEVEL})`,
-          isTr ? trMeta.summary : `${sk.desc}${resTip}`
+          isTr ? `${trMeta.summary}${specTipA}` : `${sk.desc}${resTip}${specTipA}`
         );
       };
       bar.appendChild(s);
