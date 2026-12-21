@@ -7966,7 +7966,7 @@
   // =========================================================================
   // 6B. 66 CELESTIAL TREASURES (通天法寶 — BASE 0.005% UNIQUE DROP!)
   // =========================================================================
-  const TREASURE_DROP_RATE = 0.0000034; // 0.00034% base (~+31% in v1.0.80; Normal S1 ~198 runs, Shura S20 ~41 runs) before rareEff × rareLootFactor (1.5x on Nemesis; never duplicates; complements Xutian Hall!)
+  const TREASURE_DROP_RATE = 0.0000045; // 0.00045% base (v1.0.81; Normal S1 ~149 runs, Shura S20 ~31 runs) before rareEff × rareLootFactor (1.5x on Nemesis; never duplicates; complements Xutian Hall!)
   const BASE_EQUIPPED_TREASURES = 2;  // 凡人 2 件，每升一階多穿 1 件（凡人2 / 煉氣3 / 築基4 / 結丹5 / 元嬰6 / 化神7）
   const MAX_TREASURE_LEVEL = 5;       // 靈石溫養祭煉上限 Lv.1 → Lv.5（唯一不重複掉落，透過靈石升階！）
   const MAX_TREASURE_REFINE = MAX_TREASURE_LEVEL;
@@ -8492,7 +8492,7 @@
   // =========================================================================
   // 6D. 90 SPIRIT PETS (10 FAMILIES x 9 TIERS — 0.01% TICKET DROP + 4-TO-1 SYNTHESIS FOR T5..T9!)
   // =========================================================================
-  const PET_TICKET_DROP_RATE = 0.000021; // 0.0021% base (~+31% in v1.0.80; Normal S1 ~32 runs, Shura S20 ~6.7 runs) before rareEff × rareLootFactor (1.5x on Nemesis; preserves Xutian Hall ticket value!)
+  const PET_TICKET_DROP_RATE = 0.000028; // 0.0028% base (v1.0.81; Normal S1 ~24 runs, Shura S20 ~5.0 runs) before rareEff × rareLootFactor (1.5x on Nemesis; preserves Xutian Hall ticket value!)
   const PET_SHARD_TICKET_COST = 20;    // 20 靈寵碎片 -> 1 張召靈券
   const PET_GACHA_MAX_TIER = 4;        // Tiers 1..4 obtainable via gacha & shard craft; Tiers 5..9 SYNTHESIS ONLY!
   const PET_SYNTH_COST = 4;            // 同階任意 4 隻靈寵 -> 合成高 1 階靈寵（不限同種）
@@ -8624,14 +8624,46 @@
     const pid = saveData && saveData.equippedPet;
     return (pid && PET_MAP[pid] && saveData.pets && saveData.pets[pid] > 0) ? PET_MAP[pid] : null;
   }
-  function rollSinglePetTier() {
-    let r = Math.random();
+  // v1.0.81 Deterministic Seeded Pet Gacha PRNG (defeats save-load / backup-restore rerolling!)
+  function hashGachaStr32(str) {
+    let h = 0x811c9dc5;
+    const s = String(str || '');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    h ^= h >>> 16; h = Math.imul(h, 0x7feb352d) >>> 0;
+    h ^= h >>> 15; h = Math.imul(h, 0x846ca68b) >>> 0;
+    h ^= h >>> 16;
+    return (h >>> 0) || 0x9e3779b9;
+  }
+  function gachaHashU32(seed, seq, salt) {
+    let h = ((seed >>> 0) ^ Math.imul(((seq >>> 0) + 0x9e3779b9) >>> 0, 0x85ebca6b) ^ Math.imul(((salt >>> 0) + 1) >>> 0, 0xc2b2ae35)) >>> 0;
+    h ^= h >>> 16; h = Math.imul(h, 0x7feb352d) >>> 0;
+    h ^= h >>> 15; h = Math.imul(h, 0x846ca68b) >>> 0;
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
+  function gachaUnitFloat(seed, seq, salt) {
+    return (gachaHashU32(seed, seq, salt) + 0.5) / 4294967296;
+  }
+  function deriveStablePetGachaSeed(ch, slotIdx) {
+    const uid = (typeof fbUser !== 'undefined' && fbUser && fbUser.uid) ? fbUser.uid : 'local';
+    const slot = (typeof slotIdx === 'number' && slotIdx >= 0) ? slotIdx : ((typeof activeSlotIdx === 'number' && activeSlotIdx >= 0) ? activeSlotIdx : 0);
+    const cname = (ch && ch.name) ? String(ch.name) : 'hero';
+    return hashGachaStr32(`pet_gacha_v1|${uid}|slot:${slot}|name:${cname}`);
+  }
+  function rollSinglePetTier(rOverride = null) {
+    let r = (typeof rOverride === 'number' && Number.isFinite(rOverride)) ? rOverride : Math.random();
     for (let t = 1; t <= PET_GACHA_MAX_TIER; t++) { r -= PET_TIERS[t].weight; if (r <= 0) return t; }
     return 1;
   }
-  function rollSinglePet() {
-    const tier = rollSinglePetTier();
-    const fam = PET_FAMILIES[Math.floor(Math.random() * PET_FAMILIES.length)];
+  function rollSinglePet(seed = null, seq = null) {
+    const det = (typeof seed === 'number' && seed > 0 && typeof seq === 'number' && seq >= 0);
+    const rTier = det ? gachaUnitFloat(seed, seq, 1) : Math.random();
+    const rFam = det ? gachaUnitFloat(seed, seq, 2) : Math.random();
+    const tier = rollSinglePetTier(rTier);
+    const fam = PET_FAMILIES[Math.min(PET_FAMILIES.length - 1, Math.floor(rFam * PET_FAMILIES.length))];
     return PET_MAP[`${fam.id}_t${tier}`];
   }
 
@@ -8877,7 +8909,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.80';
+  const CLIENT_BUILD = '1.0.81';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -10170,6 +10202,8 @@
       coreCodex: {},          // 永久解鎖魔核種類圖鑑 { [coreId]: true }
       petTickets: 0,          // 靈寵召靈券
       petShards: 0,           // 靈寵碎片（重複靈寵分解獲得，可兌換靈寵或召靈券）
+      petGachaSeed: 0,        // v1.0.81 角色固定招靈仙緣種子（防存讀檔重抽）
+      petGachaSeq: 0,         // v1.0.81 累計招靈序號（遞增不重骰）
       dispellPills: 0,        // 散藥丹
       marrowPills: 0,         // 洗髓丹
       meteorIron: 0,          // 天外隕鐵（強化裝備，掉率與魔核相同！）
@@ -10354,6 +10388,8 @@
       coreCodex: normCoreCodex,
       petTickets: Math.max(0, Math.round(Number(p.petTickets) || 0)),
       petShards: Math.max(0, Math.round(Number(p.petShards) || 0)),
+      petGachaSeed: (Number(p.petGachaSeed) > 0) ? ((Number(p.petGachaSeed) >>> 0) || deriveStablePetGachaSeed(ch)) : deriveStablePetGachaSeed(ch),
+      petGachaSeq: Math.max(0, Math.round(Number(p.petGachaSeq) || 0)),
       dispellPills: Math.max(0, Math.round(Number(p.dispellPills) || 0)),
       marrowPills: Math.max(0, Math.round(Number(p.marrowPills) || 0)),
       meteorIron: Math.max(0, Math.round(Number(p.meteorIron) || 0)),
@@ -11571,6 +11607,7 @@
       }
       fbLastCloudAt = Date.now();
       fbQuotaBackoffUntil = 0;
+      fbGachaWritePending = false;
       fbSyncState = 'synced'; fbSyncError = ''; fbRemoteNewerNotice = null;
       updateAccountSyncUI();
       const saveOv = document.getElementById('saveOverlay');
@@ -23740,45 +23777,45 @@
     huashen_time_domain:     { mode: 'roar',       sp: 'mount_golden_lotus',      size: 78,  col: '#5eead4', dur: 0.62, onPlayer: true },
   };
   // =========================================================================
-  // v1.0.79 Kinetic 7-Sect Guardians & Living Flying Artifacts State Machine!
-  // 4-phase choreography (idle -> windup -> strike/swoop/slam -> return) with
-  // motion afterimages, Guardian-origin projectiles/breaths, and zero clutter!
+  // v1.0.81 7-Sect Guardians & Living Flying Artifacts (Proportional Scale + Sect-Authentic Choreography!)
+  // Spirit Beast summons are +54%..+80% larger than protagonist; Jade & Bone Dragons coil overhead;
+  // Phoenixes hover on upper flanks; ONLY Vajra Ape leaps & slams; all 7 sects tailored to lore!
   // =========================================================================
   const GUARDIAN_SPECS = [
-    // 🐾 靈獸山 4 尊常駐動態真靈護法（躍擊砸地／弧線火鳳俯衝／冰鳳扇形寒晶／青龍騰挪吐息）
-    { id: 'guard_vajra_ape',    sp: 'vfx_guard_vajra_ape',    size: 94, role: 'front_bruiser', actionStyle: 'ape_leap_slam',      naturalFace: 1,  ox: -116, oy: 48,   ring: '#fde047', ring2: '#5eead4', actionDur: 0.92,
+    // 🐾 靈獸山 4 尊常駐真靈護法（全體比主角大 54%～80%：青龍盤踞頭頂吐息／雙鳳高空駐翼施法／僅金剛巨猿躍擊砸地）
+    { id: 'guard_vajra_ape',    sp: 'vfx_guard_vajra_ape',    size: 132, role: 'front_bruiser',  actionStyle: 'ape_leap_slam',          naturalFace: 1,  ox: -124, oy: 52,   ring: '#fde047', ring2: '#5eead4', actionDur: 0.92,
       skills: ['steel_ape_smash','sp_t3_thunder_ape_p','sp_t4_beast_roar_seal','sp_t2_bear_roar_ring'] },
-    { id: 'guard_ice_phoenix',  sp: 'vfx_guard_ice_phoenix',  size: 84, role: 'orbit_flyer',   actionStyle: 'phoenix_ice_fan',    naturalFace: -1, r: 146, spd: 0.42,  ph: -2.18, ring: '#7dd3fc', ring2: '#5eead4', actionDur: 0.90,
-      skills: ['ice_phoenix_wing','sp_t3_ice_phoenix_fan'] },
-    { id: 'guard_fire_phoenix', sp: 'vfx_guard_fire_phoenix', size: 86, role: 'orbit_flyer',   actionStyle: 'phoenix_fire_swoop', naturalFace: -1, r: 152, spd: 0.44,  ph: -0.42, ring: '#fb923c', ring2: '#fde047', actionDur: 0.92,
-      skills: ['sp_t5_heaven_phoenix','golden_roc_tempest','flame_crow_flock','sp_t2_wind_roc_dive','phoenix_fire_talisman','ta_t4_crimson_sun_arr'] },
-    { id: 'guard_jade_dragon',  sp: 'vfx_guard_jade_dragon',  size: 84, role: 'orbit_flyer',   actionStyle: 'dragon_jade_breath', naturalFace: -1, r: 138, spd: 0.40,  ph: 0.92,  ring: '#34d399', ring2: '#fde047', actionDur: 0.92,
+    { id: 'guard_jade_dragon',  sp: 'vfx_guard_jade_dragon',  size: 136, role: 'overhead_crown', actionStyle: 'dragon_overhead_breath', naturalFace: -1, ox: 0,    oy: -114, ph: 0.4,  ring: '#34d399', ring2: '#fde047', actionDur: 0.92,
       skills: ['sp_t5_celestial_dragon','sp_t4_ink_dragon_wave','sp_t5_myriad_beast_zm','tihun_howl','huashen_golden_emperor'] },
-    // 🏮 法寶閣 5 件活體祭煉法寶（凌空金塔雷鏈／傾倒虛天鼎冰焰／擎天玉印重砸／搖盪金鐘音波／斬仙葫蘆飛刀光）
-    { id: 'guard_pagoda',       sp: 'vfx_art_pagoda',         size: 62, role: 'flank_relic',   actionStyle: 'pagoda_chains',      ox: 92,  oy: -42,  ring: '#fde047', ring2: '#5eead4', actionDur: 0.90,
+    { id: 'guard_ice_phoenix',  sp: 'vfx_guard_ice_phoenix',  size: 122, role: 'aerial_flank',   actionStyle: 'phoenix_ice_fan',        naturalFace: -1, ox: -128, oy: -66,  ph: -1.6, ring: '#7dd3fc', ring2: '#5eead4', actionDur: 0.90,
+      skills: ['ice_phoenix_wing','sp_t3_ice_phoenix_fan'] },
+    { id: 'guard_fire_phoenix', sp: 'vfx_guard_fire_phoenix', size: 124, role: 'aerial_flank',   actionStyle: 'phoenix_fire_hover',     naturalFace: -1, ox: 128,  oy: -66,  ph: 1.2,  ring: '#fb923c', ring2: '#fde047', actionDur: 0.92,
+      skills: ['sp_t5_heaven_phoenix','golden_roc_tempest','flame_crow_flock','sp_t2_wind_roc_dive','phoenix_fire_talisman','ta_t4_crimson_sun_arr'] },
+    // 🏮 法寶閣 5 件活體祭煉法寶（依器物特性比例：鎮塔高聳垂雷／古鼎沉穩傾瀉／玉印化山壓頂／魔鐘駐空震盪／斬仙葫蘆貼肩疾射）
+    { id: 'guard_pagoda',       sp: 'vfx_art_pagoda',         size: 102, role: 'flank_relic',    actionStyle: 'pagoda_chains',          ox: 112,  oy: -58,  ring: '#fde047', ring2: '#5eead4', actionDur: 0.90,
       skills: ['spirit_pagoda','ar_t3_qiankun_pagoda','ar_t4_gold_pagoda_zone'] },
-    { id: 'guard_cauldron',     sp: 'vfx_art_cauldron',       size: 60, role: 'flank_relic',   actionStyle: 'cauldron_iceflame',  ox: -92, oy: -42,  ring: '#7dd3fc', ring2: '#5eead4', actionDur: 0.90,
+    { id: 'guard_cauldron',     sp: 'vfx_art_cauldron',       size: 98,  role: 'flank_relic',    actionStyle: 'cauldron_iceflame',      ox: -112, oy: -56,  ring: '#7dd3fc', ring2: '#5eead4', actionDur: 0.90,
       skills: ['xutian_cauldron','ar_t5_xuantian_seal'] },
-    { id: 'guard_jade_seal',    sp: 'vfx_art_jade_seal',      size: 56, role: 'flank_relic',   actionStyle: 'seal_sky_drop',      ox: -78, oy: 56,   ring: '#5eead4', ring2: '#fde047', actionDur: 0.92,
+    { id: 'guard_jade_seal',    sp: 'vfx_art_jade_seal',      size: 92,  role: 'flank_relic',    actionStyle: 'seal_sky_drop',          ox: -98,  oy: 62,   ring: '#5eead4', ring2: '#fde047', actionDur: 0.92,
       skills: ['sky_seal','ancient_seal_rain'] },
-    { id: 'guard_bell',         sp: 'vfx_art_bell',           size: 56, role: 'flank_relic',   actionStyle: 'bell_sonic_ring',    ox: 80,  oy: 54,   ring: '#facc15', ring2: '#5eead4', actionDur: 0.86,
+    { id: 'guard_bell',         sp: 'vfx_art_bell',           size: 94,  role: 'flank_relic',    actionStyle: 'bell_sonic_ring',        ox: 104,  oy: 58,   ring: '#facc15', ring2: '#5eead4', actionDur: 0.86,
       skills: ['golden_bell_shock','ar_t3_bell_aegis_wave','ar_t5_celestial_bell'] },
-    { id: 'guard_gourd',        sp: 'vfx_art_gourd',          size: 54, role: 'flank_relic',   actionStyle: 'gourd_sword_ray',    ox: 78,  oy: 54,   ring: '#fde047', ring2: '#34d399', actionDur: 0.85,
+    { id: 'guard_gourd',        sp: 'vfx_art_gourd',          size: 76,  role: 'flank_relic',    actionStyle: 'gourd_sword_ray',        ox: 74,   oy: -16,  ring: '#fde047', ring2: '#34d399', actionDur: 0.85,
       skills: ['ar_t5_gourd_heavenray','eight_ruler_wave'] },
-    // ⚔️ 青元劍宗：劍蓮開屏 → 同步指敵疾射劍雨
-    { id: 'guard_sword_halo',   sp: 'vfx_art_bamboo_sword',   size: 46, role: 'sword_halo',    actionStyle: 'sword_lotus_volley', r: 90,  spd: 0.72, cnt: 7, ring: '#5eead4', ring2: '#fde047', actionDur: 0.80,
+    // ⚔️ 青元劍宗：7 柄銳利青竹飛劍身後劍蓮開屏 → 同步指敵疾射長尾劍雨
+    { id: 'guard_sword_halo',   sp: 'vfx_art_bamboo_sword',   size: 68,  role: 'sword_halo',     actionStyle: 'sword_lotus_volley',     r: 96,  spd: 0.72, cnt: 7, ring: '#5eead4', ring2: '#fde047', actionDur: 0.80,
       skills: ['bamboo_swords','green_sword_rain','sw_t3_gengjin_pillar','sw_t4_taixu_slayer','thunder_swords','sw_t5_gengjin_trib','sw_t5_star_sword_nova','huashen_sword_domain','immortal_sword_domain','golden_lotus_sword','huashen_xuantian_blade','sword_wheel','sword_qi_wave'] },
-    // 🔪 血焰刀門：蓄勢回拉 → 160° 血金烈焰橫掃斬裂
-    { id: 'guard_blood_saber',  sp: 'vfx_art_blood_saber',    size: 86, role: 'flank_weapon',  actionStyle: 'saber_arc_sweep',    ox: 78,  oy: -24,  ring: '#fde047', ring2: '#fb7185', actionDur: 0.78,
+    // 🔪 血焰刀門：巨型血焰魔刀駐側 → 蓄勢回拉 165° 血金烈焰橫掃斬裂
+    { id: 'guard_blood_saber',  sp: 'vfx_art_blood_saber',    size: 124, role: 'flank_weapon',   actionStyle: 'saber_arc_sweep',        ox: 90,   oy: -28,  ring: '#fde047', ring2: '#fb7185', actionDur: 0.78,
       skills: ['blood_cleave','whirlwind_blade','blood_sea_cyclone','earth_splitter','blood_eruption','shura_stomp','crimson_meteor','bl_t4_demon_sever','bl_t5_sky_rend_cleave','bl_t5_world_ender','huashen_shura_cleave','blade_wave'] },
-    // 📜 天符門：靈符飛旋出擊 → 半空展開八卦雷火陣盤
-    { id: 'guard_talisman_q',   sp: 'vfx_art_talisman_fire',  size: 30, role: 'talisman_quad', actionStyle: 'talisman_bagua_burst', r: 86, spd: 0.58, cnt: 4, ring: '#c4b5fd', ring2: '#fde047', actionDur: 0.84,
+    // 📜 天符門：5 道醒目朱砂靈符環身 → 飛旋展開巨幅金紫八卦陣盤連劈九霄神雷
+    { id: 'guard_talisman_q',   sp: 'vfx_art_talisman_fire',  size: 46,  role: 'talisman_quad',  actionStyle: 'talisman_bagua_burst',   r: 96,  spd: 0.56, cnt: 5, ring: '#c4b5fd', ring2: '#fde047', actionDur: 0.84,
       skills: ['fire_talisman','frost_talisman','sword_talisman_rain','five_thunder_array','chain_thunder','heaven_wrath_talisman','ta_t3_thunder_seal_f','ta_t5_void_seal_boom','ta_t5_myriad_trib','huashen_nine_tribulation'] },
-    // 👻 鬼靈門：幽冥骨龍穿陣吐息 ＋ 三道鬼爪撕裂
-    { id: 'guard_ghost_dragon', sp: 'mount_bone_dragon',      size: 92, role: 'orbit_flyer',   actionStyle: 'ghost_dragon_swoop', naturalFace: 1, r: 132, spd: 0.44, ph: 2.35, ring: '#5eead4', ring2: '#e879f9', actionDur: 0.92,
+    // 👻 鬼靈門：巨型幽冥骨龍盤踞主角頭頂陰霧俯瞰吐息 ＋ 三道巨幅鬼爪撕裂（絕不亂跳）
+    { id: 'guard_ghost_dragon', sp: 'mount_bone_dragon',      size: 146, role: 'overhead_crown', actionStyle: 'ghost_dragon_overhead',  naturalFace: 1,  ox: -6,   oy: -108, ph: 2.1,  ring: '#5eead4', ring2: '#e879f9', actionDur: 0.92,
       skills: ['ghost_claw_slash','gh_t2_yin_ring','corpse_explosion_wave','gh_t3_wraith_barrage','nether_gate_rift','gh_t4_plague_detonate','gh_t4_toxic_pillars','gh_t5_nether_devour','gh_t5_plague_apoc','huashen_six_extremes','blood_domain','gh_t4_venom_dragon','wraith_fireballs','bone_spear','yin_frost_nova','venom_miasma'] },
-    // 🌀 散修・五行逍遙：五色五行靈珠＋太極金蓮護陣（匯聚五色螺旋靈氣流！）
-    { id: 'guard_five_elem',    sp: 'mount_golden_lotus',     size: 56, role: 'five_elem_orbs', actionStyle: 'five_elem_vortex',  r: 82,  spd: 1.15,  ph: 0,    ring: '#5eead4', ring2: '#fde047', actionDur: 0.84, roguePreferred: true,
+    // 🌀 散修・五行逍遙：宏偉青金蓮台＋五色璀璨五行靈珠護陣 → 匯聚五色螺旋靈氣洪流
+    { id: 'guard_five_elem',    sp: 'mount_golden_lotus',     size: 68,  role: 'five_elem_orbs', actionStyle: 'five_elem_vortex',       r: 94,  spd: 1.12, ph: 0,    ring: '#5eead4', ring2: '#fde047', actionDur: 0.84, roguePreferred: true,
       skills: ['huashen_time_domain','ar_t4_chaos_wheels','mortal_slash','qi_needles','fire_orb','wind_blade','gale_palm','qi_shield_wave','spirit_shock','qingyuan_shield','spirit_array','core_nova','space_rift','iron_sweep','throwing_dart','shock_stab'] },
   ];
   const _GUARDIAN_BY_SKILL = Object.create(null);
@@ -23898,9 +23935,19 @@
         const rad = sp.r || 135;
         g.homeX = p.x + Math.cos(g.ang) * rad;
         g.homeY = p.y + Math.sin(g.ang) * rad * 0.78;
+      } else if (sp.role === 'overhead_crown') {
+        // 🐉👻 Majestic overhead coil directly above Han Li's head (serene figure-8 drift, never hops!)
+        const tNow = (state.time || 0) + (sp.ph || 0);
+        g.homeX = p.x + (sp.ox || 0) + Math.sin(tNow * 1.45) * 12;
+        g.homeY = p.y + (sp.oy != null ? sp.oy : -96) + Math.cos(tNow * 2.15) * 5;
+      } else if (sp.role === 'aerial_flank') {
+        // 🔥❄️ Regal upper-flank hovering wings (gentle altitude drift, never hops like an ape!)
+        const tNow = (state.time || 0) + (sp.ph || 0);
+        g.homeX = p.x + (sp.ox != null ? sp.ox : 128) + Math.sin(tNow * 1.85) * 10;
+        g.homeY = p.y + (sp.oy != null ? sp.oy : -66) + Math.cos(tNow * 2.5) * 7;
       } else {
-        g.homeX = p.x + (sp.ox != null ? sp.ox : 84);
-        g.homeY = p.y + (sp.oy != null ? sp.oy : -38);
+        g.homeX = p.x + (sp.ox != null ? sp.ox : 96);
+        g.homeY = p.y + (sp.oy != null ? sp.oy : -44);
       }
 
       if (g.actionT > 0) {
@@ -23953,208 +24000,203 @@
             g.liftCur = -18 * Math.sin(t * Math.PI);
           }
           g.facing = g.tx < g.sx ? -1 : 1;
-        } else if (style === 'phoenix_fire_swoop' || style === 'ghost_dragon_swoop') {
-          // 🔥👻 Curved Diving Swoop across clear flank with ribbon wake & breath!
-          const isGhost = style === 'ghost_dragon_swoop';
-          const dx = g.tx - g.sx, dy = g.ty - g.sy, dist = Math.hypot(dx, dy) || 1;
-          const nx = -dy / dist, ny = dx / dist;
-          const curveOff = isGhost ? -86 : (62 * (g.swoopSign || 1));
-          const apexX = isGhost ? (g.tx - (dx / dist) * 84 + nx * curveOff * 0.72) : (g.tx + nx * curveOff * 0.75);
-          const apexY = isGhost ? (g.ty - (dy / dist) * 60 + ny * curveOff * 0.72 - 18) : (g.ty + ny * curveOff * 0.75 - 24);
-          const exitX = isGhost ? (g.tx - (dx / dist) * 48 + nx * curveOff * 0.85) : (g.tx + (dx / dist) * 42 + nx * curveOff * 0.55);
-          const exitY = isGhost ? (g.ty - (dy / dist) * 32 + ny * curveOff * 0.85 - 12) : (g.ty + (dy / dist) * 42 + ny * curveOff * 0.55 - 18);
-          if (u < 0.16) {
-            const t = u / 0.16;
-            g.x = lerp(g.sx, g.sx - (dx / dist) * 16, t);
-            g.y = lerp(g.sy, g.sy - (dy / dist) * 16, t);
-            g.liftCur = -16 * t; g.scaleX = g.scaleY = 1 + 0.10 * t;
-            g.facing = g.tx < g.x ? -1 : 1;
-          } else if (u < 0.68) {
-            const t = (u - 0.16) / 0.52;
-            const omt = 1 - t;
-            const prevX = g.x, prevY = g.y;
-            g.x = omt * omt * g.sx + 2 * omt * t * apexX + t * t * exitX;
-            g.y = omt * omt * g.sy + 2 * omt * t * apexY + t * t * exitY;
-            g.liftCur = -24 * Math.sin(t * Math.PI);
-            g.scaleX = g.scaleY = 1.12 + 0.10 * Math.sin(t * Math.PI);
-            g.rotCur = Math.max(-0.26, Math.min(0.26, (g.y - prevY) * 0.020));
-            // Always face target while exhaling breath so flame/nether cone shoots straight out of beak/jaws!
-            g.facing = g.tx < g.x ? -1 : 1;
-            pushTrail(4);
-            if (t > 0.35 && !g.impactFired) {
-              g.impactFired = true;
-              spawnParticles(g.tx, g.ty, 9, isGhost ? '#c084fc' : '#fb923c', { spd: 140, size: 3.2, life: 0.36 });
-            }
-          } else {
-            const t = easeOut((u - 0.68) / 0.32);
-            g.x = lerp(exitX, g.homeX, t);
-            g.y = lerp(exitY, g.homeY, t);
-            g.facing = g.homeX < exitX ? -1 : 1;
-          }
-        } else if (style === 'phoenix_ice_fan' || style === 'dragon_jade_breath') {
-          // ❄️🐉 Bank/Coil to clear firing flank (~110px from target) -> exhale Frost Fan / Dragon Breath!
-          const isDrag = style === 'dragon_jade_breath';
-          const dirToP = Math.atan2(p.y - g.ty, p.x - g.tx);
-          const flankA = dirToP + (isDrag ? -0.55 : 0.55);
-          const perchDist = isDrag ? 118 : 108;
-          const perchX = g.tx + Math.cos(flankA) * perchDist;
-          const perchY = g.ty + Math.sin(flankA) * perchDist;
-          if (u < 0.22) {
-            const t = easeOut(u / 0.22);
-            g.x = lerp(g.sx, perchX, t);
-            g.y = lerp(g.sy, perchY, t);
-            g.liftCur = -18 * t;
-            g.facing = g.tx < g.x ? -1 : 1;
-            pushTrail(3);
-          } else if (u < 0.76) {
-            const t = (u - 0.22) / 0.54;
-            const sway = isDrag ? Math.sin(t * Math.PI * 3.5) * 8 : 0;
-            g.x = perchX + sway;
-            g.y = perchY + Math.cos(t * Math.PI * 2.5) * 4;
-            g.liftCur = -16 - Math.sin(t * Math.PI) * 8;
-            g.scaleX = g.scaleY = 1.14 + Math.sin(t * Math.PI) * 0.08;
-            g.facing = g.tx < g.x ? -1 : 1;
+        } else if (style === 'dragon_overhead_breath' || style === 'ghost_dragon_overhead') {
+          // 🐉👻 Overhead Coiling Dragons (Jade Dragon & Nether Bone Dragon): stay anchored ABOVE Han Li's head,
+          // rear up with celestial/nether aura, aim jaws down-range & unleash sweeping breath / phantom claws — NEVER leap around!
+          const isGhost = style === 'ghost_dragon_overhead';
+          const baseX = p.x + (sp.ox || 0);
+          const baseY = p.y + (sp.oy != null ? sp.oy : -96);
+          if (u < 0.18) {
+            const t = easeOut(u / 0.18);
+            g.x = lerp(g.sx, baseX, t);
+            g.y = lerp(g.sy, baseY, t);
+            g.liftCur = -14 * t;
+            g.scaleX = g.scaleY = 1 + 0.15 * t;
+          } else if (u < 0.78) {
+            const t = (u - 0.18) / 0.60;
+            g.x = baseX + Math.sin(t * Math.PI * 2.5) * 9;
+            g.y = baseY - 3 + Math.cos(t * Math.PI * 2.0) * 4;
+            g.liftCur = -14 - Math.sin(t * Math.PI) * 6;
+            g.scaleX = g.scaleY = 1.15 + Math.sin(t * Math.PI) * 0.06;
+            g.rotCur = Math.max(-0.14, Math.min(0.14, (g.ty - g.y) * 0.0007 * (g.tx >= g.x ? 1 : -1)));
             if (t > 0.22 && !g.impactFired) {
               g.impactFired = true;
-              spawnParticles(g.tx, g.ty, 9, isDrag ? '#34d399' : '#7dd3fc', { spd: 145, size: 3.0, life: 0.36 });
+              spawnParticles(g.tx, g.ty, 10, isGhost ? '#c084fc' : '#34d399', { spd: 150, size: 3.4, life: 0.38 });
             }
           } else {
-            const t = easeOut((u - 0.76) / 0.24);
-            g.x = lerp(perchX, g.homeX, t);
-            g.y = lerp(perchY, g.homeY, t);
+            const t = easeOut((u - 0.78) / 0.22);
+            g.x = lerp(baseX, g.homeX, t);
+            g.y = lerp(baseY, g.homeY, t);
+            g.liftCur = -14 * (1 - t);
+            g.scaleX = g.scaleY = 1.15 - 0.15 * t;
           }
+          g.facing = g.tx < g.x ? -1 : 1;
+        } else if (style === 'phoenix_fire_hover' || style === 'phoenix_ice_fan') {
+          // 🔥❄️ Poised Aerial Phoenixes: rise smoothly on upper flank with spread wings (gentle ~28px forward lean, NO hopping!)
+          // and unleash Crimson Flame Torrent / 7-Shard Celestial Frost Fan straight from their beaks!
+          const isFire = style === 'phoenix_fire_hover';
+          const dxT = g.tx - g.homeX, dyT = g.ty - g.homeY, dT = Math.hypot(dxT, dyT) || 1;
+          const leanX = g.homeX + (dxT / dT) * (isFire ? 30 : 22);
+          const leanY = g.homeY + (dyT / dT) * (isFire ? 18 : 14);
+          if (u < 0.20) {
+            const t = easeOut(u / 0.20);
+            g.x = lerp(g.sx, leanX, t);
+            g.y = lerp(g.sy, leanY, t);
+            g.liftCur = -20 * t;
+            g.scaleX = g.scaleY = 1 + 0.15 * t;
+          } else if (u < 0.78) {
+            const t = (u - 0.20) / 0.58;
+            g.x = leanX + Math.sin(t * Math.PI * 3.0) * 6;
+            g.y = leanY + Math.cos(t * Math.PI * 2.4) * 5;
+            g.liftCur = -20 - Math.sin(t * Math.PI) * 8;
+            g.scaleX = g.scaleY = 1.15 + Math.sin(t * Math.PI) * 0.07;
+            g.rotCur = Math.sin(t * Math.PI * 3.0) * 0.08;
+            if (t > 0.20 && !g.impactFired) {
+              g.impactFired = true;
+              spawnParticles(g.tx, g.ty, 10, isFire ? '#fb923c' : '#7dd3fc', { spd: 150, size: 3.3, life: 0.36 });
+            }
+          } else {
+            const t = easeOut((u - 0.78) / 0.22);
+            g.x = lerp(leanX, g.homeX, t);
+            g.y = lerp(leanY, g.homeY, t);
+            g.liftCur = -20 * (1 - t);
+            g.scaleX = g.scaleY = 1.15 - 0.15 * t;
+          }
+          g.facing = g.tx < g.x ? -1 : 1;
         } else if (style === 'pagoda_chains') {
-          // 🏯 Pagoda flies directly above (tx, ty - 54), swells 1.48x & drops 4-5 golden lightning chains!
-          const hoverX = g.tx, hoverY = g.ty - 52;
+          // 🏯 Pagoda flies directly above (tx, ty - 64), swells 1.35x (~138px!) & drops golden lightning chains!
+          const hoverX = g.tx, hoverY = g.ty - 64;
           if (u < 0.22) {
             const t = easeOut(u / 0.22);
             g.x = lerp(g.sx, hoverX, t); g.y = lerp(g.sy, hoverY, t);
-            g.scaleX = g.scaleY = 1 + 0.46 * t;
+            g.scaleX = g.scaleY = 1 + 0.35 * t;
             pushTrail(2);
           } else if (u < 0.78) {
             const t = (u - 0.22) / 0.56;
             g.x = hoverX; g.y = hoverY + Math.sin(t * Math.PI * 2) * 3.5;
-            g.scaleX = g.scaleY = 1.46 + Math.sin(t * Math.PI) * 0.08;
+            g.scaleX = g.scaleY = 1.35 + Math.sin(t * Math.PI) * 0.06;
             if (t > 0.15 && !g.impactFired) {
               g.impactFired = true;
-              spawnParticles(g.tx, g.ty, 10, '#fde047', { spd: 135, size: 3.0, life: 0.34 });
+              spawnParticles(g.tx, g.ty, 10, '#fde047', { spd: 135, size: 3.2, life: 0.34 });
             }
           } else {
             const t = easeOut((u - 0.78) / 0.22);
             g.x = lerp(hoverX, g.homeX, t); g.y = lerp(hoverY, g.homeY, t);
-            g.scaleX = g.scaleY = 1.46 - 0.46 * t;
+            g.scaleX = g.scaleY = 1.35 - 0.35 * t;
           }
         } else if (style === 'cauldron_iceflame') {
-          // 🏺 Xutian Cauldron darts near target, tilts rim forward & pours Qianlan Ice-Flame torrent!
-          const angFromT = Math.atan2(p.y - g.ty, p.x - g.tx) - 0.35;
-          const pourX = g.tx + Math.cos(angFromT) * 98, pourY = g.ty + Math.sin(angFromT) * 86 - 16;
+          // 🏺 Xutian Cauldron glides steadily to commanding mid-range, tilts carved rim forward & pours roaring Qianlan Ice-Flame!
+          const pourX = p.x + Math.cos(g.castAng - 0.24) * 86, pourY = p.y + Math.sin(g.castAng - 0.24) * 62 - 22;
           const tiltDir = g.tx >= pourX ? 1 : -1;
           if (u < 0.22) {
             const t = easeOut(u / 0.22);
             g.x = lerp(g.sx, pourX, t); g.y = lerp(g.sy, pourY, t);
-            g.rotCur = tiltDir * 0.58 * t; g.scaleX = g.scaleY = 1 + 0.30 * t;
+            g.rotCur = tiltDir * 0.56 * t; g.scaleX = g.scaleY = 1 + 0.24 * t;
           } else if (u < 0.76) {
             const t = (u - 0.22) / 0.54;
             g.x = pourX; g.y = pourY + Math.sin(t * Math.PI * 4) * 2.5;
-            g.rotCur = tiltDir * (0.58 + Math.sin(t * Math.PI * 5) * 0.06);
-            g.scaleX = g.scaleY = 1.30;
+            g.rotCur = tiltDir * (0.56 + Math.sin(t * Math.PI * 5) * 0.05);
+            g.scaleX = g.scaleY = 1.24;
             if (t > 0.18 && !g.impactFired) {
               g.impactFired = true;
-              spawnParticles(g.tx, g.ty, 9, '#7dd3fc', { spd: 140, size: 3.0, life: 0.36 });
+              spawnParticles(g.tx, g.ty, 9, '#7dd3fc', { spd: 145, size: 3.2, life: 0.36 });
             }
           } else {
             const t = easeOut((u - 0.76) / 0.24);
             g.x = lerp(pourX, g.homeX, t); g.y = lerp(pourY, g.homeY, t);
-            g.rotCur = tiltDir * 0.58 * (1 - t); g.scaleX = g.scaleY = 1.30 - 0.30 * t;
+            g.rotCur = tiltDir * 0.56 * (1 - t); g.scaleX = g.scaleY = 1.24 - 0.24 * t;
           }
         } else if (style === 'seal_sky_drop') {
-          // 🟩 Jade Seal rockets sky-high over target -> plunges straight down -> stamps jade rune!
+          // 🟩 Jade Seal rockets sky-high & expands to colossal 1.65x (~152px) mountain seal -> plunges straight down stamping rune!
           if (u < 0.26) {
             const t = easeOut(u / 0.26);
             g.x = lerp(g.sx, g.tx, t); g.y = lerp(g.sy, g.ty, t);
-            g.liftCur = -108 * t; g.scaleX = g.scaleY = 1 + 0.62 * t;
+            g.liftCur = -118 * t; g.scaleX = g.scaleY = 1 + 0.65 * t;
           } else if (u < 0.44) {
             const t = (u - 0.26) / 0.18;
             g.x = g.tx; g.y = g.ty;
-            g.liftCur = -108 * (1 - t * t);
-            g.scaleX = 1.48; g.scaleY = 1.72;
+            g.liftCur = -118 * (1 - t * t);
+            g.scaleX = 1.58; g.scaleY = 1.76;
             pushTrail(2);
           } else if (u < 0.80) {
             const t = (u - 0.44) / 0.36;
             const sq = Math.exp(-t * 6);
             g.x = g.tx; g.y = g.ty;
-            g.liftCur = -12; g.scaleX = 1.48 + 0.24 * sq; g.scaleY = 1.48 - 0.22 * sq;
+            g.liftCur = -14; g.scaleX = 1.56 + 0.24 * sq; g.scaleY = 1.56 - 0.22 * sq;
             if (!g.impactFired) {
               g.impactFired = true;
-              spawnParticles(g.tx, g.ty, 10, '#5eead4', { spd: 150, size: 3.2, life: 0.38 });
-              if (!lowPowerMode) state.shake = Math.max(state.shake || 0, 3.2);
+              spawnParticles(g.tx, g.ty, 12, '#5eead4', { spd: 160, size: 3.4, life: 0.38 });
+              if (!lowPowerMode) state.shake = Math.max(state.shake || 0, 3.5);
             }
           } else {
             const t = easeOut((u - 0.80) / 0.20);
             g.x = lerp(g.tx, g.homeX, t); g.y = lerp(g.ty, g.homeY, t);
-            g.scaleX = g.scaleY = 1.48 - 0.48 * t;
+            g.scaleX = g.scaleY = 1.56 - 0.56 * t;
           }
         } else if (style === 'bell_sonic_ring') {
-          // 🔔 Golden Bell surges forward & swings like a struck temple bell emitting 3 sonic gold rings!
-          const ringX = p.x + Math.cos(g.castAng) * 76, ringY = p.y + Math.sin(g.castAng) * 62 - 14;
+          // 🔔 Golden Bell rises aloft at lower-right beside Han Li (clear of Pagoda!) & tolls vigorously broadcasting 3 huge golden sonic rings!
+          const ringX = p.x + (sp.ox || 104) * 1.04, ringY = p.y + (sp.oy || 58) * 0.72;
           if (u < 0.18) {
             const t = easeOut(u / 0.18);
             g.x = lerp(g.sx, ringX, t); g.y = lerp(g.sy, ringY, t);
-            g.scaleX = g.scaleY = 1 + 0.34 * t;
+            g.liftCur = -16 * t;
+            g.scaleX = g.scaleY = 1 + 0.28 * t;
           } else if (u < 0.78) {
             const t = (u - 0.18) / 0.60;
             g.x = ringX; g.y = ringY;
-            g.rotCur = Math.sin(t * Math.PI * 5) * 0.38 * (1 - t * 0.55);
-            g.scaleX = g.scaleY = 1.34 + Math.abs(Math.sin(t * Math.PI * 3)) * 0.08;
+            g.liftCur = -16;
+            g.rotCur = Math.sin(t * Math.PI * 5) * 0.38 * (1 - t * 0.50);
+            g.scaleX = g.scaleY = 1.28 + Math.abs(Math.sin(t * Math.PI * 3)) * 0.08;
           } else {
             const t = easeOut((u - 0.78) / 0.22);
             g.x = lerp(ringX, g.homeX, t); g.y = lerp(ringY, g.homeY, t);
-            g.scaleX = g.scaleY = 1.34 - 0.34 * t;
+            g.liftCur = -16 * (1 - t);
+            g.scaleX = g.scaleY = 1.28 - 0.28 * t;
           }
         } else if (style === 'gourd_sword_ray') {
-          // 🍶 Gourd tilts toward target & fires blinding white-gold Celestial Sword-Ray!
-          const aimX = p.x + Math.cos(g.castAng + 0.35) * 68, aimY = p.y + Math.sin(g.castAng + 0.35) * 56 - 10;
+          // 🍶 Agile Spirit-Gourd hovers right by Han Li's shoulder, tilts uncorked mouth toward target & fires white-gold Flying-Knife beam!
+          const aimX = p.x + Math.cos(g.castAng + 0.42) * 66, aimY = p.y + Math.sin(g.castAng + 0.42) * 52 - 16;
           if (u < 0.20) {
             const t = easeOut(u / 0.20);
             g.x = lerp(g.sx, aimX, t); g.y = lerp(g.sy, aimY, t);
             g.rotCur = Math.atan2(g.ty - aimY, g.tx - aimX) * t;
-            g.scaleX = g.scaleY = 1 + 0.26 * t;
+            g.scaleX = g.scaleY = 1 + 0.22 * t;
           } else if (u < 0.74) {
             g.x = aimX; g.y = aimY;
             g.rotCur = Math.atan2(g.ty - aimY, g.tx - aimX);
-            g.scaleX = g.scaleY = 1.26;
+            g.scaleX = g.scaleY = 1.22;
           } else {
             const t = easeOut((u - 0.74) / 0.26);
             g.x = lerp(aimX, g.homeX, t); g.y = lerp(aimY, g.homeY, t);
-            g.scaleX = g.scaleY = 1.26 - 0.26 * t;
+            g.scaleX = g.scaleY = 1.22 - 0.22 * t;
           }
         } else if (style === 'saber_arc_sweep') {
-          // 🔪 Blood Saber: Coils back -> whips through a massive 160° sweeping blade arc around Han Li!
-          const sweepR = 88;
-          const startA = g.castAng - 1.48, endA = g.castAng + 1.48;
+          // 🔪 Giant Bloodflame Greatsaber: coils back -> whips through a colossal 165° sweeping flame cleave around Han Li!
+          const sweepR = 110;
+          const startA = g.castAng - 1.52, endA = g.castAng + 1.52;
           if (u < 0.18) {
             const t = easeOut(u / 0.18);
-            const px = p.x + Math.cos(startA) * (sweepR * 0.78), py = p.y + Math.sin(startA) * (sweepR * 0.68);
+            const px = p.x + Math.cos(startA) * (sweepR * 0.80), py = p.y + Math.sin(startA) * (sweepR * 0.70);
             g.x = lerp(g.sx, px, t); g.y = lerp(g.sy, py, t);
-            g.rotCur = startA - 0.55; g.scaleX = g.scaleY = 1 + 0.26 * t;
+            g.rotCur = startA - 0.55; g.scaleX = g.scaleY = 1 + 0.24 * t;
           } else if (u < 0.58) {
             const t = easeInOut((u - 0.18) / 0.40);
             const curA = lerp(startA, endA, t);
             g.x = p.x + Math.cos(curA) * sweepR;
             g.y = p.y + Math.sin(curA) * (sweepR * 0.74);
             g.rotCur = curA + Math.PI * 0.15;
-            g.scaleX = g.scaleY = 1.32;
+            g.scaleX = g.scaleY = 1.28;
             pushTrail(3);
             if (t > 0.45 && !g.impactFired) {
               g.impactFired = true;
-              spawnParticles(p.x + Math.cos(g.castAng) * 95, p.y + Math.sin(g.castAng) * 72, 10, '#fb923c', { spd: 165, size: 3.4, life: 0.36 });
+              spawnParticles(p.x + Math.cos(g.castAng) * 112, p.y + Math.sin(g.castAng) * 82, 12, '#fb923c', { spd: 175, size: 3.6, life: 0.36 });
             }
           } else {
             const t = easeOut((u - 0.58) / 0.42);
             const ex = p.x + Math.cos(endA) * sweepR, ey = p.y + Math.sin(endA) * (sweepR * 0.74);
             g.x = lerp(ex, g.homeX, t); g.y = lerp(ey, g.homeY, t);
             g.rotCur = lerp(endA + Math.PI * 0.15, 0, t);
-            g.scaleX = g.scaleY = 1.32 - 0.32 * t;
+            g.scaleX = g.scaleY = 1.28 - 0.28 * t;
           }
         } else {
           // sword_halo / talisman_quad / five_elem_orbs (per-item choreography rendered directly in renderCombatWorld!)
@@ -24171,6 +24213,10 @@
         if (sp.role === 'orbit_flyer') {
           const tangX = -Math.sin(g.ang) * (sp.spd >= 0 ? 1 : -1);
           if (Math.abs(tangX) > 0.15) g.facing = tangX >= 0 ? 1 : -1;
+        } else if (sp.role === 'overhead_crown') {
+          g.facing = (p.dir && p.dir < 0) ? -1 : 1;
+        } else if (sp.role === 'aerial_flank') {
+          g.facing = (sp.ox != null && sp.ox < 0) ? 1 : -1;
         }
       }
       // Fade trail gently
@@ -30994,10 +31040,10 @@
         const backCenter = aimBase + Math.PI;
         for (let k = 0; k < cnt; k++) {
           const frac = cnt > 1 ? (k / (cnt - 1) - 0.5) : 0; // -0.5 .. +0.5
-          const fanA = backCenter + frac * 2.15 + Math.sin(state.time * 2.2 + k * 0.9) * 0.04;
-          const idleR = 66 + Math.abs(frac) * 16;
+          const fanA = backCenter + frac * 2.20 + Math.sin(state.time * 2.2 + k * 0.9) * 0.04;
+          const idleR = 78 + Math.abs(frac) * 20;
           const ix = p.x + Math.cos(fanA) * idleR;
-          const iy = p.y - 14 + Math.sin(fanA) * idleR * 0.68 + Math.sin(state.time * 4.2 + k) * 2.8;
+          const iy = p.y - 16 + Math.sin(fanA) * idleR * 0.68 + Math.sin(state.time * 4.2 + k) * 2.8;
           let gx = ix, gy = iy, swRot = fanA, streakAlpha = 0, hitPop = 0;
           if (actProg >= 0) {
             const perpA = g.castAng + Math.PI * 0.5;
@@ -31094,7 +31140,7 @@
                 } else if (actProg < 0.88) {
                   const u = (actProg - 0.30) / 0.58;
                   const fade = u < 0.72 ? 1.0 : (1 - (u - 0.72) / 0.28);
-                  const diskR = 38 * (0.68 + 0.40 * Math.min(1, u * 3.2));
+                  const diskR = 48 * (0.68 + 0.40 * Math.min(1, u * 3.2));
                   const isFireTal = /fire|phoenix|crimson_sun/.test(g.lastSid || '');
                   const rimCol = isFireTal ? '#fb923c' : '#c084fc';
                   const goldCol = '#fde047';
@@ -31185,12 +31231,12 @@
             y: oy + 14,
             fn: () => {
               ctx.save(); ctx.translate(ox, oy);
-              const og = ctx.createRadialGradient(0, 0, 1, 0, 0, 16 * orbSc);
+              const og = ctx.createRadialGradient(0, 0, 1, 0, 0, 22 * orbSc);
               og.addColorStop(0, '#ffffff'); og.addColorStop(0.42, oCol); og.addColorStop(1, 'rgba(0,0,0,0)');
-              ctx.fillStyle = og; ctx.beginPath(); ctx.arc(0, 0, 16 * orbSc, 0, Math.PI * 2); ctx.fill();
-              ctx.fillStyle = oCol; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.3;
-              ctx.beginPath(); ctx.arc(0, 0, 6.2 * orbSc, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-              ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(-1.8, -1.8, 2.2 * orbSc, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = og; ctx.beginPath(); ctx.arc(0, 0, 22 * orbSc, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = oCol; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.5;
+              ctx.beginPath(); ctx.arc(0, 0, 8.4 * orbSc, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(-2.3, -2.3, 2.9 * orbSc, 0, Math.PI * 2); ctx.fill();
               ctx.restore();
             }
           });
@@ -31239,81 +31285,109 @@
         continue;
       }
 
-      // ---- 🐾 靈獸山 · 🏮 法寶閣 · 🔪 血焰刀門 · 👻 鬼靈門 (4-Phase Animated Living Guardians!) ----
-      const bobCur = actProg >= 0 ? 0 : Math.sin(state.time * (sp.role === 'orbit_flyer' ? 4.6 : 3.2) + (sp.ph || 0)) * (sp.role === 'orbit_flyer' ? 5.2 : 3.0);
+      // ---- 🐾 靈獸山 · 🏮 法寶閣 · 🔪 血焰刀門 · 👻 鬼靈門 (v1.0.81 Proportional & Sect-Authentic Guardians!) ----
+      const isOverhead = sp.role === 'overhead_crown';
+      const isAerial = sp.role === 'aerial_flank';
+      const canFlip = (sp.role === 'orbit_flyer' || isOverhead || isAerial || style === 'ape_leap_slam');
+      const bobCur = actProg >= 0 ? 0 : Math.sin(state.time * (isOverhead ? 3.2 : isAerial ? 4.2 : 3.2) + (sp.ph || 0)) * (isOverhead ? 4.5 : isAerial ? 5.2 : 3.0);
       const liftCur = g.liftCur || 0;
       const rotCur = g.rotCur || 0;
       const scXCur = g.scaleX || 1, scYCur = g.scaleY || 1;
       const bodyYCur = g.y - 6 + bobCur + liftCur;
       const natFace = sp.naturalFace || 1;
 
-      // Ground / Body Entity (naturally Y-sorted with enemies!)
+      // Ground / Body Entity (overhead dragons sort cleanly right above Han Li without colliding with torso!)
       yEntities.push({
-        y: g.y + (sp.role === 'front_bruiser' ? 24 : 18),
+        y: isOverhead ? (p.y + 4) : (g.y + (sp.role === 'front_bruiser' ? 40 : isAerial ? 26 : 22)),
         fn: () => {
           const gSp = getInkSprite(sp.sp);
           if (!gSp) return;
-          const ringR = sp.role === 'front_bruiser' ? 36 : (sp.role === 'orbit_flyer' ? 30 : 23);
-          const footY = g.y + (sp.role === 'front_bruiser' ? 24 : 20);
+          const ringR = sp.role === 'front_bruiser' ? 48 : (isAerial ? 42 : Math.max(26, Math.round(sp.size * 0.36)));
+          const footY = g.y + (sp.role === 'front_bruiser' ? 42 : (isAerial ? 36 : Math.round(sp.size * 0.34)));
 
           ctx.save();
-          const groundFade = Math.max(0.30, 1 - Math.abs(liftCur) / 130);
-          ctx.save(); ctx.globalAlpha = groundFade;
-          _drawAlliedRing(g.x, footY, ringR, sp.ring, sp.ring2, actPulse);
-          ctx.fillStyle = 'rgba(12,16,18,0.34)';
-          ctx.beginPath(); ctx.ellipse(g.x, footY, ringR * 0.64 * groundFade, ringR * 0.26 * groundFade, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.restore();
+          if (isOverhead) {
+            // 🐉👻 Ethereal celestial/nether aura halo directly behind overhead dragon (never drops shadow onto Han Li's chest!)
+            ctx.save();
+            ctx.translate(g.x, bodyYCur + 8);
+            const ag = ctx.createRadialGradient(0, 0, 8, 0, 0, sp.size * 0.58);
+            if (style === 'ghost_dragon_overhead') {
+              ag.addColorStop(0, `rgba(192,132,252,${(0.32 + actPulse * 0.24).toFixed(3)})`);
+              ag.addColorStop(0.58, `rgba(94,234,212,${(0.16 + actPulse * 0.14).toFixed(3)})`);
+            } else {
+              ag.addColorStop(0, `rgba(253,224,71,${(0.30 + actPulse * 0.24).toFixed(3)})`);
+              ag.addColorStop(0.58, `rgba(52,211,153,${(0.18 + actPulse * 0.14).toFixed(3)})`);
+            }
+            ag.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = ag;
+            ctx.beginPath(); ctx.arc(0, 0, sp.size * 0.58, 0, Math.PI * 2); ctx.fill();
+            ctx.globalAlpha = 0.45 + actPulse * 0.35;
+            _drawAlliedRing(0, 18, Math.round(sp.size * 0.36), sp.ring, sp.ring2, actPulse);
+            ctx.restore();
+          } else {
+            const groundFade = Math.max(0.28, (isAerial ? 0.62 : 1.0) - Math.abs(liftCur) / 145);
+            ctx.save(); ctx.globalAlpha = groundFade;
+            _drawAlliedRing(g.x, footY, ringR, sp.ring, sp.ring2, actPulse);
+            ctx.fillStyle = 'rgba(12,16,18,0.34)';
+            ctx.beginPath(); ctx.ellipse(g.x, footY, ringR * 0.64 * groundFade, ringR * 0.26 * groundFade, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
 
-          // Floor-layer impacts (Ape Seismic Cracks, Jade Seal Stamp, Saber Molten Fissure)
+          // Phoenix blazing/frost wing-spread aura during active attack!
+          if ((style === 'phoenix_fire_hover' || style === 'phoenix_ice_fan') && actPulse > 0.08) {
+            ctx.save();
+            ctx.translate(g.x, bodyYCur);
+            ctx.globalCompositeOperation = _vfxBlend;
+            const wg = ctx.createRadialGradient(0, 0, 10, 0, 0, sp.size * 0.64);
+            if (style === 'phoenix_fire_hover') {
+              wg.addColorStop(0, `rgba(254,240,138,${(0.45 * actPulse).toFixed(3)})`);
+              wg.addColorStop(0.55, `rgba(251,146,60,${(0.28 * actPulse).toFixed(3)})`);
+            } else {
+              wg.addColorStop(0, `rgba(224,242,254,${(0.45 * actPulse).toFixed(3)})`);
+              wg.addColorStop(0.55, `rgba(56,189,248,${(0.28 * actPulse).toFixed(3)})`);
+            }
+            wg.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = wg;
+            ctx.beginPath(); ctx.arc(0, 0, sp.size * 0.64, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+
+          // Floor-layer impacts (Ape Seismic Cracks, Jade Seal Stamp)
           if (style === 'ape_leap_slam' && actProg >= 0.44 && actProg <= 0.90) {
             const sU = (actProg - 0.44) / 0.46;
             const sFade = Math.sin(sU * Math.PI);
-            _drawVfxSp('vfx_crack_magma', g.tx, g.ty + 18, 174, 174, 0.2, 0.84 * sFade, _vfxBlend, false, 0.62);
-            ctx.save(); ctx.translate(g.tx, g.ty + 18); ctx.scale(1, 0.56);
+            _drawVfxSp('vfx_crack_magma', g.tx, g.ty + 24, 198, 198, 0.2, 0.86 * sFade, _vfxBlend, false, 0.62);
+            ctx.save(); ctx.translate(g.tx, g.ty + 24); ctx.scale(1, 0.56);
             for (let ri = 0; ri < 2; ri++) {
-              const rr = (ri === 0 ? 34 : 18) + sU * (ri === 0 ? 96 : 70);
-              ctx.globalAlpha = (ri === 0 ? 0.90 : 0.72) * (1 - sU * 0.70);
-              ctx.strokeStyle = ri === 0 ? '#fde047' : '#ffffff'; ctx.lineWidth = ri === 0 ? 4.2 : 2.2;
+              const rr = (ri === 0 ? 40 : 22) + sU * (ri === 0 ? 112 : 82);
+              ctx.globalAlpha = (ri === 0 ? 0.92 : 0.74) * (1 - sU * 0.70);
+              ctx.strokeStyle = ri === 0 ? '#fde047' : '#ffffff'; ctx.lineWidth = ri === 0 ? 4.6 : 2.4;
               ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
             }
             ctx.restore();
           }
           if (style === 'seal_sky_drop' && actProg >= 0.25 && actProg <= 0.46) {
             const dFade = Math.sin(((actProg - 0.25) / 0.21) * Math.PI);
-            ctx.save(); ctx.globalAlpha = 0.78 * dFade; ctx.strokeStyle = '#99f6e4'; ctx.lineWidth = 2.2;
+            ctx.save(); ctx.globalAlpha = 0.80 * dFade; ctx.strokeStyle = '#99f6e4'; ctx.lineWidth = 2.6;
             for (let sl = -2; sl <= 2; sl++) {
-              ctx.beginPath(); ctx.moveTo(g.tx + sl * 12, bodyYCur - 56); ctx.lineTo(g.tx + sl * 12, bodyYCur + 14); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(g.tx + sl * 15, bodyYCur - 68); ctx.lineTo(g.tx + sl * 15, bodyYCur + 18); ctx.stroke();
             }
             ctx.restore();
           }
           if (style === 'seal_sky_drop' && actProg >= 0.42 && actProg <= 0.88) {
             const stU = (actProg - 0.42) / 0.46;
             const stFade = stU < 0.7 ? 1.0 : (1 - (stU - 0.7) / 0.3);
-            _drawVfxSp('vfx_seal_jade', g.tx, g.ty + 16, 162, 162, 0, 0.88 * stFade, _vfxBlend, false, 0.64);
-            ctx.save(); ctx.translate(g.tx, g.ty + 16); ctx.scale(1, 0.58);
+            _drawVfxSp('vfx_seal_jade', g.tx, g.ty + 18, 186, 186, 0, 0.90 * stFade, _vfxBlend, false, 0.64);
+            ctx.save(); ctx.translate(g.tx, g.ty + 18); ctx.scale(1, 0.58);
             ctx.globalAlpha = 0.92 * stFade;
-            ctx.strokeStyle = '#5eead4'; ctx.lineWidth = 3.0;
-            ctx.strokeRect(-46, -46, 92, 92);
-            ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.8;
-            ctx.beginPath(); ctx.arc(0, 0, 34 + stU * 74, 0, Math.PI * 2); ctx.stroke();
+            ctx.strokeStyle = '#5eead4'; ctx.lineWidth = 3.2;
+            ctx.strokeRect(-54, -54, 108, 108);
+            ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2.0;
+            ctx.beginPath(); ctx.arc(0, 0, 40 + stU * 84, 0, Math.PI * 2); ctx.stroke();
             ctx.restore();
           }
 
-          // Swoop Motion Ribbon Wake behind Fire Phoenix & Ghost Bone Dragon!
-          if ((style === 'phoenix_fire_swoop' || style === 'ghost_dragon_swoop') && g.trail && g.trail.length >= 2) {
-            const isGh = style === 'ghost_dragon_swoop';
-            ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-            ctx.globalCompositeOperation = _vfxBlend;
-            ctx.strokeStyle = isGh ? 'rgba(94,234,212,0.62)' : 'rgba(251,146,60,0.72)';
-            ctx.lineWidth = isGh ? 14 : 12;
-            ctx.beginPath(); ctx.moveTo(g.trail[0].x, g.trail[0].y - 6 + (g.trail[0].lift || 0));
-            for (let ti = 1; ti < g.trail.length; ti++) ctx.lineTo(g.trail[ti].x, g.trail[ti].y - 6 + (g.trail[ti].lift || 0));
-            ctx.lineTo(g.x, bodyYCur); ctx.stroke();
-            ctx.strokeStyle = isGh ? '#e879f9' : '#fef08a'; ctx.lineWidth = 3.6; ctx.stroke();
-            ctx.restore();
-          }
-
-          // Motion-Blur Afterimages
+          // Motion-Blur Afterimages (Ape leap, Saber sweep, Pagoda glide, Seal drop)
           if (g.trail && g.trail.length && !lowPowerMode) {
             const fitBase = sp.size / Math.max(gSp.w, gSp.h);
             for (const tr of g.trail) {
@@ -31321,7 +31395,7 @@
               ctx.globalAlpha = Math.max(0, Math.min(0.36, tr.a * 0.78));
               ctx.translate(tr.x, tr.y - 6 + (tr.lift || 0));
               if (tr.rot) ctx.rotate(tr.rot);
-              const flipT = (sp.role === 'orbit_flyer' || style === 'ape_leap_slam') && (tr.facing !== natFace) ? -1 : 1;
+              const flipT = canFlip && (tr.facing !== natFace) ? -1 : 1;
               ctx.scale(flipT * (tr.scX || 1), tr.scY || 1);
               const tdw = gSp.w * fitBase, tdh = gSp.h * fitBase;
               ctx.drawImage(gSp.im, -tdw * 0.5, -tdh * 0.52, tdw, tdh);
@@ -31335,7 +31409,7 @@
           ctx.save();
           ctx.translate(g.x, bodyYCur);
           if (rotCur) ctx.rotate(rotCur);
-          const flipX = (sp.role === 'orbit_flyer' || style === 'ape_leap_slam') && (g.facing !== natFace) ? -1 : 1;
+          const flipX = canFlip && (g.facing !== natFace) ? -1 : 1;
           ctx.scale(flipX * scXCur, scYCur);
           ctx.drawImage(gSp.im, -dw * 0.5, -dh * 0.52, dw, dh);
           ctx.restore();
@@ -31382,125 +31456,125 @@
               ctx.restore();
             }
 
-            // 3. 🔪 血焰刀門: Massive 160° Crimson-Gold Sweeping Blade Smear + Molten Fissure!
+            // 3. 🔪 血焰刀門: Massive 165° Crimson-Gold Sweeping Blade Smear + Molten Fissure!
             if (style === 'saber_arc_sweep' && actProg >= 0.16 && actProg <= 0.72) {
               const swU = Math.min(1, (actProg - 0.16) / 0.42);
               const swFade = actProg <= 0.58 ? 1.0 : Math.max(0, 1 - (actProg - 0.58) / 0.14);
-              const startA = g.castAng - 1.48;
-              const curA = startA + 2.96 * (swU < 0.5 ? 2 * swU * swU : 1 - Math.pow(-2 * swU + 2, 2) / 2);
-              const tailA = Math.max(startA, curA - 2.35);
+              const startA = g.castAng - 1.52;
+              const curA = startA + 3.04 * (swU < 0.5 ? 2 * swU * swU : 1 - Math.pow(-2 * swU + 2, 2) / 2);
+              const tailA = Math.max(startA, curA - 2.40);
               if (g.isSlamSkill && actProg >= 0.30) {
-                const fx = p.x + Math.cos(g.castAng) * 96, fy = p.y + Math.sin(g.castAng) * 68;
-                _drawVfxSp('vfx_crack_magma', fx, fy, 175, 175, g.castAng, 0.84 * swFade, _vfxBlend, false, 0.65);
+                const fx = p.x + Math.cos(g.castAng) * 114, fy = p.y + Math.sin(g.castAng) * 80;
+                _drawVfxSp('vfx_crack_magma', fx, fy, 200, 200, g.castAng, 0.86 * swFade, _vfxBlend, false, 0.65);
               }
               ctx.save(); ctx.translate(p.x, p.y); ctx.scale(1, 0.74); ctx.lineCap = 'round';
               ctx.globalCompositeOperation = _vfxBlend;
-              ctx.globalAlpha = 0.65 * swFade; ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 34;
-              ctx.beginPath(); ctx.arc(0, 0, 96, tailA, curA); ctx.stroke();
-              ctx.globalAlpha = 0.88 * swFade; ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 15;
-              ctx.beginPath(); ctx.arc(0, 0, 100, tailA + 0.14, curA); ctx.stroke();
-              ctx.globalAlpha = 0.98 * swFade; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 5.0;
-              ctx.beginPath(); ctx.arc(0, 0, 104, Math.max(tailA, curA - 1.15), curA); ctx.stroke();
+              ctx.globalAlpha = 0.65 * swFade; ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 40;
+              ctx.beginPath(); ctx.arc(0, 0, 114, tailA, curA); ctx.stroke();
+              ctx.globalAlpha = 0.88 * swFade; ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 18;
+              ctx.beginPath(); ctx.arc(0, 0, 118, tailA + 0.14, curA); ctx.stroke();
+              ctx.globalAlpha = 0.98 * swFade; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 6.0;
+              ctx.beginPath(); ctx.arc(0, 0, 122, Math.max(tailA, curA - 1.18), curA); ctx.stroke();
               ctx.restore();
             }
 
-            // 4. 🔥 火鳳噴火 / 👻 骨龍吐息 / 🏺 虛天鼎冰焰傾瀉 (Bold Tapered Breath Cones directly from Mouth/Rim!)
-            if ((style === 'phoenix_fire_swoop' || style === 'ghost_dragon_swoop' || style === 'cauldron_iceflame') && actProg >= 0.18 && actProg <= 0.78) {
+            // 4. 🔥 火鳳噴火 / 👻 頭頂骨龍吐息＋三連鬼爪 / 🏺 虛天鼎冰焰傾瀉 (Scaled to new majestic guardian sizes!)
+            if ((style === 'phoenix_fire_hover' || style === 'ghost_dragon_overhead' || style === 'cauldron_iceflame') && actProg >= 0.18 && actProg <= 0.78) {
               const bFade = Math.sin(((actProg - 0.18) / 0.60) * Math.PI);
-              const isCaul = style === 'cauldron_iceflame', isGh = style === 'ghost_dragon_swoop';
-              const mouthX = g.x + (isCaul ? (g.tx >= g.x ? 14 : -14) : g.facing * 20);
-              const mouthY = bodyYCur + (isCaul ? 2 : -6);
+              const isCaul = style === 'cauldron_iceflame', isGh = style === 'ghost_dragon_overhead';
+              const mouthX = g.x + (isCaul ? (g.tx >= g.x ? 22 : -22) : g.facing * (sp.size * 0.25));
+              const mouthY = bodyYCur + (isCaul ? 4 : isGh ? 6 : -8);
               const bAng = Math.atan2(g.ty - mouthY, g.tx - mouthX);
-              const bLen = Math.min(205, Math.max(95, Math.hypot(g.tx - mouthX, g.ty - mouthY) + 22));
+              const bLen = Math.min(310, Math.max(115, Math.hypot(g.tx - mouthX, g.ty - mouthY) + 22));
               ctx.save(); ctx.translate(mouthX, mouthY); ctx.rotate(bAng);
               ctx.globalCompositeOperation = _vfxBlend;
-              const cOut = isCaul ? 'rgba(14,165,233,0.68)' : isGh ? 'rgba(168,85,247,0.62)' : 'rgba(239,68,68,0.68)';
-              const cMid = isCaul ? 'rgba(125,211,252,0.88)' : isGh ? 'rgba(74,222,128,0.84)' : 'rgba(251,146,60,0.90)';
+              const cOut = isCaul ? 'rgba(14,165,233,0.68)' : isGh ? 'rgba(168,85,247,0.64)' : 'rgba(239,68,68,0.70)';
+              const cMid = isCaul ? 'rgba(125,211,252,0.88)' : isGh ? 'rgba(74,222,128,0.86)' : 'rgba(251,146,60,0.92)';
               const cCore = isCaul ? '#ffffff' : isGh ? '#e9d5ff' : '#fef08a';
-              const coneW = isCaul ? 52 : isGh ? 42 : 46;
+              const coneW = isCaul ? 58 : isGh ? 48 : 54;
               const cg = ctx.createLinearGradient(0, 0, bLen, 0);
               cg.addColorStop(0, cCore); cg.addColorStop(0.42, cMid); cg.addColorStop(0.86, cOut); cg.addColorStop(1, 'rgba(0,0,0,0)');
               ctx.globalAlpha = 0.94 * bFade; ctx.fillStyle = cg;
-              ctx.beginPath(); ctx.moveTo(0, -5); ctx.lineTo(bLen, -coneW); ctx.quadraticCurveTo(bLen + 16, 0, bLen, coneW); ctx.lineTo(0, 5); ctx.closePath(); ctx.fill();
-              ctx.strokeStyle = cCore; ctx.lineWidth = 3.0; ctx.globalAlpha = 0.90 * bFade;
+              ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(bLen, -coneW); ctx.quadraticCurveTo(bLen + 18, 0, bLen, coneW); ctx.lineTo(0, 6); ctx.closePath(); ctx.fill();
+              ctx.strokeStyle = cCore; ctx.lineWidth = 3.2; ctx.globalAlpha = 0.90 * bFade;
               for (let fl = -1; fl <= 1; fl++) {
-                const fyEnd = fl * coneW * 0.56 + Math.sin(state.time * 24 + fl * 2.1) * 8;
+                const fyEnd = fl * coneW * 0.56 + Math.sin(state.time * 24 + fl * 2.1) * 9;
                 ctx.beginPath(); ctx.moveTo(2, 0); ctx.quadraticCurveTo(bLen * 0.5, fyEnd * 0.4, bLen * 0.92, fyEnd); ctx.stroke();
               }
               ctx.restore();
               if (isGh) {
-                // Ghost Dragon Triple Phantom Claw Rakes + Rising Jade Soul Wisps right ON TOP of enemies!
+                // Ghost Dragon Giant Triple Phantom Claw Rakes + Rising Jade Soul Wisps right ON TOP of enemies!
                 ctx.save(); ctx.translate(g.tx, g.ty); ctx.rotate(-0.42);
                 ctx.globalCompositeOperation = _vfxBlend; ctx.lineCap = 'round';
                 for (let cl = -1; cl <= 1; cl++) {
-                  ctx.globalAlpha = 0.92 * bFade; ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 6.2;
-                  ctx.beginPath(); ctx.moveTo(-36, cl * 15 - 8); ctx.quadraticCurveTo(0, cl * 15 - 18, 38, cl * 15 + 10); ctx.stroke();
-                  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.2; ctx.stroke();
+                  ctx.globalAlpha = 0.94 * bFade; ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 7.4;
+                  ctx.beginPath(); ctx.moveTo(-48, cl * 18 - 10); ctx.quadraticCurveTo(0, cl * 18 - 22, 50, cl * 18 + 12); ctx.stroke();
+                  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.6; ctx.stroke();
                 }
                 ctx.restore();
-                for (let wi = 0; wi < 3; wi++) {
-                  const wx = g.tx + (wi - 1) * 34 + Math.sin(state.time * 7 + wi) * 6;
-                  const wy = g.ty - 14 - (1 - bFade) * 26 - wi * 8;
-                  ctx.save(); ctx.globalAlpha = 0.85 * bFade; ctx.fillStyle = '#5eead4';
-                  ctx.beginPath(); ctx.arc(wx, wy, 4.2, 0, Math.PI * 2); ctx.fill();
-                  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(wx, wy, 2.0, 0, Math.PI * 2); ctx.fill();
+                for (let wi = 0; wi < 4; wi++) {
+                  const wx = g.tx + (wi - 1.5) * 32 + Math.sin(state.time * 7 + wi) * 6;
+                  const wy = g.ty - 16 - (1 - bFade) * 30 - wi * 7;
+                  ctx.save(); ctx.globalAlpha = 0.88 * bFade; ctx.fillStyle = '#5eead4';
+                  ctx.beginPath(); ctx.arc(wx, wy, 4.6, 0, Math.PI * 2); ctx.fill();
+                  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(wx, wy, 2.2, 0, Math.PI * 2); ctx.fill();
                   ctx.restore();
                 }
               }
             }
 
-            // 5. ❄️ 玄冰靈鳳: Crisp 7-Shard Celestial Frost Crystal Fan from Beak!
+            // 5. ❄️ 玄冰靈鳳: Crisp 7-Shard Celestial Frost Crystal Fan from High-Flank Beak!
             if (style === 'phoenix_ice_fan' && actProg >= 0.20 && actProg <= 0.78) {
               const fFade = Math.sin(((actProg - 0.20) / 0.58) * Math.PI);
-              const beakX = g.x + g.facing * 20, beakY = bodyYCur - 6;
+              const beakX = g.x + g.facing * (sp.size * 0.25), beakY = bodyYCur - 8;
               const bAng = Math.atan2(g.ty - beakY, g.tx - beakX);
-              const fLen = Math.min(190, Math.max(105, Math.hypot(g.tx - beakX, g.ty - beakY) + 26));
+              const fLen = Math.min(275, Math.max(125, Math.hypot(g.tx - beakX, g.ty - beakY) + 28));
               ctx.save(); ctx.translate(beakX, beakY); ctx.rotate(bAng);
               ctx.globalCompositeOperation = _vfxBlend;
-              const fg = ctx.createRadialGradient(0, 0, 6, 0, 0, fLen);
-              fg.addColorStop(0, `rgba(224,242,254,${(0.58 * fFade).toFixed(3)})`);
-              fg.addColorStop(0.68, `rgba(56,189,248,${(0.32 * fFade).toFixed(3)})`);
+              const fg = ctx.createRadialGradient(0, 0, 8, 0, 0, fLen);
+              fg.addColorStop(0, `rgba(224,242,254,${(0.60 * fFade).toFixed(3)})`);
+              fg.addColorStop(0.68, `rgba(56,189,248,${(0.34 * fFade).toFixed(3)})`);
               fg.addColorStop(1, 'rgba(56,189,248,0)');
-              ctx.fillStyle = fg; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, fLen, -0.48, 0.48); ctx.closePath(); ctx.fill();
+              ctx.fillStyle = fg; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, fLen, -0.46, 0.46); ctx.closePath(); ctx.fill();
               const sReach = Math.min(1, ((actProg - 0.20) / 0.24));
               for (let sh = -3; sh <= 3; sh++) {
-                const sa = sh * 0.145;
-                const dist = (44 + (3 - Math.abs(sh)) * 26 + 42) * sReach;
+                const sa = sh * 0.14;
+                const dist = (fLen * (0.48 + (3 - Math.abs(sh)) * 0.15)) * sReach;
                 const sx = Math.cos(sa) * dist, sy = Math.sin(sa) * dist;
                 ctx.save(); ctx.translate(sx, sy); ctx.rotate(sa);
                 ctx.globalAlpha = 0.96 * fFade;
-                ctx.fillStyle = '#e0f2fe'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.8;
-                ctx.beginPath(); ctx.moveTo(22, 0); ctx.lineTo(-5, -6.2); ctx.lineTo(-18, 0); ctx.lineTo(-5, 6.2); ctx.closePath();
+                ctx.fillStyle = '#e0f2fe'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.0;
+                ctx.beginPath(); ctx.moveTo(26, 0); ctx.lineTo(-6, -7.2); ctx.lineTo(-21, 0); ctx.lineTo(-6, 7.2); ctx.closePath();
                 ctx.fill(); ctx.stroke();
-                ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-2, -2.5); ctx.lineTo(-8, 0); ctx.lineTo(-2, 2.5); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-2, -2.8); ctx.lineTo(-9, 0); ctx.lineTo(-2, 2.8); ctx.closePath(); ctx.fill();
                 ctx.restore();
               }
               ctx.restore();
             }
 
-            // 6. 🐉 太古青龍 / 🍶 斬仙葫蘆: Vivid Emerald-Gold Dragon Breath / White-Gold Celestial Sword-Ray!
-            if ((style === 'dragon_jade_breath' || style === 'gourd_sword_ray') && actProg >= 0.18 && actProg <= 0.78) {
+            // 6. 🐉 頭頂太古青龍吐息 / 🍶 斬仙葫蘆白金飛刀光柱!
+            if ((style === 'dragon_overhead_breath' || style === 'gourd_sword_ray') && actProg >= 0.18 && actProg <= 0.78) {
               const bFade = Math.sin(((actProg - 0.18) / 0.60) * Math.PI);
               const isGourd = style === 'gourd_sword_ray';
-              const ox = g.x + (isGourd ? Math.cos(rotCur) * 18 : g.facing * 24);
-              const oy = bodyYCur + (isGourd ? Math.sin(rotCur) * 18 : -6);
+              const ox = g.x + (isGourd ? Math.cos(rotCur) * 24 : g.facing * (sp.size * 0.24));
+              const oy = bodyYCur + (isGourd ? Math.sin(rotCur) * 24 : 4);
               const bAng = Math.atan2(g.ty - oy, g.tx - ox);
-              const bLen = Math.min(260, Math.max(105, Math.hypot(g.tx - ox, g.ty - oy) + (isGourd ? 45 : 8)));
+              const bLen = Math.min(330, Math.max(120, Math.hypot(g.tx - ox, g.ty - oy) + (isGourd ? 48 : 12)));
               ctx.save(); ctx.translate(ox, oy); ctx.rotate(bAng);
               ctx.globalCompositeOperation = _vfxBlend;
-              ctx.globalAlpha = 0.62 * bFade; ctx.strokeStyle = isGourd ? '#fde047' : '#10b981'; ctx.lineWidth = isGourd ? 17 : 26; ctx.lineCap = 'round';
+              ctx.globalAlpha = 0.66 * bFade; ctx.strokeStyle = isGourd ? '#fde047' : '#10b981'; ctx.lineWidth = isGourd ? 19 : 30; ctx.lineCap = 'round';
               ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(bLen, 0); ctx.stroke();
-              ctx.globalAlpha = 0.90 * bFade; ctx.strokeStyle = isGourd ? '#fef08a' : '#6ee7b7'; ctx.lineWidth = isGourd ? 8 : 12;
+              ctx.globalAlpha = 0.92 * bFade; ctx.strokeStyle = isGourd ? '#fef08a' : '#6ee7b7'; ctx.lineWidth = isGourd ? 9 : 14;
               ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(bLen, 0); ctx.stroke();
-              ctx.globalAlpha = 0.99 * bFade; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3.8;
+              ctx.globalAlpha = 0.99 * bFade; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = isGourd ? 4.0 : 4.6;
               ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(bLen, 0); ctx.stroke();
-              for (let qr = 0; qr < 3; qr++) {
-                const qx = (((state.time * 260 + qr * 65) % bLen));
-                ctx.globalAlpha = 0.76 * bFade; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.8;
-                ctx.beginPath(); ctx.ellipse(qx, 0, 3.8, isGourd ? 10 : 15, 0, 0, Math.PI * 2); ctx.stroke();
+              for (let qr = 0; qr < 4; qr++) {
+                const qx = (((state.time * 280 + qr * 68) % bLen));
+                ctx.globalAlpha = 0.80 * bFade; ctx.strokeStyle = isGourd ? '#ffffff' : '#fde047'; ctx.lineWidth = 2.0;
+                ctx.beginPath(); ctx.ellipse(qx, 0, 4.2, isGourd ? 11 : 17, 0, 0, Math.PI * 2); ctx.stroke();
               }
               ctx.restore();
-              _drawVfxSp('vfx_hit_star', g.tx, g.ty, (isGourd ? 54 : 74) * bFade, (isGourd ? 54 : 74) * bFade, state.time * 5, 0.96 * bFade, _vfxBlend);
+              _drawVfxSp('vfx_hit_star', g.tx, g.ty, (isGourd ? 58 : 84) * bFade, (isGourd ? 58 : 84) * bFade, state.time * 5, 0.98 * bFade, _vfxBlend);
             }
 
             ctx.restore();
@@ -32582,6 +32656,10 @@
     } else {
       applyRolloverToSave(newObj);
     }
+    // Preserve immutable petGachaSeed if importing an older backup that predates v1.0.81
+    const prevSlotSeed = (saveData && Number(saveData.petGachaSeed) > 0) ? (Number(saveData.petGachaSeed) >>> 0) : 0;
+    if (prevSlotSeed && !(Number(newObj.petGachaSeed) > 0)) newObj.petGachaSeed = prevSlotSeed;
+    else if (!(Number(newObj.petGachaSeed) > 0)) newObj.petGachaSeed = deriveStablePetGachaSeed(newObj.char, activeSlotIdx);
     saveData = newObj;
     charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
     charRoster.activeSlot = activeSlotIdx;
@@ -35190,6 +35268,7 @@
     renderPetModal(); updateHud(1);
   }
 
+  let fbGachaWritePending = false;
   function drawPetGacha(count = 1) {
     const have = saveData.petTickets || 0;
     if (have < count) {
@@ -35199,10 +35278,15 @@
     }
     saveData.petTickets -= count;
     if (!saveData.pets) saveData.pets = {};
+    if (!(Number(saveData.petGachaSeed) > 0)) {
+      saveData.petGachaSeed = deriveStablePetGachaSeed(saveData.char, activeSlotIdx);
+    }
+    saveData.petGachaSeq = Math.max(0, Math.round(Number(saveData.petGachaSeq) || 0));
     const pulls = [];
     let bestTier = 1, dupCnt = 0;
     for (let i = 0; i < count; i++) {
-      const pet = rollSinglePet();
+      const pet = rollSinglePet(saveData.petGachaSeed, saveData.petGachaSeq);
+      saveData.petGachaSeq += 1;
       const prev = saveData.pets[pet.id] || 0;
       const isNew = prev === 0;
       saveData.pets[pet.id] = prev + 1;
@@ -35214,6 +35298,7 @@
     }
     lastPetPulls = pulls;
     if (state) { recalcStats(); updateHotbarUI(); }
+    fbGachaWritePending = true;
     writeSave(true);
     if (bestTier >= 3) sfx.breakthrough(); else sfx.loot(bestTier >= 2);
     if (count === 1) {
@@ -41605,6 +41690,13 @@
   };
   document.getElementById('btnManualLoad').onclick = async () => {
     if (fbUser && fbDb) {
+      // Flush any in-flight or pending gacha cloud write BEFORE pulling so save-load cannot roll back a fresh summon!
+      if (fbWriteInFlight && fbWritePromise) {
+        try { await fbWithTimeout(fbWritePromise, 6000, '等待雲端同步'); } catch (_) {}
+      }
+      if (fbGachaWritePending && fbDirty) {
+        try { await fbPushCloudSave(null, null, { wait: true, manual: true }); } catch (_) {}
+      }
       setSaveStatus('⏳ 正在從 Google 雲端讀取最新存檔…');
       try {
         const cloudObj = await fbPullCloudSave(fbUser.uid);
