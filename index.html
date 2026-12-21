@@ -8909,7 +8909,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.82';
+  const CLIENT_BUILD = '1.0.83';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -20169,9 +20169,9 @@
     }
   }
   const VFX_PROFILES = {
-    high:     { id: 'high',     label: '華麗', icon: '🌟', color: '#fde047', border: '#eab308', alphaBoost: 0.96, zoneAlpha: 0.88, projAlphaMin: 0.95, glow: 0.92, hitFx: 0.78, maxFx: 48, maxHitFx: 12, maxP: 82, maxDmgNums: 26, floorCap: 5, pScale: 1.05, manifestScale: 1.06, manifestDur: 1.25, desc: '常駐真靈護法＋手繪御器載體＋流光與完整陣紋！' },
-    standard: { id: 'standard', label: '標準', icon: '✨', color: '#5eead4', border: '#14b8a6', alphaBoost: 0.90, zoneAlpha: 0.80, projAlphaMin: 0.92, glow: 0.68, hitFx: 0.58, maxFx: 36, maxHitFx: 8,  maxP: 54, maxDmgNums: 20, floorCap: 3, pScale: 0.82, manifestScale: 1.00, manifestDur: 1.18, desc: '常駐金剛／鳳凰護法與懸浮法寶，清除高頻閃爍雜訊並自動合併跳字！' },
-    minimal:  { id: 'minimal',  label: '精簡', icon: '🔹', color: '#93c5fd', border: '#3b82f6', alphaBoost: 0.74, zoneAlpha: 0.58, projAlphaMin: 0.84, glow: 0.30, hitFx: 0.32, maxFx: 24, maxHitFx: 4,  maxP: 28, maxDmgNums: 14, floorCap: 2, pScale: 0.52, manifestScale: 0.88, manifestDur: 1.00, desc: '極致清爽視野：保留常駐護法與法寶實物，大幅收斂地紋與跳字！' },
+    high:     { id: 'high',     label: '華麗', icon: '🌟', color: '#fde047', border: '#eab308', alphaBoost: 0.96, zoneAlpha: 0.86, projAlphaMin: 0.95, glow: 0.90, hitFx: 0.74, maxFx: 44, maxHitFx: 10, maxP: 78, maxDmgNums: 24, floorCap: 3, pScale: 1.02, manifestScale: 1.04, manifestDur: 1.22, desc: '常駐真靈護法＋手繪御器載體＋流光與克制陣紋！' },
+    standard: { id: 'standard', label: '標準', icon: '✨', color: '#5eead4', border: '#14b8a6', alphaBoost: 0.90, zoneAlpha: 0.78, projAlphaMin: 0.92, glow: 0.66, hitFx: 0.54, maxFx: 34, maxHitFx: 8,  maxP: 52, maxDmgNums: 20, floorCap: 2, pScale: 0.80, manifestScale: 1.00, manifestDur: 1.15, desc: '常駐金剛／鳳凰護法與懸浮法寶，大幅減少地上圈環重疊並自動合併跳字！' },
+    minimal:  { id: 'minimal',  label: '精簡', icon: '🔹', color: '#93c5fd', border: '#3b82f6', alphaBoost: 0.74, zoneAlpha: 0.56, projAlphaMin: 0.84, glow: 0.30, hitFx: 0.30, maxFx: 22, maxHitFx: 4,  maxP: 26, maxDmgNums: 14, floorCap: 1, pScale: 0.50, manifestScale: 0.88, manifestDur: 1.00, desc: '極致清爽視野：保留常駐護法與法寶實物，極簡地紋與跳字！' },
   };
   let vfxQuality = (() => {
     try {
@@ -23675,233 +23675,50 @@
     return best;
   }
 
-  // ===== v1.0.82 Full 205-Skill Lore-Matched Visual VFX Engine (All 7 Sects + Realm Skills!) =====
+  // ===== v1.0.71 Full 7-Sect Materialized Skill Entity Engine (Spirit Beasts + Swords + Blades + Treasures + Talismans + Ghosts + Rogue!) =====
   const SUMMON_SPRITE_MAP = {
-    gold_beetles:            { sp: 'pet_spirit_bug',    size: 34, aura: '250,204,21',  ring: '#fde047', bob: 2.2, swStyle: 'gold_spark' },
-    beetle_swarm:            { sp: 'mob_demon_beetle',  size: 42, aura: '251,146,60',  ring: '#fb923c', bob: 2.4, swStyle: 'fire_burst' },
-    huashen_golden_emperor:  { sp: 'mob_demon_beetle',  size: 56, aura: '253,224,71',  ring: '#fde047', bob: 2.8, crown: true, armorGlow: true, swStyle: 'gold_boom' },
-    blood_jade_spider_summon:{ sp: 'mob_blood_spider',  size: 46, aura: '248,113,113', ring: '#fb7185', bob: 1.6, swStyle: 'web_splash' },
-    sp_t2_venom_bee_swarm:   { sp: 'mob_poison_bee',    size: 38, aura: '74,222,128',  ring: '#4ade80', bob: 3.0, swStyle: 'venom_burst' },
-    silver_wolf_pack:        { sp: 'mob_mountain_wolf', size: 56, aura: '125,211,252', ring: '#7dd3fc', bob: 2.0, swStyle: 'frost_nova' },
-    sp_t4_soul_wolf_pack:    { sp: 'boss_s04',          size: 66, aura: '186,230,253', ring: '#bae6fd', bob: 2.2, crown: true, swStyle: 'frost_nova' },
-    puppet_guardian:         { sp: 'mob_mo_iron_puppet',size: 60, aura: '52,211,153',  ring: '#34d399', bob: 1.4, armorGlow: true, swStyle: 'jade_blast' },
-    sp_t3_puppet_swarm:      { sp: 'mob_xutian_guard',  size: 64, aura: '253,224,71',  ring: '#fde047', bob: 1.5, armorGlow: true, swStyle: 'gold_boom' },
-    sp_t5_emperor_puppets:   { sp: 'mob_sea_crab',      size: 70, aura: '94,234,212',  ring: '#fde047', bob: 1.8, crown: true, armorGlow: true, swStyle: 'thunder_boom' },
+    gold_beetles:            { sp: 'pet_spirit_bug',    size: 26, aura: '250,204,21',  bob: 2.0 },
+    beetle_swarm:            { sp: 'mob_demon_beetle',  size: 32, aura: '251,146,60',  bob: 2.2 },
+    huashen_golden_emperor:  { sp: 'mob_demon_beetle',  size: 44, aura: '253,224,71',  bob: 2.6, crown: true },
+    blood_jade_spider_summon:{ sp: 'mob_blood_spider',  size: 38, aura: '248,113,113', bob: 1.5 },
+    sp_t2_venom_bee_swarm:   { sp: 'mob_poison_bee',    size: 30, aura: '74,222,128',  bob: 3.0 },
+    silver_wolf_pack:        { sp: 'mob_mountain_wolf', size: 52, aura: '125,211,252', bob: 1.8 },
+    sp_t4_soul_wolf_pack:    { sp: 'boss_s04',          size: 60, aura: '186,230,253', bob: 2.0, crown: true },
+    puppet_guardian:         { sp: 'mob_mo_iron_puppet',size: 58, aura: '52,211,153',  bob: 1.2 },
+    sp_t3_puppet_swarm:      { sp: 'mob_xutian_guard',  size: 62, aura: '253,224,71',  bob: 1.4 },
+    sp_t5_emperor_puppets:   { sp: 'mob_sea_crab',      size: 66, aura: '253,224,71',  bob: 1.6, crown: true },
   };
   const PROJ_SPRITE_MAP = {
-    flame_crow_flock:        { sp: 'pet_sword_bird',        size: 38, aura: '251,146,60',  flameTrail: true },
-    sp_t4_ink_dragon_wave:   { sp: 'mob_lightning_serpent', size: 46, aura: '45,212,191',  waterTrail: true },
-    sp_t5_celestial_dragon:  { sp: 'pet_dragon_slayer',     size: 48, aura: '253,224,71',  flameTrail: true },
-    soul_banner:             { sp: 'mob_ghost_skull',       size: 32, aura: '192,132,252' },
-    huashen_six_extremes:    { sp: 'mob_abyss_skull',       size: 36, aura: '232,121,249' },
-    wraith_fireballs:        { sp: 'mob_soul_wraith',       size: 34, aura: '192,132,252', flameTrail: true },
-    gh_t2_poison_fang:       { sp: 'mob_night_viper',       size: 34, aura: '74,222,128' },
-    gh_t4_venom_dragon:      { sp: 'mount_bone_dragon',     size: 46, aura: '74,222,128' },
-    gh_t5_poison_emperor:    { sp: 'mount_bone_dragon',     size: 52, aura: '34,197,94' },
-    fire_serpent:            { sp: 'mob_night_viper',       size: 36, aura: '249,115,22',  flameTrail: true },
+    flame_crow_flock:        { sp: 'pet_sword_bird',        size: 28, aura: '251,146,60' },
+    sp_t4_ink_dragon_wave:   { sp: 'mob_lightning_serpent', size: 36, aura: '45,212,191' },
+    sp_t5_celestial_dragon:  { sp: 'pet_dragon_slayer',     size: 40, aura: '253,224,71' },
+    soul_banner:             { sp: 'mob_ghost_skull',       size: 26, aura: '192,132,252' },
+    huashen_six_extremes:    { sp: 'mob_abyss_skull',       size: 28, aura: '232,121,249' },
+    wraith_fireballs:        { sp: 'mob_soul_wraith',       size: 26, aura: '192,132,252' },
+    gh_t2_poison_fang:       { sp: 'mob_night_viper',       size: 26, aura: '74,222,128' },
+    gh_t4_venom_dragon:      { sp: 'mount_bone_dragon',     size: 36, aura: '74,222,128' },
+    gh_t5_poison_emperor:    { sp: 'mount_bone_dragon',     size: 40, aura: '34,197,94' },
+    fire_serpent:            { sp: 'mob_night_viper',       size: 28, aura: '249,115,22' },
   };
-  // Lore-matched per-skill visual style profiles (every active skill maps cleanly to its description!)
-  const SKILL_VFX_STYLE = {
-    // ── Sky/Earth Pillars (pillar) ──
-    green_sword_rain:        { pillar: 'sword_drop' },
-    sw_t3_gengjin_pillar:    { pillar: 'sword_drop' },
-    sw_t4_taixu_slayer:      { pillar: 'sword_drop' },
-    sw_t5_gengjin_trib:      { pillar: 'sword_drop' },
-    thunder_swords:          { pillar: 'sword_drop' },
-    sword_talisman_rain:     { pillar: 'sword_drop' },
-    bl_t3_demon_pillar:      { pillar: 'blade_drop' },
-    bl_t4_hell_saber_rain:   { pillar: 'blade_drop' },
-    earth_spikes:            { pillar: 'earth_spike' },
-    ancient_seal_rain:       { pillar: 'earth_spike' },
-    ta_t3_pillar_fire_f:     { pillar: 'fire_pillar' },
-    sp_t5_heaven_phoenix:    { pillar: 'fire_pillar' },
-    ar_t4_qianlan_pillars:   { pillar: 'frost_pillar' },
-    gh_t4_toxic_pillars:     { pillar: 'poison_geyser' },
-    gh_t5_plague_apoc:       { pillar: 'poison_geyser' },
-    palm_thunder:            { pillar: 'thunder_pillar' },
-    tiangang_strike:         { pillar: 'thunder_pillar' },
-    five_thunder_array:      { pillar: 'thunder_pillar' },
-    heaven_wrath_talisman:   { pillar: 'thunder_pillar' },
-    sp_t3_thunder_ape_p:     { pillar: 'thunder_pillar' },
-    huashen_nine_tribulation:{ pillar: 'thunder_pillar' },
-    ta_t5_myriad_trib:       { pillar: 'thunder_pillar' },
-    immortal_thunder:        { pillar: 'thunder_pillar' },
-    // ── Chains (chain) ──
-    mountain_mirror_ray:     { chain: 'mirror_laser' },
-    ar_t2_gold_mirror:       { chain: 'mirror_laser' },
-    ar_t4_mirror_beam:       { chain: 'mirror_laser' },
-    curse_chain_sigil:       { chain: 'ghost_chain' },
-    gh_t2_nether_chain:      { chain: 'ghost_chain' },
-    gh_t3_plague_chain:      { chain: 'ghost_chain' },
-    silk_whip:               { chain: 'silk_whip' },
-    sw_t2_thunder_needle:    { chain: 'silk_whip' },
-    sword_chain_arc:         { chain: 'silk_whip' },
-    sw_t4_sword_silk_chain:  { chain: 'silk_whip' },
-    sp_t3_gold_spider_net:   { chain: 'mantis_dash' },
-    spark_chain:             { chain: 'thunder_chain' },
-    ta_t2_lightning_seal:    { chain: 'thunder_chain' },
-    chain_thunder:           { chain: 'thunder_chain' },
-    ta_t4_chain_doom_rune:   { chain: 'thunder_chain' },
-    // ── Radial / Rings / Novas (shockwave) ──
-    shura_stomp:             { ring: 'double_stomp' },
-    bl_t2_flame_stomp:       { ring: 'double_stomp' },
-    bl_t5_world_ender:       { ring: 'double_stomp' },
-    blood_eruption:          { ring: 'double_stomp' },
-    mountain_fist:           { ring: 'double_stomp' },
-    crushing_palm_qi:        { ring: 'double_stomp' },
-    golden_bell_shock:       { ring: 'sonic_bell' },
-    ar_t3_bell_aegis_wave:   { ring: 'sonic_bell' },
-    ar_t5_celestial_bell:    { ring: 'sonic_bell' },
-    tihun_howl:              { ring: 'sonic_bell' },
-    sp_t2_bear_roar_ring:    { ring: 'sonic_bell' },
-    ta_t2_frost_ring_rune:   { ring: 'frost_nova' },
-    ta_t4_frost_nova_rune:   { ring: 'frost_nova' },
-    yin_frost_nova:          { ring: 'frost_nova' },
-    azure_flame_ring:        { ring: 'lotus_bloom' },
-    corpse_explosion_wave:   { ring: 'venom_burst' },
-    gh_t2_yin_ring:          { ring: 'venom_burst' },
-    huashen_six_extremes:    { ring: 'venom_burst' },
-    qi_shield_wave:          { ring: 'shield_pulse' },
-    qingyuan_shield:         { ring: 'shield_pulse' },
-    spirit_pulse:            { ring: 'shield_pulse' },
-    huashen_time_domain:     { ring: 'shield_pulse' },
-    core_nova:               { ring: 'gold_boom' },
-    // ── Spins (spin) ──
-    sword_wheel:             { spin: 'sword_wheel_spin' },
-    sw_t2_wind_sword_ring:   { spin: 'sword_wheel_spin' },
-    sw_t5_star_sword_nova:   { spin: 'sword_wheel_spin' },
-    huashen_sword_domain:    { spin: 'sword_wheel_spin' },
-    whirlwind_blade:         { spin: 'blade_whirl' },
-    whirl_blade_qi:          { spin: 'blade_whirl' },
-    iron_sweep:              { spin: 'iron_sweep' },
-    // ── Arcs (arc) ──
-    gale_palm:               { arc: 'wind_palm' },
-    frost_breath:            { arc: 'frost_fan' },
-    ghost_claw_slash:        { arc: 'ghost_claws' },
-    gh_t4_soul_reaper_arc:   { arc: 'reaper_scythe' },
-    blink_sword:             { arc: 'speed_blade' },
-    mortal_slash:            { arc: 'speed_blade' },
-    qi_saber_arc:            { arc: 'speed_blade' },
-    spirit_shock:            { arc: 'psychic_cone' },
-    blood_cleave:            { arc: 'blade_heavy' },
-    blood_chain_chop:        { arc: 'blade_heavy' },
-    bl_t2_dual_saber_arc:    { arc: 'blade_heavy' },
-    bl_t3_throat_cutter:     { arc: 'blade_heavy' },
-    bl_t4_blood_surge_arc:   { arc: 'blade_heavy' },
-    huashen_shura_cleave:    { arc: 'blade_heavy' },
-    // ── Seals (seal) ──
-    sky_seal:                { seal: 'jade_seal' },
-    ar_t2_brass_seal:        { seal: 'jade_seal' },
-    ar_t5_xuantian_seal:     { seal: 'jade_seal' },
-    huashen_xuantian_blade:  { seal: 'jade_seal' },
-    ar_t3_qiankun_pagoda:    { seal: 'pagoda_drop' },
-    earth_seal_talisman:     { seal: 'rock_drop' },
-    crimson_meteor:          { seal: 'blade_drop' },
-    bl_t2_blood_chop_seal:   { seal: 'blade_drop' },
-    bl_t4_demon_sever:       { seal: 'blade_drop' },
-    bl_t5_sky_rend_cleave:   { seal: 'blade_drop' },
-    steel_ape_smash:         { seal: 'beast_stomp' },
-    sp_t4_beast_roar_seal:   { seal: 'beast_stomp' },
-    sw_t3_thunder_seal:      { seal: 'thunder_talisman' },
-    ta_t3_thunder_seal_f:    { seal: 'thunder_talisman' },
-    ta_t5_void_seal_boom:    { seal: 'thunder_talisman' },
-    gh_t3_toxic_seal:        { seal: 'poison_detonate' },
-    gh_t4_plague_detonate:   { seal: 'poison_detonate' },
-    gh_t5_nether_devour:     { seal: 'nether_seal' },
-    // ── Projectiles (proj + explode) ──
-    pierce_star_sword:       { proj: 'beam_lance', explode: 'jade_blast' },
-    sw_t4_lotus_sword_wave:  { proj: 'beam_lance', explode: 'lotus_bloom' },
-    bl_t3_execution_beam:    { proj: 'beam_lance', explode: 'fire_burst' },
-    bl_t4_blood_pierce_wv:   { proj: 'beam_lance', explode: 'fire_burst' },
-    bl_t5_crimson_apoc:      { proj: 'beam_lance', explode: 'fire_burst' },
-    purple_gourd_beam:       { proj: 'beam_lance', explode: 'gold_boom' },
-    eight_ruler_wave:        { proj: 'beam_lance', explode: 'gold_boom' },
-    ar_t3_flame_fan_ray:     { proj: 'beam_lance', explode: 'fire_burst' },
-    ar_t5_gourd_heavenray:   { proj: 'beam_lance', explode: 'gold_boom' },
-    sp_t4_sky_puppet_ray:    { proj: 'beam_lance', explode: 'jade_blast' },
-    ta_t5_celestial_arrow:   { proj: 'beam_lance', explode: 'thunder_boom' },
-    nascent_beam:            { proj: 'beam_lance', explode: 'gold_boom' },
-    flying_ring_throw:       { proj: 'gold_chakram', explode: 'fire_burst' },
-    ar_t3_sun_moon_wheel:    { proj: 'sun_moon_wheel', explode: 'gold_boom' },
-    ar_t4_chaos_wheels:      { proj: 'chaos_wheel', explode: 'gold_boom' },
-    crimson_rush:            { proj: 'crimson_saw', explode: 'fire_burst' },
-    bl_t3_crimson_wheel:     { proj: 'crimson_saw', explode: 'fire_burst' },
-    ink_talisman:            { proj: 'talisman_fire', explode: 'fire_burst' },
-    ta_t2_flame_fan_rune:    { proj: 'talisman_fire', explode: 'fire_burst' },
-    ta_t3_frost_chain_rune:  { proj: 'talisman_frost', explode: 'frost_nova' },
-    frost_talisman:          { proj: 'talisman_frost', explode: 'frost_nova' },
-    ta_t2_gold_arrow_rune:   { proj: 'talisman_gold', explode: 'gold_boom' },
-    gold_needle_talisman:    { proj: 'talisman_gold', explode: 'gold_boom' },
-    ta_t4_zixiao_arrows:     { proj: 'talisman_thunder', explode: 'thunder_boom' },
-    ice_shards:              { proj: 'ice_icicle', explode: 'frost_nova' },
-    ice_phoenix_wing:        { proj: 'ice_icicle', explode: 'frost_nova' },
-    sp_t3_ice_phoenix_fan:   { proj: 'ice_icicle', explode: 'frost_nova' },
-    water_arrows:            { proj: 'water_arrow', explode: 'frost_nova' },
-    ar_t2_jade_bottle:       { proj: 'water_wave', explode: 'frost_nova' },
-    ar_t2_spirit_lamp:       { proj: 'spirit_lantern', explode: 'fire_burst' },
-    gh_t2_venom_needles:     { proj: 'venom_needle', explode: 'venom_burst' },
-    bone_spear:              { proj: 'bone_spear', explode: 'venom_burst' },
-    sp_t2_puppet_bolt:       { proj: 'crossbow_bolt', explode: 'jade_blast' },
-    pierce_arrow_qi:         { proj: 'crossbow_bolt', explode: 'gold_spark' },
-    throwing_dart:           { proj: 'star_dart' },
-    shock_stab:              { proj: 'gold_spike' },
-    pear_needles:            { proj: 'silver_needle' },
-    flying_needle_qi:        { proj: 'silver_needle' },
-    qi_needles:              { proj: 'silver_needle' },
-    flame_crow_flock:        { explode: 'fire_burst' },
-    fire_serpent:            { explode: 'fire_burst' },
-    ember_spark:             { explode: 'fire_burst' },
-    wraith_fireballs:        { explode: 'venom_burst' },
-    sp_t2_wind_roc_dive:     { explode: 'jade_blast' },
-    sw_t2_bamboo_pierce:     { explode: 'jade_blast' },
-    sw_t3_shadow_flash:      { explode: 'jade_blast' },
-    sw_t5_immortal_pierce:   { explode: 'thunder_boom' },
-    soul_clone_orb:          { explode: 'gold_boom' },
-    gh_t4_venom_dragon:      { explode: 'venom_burst' },
-    gh_t5_poison_emperor:    { explode: 'venom_burst' },
-    sp_t5_celestial_dragon:  { explode: 'gold_boom' },
-  };
-  function getSkillVfxStyle(sid) {
-    return (sid && SKILL_VFX_STYLE[sid]) || {};
-  }
-  function pushShockwave(x, y, r, color, style = 'gold_boom', sid = null, dur = 0.36) {
-    if (!state || !state.effects) return;
-    let swCnt = 0;
-    for (let i = 0; i < state.effects.length; i++) if (state.effects[i].kind === 'shockwave') swCnt++;
-    if (swCnt >= 14) {
-      const oldest = state.effects.findIndex(ef => ef.kind === 'shockwave');
-      if (oldest >= 0) state.effects.splice(oldest, 1);
-    }
-    state.effects.push({
-      kind: 'shockwave',
-      style: style || 'gold_boom',
-      sid: sid || null,
-      x, y,
-      r: Math.max(26, r || 56),
-      color: color || '#fde047',
-      life: dur,
-      maxLife: dur,
-    });
-  }
   const SKILL_MANIFEST_MAP = {
-    // 🐾 靈獸山 (專屬有名真靈／巨獸／傀儡具象登場!)
-    tihun_howl:              { mode: 'roar',       sp: 'pet_chaos_ape',           size: 86,  col: '#c084fc', dur: 0.64, onPlayer: true, alwaysManifest: true },
-    sp_t2_bear_roar_ring:    { mode: 'roar',       sp: 'pet_blood_beast',         size: 84,  col: '#f59e0b', dur: 0.60, onPlayer: true, alwaysManifest: true },
+    // 🐾 靈獸山 (B 空靈真靈掠影 ＋ C 精巧神獸，絕不擠在主角臉上遮擋怪物！)
+    tihun_howl:              { mode: 'roar',       sp: 'pet_chaos_ape',           size: 76,  col: '#c084fc', dur: 0.62, onPlayer: true },
+    sp_t2_bear_roar_ring:    { mode: 'roar',       sp: 'pet_blood_beast',         size: 74,  col: '#f59e0b', dur: 0.58, onPlayer: true },
     steel_ape_smash:         { mode: 'stomp',      sp: 'mob_spirit_ape',          size: 76,  col: '#fb923c', dur: 0.60 },
     sp_t3_thunder_ape_p:     { mode: 'stomp',      sp: 'mob_dark_ape',            size: 78,  col: '#4ade80', dur: 0.62 },
     sp_t4_beast_roar_seal:   { mode: 'stomp',      sp: 'pet_chaos_ape',           size: 86,  col: '#f59e0b', dur: 0.64 },
     flame_crow_flock:        { mode: 'swoop',      sp: 'pet_sword_bird',          size: 56,  col: '#fb923c', dur: 0.52 },
     ice_phoenix_wing:        { mode: 'swoop',      sp: 'vfx_phantom_phoenix',     size: 88,  col: '#7dd3fc', dur: 0.58, phantom: true },
-    sp_t2_wind_roc_dive:     { mode: 'swoop',      sp: 'mob_wind_roc',            size: 76,  col: '#34d399', dur: 0.56, alwaysManifest: true },
+    sp_t2_wind_roc_dive:     { mode: 'swoop',      sp: 'mob_wind_roc',            size: 72,  col: '#34d399', dur: 0.56 },
     sp_t3_ice_phoenix_fan:   { mode: 'swoop',      sp: 'vfx_phantom_phoenix',     size: 96,  col: '#38bdf8', dur: 0.62, phantom: true },
-    golden_roc_tempest:      { mode: 'swoop',      sp: 'mount_golden_roc',        size: 92,  col: '#facc15', dur: 0.62, alwaysManifest: true },
+    golden_roc_tempest:      { mode: 'swoop',      sp: 'mount_golden_roc',        size: 86,  col: '#facc15', dur: 0.62 },
     sp_t5_heaven_phoenix:    { mode: 'swoop',      sp: 'vfx_phantom_phoenix',     size: 114, col: '#fb7185', dur: 0.72, phantom: true },
-    sp_t4_ink_dragon_wave:   { mode: 'swoop',      sp: 'boss_s03',                size: 94,  col: '#2dd4bf', dur: 0.64, alwaysManifest: true },
+    sp_t4_ink_dragon_wave:   { mode: 'swoop',      sp: 'boss_s03',                size: 88,  col: '#2dd4bf', dur: 0.64 },
     sp_t5_celestial_dragon:  { mode: 'swoop',      sp: 'mount_ancient_dragon',    size: 98,  col: '#fde047', dur: 0.68 },
-    sp_t3_gold_spider_net:   { mode: 'dash_slash', sp: 'boss_s10',                size: 72,  col: '#eab308', dur: 0.56, alwaysManifest: true },
-    sp_t2_puppet_bolt:       { mode: 'turret',     sp: 'mob_copper_golem',        size: 62,  col: '#6ee7b7', dur: 0.58, alwaysManifest: true },
-    sp_t4_sky_puppet_ray:    { mode: 'turret',     sp: 'mob_xutian_guard',        size: 72,  col: '#34d399', dur: 0.62, alwaysManifest: true },
-    huashen_golden_emperor:  { mode: 'roar',       sp: 'mob_demon_beetle',        size: 78,  col: '#fde047', dur: 0.60, onPlayer: true },
+    sp_t3_gold_spider_net:   { mode: 'dash_slash', sp: 'boss_s10',                size: 64,  col: '#eab308', dur: 0.52 },
+    sp_t2_puppet_bolt:       { mode: 'turret',     sp: 'mob_copper_golem',        size: 54,  col: '#6ee7b7', dur: 0.52 },
+    sp_t4_sky_puppet_ray:    { mode: 'turret',     sp: 'mob_xutian_guard',        size: 66,  col: '#34d399', dur: 0.56 },
+    huashen_golden_emperor:  { mode: 'roar',       sp: 'mob_demon_beetle',        size: 74,  col: '#fde047', dur: 0.60, onPlayer: true },
     // ⚔️ 青元劍宗 (手繪青竹飛劍／巨劍／金蓮法相)
     green_sword_rain:        { mode: 'drop',       shape: 'giant_sword',          size: 68,  col: '#5eead4', dur: 0.54 },
     sw_t3_gengjin_pillar:    { mode: 'drop',       shape: 'giant_sword',          size: 76,  col: '#fde047', dur: 0.58 },
@@ -23921,21 +23738,11 @@
     bl_t5_sky_rend_cleave:   { mode: 'drop',       shape: 'giant_blade',          size: 88,  col: '#f43f5e', dur: 0.64 },
     bl_t5_world_ender:       { mode: 'drop',       shape: 'giant_blade',          size: 92,  col: '#ef4444', dur: 0.66 },
     huashen_shura_cleave:    { mode: 'roar',       shape: 'giant_blade',          size: 86,  col: '#f43f5e', dur: 0.64, onPlayer: true },
-    // 🏮 法寶閣 (全古寶專屬現形：照妖鏡 / 碧玉淨瓶 / 青冥靈燈 / 七焰寶扇 / 玲瓏塔 / 虛天鼎 / 玉印 / 金鐘 / 葫蘆!)
+    // 🏮 法寶閣 (全手繪工筆法寶：玲瓏金塔 / 虛天鼎 / 古玉鎮印 / 金剛魔鐘 / 斬仙葫蘆)
     spirit_pagoda:           { mode: 'drop',       shape: 'pagoda',               size: 70,  col: '#fde047', dur: 0.58 },
     golden_bell_shock:       { mode: 'roar',       shape: 'bell',                 size: 68,  col: '#facc15', dur: 0.58, onPlayer: true },
     sky_seal:                { mode: 'drop',       shape: 'jade_seal',            size: 64,  col: '#eab308', dur: 0.58 },
     ar_t3_qiankun_pagoda:    { mode: 'drop',       shape: 'pagoda',               size: 76,  col: '#fde047', dur: 0.60 },
-    ar_t2_gold_mirror:       { mode: 'turret',     shape: 'mirror',               size: 56,  col: '#fef08a', dur: 0.56, alwaysManifest: true },
-    mountain_mirror_ray:     { mode: 'turret',     shape: 'mirror',               size: 64,  col: '#fde047', dur: 0.60, alwaysManifest: true },
-    ar_t4_mirror_beam:       { mode: 'turret',     shape: 'mirror',               size: 72,  col: '#fef08a', dur: 0.64, alwaysManifest: true },
-    ar_t2_jade_bottle:       { mode: 'turret',     shape: 'jade_bottle',          size: 58,  col: '#38bdf8', dur: 0.58, alwaysManifest: true },
-    ar_t2_spirit_lamp:       { mode: 'turret',     shape: 'spirit_lamp',          size: 56,  col: '#5eead4', dur: 0.58, alwaysManifest: true },
-    ar_t3_flame_fan_ray:     { mode: 'turret',     shape: 'flame_fan',            size: 68,  col: '#fb923c', dur: 0.60, alwaysManifest: true },
-    // 📜 天符門 / 通用巨岩巨掌
-    earth_seal_talisman:     { mode: 'drop',       shape: 'giant_rock',           size: 74,  col: '#eab308', dur: 0.58, alwaysManifest: true },
-    mountain_fist:           { mode: 'stomp',      shape: 'giant_fist',           size: 66,  col: '#fdba74', dur: 0.52, alwaysManifest: true },
-    crushing_palm_qi:        { mode: 'stomp',      shape: 'giant_fist',           size: 74,  col: '#fde047', dur: 0.54, alwaysManifest: true },
     ar_t3_bell_aegis_wave:   { mode: 'roar',       shape: 'bell',                 size: 72,  col: '#fbbf24', dur: 0.58, onPlayer: true },
     xutian_cauldron:         { mode: 'drop',       shape: 'cauldron',             size: 74,  col: '#38bdf8', dur: 0.62 },
     ar_t4_gold_pagoda_zone:  { mode: 'drop',       shape: 'pagoda',               size: 80,  col: '#fde047', dur: 0.64 },
@@ -24429,15 +24236,14 @@
   }
 
   function spawnSkillManifest(sid, p, near, aim, aoe) {
+    // Plan A: If a living persistent Guardian/Carrier ALREADY represents this skill, trigger its heroic cast animation instead of spawning a short flickering ghost!
+    if (triggerGuardianAction(sid, near, aim)) return;
     const cfg = SKILL_MANIFEST_MAP[sid];
-    // Plan A: Trigger persistent Guardian animation, AND still manifest distinct named creatures/artifacts flagged alwaysManifest!
-    const didGuard = triggerGuardianAction(sid, near, aim);
-    if (didGuard && !(cfg && cfg.alwaysManifest)) return;
     if (!cfg || !state) return;
     if (!state.vfxThrottle) state.vfxThrottle = Object.create(null);
     const nowT = state.time || 0;
     const thKey = 'man_' + sid;
-    if (nowT - (state.vfxThrottle[thKey] || -9) < (cfg.alwaysManifest ? 0.85 : 2.2)) return;
+    if (nowT - (state.vfxThrottle[thKey] || -9) < 2.2) return;
     state.vfxThrottle[thKey] = nowT;
     const vc = getVfxCfg();
     const tgt = near || { x: p.x + Math.cos(aim) * 145, y: p.y + Math.sin(aim) * 145 };
@@ -24752,7 +24558,7 @@
       }
       case 'qi_shield_wave': {
         sfx.magic(); const r = (78 + lv * 6) * aoe;
-        pushShockwave(p.x, p.y, r, '#38bdf8', 'shield_pulse', sid, 0.38);
+        state.effects.push({ kind: 'ring', x: p.x, y: p.y, r, color: '#38bdf8', life: 0.3, maxLife: 0.3 });
         let hits = 0;
         for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) { hits++; dealDamage(e, baseDmg, sid, { knockback: 175, slow: 1.5, color: '#7dd3fc' }); }
         if (hits > 0) healPlayer(Math.max(3, Math.round(p.maxHp * Math.min(0.06, 0.015 * overflowMult))), false);
@@ -24760,7 +24566,7 @@
       }
       case 'spirit_shock': {
         sfx.magic(); const r = (128 + lv * 8) * aoe, sp = 1.40;
-        state.effects.push({ kind: 'arc', x: p.x, y: p.y, ang: aim, spread: sp, r, color: '#fde047', sid, life: 0.28, maxLife: 0.28 });
+        state.effects.push({ kind: 'arc', x: p.x, y: p.y, ang: aim, spread: sp, r, color: '#fde047', life: 0.24, maxLife: 0.24 });
         for (const e of state.enemies) if (!e.dead) {
           const d = Math.hypot(e.x - p.x, e.y - p.y);
           if (d <= r + e.r) {
@@ -24772,7 +24578,7 @@
       }
       case 'qingyuan_shield': {
         sfx.magic(); const r = (95 + lv * 6) * aoe;
-        pushShockwave(p.x, p.y, r, '#2dd4bf', 'shield_pulse', sid, 0.40);
+        state.effects.push({ kind: 'ring', x: p.x, y: p.y, r, color: '#2dd4bf', life: 0.34, maxLife: 0.34 });
         for (let i = state.enemyProjs.length - 1; i >= 0; i--) if (Math.hypot(state.enemyProjs[i].x - p.x, state.enemyProjs[i].y - p.y) <= r) state.enemyProjs.splice(i, 1);
         for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) dealDamage(e, baseDmg, sid, { freeze: 0.85, knockback: 185, color: '#5eead4' });
         healPlayer(Math.max(4, Math.round(p.maxHp * Math.min(0.08, 0.02 * overflowMult))), false);
@@ -24786,7 +24592,7 @@
       }
       case 'core_nova': {
         sfx.boom(); state.shake = Math.max(state.shake, 7); const r = (115 + lv * 8) * aoe;
-        pushShockwave(p.x, p.y, r, '#f59e0b', 'gold_boom', sid, 0.42);
+        state.effects.push({ kind: 'ring', x: p.x, y: p.y, r, color: '#f59e0b', life: 0.35, maxLife: 0.35 });
         for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) dealDamage(e, baseDmg, sid, { stun: 0.85, knockback: 210, color: '#fde047' });
         break;
       }
@@ -24881,7 +24687,7 @@
       }
       case 'blood_eruption': {
         sfx.boom(); state.shake = Math.max(state.shake, 7); const r = (108 + lv * 7) * aoe;
-        pushShockwave(p.x, p.y, r, '#dc2626', 'double_stomp', sid, 0.42);
+        state.effects.push({ kind: 'ring', x: p.x, y: p.y, r, color: '#dc2626', life: 0.34, maxLife: 0.34 });
         let hits = 0;
         for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) { hits++; dealDamage(e, baseDmg, sid, { stun: 0.9, knockback: 210, color: '#fca5a5' }); }
         if (hits > 0) {
@@ -24941,7 +24747,7 @@
       }
       case 'tihun_howl': {
         sfx.boom(); state.shake = Math.max(state.shake, 6); const r = (118 + lv * 8) * aoe;
-        pushShockwave(p.x, p.y, r, '#c084fc', 'sonic_bell', sid, 0.44);
+        state.effects.push({ kind: 'ring', x: p.x, y: p.y, r, color: '#34d399', life: 0.35, maxLife: 0.35 });
         for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) dealDamage(e, (e.isBoss || e.isMiniBoss) ? baseDmg * 1.3 : baseDmg, sid, { stun: 0.95, knockback: 190, color: '#a7f3d0' });
         break;
       }
@@ -24956,7 +24762,7 @@
       }
       case 'yin_frost_nova': {
         sfx.magic(); const r = (112 + lv * 7) * aoe;
-        pushShockwave(p.x, p.y, r, '#a855f7', 'frost_nova', sid, 0.44);
+        state.effects.push({ kind: 'ring', x: p.x, y: p.y, r, color: '#a855f7', life: 0.36, maxLife: 0.36 });
         for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) dealDamage(e, baseDmg, sid, { freeze: 1.3, slow: 2.2, color: '#d8b4fe' });
         break;
       }
@@ -25215,12 +25021,7 @@
         } else if (c.arch === 'radial') {
           sfx[c.fxKind === 'spin' ? 'slash' : 'boom']();
           const r = ((c.r || 95) + lv * (c.rPer || 6)) * aoe;
-          const vfxSt = getSkillVfxStyle(sid);
-          if (c.fxKind === 'spin') {
-            state.effects.push({ kind: 'spin', x: p.x, y: p.y, r, color: col, sid, life: 0.38, maxLife: 0.38 });
-          } else {
-            pushShockwave(p.x, p.y, r, col, vfxSt.ring || (c.freeze ? 'frost_nova' : c.poison ? 'venom_burst' : 'double_stomp'), sid, 0.42);
-          }
+          state.effects.push({ kind: c.fxKind || 'ring', x: p.x, y: p.y, r, color: col, life: 0.34, maxLife: 0.34 });
           if (c.clearBullets) for (let i = state.enemyProjs.length - 1; i >= 0; i--) if (Math.hypot(state.enemyProjs[i].x - p.x, state.enemyProjs[i].y - p.y) <= r) state.enemyProjs.splice(i, 1);
           let hits = 0;
           for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r + e.r) {
@@ -25322,32 +25123,23 @@
             state.effects.push({ kind: 'ring', x: near.x, y: near.y, r: 42, color: col, life: 0.24, maxLife: 0.24 });
             dealDamage(near, baseDmg * 0.60 * ((near.isBoss || near.isMiniBoss) && c.bossBonus ? c.bossBonus : 1.0), sid, { isProc: true, color: col });
           }
-          state.effects.push({ kind: 'lightning', pts, color: col, sid, life: 0.34, maxLife: 0.34 });
+          state.effects.push({ kind: 'lightning', pts, life: 0.30, maxLife: 0.30 });
         } else if (c.arch === 'summon') {
           const isPup = (c.sKind === 'puppet' && !c.isBeast);
           const specPupExtra = (isPup && p.specId === 'sp_puppet') ? 1 : 0;
           const cnt = Math.ceil(((c.cnt || 2) + (c.cntPer ? Math.floor((lv - 1) / c.cntPer) : 0) + specPupExtra) * spSumMult) + spExtra;
           const ts = findNearest(p.x, p.y, 520, cnt + 1); if (!ts.length) return;
-          sfx[isPup ? 'boom' : 'slash']();
+          sfx.slash();
           const swarmBounce = (!isPup && p.specId === 'sp_swarm') ? 2 : 0;
           const swarmSpd = (!isPup && p.specId === 'sp_swarm') ? 1.25 : 1.0;
           const pupRad = (isPup && p.specId === 'sp_puppet') ? 1.20 : 1.0;
-          spawnParticles(p.x, p.y, 7, col, { spd: 135, size: 3.2, life: 0.32 });
           for (let i = 0; i < cnt; i++) {
-            const sx0 = p.x + (i - (cnt - 1) / 2) * 26;
-            const sy0 = p.y + (i % 2 === 0 ? -8 : 8);
+            const sx0 = p.x + (i - (cnt - 1) / 2) * 24;
+            const sy0 = p.y + (i % 2 === 0 ? -6 : 6);
             const tgt = ts[i % ts.length];
             const ang0 = Math.atan2(tgt.y - sy0, tgt.x - sx0);
             const sSpd = (c.spd || 440) * spSpdMult * swarmSpd;
-            state.summons.push({
-              kind: c.sKind || 'beetle', x: sx0, y: sy0,
-              vx: Math.cos(ang0) * sSpd, vy: Math.sin(ang0) * sSpd, trail: [],
-              target: tgt, dmg: baseDmg, sid,
-              bounces: (c.bounces || 4) + spBounceSetB + swarmBounce + (tmCast.summonBounces || 0),
-              hitSet: new Set(), rehitCd: 0, life: (c.life || 3.0) + (spBounceSetB ? 0.5 : 0),
-              spd: sSpd, explodeR: c.explodeR ? c.explodeR * aoe * pupRad * (1 + (tmCast.puppetRad || 0)) : 0,
-              poisonOnHit: c.poison || 0, slowOnHit: c.slow || 0, bossBonus: c.bossBonus || 1, color: col,
-            });
+            state.summons.push({ kind: c.sKind || 'beetle', x: sx0, y: sy0, vx: Math.cos(ang0) * sSpd, vy: Math.sin(ang0) * sSpd, target: tgt, dmg: baseDmg, sid, bounces: (c.bounces || 4) + spBounceSetB + swarmBounce + (tmCast.summonBounces || 0), hitSet: new Set(), rehitCd: 0, life: (c.life || 3.0) + (spBounceSetB ? 0.5 : 0), spd: sSpd, explodeR: c.explodeR ? c.explodeR * aoe * pupRad * (1 + (tmCast.puppetRad || 0)) : 0, poisonOnHit: c.poison || 0, slowOnHit: c.slow || 0, bossBonus: c.bossBonus || 1, color: col });
           }
         }
         break;
@@ -28698,32 +28490,29 @@
         const a = Math.atan2(s.target.y - s.y, s.target.x - s.x);
         s.vx = Math.cos(a) * s.spd;
         s.vy = Math.sin(a) * s.spd;
-        if (!lowPowerMode) {
-          if (!s.trail) s.trail = [];
-          const lastT = s.trail[s.trail.length - 1];
-          if (!lastT || Math.hypot(s.x - lastT.x, s.y - lastT.y) >= 16) {
-            s.trail.push({ x: s.x, y: s.y, vx: s.vx });
-            if (s.trail.length > 3) s.trail.shift();
-          }
-        }
         s.x += s.vx * dt; s.y += s.vy * dt;
-        if (Math.hypot(s.target.x - s.x, s.target.y - s.y) <= s.target.r + 18) {
+        if (Math.hypot(s.target.x - s.x, s.target.y - s.y) <= s.target.r + 16) {
           s.everHit = s.everHit || new Set();
           const rehitMult = s.everHit.has(s.target) ? 0.45 : 1.0;
           s.everHit.add(s.target);
           const sHitDmg = (((s.target.isBoss || s.target.isMiniBoss) && s.bossBonus) ? s.dmg * s.bossBonus : s.dmg) * rehitMult;
           dealDamage(s.target, sHitDmg, s.sid, { isProc: !!s.isProc, fromSummon: true, knockback: s.kind === 'puppet' ? 180 : 60, stun: s.kind === 'puppet' && p.specId === 'sp_puppet' ? 0.55 : 0, slow: s.slowOnHit || 0, poisonStacks: s.poisonOnHit || 0, color: s.color });
-          const sCfgHit = SUMMON_SPRITE_MAP[s.sid] || null;
-          const swStyle = (sCfgHit && sCfgHit.swStyle) || (s.kind === 'puppet' ? 'gold_boom' : 'gold_spark');
           if (s.explodeR) {
-            pushShockwave(s.target.x, s.target.y, Math.max(54, s.explodeR), s.color || (sCfgHit && sCfgHit.ring) || '#fde047', swStyle, s.sid, 0.40);
-            spawnParticles(s.target.x, s.target.y, s.kind === 'puppet' ? 10 : 6, s.color || '#fde047', { spd: 165, size: 3.4, life: 0.36 });
+            // v1.0.83 Clean single-ring explosion + shockwave for charging puppets/wolves (strictly capped at 3 simultaneous so rings never clutter!)
+            let pbCnt = 0;
+            for (let ei = 0; ei < state.effects.length; ei++) if (state.effects[ei].kind === 'puppet_boom') pbCnt++;
+            if (pbCnt >= 3) {
+              const oldIdx = state.effects.findIndex(ef => ef.kind === 'puppet_boom');
+              if (oldIdx >= 0) state.effects.splice(oldIdx, 1);
+            }
+            const boomCol = s.sid === 'sp_t3_puppet_swarm' ? '#fde047' : (s.color || '#34d399');
+            const isFrostBoom = (s.sid === 'silver_wolf_pack' || s.sid === 'sp_t4_soul_wolf_pack');
+            state.effects.push({ kind: 'puppet_boom', x: s.target.x, y: s.target.y, r: Math.max(52, s.explodeR), color: boomCol, isFrost: isFrostBoom, life: 0.30, maxLife: 0.30 });
+            spawnParticles(s.target.x, s.target.y, 5, boomCol, { spd: 145, size: 2.8, life: 0.28 });
             for (const o of state.enemies) if (o !== s.target && !o.dead && Math.hypot(o.x - s.target.x, o.y - s.target.y) <= s.explodeR + o.r) {
               const sExpDmg = (((o.isBoss || o.isMiniBoss) && s.bossBonus) ? s.dmg * s.bossBonus : s.dmg) * rehitMult * (s.explodeMult != null ? s.explodeMult : 0.65);
-              dealDamage(o, sExpDmg, s.sid, { isProc: true, fromSummon: true, slow: s.slowOnHit || 0, poisonStacks: s.poisonOnHit ? 1 : 0, color: s.color || '#6ee7b7' });
+              dealDamage(o, sExpDmg, s.sid, { isProc: true, fromSummon: true, slow: s.slowOnHit || 0, poisonStacks: s.poisonOnHit ? 1 : 0, color: boomCol });
             }
-          } else if (swStyle === 'web_splash' || swStyle === 'venom_burst') {
-            pushShockwave(s.target.x, s.target.y, 44, s.color || (sCfgHit && sCfgHit.ring) || '#4ade80', swStyle, s.sid, 0.32);
           }
           s.hitSet.add(s.target); s.rehitCd = 0.40; s.target = null; if (--s.bounces <= 0) state.summons.splice(i, 1);
         }
@@ -28753,7 +28542,7 @@
           dealDamage(e, hitDmg, pr.sid, { isProc: !!pr.isProc, useMaxCat: !!pr.useMaxCat, forceCrit: !!pr.forceCrit, knockback: projKb, stun: pr.stunOnHit || 0, freeze: pr.freezeOnHit || 0, slow: pr.slowOnHit || 0, poisonStacks: pr.poisonOnHit || 0, poisonBonusPct: pr.poisonBonus || 0, poisonDetonate: !!pr.poisonDetonate, color: pr.color });
           if (pr.leechOnce > 0) { healPlayer(Math.max(3, Math.round(p.maxHp * pr.leechOnce)), false); pr.leechOnce = 0; }
           if (pr.lotusBloomR) {
-            pushShockwave(pr.x, pr.y, pr.lotusBloomR, '#fef08a', 'lotus_bloom', pr.sid, 0.40);
+            state.effects.push({ kind: 'ring', x: pr.x, y: pr.y, r: pr.lotusBloomR, color: '#fef08a', life: 0.30, maxLife: 0.30 });
             for (const o of state.enemies) if (!o.dead && Math.hypot(o.x - pr.x, o.y - pr.y) <= pr.lotusBloomR + o.r) dealDamage(o, pr.dmg * 0.72, pr.sid, { isProc: true, color: '#fde047' });
           }
           if (pr.splitCount) {
@@ -28764,10 +28553,8 @@
             }
           }
           if (pr.explodeR) {
-            const pv = getSkillVfxStyle(pr.sid);
-            const expStyle = pv.explode || (pr.poisonOnHit ? 'venom_burst' : pr.freezeOnHit ? 'frost_nova' : 'fire_burst');
-            const expCol = pr.poisonOnHit ? '#4ade80' : (pr.freezeOnHit ? '#7dd3fc' : (pr.color || '#fb923c'));
-            pushShockwave(pr.x, pr.y, pr.explodeR, expCol, expStyle, pr.sid, 0.34);
+            const expCol = pr.poisonOnHit ? '#4ade80' : (pr.freezeOnHit ? '#7dd3fc' : '#fb923c');
+            state.effects.push({ kind: 'ring', x: pr.x, y: pr.y, r: pr.explodeR, color: expCol, life: 0.25, maxLife: 0.25 });
             for (const o of state.enemies) if (o !== e && !o.dead && Math.hypot(o.x - pr.x, o.y - pr.y) <= pr.explodeR + o.r) {
               if (pr.poisonOnHit > 0) applyGhostPoison(o, 1, pr.dmg * 0.75, pr.sid, p);
               const expBoss = ((o.isBoss || o.isMiniBoss) && pr.bossBonus) ? pr.bossBonus : 1.0;
@@ -30586,14 +30373,6 @@
         _drawVfxSp(isSpiritZ ? 'vfx_arr_spirit' : 'vfx_arr_sword', 0, 0, z.r * 2.06, z.r * 2.06, state.time * 0.22, 0.80, _vfxBlend);
       } else if (z.kind === 'void_rift') {
         _drawVfxSp('vfx_arr_ghost', 0, 0, z.r * 2.04, z.r * 2.04, state.time * 0.35, 0.78, _vfxBlend);
-        // Swirling dark-violet gravity vortex arms pulling toward center!
-        ctx.save(); ctx.rotate(-state.time * 2.4);
-        for (let k = 0; k < 4; k++) {
-          ctx.rotate(Math.PI * 0.5);
-          ctx.strokeStyle = 'rgba(192,132,252,0.58)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.arc(z.r * 0.28, 0, z.r * 0.54, 0.2, 1.55); ctx.stroke();
-        }
-        ctx.restore();
       } else if (z.kind === 'time_domain') {
         _drawVfxSp('vfx_arr_sword', 0, 0, z.r * 2.04, z.r * 2.04, state.time * 0.20, 0.70, _vfxBlend);
         _drawVfxSp('vfx_arr_artifact', 0, 0, z.r * 1.66, z.r * 1.66, -state.time * 0.26, 0.56, _vfxBlend);
@@ -30601,55 +30380,15 @@
         _drawVfxSp('vfx_arr_ghost', 0, 0, z.r * 2.08, z.r * 2.08, -state.time * 0.22, 0.82, _vfxBlend);
       } else if (z.kind === 'blood_domain') {
         _drawVfxSp('vfx_crack_magma', 0, 0, z.r * 2.02, z.r * 2.02, state.time * 0.06, 0.76, _vfxBlend);
-        ctx.strokeStyle = 'rgba(244,63,94,0.58)'; ctx.lineWidth = 1.8;
+        ctx.strokeStyle = 'rgba(244,63,94,0.48)'; ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.arc(0, 0, z.r * 0.94, 0, Math.PI * 2); ctx.stroke();
-        // Orbiting crimson blood-blade wisps along perimeter!
-        for (let k = 0; k < 4; k++) {
-          const ba = state.time * 2.2 + (k / 4) * Math.PI * 2;
-          ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.arc(0, 0, z.r * 0.88, ba, ba + 0.45); ctx.stroke();
-        }
       } else if (z.kind === 'poison') {
-        if (z.sid === 'vine_entangle') {
-          // 🌿 青藤纏繞術: Twisting emerald spirit vines + leaves ensnaring the circle!
-          _drawVfxSp('vfx_arr_spirit', 0, 0, z.r * 1.96, z.r * 1.96, state.time * 0.14, 0.62, _vfxBlend);
-          ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
-          for (let k = 0; k < 6; k++) {
-            const va = (k / 6) * Math.PI * 2 + Math.sin(state.time * 2.2 + k) * 0.12;
-            const vr = z.r * 0.88;
-            ctx.beginPath();
-            ctx.moveTo(Math.cos(va) * 10, Math.sin(va) * 10);
-            ctx.quadraticCurveTo(Math.cos(va + 0.45) * vr * 0.56, Math.sin(va + 0.45) * vr * 0.56, Math.cos(va + 0.12) * vr, Math.sin(va + 0.12) * vr);
-            ctx.stroke();
-            ctx.fillStyle = '#86efac';
-            ctx.beginPath(); ctx.ellipse(Math.cos(va + 0.25) * vr * 0.72, Math.sin(va + 0.25) * vr * 0.72, 6, 3, va + 0.5, 0, Math.PI * 2); ctx.fill();
-          }
-        } else {
-          _drawVfxSp('vfx_arr_ghost', 0, 0, z.r * 2.00, z.r * 2.00, state.time * 0.18, 0.68, _vfxBlend);
-          ctx.strokeStyle = 'rgba(74,222,128,0.56)'; ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.arc(0, 0, z.r * 0.92, 0, Math.PI * 2); ctx.stroke();
-          // Bubbling emerald toxic spheres rising gently inside the miasma!
-          for (let k = 0; k < 5; k++) {
-            const bp = (state.time * 0.95 + k * 0.37) % 1.0;
-            const ba = k * 2.1 + state.time * 0.35;
-            const bx = Math.cos(ba) * z.r * (0.28 + (k % 3) * 0.20), by = Math.sin(ba) * z.r * 0.55 - bp * 16;
-            ctx.strokeStyle = `rgba(134,239,172,${(0.75 * (1 - bp)).toFixed(3)})`; ctx.lineWidth = 1.5;
-            ctx.beginPath(); ctx.arc(bx, by, 3.2 + bp * 4.5, 0, Math.PI * 2); ctx.stroke();
-          }
-        }
+        _drawVfxSp('vfx_arr_ghost', 0, 0, z.r * 2.00, z.r * 2.00, state.time * 0.18, 0.68, _vfxBlend);
+        ctx.strokeStyle = 'rgba(74,222,128,0.52)'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(0, 0, z.r * 0.92, 0, Math.PI * 2); ctx.stroke();
       } else {
         const zStackDamp = state.zones.length >= 3 ? 0.64 : 1.0;
         _drawVfxSp('vfx_burst_fire', 0, 0, z.r * 1.98, z.r * 1.98, state.time * 0.28, 0.48 * zStackDamp, _vfxBlend);
-        // Dancing warm flame wisps along burning fire-zone rim!
-        for (let k = 0; k < 5; k++) {
-          const fa = state.time * 1.6 + (k / 5) * Math.PI * 2;
-          const fx = Math.cos(fa) * z.r * 0.78, fy = Math.sin(fa) * z.r * 0.62;
-          const fh = 9 + Math.sin(state.time * 12 + k * 1.7) * 3.5;
-          ctx.fillStyle = 'rgba(251,146,60,0.72)';
-          ctx.beginPath(); ctx.moveTo(fx - 4.5, fy); ctx.quadraticCurveTo(fx, fy - fh * 1.4, fx + 4.5, fy); ctx.closePath(); ctx.fill();
-          ctx.fillStyle = 'rgba(254,240,138,0.85)';
-          ctx.beginPath(); ctx.moveTo(fx - 2.2, fy); ctx.quadraticCurveTo(fx, fy - fh * 0.85, fx + 2.2, fy); ctx.closePath(); ctx.fill();
-        }
       }
       // v1.0.75 Plan A: Persistent Guardians (state.guardians) already render heroic Beasts, Pagoda, Cauldron, Bamboo Swords, Talismans & Dragons cleanly in yEntities — avoid duplicate orbiting clutter here!
       if (!isTele && !isHostileZone && (!state.guardians || state.guardians.length === 0)) {
@@ -31198,71 +30937,40 @@
       }
     }
 
-    // Materialized Summons (v1.0.82 Full Kinetic Charging Puppets, Wolves, Beetles, Spiders & Bees with Allied Rings + Dash Trails!)
+    // Materialized Summons (v1.0.74 Style C: Compact Crisp Gongbi Spirit Beasts with Sheer Wind Ribbon — Zero Muddy Blobs!)
     for (const s of state.summons) {
       yEntities.push({
-        y: s.y + 12,
+        y: s.y + 8,
         fn: () => {
           ctx.save(); ctx.translate(s.x, s.y); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
           const sCfg = SUMMON_SPRITE_MAP[s.sid] || (s.kind === 'puppet'
-            ? { sp: 'mob_mo_iron_puppet', size: 58, aura: '94,196,168', ring: '#5eead4', bob: 1.4 }
-            : { sp: 'pet_spirit_bug', size: 32, aura: '232,202,118', ring: '#fde047', bob: 2.0 });
+            ? { sp: 'mob_mo_iron_puppet', size: 40, aura: '94,196,168', bob: 1.2 }
+            : { sp: 'pet_spirit_bug', size: 24, aura: '232,202,118', bob: 2.0 });
           const _sp = getInkSprite(sCfg.sp);
           const svx = s.vx || 0, svy = s.vy || 0, spdLen = Math.hypot(svx, svy);
-          const dh = sCfg.size || 48;
-          const dw = _sp ? dh * (_sp.w / _sp.h) : dh;
-          // Kinetic afterimages + blazing charge speed-ribbon behind charging puppets/beasts!
+          // Delicate sheer wind silk ribbon behind dashing beast/puppet (zero glowing ground circles!)
           if (spdLen > 45) {
             const ang = Math.atan2(svy, svx);
+            const isGoldPup = (s.sid === 'sp_t3_puppet_swarm' || s.sid === 'sp_t5_emperor_puppets');
             ctx.save(); ctx.rotate(ang);
-            const trLen = Math.min(72, dh * 1.25);
-            const tg = ctx.createLinearGradient(-trLen, 0, 4, 0);
+            const trLen = Math.min(isGoldPup ? 52 : 38, sCfg.size * 0.90);
+            const tg = ctx.createLinearGradient(-trLen, 0, 2, 0);
             tg.addColorStop(0, `rgba(${sCfg.aura},0)`);
-            tg.addColorStop(0.55, `rgba(${sCfg.aura},0.55)`);
-            tg.addColorStop(1, 'rgba(255,255,255,0.85)');
-            ctx.strokeStyle = tg; ctx.lineWidth = sCfg.armorGlow ? 7.5 : 4.2; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(-trLen, 0); ctx.lineTo(4, 0); ctx.stroke();
-            if (sCfg.armorGlow || dh >= 50) {
-              ctx.strokeStyle = `rgba(${sCfg.aura},0.65)`; ctx.lineWidth = 2.0;
-              ctx.beginPath(); ctx.moveTo(-trLen * 0.78, -dh * 0.24); ctx.lineTo(-4, -dh * 0.16); ctx.stroke();
-              ctx.beginPath(); ctx.moveTo(-trLen * 0.78, dh * 0.24); ctx.lineTo(-4, dh * 0.16); ctx.stroke();
-            }
+            tg.addColorStop(1, `rgba(${sCfg.aura},${isGoldPup ? '0.68' : '0.48'})`);
+            ctx.strokeStyle = tg; ctx.lineWidth = isGoldPup ? 3.2 : 2.0; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(-trLen, 0); ctx.lineTo(2, 0); ctx.stroke();
             ctx.restore();
           }
-          // Ghost dash afterimages (in world-offset coords)
-          if (_sp && s.trail && s.trail.length && !lowPowerMode) {
-            for (let ti = 0; ti < s.trail.length; ti++) {
-              const tr = s.trail[ti];
-              ctx.save();
-              ctx.globalAlpha = 0.16 + ti * 0.08;
-              ctx.translate(tr.x - s.x, tr.y - s.y);
-              if (tr.vx < -2) ctx.scale(-1, 1);
-              ctx.drawImage(_sp.im, -dw * 0.5, -dh * 0.62, dw, dh);
-              ctx.restore();
-            }
-          }
-          // Crisp allied ring under feet so player summons NEVER blend in with enemy mobs!
-          const ringR = Math.max(14, dh * 0.42);
-          ctx.save(); ctx.translate(0, dh * 0.24); ctx.scale(1, 0.50);
-          ctx.fillStyle = 'rgba(10,14,16,0.34)';
-          ctx.beginPath(); ctx.arc(0, 0, ringR * 0.85, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = sCfg.ring || '#5eead4'; ctx.lineWidth = 2.2; ctx.globalAlpha = 0.85;
-          ctx.beginPath(); ctx.arc(0, 0, ringR, 0, Math.PI * 2); ctx.stroke();
-          ctx.restore();
-          // Golden/Jade armor charge aura around armored puppets & emperor beasts!
-          if (sCfg.armorGlow || sCfg.crown) {
-            const ag = ctx.createRadialGradient(0, -dh * 0.12, 4, 0, -dh * 0.12, dh * 0.68);
-            ag.addColorStop(0, `rgba(${sCfg.aura},0.42)`);
-            ag.addColorStop(0.65, `rgba(${sCfg.aura},0.16)`);
-            ag.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(0, -dh * 0.12, dh * 0.68, 0, Math.PI * 2); ctx.fill();
-          }
+          // Subtle crisp ground shadow ellipse only (no glowing circle clutter!)
+          ctx.fillStyle = 'rgba(10,14,16,0.36)';
+          ctx.beginPath(); ctx.ellipse(0, 6, Math.max(8, sCfg.size * 0.28), Math.max(4, sCfg.size * 0.12), 0, 0, Math.PI * 2); ctx.fill();
           if (_sp) {
+            const dh = Math.min(68, sCfg.size), dw = dh * (_sp.w / _sp.h);
             const hop = Math.sin(state.time * 16 + s.x * 0.08) * (sCfg.bob || 1.8);
             ctx.save();
             ctx.translate(0, hop);
             if (svx < -2) ctx.scale(-1, 1);
-            ctx.rotate(Math.min(0.18, Math.max(-0.18, svy / 1800)));
+            ctx.rotate(Math.min(0.14, Math.max(-0.14, svy / 2400)));
             ctx.drawImage(_sp.im, -dw * 0.5, -dh * 0.62, dw, dh);
             ctx.restore();
             ctx.restore(); return;
@@ -31276,93 +30984,6 @@
 
     // v1.0.74 Hand-Painted Style C Miniature Artifact Renderer (replaces ALL flat procedural shapes!)
     const drawManifestShape = (sh, s) => {
-      // Custom crisp hand-crafted Xianxia artifacts for Mirror / 7-Flame Fan / Jade Bottle / Spirit Lamp / Giant Rock / Fist!
-      if (sh === 'mirror') {
-        const r = s * 0.36;
-        ctx.save();
-        const mg = ctx.createRadialGradient(0, 0, r * 0.15, 0, 0, r * 1.45);
-        mg.addColorStop(0, 'rgba(254,240,138,0.85)'); mg.addColorStop(0.65, 'rgba(250,204,21,0.32)'); mg.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(0, 0, r * 1.45, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fef9c3'; ctx.strokeStyle = '#ca8a04'; ctx.lineWidth = 4.2;
-        ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.arc(0, 0, r + 2.4, 0, Math.PI * 2); ctx.stroke();
-        // 8 golden mirror rim notches
-        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.0;
-        for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r * 0.72, Math.sin(a) * r * 0.72); ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); ctx.stroke(); }
-        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(-r * 0.28, -r * 0.28, r * 0.24, 0, Math.PI * 2); ctx.fill();
-        ctx.restore(); return;
-      }
-      if (sh === 'flame_fan') {
-        const r = s * 0.48;
-        ctx.save();
-        for (let k = -3; k <= 3; k++) {
-          const fa = k * 0.24 - Math.PI * 0.5;
-          ctx.save(); ctx.rotate(fa);
-          const fg = ctx.createLinearGradient(0, 0, r, 0);
-          fg.addColorStop(0, '#fde047'); fg.addColorStop(0.55, '#fb923c'); fg.addColorStop(1, '#dc2626');
-          ctx.fillStyle = fg; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.4;
-          ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(r * 0.55, -r * 0.16, r, 0); ctx.quadraticCurveTo(r * 0.55, r * 0.16, 0, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.restore();
-        }
-        ctx.fillStyle = '#92400e'; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.roundRect(-4, 0, 8, r * 0.42, 3); ctx.fill(); ctx.stroke();
-        ctx.restore(); return;
-      }
-      if (sh === 'jade_bottle') {
-        const h = s * 0.46;
-        ctx.save(); ctx.rotate(0.55);
-        const bg = ctx.createLinearGradient(-h * 0.4, -h, h * 0.4, h);
-        bg.addColorStop(0, '#a5f3fc'); bg.addColorStop(0.5, '#34d399'); bg.addColorStop(1, '#0f766e');
-        ctx.fillStyle = bg; ctx.strokeStyle = GB_INK; ctx.lineWidth = 2.0;
-        ctx.beginPath();
-        ctx.moveTo(-h * 0.16, -h * 0.85); ctx.lineTo(h * 0.16, -h * 0.85);
-        ctx.quadraticCurveTo(h * 0.18, -h * 0.42, h * 0.46, 0);
-        ctx.quadraticCurveTo(h * 0.44, h * 0.72, 0, h * 0.78);
-        ctx.quadraticCurveTo(-h * 0.44, h * 0.72, -h * 0.46, 0);
-        ctx.quadraticCurveTo(-h * 0.18, -h * 0.42, -h * 0.16, -h * 0.85);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = 'rgba(255,255,255,0.65)'; ctx.beginPath(); ctx.ellipse(-h * 0.14, -h * 0.05, h * 0.10, h * 0.24, -0.2, 0, Math.PI * 2); ctx.fill();
-        ctx.restore(); return;
-      }
-      if (sh === 'spirit_lamp') {
-        const r = s * 0.34;
-        ctx.save();
-        const lg = ctx.createRadialGradient(0, -r * 0.35, 2, 0, -r * 0.35, r * 1.45);
-        lg.addColorStop(0, 'rgba(94,234,212,0.88)'); lg.addColorStop(0.55, 'rgba(52,211,153,0.34)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(0, -r * 0.35, r * 1.45, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#ca8a04'; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.8;
-        ctx.beginPath(); ctx.moveTo(-r * 0.7, r * 0.18); ctx.quadraticCurveTo(0, r * 0.75, r * 0.7, r * 0.18); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#5eead4'; ctx.beginPath(); ctx.moveTo(0, -r * 1.05); ctx.quadraticCurveTo(r * 0.48, -r * 0.2, 0, r * 0.15); ctx.quadraticCurveTo(-r * 0.48, -r * 0.2, 0, -r * 1.05); ctx.fill();
-        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, -r * 0.25, r * 0.18, 0, Math.PI * 2); ctx.fill();
-        ctx.restore(); return;
-      }
-      if (sh === 'giant_rock') {
-        const r = s * 0.44;
-        ctx.save();
-        const rg = ctx.createLinearGradient(-r, -r, r, r);
-        rg.addColorStop(0, '#fde68a'); rg.addColorStop(0.45, '#b45309'); rg.addColorStop(1, '#451a03');
-        ctx.fillStyle = rg; ctx.strokeStyle = GB_INK; ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.78, -r * 0.35); ctx.lineTo(-r * 0.25, -r * 0.88); ctx.lineTo(r * 0.55, -r * 0.68);
-        ctx.lineTo(r * 0.88, 0); ctx.lineTo(r * 0.52, r * 0.78); ctx.lineTo(-r * 0.48, r * 0.82); ctx.lineTo(-r * 0.90, r * 0.20);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.0;
-        ctx.beginPath(); ctx.moveTo(-r * 0.3, -r * 0.25); ctx.lineTo(r * 0.3, -r * 0.25); ctx.moveTo(0, -r * 0.55); ctx.lineTo(0, r * 0.42); ctx.stroke();
-        ctx.restore(); return;
-      }
-      if (sh === 'giant_fist') {
-        const r = s * 0.40;
-        ctx.save();
-        const fg = ctx.createRadialGradient(0, 0, 4, 0, 0, r * 1.35);
-        fg.addColorStop(0, 'rgba(254,240,138,0.85)'); fg.addColorStop(0.65, 'rgba(245,158,11,0.45)'); fg.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, r * 1.35, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#f59e0b'; ctx.strokeStyle = GB_INK; ctx.lineWidth = 2.2;
-        ctx.beginPath(); ctx.roundRect(-r * 0.72, -r * 0.56, r * 1.44, r * 1.12, r * 0.32); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.8;
-        for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(k * r * 0.32, -r * 0.50); ctx.lineTo(k * r * 0.32, 0); ctx.stroke(); }
-        ctx.restore(); return;
-      }
       const spMap = {
         giant_sword: 'vfx_art_bamboo_sword',
         giant_blade: 'vfx_art_blood_saber',
@@ -32054,168 +31675,27 @@
       const pRgb = _vfxRgb(pr.color, '94,234,212');
       const pAng = Math.atan2(pr.vy, pr.vx);
       ctx.save(); ctx.globalAlpha = projAlpha; ctx.translate(pr.x, pr.y); ctx.rotate(pAng); ctx.lineJoin = 'round';
-      // Always-On Materialized Beast/Dragon/Ghost Projectiles (v1.0.82 Enhanced Flame/Water/Spirit Wakes!)
+      // Always-On Compact Materialized Beast/Dragon/Ghost Projectiles (Style C — sheer silk wind ribbon, zero glowing fog blob!)
       const pSpCfg = pr.sid ? PROJ_SPRITE_MAP[pr.sid] : null;
       const pSp = pSpCfg ? getInkSprite(pSpCfg.sp) : null;
       if (pSp) {
-        const sz = Math.round(pSpCfg.size || 34), dw = sz * (pSp.w / pSp.h);
-        const trL = sz * 1.65;
-        const tg = ctx.createLinearGradient(-trL, 0, 4, 0);
-        tg.addColorStop(0, `rgba(${pSpCfg.aura},0)`);
-        tg.addColorStop(0.55, `rgba(${pSpCfg.aura},0.62)`);
-        tg.addColorStop(1, 'rgba(255,255,255,0.85)');
-        ctx.strokeStyle = tg; ctx.lineWidth = pSpCfg.flameTrail || pSpCfg.waterTrail ? 7.5 : 3.4; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-trL, 0); ctx.lineTo(4, 0); ctx.stroke();
-        if (pSpCfg.flameTrail) {
-          ctx.strokeStyle = 'rgba(254,240,138,0.80)'; ctx.lineWidth = 2.4;
-          ctx.beginPath(); ctx.moveTo(-trL * 0.72, Math.sin(state.time * 22 + pr.x) * 4); ctx.lineTo(2, 0); ctx.stroke();
-        }
+        const sz = Math.round(pSpCfg.size || 30), dw = sz * (pSp.w / pSp.h);
+        const tg = ctx.createLinearGradient(-sz * 1.35, 0, 2, 0);
+        tg.addColorStop(0, `rgba(${pSpCfg.aura},0)`); tg.addColorStop(1, `rgba(${pSpCfg.aura},0.65)`);
+        ctx.strokeStyle = tg; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-sz * 1.35, 0); ctx.lineTo(2, 0); ctx.stroke();
         ctx.rotate(-pAng);
         if (pr.vx < -2) ctx.scale(-1, 1);
         ctx.drawImage(pSp.im, -dw * 0.5, -sz * 0.5, dw, sz);
         ctx.restore(); continue;
       }
-      const pVfx = getSkillVfxStyle(pr.sid);
-      const pStyle = pVfx.proj || null;
-      if (pStyle === 'beam_lance' || pr.kind === 'beam_wave') {
-        // Blazing Piercing Energy Beam-Lance (星劍束 / 血芒洪流 / 葫蘆金光 / 七焰炎束 / 傀儡靈砲 / 神符光矢 / 法相天威!)
-        const len = Math.min(138, Math.max(76, (pr.r || 24) * 3.1));
-        const hw = Math.min(20, Math.max(7.5, (pr.r || 24) * 0.42));
-        ctx.globalCompositeOperation = _vfxBlend;
-        const lg = ctx.createLinearGradient(-len, 0, hw * 1.4, 0);
-        lg.addColorStop(0, `rgba(${pRgb},0)`); lg.addColorStop(0.45, `rgba(${pRgb},0.72)`); lg.addColorStop(1, pCol);
-        ctx.strokeStyle = lg; ctx.lineWidth = hw * 2.1; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-len, 0); ctx.lineTo(hw * 0.9, 0); ctx.stroke();
-        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2.6, hw * 0.52);
-        ctx.beginPath(); ctx.moveTo(-len * 0.75, 0); ctx.lineTo(hw * 1.1, 0); ctx.stroke();
-        ctx.strokeStyle = pCol; ctx.lineWidth = 1.8;
-        ctx.beginPath(); ctx.ellipse(-len * 0.25, 0, 3.6, hw * 1.15, 0, 0, Math.PI * 2); ctx.stroke();
-        _drawVfxSp('vfx_hit_star', hw * 0.9, 0, hw * 2.8, hw * 2.8, state.time * 6, 0.92, _vfxBlend);
-      } else if (pStyle === 'gold_chakram' || pStyle === 'sun_moon_wheel' || pStyle === 'chaos_wheel') {
-        // Spinning Ancient Golden Chakram / Sun-Moon Twin Wheel / Chaos Dharma Wheel!
-        const wr = Math.max(13, (pr.r || 16) * 0.96);
-        const tg = ctx.createLinearGradient(-wr * 2.4, 0, 0, 0);
-        tg.addColorStop(0, `rgba(${pRgb},0)`); tg.addColorStop(1, `rgba(${pRgb},0.55)`);
-        ctx.strokeStyle = tg; ctx.lineWidth = wr * 0.55; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-wr * 2.4, 0); ctx.lineTo(0, 0); ctx.stroke();
-        ctx.rotate(state.time * 15);
-        ctx.strokeStyle = GB_INK; ctx.lineWidth = 5.4;
-        ctx.beginPath(); ctx.arc(0, 0, wr, 0, Math.PI * 2); ctx.stroke();
-        if (pStyle === 'sun_moon_wheel') {
-          ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.arc(0, 0, wr, -Math.PI * 0.5, Math.PI * 0.5); ctx.stroke();
-          ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.arc(0, 0, wr, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
-        } else {
-          ctx.strokeStyle = pStyle === 'chaos_wheel' ? '#fde047' : '#f59e0b'; ctx.lineWidth = 3.2;
-          ctx.beginPath(); ctx.arc(0, 0, wr, 0, Math.PI * 2); ctx.stroke();
-        }
-        ctx.strokeStyle = '#fef9c3'; ctx.lineWidth = 1.6;
-        for (let k = 0; k < (pStyle === 'chaos_wheel' ? 6 : 4); k++) {
-          const sa = (k / (pStyle === 'chaos_wheel' ? 6 : 4)) * Math.PI * 2;
-          ctx.beginPath(); ctx.moveTo(Math.cos(sa) * wr * 0.45, Math.sin(sa) * wr * 0.45); ctx.lineTo(Math.cos(sa) * (wr + 4), Math.sin(sa) * (wr + 4)); ctx.stroke();
-        }
-      } else if (pStyle === 'crimson_saw' || pr.kind === 'blade_disc') {
-        const sr = Math.max(13, (pr.r || 14) * 0.95);
-        ctx.rotate(state.time * 16);
-        _drawVfxSp('vfx_slash_blade', 0, 0, sr * 1.8, sr * 2.5, 0, 0.92, _vfxBlend);
-        _drawVfxSp('vfx_slash_blade', 0, 0, sr * 1.8, sr * 2.5, Math.PI, 0.92, _vfxBlend);
-        ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, 0, sr * 0.52, 0, Math.PI * 2); ctx.stroke();
-      } else if (pStyle === 'talisman_fire' || pStyle === 'talisman_frost' || pStyle === 'talisman_gold' || pStyle === 'talisman_thunder' || pr.kind === 'talisman' || pr.kind === 'frost_talisman') {
-        const isFr = pStyle === 'talisman_frost' || pr.kind === 'frost_talisman';
-        const isTh = pStyle === 'talisman_thunder';
-        const isGd = pStyle === 'talisman_gold';
-        const tCol = isFr ? 'rgba(125,211,252,0.90)' : isTh ? 'rgba(216,180,254,0.90)' : isGd ? 'rgba(253,224,71,0.92)' : 'rgba(251,146,60,0.88)';
-        const tg = ctx.createLinearGradient(-42, 0, 2, 0);
-        tg.addColorStop(0, 'rgba(0,0,0,0)'); tg.addColorStop(1, tCol);
-        ctx.strokeStyle = tg; ctx.lineWidth = 4.6; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-42, 0); ctx.lineTo(2, 0); ctx.stroke();
-        if (!isFr && !isTh && !isGd && _drawVfxSp('vfx_art_talisman_fire', 0, 0, 28, 0, state.time * 6.5, 0.98)) {
-          // Blazing red-gold fire talisman sprite
-        } else {
-          ctx.save();
-          ctx.rotate(state.time * 6.5);
-          ctx.fillStyle = isFr ? '#e0f2fe' : isTh ? '#f3e8ff' : isGd ? '#fef9c3' : '#fef3c7';
-          ctx.strokeStyle = isFr ? '#0284c7' : isTh ? '#7e22ce' : isGd ? '#b45309' : '#dc2626';
-          ctx.lineWidth = 1.8;
-          ctx.beginPath(); ctx.roundRect(-8, -13, 16, 26, 2); ctx.fill(); ctx.stroke();
-          // Crisp cinnabar / frost / thunder calligraphic talisman stroke inside card!
-          ctx.strokeStyle = isFr ? '#0369a1' : isTh ? '#9333ea' : isGd ? '#d97706' : '#dc2626';
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          if (isFr) {
-            ctx.moveTo(0, -8); ctx.lineTo(0, 8); ctx.moveTo(-5, -3); ctx.lineTo(5, 3); ctx.moveTo(5, -3); ctx.lineTo(-5, 3);
-          } else if (isTh) {
-            ctx.moveTo(2, -9); ctx.lineTo(-4, -1); ctx.lineTo(3, 0); ctx.lineTo(-2, 9);
-          } else {
-            ctx.moveTo(-4, -7); ctx.lineTo(4, -7); ctx.moveTo(0, -7); ctx.lineTo(0, 8); ctx.moveTo(-4, 0); ctx.lineTo(4, 0);
-          }
-          ctx.stroke();
-          ctx.restore();
-        }
-        ctx.strokeStyle = tCol; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.stroke();
-      } else if (pStyle === 'ice_icicle') {
-        // Faceted crystalline flying ice spear!
-        const tg = ctx.createLinearGradient(-34, 0, 14, 0);
-        tg.addColorStop(0, 'rgba(56,189,248,0)'); tg.addColorStop(0.6, 'rgba(125,211,252,0.65)'); tg.addColorStop(1, '#ffffff');
-        ctx.strokeStyle = tg; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-34, 0); ctx.lineTo(12, 0); ctx.stroke();
-        ctx.fillStyle = '#e0f2fe'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.moveTo(19, 0); ctx.lineTo(-4, -5.8); ctx.lineTo(-15, 0); ctx.lineTo(-4, 5.8); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(13, 0); ctx.lineTo(-1, -2.2); ctx.lineTo(-6, 0); ctx.lineTo(-1, 2.2); ctx.closePath(); ctx.fill();
-      } else if (pStyle === 'water_arrow') {
-        const tg = ctx.createLinearGradient(-34, 0, 12, 0);
-        tg.addColorStop(0, 'rgba(56,189,248,0)'); tg.addColorStop(0.55, '#38bdf8'); tg.addColorStop(1, '#e0f2fe');
-        ctx.strokeStyle = tg; ctx.lineWidth = 3.6; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-34, Math.sin(state.time * 22 + pr.x) * 2.5); ctx.lineTo(12, 0); ctx.stroke();
-        ctx.fillStyle = '#bae6fd'; ctx.strokeStyle = '#0369a1'; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(15, 0); ctx.lineTo(-5, -4.4); ctx.lineTo(-2, 0); ctx.lineTo(-5, 4.4); ctx.closePath(); ctx.fill(); ctx.stroke();
-      } else if (pStyle === 'water_wave') {
-        const wr = Math.max(24, pr.r || 32);
-        ctx.lineCap = 'round';
-        ctx.strokeStyle = 'rgba(14,165,233,0.58)'; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(-6, 0, wr * 0.92, -0.95, 0.95); ctx.stroke();
-        ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.arc(-4, 0, wr * 0.92, -0.88, 0.88); ctx.stroke();
-        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(-2, 0, wr * 0.94, -0.76, 0.76); ctx.stroke();
-      } else if (pStyle === 'spirit_lantern') {
-        const ag = ctx.createRadialGradient(0, 0, 2, 0, 0, 17);
-        ag.addColorStop(0, '#ffffff'); ag.addColorStop(0.4, '#5eead4'); ag.addColorStop(0.75, 'rgba(52,211,153,0.45)'); ag.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(0, 0, 17, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#ccfbf1'; ctx.strokeStyle = '#0f766e'; ctx.lineWidth = 1.3;
-        ctx.beginPath(); ctx.ellipse(2, 0, 9, 6.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      } else if (pStyle === 'venom_needle') {
-        const tg = ctx.createLinearGradient(-32, 0, 12, 0);
-        tg.addColorStop(0, 'rgba(74,222,128,0)'); tg.addColorStop(0.55, '#22c55e'); tg.addColorStop(1, '#dcfce7');
-        ctx.strokeStyle = tg; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-32, 0); ctx.lineTo(12, 0); ctx.stroke();
-        ctx.fillStyle = '#4ade80'; ctx.strokeStyle = '#14532d'; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(15, 0); ctx.lineTo(-6, -3.2); ctx.lineTo(-3, 0); ctx.lineTo(-6, 3.2); ctx.closePath(); ctx.fill(); ctx.stroke();
-      } else if (pStyle === 'bone_spear' || pr.kind === 'bone') {
-        const tg = ctx.createLinearGradient(-36, 0, 12, 0);
-        tg.addColorStop(0, 'rgba(168,85,247,0)'); tg.addColorStop(0.6, 'rgba(192,132,252,0.58)'); tg.addColorStop(1, '#f8fafc');
-        ctx.strokeStyle = tg; ctx.lineWidth = 3.8; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-36, 0); ctx.lineTo(10, 0); ctx.stroke();
-        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(3, -4.8); ctx.lineTo(5, -1.8); ctx.lineTo(-14, -1.8); ctx.lineTo(-14, 1.8); ctx.lineTo(5, 1.8); ctx.lineTo(3, 4.8); ctx.closePath(); ctx.fill(); ctx.stroke();
-      } else if (pStyle === 'crossbow_bolt') {
-        const tg = ctx.createLinearGradient(-38, 0, 14, 0);
-        tg.addColorStop(0, `rgba(${pRgb},0)`); tg.addColorStop(0.6, pCol); tg.addColorStop(1, '#ffffff');
-        ctx.strokeStyle = tg; ctx.lineWidth = 3.6; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-38, 0); ctx.lineTo(14, 0); ctx.stroke();
-        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(17, 0); ctx.lineTo(4, -4.5); ctx.lineTo(7, 0); ctx.lineTo(4, 4.5); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = pCol; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(-10, 0); ctx.lineTo(-16, -4.5); ctx.moveTo(-10, 0); ctx.lineTo(-16, 4.5); ctx.stroke();
-      } else if (pStyle === 'star_dart') {
-        ctx.rotate(state.time * 18);
-        ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.3;
-        ctx.beginPath();
-        for (let k = 0; k < 4; k++) { const a = k * Math.PI * 0.5; ctx.lineTo(Math.cos(a) * 10, Math.sin(a) * 10); ctx.lineTo(Math.cos(a + 0.78) * 3.2, Math.sin(a + 0.78) * 3.2); }
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-      } else if (pr.kind === 'sword') {
+      if (pr.kind === 'sword') {
         // Sheer pale-jade silk ribbon wake + Hand-Painted 青竹蜂雲飛劍!
         const tg = ctx.createLinearGradient(-44, 0, 8, 0);
         tg.addColorStop(0, `rgba(${pRgb},0)`); tg.addColorStop(0.65, `rgba(${pRgb},0.58)`); tg.addColorStop(1, 'rgba(255,255,255,0.82)');
         ctx.strokeStyle = tg; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(-44, 0); ctx.lineTo(8, 0); ctx.stroke();
-        if (!_drawVfxSp('vfx_art_bamboo_sword', 2, 0, 42, 0, 0, 0.98)) {
+        if (!_drawVfxSp('vfx_art_bamboo_sword', 2, 0, 38, 0, 0, 0.98)) {
           ctx.fillStyle = '#ffffff'; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.3;
           ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-6, -3); ctx.lineTo(-4, 0); ctx.lineTo(-6, 3); ctx.closePath(); ctx.fill(); ctx.stroke();
         }
@@ -32223,34 +31703,49 @@
         const tg = ctx.createLinearGradient(-28, 0, 14, 0);
         tg.addColorStop(0, `rgba(${pRgb},0)`); tg.addColorStop(0.55, pCol); tg.addColorStop(1, '#ffffff');
         ctx.fillStyle = tg;
-        ctx.beginPath(); ctx.moveTo(16, 0); ctx.quadraticCurveTo(2, -6.5, -22, -2.5); ctx.lineTo(-10, 0); ctx.lineTo(-22, 2.5); ctx.quadraticCurveTo(2, 6.5, 16, 0); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(15, 0); ctx.quadraticCurveTo(2, -6.2, -20, -2.4); ctx.lineTo(-10, 0); ctx.lineTo(-20, 2.4); ctx.quadraticCurveTo(2, 6.2, 15, 0); ctx.closePath(); ctx.fill();
         ctx.fillStyle = pCol; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.1;
-        ctx.beginPath(); ctx.moveTo(15, 0); ctx.quadraticCurveTo(2, -4.8, -12, -1.6); ctx.lineTo(-7, 0); ctx.lineTo(-12, 1.6); ctx.quadraticCurveTo(2, 4.8, 15, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
-      } else if (pr.kind === 'needle' || pr.kind === 'dart') {
-        const tg = ctx.createLinearGradient(-28, 0, 12, 0);
+        ctx.beginPath(); ctx.moveTo(14, 0); ctx.quadraticCurveTo(2, -4.6, -11, -1.6); ctx.lineTo(-7, 0); ctx.lineTo(-11, 1.6); ctx.quadraticCurveTo(2, 4.6, 14, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (pr.kind === 'needle' || pr.kind === 'dart' || pr.kind === 'bone') {
+        const tg = ctx.createLinearGradient(-26, 0, 11, 0);
         tg.addColorStop(0, `rgba(${pRgb},0)`); tg.addColorStop(0.6, pCol); tg.addColorStop(1, '#ffffff');
-        ctx.strokeStyle = tg; ctx.lineWidth = pStyle === 'gold_spike' ? 3.2 : 2.4; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-28, 0); ctx.lineTo(12, 0); ctx.stroke();
-        ctx.fillStyle = pStyle === 'gold_spike' ? '#fde047' : '#ffffff'; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.1;
-        ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-5, -2.6); ctx.lineTo(-2.5, 0); ctx.lineTo(-5, 2.6); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = tg; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-26, 0); ctx.lineTo(10, 0); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-5, -2.4); ctx.lineTo(-2.5, 0); ctx.lineTo(-5, 2.4); ctx.closePath(); ctx.fill(); ctx.stroke();
       } else if (pr.kind === 'wind') {
-        if (!_drawVfxSp('vfx_slash_sword', 2, 0, 28, 38, 0, 0.90, _vfxBlend)) {
+        if (!_drawVfxSp('vfx_slash_sword', 2, 0, 26, 36, 0, 0.90, _vfxBlend)) {
           ctx.lineCap = 'round'; ctx.strokeStyle = pCol; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.arc(0, 0, 14, -0.9, 0.9); ctx.stroke();
         }
+      } else if (pr.kind === 'talisman' || pr.kind === 'frost_talisman') {
+        const isFrost = pr.kind === 'frost_talisman';
+        const tg = ctx.createLinearGradient(-26, 0, 0, 0);
+        tg.addColorStop(0, `rgba(${pRgb},0)`); tg.addColorStop(1, isFrost ? 'rgba(125,211,252,0.75)' : 'rgba(251,146,60,0.75)');
+        ctx.strokeStyle = tg; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-26, 0); ctx.lineTo(0, 0); ctx.stroke();
+        if (!_drawVfxSp('vfx_art_talisman_fire', 0, 0, 18, 0, state.time * 5.2, 0.98)) {
+          ctx.rotate(state.time * 6.5);
+          ctx.fillStyle = isFrost ? '#e0f2fe' : '#fef3c7'; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.roundRect(-5.5, -9, 11, 18, 1.5); ctx.fill(); ctx.stroke();
+        }
+      } else if (pr.kind === 'blade_disc') {
+        ctx.rotate(state.time * 13);
+        _drawVfxSp('vfx_slash_blade', 0, 0, 24, 34, 0, 0.90, _vfxBlend);
+        _drawVfxSp('vfx_slash_blade', 0, 0, 24, 34, Math.PI, 0.90, _vfxBlend);
       } else if (pr.kind === 'lotus') {
-        if (!_drawVfxSp('mount_golden_lotus', 0, 0, 28, 0, -pAng, 0.98)) {
+        if (!_drawVfxSp('mount_golden_lotus', 0, 0, 22, 0, -pAng, 0.96)) {
           ctx.rotate(state.time * 6.5); ctx.fillStyle = '#fef08a'; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.0;
           for (let k = 0; k < 6; k++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.ellipse(5.5, 0, 5.2, 2.4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
         }
       } else if (pr.kind === 'fire_orb' || pr.kind === 'core_flame') {
-        const tg = ctx.createLinearGradient(-pr.r * 2.8, 0, pr.r, 0);
+        const tg = ctx.createLinearGradient(-pr.r * 2.6, 0, pr.r, 0);
         tg.addColorStop(0, `rgba(${pRgb},0)`); tg.addColorStop(0.58, pCol); tg.addColorStop(1, '#ffffff');
-        ctx.strokeStyle = tg; ctx.lineWidth = Math.max(3.4, pr.r * 0.76); ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-pr.r * 2.6, 0); ctx.lineTo(pr.r * 0.5, 0); ctx.stroke();
+        ctx.strokeStyle = tg; ctx.lineWidth = Math.max(3, pr.r * 0.72); ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-pr.r * 2.4, 0); ctx.lineTo(pr.r * 0.5, 0); ctx.stroke();
         const fg = ctx.createRadialGradient(-1, -1, 1, 0, 0, pr.r);
         fg.addColorStop(0, '#ffffff'); fg.addColorStop(0.5, '#fde047'); fg.addColorStop(0.9, pCol); fg.addColorStop(1, '#b91c1c');
         ctx.fillStyle = fg; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.arc(0, 0, pr.r * 0.95, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, pr.r * 0.92, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       } else if (pr.kind === 'soul') {
         // v1.0.79 Ghost Sect Wraith Skull Projectile: billowing emerald-violet ectoplasm tail + eerie glowing skull!
         const sg = ctx.createLinearGradient(-34, 0, 8, 0);
@@ -32264,11 +31759,11 @@
         ctx.beginPath(); ctx.ellipse(2, 0, 8.8, 6.8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#5eead4'; ctx.beginPath(); ctx.arc(5.0, -2.1, 1.8, 0, Math.PI * 2); ctx.arc(5.0, 2.1, 1.8, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(5.4, -2.1, 0.8, 0, Math.PI * 2); ctx.arc(5.4, 2.1, 0.8, 0, Math.PI * 2); ctx.fill();
-      } else if (pr.kind === 'wave') {
+      } else if (pr.kind === 'wave' || pr.kind === 'beam_wave') {
         const isRed = /ef4444|f43f5e|dc2626|fb7185|f97316|fb923c/i.test(pr.color || '');
         const isPurp = /a855f7|c084fc|e879f9|4ade80/i.test(pr.color || '');
         const spK = isRed ? 'vfx_slash_blade' : isPurp ? 'vfx_slash_ghost' : 'vfx_slash_sword';
-        const ww = Math.max(26, pr.r * 1.18), wh = Math.max(40, pr.r * 1.98);
+        const ww = Math.max(24, pr.r * 1.15), wh = Math.max(38, pr.r * 1.95);
         if (!_drawVfxSp(spK, 4, 0, ww, wh, 0, 0.94, _vfxBlend)) {
           ctx.lineCap = 'round'; ctx.strokeStyle = pCol; ctx.lineWidth = 4.2; ctx.beginPath(); ctx.arc(0, 0, pr.r * 0.82, -0.95, 0.95); ctx.stroke();
         }
@@ -32347,119 +31842,18 @@
       const fRgb = _vfxRgb(fx.color, '253,224,71');
       const fxSect = fx.sect || (fx.sid && SKILLS[fx.sid] && SKILLS[fx.sid].req) || (p && p.sectId) || 'realm';
       ctx.save(); ctx.globalAlpha = Math.min(1, holdA * effA); ctx.lineJoin = 'round';
-      if (fx.kind === 'shockwave') {
-        // v1.0.82 Dedicated Lore-Matched Explosion + Hollow Shockwave Renderer (Puppets, Wolves, Frost, Lotus, Sonic Bells, Stomps, Venom!)
-        const rr = Math.max(28, (fx.r || 60));
-        const st = fx.style || 'gold_boom';
-        const rCur = rr * (0.28 + 0.82 * (1 - Math.pow(1 - inv, 2.2)));
-        const rIn = rr * (0.14 + 0.62 * inv);
+      if (fx.kind === 'puppet_boom') {
+        // v1.0.83 Crisp single-ring explosion + shockwave for charging puppets/wolves (zero concentric ring clutter!)
+        const rr = Math.max(48, fx.r || 56);
+        const rCur = rr * (0.30 + 0.78 * (1 - Math.pow(1 - inv, 2.2)));
         ctx.save(); ctx.translate(fx.x, fx.y);
-        ctx.globalCompositeOperation = _vfxBlend;
-        if (st === 'gold_boom' || st === 'fire_burst' || st === 'jade_blast' || st === 'gold_spark') {
-          const isJd = st === 'jade_blast', isFire = st === 'fire_burst';
-          const c1 = isJd ? '#34d399' : isFire ? '#fb923c' : '#fde047';
-          const c2 = isJd ? '#a7f3d0' : '#fef08a';
-          if (inv < 0.55) {
-            const bA = (1 - inv / 0.55) * 0.88;
-            _drawVfxSp(isJd ? 'vfx_hit_star' : 'vfx_burst_fire', 0, 0, rr * (1.25 + inv * 0.45), rr * (1.25 + inv * 0.45), inv * 0.8, bA, _vfxBlend);
-          }
-          ctx.scale(1, 0.66);
-          ctx.strokeStyle = c1; ctx.lineWidth = 6.5 * a + 1.5; ctx.globalAlpha = 0.82 * holdA;
-          ctx.beginPath(); ctx.arc(0, 0, rCur, 0, Math.PI * 2); ctx.stroke();
-          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.4 * a + 0.8; ctx.globalAlpha = 0.95 * holdA;
-          ctx.beginPath(); ctx.arc(0, 0, rCur * 0.96, 0, Math.PI * 2); ctx.stroke();
-          ctx.strokeStyle = c2; ctx.lineWidth = 2.6 * a + 0.6; ctx.globalAlpha = 0.72 * holdA;
-          ctx.beginPath(); ctx.arc(0, 0, rIn, 0, Math.PI * 2); ctx.stroke();
-        } else if (st === 'thunder_boom') {
-          if (inv < 0.52) _drawVfxSp('vfx_burst_thunder', 0, 0, rr * 1.45, rr * 1.45, inv * 0.6, (1 - inv / 0.52) * 0.92, _vfxBlend);
-          ctx.scale(1, 0.66);
-          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5.5 * a + 1.4; ctx.globalAlpha = 0.86 * holdA;
-          ctx.beginPath(); ctx.arc(0, 0, rCur, 0, Math.PI * 2); ctx.stroke();
-          ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.4 * a + 0.8; ctx.globalAlpha = 0.95 * holdA;
-          ctx.beginPath(); ctx.arc(0, 0, rIn, 0, Math.PI * 2); ctx.stroke();
-          for (let k = 0; k < 4; k++) {
-            const ba = k * Math.PI * 0.5 + inv * 1.8;
-            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.0;
-            ctx.beginPath(); ctx.moveTo(Math.cos(ba) * rIn * 0.4, Math.sin(ba) * rIn * 0.4); ctx.lineTo(Math.cos(ba + 0.18) * rCur * 0.72, Math.sin(ba + 0.18) * rCur * 0.72); ctx.lineTo(Math.cos(ba) * rCur, Math.sin(ba) * rCur); ctx.stroke();
-          }
-        } else if (st === 'frost_nova') {
-          if (inv < 0.55) _drawVfxSp('vfx_crack_frost', 0, 0, rr * 1.55, rr * 1.55, 0, (1 - inv / 0.55) * 0.72, _vfxBlend, false, 0.68);
-          ctx.save(); ctx.scale(1, 0.68);
-          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5.2 * a + 1.2; ctx.globalAlpha = 0.88 * holdA;
-          ctx.beginPath(); ctx.arc(0, 0, rCur, 0, Math.PI * 2); ctx.stroke();
-          ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 2.2;
-          ctx.beginPath();
-          for (let k = 0; k < 6; k++) { const ha = (k / 6) * Math.PI * 2 + inv * 0.5; if (k === 0) ctx.moveTo(Math.cos(ha) * rCur, Math.sin(ha) * rCur); else ctx.lineTo(Math.cos(ha) * rCur, Math.sin(ha) * rCur); }
-          ctx.closePath(); ctx.stroke();
-          ctx.restore();
-          // 6 shooting frost diamond shards radiating outward!
-          for (let k = 0; k < 6; k++) {
-            const sa = (k / 6) * Math.PI * 2 + 0.3;
-            const sx = Math.cos(sa) * rCur * 0.92, sy = Math.sin(sa) * rCur * 0.62;
-            ctx.save(); ctx.translate(sx, sy); ctx.rotate(sa);
-            ctx.fillStyle = '#e0f2fe'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.3;
-            ctx.beginPath(); ctx.moveTo(11, 0); ctx.lineTo(0, -3.5); ctx.lineTo(-7, 0); ctx.lineTo(0, 3.5); ctx.closePath(); ctx.fill(); ctx.stroke();
-            ctx.restore();
-          }
-        } else if (st === 'lotus_bloom') {
-          const isCyan = /5eead4|38bdf8|2dd4bf/i.test(fx.color || '');
-          const pCol1 = isCyan ? '#5eead4' : '#fde047';
-          ctx.save(); ctx.scale(1, 0.68);
-          ctx.strokeStyle = pCol1; ctx.lineWidth = 4.6 * a + 1.2; ctx.globalAlpha = 0.85 * holdA;
-          ctx.beginPath(); ctx.arc(0, 0, rCur, 0, Math.PI * 2); ctx.stroke();
-          for (let k = 0; k < 8; k++) {
-            const pa = (k / 8) * Math.PI * 2 + inv * 0.65;
-            ctx.save(); ctx.rotate(pa);
-            ctx.fillStyle = isCyan ? 'rgba(94,234,212,0.52)' : 'rgba(254,240,138,0.55)';
-            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.4;
-            ctx.beginPath(); ctx.ellipse(rCur * 0.72, 0, rr * 0.28, rr * 0.11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-            ctx.restore();
-          }
-          ctx.restore();
-        } else if (st === 'venom_burst' || st === 'web_splash') {
-          const isWeb = st === 'web_splash';
-          const cM = isWeb ? '#fb7185' : (fx.color || '#4ade80');
-          ctx.save(); ctx.scale(1, 0.68);
-          ctx.strokeStyle = cM; ctx.lineWidth = 5.0 * a + 1.2; ctx.globalAlpha = 0.84 * holdA;
-          ctx.beginPath(); ctx.arc(0, 0, rCur, 0, Math.PI * 2); ctx.stroke();
-          if (isWeb) {
-            ctx.strokeStyle = '#fecdd3'; ctx.lineWidth = 1.6;
-            for (let k = 0; k < 8; k++) { const wa = (k / 8) * Math.PI * 2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(wa) * rCur, Math.sin(wa) * rCur); ctx.stroke(); }
-          } else {
-            for (let k = 0; k < 6; k++) {
-              const ba = k * 1.05 + inv * 1.2;
-              ctx.strokeStyle = '#86efac'; ctx.lineWidth = 1.8;
-              ctx.beginPath(); ctx.arc(Math.cos(ba) * rIn, Math.sin(ba) * rIn, 4.5 + a * 3.5, 0, Math.PI * 2); ctx.stroke();
-            }
-          }
-          ctx.restore();
-        } else if (st === 'sonic_bell') {
-          ctx.scale(1, 0.64);
-          for (let ri = 0; ri < 3; ri++) {
-            const pR = (inv * 1.15 - ri * 0.22);
-            if (pR <= 0 || pR >= 1) continue;
-            const ringRad = rr * (0.20 + pR * 0.88);
-            ctx.strokeStyle = ri === 1 ? '#ffffff' : fCol;
-            ctx.lineWidth = (5.0 - ri * 1.1) * (1 - pR) + 1.2;
-            ctx.globalAlpha = (1 - pR) * 0.92;
-            ctx.beginPath(); ctx.arc(0, 0, ringRad, 0, Math.PI * 2); ctx.stroke();
-          }
-        } else if (st === 'double_stomp') {
-          if (inv < 0.65) _drawVfxSp('vfx_crack_magma', 0, 6, rr * 1.85, rr * 1.85, 0.2, (1 - inv / 0.65) * 0.82, _vfxBlend, false, 0.64);
-          ctx.scale(1, 0.64);
-          ctx.strokeStyle = fCol; ctx.lineWidth = 7.2 * a + 1.6; ctx.globalAlpha = 0.88 * holdA;
-          ctx.beginPath(); ctx.arc(0, 0, rCur, 0, Math.PI * 2); ctx.stroke();
-          ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 3.2 * a + 1.0; ctx.globalAlpha = 0.94 * holdA;
-          ctx.beginPath(); ctx.arc(0, 0, rIn, 0, Math.PI * 2); ctx.stroke();
-        } else if (st === 'shield_pulse') {
-          ctx.scale(1, 0.72);
-          ctx.strokeStyle = fCol; ctx.lineWidth = 4.8 * a + 1.2; ctx.globalAlpha = 0.84 * holdA;
-          ctx.beginPath(); ctx.arc(0, 0, rCur, 0, Math.PI * 2); ctx.stroke();
-          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.0 * a + 0.6;
-          ctx.beginPath();
-          for (let k = 0; k < 6; k++) { const ha = (k / 6) * Math.PI * 2 + inv * 0.4; if (k === 0) ctx.moveTo(Math.cos(ha) * rCur * 0.88, Math.sin(ha) * rCur * 0.88); else ctx.lineTo(Math.cos(ha) * rCur * 0.88, Math.sin(ha) * rCur * 0.88); }
-          ctx.closePath(); ctx.stroke();
+        if (inv < 0.48) {
+          const bA = (1 - inv / 0.48) * 0.78;
+          _drawVfxSp(fx.isFrost ? 'vfx_crack_frost' : 'vfx_burst_fire', 0, 0, rr * 1.15, rr * 1.15, inv * 0.5, bA, _vfxBlend, false, fx.isFrost ? 0.68 : 1);
         }
+        ctx.scale(1, 0.64);
+        ctx.strokeStyle = fCol; ctx.lineWidth = 2.8 * a + 0.9; ctx.globalAlpha = 0.76 * holdA;
+        ctx.beginPath(); ctx.arc(0, 0, rCur, 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
       } else if (fx.kind === 'hit_impact') {
         const hr = (fx.r || 20) * (0.76 + inv * 0.38);
@@ -32471,64 +31865,15 @@
         }
       } else if (fx.kind === 'arc') {
         if (!Number.isFinite(fx.x) || !Number.isFinite(fx.y) || !Number.isFinite(fx.r) || !Number.isFinite(fx.ang) || !Number.isFinite(fx.spread) || fx.r <= 0) { ctx.restore(); continue; }
-        const aStyle = getSkillVfxStyle(fx.sid).arc || (fxSect === 'blade' ? 'blade_heavy' : fxSect === 'ghost' ? 'ghost_claws' : 'speed_blade');
+        const spK = fxSect === 'blade' ? 'vfx_slash_blade' : fxSect === 'spirit' ? 'vfx_slash_claw' : fxSect === 'ghost' ? 'vfx_slash_ghost' : 'vfx_slash_sword';
         const oR = fx.r * (0.94 + inv * 0.14);
-        if (aStyle === 'wind_palm' || aStyle === 'frost_fan' || aStyle === 'psychic_cone') {
-          ctx.save(); ctx.translate(fx.x, fx.y); ctx.rotate(fx.ang); ctx.globalCompositeOperation = _vfxBlend; ctx.lineCap = 'round';
-          const half = fx.spread * 0.5;
-          if (aStyle === 'frost_fan') {
-            const fg = ctx.createRadialGradient(0, 0, 8, 0, 0, oR);
-            fg.addColorStop(0, 'rgba(224,242,254,0.55)'); fg.addColorStop(0.7, 'rgba(56,189,248,0.28)'); fg.addColorStop(1, 'rgba(56,189,248,0)');
-            ctx.fillStyle = fg; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, oR, -half, half); ctx.closePath(); ctx.fill();
-            for (let k = -2; k <= 2; k++) {
-              const sa = k * (half * 0.42), sd = oR * (0.55 + inv * 0.35);
-              ctx.save(); ctx.translate(Math.cos(sa) * sd, Math.sin(sa) * sd); ctx.rotate(sa);
-              ctx.fillStyle = '#e0f2fe'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.4;
-              ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(0, -3.5); ctx.lineTo(-8, 0); ctx.lineTo(0, 3.5); ctx.closePath(); ctx.fill(); ctx.stroke();
-              ctx.restore();
-            }
-          } else {
-            const c1 = aStyle === 'psychic_cone' ? '#fde047' : '#bae6fd';
-            for (let k = 0; k < 3; k++) {
-              const rr = oR * (0.52 + k * 0.22 + inv * 0.14);
-              ctx.strokeStyle = k === 1 ? '#ffffff' : c1; ctx.lineWidth = (4.5 - k) * a + 1.2;
-              ctx.beginPath(); ctx.arc(0, 0, rr, -half * 0.85, half * 0.85); ctx.stroke();
-            }
-          }
-          ctx.restore();
-        } else if (aStyle === 'ghost_claws' || aStyle === 'reaper_scythe') {
-          ctx.save(); ctx.translate(fx.x, fx.y); ctx.rotate(fx.ang); ctx.globalCompositeOperation = _vfxBlend; ctx.lineCap = 'round';
-          if (aStyle === 'ghost_claws') {
-            for (let cl = -1; cl <= 1; cl++) {
-              const cr = oR * (0.76 + cl * 0.12);
-              ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 7.5 * a + 1.5;
-              ctx.beginPath(); ctx.arc(0, cl * 9, cr, -fx.spread * 0.46, fx.spread * 0.46); ctx.stroke();
-              ctx.strokeStyle = '#5eead4'; ctx.lineWidth = 2.4 * a + 0.6; ctx.stroke();
-            }
-          } else {
-            ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 14 * a + 2;
-            ctx.beginPath(); ctx.arc(0, 0, oR * 0.90, -fx.spread * 0.48, fx.spread * 0.48); ctx.stroke();
-            ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 4.2 * a + 1;
-            ctx.beginPath(); ctx.arc(0, 0, oR * 0.94, -fx.spread * 0.48, fx.spread * 0.48); ctx.stroke();
-          }
-          ctx.restore();
-        } else {
-          const spK = aStyle === 'blade_heavy' ? 'vfx_slash_blade' : fxSect === 'spirit' ? 'vfx_slash_claw' : 'vfx_slash_sword';
-          const distOff = oR * 0.42;
-          const sx = fx.x + Math.cos(fx.ang) * distOff, sy = fx.y + Math.sin(fx.ang) * distOff;
-          const arcH = Math.min(265, oR * (1.30 + Math.min(0.6, fx.spread * 0.25)));
-          const arcW = arcH * 0.62;
-          if (!_drawVfxSp(spK, sx, sy, arcW, arcH, fx.ang, 0.96, _vfxBlend)) {
-            ctx.translate(fx.x, fx.y); ctx.rotate(fx.ang);
-            ctx.strokeStyle = fCol; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.arc(0, 0, oR, -fx.spread * 0.5, fx.spread * 0.5); ctx.stroke();
-          }
-          if (aStyle === 'speed_blade') {
-            // Secondary crisp silver afterimage arc for Blink Sword / Mortal Slash!
-            ctx.save(); ctx.translate(fx.x, fx.y); ctx.rotate(fx.ang); ctx.globalCompositeOperation = _vfxBlend;
-            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.4 * a + 0.8; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.arc(0, 0, oR * 0.92, -fx.spread * 0.42, fx.spread * 0.42); ctx.stroke();
-            ctx.restore();
-          }
+        const distOff = oR * 0.42;
+        const sx = fx.x + Math.cos(fx.ang) * distOff, sy = fx.y + Math.sin(fx.ang) * distOff;
+        const arcH = Math.min(260, oR * (1.28 + Math.min(0.6, fx.spread * 0.25)));
+        const arcW = arcH * 0.62;
+        if (!_drawVfxSp(spK, sx, sy, arcW, arcH, fx.ang, 0.95, _vfxBlend)) {
+          ctx.translate(fx.x, fx.y); ctx.rotate(fx.ang);
+          ctx.strokeStyle = fCol; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.arc(0, 0, oR, -fx.spread * 0.5, fx.spread * 0.5); ctx.stroke();
         }
       } else if (fx.kind === 'beam') {
         const len = fx.len || 360, hw = Math.min(18, (fx.halfW || 14) * (0.50 + holdA * 0.50));
@@ -32543,237 +31888,83 @@
         ctx.restore();
         _drawVfxSp('vfx_hit_star', 0, 0, hw * 3.2, hw * 3.2, state.time * 3, 0.90, _vfxBlend);
       } else if (fx.kind === 'pillar') {
-        // v1.0.82 7 Lore-Matched Sky/Earth Pillar Styles (Sword Drop / Blade Drop / Earth Spike / Fire Column / Frost Column / Poison Geyser / Thunder!)
-        const pStyle = getSkillVfxStyle(fx.sid).pillar || (fxSect === 'sword' ? 'sword_drop' : fxSect === 'blade' ? 'blade_drop' : fxSect === 'ghost' ? 'poison_geyser' : 'thunder_pillar');
-        const pr = Math.max(36, fx.r || 64);
-        if (pStyle === 'sword_drop' || pStyle === 'blade_drop') {
-          const isBlade = pStyle === 'blade_drop';
-          const fall = Math.pow(Math.max(0, 1 - inv * 3.2), 2) * 145;
-          const beamG = ctx.createLinearGradient(fx.x, fx.y - 190, fx.x, fx.y + 8);
-          beamG.addColorStop(0, 'rgba(255,255,255,0)'); beamG.addColorStop(0.62, `rgba(${fRgb},0.62)`); beamG.addColorStop(1, '#ffffff');
-          ctx.strokeStyle = beamG; ctx.lineWidth = isBlade ? 20 : 15; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(fx.x, fx.y - 180 - fall * 0.3); ctx.lineTo(fx.x, fx.y - fall); ctx.stroke();
-          _drawVfxSp(isBlade ? 'vfx_art_blood_saber' : 'vfx_art_bamboo_sword', fx.x, fx.y - 34 - fall, isBlade ? 138 : 126, 0, Math.PI * 0.5, 0.98);
-          if (inv > 0.18) {
-            const sU = (inv - 0.18) / 0.82;
-            ctx.save(); ctx.translate(fx.x, fx.y + 6); ctx.scale(1, 0.56);
-            ctx.strokeStyle = isBlade ? '#f43f5e' : fCol; ctx.lineWidth = 4.6 * (1 - sU) + 1.4;
-            ctx.beginPath(); ctx.arc(0, 0, pr * (0.28 + sU * 0.80), 0, Math.PI * 2); ctx.stroke();
-            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.8 * (1 - sU) + 0.5;
-            ctx.beginPath(); ctx.arc(0, 0, pr * (0.18 + sU * 0.52), 0, Math.PI * 2); ctx.stroke();
-            ctx.restore();
-            _drawVfxSp('vfx_hit_star', fx.x, fx.y, pr * 1.05, pr * 1.05, inv * 1.2, 0.92 * a, _vfxBlend);
-          }
-        } else if (pStyle === 'earth_spike') {
-          const rise = Math.min(1, inv * 3.8);
-          ctx.save(); ctx.translate(fx.x, fx.y + 8);
-          for (let k = -1; k <= 1; k++) {
-            const sh = (k === 0 ? 74 : 48) * rise, sw = k === 0 ? 18 : 13, ox = k * 19;
-            const sg = ctx.createLinearGradient(ox, -sh, ox, 0);
-            sg.addColorStop(0, '#fef08a'); sg.addColorStop(0.35, '#d97706'); sg.addColorStop(1, '#451a03');
-            ctx.fillStyle = sg; ctx.strokeStyle = GB_INK; ctx.lineWidth = 2.0;
-            ctx.beginPath(); ctx.moveTo(ox - sw, 0); ctx.lineTo(ox, -sh); ctx.lineTo(ox + sw, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
-          }
-          ctx.scale(1, 0.54);
-          ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3.2 * a + 1.0;
-          ctx.beginPath(); ctx.arc(0, 0, pr * (0.35 + inv * 0.65), 0, Math.PI * 2); ctx.stroke();
-          ctx.restore();
-        } else if (pStyle === 'fire_pillar' || pStyle === 'frost_pillar' || pStyle === 'poison_geyser') {
-          const isFr = pStyle === 'frost_pillar', isPo = pStyle === 'poison_geyser';
-          const cOut = isFr ? 'rgba(14,165,233,0.62)' : isPo ? 'rgba(34,197,94,0.62)' : 'rgba(239,68,68,0.66)';
-          const cMid = isFr ? '#7dd3fc' : isPo ? '#86efac' : '#fb923c';
-          const colH = 148 * Math.min(1, inv * 3.4), colW = Math.min(34, pr * 0.44);
-          ctx.save(); ctx.translate(fx.x, fx.y + 6); ctx.globalCompositeOperation = _vfxBlend;
-          const cg = ctx.createLinearGradient(0, -colH, 0, 0);
-          cg.addColorStop(0, 'rgba(0,0,0,0)'); cg.addColorStop(0.35, cOut); cg.addColorStop(1, cMid);
-          ctx.fillStyle = cg;
-          ctx.beginPath(); ctx.roundRect(-colW, -colH, colW * 2, colH, colW); ctx.fill();
-          ctx.fillStyle = '#ffffff'; ctx.globalAlpha = 0.75 * holdA;
-          ctx.beginPath(); ctx.roundRect(-colW * 0.32, -colH * 0.85, colW * 0.64, colH * 0.85, colW * 0.32); ctx.fill();
-          for (let ri = 0; ri < 3; ri++) {
-            const ry = -colH * ((ri * 0.32 + inv * 1.4) % 1.0);
-            ctx.strokeStyle = cMid; ctx.lineWidth = 2.4; ctx.globalAlpha = 0.85 * holdA;
-            ctx.beginPath(); ctx.ellipse(0, ry, colW * 1.25, colW * 0.42, 0, 0, Math.PI * 2); ctx.stroke();
-          }
-          ctx.scale(1, 0.56);
-          ctx.strokeStyle = cMid; ctx.lineWidth = 3.6 * a + 1.0;
-          ctx.beginPath(); ctx.arc(0, 0, pr * (0.30 + inv * 0.72), 0, Math.PI * 2); ctx.stroke();
-          ctx.restore();
-        } else {
-          // Thunder Pillar: Bold forked multi-strand sky lightning bolt + crackling ground shock ring!
-          const pH = 210;
-          ctx.lineCap = 'round';
-          const pts = [{ x: fx.x, y: fx.y - pH }];
-          for (let seg = 1; seg <= 6; seg++) pts.push({ x: fx.x + Math.sin(seg * 4.7 + fx.x) * (seg === 6 ? 0 : 13), y: fx.y - pH + seg * (pH / 6) });
-          const strokePts = (col, lw) => {
-            ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
-            ctx.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
-          };
-          strokePts(`rgba(${GB_INK_RGB},0.62)`, 6.4);
-          strokePts(fCol, 3.6);
-          strokePts('#ffffff', 1.6);
-          ctx.strokeStyle = fCol; ctx.lineWidth = 1.6;
-          for (let b = 2; b <= 4; b += 2) {
-            const bp = pts[b], dir = (b === 2 ? -1 : 1);
-            ctx.beginPath(); ctx.moveTo(bp.x, bp.y); ctx.lineTo(bp.x + dir * 20, bp.y + 16); ctx.lineTo(bp.x + dir * 28, bp.y + 36); ctx.stroke();
-          }
-          ctx.save(); ctx.translate(fx.x, fx.y + 4); ctx.scale(1, 0.56);
-          ctx.strokeStyle = fCol; ctx.lineWidth = 3.2 * a + 1.0;
-          ctx.beginPath(); ctx.arc(0, 0, pr * (0.26 + inv * 0.74), 0, Math.PI * 2); ctx.stroke();
-          ctx.restore();
-          _drawVfxSp('vfx_hit_star', fx.x, fx.y - 4, Math.min(76, pr * 0.98), Math.min(76, pr * 0.98), inv * 0.5, 0.88 * a, _vfxBlend);
+        // Style B: Sleek Whip-Thin Sky Lightning/Sword Lance (ZERO foggy vertical curtain blocking monsters!)
+        const pH = 205;
+        ctx.lineCap = 'round';
+        const pts = [{ x: fx.x, y: fx.y - pH }];
+        for (let seg = 1; seg <= 6; seg++) pts.push({ x: fx.x + Math.sin(seg * 4.7 + fx.x) * (seg === 6 ? 0 : 12), y: fx.y - pH + seg * (pH / 6) });
+        const strokePts = (col, lw) => {
+          ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
+        };
+        strokePts(`rgba(${GB_INK_RGB},0.62)`, 6.0);
+        strokePts(fCol, 3.2);
+        strokePts('#ffffff', 1.4);
+        ctx.strokeStyle = fCol; ctx.lineWidth = 1.4;
+        for (let b = 2; b <= 4; b += 2) {
+          const bp = pts[b], dir = (b === 2 ? -1 : 1);
+          ctx.beginPath(); ctx.moveTo(bp.x, bp.y); ctx.lineTo(bp.x + dir * 18, bp.y + 15); ctx.lineTo(bp.x + dir * 26, bp.y + 34); ctx.stroke();
         }
+        // Crisp impact spark at strike point (ground crater already drawn on Floor Layer D!)
+        _drawVfxSp('vfx_hit_star', fx.x, fx.y - 4, Math.min(72, fx.r * 0.95), Math.min(72, fx.r * 0.95), inv * 0.5, 0.85 * a, _vfxBlend);
       } else if (fx.kind === 'seal') {
-        // v1.0.82 Lore-Matched Descending Seal Accent + Shockwave Rim!
-        const rr = Math.max(48, fx.r || 88);
-        const sStyle = getSkillVfxStyle(fx.sid).seal || (fxSect === 'blade' ? 'blade_drop' : fxSect === 'talisman' ? 'thunder_talisman' : fxSect === 'spirit' ? 'beast_stomp' : fxSect === 'ghost' ? 'poison_detonate' : 'jade_seal');
-        const dropY = Math.pow(Math.max(0, 1 - inv * 3.4), 2) * 74;
-        if (sStyle === 'blade_drop') {
-          _drawVfxSp('vfx_art_blood_saber', fx.x, fx.y - 20 - dropY, 106, 0, Math.PI * 0.5, 0.95 * a);
-          _drawVfxSp('vfx_slash_blade', fx.x + rr * 0.22, fx.y + rr * 0.08, rr * 0.95, rr * 1.55, 0.45 + inv * 0.35, 0.92, _vfxBlend);
-        } else if (sStyle === 'pagoda_drop') {
-          _drawVfxSp('vfx_art_pagoda', fx.x, fx.y - 22 - dropY, 84, 0, 0, 0.96 * a);
-        } else if (sStyle === 'rock_drop') {
-          ctx.save(); ctx.translate(fx.x, fx.y - 16 - dropY); drawManifestShape('giant_rock', 78); ctx.restore();
-        } else if (sStyle === 'thunder_talisman') {
+        // Redesigned Seal Over-Layer (Floor hollow engraving ALREADY drawn under monsters on Floor Layer D!)
+        // Only crisp compact Style C/B flourish so monsters inside the seal stay 100% unobstructed!
+        const rr = Math.max(46, fx.r || 88);
+        if (fxSect === 'blade') {
+          // Sweeping hollow fiery crescent hugging the outer rim of the magma fissures!
+          _drawVfxSp('vfx_slash_blade', fx.x + rr * 0.25, fx.y + rr * 0.10, rr * 0.95, rr * 1.55, 0.45 + inv * 0.35, 0.92, _vfxBlend);
+        } else if (fxSect === 'talisman') {
+          // 3 tiny fluttering hand-painted yellow paper talismans dancing on the outer rim!
           for (let k = 0; k < 3; k++) {
-            const ta = (k / 3) * Math.PI * 2 + inv * 1.6;
-            _drawVfxSp('vfx_art_talisman_fire', fx.x + Math.cos(ta) * rr * 0.82, fx.y + Math.sin(ta) * rr * 0.56 - 8, 22, 0, Math.sin(ta) * 0.4, 0.94 * a);
+            const ta = (k / 3) * Math.PI * 2 + inv * 1.2;
+            _drawVfxSp('vfx_art_talisman_fire', fx.x + Math.cos(ta) * rr * 0.82, fx.y + Math.sin(ta) * rr * 0.56 - 6, 18, 0, Math.sin(ta) * 0.4, 0.92 * a);
           }
-          _drawVfxSp('vfx_burst_thunder', fx.x, fx.y - 4, rr * 1.15, rr * 1.15, inv * 0.8, 0.82 * a, _vfxBlend);
-        } else if (sStyle === 'beast_stomp') {
-          const hasApe = (state.guardians || []).some(g => g.id === 'guard_vajra_ape' && Math.hypot(g.x - fx.x, g.y - fx.y) < 110);
-          if (!hasApe) _drawVfxSp('vfx_slash_claw', fx.x, fx.y - 4, rr * 0.72, rr * 1.02, -0.42, 0.78 * a, _vfxBlend);
-        } else if (sStyle === 'poison_detonate' || sStyle === 'nether_seal') {
-          _drawVfxSp('vfx_slash_ghost', fx.x + rr * 0.14, fx.y, rr * 0.92, rr * 1.42, inv * 0.6, 0.92, _vfxBlend);
-          ctx.save(); ctx.translate(fx.x, fx.y + 4); ctx.scale(1, 0.62);
-          ctx.strokeStyle = sStyle === 'poison_detonate' ? '#4ade80' : '#c084fc'; ctx.lineWidth = 4.2 * a + 1.2;
-          ctx.beginPath(); ctx.arc(0, 0, rr * (0.35 + inv * 0.68), 0, Math.PI * 2); ctx.stroke();
-          ctx.restore();
+        } else if (fxSect === 'spirit') {
+          // Sleek restrained claw accent offset from Vajra Ape so our Heroic Guardian Ape stays 100% unobstructed!
+          const hasApe = (state.guardians || []).some(g => g.id === 'guard_vajra_ape' && Math.hypot(g.x - fx.x, g.y - fx.y) < 95);
+          if (!hasApe) {
+            _drawVfxSp('vfx_slash_claw', fx.x, fx.y - 4, rr * 0.68, rr * 0.96, -0.42, 0.72 * a, _vfxBlend);
+          }
+        } else if (fxSect === 'ghost') {
+          _drawVfxSp('vfx_slash_ghost', fx.x + rr * 0.16, fx.y, rr * 0.92, rr * 1.42, inv * 0.6, 0.92, _vfxBlend);
         } else {
-          if (inv < 0.72) {
-            const sFade = inv < 0.45 ? 1.0 : Math.max(0, 1 - (inv - 0.45) / 0.27);
-            _drawVfxSp('vfx_art_jade_seal', fx.x, fx.y - 16 - dropY, 64, 0, 0, 0.95 * sFade);
+          // Artifact / Realm: Exquisite miniature celadon-jade Dragon Seal briefly descending at the upper-left corner, dissolving swiftly!
+          if (inv < 0.68) {
+            const sFade = inv < 0.42 ? 1.0 : Math.max(0, 1 - (inv - 0.42) / 0.26);
+            const dropY = Math.pow(Math.max(0, 1 - inv * 3.4), 2) * 52;
+            _drawVfxSp('vfx_art_jade_seal', fx.x - rr * 0.42, fx.y - rr * 0.34 - dropY, 44, 0, 0, 0.94 * sFade);
           }
         }
-        // Expanding crisp seal shockwave rim
-        ctx.save(); ctx.translate(fx.x, fx.y + 8); ctx.scale(1, 0.58);
-        ctx.strokeStyle = fCol; ctx.lineWidth = 3.8 * a + 1.0; ctx.globalAlpha = 0.82 * holdA;
-        ctx.beginPath(); ctx.arc(0, 0, rr * (0.32 + inv * 0.72), 0, Math.PI * 2); ctx.stroke();
-        ctx.restore();
       } else if (fx.kind === 'spin') {
-        const spSt = getSkillVfxStyle(fx.sid).spin || (fxSect === 'blade' ? 'blade_whirl' : fxSect === 'sword' ? 'sword_wheel_spin' : 'iron_sweep');
-        const rot0 = inv * Math.PI * 3.0;
-        const rad = fx.r * 0.82;
-        if (spSt === 'sword_wheel_spin') {
-          // 6 crisp spinning Bamboo Flying Swords orbiting around the 360° perimeter with cyan sword-qi trail!
-          ctx.save(); ctx.translate(fx.x, fx.y); ctx.scale(1, 0.72);
-          ctx.strokeStyle = fCol; ctx.lineWidth = 4.0 * a + 1.2; ctx.globalAlpha = 0.78 * holdA;
-          ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.stroke();
-          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6 * a + 0.5;
-          ctx.beginPath(); ctx.arc(0, 0, rad * 0.88, 0, Math.PI * 2); ctx.stroke();
-          ctx.restore();
-          for (let k = 0; k < 6; k++) {
-            const sa = rot0 + (k / 6) * Math.PI * 2;
-            const sx = fx.x + Math.cos(sa) * rad, sy = fx.y + Math.sin(sa) * rad * 0.72;
-            _drawVfxSp('vfx_art_bamboo_sword', sx, sy, 76, 0, sa + Math.PI * 0.5, 0.98);
-          }
-        } else {
-          const spK = spSt === 'blade_whirl' ? 'vfx_slash_blade' : 'vfx_slash_sword';
-          for (let k = 0; k < 2; k++) {
-            const sa = rot0 + k * Math.PI;
-            _drawVfxSp(spK, fx.x + Math.cos(sa) * rad * 0.56, fx.y + Math.sin(sa) * rad * 0.56, fx.r * 0.76, fx.r * 1.32, sa, 0.94, _vfxBlend);
-          }
+        // 2 balanced hand-painted silk crescents sweeping cleanly around the outer perimeter (100% open center!)
+        const spK = fxSect === 'blade' ? 'vfx_slash_blade' : fxSect === 'ghost' ? 'vfx_slash_ghost' : 'vfx_slash_sword';
+        const rot0 = inv * Math.PI * 2.8;
+        const rad = fx.r * 0.72;
+        for (let k = 0; k < 2; k++) {
+          const sa = rot0 + k * Math.PI;
+          _drawVfxSp(spK, fx.x + Math.cos(sa) * rad * 0.58, fx.y + Math.sin(sa) * rad * 0.58, fx.r * 0.74, fx.r * 1.30, sa, 0.92, _vfxBlend);
         }
       } else if (fx.kind === 'lightning') {
-        // v1.0.82 5 Distinct Lore Chain Styles: Mirror Laser / Ghost Spectral Chains / Golden Silk-Sword Whip / Mantis Dash / Thunder!
-        const cStyle = getSkillVfxStyle(fx.sid).chain || 'thunder_chain';
-        if (cStyle === 'mirror_laser') {
-          // Razor-straight pure solar golden laser beams refracting between mirror flash rings!
-          ctx.lineCap = 'round';
-          ctx.strokeStyle = 'rgba(250,204,21,0.52)'; ctx.lineWidth = 10.5 * a + 2.0;
-          ctx.beginPath(); fx.pts.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)); ctx.stroke();
-          ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 4.2 * a + 1.0; ctx.stroke();
-          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.8; ctx.stroke();
-          for (let i = 1; i < fx.pts.length; i++) {
-            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.2;
-            ctx.beginPath(); ctx.arc(fx.pts[i].x, fx.pts[i].y, 13 + inv * 10, 0, Math.PI * 2); ctx.stroke();
-            _drawVfxSp('vfx_hit_star', fx.pts[i].x, fx.pts[i].y, 34, 34, i * 0.6, 0.95, _vfxBlend);
-          }
-        } else if (cStyle === 'ghost_chain') {
-          // Actual interlocking dark spectral chain links binding targets with cursed rings!
-          const chCol = fCol;
+        // Razor-crisp forked electric chain filaments + compact hand-painted star flares at nodes!
+        const drawBolt = (col, lw, jit = 1) => {
+          ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.beginPath();
           for (let i = 0; i < fx.pts.length - 1; i++) {
             const p0 = fx.pts[i], p1 = fx.pts[i + 1];
-            const dx = p1.x - p0.x, dy = p1.y - p0.y, dist = Math.hypot(dx, dy) || 1;
-            const ang = Math.atan2(dy, dx), links = Math.max(3, Math.floor(dist / 14));
-            for (let l = 0; l < links; l++) {
-              const f = (l + 0.5) / links;
-              ctx.save(); ctx.translate(p0.x + dx * f, p0.y + dy * f); ctx.rotate(ang);
-              ctx.strokeStyle = GB_INK; ctx.lineWidth = 4.0;
-              ctx.beginPath(); ctx.ellipse(0, 0, 6.2, l % 2 === 0 ? 3.6 : 2.1, 0, 0, Math.PI * 2); ctx.stroke();
-              ctx.strokeStyle = chCol; ctx.lineWidth = 2.0; ctx.stroke();
-              ctx.restore();
-            }
+            const mx = (p0.x + p1.x) / 2 + Math.sin(i * 7.3 + state.time * 36) * 12 * jit;
+            const my = (p0.y + p1.y) / 2 + Math.cos(i * 5.1 + state.time * 36) * 12 * jit;
+            if (i === 0) ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(mx, my);
+            ctx.lineTo(p1.x, p1.y);
           }
-          for (let i = 1; i < fx.pts.length; i++) {
-            ctx.save(); ctx.translate(fx.pts[i].x, fx.pts[i].y); ctx.scale(1, 0.65);
-            ctx.strokeStyle = chCol; ctx.lineWidth = 2.6;
-            ctx.beginPath(); ctx.arc(0, 0, 16 + inv * 6, 0, Math.PI * 2); ctx.stroke();
-            ctx.restore();
-          }
-        } else if (cStyle === 'mantis_dash') {
-          // Golden Mantis streak trails + crossed golden X-claw slashes on every target!
-          ctx.lineCap = 'round';
-          ctx.strokeStyle = 'rgba(250,204,21,0.58)'; ctx.lineWidth = 4.2;
-          ctx.beginPath(); fx.pts.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)); ctx.stroke();
-          for (let i = 1; i < fx.pts.length; i++) {
-            const pt = fx.pts[i];
-            ctx.save(); ctx.translate(pt.x, pt.y);
-            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 4.6 * a + 1.2;
-            ctx.beginPath(); ctx.moveTo(-18, -16); ctx.lineTo(18, 16); ctx.moveTo(18, -16); ctx.lineTo(-18, 16); ctx.stroke();
-            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.8; ctx.stroke();
-            ctx.restore();
-          }
-        } else if (cStyle === 'silk_whip') {
-          // Graceful sweeping curved golden/jade silk-sword whip arcs!
-          ctx.lineCap = 'round';
-          const drawCurve = (col, lw) => {
-            ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
-            for (let i = 0; i < fx.pts.length - 1; i++) {
-              const p0 = fx.pts[i], p1 = fx.pts[i + 1];
-              const dx = p1.x - p0.x, dy = p1.y - p0.y, sign = (i % 2 === 0 ? 1 : -1);
-              const cx = (p0.x + p1.x) * 0.5 - dy * 0.22 * sign, cy = (p0.y + p1.y) * 0.5 + dx * 0.22 * sign;
-              if (i === 0) ctx.moveTo(p0.x, p0.y);
-              ctx.quadraticCurveTo(cx, cy, p1.x, p1.y);
-            }
-            ctx.stroke();
-          };
-          drawCurve(`rgba(${fRgb},0.55)`, 7.0);
-          drawCurve(fCol, 3.0);
-          drawCurve('#ffffff', 1.3);
-          for (let i = 1; i < fx.pts.length; i++) _drawVfxSp('vfx_hit_star', fx.pts[i].x, fx.pts[i].y, 32, 32, i * 0.8, 0.92, _vfxBlend);
-        } else {
-          // Thunder Chain: Razor-crisp forked electric chain filaments + star flares at nodes!
-          const drawBolt = (col, lw, jit = 1) => {
-            ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.beginPath();
-            for (let i = 0; i < fx.pts.length - 1; i++) {
-              const p0 = fx.pts[i], p1 = fx.pts[i + 1];
-              const mx = (p0.x + p1.x) / 2 + Math.sin(i * 7.3 + state.time * 36) * 12 * jit;
-              const my = (p0.y + p1.y) / 2 + Math.cos(i * 5.1 + state.time * 36) * 12 * jit;
-              if (i === 0) ctx.moveTo(p0.x, p0.y);
-              ctx.lineTo(mx, my);
-              ctx.lineTo(p1.x, p1.y);
-            }
-            ctx.stroke();
-          };
-          drawBolt(`rgba(${GB_INK_RGB},0.65)`, 5.4, 1.0);
-          drawBolt(fCol, 2.8, 1.0);
-          drawBolt('#ffffff', 1.25, 1.0);
-          drawBolt(`rgba(${fRgb},0.72)`, 1.2, -1.25);
-          for (let i = 1; i < fx.pts.length; i++) {
-            _drawVfxSp('vfx_hit_star', fx.pts[i].x, fx.pts[i].y, 30, 30, i * 0.7, 0.90, _vfxBlend);
-          }
+          ctx.stroke();
+        };
+        drawBolt(`rgba(${GB_INK_RGB},0.65)`, 5.4, 1.0);
+        drawBolt(fCol, 2.8, 1.0);
+        drawBolt('#ffffff', 1.25, 1.0);
+        drawBolt(`rgba(${fRgb},0.72)`, 1.2, -1.25);
+        for (let i = 1; i < fx.pts.length; i++) {
+          _drawVfxSp('vfx_hit_star', fx.pts[i].x, fx.pts[i].y, 30, 30, i * 0.7, 0.90, _vfxBlend);
         }
       } else if (fx.kind === 'root_gold' || fx.kind === 'root_wood' || fx.kind === 'root_water' || fx.kind === 'root_fire' || fx.kind === 'root_earth' || fx.kind === 'root_lightning' || fx.kind === 'root_wind' || fx.kind === 'root_ice' || fx.kind === 'root_dark' || fx.kind === 'root_chaos_burst') {
         // v1.0.75 Plan A: All 10 Spirit Root Resonance floor halos are ALREADY drawn cleanly on Pass 0.5 Floor Layer!
