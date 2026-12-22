@@ -4468,11 +4468,11 @@
   const WAVE_DURATION = 20; // Seconds per wave (2x doubled: Waves 1..19 = 380s, Wave 20 = Stage Boss!)
   const REALMS = [
     { tier: 0, name: '凡人境', short: '凡人', minLv: 1,   color: '#64748b', hpBonus: 0,    atkBonus: 0,    perkName: '凡胎肉身', perkDesc: '關卡固定 3 主動＋2 被動上限（最高 Lv.7，滿等有機緣質變）；尚待引氣入體，於凡俗磨礪根基', desc: '凡俗武者，擁 29 招凡人基礎武學與心法，蓄勢待發' },
-    { tier: 1, name: '煉氣期', short: '煉氣', minLv: 10,  color: '#0d9488', hpBonus: 70,   atkBonus: 0.22, perkName: '靈識初開・護體靈光', perkDesc: '法寶溫養上限增至 3 件；神通冷卻 -5%、移速 +5%；每 18 秒自動凝聚【護體靈光】抵擋 1 次小怪受擊（首領／小王減傷 25%）', desc: '引氣入體！解鎖 28 招煉氣期修仙法術與長春心法，法寶溫養增至 3 件' },
-    { tier: 2, name: '築基期', short: '築基', minLv: 30,  color: '#2563eb', hpBonus: 180,  atkBonus: 0.52, perkName: '御風縮地・築基靈感', perkDesc: '法寶溫養上限增至 4 件；瞬移冷卻 -15% 且原地殘留靈爆緩速敵人；每次局內選功法重骰次數增至 2 次', desc: '大道築基！擇一踏入七大流派、解鎖築基神通與破境副本，法寶溫養增至 4 件！' },
-    { tier: 3, name: '結丹期', short: '結丹', minLv: 60,  color: '#d97706', hpBonus: 390,  atkBonus: 0.96, perkName: '金丹靈壓・丹紋破甲', perkDesc: '法寶溫養上限增至 5 件；每 9.5 秒自動綻放金丹靈壓震退周圍小怪，並施加 3 秒【破甲】（降防 35%、受傷害 +6%）', desc: '凝結金丹！解鎖結丹神通與宗門結丹絕學，法寶溫養增至 5 件！' },
-    { tier: 4, name: '元嬰期', short: '元嬰', minLv: 100, color: '#9333ea', hpBonus: 720,  atkBonus: 1.66, perkName: '元嬰法相協戰・出竅保命', perkDesc: '等級上限突破至 Lv.150、法寶溫養上限增至 6 件；元嬰法相依冷卻每 1.5～2.7 秒降下高威金色天雷協戰並施加 3 秒破甲（化神期升格雙雷、吃最高系別傷）；每場限 1 次瀕死【元嬰出竅】回 40% 血並瞬移脫險', desc: '碎丹成嬰！等級上限提升至 Lv.150，解鎖元嬰大道與宗門終極神通，達 Lv.150 並集齊兩枚魔劫信物即可突破化神！' },
-    { tier: 5, name: '化神期', short: '化神', minLv: 150, color: '#e879f9', hpBonus: 1650, atkBonus: 2.90, perkName: '天地元氣領域・乾坤玉帶', perkDesc: '等級上限突破至 Lv.200、解鎖第 8 裝備位【🎗️ 乾坤玉帶】（修羅限定掉落・萬用魔核玄槽）、仙資單項上限 100、法寶溫養增至 7 件、每場可雙神通質變；每 10 秒展開 3.5 秒【天地元氣領域】（全場敵傷 -20%、領域內受我方傷害 +25%、自身每秒回血 4%）', desc: '溝通天地元氣！等級上限達 Lv.200，解鎖第 8 裝備位【乾坤玉帶】、雙神通質變與七大宗門化神鎮界絕學！' },
+    { tier: 1, name: '煉氣期', short: '煉氣', minLv: 10,  color: '#0d9488', hpBonus: 70,   atkBonus: 0.22, perkName: '靈識初開・護體靈光', perkDesc: '法寶溫養上限增至 3 件；神通冷卻 -5%、移速 +5%；每 10～18 秒（吃冷卻）自動凝聚【護體靈光】抵擋 1 次小怪受擊（首領／小王減傷 25%）並震傷周圍敵人', desc: '引氣入體！解鎖 28 招煉氣期修仙法術與長春心法，法寶溫養增至 3 件' },
+    { tier: 2, name: '築基期', short: '築基', minLv: 30,  color: '#2563eb', hpBonus: 180,  atkBonus: 0.52, perkName: '御風縮地・築基靈感', perkDesc: '法寶溫養上限增至 4 件；瞬移冷卻 -15%、原地引爆高威緩速靈爆（吃範圍與最高系別傷）並獲得 2.5 秒【御風靈感】全傷 +10%；局內重骰增至 2 次', desc: '大道築基！擇一踏入七大流派、解鎖築基神通與破境副本，法寶溫養增至 4 件！' },
+    { tier: 3, name: '結丹期', short: '結丹', minLv: 60,  color: '#d97706', hpBonus: 390,  atkBonus: 0.96, perkName: '金丹靈壓・丹紋破甲', perkDesc: '法寶溫養上限增至 5 件；每 6～9.5 秒（吃冷卻）自動綻放【金丹靈壓震爆】（吃範圍與最高系別傷），震退小怪並附加 4 秒破甲與獨立【丹紋易傷 +12%】', desc: '凝結金丹！解鎖結丹神通與宗門結丹絕學，法寶溫養增至 5 件！' },
+    { tier: 4, name: '元嬰期', short: '元嬰', minLv: 100, color: '#9333ea', hpBonus: 720,  atkBonus: 1.66, perkName: '元嬰法相協戰・出竅保命', perkDesc: '等級上限突破至 Lv.150、法寶溫養上限增至 6 件；元嬰法相依冷卻每 1.5～2.7 秒降下高威金色天雷協戰並破甲（化神期升格雙雷、吃最高系別傷與本宗 5 件套／專精加成）；每場限 1 次瀕死【元嬰出竅】回 40% 血並瞬移脫險', desc: '碎丹成嬰！等級上限提升至 Lv.150，解鎖元嬰大道與宗門終極神通，達 Lv.150 並集齊兩枚魔劫信物即可突破化神！' },
+    { tier: 5, name: '化神期', short: '化神', minLv: 150, color: '#e879f9', hpBonus: 1650, atkBonus: 2.90, perkName: '天地元氣領域・乾坤玉帶', perkDesc: '等級上限突破至 Lv.200、解鎖第 8 裝備位【🎗️ 乾坤玉帶】（修羅限定掉落・萬用魔核玄槽）、仙資單項上限 100、法寶溫養增至 7 件、每場可雙神通質變；每 10 秒展開 3.5 秒【天地元氣領域】（我方全場傷害 +25%、敵方傷害 -20%、領域內緩速敵潮、自身每秒回血 4%）', desc: '溝通天地元氣！等級上限達 Lv.200，解鎖第 8 裝備位【乾坤玉帶】、雙神通質變與七大宗門化神鎮界絕學！' },
   ];
   const REALM_THRESHOLDS = { 1: 10, 2: 30, 3: 60, 4: 100, 5: 150 };
 
@@ -5174,7 +5174,7 @@
       color: '#a855f7', accent: '#f472b6', robe: '#3b0764', trim: '#e879f9',
       styleTag: '高閃控場 × 腐蝕毒潭 × 脆皮詭修',
       traitIcon: '👻', traitName: '幽冥魔體・鬼步反蝕',
-      traitDesc: '天生閃避 +10%、毒陣與冥域額外 +10% 蝕魂暴擊率，但魔軀易碎（最大氣血 -12%）；閃避時觸發【幽冥反蝕】重創並緩速周圍妖獸（冷卻 3 秒）！',
+      traitDesc: '天生閃避 +10%、毒陣與冥域額外 +10% 蝕魂暴擊率，但魔軀易碎（最大氣血 -12%）；閃避時觸發【幽冥反蝕】高威爆震、緩速並附加 2 層劇毒（冷卻 3 秒）！',
       desc: '詭譎莫測的高風險魔道詭修！築基起修毒霧、結丹起全面解鎖【劇毒蝕骨】疊毒破防與死亡傳染，兼修萬魂怨靈索命，仰賴高閃走位周旋！',
       recAttr: '推薦仙資：主點 <b>靈力</b>（毒陣與怨靈傷害）＋ <b>身法</b>（高閃避鬼步）＋ <b>根骨</b>（彌補脆皮血量）',
       skills: { zhuji: 'venom_miasma', jiedan: 'soul_banner', yuanying: 'blood_domain', huashen: 'huashen_six_extremes' },
@@ -5276,9 +5276,9 @@
     talisman_basics:    { id:'talisman_basics',    name:'初級靈符學',   icon:'📜', color:'#fbbf24', type:'passive', req:'realm',    minTier:1, maxLv:8, bonuses:{ magicPct:0.02, critRate:0.01, bossPct:0.02 }, desc:'每級：法術 +2%、暴擊 +1%、對首領 +2%' },
 
     // ==================== 築基期通用 (Tier 2, Lv.30+ — 7 招: 3 主動 + 4 心法) ====================
-    spirit_shock:       { id:'spirit_shock',       name:'神識刺擊',     icon:'🧠', color:'#fde047', type:'active',  cat:'magic',  req:'realm',    minTier:2, maxLv:8, cd:1.45, dmg:168, scale:0.20, learnable:true, desc:'凝聚大衍神識朝前方轟出無形錐波，貫穿並短暫震暈敵人（散修本命自動吃最高系別傷害）' },
+    spirit_shock:       { id:'spirit_shock',       name:'神識刺擊',     icon:'🧠', color:'#fde047', type:'active',  cat:'magic',  req:'realm',    minTier:2, maxLv:8, cd:1.45, dmg:168, scale:0.20, learnable:true, desc:'凝聚大衍神識朝前方轟出無形錐波，貫穿並短暫震暈敵人（全門派自動吃最高系別傷與本宗加成）' },
     qingyuan_shield:    { id:'qingyuan_shield',    name:'青元護盾',     icon:'🛡️', color:'#2dd4bf', type:'active',  cat:'magic',  req:'realm',    minTier:2, maxLv:8, cd:2.45, dmg:175, scale:0.20, learnable:true, desc:'釋放護體青罡脈衝，冰緩周圍妖獸、擊碎敵彈並回復 2% 最大氣血' },
-    spirit_array:       { id:'spirit_array',       name:'聚靈殺陣',     icon:'⭕', color:'#06b6d4', type:'active',  cat:'magic',  req:'realm',    minTier:2, maxLv:8, cd:3.40, dmg:36,  scale:0.20, learnable:true, desc:'布下持續 3 秒的碧藍陣盤，緩速並持續絞殺陣內敵群' },
+    spirit_array:       { id:'spirit_array',       name:'聚靈殺陣',     icon:'⭕', color:'#06b6d4', type:'active',  cat:'magic',  req:'realm',    minTier:2, maxLv:8, cd:3.40, dmg:52,  scale:0.20, learnable:true, desc:'布下持續 3 秒的碧藍陣盤，緩速並持續絞殺陣內敵群' },
     zhuji_foundation:   { id:'zhuji_foundation',   name:'大道築基',     icon:'🏛️', color:'#60a5fa', type:'passive', req:'realm',    minTier:2, maxLv:8, bonuses:{ hpPct:0.025, atkPct:0.03, armorPct:0.03 },        desc:'每級：最大氣血 +2.5%、全傷害 +3%、總護體防禦 +3%' },
     divine_sense:       { id:'divine_sense',       name:'大衍神念',     icon:'🔮', color:'#a78bfa', type:'passive', req:'realm',    minTier:2, maxLv:8, bonuses:{ critRate:0.02, critMult:0.05, aoePct:0.02 }, desc:'每級：暴擊 +2%、暴傷 +5%、神通範圍 +2%' },
     wind_flight:        { id:'wind_flight',        name:'御風神行',     icon:'🌬️', color:'#38bdf8', type:'passive', req:'realm',    minTier:2, maxLv:8, bonuses:{ speedPct:0.02, dodge:0.02, cdr:0.01 },    desc:'每級：移速 +2%、閃避 +2%、冷卻 -1%' },
@@ -5287,7 +5287,7 @@
     // ==================== 結丹期通用 (Tier 3, Lv.60+ — 7 招: 3 主動 + 4 心法) ====================
     core_nova:          { id:'core_nova',          name:'金丹靈爆',     icon:'☀️', color:'#f59e0b', type:'active',  cat:'magic',  req:'realm',    minTier:3, maxLv:8, cd:2.05, dmg:248, scale:0.22, learnable:true, desc:'引動金丹真元向外爆發熾金衝擊環，重創並震暈周圍敵潮' },
     core_flame:         { id:'core_flame',         name:'嬰火丹焰',     icon:'🔥', color:'#f97316', type:'active',  cat:'magic',  req:'realm',    minTier:3, maxLv:8, cd:1.75, dmg:225, scale:0.22, learnable:true, desc:'噴吐多道追蹤螺旋金丹靈火，高速穿透並焚燒路徑上所有敵人' },
-    tiangang_strike:    { id:'tiangang_strike',    name:'天罡降雷',     icon:'⚡', color:'#fde047', type:'active',  cat:'magic',  req:'realm',    minTier:3, maxLv:8, cd:2.20, dmg:158, scale:0.23, learnable:true, desc:'精準鎖定場上血量最高的首領／小王劈落天罡神雷並濺射周圍' },
+    tiangang_strike:    { id:'tiangang_strike',    name:'天罡降雷',     icon:'⚡', color:'#fde047', type:'active',  cat:'magic',  req:'realm',    minTier:3, maxLv:8, cd:2.20, dmg:245, scale:0.23, learnable:true, desc:'精準鎖定場上血量最高的首領／小王劈落天罡神雷並濺射周圍（對首領 +35%）' },
     golden_core_body:   { id:'golden_core_body',   name:'無瑕金丹',     icon:'🌟', color:'#eab308', type:'passive', req:'realm',    minTier:3, maxLv:8, bonuses:{ hpPct:0.03, atkPct:0.03, dmgReduce:0.01 }, desc:'每級：最大氣血 +3%、全傷害 +3%、最終減傷 +1%' },
     core_resonance:     { id:'core_resonance',     name:'法寶共鳴',     icon:'🔔', color:'#fbbf24', type:'passive', req:'realm',    minTier:3, maxLv:8, bonuses:{ cdr:0.02, aoePct:0.03, bossPct:0.03 },    desc:'每級：冷卻 -2%、範圍 +3%、對首領／小王 +3%' },
     nine_turn_body:     { id:'nine_turn_body',     name:'九轉金身',     icon:'🛡️', color:'#d97706', type:'passive', req:'realm',    minTier:3, maxLv:8, bonuses:{ armorPct:0.035, dmgReduce:0.02, regenPct:0.004 },       desc:'每級：總護體防禦 +3.5%、最終減傷 +2%、每秒回復最大氣血 +0.4%' },
@@ -5296,8 +5296,8 @@
     // ==================== 元嬰期通用 (Tier 4, Lv.100 悟道 — 7 招: 4 主動 + 3 心法) ====================
     nascent_beam:       { id:'nascent_beam',       name:'元嬰法相天威', icon:'🌌', color:'#c084fc', type:'active',  cat:'magic',  req:'realm',    minTier:4, maxLv:8, cd:1.78, dmg:410, scale:0.24, learnable:true, desc:'元嬰法相睜目！朝前方發射貫穿全場的紫金太虛神光（Lv.5 雙束齊發）重創敵軍' },
     space_rift:         { id:'space_rift',         name:'虛空裂縫',     icon:'🌀', color:'#a855f7', type:'active',  cat:'magic',  req:'realm',    minTier:4, maxLv:8, cd:3.80, dmg:88,  scale:0.24, learnable:true, desc:'撕裂空間形成持續 3.2 秒的暗紫黑洞，緩速並碾碎範圍內所有妖魔' },
-    immortal_thunder:   { id:'immortal_thunder',   name:'天劫神雷',     icon:'🌩️', color:'#e879f9', type:'active',  cat:'magic',  req:'realm',    minTier:4, maxLv:8, cd:2.15, dmg:340, scale:0.24, learnable:true, desc:'引動元嬰雷劫劈落 6 道滅世紫雷（2 道直鎖強敵＋4 道護體雷環），清場暈眩並對首領 +25%' },
-    soul_clone_orb:     { id:'soul_clone_orb',     name:'元嬰出竅靈彈', icon:'👶', color:'#fef08a', type:'active',  cat:'ranged', req:'realm',    minTier:4, maxLv:8, cd:1.90, dmg:125, scale:0.24, learnable:true, desc:'浮空元嬰本體齊射 4 枚高能追蹤金彈，自動獵殺首領與強敵' },
+    immortal_thunder:   { id:'immortal_thunder',   name:'天劫神雷',     icon:'🌩️', color:'#e879f9', type:'active',  cat:'magic',  req:'realm',    minTier:4, maxLv:8, cd:2.15, dmg:410, scale:0.24, learnable:true, desc:'引動元嬰雷劫劈落 6 道滅世紫雷（2 道直鎖強敵＋4 道護體雷環），清場暈眩並對首領 +25%' },
+    soul_clone_orb:     { id:'soul_clone_orb',     name:'元嬰出竅靈彈', icon:'👶', color:'#fef08a', type:'active',  cat:'ranged', req:'realm',    minTier:4, maxLv:8, cd:1.90, dmg:220, scale:0.24, learnable:true, desc:'浮空元嬰本體齊射 4 枚高能追蹤金彈，自動獵殺首領與強敵（對首領 +30%）' },
     dao_perfection:     { id:'dao_perfection',     name:'大道歸真',     icon:'☯️', color:'#e879f9', type:'passive', req:'realm',    minTier:4, maxLv:8, bonuses:{ atkPct:0.05, critMult:0.07, cdr:0.02, aoePct:0.03 }, desc:'每級：全傷害 +5%、暴傷 +7%、冷卻 -2%、範圍 +3%' },
     immortal_longevity: { id:'immortal_longevity', name:'長生道果',     icon:'♾️', color:'#4ade80', type:'passive', req:'realm',    minTier:4, maxLv:8, bonuses:{ hpPct:0.04, regenPct:0.005, dmgReduce:0.02 },    desc:'每級：最大氣血 +4%、每秒回復最大氣血 +0.5%、最終減傷 +2%' },
     void_breaker:       { id:'void_breaker',       name:'碎虛破界',     icon:'💥', color:'#fde047', type:'passive', req:'realm',    minTier:4, maxLv:8, bonuses:{ critRate:0.02, critMult:0.08, bossPct:0.05 }, desc:'每級：暴擊 +2%、暴傷 +8%、對首領 +5%' },
@@ -6166,13 +6166,8 @@
     if (!entries.length) return null;
     if (!item.enhHits || typeof item.enhHits !== 'object') item.enhHits = {};
     if (!item.enhMult || typeof item.enhMult !== 'object') item.enhMult = {};
-    let minHits = Infinity;
-    for (const e of entries) {
-      const h = Math.max(0, Math.round(Number(item.enhHits[e.hitKey]) || 0));
-      if (h < minHits) minHits = h;
-    }
-    const minPool = entries.filter(e => Math.max(0, Math.round(Number(item.enhHits[e.hitKey]) || 0)) === minHits);
-    const pick = minPool[Math.floor(Math.random() * minPool.length)];
+    const pick = entries[Math.floor(Math.random() * entries.length)];
+    const curHits = Math.max(0, Math.round(Number(item.enhHits[pick.hitKey]) || 0));
     const mult = (pick.key === 'armor' || pick.key === 'hpFlat') ? 1.28 : 1.22;
     const isFlat = ['hpFlat', 'armor', 'regen'].includes(pick.key);
     const oldVal = pick.val;
@@ -6183,11 +6178,11 @@
         : Math.max(Math.round(oldVal * 100) + 1, Math.round(oldVal * mult * 100)) / 100;
     if (pick.src === 'base') item.baseStats[pick.key] = newVal;
     else item.affixes[pick.idx].val = newVal;
-    item.enhHits[pick.hitKey] = minHits + 1;
-    const prevMult = (typeof item.enhMult[pick.hitKey] === 'number' && item.enhMult[pick.hitKey] > 0) ? item.enhMult[pick.hitKey] : Math.pow(mult, minHits);
+    item.enhHits[pick.hitKey] = curHits + 1;
+    const prevMult = (typeof item.enhMult[pick.hitKey] === 'number' && item.enhMult[pick.hitKey] > 0) ? item.enhMult[pick.hitKey] : Math.pow(mult, curHits);
     item.enhMult[pick.hitKey] = Number((prevMult * mult).toFixed(6));
     item.enhance = Math.min(itemMax, (item.enhance || 0) + 1);
-    return { key: pick.key, oldVal, newVal, mult };
+    return { key: pick.key, oldVal, newVal, mult, hits: curHits + 1 };
   }
   function renderStatEnhBadge(item, hitKey, statKey) {
     if (!item || !item.identified || !item.enhHits || typeof item.enhHits !== 'object') return '';
@@ -8277,7 +8272,7 @@
     return { ok: true, reason: '' };
   }
 
-  function rollTreasureDrop(ch) {
+  function rollTreasureDrop(ch, mode = 'affinity') {
     // Strictly unique drops: exclude all owned treasures & any uncollected treasure pickup currently on the ground!
     const ownedSet = new Set();
     if (saveData && saveData.treasures && typeof saveData.treasures === 'object') {
@@ -8292,7 +8287,17 @@
     }
     const unowned = TREASURES.filter(t => !ownedSet.has(t.id));
     if (!unowned.length) return null; // All 66 treasures already owned — never drop duplicates!
-    // Sect build affinity among unowned treasures (falls back to any unowned once complete)
+    // Guaranteed same-sect or universal pool (used by Zhuji / Huashen Treasury realm gifts)
+    if (mode === 'sectOrUniv') {
+      const sectPool = unowned.filter(t => t.sect === null || (ch && ch.sectId && t.sect === ch.sectId));
+      if (sectPool.length) return sectPool[Math.floor(Math.random() * sectPool.length)];
+      return null;
+    }
+    // Pure uniform random across all unowned treasures (used by monster drops)
+    if (mode === 'random') {
+      return unowned[Math.floor(Math.random() * unowned.length)];
+    }
+    // Sect build affinity among unowned treasures (used by Xutian Essence exchange; falls back to any unowned once complete)
     if (ch && ch.sectId) {
       const affChance = ch.sectId === 'rogue' ? 0.55 : 0.75;
       if (Math.random() < affChance) {
@@ -8697,7 +8702,7 @@
   // =========================================================================
   // 6D. 90 SPIRIT PETS (10 FAMILIES x 9 TIERS — 0.01% TICKET DROP + 4-TO-1 SYNTHESIS FOR T5..T9!)
   // =========================================================================
-  const PET_TICKET_DROP_RATE = 0.00028; // 0.028% base (v1.0.84; 10x boost from v1.0.81) before rareEff × rareLootFactor (1.5x on Nemesis)
+  const PET_TICKET_DROP_RATE = 0.0042; // 0.42% base (v1.0.96; 15x boost from v1.0.84) before rareEff × rareLootFactor (1.5x on Nemesis)
   const PET_SHARD_TICKET_COST = 20;    // 20 靈寵碎片 -> 1 張召靈券
   const PET_GACHA_MAX_TIER = 4;        // Tiers 1..4 obtainable via gacha & shard craft; Tiers 5..9 SYNTHESIS ONLY!
   const PET_SYNTH_COST = 4;            // 同階任意 4 隻靈寵 -> 合成高 1 階靈寵（不限同種）
@@ -9114,7 +9119,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.92';
+  const CLIENT_BUILD = '1.0.96';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -10457,6 +10462,7 @@
       equippedCosmetics: createEmptyCosmetics(), // 外觀欄位（wings / backAura / footAura / weapon）
       treasures: {},          // { [treasureId]: 1 } (唯一法寶，不再疊加精煉)
       equippedTreasures: [],  // up to 2 + realmTier active attuned treasure IDs (2..6)
+      realmTreasureClaimed: { t2: false, t5: false }, // 築基／化神破境通天法寶贈禮（寶庫發放，必出同門派或通用）
       daily: createDefaultDaily(),
       checkin: createDefaultCheckin(),
       char: createDefaultChar(),
@@ -10643,6 +10649,10 @@
       equippedCosmetics: normalizeEquippedCosmetics(p.equippedCosmetics, normalizeOwnedCosmetics(p.ownedCosmetics)),
       treasures: normTreasures,
       equippedTreasures: normEqTreasures,
+      realmTreasureClaimed: {
+        t2: !!(p.realmTreasureClaimed && p.realmTreasureClaimed.t2),
+        t5: !!(p.realmTreasureClaimed && p.realmTreasureClaimed.t5),
+      },
       daily: normDaily,
       checkin: normCheckin,
       char: ch,
@@ -18883,7 +18893,9 @@
       }
     } else if (npcId === 'xutian_treasury') {
       const chCnt = typeof getTotalSeasonChests === 'function' ? getTotalSeasonChests() : 0;
+      const rtCnt = typeof getClaimableRealmTreasureCount === 'function' ? getClaimableRealmTreasureCount() : 0;
       const dCnt = typeof getDailyClaimableCount === 'function' ? getDailyClaimableCount() : 0;
+      if (rtCnt > 0) return { text: `🏺 法寶 ×${rtCnt}`, short: `🏺${rtCnt}`, count: chCnt + rtCnt + dCnt, bg: 'rgba(120,53,15,0.96)', bd: '#fde047', fg: '#fef08a' };
       if (chCnt > 0) return { text: `🎁 寶箱 ×${chCnt}`, short: `🎁${chCnt}`, count: chCnt + dCnt, bg: 'rgba(120,53,15,0.96)', bd: '#fde047', fg: '#fef08a' };
       if (dCnt > 0) return { text: `📅 懸賞 ×${dCnt}`, short: `📅${dCnt}`, count: dCnt, bg: 'rgba(127,29,29,0.95)', bd: '#f87171', fg: '#fecaca' };
     } else if (npcId === 'market') {
@@ -20853,24 +20865,34 @@
 
     const tideSpd = (eb && eb.tideTimer > 0) ? 0.18 : 0;
     const mountSpdCap = 390 + (eqMount && eqMount.stats && eqMount.stats.speedPct ? Math.round(eqMount.stats.speedPct * 240) : 0);
-    p.speed    = Math.min(mountSpdCap + Math.round(mSpdPct * 120), Math.round(166 * (1 + gSum.speedPct + pSum.speedPct + set2Spd + tm.speedPct + mSpdPct + tideSpd + (p.sectId === 'sword' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.15 : 0) + ((p.realmTier || 0) >= 1 ? 0.05 : 0)) + aA + tA * 5));
+    const _spdCap = mountSpdCap + Math.round(mSpdPct * 120);
+    const _rawSpd = Math.round(166 * (1 + gSum.speedPct + pSum.speedPct + set2Spd + tm.speedPct + mSpdPct + tideSpd + (p.sectId === 'sword' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.15 : 0) + ((p.realmTier || 0) >= 1 ? 0.05 : 0)) + aA + tA * 5);
+    p.speed    = Math.min(_spdCap, _rawSpd);
     const _xtCritCap = Math.min(1.00, 0.95 + (xr ? (xr.critCapUp || 0) : 0));
-    p.critRate = Math.min(_xtCritCap, 0.06 + gSum.critRate + pSum.critRate + tm.critRate + mCritRate + (p.bonusCrit || 0) + (p.runBonusCrit || 0) + (eb && eb.bountyCritTimer > 0 ? 0.10 : 0) + tS * 0.03 + tL * 0.03 + (p.specId === 'sw_thunder' ? 0.18 : 0) + (p.specId === 'ta_chain' ? 0.12 : 0) + (p.specId === 'ro_free' ? 0.06 : 0));
-    p.critMult = Math.min(4.20, 1.30 + gSum.critMult + pSum.critMult + set2CritM + tm.critMult + mCritMult + (eb && eb.bountyCritTimer > 0 ? 0.20 : 0) + aL * 0.005 + tL * 0.02 + tB * 0.04 + (p.specId === 'bl_crit' ? 0.60 : 0) + (p.specId === 'ta_chain' ? 0.25 : 0));
+    const _rawCritRate = 0.06 + gSum.critRate + pSum.critRate + tm.critRate + mCritRate + (p.bonusCrit || 0) + (p.runBonusCrit || 0) + (eb && eb.bountyCritTimer > 0 ? 0.10 : 0) + tS * 0.03 + tL * 0.03 + (p.specId === 'sw_thunder' ? 0.18 : 0) + (p.specId === 'ta_chain' ? 0.12 : 0) + (p.specId === 'ro_free' ? 0.06 : 0);
+    p.critRate = Math.min(_xtCritCap, _rawCritRate);
+    p.critCap = _xtCritCap;
+    const _critMultCap = 4.20;
+    const _rawCritMult = 1.30 + gSum.critMult + pSum.critMult + set2CritM + tm.critMult + mCritMult + (eb && eb.bountyCritTimer > 0 ? 0.20 : 0) + aL * 0.005 + tL * 0.02 + tB * 0.04 + (p.specId === 'bl_crit' ? 0.60 : 0) + (p.specId === 'ta_chain' ? 0.25 : 0);
+    p.critMult = Math.min(_critMultCap, _rawCritMult);
 
     let cdr = uHaste + gSum.cdr + pSum.cdr + set2Cdr + tm.cdr + mCdr + Math.floor(aA / 2) * 0.01 + tB * 0.015 + tQ * 0.02 + tS * 0.02 + ((p.realmTier || 0) >= 1 ? 0.05 : 0) + (p.sectId === 'talisman' ? 0.12 : 0) + (p.specId === 'ro_free' ? 0.12 : 0);
     if (p.specId === 'sw_rain') cdr += 0.15;
     if (p.specId === 'ta_chain') cdr += 0.08;
     const evCdr = (eb && eb.springCdrTimer > 0 ? 0.25 : 0) + (eb && eb.tideTimer > 0 ? 0.25 : 0);
-    p.cdr = Math.min((evCdr > 0 || mCdr > 0) ? 0.72 : 0.58, cdr + evCdr);
+    const _cdrCap = (evCdr > 0 || mCdr > 0) ? 0.72 : 0.58;
+    const _rawCdr = cdr + evCdr;
+    p.cdr = Math.min(_cdrCap, _rawCdr);
 
     const _xtDodgeCap = Math.min(0.65, 0.50 + (xr ? (xr.dodgeCapUp || 0) : 0));
-    p.dodge = Math.min(_xtDodgeCap, 0.02 + gSum.dodge + pSum.dodge * 0.8 + set2Dodge + tm.dodge + mDodge + tA * 0.03 + (p.sectId === 'ghost' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.12 : 0));
+    const _rawDodge = 0.02 + gSum.dodge + pSum.dodge * 0.8 + set2Dodge + tm.dodge + mDodge + tA * 0.03 + (p.sectId === 'ghost' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.12 : 0);
+    p.dodge = Math.min(_xtDodgeCap, _rawDodge);
     p.armor = Math.round((1 + p.level * 0.25 + pSum.armor * 0.75 + gSum.armor + set2Armor + tm.armor + aBo) * (p.sectId === 'artifact' ? 1.25 : 1) * (p.specId === 'ar_orbit' ? 1.20 : 1) * (1 + (pSum.armorPct || 0) + (tm.armorPct || 0) + (p.butianArmorPct || 0) + (p.rootArmorPct || 0) + mArmorPct) * (1 + (xr ? (xr.armorFinalPct || 0) : 0)));
     p.regen = Math.max(1, Math.round(1 + p.level * 0.08 + pSum.regen * 0.60 + gSum.regen + tm.regen + p.maxHp * (gSum.regenPct + (pSum.regenPct || 0) + tm.regenPct + mRegenPct) + tBo));
     p.aoeMult = Math.min(2.60, 1 + gSum.aoePct + pSum.aoePct + set2Aoe + tm.aoePct + mAoePct + tQ * 0.04 + (p.sectId === 'blade' ? 0.22 : p.sectId === 'artifact' ? 0.20 : 0) + (p.specId === 'bl_crit' || p.specId === 'ta_array' ? 0.35 : (p.specId === 'gh_toxic' ? 0.22 : 0)));
     const _xtDrCap = Math.min(0.72, 0.55 + (xr ? (xr.drCapUp || 0) : 0));
-    p.dmgReduce = Math.min(_xtDrCap, pSum.dmgReduce * 0.75 + gSum.dmgReduce + tm.dmgReduce * 0.8 + mDmgRed + tBo * 0.01 + (p.specId === 'bl_vamp' ? 0.10 : 0));
+    const _rawDr = pSum.dmgReduce * 0.75 + gSum.dmgReduce + tm.dmgReduce * 0.8 + mDmgRed + tBo * 0.01 + (p.specId === 'bl_vamp' ? 0.10 : 0);
+    p.dmgReduce = Math.min(_xtDrCap, _rawDr);
     p.xtFinalDmgMult = 1 + (xr ? (xr.finalDmgPct || 0) : 0);
     p.xtBossFinalMult = 1 + (xr ? (xr.bossFinalPct || 0) : 0);
     p.pickupRadius = Math.round(96 * (1 + pSum.pickup + (tm.pickupPct || 0)));
@@ -20878,7 +20900,17 @@
     p.expMult = Math.min(EXP_MULT_CAP, 1 + alchExp + gSum.expPct + pSum.expPct + tm.expPct) * (eb && eb.mistTimer > 0 ? 1.50 : 1.0);
     p.runExpMult = 1 + pSum.expPct * 0.6;
     p.stoneMult = uStone * (1 + gSum.stonePct + pSum.stonePct + tm.stonePct + mStonePct + aL * 0.01) * (1 + (eb ? (eb.altarStonePct || 0) : 0)) * (eb && eb.mistTimer > 0 ? 1.50 : 1.0);
-    p.lootMult = Math.min(LOOT_MULT_CAP, uLoot * (1 + gSum.dropPct + pSum.dropPct + (tm.dropPct || 0) + aL * 0.01 + tL * 0.03) * (1 + (eb ? (eb.altarLootPct || 0) : 0)));
+    const _rawLootMult = uLoot * (1 + gSum.dropPct + pSum.dropPct + (tm.dropPct || 0) + aL * 0.01 + tL * 0.03) * (1 + (eb ? (eb.altarLootPct || 0) : 0));
+    p.lootMult = Math.min(LOOT_MULT_CAP, _rawLootMult);
+    p.statCaps = {
+      critRate:  { cap: _xtCritCap,    raw: _rawCritRate },
+      critMult:  { cap: _critMultCap,  raw: _rawCritMult },
+      cdr:       { cap: _cdrCap,       raw: _rawCdr },
+      dodge:     { cap: _xtDodgeCap,   raw: _rawDodge },
+      dmgReduce: { cap: _xtDrCap,      raw: _rawDr },
+      speed:     { cap: _spdCap,       raw: _rawSpd },
+      lootMult:  { cap: LOOT_MULT_CAP, raw: _rawLootMult },
+    };
     const totalDashCdr = (gSum.dashCdr || 0) + (tm.dashCdr || 0) + (eqMount ? (eqMount.dashCdr || 0) : 0) + mDashCdr;
     const ancDashMult = hasAnc(p, 'anc_kunpeng') ? 0.50 : 1.0;
     p.dashMaxCd = Number(((legPowers.has('leg_dash') ? 1.80 : 2.5) * ancDashMult * ((p.realmTier || 0) >= 2 ? 0.85 : 1) * Math.max(0.45, 1 - totalDashCdr)).toFixed(2));
@@ -20922,7 +20954,7 @@
       ancZhangtianCasts: 0, ancZhangtianCd: 0, ancZhanlingCd: 0, ancFanshengCd: 0, ancPeacockCd: 2.5, ancPeacockTimer: 0,
       ancLuohouStacks: 0, ancKunpengMoveT: 0, ancKunpengTimer: 0, ancQiankunStacks: 0, ancQiankunMoveAcc: 0, ancQiankunStopCd: 0,
       ancTongtianCd: 3.0, ancQinglianCd: 2.0,
-      trDashDmgTimer: 0, trClearProjCd: 3.5, trCdTrimCd: 4.0, trShieldCd: 2.0, trPoisonPulseCd: 3.0, trTalEchoStacks: 0, trTalEchoTimer: 0, trCritThunderCd: 0,
+      trDashDmgTimer: 0, windDashBuffTimer: 0, trClearProjCd: 3.5, trCdTrimCd: 4.0, trShieldCd: 2.0, trPoisonPulseCd: 3.0, trTalEchoStacks: 0, trTalEchoTimer: 0, trCritThunderCd: 0,
       rootDashDmgTimer: 0, rootHealCd: 5.0, rootShieldCd: 4.0, rootLightningCd: 3.5, rootFrostCd: 4.0, rootChaosCd: 4.0, rootResCd: 0, rootChaosCharges: 0, rootChaosHealCd: 0,
       rootResAccumTotal: 0, rootResAccumMax: 0, rootResTargetMap: new Map(),
       rootPerAccumTotal: 0, rootPerAccumMax: 0, rootPerTargetMap: new Map(),
@@ -22681,7 +22713,9 @@
   function dealDamage(enemy, rawDmg, skillId, opts = {}) {
     if (!enemy || enemy.dead) return 0;
     const p = state.player, sk = SKILLS[skillId];
-    const useMaxCat = !!opts.useMaxCat || skillId === 'nascent_soul' || skillId === 'sp_puppet_assist' || skillId === 'gh_soul_assist' || skillId === 'transmute_aura' || skillId === 'wind_dash' || skillId === 'mount_dash' || skillId === 'sword_trait_bolt' || skillId === 'leg_counter_slash' || skillId === 'artifact_aegis' || skillId === 'artifact_thorns' || skillId === 'ghost_dodge_proc' || skillId === 'ghost_set5_soul' || skillId === 'ghost_set5_poison' || skillId === 'spirit_set5_beetle' || skillId === 'root_frost_nova' || skillId === 'tr_poison_pulse' || skillId === 'rogue_set5_swords' || (skillId === 'spirit_shock' && p.sectId === 'rogue') || !!(sk && sk.req === 'realm' && (sk.minTier || 0) >= 3);
+    const isRealmGlobalBoosted = skillId === 'nascent_soul' || skillId === 'jindan_pulse' || skillId === 'wind_dash' || skillId === 'qi_veil_burst' || !!(sk && sk.req === 'realm' && (sk.minTier || 0) >= 2);
+    const effSectReq = (sk && sk.req && sk.req !== 'realm') ? sk.req : (isRealmGlobalBoosted ? p.sectId : null);
+    const useMaxCat = !!opts.useMaxCat || isRealmGlobalBoosted || skillId === 'sp_puppet_assist' || skillId === 'gh_soul_assist' || skillId === 'transmute_aura' || skillId === 'mount_dash' || skillId === 'sword_trait_bolt' || skillId === 'leg_counter_slash' || skillId === 'artifact_aegis' || skillId === 'artifact_thorns' || skillId === 'ghost_dodge_proc' || skillId === 'ghost_set5_soul' || skillId === 'ghost_set5_poison' || skillId === 'spirit_set5_beetle' || skillId === 'root_frost_nova' || skillId === 'tr_poison_pulse' || skillId === 'rogue_set5_swords' || skillId === 'anc_kunpeng_burst' || skillId === 'anc_qiankun_burst';
     const maxPhysCat = Math.max(p.meleeMult || 1, p.rangedMult || 1);
     const maxMagicCat = p.magicMult || 1;
     let catMult = 1;
@@ -22690,10 +22724,10 @@
     const sup = getLevelSuppression(p.level, state.stage.recLv);
     const missingTens = Math.floor(Math.max(0, 1 - p.hp / Math.max(1, p.maxHp)) * 10);
     const extraCritRate = (opts.bonusCrit || 0)
-      + ((hasSet5(p, 'ghost') && sk && sk.req === 'ghost') ? 0.22 : 0)
+      + ((hasSet5(p, 'ghost') && effSectReq === 'ghost') ? 0.22 : 0)
       + ((p.setTalBTimer || 0) > 0 ? (0.28 * getSet5Amp(p, 'talisman_b')) : 0)
       + ((hasAnc(p, 'anc_qinglian') && (p.legShieldHp || 0) > 0) ? 0.12 : 0);
-    const isCrit = opts.forceCrit || (Math.random() < Math.min(0.95, p.critRate + extraCritRate));
+    const isCrit = opts.forceCrit || (Math.random() < Math.min(p.critCap || 0.95, p.critRate + extraCritRate));
     const bladeBerserk = (p.sectId === 'blade' ? (1 + missingTens * (hasSet5(p, 'blade_c') ? (0.07 + 0.10 * getSet5Amp(p, 'blade_c')) : 0.07)) : 1)
       * (hasAnc(p, 'anc_fansheng') ? (1 + missingTens * 0.05) : 1);
     const rogueSkillMult = (p.sectId === 'rogue' && (sk || useMaxCat)) ? (p.specId === 'ro_omni' ? 1.48 : 1.30) : 1;
@@ -22705,14 +22739,14 @@
     const poisonAmpMult = (opts.poisonBonusPct && (enemy.poisonStacks || 0) > 0) ? (1 + enemy.poisonStacks * opts.poisonBonusPct) : 1.0;
     // Dynamic 21-Set (+ 上古綠套玉帶 5件×1.30 昇華!) & 14-Ancient Damage Multipliers
     let dynMult = 1.0;
-    if ((p.setBladeStacks || 0) > 0 && (p.setBladeTimer || 0) > 0 && sk && sk.req === 'blade') dynMult *= (1 + p.setBladeStacks * 0.08 * getSet5Amp(p, 'blade'));
-    if (hasSet5(p, 'blade_b') && (enemy.setBladeBurnTimer || 0) > 0 && sk && sk.req === 'blade') dynMult *= (1 + 0.45 * getSet5Amp(p, 'blade_b'));
-    if (hasSet5(p, 'blade_c') && sk && sk.req === 'blade') dynMult *= (1 + 0.28 * getSet5Amp(p, 'blade_c'));
-    if (hasSet5(p, 'artifact') && sk && sk.req === 'artifact') dynMult *= (1 + 0.30 * getSet5Amp(p, 'artifact'));
+    if ((p.setBladeStacks || 0) > 0 && (p.setBladeTimer || 0) > 0 && effSectReq === 'blade') dynMult *= (1 + p.setBladeStacks * 0.08 * getSet5Amp(p, 'blade'));
+    if (hasSet5(p, 'blade_b') && (enemy.setBladeBurnTimer || 0) > 0 && effSectReq === 'blade') dynMult *= (1 + 0.45 * getSet5Amp(p, 'blade_b'));
+    if (hasSet5(p, 'blade_c') && effSectReq === 'blade') dynMult *= (1 + 0.28 * getSet5Amp(p, 'blade_c'));
+    if (hasSet5(p, 'artifact') && effSectReq === 'artifact') dynMult *= (1 + 0.30 * getSet5Amp(p, 'artifact'));
     if (hasSet5(p, 'artifact_b') && ((enemy.slowTimer || 0) > 0 || (enemy.freezeTimer || 0) > 0 || (enemy.stunTimer || 0) > 0)) dynMult *= (1 + 0.60 * getSet5Amp(p, 'artifact_b'));
     if (hasSet5(p, 'artifact_c') && (p.aegisReady || (p.legShieldHp || 0) > 0)) dynMult *= (1 + 0.48 * getSet5Amp(p, 'artifact_c'));
-    if (hasSet5(p, 'spirit') && ((sk && sk.req === 'spirit' && !opts.fromSummon && !(sk.castCfg && sk.castCfg.arch === 'summon')) || skillId === 'sp_puppet_assist')) dynMult *= (1 + 0.50 * getSet5Amp(p, 'spirit'));
-    if (hasSet5(p, 'spirit_b') && (opts.fromSummon || (sk && sk.req === 'spirit') || skillId === 'sp_puppet_assist')) dynMult *= (1 + 0.32 * getSet5Amp(p, 'spirit_b'));
+    if (hasSet5(p, 'spirit') && ((effSectReq === 'spirit' && !opts.fromSummon && !(sk && sk.castCfg && sk.castCfg.arch === 'summon')) || skillId === 'sp_puppet_assist')) dynMult *= (1 + 0.50 * getSet5Amp(p, 'spirit'));
+    if (hasSet5(p, 'spirit_b') && (opts.fromSummon || effSectReq === 'spirit' || skillId === 'sp_puppet_assist')) dynMult *= (1 + 0.32 * getSet5Amp(p, 'spirit_b'));
     if ((p.setSpiritCStacks || 0) > 0 && (p.setSpiritCTimer || 0) > 0) dynMult *= (1 + p.setSpiritCStacks * 0.04 * getSet5Amp(p, 'spirit_c'));
     if (hasSet5(p, 'ghost') && ((enemy.slowTimer || 0) > 0 || (enemy.poisonStacks || 0) > 0)) dynMult *= (1 + 0.45 * getSet5Amp(p, 'ghost'));
     if ((p.setGhostCBuffTimer || 0) > 0) dynMult *= (1 + 0.42 * getSet5Amp(p, 'ghost_c'));
@@ -22721,13 +22755,14 @@
     const isSwordSpin = !!(sk && sk.req === 'sword' && sk.castCfg && sk.castCfg.arch === 'radial' && sk.castCfg.fxKind === 'spin');
     const isSwordArray = !!(sk && (skillId === 'dageng_array' || (sk.castCfg && sk.castCfg.arch === 'zone') || isSwordSpin || skillId === 'huashen_sword_domain'));
     if (hasSet5(p, 'sword_b') && isSwordArray) dynMult *= (1 + 0.55 * getSet5Amp(p, 'sword_b'));
-    if (hasSet5(p, 'sword_c') && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) && sk && sk.req === 'sword') dynMult *= (1 + 0.25 * getSet5Amp(p, 'sword_c'));
+    if (hasSet5(p, 'sword_c') && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) && effSectReq === 'sword') dynMult *= (1 + 0.25 * getSet5Amp(p, 'sword_c'));
     // 修羅上古＊綠套（乾坤玉帶）＋ 虛天殿補天丹 ＋ 天生靈根 獨立終傷乘區！
     const rm = p.rootMods || {};
     dynMult *= (p.ancientSetFinalMult || 1.0) * (p.butianFinalMult || 1.0) * (p.rootFinalMult || 1.0) * (p.xtFinalDmgMult || 1.0);
     const skillRes = (!opts.isProc && sk && sk.type === 'active') ? getSkillResonance(sk, p) : null;
     if (skillRes && skillRes.dmgPct > 0) dynMult *= (1 + skillRes.dmgPct);
     if ((p.rootDashDmgTimer || 0) > 0 && (rm.dashDmgPct || 0) > 0) dynMult *= (1 + rm.dashDmgPct);
+    if ((p.windDashBuffTimer || 0) > 0) dynMult *= 1.10;
     if (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) dynMult *= (p.ancientSetBossFinalMult || 1.0) * (p.xtBossFinalMult || 1.0);
     // 2 件修羅上古＊暗金玉帶獨立終傷特效（玄天乾坤百納帶／太初混沌縛龍帶）
     if (hasAnc(p, 'anc_qiankun_belt') && (p.legShieldHp || 0) > 0) dynMult *= 1.15;
@@ -22737,16 +22772,17 @@
     if ((p.ancQiankunStacks || 0) > 0) dynMult *= (1 + p.ancQiankunStacks * 0.035);
     if (hasAnc(p, 'anc_qinglian') && (p.legShieldHp || 0) > 0) dynMult *= 1.20;
     if ((enemy.spiritBVulnTimer || 0) > 0) dynMult *= (1 + 0.25 * getSet5Amp(p, 'spirit_b'));
+    if ((enemy.jindanVulnTimer || 0) > 0) dynMult *= 1.12;
     const hasNegStatus = (enemy.slowTimer || 0) > 0 || (enemy.freezeTimer || 0) > 0 || (enemy.stunTimer || 0) > 0 || (enemy.poisonStacks || 0) > 0 || (enemy.legBurnTimer || 0) > 0 || (enemy.setBladeBurnTimer || 0) > 0;
     if (hasAnc(p, 'anc_hundun') && hasNegStatus) dynMult *= 1.15;
     if ((rm.negStatusDmgPct || 0) > 0 && hasNegStatus) dynMult *= (1 + rm.negStatusDmgPct);
-    // 元嬰雙專精全門派神通覆蓋（法寶閣／靈獸山／鬼靈門確保元嬰＋化神全技能都能受惠）
-    if (p.specId === 'ar_orbit' && sk && sk.req === 'artifact') dynMult *= 1.36;
-    if (p.specId === 'ar_cauldron' && sk && sk.req === 'artifact' && ((enemy.slowTimer || 0) > 0 || (enemy.freezeTimer || 0) > 0 || (enemy.stunTimer || 0) > 0)) dynMult *= 1.26;
-    if (p.specId === 'sp_swarm' && sk && sk.req === 'spirit') dynMult *= 1.16;
-    if (p.specId === 'sp_puppet' && ((sk && sk.req === 'spirit') || skillId === 'sp_puppet_assist') && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis)) dynMult *= 1.28;
+    // 元嬰雙專精全門派神通覆蓋（含境界通用神通與位階法相，確保全門派皆公平受惠！）
+    if (p.specId === 'ar_orbit' && effSectReq === 'artifact') dynMult *= 1.36;
+    if (p.specId === 'ar_cauldron' && effSectReq === 'artifact' && ((enemy.slowTimer || 0) > 0 || (enemy.freezeTimer || 0) > 0 || (enemy.stunTimer || 0) > 0)) dynMult *= 1.26;
+    if (p.specId === 'sp_swarm' && effSectReq === 'spirit') dynMult *= 1.16;
+    if (p.specId === 'sp_puppet' && (effSectReq === 'spirit' || skillId === 'sp_puppet_assist') && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis)) dynMult *= 1.28;
     if (p.specId === 'sp_puppet' && ((sk && (SP_PUPPET_SUMMON_IDS.has(skillId) || SP_PUPPET_RAY_IDS.has(skillId))) || skillId === 'sp_puppet_assist')) dynMult *= 1.25;
-    if (p.specId === 'gh_soul' && ((sk && sk.req === 'ghost') || skillId === 'gh_soul_assist') && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis)) dynMult *= 1.22;
+    if (p.specId === 'gh_soul' && (effSectReq === 'ghost' || skillId === 'gh_soul_assist') && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis)) dynMult *= 1.22;
     // 66-Treasure Independent Multiplier & Sect-Wide Mechanics (never diluted at Lv.100..210!)
     const tm = p.tMods || {};
     dynMult *= (p.treasureFinalMult || 1.0);
@@ -22755,7 +22791,7 @@
     if ((tm.shieldDmgPct || 0) > 0 && (p.legShieldHp || 0) > 0) dynMult *= (1 + tm.shieldDmgPct);
     if ((tm.ccFinalPct || 0) > 0 && hasNegStatus) dynMult *= (1 + tm.ccFinalPct);
     if ((tm.swordOrbitDmg || 0) > 0 && isSwordArray && (sk.req === 'sword' || skillId === 'dageng_array' || skillId === 'huashen_sword_domain')) dynMult *= (1 + tm.swordOrbitDmg);
-    if ((tm.artZoneFinal || 0) > 0 && sk && sk.req === 'artifact') dynMult *= (1 + tm.artZoneFinal);
+    if ((tm.artZoneFinal || 0) > 0 && effSectReq === 'artifact') dynMult *= (1 + tm.artZoneFinal);
     if ((tm.talBurstFinal || 0) > 0 && sk && sk.req === 'talisman' && (skillId === 'five_thunder_array' || skillId === 'huashen_nine_tribulation' || (sk.castCfg && (sk.castCfg.arch === 'pillar' || sk.castCfg.arch === 'zone' || sk.castCfg.arch === 'seal')))) dynMult *= (1 + tm.talBurstFinal);
     if ((tm.summonFinalPct || 0) > 0 && (opts.fromSummon || (sk && sk.req === 'spirit' && sk.castCfg && sk.castCfg.arch === 'summon'))) dynMult *= (1 + tm.summonFinalPct);
     if ((p.trTalEchoStacks || 0) > 0 && (p.trTalEchoTimer || 0) > 0) dynMult *= (1 + p.trTalEchoStacks * 0.05);
@@ -22817,7 +22853,8 @@
     if (enemy._bannerBuffed) dmg *= 0.68;
     if ((enemy.trialShieldPct || 0) > 0) dmg *= Math.max(0.35, 1 - enemy.trialShieldPct);
     if (enemy.affixes && enemy.affixes.includes('bulwark')) dmg *= 0.82;
-    if ((p.huashenDomainTimer || 0) > 0 && Math.hypot(enemy.x - p.x, enemy.y - p.y) <= 195 + (enemy.r || 15)) {
+    // 化神期【天地元氣領域】展開期間全場我方傷害 +25%（近戰／遠程全門派公平受惠！）
+    if ((p.huashenDomainTimer || 0) > 0) {
       dmg *= 1.25;
     }
     if ((enemy.isBoss || enemy.isMiniBoss) && p.legPowers.has('leg_execute') && enemy.hp < enemy.maxHp * 0.30) dmg *= 1.24;
@@ -23231,9 +23268,9 @@
     const rareLootFactor = 1 + (effLoot - 1) * 0.15;
     const qStgId = dropM.qualStageId || stgId;
 
-    // Celestial Treasures (unique, never drops owned) — scaled by compressed rareEff × rareLootFactor (1.5x on Nemesis)
+    // Celestial Treasures (unique, never drops owned — pure random across all unowned treasures!)
     if (Math.random() < TREASURE_DROP_RATE * dropM.rareEff * rareLootFactor * nemMult) {
-      const tr = rollTreasureDrop(p);
+      const tr = rollTreasureDrop(p, 'random');
       if (tr) {
         state.pickups.push({ kind: 'treasure', treasureId: tr.id, x: e.x + 14, y: e.y - 10 });
         sfx.breakthrough();
@@ -23535,12 +23572,12 @@
     // Artifact Sect Innate Trait 【玄光護寶盾】: completely blocks 1 hit every 6.5s (4.5s with 鎮天古印3件), heals 5% Max HP, and blasts enemies back!
     if (p.sectId === 'artifact' && p.aegisReady) {
       p.aegisReady = false; p.aegisCd = hasSet3(p, 'artifact_c') ? 4.5 : 6.5; p.invuln = 0.55; sfx.boom(); state.shake = Math.max(state.shake, 7);
-      const ar = 145 * p.aoeMult;
+      const ar = 165 * p.aoeMult;
       state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: ar, color: '#fde047', life: 0.4, maxLife: 0.4 });
       spawnParticles(p.x, p.y, 12, '#fde047', { spd: 180, size: 4.2, life: 0.4 });
       healPlayer(Math.max(4, Math.round(p.maxHp * 0.05)), false);
       addFloatText(p.x, p.y - 30, '🛡️ 玄光護盾抵擋！', '#fde047', 15, true);
-      for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= ar + e.r) dealDamage(e, getRealmProcBaseDmg(p) * 0.90 * (hasSet5(p, 'artifact') ? 1.50 * getSet5Amp(p, 'artifact') : 1), 'artifact_aegis', { isProc: true, useMaxCat: true, stun: 0.9, knockback: 320, color: '#fde047' });
+      for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= ar + e.r) dealDamage(e, getRealmProcBaseDmg(p) * 3.80 * (hasSet5(p, 'artifact') ? 1.50 * getSet5Amp(p, 'artifact') : 1), 'artifact_aegis', { isProc: true, useMaxCat: true, stun: 0.9, knockback: 320, color: '#fde047' });
       return;
     }
     const sup = getLevelSuppression(p.level, state.stage.recLv);
@@ -23550,10 +23587,14 @@
       // Ghost Sect Innate Trait 【幽冥反蝕】(+ 法寶【玄陰聚魂魔鏡】冷卻 -1.0s)
       if (p.sectId === 'ghost' && (p.ghostCounterCd || 0) <= 0) {
         p.ghostCounterCd = Math.max(1.2, 3.0 - ((p.tMods && p.tMods.dodgeCdTrim) || 0)); dodgeShown = true;
-        const gr = 112 * p.aoeMult;
+        const gr = 145 * p.aoeMult;
+        const gProcDmg = getRealmProcBaseDmg(p) * 3.20;
         state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: gr, color: '#c084fc', life: 0.34, maxLife: 0.34 });
         spawnParticles(p.x, p.y, 7, '#e879f9', { spd: 140, size: 3.2, life: 0.34 });
-        for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= gr + e.r) dealDamage(e, getRealmProcBaseDmg(p) * 0.52, 'ghost_dodge_proc', { isProc: true, useMaxCat: true, slow: 1.6, color: '#e879f9' });
+        for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= gr + e.r) {
+          dealDamage(e, gProcDmg, 'ghost_dodge_proc', { isProc: true, useMaxCat: true, slow: 1.8, color: '#e879f9' });
+          applyGhostPoison(e, 2, gProcDmg, 'ghost_dodge_proc', p);
+        }
         pushProcEvent('sect_ghost_dodge', 'misc', '☠️', '鬼步反蝕');
       }
       // 法寶閃避凝聚冥盾／靈盾（無相雲遊道袍／冥神噬魂魔瞳）
@@ -23614,19 +23655,21 @@
       if (!dodgeShown) addFloatText(p.x, p.y - 24, '閃避', '#5eead4', 13);
       return;
     }
-    // Tier 1+ 煉氣期【護體靈光】: every 18s absorbs 1 normal mob hit + gentle knockback, OR cuts 1 Boss/Mini hit by 25%!
+    // Tier 1+ 煉氣期【護體靈光】: every 10..18s (scales with CDR) absorbs 1 normal mob hit OR cuts Boss/Mini hit by 25%, and blasts nearby foes!
     let effRaw = rawDmg;
     if ((p.realmTier || 0) >= 1 && p.qiVeilReady) {
-      p.qiVeilReady = false; p.qiVeilCd = 18.0;
-      state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 90, color: '#5eead4', life: 0.32, maxLife: 0.32 });
+      p.qiVeilReady = false; p.qiVeilCd = Math.max(10.0, 18.0 * (1 - (p.cdr || 0) * 0.55));
+      const qr = 115 * p.aoeMult;
+      state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: qr, color: '#5eead4', life: 0.34, maxLife: 0.34 });
       spawnParticles(p.x, p.y, 8, '#5eead4', { spd: 135, size: 3.2, life: 0.35 });
+      const qvDmg = getRealmProcBaseDmg(p) * 1.60;
+      for (const e of state.enemies) {
+        if (!e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= qr + e.r) {
+          dealDamage(e, qvDmg, 'qi_veil_burst', { isProc: true, useMaxCat: true, knockback: e.isBoss ? 0 : 200, color: '#5eead4' });
+        }
+      }
       if (!isMajor) {
         p.invuln = 0.42; sfx.gem();
-        for (const e of state.enemies) {
-          if (!e.dead && !e.isBoss && Math.hypot(e.x - p.x, e.y - p.y) <= 95 + e.r) {
-            const ka = Math.atan2(e.y - p.y, e.x - p.x); e.kbVx += Math.cos(ka) * 200; e.kbVy += Math.sin(ka) * 200;
-          }
-        }
         addFloatText(p.x, p.y - 28, '💧 護體靈光抵擋', '#5eead4', 14, true);
         return;
       } else {
@@ -23780,18 +23823,19 @@
       const kr = 148 * p.aoeMult;
       state.effects.push({ kind: 'ring', x: ox, y: oy, r: kr, color: '#38bdf8', life: 0.36, maxLife: 0.36 });
       spawnParticles(ox, oy, 10, '#fde047', { spd: 165, size: 3.4, life: 0.35 });
-      for (const e of state.enemies) if (!e.dead && !e.isEventObj && Math.hypot(e.x - ox, e.y - oy) <= kr + e.r) dealDamage(e, getRealmProcBaseDmg(p) * 0.85, 'wind_dash', { isProc: true, stun: 0.45, slow: 1.5, color: '#7dd3fc' });
+      for (const e of state.enemies) if (!e.dead && !e.isEventObj && Math.hypot(e.x - ox, e.y - oy) <= kr + e.r) dealDamage(e, getRealmProcBaseDmg(p) * 2.80, 'anc_kunpeng_burst', { isProc: true, useMaxCat: true, stun: 0.45, slow: 1.5, color: '#7dd3fc' });
       pushProcEvent('anc_kunpeng', 'ancient', '🦅', '鯤鵬風雷', '+30%傷', { sigil: true, x: ox, y: oy });
     }
-    // Tier 2+ 築基期【御風縮地】: leaves a spiritual afterimage burst at origin slowing & staggering nearby foes!
+    // Tier 2+ 築基期【御風縮地】: leaves a high-impact spiritual afterimage burst at origin (scales with AoE & max cat) + 2.5s +10% final dmg!
     if ((p.realmTier || 0) >= 2) {
       const col = (p.sectId && SECTS[p.sectId] && SECTS[p.sectId].color) || '#38bdf8';
-      const br = 86;
+      const br = 115 * p.aoeMult;
+      p.windDashBuffTimer = 2.5;
       state.effects.push({ kind: 'ring', x: ox, y: oy, r: br, color: col, life: 0.34, maxLife: 0.34 });
       spawnParticles(ox, oy, 8, col, { spd: 135, size: 3.2, life: 0.34 });
       for (const e of state.enemies) {
-        if (!e.dead && Math.hypot(e.x - ox, e.y - oy) <= br + e.r) {
-          dealDamage(e, Math.round(getRealmProcBaseDmg(p) * 0.38), 'wind_dash', { isProc: true, slow: 1.2, knockback: 90, color: col });
+        if (!e.dead && !e.isEventObj && Math.hypot(e.x - ox, e.y - oy) <= br + e.r) {
+          dealDamage(e, Math.round(getRealmProcBaseDmg(p) * 2.20), 'wind_dash', { isProc: true, useMaxCat: true, slow: 1.6, knockback: 130, color: col });
         }
       }
     }
@@ -24892,7 +24936,7 @@
         const t = cands[0]; if (!t) return; sfx.boom(); state.shake = Math.max(state.shake, 7);
         const r = (68 + lv * 4) * aoe;
         state.effects.push({ kind: 'pillar', x: t.x, y: t.y, r, color: '#fde047', life: 0.42, maxLife: 0.42 });
-        for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - t.x, e.y - t.y) <= r + e.r) dealDamage(e, (e.isBoss || e.isMiniBoss) ? baseDmg * 1.10 : baseDmg, sid, { stun: 0.6, color: '#fef08a' });
+        for (const e of state.enemies) if (!e.dead && Math.hypot(e.x - t.x, e.y - t.y) <= r + e.r) dealDamage(e, (e.isBoss || e.isMiniBoss) ? baseDmg * 1.35 : baseDmg, sid, { stun: 0.6, color: '#fef08a' });
         break;
       }
       case 'nascent_beam': {
@@ -24939,7 +24983,7 @@
         const castHitMap = new Map();
         for (let i = 0; i < cnt; i++) {
           const t = ts[i % ts.length], a = Math.atan2(t.y - p.y, t.x - p.x) + (i - cnt / 2) * 0.14;
-          state.projectiles.push({ kind: 'fire_orb', x: p.x - p.dir * 18, y: p.y - 26, vx: Math.cos(a) * 460, vy: Math.sin(a) * 460, r: 8, dmg: baseDmg, sid, pierce: 1, hitSet: new Set(), castHitMap, multiHitMult: 0.42, color: '#fde047', life: 1.4, homing: true, explodeR: 48 * aoe });
+          state.projectiles.push({ kind: 'fire_orb', x: p.x - p.dir * 18, y: p.y - 26, vx: Math.cos(a) * 460, vy: Math.sin(a) * 460, r: 8, dmg: baseDmg, sid, pierce: 1, hitSet: new Set(), castHitMap, multiHitMult: 0.56, bossBonus: 1.30, color: '#fde047', life: 1.4, homing: true, explodeR: 54 * aoe });
         }
         break;
       }
@@ -27086,12 +27130,14 @@
     }
 
     const subMsg = tier === 2 && sectId
-      ? `已拜入【${SECTS[sectId].name}】，法寶溫養增至 ${getMaxEquippedTreasures(p)} 件，儲物袋獲贈未鑑定本命兵器！`
+      ? `已拜入【${SECTS[sectId].name}】，法寶溫養增至 ${getMaxEquippedTreasures(p)} 件，儲物袋獲贈未鑑定本命兵器，並有 1 件本宗／通用通天法寶已送達【凌玉靈・仙寶賞庫】！`
       : chaosMutatedNow
-        ? '🌈 天道感召！突破化神時天生靈根蛻變為【混沌聖靈根・五行歸一】！獨立終傷 +15%、仙資上限 +5！'
+        ? '🌈 天道感召！突破化神時天生靈根蛻變為【混沌聖靈根・五行歸一】！獨立終傷 +15%、仙資上限 +5！另有化神通天法寶贈禮已送達【仙寶賞庫】！'
         : chaosWasAlready
-          ? '🌈 混沌五靈根覺醒為【混沌聖靈根・五行歸一】！獨立終傷 +15%、仙資上限 +5！'
-          : `法寶溫養上限增至 ${getMaxEquippedTreasures(p)} 件，並解鎖【${REALMS[tier].perkName}】位階特效！`;
+          ? '🌈 混沌五靈根覺醒為【混沌聖靈根・五行歸一】！獨立終傷 +15%、仙資上限 +5！另有化神通天法寶贈禮已送達【仙寶賞庫】！'
+          : tier === 5
+            ? `法寶溫養上限增至 ${getMaxEquippedTreasures(p)} 件、解鎖【${REALMS[tier].perkName}】，並有 1 件化神本宗／通用通天法寶已送達【凌玉靈・仙寶賞庫】！`
+            : `法寶溫養上限增至 ${getMaxEquippedTreasures(p)} 件，並解鎖【${REALMS[tier].perkName}】位階特效！`;
     showZoneToast(`⚡ 境界突破！【${REALMS[tier].name}】`, subMsg);
     document.getElementById('breakthroughOverlay').classList.add('hidden');
     activeModal = null; renderHudAvatar();
@@ -27156,7 +27202,7 @@
       const mk = mobs[Math.floor(Math.random() * mobs.length)];
       if (mk && CORE_MAP[mk]) state.pickups.push({ kind: 'core', coreId: mk, x: x - 16, y: y - 10 });
     }
-    if (tixChance > 0 && Math.random() < Math.min(0.15, tixChance * dropM.rareEff)) {
+    if (tixChance > 0 && Math.random() < Math.min(0.85, tixChance * 15 * dropM.rareEff)) {
       state.pickups.push({ kind: 'pet_ticket', x: x, y: y + 14 });
     }
     if (bonusShards > 0) {
@@ -28179,6 +28225,7 @@
     if (p.ancKunpengTimer > 0) p.ancKunpengTimer = Math.max(0, p.ancKunpengTimer - dt);
     if (p.ancQiankunStopCd > 0) p.ancQiankunStopCd = Math.max(0, p.ancQiankunStopCd - dt);
     if (p.trDashDmgTimer > 0) p.trDashDmgTimer = Math.max(0, p.trDashDmgTimer - dt);
+    if (p.windDashBuffTimer > 0) p.windDashBuffTimer = Math.max(0, p.windDashBuffTimer - dt);
     if (p.rootDashDmgTimer > 0) p.rootDashDmgTimer = Math.max(0, p.rootDashDmgTimer - dt);
     if (p.rootResCd > 0) p.rootResCd = Math.max(0, p.rootResCd - dt);
     if (p.rootChaosHealCd > 0) p.rootChaosHealCd = Math.max(0, p.rootChaosHealCd - dt);
@@ -28407,16 +28454,19 @@
       p.qiVeilCd = (p.qiVeilCd || 0) - dt;
       if (p.qiVeilCd <= 0) { p.qiVeilReady = true; p.qiVeilCd = 0; }
     }
-    // Tier 3+ 結丹期【金丹靈壓・丹紋破甲】: every 9.5s when enemies are nearby, push normal mobs back & apply 3s +10% sunder!
+    // Tier 3+ 結丹期【金丹靈壓・丹紋破甲】: every 6..9.5s (scales with CDR) blasts foes within 175*aoe for high damage, pushes mobs, & applies 4s sunder + independent +12% Jindan vulnerability!
     if ((p.realmTier || 0) >= 3 && !state.stageCleared) {
       p.jindanPulseCd = (p.jindanPulseCd || 0) - dt;
       if (p.jindanPulseCd <= 0) {
-        const pr = 128;
+        const pr = 175 * p.aoeMult;
+        const jdDmg = getRealmProcBaseDmg(p) * 2.80;
         let hitCnt = 0;
         for (const e of state.enemies) {
-          if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= pr + e.r) {
+          if (!e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= pr + e.r) {
             hitCnt++;
-            e.sunderTimer = Math.max(e.sunderTimer || 0, 3.0);
+            e.sunderTimer = Math.max(e.sunderTimer || 0, 4.0);
+            e.jindanVulnTimer = Math.max(e.jindanVulnTimer || 0, 4.0);
+            dealDamage(e, jdDmg, 'jindan_pulse', { isProc: true, useMaxCat: true, color: '#fde047' });
             if (!e.isBoss) {
               const ka = Math.atan2(e.y - p.y, e.x - p.x);
               const kbScale = (e.isMiniBoss || e.isNemesis) ? 0.25 : 1.0;
@@ -28425,10 +28475,10 @@
           }
         }
         if (hitCnt > 0) {
-          p.jindanPulseCd = 9.5;
+          p.jindanPulseCd = Math.max(6.0, 9.5 * (1 - (p.cdr || 0) * 0.45));
           state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: pr, color: '#f59e0b', life: 0.42, maxLife: 0.42 });
           spawnParticles(p.x, p.y, 10, '#fde047', { spd: 145, size: 3.0, life: 0.36 });
-          pushProcEvent('realm_jindan', 'realm', '🌟', '金丹靈壓', '破甲');
+          pushProcEvent('realm_jindan', 'realm', '🌟', '金丹靈壓', '破甲+12%易傷');
         } else {
           p.jindanPulseCd = 0.6;
         }
@@ -28451,7 +28501,7 @@
           const nx = p.x - p.dir * 21, ny = p.y - 35;
           const isHs = (p.realmTier || 0) >= 5;
           const bolts = isHs ? 2 : 1;
-          const nsBase = getRealmProcBaseDmg(p) * (isHs ? 7.2 : 5.6);
+          const nsBase = getRealmProcBaseDmg(p) * (isHs ? 6.0 : 4.8);
           const cands = [tgt];
           if (bolts > 1) {
             for (const e of state.enemies) {
@@ -28472,26 +28522,32 @@
         }
       }
     }
-    // Tier 5 化神期【天地元氣領域】: every 10s opens a 3.5s golden-cyan domain (r=195: foes deal -20% & take +25%, player heals 4% MaxHP/s!)
+    // Tier 5 化神期【天地元氣領域】: every 10s opens a 3.5s golden-cyan domain (global +25% player dmg, -20% enemy dmg, slows foes in 240*aoe, player heals 4% MaxHP/s!)
     if ((p.realmTier || 0) >= 5 && !state.stageCleared) {
+      const hr = Math.min(340, Math.round(240 * p.aoeMult));
       if ((p.huashenDomainTimer || 0) > 0) {
         p.huashenDomainTimer = Math.max(0, p.huashenDomainTimer - dt);
         p.huashenHealTick = (p.huashenHealTick || 0.5) - dt;
         if (p.huashenHealTick <= 0) {
           p.huashenHealTick += 0.5;
           healPlayer(Math.max(6, Math.round(p.maxHp * 0.02)), false);
+          for (const e of state.enemies) {
+            if (!e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= hr + (e.r || 15)) {
+              e.slowTimer = Math.max(e.slowTimer || 0, 0.9);
+            }
+          }
         }
       } else {
         p.huashenDomainCd = (p.huashenDomainCd || 0) - dt;
         if (p.huashenDomainCd <= 0) {
-          const hasNear = state.enemies.some(e => !e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= 380);
+          const hasNear = state.enemies.some(e => !e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= 440);
           if (hasNear) {
             p.huashenDomainTimer = 3.5;
             p.huashenDomainCd = 6.5; // 3.5s 持續 + 6.5s 間隔 = 精準 10.0s 總週期
             p.huashenHealTick = 0.5;
-            state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 195, color: '#5eead4', life: 0.48, maxLife: 0.48 });
-            state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: 145, color: '#fde047', life: 0.42, maxLife: 0.42 });
-            pushProcEvent('realm_huashen', 'realm', '🌌', '天地元氣領域', '3.5s', { sigil: true, x: p.x, y: p.y, r: 86 });
+            state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: hr, color: '#5eead4', life: 0.48, maxLife: 0.48 });
+            state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: Math.round(hr * 0.74), color: '#fde047', life: 0.42, maxLife: 0.42 });
+            pushProcEvent('realm_huashen', 'realm', '🌌', '天地元氣領域', '全傷+25%', { sigil: true, x: p.x, y: p.y, r: 86 });
           } else {
             p.huashenDomainCd = 0.5;
           }
@@ -28534,7 +28590,7 @@
         const kr = 140 * p.aoeMult;
         state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: kr, color: '#38bdf8', life: 0.34, maxLife: 0.34 });
         pushProcEvent('anc_kunpeng', 'ancient', '🦅', '鯤鵬風雷', '+30%傷', { sigil: true, x: p.x, y: p.y });
-        for (const e of state.enemies) if (!e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= kr + e.r) dealDamage(e, getRealmProcBaseDmg(p) * 0.80, 'wind_dash', { isProc: true, slow: 1.4, color: '#7dd3fc' });
+        for (const e of state.enemies) if (!e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= kr + e.r) dealDamage(e, getRealmProcBaseDmg(p) * 2.80, 'anc_kunpeng_burst', { isProc: true, useMaxCat: true, slow: 1.4, color: '#7dd3fc' });
       }
     }
     if (hasAnc(p, 'anc_qiankun') && !state.stageCleared) {
@@ -28546,7 +28602,7 @@
         const qr = 155 * p.aoeMult;
         state.effects.push({ kind: 'ring', x: p.x, y: p.y, r: qr, color: '#fde047', life: 0.36, maxLife: 0.36 });
         pushProcEvent('anc_qiankun', 'ancient', '☁️', '步步生蓮', '震暈 1.2s', { sigil: true, x: p.x, y: p.y });
-        for (const e of state.enemies) if (!e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= qr + e.r) dealDamage(e, getRealmProcBaseDmg(p) * 0.80, 'wind_dash', { isProc: true, stun: 1.2, knockback: 180, color: '#fde047' });
+        for (const e of state.enemies) if (!e.dead && !e.isEventObj && Math.hypot(e.x - p.x, e.y - p.y) <= qr + e.r) dealDamage(e, getRealmProcBaseDmg(p) * 2.80, 'anc_qiankun_burst', { isProc: true, useMaxCat: true, stun: 1.2, knockback: 180, color: '#fde047' });
         p.ancQiankunStacks = Math.max(0, p.ancQiankunStacks - 3);
       }
     }
@@ -29134,6 +29190,7 @@
       if (e.talCShredTimer > 0) e.talCShredTimer = Math.max(0, e.talCShredTimer - dt);
       if (e.ancTongtianShred > 0) e.ancTongtianShred = Math.max(0, e.ancTongtianShred - dt);
       if (e.spiritBVulnTimer > 0) e.spiritBVulnTimer = Math.max(0, e.spiritBVulnTimer - dt);
+      if (e.jindanVulnTimer > 0) e.jindanVulnTimer = Math.max(0, e.jindanVulnTimer - dt);
       if (e.setBladeBurnTimer > 0) {
         e.setBladeBurnTimer = Math.max(0, e.setBladeBurnTimer - dt);
         e.setBladeBurnTick = (e.setBladeBurnTick || 0.5) - dt;
@@ -30955,8 +31012,9 @@
       // v1.0.75 Plan A: Calm Hand-Painted Open-Center Huashen Heaven-Earth Realm Formation (zero murky radial fill!)
       const hFade = Math.min(1, p.huashenDomainTimer / 0.45);
       const hAl = Math.min(0.84, hFade * 0.76 * vc.zoneAlpha);
-      _drawVfxSp('vfx_arr_sword', p.x, p.y + 4, 388, 388, state.time * 0.24, hAl, _vfxBlend, false, 0.72);
-      _drawVfxSp('vfx_arr_artifact', p.x, p.y + 4, 332, 332, -state.time * 0.30, hAl * 0.62, _vfxBlend, false, 0.72);
+      const hOuter = Math.min(640, Math.round(Math.min(340, 240 * (p.aoeMult || 1)) * 1.92));
+      _drawVfxSp('vfx_arr_sword', p.x, p.y + 4, hOuter, hOuter, state.time * 0.24, hAl, _vfxBlend, false, 0.72);
+      _drawVfxSp('vfx_arr_artifact', p.x, p.y + 4, Math.round(hOuter * 0.84), Math.round(hOuter * 0.84), -state.time * 0.30, hAl * 0.62, _vfxBlend, false, 0.72);
     }
     if (autoHunt) {
       ctx.save(); ctx.translate(p.x, p.y + 13); ctx.scale(1, 0.5); ctx.rotate(state.time * 2.2);
@@ -34142,7 +34200,8 @@
     const _mySectKey = (saveData && saveData.char && saveData.char.sectId) ? _CP_SECT_STAT_KEY[saveData.char.sectId] : null;
     const _isOffSectStat = !!(_mySectKey && (boosted.key === 'meleePct' || boosted.key === 'magicPct' || boosted.key === 'rangedPct') && boosted.key !== _mySectKey);
     const _zeroHint = !_isEqItem ? '未穿戴・不計戰力' : _CP_ECON_KEYS.has(boosted.key) ? '經濟詞綴・不計戰力' : _isOffSectStat ? '非本宗主傷・不計戰力' : _CP_CAP_KEYS.has(boosted.key) ? '該屬性已達上限' : '';
-    showZoneToast(`☄️ 強化成功！【${getItemDisplayName(item)}】`, `${lbl} 均勻淬煉 ${enhPctTxt}（${oldTxt} → ${newTxt}，耗 ${costIron}☄️＋${costStones.toLocaleString()}💎）${fmtCpDelta(_cpBefore, _zeroHint)}`);
+    const stackTag = (boosted.hits || 1) >= 2 ? `（連中×${boosted.hits}！）` : '';
+    showZoneToast(`☄️ 強化成功！【${getItemDisplayName(item)}】`, `${lbl} 隨機淬煉 ${enhPctTxt}${stackTag}（${oldTxt} → ${newTxt}，耗 ${costIron}☄️＋${costStones.toLocaleString()}💎）${fmtCpDelta(_cpBefore, _zeroHint)}`);
     renderBagModal(); updateHud(1);
     return true;
   }
@@ -36456,7 +36515,7 @@
         const costIron = getEnhanceIronCost(curEnh);
         const costStones = getEnhanceStoneCost(curItem);
         const canEnhNow = curEnh < itemMaxEnh && haveIron >= costIron && haveStones >= costStones;
-        const enhHint = curEnh < itemMaxEnh ? '均勻+22%(血防+28%)' : (itemMaxEnh < SHURA_MAX_ENHANCE_LV ? '修羅裝可+8' : '已圓滿');
+        const enhHint = curEnh < itemMaxEnh ? '隨機+22%(血防+28%·可累加)' : (itemMaxEnh < SHURA_MAX_ENHANCE_LV ? '修羅裝可+8' : '已圓滿');
         const enhanceBarHtml = `
           <div class="bag-insp-subbox flex items-center justify-between gap-2" style="padding:5px 8px">
             <span class="text-[10.5px] font-bold text-[#fed7aa] truncate">☄️ 強化 <b>+${curEnh}/${itemMaxEnh}</b> <span class="text-[#94a3b8] font-normal">· ${enhHint}</span></span>
@@ -37458,24 +37517,40 @@
       rows.appendChild(row);
     });
 
-    const lootCapped = (p.lootMult || 1) >= LOOT_MULT_CAP - 0.001;
-    const lootDisp = lootCapped ? `${Math.round(p.lootMult*100)}%(滿)` : `${Math.round(p.lootMult*100)}%`;
+    const caps = p.statCaps || {};
+    const isCap = (k, val, defCap) => (val || 0) >= ((caps[k] ? caps[k].cap : defCap) - 0.001);
+    const fmtCapTip = (label, k, defCap, isInt = false, extra = '') => {
+      const c = caps[k] || { cap: defCap, raw: 0 };
+      const capStr = isInt ? `${Math.round(c.cap)}` : `${Math.round(c.cap * 100)}%`;
+      const rawStr = isInt ? `${Math.round(c.raw)}` : `${Math.round(c.raw * 100)}%`;
+      const over = c.raw > c.cap + (isInt ? 0.5 : 0.004);
+      const base = `${label}常駐上限 ${capStr}${over ? `（目前已滿，累計 ${rawStr}）` : ''}`;
+      return ` title="${base}${extra ? ' · ' + extra : ''}"`;
+    };
+    const drCapped    = isCap('dmgReduce', p.dmgReduce, 0.55);
+    const cdrCapped   = isCap('cdr', p.cdr, 0.58);
+    const spdCapped   = (p.speed || 0) >= ((caps.speed ? caps.speed.cap : 390) - 0.5);
+    const critCapped  = isCap('critRate', p.critRate, 0.95);
+    const critMCapped = isCap('critMult', p.critMult, 4.20);
+    const dodgeCapped = isCap('dodge', p.dodge, 0.50);
+    const lootCapped  = isCap('lootMult', p.lootMult, LOOT_MULT_CAP);
     const sum = [
-      ['❤️ 氣血', p.maxHp.toLocaleString()], ['🛡️ 防/減', `${p.armor}/${Math.round(p.dmgReduce*100)}%`],
-      ['⚔️ 攻擊', `${Math.round(p.atkMult*100)}%`], ['🔪 近戰', `${Math.round(p.meleeMult*100)}%`],
-      ['🔮 法術', `${Math.round(p.magicMult*100)}%`], ['🏹 飛劍', `${Math.round(p.rangedMult*100)}%`],
-      ['⚡ 冷卻', `-${Math.round(p.cdr*100)}%`], ['👟 移速', `${Math.round(p.speed)}`],
-      ['💥 暴擊', `${Math.round(p.critRate*100)}%`], ['💢 暴傷', `${Math.round(p.critMult*100)}%`],
-      ['💨 閃避', `${Math.round(p.dodge*100)}%`], ['🎁 掉寶', lootDisp],
+      { k:'❤️ 氣血', v:p.maxHp.toLocaleString(), capped:false, tip:'' },
+      { k:'🛡️ 防/減', v:`${p.armor}/${Math.round(p.dmgReduce*100)}%${drCapped ? '(滿)' : ''}`, mobV:`${p.armor}/${Math.round(p.dmgReduce*100)}%${drCapped ? '滿' : ''}`, capped:drCapped, tip:fmtCapTip('最終減傷', 'dmgReduce', 0.55) },
+      { k:'⚔️ 攻擊', v:`${Math.round(p.atkMult*100)}%`, capped:false, tip:'' },
+      { k:'🔪 近戰', v:`${Math.round(p.meleeMult*100)}%`, capped:false, tip:'' },
+      { k:'🔮 法術', v:`${Math.round(p.magicMult*100)}%`, capped:false, tip:'' },
+      { k:'🏹 飛劍', v:`${Math.round(p.rangedMult*100)}%`, capped:false, tip:'' },
+      { k:'⚡ 冷卻', v:`-${Math.round(p.cdr*100)}%${cdrCapped ? '(滿)' : ''}`, mobV:`-${Math.round(p.cdr*100)}%${cdrCapped ? '滿' : ''}`, capped:cdrCapped, tip:fmtCapTip('冷卻縮減', 'cdr', 0.58, false, '主動神通低於 1.0s 時超限冷卻 100% 轉為獨立終傷與吸血／疊層倍率') },
+      { k:'👟 移速', v:`${Math.round(p.speed)}${spdCapped ? '(滿)' : ''}`, capped:spdCapped, tip:fmtCapTip('移動速度', 'speed', 390, true) },
+      { k:'💥 暴擊', v:`${Math.round(p.critRate*100)}%${critCapped ? '(滿)' : ''}`, mobV:`${Math.round(p.critRate*100)}%${critCapped ? '滿' : ''}`, capped:critCapped, tip:fmtCapTip('暴擊率', 'critRate', 0.95) },
+      { k:'💢 暴傷', v:`${Math.round(p.critMult*100)}%${critMCapped ? '(滿)' : ''}`, capped:critMCapped, tip:fmtCapTip('暴擊傷害', 'critMult', 4.20) },
+      { k:'💨 閃避', v:`${Math.round(p.dodge*100)}%${dodgeCapped ? '(滿)' : ''}`, capped:dodgeCapped, tip:fmtCapTip('閃避率', 'dodge', 0.50) },
+      { k:'🎁 掉寶', v:`${Math.round(p.lootMult*100)}%${lootCapped ? '(滿)' : ''}`, mobV:`${Math.round(p.lootMult*100)}%${lootCapped ? '滿' : ''}`, capped:lootCapped, tip:fmtCapTip('掉寶倍率', 'lootMult', LOOT_MULT_CAP, false, '並小幅加成稀有機緣') },
     ];
-    document.getElementById('statsSummaryPanel').innerHTML = sum.map(([k, v]) => {
-      const tip = k === '🎁 掉寶'
-        ? ' title="裝備／魔核掉寶倍率（常駐上限 500%，並小幅加成稀有機緣）"'
-        : k === '⚡ 冷卻'
-          ? ' title="獨立乘區！主動神通冷卻壓低至 1 秒以下時鎖定流暢節奏，超限冷卻 100% 自動轉為獨立最終傷害與技能吸血／疊層倍率"'
-          : '';
-      return `<div class="flex justify-between bg-[#0f1622] border border-[#334155] rounded px-2 py-1"${tip}><span class="text-[#94a3b8]">${k}</span><span class="font-mono font-black ${k === '🎁 掉寶' && lootCapped ? 'text-[#4ade80]' : 'text-[#fde047]'}">${v}</span></div>`;
-    }).join('') + `<div class="col-span-2 text-[10px] leading-snug text-[#94a3b8] bg-[#0f1622]/70 border border-[#334155]/70 rounded px-2 py-1">⚡ 冷卻低於 <b class="text-[#fde047]">1.0s</b> 時自動鎖定俐落節奏，超限冷卻 <b class="text-[#5eead4]">100% 轉為獨立終傷＋吸血／疊層倍率</b>（堆越高越強）</div>`;
+    document.getElementById('statsSummaryPanel').innerHTML = sum.map(it =>
+      `<div class="flex justify-between items-center gap-1 bg-[#0f1622] border border-[#334155] rounded px-2 py-1"${it.tip}><span class="text-[#94a3b8] whitespace-nowrap">${it.k}</span><span class="font-mono font-black whitespace-nowrap ${it.capped ? 'text-[#4ade80]' : 'text-[#fde047]'}">${it.v}</span></div>`
+    ).join('') + `<div class="col-span-2 text-[10px] leading-snug text-[#94a3b8] bg-[#0f1622]/70 border border-[#334155]/70 rounded px-2 py-1">⚡ 冷卻低於 <b class="text-[#fde047]">1.0s</b> 時自動鎖定俐落節奏，超限冷卻 <b class="text-[#5eead4]">100% 轉為獨立終傷＋吸血／疊層倍率</b>（堆越高越強）</div>`;
     const pwEl = document.getElementById('statsPowerVal');
     if (pwEl) pwEl.textContent = computeCombatPower(p).toLocaleString();
     const stCdxBtn = document.getElementById('btnStatsOpenCodex');
@@ -37486,7 +37561,7 @@
     }
     const mobSum = [sum[0], sum[2], sum[1], sum[8], sum[6], sum[11]];
       const mobSumEl = document.getElementById('statsMobSummary');
-      if (mobSumEl) mobSumEl.innerHTML = mobSum.map(([k, v]) => `<div class="flex justify-between items-center bg-[#0f1622] border border-[#334155] rounded px-1.5 py-0.5"><span class="text-[#94a3b8]">${k}</span><span class="font-mono font-black ${k === '🎁 掉寶' && lootCapped ? 'text-[#4ade80]' : 'text-[#fde047]'}">${v}</span></div>`).join('');
+      if (mobSumEl) mobSumEl.innerHTML = mobSum.map(it => `<div class="flex justify-between items-center gap-0.5 bg-[#0f1622] border border-[#334155] rounded px-1.5 py-0.5"${it.tip}><span class="text-[#94a3b8] whitespace-nowrap">${it.k}</span><span class="font-mono font-black whitespace-nowrap ${it.capped ? 'text-[#4ade80]' : 'text-[#fde047]'}">${it.mobV || it.v}</span></div>`).join('');
   }
 
   function allocateAttr(id, amt) {
@@ -40695,6 +40770,94 @@
   }
 
   // ==================== UNIFIED REWARD & EXCHANGE HALL NPC MODAL (凌玉靈・仙寶賞庫) ====================
+  function getClaimableRealmTreasureCount(chOverride = null) {
+    const ch = chOverride || (saveData && saveData.char) || {};
+    const rt = ch.realmTier || 0;
+    if (!ch.sectId || !SECTS[ch.sectId]) return 0;
+    const cl = (saveData && saveData.realmTreasureClaimed && typeof saveData.realmTreasureClaimed === 'object')
+      ? saveData.realmTreasureClaimed : { t2: false, t5: false };
+    let cnt = 0;
+    if (rt >= 2 && !cl.t2) cnt++;
+    if (rt >= 5 && !cl.t5) cnt++;
+    return cnt;
+  }
+
+  function claimRealmTreasureReward(tierKey) {
+    if (tierKey !== 't2' && tierKey !== 't5') return false;
+    const reqTier = tierKey === 't5' ? 5 : 2;
+    const tierLbl = tierKey === 't5' ? '化神期' : '築基期';
+    const ch = (saveData && saveData.char) || {};
+    if ((ch.realmTier || 0) < reqTier || !ch.sectId || !SECTS[ch.sectId]) {
+      sfx.hurt();
+      showZoneToast(`🔒 尚未達成【${tierLbl}】`, `須突破至${tierLbl}並拜入宗門後方可於寶庫領取此通天法寶贈禮！`);
+      return false;
+    }
+    if (!saveData.realmTreasureClaimed || typeof saveData.realmTreasureClaimed !== 'object') {
+      saveData.realmTreasureClaimed = { t2: false, t5: false };
+    }
+    if (saveData.realmTreasureClaimed[tierKey]) {
+      sfx.hurt();
+      showZoneToast(`✓ 已領取【${tierLbl}】破境法寶贈禮`, '每位角色於築基期與化神期各限領 1 次！');
+      return false;
+    }
+    if (!saveData.treasures || typeof saveData.treasures !== 'object') saveData.treasures = {};
+    if (!Array.isArray(saveData.equippedTreasures)) saveData.equippedTreasures = [];
+    const _cpBefore = computeCombatPower(getLiveCharForCp());
+
+    // 1) Strictly roll an unowned same-sect or universal treasure
+    const tr = rollTreasureDrop(ch, 'sectOrUniv');
+    if (tr) {
+      saveData.treasures[tr.id] = Math.max(1, Number(saveData.treasures[tr.id]) || 0);
+      saveData.realmTreasureClaimed[tierKey] = true;
+      let autoEq = false;
+      if (saveData.equippedTreasures.length < getMaxEquippedTreasures(ch) && canEquipTreasure(tr.id, ch).ok && !saveData.equippedTreasures.includes(tr.id)) {
+        saveData.equippedTreasures.push(tr.id);
+        autoEq = true;
+      }
+      syncMilestoneMounts(false);
+      if (state) recalcStats();
+      writeSave(true); sfx.breakthrough();
+      const scopeTag = tr.sect ? `【${SECTS[tr.sect].name}專屬】` : '【全門派通用】';
+      showZoneToast(
+        `🏺 ${tierLbl}破境贈禮！獲得【${tr.icon} ${tr.name}】`,
+        `${scopeTag}${autoEq ? ' 已自動納入本命溫養！' : ' 已收錄至通天法寶閣！'}${fmtCpDelta(_cpBefore)}`,
+        4200
+      );
+      renderXutianModal(); updateHud(1);
+      return tr;
+    }
+
+    // 2) Fallback if player already owns ALL same-sect & universal treasures: free +1 upgrade to a random non-maxed sect/univ treasure, else any unowned treasure, else 45 Xutian Essence
+    const upgCands = TREASURES.filter(t => (t.sect === null || t.sect === ch.sectId) && (saveData.treasures[t.id] || 0) > 0 && (saveData.treasures[t.id] || 0) < MAX_TREASURE_LEVEL);
+    if (upgCands.length) {
+      const upTr = upgCands[Math.floor(Math.random() * upgCands.length)];
+      saveData.treasures[upTr.id] = Math.min(MAX_TREASURE_LEVEL, (saveData.treasures[upTr.id] || 1) + 1);
+      saveData.realmTreasureClaimed[tierKey] = true;
+      if (state) recalcStats();
+      writeSave(true); sfx.breakthrough();
+      showZoneToast(`🏺 ${tierLbl}破境贈禮轉化！【${upTr.icon} ${upTr.name}】升至 Lv.${saveData.treasures[upTr.id]}`, `您已集齊全部本宗與通用法寶，自動免費精進 1 級！${fmtCpDelta(_cpBefore)}`, 4200);
+      renderXutianModal(); updateHud(1);
+      return upTr;
+    }
+    const anyTr = rollTreasureDrop(ch, 'random');
+    if (anyTr) {
+      saveData.treasures[anyTr.id] = 1;
+      saveData.realmTreasureClaimed[tierKey] = true;
+      syncMilestoneMounts(false);
+      if (state) recalcStats();
+      writeSave(true); sfx.breakthrough();
+      showZoneToast(`🏺 ${tierLbl}破境贈禮！獲得【${anyTr.icon} ${anyTr.name}】`, `本宗與通用法寶已全數圓滿，改贈未擁有通天法寶收錄圖鑑！${fmtCpDelta(_cpBefore)}`, 4200);
+      renderXutianModal(); updateHud(1);
+      return anyTr;
+    }
+    saveData.xutianEssence = (saveData.xutianEssence || 0) + 45;
+    saveData.realmTreasureClaimed[tierKey] = true;
+    writeSave(true); sfx.breakthrough();
+    showZoneToast(`✨ ${tierLbl}破境贈禮轉化！獲得 ✨ 虛天精魄 ×45`, '全部 66 件通天法寶均已滿級圓滿，折換為虛天精魄！', 4000);
+    renderXutianModal(); updateHud(1);
+    return true;
+  }
+
   function openXutianTreasuryModal(preferredTab = null) {
     if (scene !== 'town') {
       showZoneToast('🏛️ 請回主城拜訪凌玉靈・仙寶賞庫', '戰鬥中無法開啟寶箱或兌換賞庫物品，請先完成秘境或回城！');
@@ -40707,7 +40870,7 @@
     } else if (preferredTab === 'treasury') {
       xutianTab = 'xutian';
     } else {
-      xutianTab = getTotalSeasonChests() > 0 ? 'season' : 'xutian';
+      xutianTab = getClaimableRealmTreasureCount() > 0 ? 'xutian' : (getTotalSeasonChests() > 0 ? 'season' : 'xutian');
     }
     renderXutianModal();
     document.getElementById('xutianOverlay').classList.remove('hidden');
@@ -40839,6 +41002,7 @@
     xutianTab = curTab;
 
     const totalChests = getTotalSeasonChests();
+    const realmTrCnt = getClaimableRealmTreasureCount(ch);
     const dailyCnt = typeof getDailyClaimableCount === 'function' ? getDailyClaimableCount() : 0;
 
     // Update 3-tab active states & live badges
@@ -40855,7 +41019,17 @@
     const sb = document.getElementById('xtTabSeasonBadge');
     if (sb) { if (totalChests > 0) { sb.textContent = totalChests; sb.classList.remove('hidden'); } else sb.classList.add('hidden'); }
     const xb = document.getElementById('xtTabXutianBadge');
-    if (xb) xb.textContent = `${ess}✨`;
+    if (xb) {
+      if (realmTrCnt > 0) {
+        xb.textContent = `🏺可領×${realmTrCnt}`;
+        xb.className = 'px-1.5 py-0.5 rounded-full text-[9.5px] font-mono font-black';
+        xb.style.background = '#eab308'; xb.style.color = '#1c1917';
+      } else {
+        xb.textContent = `${ess}✨`;
+        xb.className = 'text-[9.5px] font-mono text-[#5eead4]';
+        xb.style.background = ''; xb.style.color = '';
+      }
+    }
     const db = document.getElementById('xtTabDailyBadge');
     if (db) { if (dailyCnt > 0) { db.textContent = dailyCnt; db.classList.remove('hidden'); } else db.classList.add('hidden'); }
 
@@ -40865,7 +41039,7 @@
         ? (totalChests > 0 ? `待開寶箱 ×${totalChests}` : 'S1・啟程 賞庫')
         : curTab === 'daily'
           ? (dailyCnt > 0 ? `可領懸賞 ×${dailyCnt}` : '每日仙緣')
-          : `補天丹 ${bt.eaten}/${BUTIAN_PILL_MAX}`;
+          : (realmTrCnt > 0 ? `🏺 破境法寶 ×${realmTrCnt}` : `補天丹 ${bt.eaten}/${BUTIAN_PILL_MAX}`);
     }
 
     const strip = document.getElementById('xutianResStrip');
@@ -41053,9 +41227,34 @@
       return;
     }
 
-    // ---- TAB 2: 🏯 虛天寶庫 (補天丹 + 虛天精魄兌換) ----
+    // ---- TAB 2: 🏯 虛天寶庫 (破境法寶贈禮 + 補天丹 + 虛天精魄兌換) ----
     const ownedTrCnt = Object.keys(saveData.treasures || {}).filter(id => saveData.treasures[id] > 0 && TREASURE_MAP[id]).length;
     const unownedTrCnt = Math.max(0, TREASURES.length - ownedTrCnt);
+    const rtCl = (saveData.realmTreasureClaimed && typeof saveData.realmTreasureClaimed === 'object') ? saveData.realmTreasureClaimed : { t2: false, t5: false };
+    const sectDisp = (ch.sectId && SECTS[ch.sectId]) ? `${SECTS[ch.sectId].icon}${SECTS[ch.sectId].name}` : '本門派';
+    const mkRealmTrCard = (key, title, reqTier, accent, bg) => {
+      const unlocked = (ch.realmTier || 0) >= reqTier && !!(ch.sectId && SECTS[ch.sectId]);
+      const claimed = !!rtCl[key];
+      const canClaim = unlocked && !claimed;
+      return `<div class="rounded-lg border p-2.5 flex items-center justify-between gap-2" style="border-color:${canClaim ? '#fde047' : claimed ? '#166534' : accent};background:${canClaim ? 'rgba(113,63,18,0.38)' : claimed ? 'rgba(15,29,22,0.75)' : bg}">
+        <div class="min-w-0">
+          <div class="font-black text-xs text-[#fef3c7]">${title}</div>
+          <div class="text-[10px] text-[#cbd5e1]">必出 <b>${sectDisp}專屬或全門派通用</b> 隨機通天法寶 ×1</div>
+        </div>
+        <button type="button" data-xt-realm-tr="${key}" class="xian-btn ${canClaim ? 'xian-btn-gold' : ''} px-2.5 py-1.5 text-[11px] font-black shrink-0 whitespace-nowrap${canClaim ? '' : ' opacity-65'}" ${canClaim ? '' : 'disabled'}>${claimed ? '✓ 已領取' : canClaim ? '🎁 立即領取' : `🔒 ${reqTier === 5 ? '化神解鎖' : '築基解鎖'}`}</button>
+      </div>`;
+    };
+    const realmGiftBlock = `
+      <div class="rounded-xl border-2 p-2.5 sm:p-3 space-y-2" style="border-color:${realmTrCnt > 0 ? '#fde047' : '#a855f7'};background:linear-gradient(135deg,rgba(46,16,74,0.68),rgba(20,28,44,0.85))">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <span class="font-brush font-black text-sm text-[#fde047]">🏺 破境通天法寶贈禮（築基／化神各 1 件）</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-black/40 border border-[#c084fc]/60 text-[#e9d5ff]">保證本門派或通用 · 已破境角色可立即補領</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${mkRealmTrCard('t2', '🔵 築基期破境禮（Lv.30+）', 2, 'rgba(59,130,246,0.65)', 'rgba(15,23,42,0.75)')}
+          ${mkRealmTrCard('t5', '🟣 化神期破境禮（Lv.150+）', 5, 'rgba(192,132,252,0.65)', 'rgba(30,18,46,0.75)')}
+        </div>
+      </div>`;
     const canEat = pills > 0 && bt.eaten < cap && bt.eaten < BUTIAN_PILL_MAX;
     const isPillMaxed = bt.eaten >= BUTIAN_PILL_MAX;
     const eatBtnLbl = isPillMaxed
@@ -41066,6 +41265,7 @@
           ? '💊 尚無補天丹可服用'
           : `💊 立即服用 1 顆補天丹（持有 ${pills} 顆）`;
     body.innerHTML = `
+      ${realmGiftBlock}
       <div class="bg-[#1b160c] border-2 border-[#eab308] rounded-xl p-3 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-1.5">
           <span class="font-brush font-black text-sm text-[#fef08a]">💊 補天丹・永久道基淬煉（${bt.eaten} / ${BUTIAN_PILL_MAX} 顆）</span>
@@ -41117,6 +41317,9 @@
           </div>
         </div>
       </div>`;
+    body.querySelectorAll('button[data-xt-realm-tr]').forEach(btn => {
+      btn.onclick = () => claimRealmTreasureReward(btn.dataset.xtRealmTr);
+    });
     const bEat = body.querySelector('#btnEatButian'); if (bEat) bEat.onclick = () => eatButianPill();
     const bTe = body.querySelector('#btnTransButianEss'); if (bTe) bTe.onclick = () => transmuteButianPill('essence');
     const bTs = body.querySelector('#btnTransButianShards'); if (bTs) bTs.onclick = () => transmuteButianPill('shards');
@@ -41188,10 +41391,14 @@
     if (!state) return; if (activeModal === 'bag') closeAllModals(false); activeModal = 'pause'; pauseMobPage = 0;
     const p = state.player, r = REALMS[p.realmTier], s = p.sectId ? SECTS[p.sectId] : null;
     document.getElementById('pauseTitle').textContent = `${s ? s.name + '・' : ''}${r.name} Lv.${p.level} · 局內Lv.${p.runLevel}`;
+    const pCaps = p.statCaps || {};
+    const pCritCap = (p.critRate || 0) >= ((pCaps.critRate ? pCaps.critRate.cap : 0.95) - 0.001);
+    const pCdrCap  = (p.cdr || 0) >= ((pCaps.cdr ? pCaps.cdr.cap : 0.58) - 0.001);
+    const pLootCap = (p.lootMult || 1) >= LOOT_MULT_CAP - 0.001;
     document.getElementById('pauseStatsGrid').innerHTML = `
       <div>❤️ 氣血：<b>${p.maxHp.toLocaleString()}</b></div><div>⚔️ 總傷：<b>${Math.round(p.atkMult*100)}%</b></div>
-      <div>💥 暴擊：<b>${Math.round(p.critRate*100)}%</b></div><div title="低於 1.0s 自動轉為獨立終傷與吸血／疊層倍率">⚡ 冷卻：<b>-${Math.round(p.cdr*100)}%</b></div>
-      <div>🎁 掉寶：<b>${Math.round(p.lootMult*100)}%</b></div><div>💎 靈石：<b>${Math.round(p.stoneMult*100)}%</b></div>
+      <div>💥 暴擊：<b class="${pCritCap ? 'text-[#4ade80]' : ''}">${Math.round(p.critRate*100)}%${pCritCap ? '(滿)' : ''}</b></div><div title="低於 1.0s 自動轉為獨立終傷與吸血／疊層倍率">⚡ 冷卻：<b class="${pCdrCap ? 'text-[#4ade80]' : ''}">-${Math.round(p.cdr*100)}%${pCdrCap ? '(滿)' : ''}</b></div>
+      <div>🎁 掉寶：<b class="${pLootCap ? 'text-[#4ade80]' : ''}">${Math.round(p.lootMult*100)}%${pLootCap ? '(滿)' : ''}</b></div><div>💎 靈石：<b>${Math.round(p.stoneMult*100)}%</b></div>
       <div class="col-span-2 sm:col-span-3 text-[10px] font-normal text-[#94a3b8] pt-0.5 border-t border-[#334155]/60">⚡ 技能冷卻低於 <b class="text-[#fde047]">1.0s</b> 時，超限冷卻自動 100% 轉為獨立終傷與吸血／疊層倍率</div>`;
     renderPauseSkills();
     document.getElementById('pauseOverlay').classList.remove('hidden');
@@ -41328,6 +41535,8 @@
     }
     const specialLabels = {
       nascent_soul:       { icon:'👑', name:'元嬰法相天雷', color:'#fde047' },
+      jindan_pulse:       { icon:'🌟', name:'金丹靈壓震爆', color:'#f59e0b' },
+      qi_veil_burst:      { icon:'💧', name:'護體靈光震波', color:'#5eead4' },
       sp_puppet_assist:   { icon:'🤖', name:'大衍協戰傀儡', color:'#fde047' },
       gh_soul_assist:     { icon:'👻', name:'百鬼協戰怨靈', color:'#c084fc' },
       wind_dash:          { icon:'🌬️', name:'築基御風殘影', color:'#38bdf8' },
@@ -41344,6 +41553,8 @@
       root_frost_nova:    { icon:'❄️', name:'靈根寒霜新星', color:'#7dd3fc' },
       tr_poison_pulse:    { icon:'🧪', name:'法寶萬毒共振', color:'#4ade80' },
       rogue_set5_swords:  { icon:'☯️', name:'百家歸一・五行劍氣', color:'#5eead4' },
+      anc_kunpeng_burst:  { icon:'🦅', name:'鯤鵬風雷爆', color:'#38bdf8' },
+      anc_qiankun_burst:  { icon:'☁️', name:'步步生蓮震', color:'#fde047' },
     };
     const barCap = isShortMob() ? 3 : (mob ? 4 : 6);
     const sorted = Object.entries(p.damageLog).sort((a, b) => b[1] - a[1]).slice(0, barCap), maxD = sorted.length ? sorted[0][1] : 1;
@@ -41669,16 +41880,17 @@
     const hxb = document.getElementById('hudCodexBadge'); if (hxb) hxb.textContent = `${cdxHud.totalUnlocked}/${cdxHud.totalMax}`;
     const dxc = document.getElementById('dockCodexCount'); if (dxc) dxc.textContent = `${cdxHud.totalUnlocked}`;
     const _totCh = typeof getTotalSeasonChests === 'function' ? getTotalSeasonChests() : 0;
+    const _rtClm = typeof getClaimableRealmTreasureCount === 'function' ? getClaimableRealmTreasureCount() : 0;
     const dxt = document.getElementById('dockXutianEssCount');
-    if (dxt) dxt.textContent = _totCh > 0 ? `🎁${_totCh}` : `${Math.max(0, Math.round(Number(saveData.xutianEssence) || 0))}✨`;
+    if (dxt) dxt.textContent = _rtClm > 0 ? `🏺${_rtClm}` : _totCh > 0 ? `🎁${_totCh}` : `${Math.max(0, Math.round(Number(saveData.xutianEssence) || 0))}✨`;
     const dtb = document.getElementById('dockTreasuryBadge');
     if (dtb) {
       const _dClm = typeof getDailyClaimableCount === 'function' ? getDailyClaimableCount() : 0;
-      const _totNotif = _totCh + _dClm;
+      const _totNotif = _totCh + _rtClm + _dClm;
       if (_totNotif > 0) {
         dtb.textContent = _totNotif;
-        dtb.style.background = _totCh > 0 ? '#eab308' : '#ef4444';
-        dtb.style.color = _totCh > 0 ? '#1c1917' : '#ffffff';
+        dtb.style.background = (_totCh > 0 || _rtClm > 0) ? '#eab308' : '#ef4444';
+        dtb.style.color = (_totCh > 0 || _rtClm > 0) ? '#1c1917' : '#ffffff';
         dtb.classList.remove('hidden');
       } else {
         dtb.classList.add('hidden');
