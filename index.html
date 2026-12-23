@@ -2108,6 +2108,7 @@
   }
   .wd-cos-card:hover { border-color: #d4b26a !important; }
   .wd-cos-card.equipped { border-color: #5ca689 !important; background: rgba(24,56,46,0.58) !important; }
+  .wd-cos-card.owned { border-color: rgba(94,234,212,0.55) !important; background: rgba(16,44,42,0.50) !important; }
   .wd-cos-card.preview { border-color: #d4b26a !important; background: rgba(66,48,22,0.52) !important; }
   .cc-custom-box {
     background: rgba(14, 22, 23, 0.72) !important;
@@ -2311,8 +2312,8 @@
     .bag-filter-pill { text-align: center; padding: 3px 2px; font-size: 10px; overflow: hidden; text-overflow: ellipsis; }
     .bag-action-row { flex-direction: column; align-items: stretch; gap: 5px; }
     .bag-action-top { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; width: 100%; }
-    .bag-sell-group { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; width: 100%; }
-    .bag-calm-btn { text-align: center; padding: 4px 2px; font-size: 9.5px; overflow: hidden; text-overflow: ellipsis; }
+    .bag-sell-group { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; width: 100%; }
+    .bag-calm-btn { text-align: center; padding: 4px 1px; font-size: 9px; overflow: hidden; text-overflow: ellipsis; }
     .bag-insp-card { padding: 9px 10px; gap: 7px; }
     .bag-insp-stats { font-size: 10.5px; column-gap: 6px; }
   }
@@ -3646,7 +3647,8 @@
                 <div class="bag-sell-group">
                   <button id="btnSellJunk" class="bag-calm-btn" style="border-color:rgba(248,113,113,0.45);color:#fecaca;">💰 售白/藍</button>
                   <button id="btnSellRare" class="bag-calm-btn" style="border-color:rgba(234,179,8,0.45);color:#fef08a;" title="一鍵販賣儲物袋中符合條件的黃裝（永遠保護已鎖定與已鑲魔核裝備）">🟡 售黃裝</button>
-                  <button id="btnSellLegend" class="bag-calm-btn" style="border-color:rgba(249,115,22,0.48);color:#fed7aa;" title="一鍵販賣儲物袋中符合條件的【🟠 普通暗金】（永遠保護 🟣 真＊暗金、🔴 上古＊暗金、🟢 綠套、🩵 上古＊綠套、已鎖定與已鑲魔核裝備）">🟠 售普通暗金</button>
+                  <button id="btnSellLegend" class="bag-calm-btn" style="border-color:rgba(249,115,22,0.48);color:#fed7aa;" title="一鍵販賣儲物袋中符合條件的【🟠 暗金】（永遠保護 🟣 真＊暗金、🔴 上古＊暗金、🟢 綠套、🩵 上古＊綠套、已鎖定與已鑲魔核裝備）">🟠 售暗金</button>
+                  <button id="btnSellTrueLegend" class="bag-calm-btn" style="border-color:rgba(192,132,252,0.55);color:#e9d5ff;" title="一鍵販賣儲物袋中符合條件的【🟣 真＊暗金】（含二次確認防誤賣；永遠保護 🔴 上古＊暗金、🟢 綠套、🩵 上古＊綠套、已鎖定與已鑲魔核裝備）">🟣 售真暗金</button>
                   <button id="btnSellUnusable" class="bag-calm-btn" style="border-color:rgba(148,163,184,0.45);color:#cbd5e1;" title="一鍵販賣儲物袋中已鑑定但目前無法穿戴的裝備（永遠保護未鑑定、🟣 真＊暗金、🟢 綠套、🔴 上古＊暗金、🩵 上古＊綠套、已鎖定與已鑲魔核裝備）">🚫 售不能穿</button>
                 </div>
               </div>
@@ -9452,7 +9454,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.107';
+  const CLIENT_BUILD = '1.0.108';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -21258,8 +21260,12 @@
 
   let scene = 'title', townTime = 0, activeModal = null, state = null;
   let bagPendingNewLoot = 0, _bagLiveLastHudTs = 0;
-  function isCombatPausedModal() { return !!(activeModal && activeModal !== 'bag'); }
+  // v1.0.108: 除了明確按暫停與強制抉擇視窗外，裝備／仙資／魔核／靈寵／騎寵／法寶／圖鑑／外觀開啟時皆不暫停打怪！
+  const LIVE_COMBAT_MODALS = new Set(['bag', 'stats', 'cores', 'pets', 'mounts', 'treasure', 'codex', 'wardrobe']);
+  function isLiveCombatModal(m = activeModal) { return !!(m && LIVE_COMBAT_MODALS.has(m)); }
+  function isCombatPausedModal() { return !!(activeModal && !LIVE_COMBAT_MODALS.has(activeModal)); }
   function isLiveCombatBag() { return scene === 'combat' && !!state && activeModal === 'bag'; }
+  function isLiveCombatAny() { return scene === 'combat' && !!state && LIVE_COMBAT_MODALS.has(activeModal); }
   function commitPendingCombatStones() {
     if (!state || !saveData) return 0;
     const d = Math.max(0, (state.stonesEarned || 0) - (state.stonesCommitted || 0));
@@ -27008,8 +27014,8 @@
 
   function processPendingModals() {
     if (scene !== 'combat' || !state || isCombatPausedModal()) return;
-    if (activeModal === 'bag') {
-      // Keep bag unobstructed during live combat: silently auto-pick if autoHunt is on; queue manual picks/breakthroughs!
+    if (isLiveCombatModal()) {
+      // Keep non-pausing modals unobstructed during live combat: silently auto-pick if autoHunt is on; queue manual picks/breakthroughs!
       if (state.openingActiveDraftPending && autoHunt && state.pendingRealms.length === 0) {
         state.openingActiveDraftPending = false;
         autoPickRecommendedSkill(rollLevelUpChoices(state.player, true));
@@ -28376,7 +28382,7 @@
         state.activeEvent = null;
         return;
       }
-      if (activeModal === 'bag') closeAllModals(false);
+      if (isLiveCombatModal()) closeAllModals(false);
       activeModal = 'event';
       document.getElementById('evModalIcon').textContent = '🏮';
       document.getElementById('evModalTitle').textContent = '聚靈古碑・血祭賭運';
@@ -28462,7 +28468,7 @@
         state.activeEvent = null;
         return;
       }
-      if (activeModal === 'bag') closeAllModals(false);
+      if (isLiveCombatModal()) closeAllModals(false);
       activeModal = 'event';
       document.getElementById('evModalIcon').textContent = '🧙';
       document.getElementById('evModalTitle').textContent = '奇淵島黑市商隊';
@@ -29386,7 +29392,7 @@
     let mx = 0, my = 0;
     if (keys['w'] || keys['arrowup']) my -= 1; if (keys['s'] || keys['arrowdown']) my += 1;
     if (keys['a'] || keys['arrowleft']) mx -= 1; if (keys['d'] || keys['arrowright']) mx += 1;
-    if (activeModal === 'bag') { mx = 0; my = 0; }
+    if (isLiveCombatModal()) { mx = 0; my = 0; }
     else if (mx === 0 && my === 0 && touchOrigin && touchCur) { const dx = touchCur.x - touchOrigin.x, dy = touchCur.y - touchOrigin.y; if (Math.hypot(dx, dy) > 8) { mx = dx; my = dy; } }
     else if (mx === 0 && my === 0 && pointerDown) { const dx = pointerPos.x - viewW / 2, dy = pointerPos.y - viewH / 2; if (Math.hypot(dx, dy) > 16) { mx = dx; my = dy; } }
     if (mx !== 0 || my !== 0) {
@@ -34124,8 +34130,7 @@
 
   function openTreasureModal() {
     if (scene !== 'town' && scene !== 'combat') return;
-    if (activeModal === 'bag') closeAllModals(false);
-    if (activeModal === 'pause') document.getElementById('pauseOverlay').classList.add('hidden');
+    closeAllModals(false);
     activeModal = 'treasure';
     treasureMode = 'owned'; treasureMobTab = 'owned'; treasureFilter = 'all'; treasureMobPage = 0;
     renderTreasureModal();
@@ -36002,8 +36007,7 @@
 
   function openCoreModal(keepFilters = false) {
     if (scene !== 'town' && scene !== 'combat') return;
-    if (activeModal === 'pause') document.getElementById('pauseOverlay').classList.add('hidden');
-    if (activeModal === 'bag') closeAllModals(false);
+    closeAllModals(false);
     activeModal = 'cores';
     if (!keepFilters) {
       coreMobTab = 'owned';
@@ -37975,8 +37979,14 @@
     const sellLegendBtn = document.getElementById('btnSellLegend');
     if (sellLegendBtn) {
       const legSellCnt = saveData.bag.filter(it => isPlainLegendaryItem(it) && canBulkSellItem(it)).length;
-      sellLegendBtn.textContent = legSellCnt > 0 ? `${mob ? '普暗金' : '🟠 售普通暗金'}(${legSellCnt})` : (mob ? '普暗金' : '🟠 售普通暗金');
+      sellLegendBtn.textContent = legSellCnt > 0 ? `${mob ? '暗金' : '🟠 售暗金'}(${legSellCnt})` : (mob ? '售暗金' : '🟠 售暗金');
       sellLegendBtn.classList.toggle('opacity-60', legSellCnt === 0);
+    }
+    const sellTrueLegBtn = document.getElementById('btnSellTrueLegend');
+    if (sellTrueLegBtn) {
+      const trueLegCnt = saveData.bag.filter(it => isTrueLegendaryItem(it) && canBulkSellItem(it)).length;
+      sellTrueLegBtn.textContent = trueLegCnt > 0 ? `${mob ? '真暗金' : '🟣 售真暗金'}(${trueLegCnt})` : (mob ? '真暗金' : '🟣 售真暗金');
+      sellTrueLegBtn.classList.toggle('opacity-60', trueLegCnt === 0);
     }
     const sellUnusableBtn = document.getElementById('btnSellUnusable');
     if (sellUnusableBtn) {
@@ -40814,6 +40824,7 @@
   }
   function openWardrobeModal(tab = 'base') {
     if (!saveData || !saveData.char) return;
+    closeAllModals(false);
     const g = normalizeGender(saveData.char.gender);
     const owned = getEffectiveOwnedCosmetics(saveData);
     wdState = {
@@ -40933,20 +40944,38 @@
           <div class="text-[10.5px] font-bold truncate" style="color:${def ? (isOwned ? '#4ade80' : '#fde047') : '#64748b'}">${def ? (isOwned ? `✓ ${def.name}` : `👁 ${def.name}`) : '尚未配戴'}</div>
         </div>`;
       }).join('');
-      const fBtns = visSlots.length > 1
-        ? [{ id: 'all', label: '全部' }, ...visSlots.map(s => ({ id: s.id, label: `${s.icon} ${s.name}` }))].map(x =>
-            `<button type="button" data-wd-sfilt="${x.id}" class="wd-pill wd-pill-sm${wdState.slotFilter === x.id ? ' on' : ''}">${x.label}</button>`
-          ).join('')
-        : '';
-      const list = visCos.filter(c => visSlots.length <= 1 || wdState.slotFilter === 'all' || c.slot === wdState.slotFilter);
-      const cosCards = list.map(c => {
+      const fBtns = [
+        { id: 'owned', label: `✅ 已取得(${ownedVisCnt})` },
+        { id: 'all', label: `全部(${visCos.length})` },
+        ...(visSlots.length > 1 ? visSlots.map(s => ({ id: s.id, label: `${s.icon} ${s.name}` })) : []),
+      ].map(x =>
+        `<button type="button" data-wd-sfilt="${x.id}" class="wd-pill wd-pill-sm${wdState.slotFilter === x.id ? ' on' : ''}">${x.label}</button>`
+      ).join('');
+      const list = visCos
+        .filter(c => {
+          if (wdState.slotFilter === 'owned') return !!owned[c.id];
+          if (visSlots.length <= 1 || wdState.slotFilter === 'all') return true;
+          return c.slot === wdState.slotFilter;
+        })
+        .sort((a, b) => {
+          const rankOf = (c) => {
+            const isO = !!owned[c.id];
+            const isOn = !!(wdState.cos && wdState.cos[c.slot] === c.id);
+            if (isO && isOn) return 0;
+            if (isO) return 1;
+            if (getPendingSeasonCosmeticSource(c.id, saveData)) return 2;
+            return 3;
+          };
+          return rankOf(a) - rankOf(b);
+        });
+      const cosCards = list.length ? list.map(c => {
         const isOwned = !!owned[c.id];
         const isOn = !!(wdState.cos && wdState.cos[c.slot] === c.id);
-        const cls = isOn ? (isOwned ? 'wd-cos-card equipped' : 'wd-cos-card preview') : 'wd-cos-card';
+        const cls = isOn ? (isOwned ? 'wd-cos-card equipped' : 'wd-cos-card preview') : (isOwned ? 'wd-cos-card owned' : 'wd-cos-card');
         const pendS = !isOwned ? getPendingSeasonCosmeticSource(c.id, saveData) : null;
         // 依需求：賽季外觀清單不顯示金／銀／銅階級標籤
         const badge = isOwned
-          ? (isOn ? '<span style="color:#4ade80;font-weight:900">✓ 已穿戴</span>' : '<span style="color:#5eead4;font-weight:900">點擊穿戴</span>')
+          ? (isOn ? '<span style="color:#4ade80;font-weight:900">✓ 已穿戴</span>' : '<span style="color:#5eead4;font-weight:900">✓ 已取得 · 點穿戴</span>')
           : (isOn
               ? '<span style="color:#fde047;font-weight:900">👁️ 預覽中（點卸除）</span>'
               : (pendS
@@ -40967,7 +40996,10 @@
             </div>
           </div>
         </div>`;
-      }).join('');
+      }).join('') : `<div class="col-span-full rounded-lg border border-[#334155] bg-black/35 p-4 text-center text-[11px] text-[#94a3b8] space-y-1">
+        <div class="font-black text-[#e2e8f0]">尚未取得任何賽季外觀</div>
+        <div>達成 S1 賽季里程碑（Lv.100／Lv.150／Lv.200／修羅 20）即可至「🏛️ 凌玉靈・仙寶賞庫」開啟賽季寶箱，已取得外觀將永久保存於帳號並集中顯示於此！</div>
+      </div>`;
       const stripStyle = visSlots.length === 1 ? ' style="grid-template-columns:1fr"' : '';
       const filterRowHtml = (fBtns || unownedPrev.length)
         ? `<div class="flex items-center justify-between gap-1.5 flex-wrap">
@@ -42000,7 +42032,7 @@
   }
   function openXutianChoiceModal() {
     if (!state || !state.isXutian) return;
-    if (activeModal === 'bag') closeAllModals(false);
+    if (isLiveCombatModal()) closeAllModals(false);
     activeModal = 'xutian_choice';
     const curFl = XUTIAN_FLOORS[state.xutianFloor - 1] || XUTIAN_FLOORS[0];
     const nextFl = XUTIAN_FLOORS[state.xutianFloor] || null;
@@ -42135,7 +42167,7 @@
   }
   function openXutianRetreatConfirm() {
     if (!state || !state.isXutian) return;
-    if (activeModal === 'bag' || activeModal === 'pause') closeAllModals(false);
+    if (isLiveCombatModal() || activeModal === 'pause') closeAllModals(false);
     activeModal = 'xt_retreat';
     const raw = state.xutianLoot || { shards: 0, tickets: 0, essence: 0, pills: 0 };
     const hasLoot = (raw.shards + raw.tickets + raw.essence + raw.pills) > 0;
@@ -42774,7 +42806,7 @@
   }
 
   function openPauseModal() {
-    if (!state) return; if (activeModal === 'bag') closeAllModals(false); activeModal = 'pause'; pauseMobPage = 0;
+    if (!state) return; if (isLiveCombatModal()) closeAllModals(false); activeModal = 'pause'; pauseMobPage = 0;
     const p = state.player, r = REALMS[p.realmTier], s = p.sectId ? SECTS[p.sectId] : null;
     document.getElementById('pauseTitle').textContent = `${s ? s.name + '・' : ''}${r.name} Lv.${p.level} · 局內Lv.${p.runLevel}`;
     const pCaps = p.statCaps || {};
@@ -42793,7 +42825,7 @@
 
   function openEndModal(win) {
     if (state) state.endOpened = true;
-    if (activeModal === 'bag') closeAllModals(false);
+    if (isLiveCombatModal()) closeAllModals(false);
     const pb = document.getElementById('postBossActionBar'); if (pb) pb.classList.add('hidden');
     if (state && state.isXutian && !state.xutianFinalCommitted) commitXutianLoot(!!win);
     activeModal = 'end'; syncPlayerToSave(true);
@@ -43555,16 +43587,16 @@
       else if (!activeModal) openTownWarpModal();
       return;
     }
-    if (k === 'i' && scene === 'combat') { if (activeModal === 'bag') closeAllModals(); else if (!activeModal) openBagModal(); return; }
-    if (k === 'k' && scene === 'combat') { if (activeModal === 'cores') closeAllModals(); else if (!activeModal) openCoreModal(); return; }
-    if (k === 'p' && scene === 'combat') { if (activeModal === 'pets') closeAllModals(); else if (!activeModal) openPetModal(); return; }
-    if (k === 'm' && scene === 'combat') { if (activeModal === 'mounts') closeAllModals(); else if (!activeModal) openMountModal(); return; }
-    if (k === 'j' && scene === 'combat') { if (activeModal === 'codex') closeAllModals(); else if (!activeModal) openCodexModal(); return; }
-    if (k === 't' && scene === 'combat') { if (activeModal === 'treasure') closeAllModals(); else if (!activeModal) openTreasureModal(); return; }
-    if (k === 'c' && scene === 'combat') { if (activeModal === 'stats') closeAllModals(); else if (!activeModal) openStatsModal(); return; }
+    if (k === 'i' && scene === 'combat') { if (activeModal === 'bag') closeAllModals(); else if (!activeModal || isLiveCombatModal()) openBagModal(); return; }
+    if (k === 'k' && scene === 'combat') { if (activeModal === 'cores') closeAllModals(); else if (!activeModal || isLiveCombatModal()) openCoreModal(); return; }
+    if (k === 'p' && scene === 'combat') { if (activeModal === 'pets') closeAllModals(); else if (!activeModal || isLiveCombatModal()) openPetModal(); return; }
+    if (k === 'm' && scene === 'combat') { if (activeModal === 'mounts') closeAllModals(); else if (!activeModal || isLiveCombatModal()) openMountModal(); return; }
+    if (k === 'j' && scene === 'combat') { if (activeModal === 'codex') closeAllModals(); else if (!activeModal || isLiveCombatModal()) openCodexModal(); return; }
+    if (k === 't' && scene === 'combat') { if (activeModal === 'treasure') closeAllModals(); else if (!activeModal || isLiveCombatModal()) openTreasureModal(); return; }
+    if (k === 'c' && scene === 'combat') { if (activeModal === 'stats') closeAllModals(); else if (!activeModal || isLiveCombatModal()) openStatsModal(); return; }
     if (activeModal === 'levelup' && ['1','2','3'].includes(k)) { const bs = document.querySelectorAll('#lvlUpChoices button'); if (bs[Number(k)-1]) bs[Number(k)-1].click(); return; }
     if (activeModal === 'event' && ['1','2','3'].includes(k)) { const bs = document.querySelectorAll('#evModalChoices button'); if (bs[Number(k)-1] && !bs[Number(k)-1].disabled) bs[Number(k)-1].click(); return; }
-    if ((activeModal === 'levelup' || isLiveCombatBag()) && k === 'g') { toggleAutoHunt(); return; }
+    if ((activeModal === 'levelup' || isLiveCombatAny()) && k === 'g') { toggleAutoHunt(); return; }
     if (activeModal === 'xutian_choice' && ['1','2','3'].includes(k)) { const bs = document.querySelectorAll('#xtChoiceBody button[data-xtrel]'); if (bs[Number(k)-1]) bs[Number(k)-1].click(); return; }
     if (k === 'escape') { if (socketPickerCtx) { closeSocketPicker(); return; } if (compareBagUid) { closeCompareModal(); return; } if (pendingDowngradeUid) { closeEquipConfirmModal(); return; } if (activeModal === 'event') { const sk = document.getElementById('btnEvSkip'); if (sk) sk.click(); return; } if (activeModal && activeModal !== 'levelup' && activeModal !== 'breakthrough' && activeModal !== 'end' && activeModal !== 'xutian_choice') closeAllModals(); else if (scene === 'combat' && !activeModal) openPauseModal(); return; }
     if (scene === 'town' && !activeModal && (k === 'e' || k === ' ' || k === 'enter')) {
@@ -43799,15 +43831,16 @@
     const n = getNearestTownNpc();
     if (n) { sfx.init(); n.action(); }
   };
-  document.getElementById('btnHudStats').onclick = () => { sfx.init(); if (activeModal === 'stats') closeAllModals(); else if (!activeModal || activeModal === 'pause') openStatsModal(); };
-  document.getElementById('btnHudBag').onclick = () => { sfx.init(); if (activeModal === 'bag') closeAllModals(); else if (!activeModal || activeModal === 'pause') openBagModal(); };
-  document.getElementById('btnHudCores').onclick = () => { sfx.init(); if (activeModal === 'cores') closeAllModals(); else if (!activeModal || activeModal === 'pause') openCoreModal(); };
-  document.getElementById('btnHudPets').onclick = () => { sfx.init(); if (activeModal === 'pets') closeAllModals(); else if (!activeModal || activeModal === 'pause') openPetModal(); };
+  const _canOpenLivePanel = () => !activeModal || activeModal === 'pause' || isLiveCombatModal();
+  document.getElementById('btnHudStats').onclick = () => { sfx.init(); if (activeModal === 'stats') closeAllModals(); else if (_canOpenLivePanel()) openStatsModal(); };
+  document.getElementById('btnHudBag').onclick = () => { sfx.init(); if (activeModal === 'bag') closeAllModals(); else if (_canOpenLivePanel()) openBagModal(); };
+  document.getElementById('btnHudCores').onclick = () => { sfx.init(); if (activeModal === 'cores') closeAllModals(); else if (_canOpenLivePanel()) openCoreModal(); };
+  document.getElementById('btnHudPets').onclick = () => { sfx.init(); if (activeModal === 'pets') closeAllModals(); else if (_canOpenLivePanel()) openPetModal(); };
   const btnHudMountsEl = document.getElementById('btnHudMounts');
-  if (btnHudMountsEl) btnHudMountsEl.onclick = () => { sfx.init(); if (activeModal === 'mounts') closeAllModals(); else if (!activeModal || activeModal === 'pause') openMountModal(); };
-  document.getElementById('btnHudTreasure').onclick = () => { sfx.init(); if (activeModal === 'treasure') closeAllModals(); else if (!activeModal || activeModal === 'pause') openTreasureModal(); };
+  if (btnHudMountsEl) btnHudMountsEl.onclick = () => { sfx.init(); if (activeModal === 'mounts') closeAllModals(); else if (_canOpenLivePanel()) openMountModal(); };
+  document.getElementById('btnHudTreasure').onclick = () => { sfx.init(); if (activeModal === 'treasure') closeAllModals(); else if (_canOpenLivePanel()) openTreasureModal(); };
   const btnHudCodexEl = document.getElementById('btnHudCodex');
-  if (btnHudCodexEl) btnHudCodexEl.onclick = () => { sfx.init(); if (activeModal === 'codex') closeAllModals(); else if (!activeModal || activeModal === 'pause') openCodexModal(); };
+  if (btnHudCodexEl) btnHudCodexEl.onclick = () => { sfx.init(); if (activeModal === 'codex') closeAllModals(); else if (_canOpenLivePanel()) openCodexModal(); };
   document.getElementById('btnAutoEquip').onclick = () => { sfx.init(); autoEquipBestGear(); };
   document.getElementById('btnBagOpenCores').onclick = () => { sfx.init(); openCoreModal(); };
   const btnBagVault = document.getElementById('btnBagOpenVault');
@@ -43885,9 +43918,9 @@
   if (_btnWdTabB) _btnWdTabB.onclick = () => { sfx.gem(); wdState.tab = 'base'; renderWardrobeModal(); };
   if (_btnWdTabS) _btnWdTabS.onclick = () => { sfx.gem(); wdState.tab = 'season'; renderWardrobeModal(); };
   const _btnHudWd = document.getElementById('btnHudWardrobe');
-  if (_btnHudWd) _btnHudWd.onclick = () => { sfx.init(); if (activeModal === 'wardrobe') closeAllModals(); else if (!activeModal || activeModal === 'pause') openWardrobeModal('base'); };
+  if (_btnHudWd) _btnHudWd.onclick = () => { sfx.init(); if (activeModal === 'wardrobe') closeAllModals(); else if (_canOpenLivePanel()) openWardrobeModal('base'); };
   const _hudAvBox = document.getElementById('hudAvatarBox');
-  if (_hudAvBox) _hudAvBox.onclick = () => { if (!activeModal && (scene === 'town' || scene === 'combat')) { sfx.init(); openWardrobeModal('base'); } };
+  if (_hudAvBox) _hudAvBox.onclick = () => { if ((!activeModal || isLiveCombatModal()) && (scene === 'town' || scene === 'combat')) { sfx.init(); openWardrobeModal('base'); } };
   document.getElementById('btnCloseSocketPicker').onclick = closeSocketPicker;
   document.getElementById('btnCloseCompare').onclick = closeCompareModal;
   const _btnBagLiveRef = document.getElementById('btnBagLiveRefresh');
@@ -44247,7 +44280,7 @@
         document.getElementById('levelUpOverlay').classList.add('hidden');
         activeModal = null;
         processPendingModals();
-      } else if (scene === 'combat' && state && (!activeModal || activeModal === 'bag')) {
+      } else if (scene === 'combat' && state && (!activeModal || isLiveCombatModal())) {
         processPendingModals();
       }
     } else {
@@ -44349,7 +44382,7 @@
     const manualOrLegacy = enhItems.filter(it => !it.preEnh || it.playerEnhanced);
     const maxEnh = enhItems.reduce((m, it) => Math.max(m, it.enhance || 0), 0);
     const gain = matches.reduce((s, it) => s + getSellValue(it), 0);
-    const needConfirm = manualOrLegacy.length > 0 || maxEnh >= 4;
+    const needConfirm = key === 'true_legend' || manualOrLegacy.length > 0 || maxEnh >= 4;
     const now = Date.now();
     if (needConfirm && !(armedBulkSell.key === key && now < armedBulkSell.until)) {
       armedBulkSell = { key, until: now + 4500 };
@@ -44358,8 +44391,10 @@
         setTimeout(() => { if (armedBulkSell.key === key && Date.now() >= armedBulkSell.until) { armedBulkSell = { key: null, until: 0 }; renderBagModal(); } }, 4600);
       }
       sfx.hurt();
-      const warnWho = manualOrLegacy.length > 0 ? `含 ${manualOrLegacy.length} 件親手／舊版強化裝` : `含 +${maxEnh} 高階掉落強化裝`;
-      showZoneToast(`⚠️ 二次確認：售出 ${matches.length} 件${label}？`, `${warnWho}（共 ${enhItems.length} 件強化、最高 +${maxEnh}，可得 +${gain.toLocaleString()}💎）。4 秒內再點一次確認！不想賣請先點裝備 🔒 鎖定。`);
+      const warnWho = key === 'true_legend'
+        ? `即將售出高階 🟣 真＊暗金${enhItems.length ? `（含 ${enhItems.length} 件強化）` : ''}`
+        : manualOrLegacy.length > 0 ? `含 ${manualOrLegacy.length} 件親手／舊版強化裝` : `含 +${maxEnh} 高階掉落強化裝`;
+      showZoneToast(`⚠️ 二次確認：售出 ${matches.length} 件${label}？`, `${warnWho}（可得 +${gain.toLocaleString()}💎）。4 秒內再點一次確認！不想賣請先點裝備 🔒 鎖定。`);
       return;
     }
     armedBulkSell = { key: null, until: 0 };
@@ -44397,9 +44432,15 @@
   }
   const btnSellLegend = document.getElementById('btnSellLegend');
   if (btnSellLegend) {
-    btnSellLegend.onclick = () => runBulkSell('legend', btnSellLegend, '普通暗金', '🟠',
+    btnSellLegend.onclick = () => runBulkSell('legend', btnSellLegend, '暗金', '🟠',
       it => isPlainLegendaryItem(it),
       '🟣 真＊暗金、🔴 上古＊暗金、🟢 綠套、🩵 上古＊綠套、已鎖定與已鑲嵌魔核的裝備已自動保護！');
+  }
+  const btnSellTrueLegend = document.getElementById('btnSellTrueLegend');
+  if (btnSellTrueLegend) {
+    btnSellTrueLegend.onclick = () => runBulkSell('true_legend', btnSellTrueLegend, '真＊暗金', '🟣',
+      it => isTrueLegendaryItem(it),
+      '🔴 上古＊暗金、🟢 綠套、🩵 上古＊綠套、已鎖定與已鑲嵌魔核的裝備已自動保護！');
   }
   const btnSellUnusable = document.getElementById('btnSellUnusable');
   if (btnSellUnusable) {
@@ -44661,7 +44702,7 @@
     if (!canRunBgCombat()) {
       if (activeModal === 'end' && prevModal !== 'end') {
         bgEndedWhileHidden = true;
-      } else if (activeModal && activeModal !== prevModal && activeModal !== 'bag') {
+      } else if (activeModal && activeModal !== prevModal && !isLiveCombatModal()) {
         bgPausedReason = activeModal;
         if (!saveLockedByRemoteEpoch && state) syncPlayerToSave(true);
       }
@@ -44694,7 +44735,7 @@
         updateHud(0.05);
         if (isLiveCombatBag()) syncBagLiveHud(true);
         if (ranSec >= 3) {
-          if (!ended && (!activeModal || activeModal === 'bag')) {
+          if (!ended && (!activeModal || isLiveCombatModal())) {
             showZoneToast(`🌙 背景巡獵已持續 ${fmtBgDuration(ranSec)}`, '已無縫切回即時畫面，進度持續保留');
           } else if (paused === 'xutian_choice') {
             showZoneToast(`🌙 背景巡獵 ${fmtBgDuration(ranSec)}（已暫停）`, '虛天殿已過層，請選擇秘寶或撤離');
@@ -44729,7 +44770,8 @@
     lastRenderTs = ts;
     const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000)); lastTs = ts;
     const _liveBag = isLiveCombatBag();
-    if (activeModal && !_liveBag) {
+    const _liveAny = isLiveCombatAny();
+    if (activeModal && !_liveAny) {
       // Full-screen modal open: pause heavy background world redraws to keep phone cool!
       if (!modalBackdropRendered) {
         modalBackdropRendered = true;
@@ -44741,9 +44783,9 @@
         showT += dt;
         if (activeModal === 'mounts') renderMountPreviewCanvas(showT);
         else {
-        renderWardrobePreview(showT);
-        if (chestRevealState) renderChestRevealPreview(showT);
-      }
+          renderWardrobePreview(showT);
+          if (chestRevealState) renderChestRevealPreview(showT);
+        }
       }
       return;
     }
@@ -44762,7 +44804,18 @@
       }
       // v1.0.43: character creation preview stays motionless (redrawn on user selection changes)
     } else if (scene === 'town') { showT += dt; updateTown(dt); const foc = getTownCamFocus(); renderTown(ctx, townTime, foc.x, foc.y); updateHud(dt); }
-    else if (scene === 'combat') { showT += dt; updateCombat(dt); renderCombatWorld(); updateHud(dt); if (_liveBag) syncBagLiveHud(false); }
+    else if (scene === 'combat') {
+      showT += dt; updateCombat(dt); renderCombatWorld(); updateHud(dt);
+      if (_liveBag) syncBagLiveHud(false);
+      if ((activeModal === 'mounts' || activeModal === 'wardrobe') && (ts - lastMountPreviewTs) >= (lowPowerMode ? 65 : 33)) {
+        lastMountPreviewTs = ts;
+        if (activeModal === 'mounts') renderMountPreviewCanvas(showT);
+        else {
+          renderWardrobePreview(showT);
+          if (chestRevealState) renderChestRevealPreview(showT);
+        }
+      }
+    }
     if ((scene === 'town' || scene === 'combat') && !activeModal && touchOrigin && touchCur) {
       const dx = touchCur.x - touchOrigin.x, dy = touchCur.y - touchOrigin.y, d = Math.hypot(dx, dy);
       const maxR = 46, kx = d > maxR ? touchOrigin.x + (dx / d) * maxR : touchCur.x, ky = d > maxR ? touchOrigin.y + (dy / d) * maxR : touchCur.y;
