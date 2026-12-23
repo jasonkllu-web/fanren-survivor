@@ -4509,13 +4509,13 @@
 
   // Permanent Cultivation Level EXP curve — v1.0.21 全程無斷層階梯版（每日 6h = 54 場；1→100 ~1.45天, 100→150 ~2.43天, 150→200 錨定修羅 S10–S15 ~3.7–5.5天，全程 ~8.5天；各境交界皆為 1.16×–1.18× 平滑階梯；未破境一律卡死，僅化神 Lv.200 開放悟道）
   function getExpToNext(lv, realmTier = 0) {
-    if (lv < 10) return Math.round(1200 * Math.pow(1.29, lv - 1));                     // Lv.1→10 凡人期（累計 ~3.68萬，約 2 場）
-    if (lv < 30) return Math.round(10800 * Math.pow(1.153, lv - 10));                   // Lv.10→30 煉氣期（累計 ~114.6萬，約 9 場）
-    if (lv < 60) return Math.round(190000 * Math.pow(1.049, lv - 30));                  // Lv.30→60 築基期（累計 ~1,241萬，約 23 場）
-    if (lv < 100) return Math.round(896000 * Math.pow(1.073, lv - 60));                 // Lv.60→100 結丹期（累計 ~1.93億，約 44 場）
-    if (lv < YUANYING_MAX_LEVEL) return Math.round(16400000 * Math.pow(1.074, lv - 100)); // Lv.100→150 元嬰期（累計 ~76.46億，約 131 場）
-    if (lv < MAX_LEVEL) return Math.round(630000000 * Math.pow(1.038, lv - 150));       // Lv.150→200 化神期（累計 ~904.31億，修羅 S12 約 252 場 / S15 約 198 場）
-    return 5000000000; // Lv.200 化神圓滿悟道修為需求 (50億，為 Lv.199→200 的 1.28×，約 7～14 場 S12–S20 獲得 1 點仙資)
+    if (lv < 10) return Math.round(1080 * Math.pow(1.29, lv - 1));                     // Lv.1→10 凡人期（v1.0.103 整體 -10%）
+    if (lv < 30) return Math.round(9720 * Math.pow(1.153, lv - 10));                   // Lv.10→30 煉氣期（-10%）
+    if (lv < 60) return Math.round(171000 * Math.pow(1.049, lv - 30));                 // Lv.30→60 築基期（-10%）
+    if (lv < 100) return Math.round(806400 * Math.pow(1.073, lv - 60));                // Lv.60→100 結丹期（-10%）
+    if (lv < YUANYING_MAX_LEVEL) return Math.round(14760000 * Math.pow(1.074, lv - 100)); // Lv.100→150 元嬰期（-10%）
+    if (lv < MAX_LEVEL) return Math.round(567000000 * Math.pow(1.038, lv - 150));      // Lv.150→200 化神期（-10%）
+    return 4500000000; // Lv.200 化神圓滿悟道修為需求 (45億，v1.0.103 整體 -10%)
   }
 
   // In-Stage Run Level EXP curve (resets to Lv.1 every stage; progressively steeper at higher levels!)
@@ -5185,9 +5185,9 @@
     spirit: {
       id: 'spirit', name: '靈獸山', en: 'Spirit Beast Sect', icon: '🪲', weaponType: 'spirit', weaponLabel: '本命靈獸袋',
       color: '#10b981', accent: '#fde68a', robe: '#065f46', trim: '#6ee7b7',
-      styleTag: '天生高暴御獸群襲 × 全自動索敵 × 靈石打寶印鈔機',
+      styleTag: '天生高暴御獸群襲 × 全自動索敵 × 破限 1500% 打寶王者',
       traitIcon: '🐝', traitName: '萬獸致命・暴擊掠奪',
-      traitDesc: '天生暴擊率 +18%、暴擊傷害 +20%（全門派暴擊門檻最低！）；所有召喚靈蟲／妖獸／傀儡天生數量 +1、追速 +25%，且暴擊命中首領附加 4 秒【噬魂破綻】（獨立易傷 +10%）；召喚物斬殺額外掉靈石並觸發短暫加速！',
+      traitDesc: '天生暴擊率 +18%、暴擊傷害 +20%、掉寶氣運 +60%，且獨享掉寶上限破限至 1500%（他宗 750%，稀有機緣直掉最高 3.10×）！所有召喚靈蟲／妖獸／傀儡天生數量 +1、追速 +25%，暴擊命中首領附加 4 秒【噬魂破綻】（獨立易傷 +10%）；召喚物斬殺額外掉靈石並觸發短暫加速！',
       desc: '御蟲煉傀的召喚大師！放出成群自主追擊撕咬的噬金蟲，結丹召喚曲魂傀儡衝鋒轟擊，元嬰漫天蟲王遮天蔽日！',
       recAttr: '推薦仙資：主點 <b>神識</b>（神念控蟲增傷＆暴擊）＋ <b>身法</b>（高速召蟲＆閃避）＋ <b>氣運</b>（打寶）',
       skills: { zhuji: 'gold_beetles', jiedan: 'puppet_guardian', yuanying: 'beetle_swarm', huashen: 'huashen_golden_emperor' },
@@ -6917,6 +6917,9 @@
     { key:'regenPct',  label:'每秒氣血回復', fmt:v=>`+${(v*100).toFixed(1)}%/s`,           base:0.002, perLv:0.00006 },
     { key:'aoePct',    label:'神通範圍',     fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.03,  perLv:0.00125 },
     { key:'bossPct',   label:'對妖王增傷',   fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.06,  perLv:0.003 },
+    // v1.0.105 雙獨立乘區詞綴（全門派共池隨機出現，投放於兵器／靈戒×2／玉佩／乾坤玉帶 5 格！）
+    { key:'physFinalPct',  label:'⚔️ 獨立物理劍傷', fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.02, perLv:0.0011 },
+    { key:'magicFinalPct', label:'🔮 獨立法術終傷', fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.02, perLv:0.0011 },
     // 六大仙資詞綴（單條上限 +5，可突破 100 分配上限並計入每 10 點圓滿！）
     { key:'attrBody',  label:'💪 體魄仙資',  fmt:v=>`+${Math.max(1, Math.min(5, Math.round(v)))}`, base:0.75, perLv:0.020 },
     { key:'attrAgi',   label:'⚡ 身法仙資',  fmt:v=>`+${Math.max(1, Math.min(5, Math.round(v)))}`, base:0.75, perLv:0.020 },
@@ -6938,15 +6941,141 @@
     { key:'coreDropPct',   label:'💠 尋核感應',   fmt:v=>`+${Math.max(1, Math.round(v*100))}%`, base:0.02,  perLv:0.00060 },
   ];
 
+  // v1.0.105: 方案 2B — 將「獨立物理／飛劍終傷」與「獨立法術終傷」投入 5 個進攻部位（兵器／靈戒×2／玉佩／乾坤玉帶），且全門派共池不過濾增加隨機性！
+  const _INDEP_FINAL_AFFIX_KEYS = new Set(['physFinalPct', 'magicFinalPct']);
   const SLOT_AFFIX_POOLS = {
-    weapon: ['atkPct','meleePct','magicPct','rangedPct','bossPct','critRate','critMult','aoePct','attrBody','attrQi','attrSense','expPct','runExpPct','goldOnKill','coreDropPct'],
-    armor:  ['hpFlat','hpPct','armor','dmgReduce','regenPct','dodge','attrBone','attrBody','attrQi','expPct','pickupPct','townSpdPct','idDiscountPct'],
-    helm:   ['critRate','cdr','aoePct','hpPct','atkPct','armor','attrSense','attrQi','attrLuck','dropPct','expPct','runExpPct','idDiscountPct'],
-    boots:  ['speedPct','dodge','dmgReduce','hpFlat','attrAgi','attrBone','attrLuck','stonePct','townSpdPct','pickupPct','orbMagnetPct'],
-    belt:   ['hpPct','dmgReduce','armor','atkPct','cdr','bossPct','regenPct','attrBody','attrAgi','attrBone','attrQi','attrSense','attrLuck','dropPct','pickupPct','sellBonusPct','coreDropPct'],
-    ring:   ['critRate','critMult','atkPct','meleePct','magicPct','rangedPct','cdr','attrSense','attrLuck','attrAgi','attrQi','dropPct','stonePct','goldOnKill','sellBonusPct','orbMagnetPct'],
-    amulet: ['bossPct','atkPct','dmgReduce','cdr','critRate','critMult','hpPct','attrBody','attrAgi','attrBone','attrQi','attrSense','attrLuck','dropPct','expPct','runExpPct','coreDropPct'],
+    weapon: ['atkPct','meleePct','magicPct','rangedPct','bossPct','critRate','critMult','aoePct','physFinalPct','magicFinalPct','attrBody','attrQi','attrSense','expPct','coreDropPct'],
+    armor:  ['hpFlat','hpPct','armor','dmgReduce','regenPct','dodge','attrBone','attrBody','attrQi','expPct','pickupPct'],
+    helm:   ['critRate','cdr','aoePct','hpPct','atkPct','armor','attrSense','attrQi','attrLuck','dropPct','expPct'],
+    boots:  ['speedPct','dodge','dmgReduce','hpFlat','attrAgi','attrBone','attrLuck','stonePct','pickupPct'],
+    belt:   ['hpPct','dmgReduce','armor','atkPct','cdr','bossPct','regenPct','physFinalPct','magicFinalPct','attrBody','attrAgi','attrBone','attrQi','attrSense','attrLuck','dropPct','sellBonusPct','coreDropPct'],
+    ring:   ['critRate','critMult','atkPct','meleePct','magicPct','rangedPct','cdr','physFinalPct','magicFinalPct','attrSense','attrLuck','attrAgi','attrQi','dropPct','stonePct','sellBonusPct'],
+    amulet: ['bossPct','atkPct','dmgReduce','cdr','critRate','critMult','hpPct','physFinalPct','magicFinalPct','attrBody','attrAgi','attrBone','attrQi','attrSense','attrLuck','dropPct','expPct','coreDropPct'],
   };
+
+  // v1.0.105: 11 大裝備器階（每 20 等一階 T1～T11），明確拉大裝備等級素質差距、消除 Lv.60～120 中段斷層！
+  const EQUIP_TIERS = [
+    { tier:1,  code:'T1',  name:'凡鐵',     minLv:1,   maxLv:19,  color:'#cbd5e1', main:0.60,  cm:0.04, cr:0.01, cdr:0.01, dr:0.01, ind:0.02, spd:0.06, drop:0.08, stone:0.10, exp:0.04, pick:0.08, sell:0.05, core:0.03, attrLo:1, attrHi:2 },
+    { tier:2,  code:'T2',  name:'精鍛',     minLv:20,  maxLv:39,  color:'#a7f3d0', main:1.00,  cm:0.07, cr:0.02, cdr:0.02, dr:0.01, ind:0.03, spd:0.08, drop:0.14, stone:0.16, exp:0.05, pick:0.10, sell:0.06, core:0.04, attrLo:1, attrHi:2 },
+    { tier:3,  code:'T3',  name:'靈器',     minLv:40,  maxLv:59,  color:'#6ee7b7', main:1.50,  cm:0.11, cr:0.03, cdr:0.03, dr:0.02, ind:0.05, spd:0.10, drop:0.20, stone:0.24, exp:0.07, pick:0.13, sell:0.08, core:0.05, attrLo:1, attrHi:3 },
+    { tier:4,  code:'T4',  name:'上品靈器', minLv:60,  maxLv:79,  color:'#38bdf8', main:2.15,  cm:0.15, cr:0.03, cdr:0.04, dr:0.02, ind:0.07, spd:0.12, drop:0.27, stone:0.32, exp:0.08, pick:0.15, sell:0.10, core:0.06, attrLo:2, attrHi:3 },
+    { tier:5,  code:'T5',  name:'法寶',     minLv:80,  maxLv:99,  color:'#60a5fa', main:3.00,  cm:0.20, cr:0.04, cdr:0.05, dr:0.03, ind:0.09, spd:0.14, drop:0.35, stone:0.42, exp:0.10, pick:0.18, sell:0.12, core:0.07, attrLo:2, attrHi:3 },
+    { tier:6,  code:'T6',  name:'上品法寶', minLv:100, maxLv:119, color:'#818cf8', main:4.10,  cm:0.26, cr:0.04, cdr:0.06, dr:0.03, ind:0.11, spd:0.16, drop:0.44, stone:0.52, exp:0.11, pick:0.20, sell:0.14, core:0.08, attrLo:2, attrHi:4 },
+    { tier:7,  code:'T7',  name:'古寶',     minLv:120, maxLv:139, color:'#c084fc', main:5.50,  cm:0.33, cr:0.05, cdr:0.07, dr:0.04, ind:0.13, spd:0.18, drop:0.54, stone:0.64, exp:0.13, pick:0.22, sell:0.16, core:0.10, attrLo:3, attrHi:4 },
+    { tier:8,  code:'T8',  name:'通天初階', minLv:140, maxLv:159, color:'#f0abfc', main:7.20,  cm:0.41, cr:0.06, cdr:0.08, dr:0.04, ind:0.16, spd:0.20, drop:0.65, stone:0.78, exp:0.15, pick:0.25, sell:0.18, core:0.11, attrLo:3, attrHi:4 },
+    { tier:9,  code:'T9',  name:'通天靈寶', minLv:160, maxLv:179, color:'#fb923c', main:9.30,  cm:0.50, cr:0.07, cdr:0.09, dr:0.05, ind:0.19, spd:0.22, drop:0.78, stone:0.92, exp:0.17, pick:0.28, sell:0.20, core:0.13, attrLo:4, attrHi:5 },
+    { tier:10, code:'T10', name:'玄天殘寶', minLv:180, maxLv:199, color:'#fbbf24', main:11.90, cm:0.60, cr:0.07, cdr:0.10, dr:0.05, ind:0.22, spd:0.25, drop:0.92, stone:1.08, exp:0.19, pick:0.31, sell:0.23, core:0.15, attrLo:4, attrHi:5 },
+    { tier:11, code:'T11', name:'玄天之寶', minLv:200, maxLv:210, color:'#fb7185', main:15.00, cm:0.72, cr:0.08, cdr:0.12, dr:0.06, ind:0.25, spd:0.28, drop:1.10, stone:1.25, exp:0.22, pick:0.35, sell:0.26, core:0.17, attrLo:4, attrHi:5 },
+  ];
+  function getEquipTier(ilvl) {
+    const lv = Math.max(1, Math.min(MAX_ITEM_LEVEL, Math.round(Number(ilvl) || 1)));
+    for (let i = EQUIP_TIERS.length - 1; i >= 0; i--) {
+      if (lv >= EQUIP_TIERS[i].minLv) return EQUIP_TIERS[i];
+    }
+    return EQUIP_TIERS[0];
+  }
+  function getEquipTierBadgeHtml(ilvl, compact = false) {
+    const t = getEquipTier(ilvl);
+    const txt = compact ? t.code : `${t.code} ${t.name}`;
+    return `<span class="inline-block px-1 py-px rounded font-black font-mono leading-tight" style="font-size:${compact ? '9px' : '9.5px'};color:${t.color};border:1px solid ${t.color}66;background:${t.color}18">${txt}</span>`;
+  }
+  function rollEquipStatVal(key, ilvl, effMult, isBase = false, rollMult = 1.0, slot = null) {
+    const lv = Math.max(1, Math.min(MAX_ITEM_LEVEL, Math.round(Number(ilvl) || 1)));
+    const t = getEquipTier(lv);
+    const span = Math.max(1, t.maxLv - t.minLv);
+    const intra = 1 + 0.08 * Math.max(0, Math.min(1, (lv - t.minLv) / span));
+    const em = Math.max(0.8, Number(effMult) || 1.0);
+    const rarB = em / 1.92;
+    const rarA = (0.85 + em * 0.22) / 1.2724;
+    const rm = Math.max(0.75, Math.min(1.30, Number(rollMult) || 1.0));
+    const pctInt = (v, cap = 999) => Math.min(cap, Math.max(1, Math.round(v * 100))) / 100;
+    const tm = t.main * intra;
+
+    if (_ATTR_AFFIX_KEYS.has(key)) {
+      const u = Math.max(0, Math.min(1, (rm - 0.90) / 0.22));
+      const v = Math.round(t.attrLo + (t.attrHi - t.attrLo) * u);
+      return Math.max(1, Math.min(5, v));
+    }
+    if (key === 'goldOnKill') {
+      return Math.max(1, Math.min(20, Math.round((1 + t.tier * 1.15) * rarA * rm)));
+    }
+    if (key === 'hpFlat') {
+      const baseUnit = isBase ? (slot === 'helm' ? 330 : 566) : 280;
+      return Math.max(6, Math.round(baseUnit * tm * (isBase ? rarB : rarA) * rm));
+    }
+    if (key === 'armor') {
+      const baseUnit = isBase ? 100 : 64;
+      return Math.max(2, Math.round(baseUnit * tm * (isBase ? rarB : rarA) * rm));
+    }
+    if (key === 'regen') {
+      return Math.max(2, Math.round(18 * tm * (isBase ? rarB : rarA) * rm));
+    }
+    if (key === 'regenPct') {
+      const rawR = (0.0045 + (t.tier - 1) * 0.0028) * (isBase ? 1.05 : 1.0) * rarA * rm;
+      return Math.min(40, Math.max(2, Math.round(rawR * 1000))) / 1000;
+    }
+    if (key === 'atkPct') {
+      return isBase ? pctInt(0.384 * tm * rarB * rm, 780) : pctInt(0.140 * tm * rarA * rm, 320);
+    }
+    if (key === 'meleePct' || key === 'magicPct' || key === 'rangedPct' || key === 'bossPct') {
+      return isBase ? pctInt(0.230 * tm * rarB * rm, 480) : pctInt(0.200 * tm * rarA * rm, 420);
+    }
+    if (key === 'hpPct') {
+      return isBase ? pctInt(0.150 * tm * rarB * rm, 320) : pctInt(0.125 * tm * rarA * rm, 280);
+    }
+    if (key === 'aoePct') {
+      return pctInt(0.075 * tm * (isBase ? rarB : rarA) * rm, 150);
+    }
+    if (key === 'critMult') {
+      return pctInt(t.cm * (isBase ? 1.15 : 1.0) * rarA * rm, isBase ? 105 : 95);
+    }
+    if (key === 'critRate') {
+      return pctInt(t.cr * (isBase ? 1.12 : 1.0) * rarA * rm, isBase ? 12 : 10);
+    }
+    if (key === 'cdr') {
+      return pctInt(t.cdr * (isBase ? 1.10 : 1.0) * rarA * rm, isBase ? 16 : 15);
+    }
+    if (key === 'dmgReduce' || key === 'dodge') {
+      return pctInt(t.dr * (isBase ? 1.05 : 1.0) * rarA * rm, isBase ? 8 : 8);
+    }
+    if (key === 'physFinalPct' || key === 'magicFinalPct') {
+      return pctInt(t.ind * (isBase ? 1.10 : 1.0) * rarA * rm, 32);
+    }
+    if (key === 'speedPct') {
+      return pctInt(t.spd * (isBase ? 1.15 : 1.0) * rarA * rm, isBase ? 38 : 34);
+    }
+    if (key === 'dropPct') {
+      return pctInt(t.drop * rarA * rm, 140);
+    }
+    if (key === 'stonePct') {
+      return pctInt(t.stone * rarA * rm, 160);
+    }
+    if (key === 'expPct') {
+      return pctInt(t.exp * rarA * rm, 28);
+    }
+    if (key === 'runExpPct') {
+      return pctInt((t.exp * 1.2) * rarA * rm, 32);
+    }
+    if (key === 'pickupPct') {
+      return pctInt(t.pick * rarA * rm, 42);
+    }
+    if (key === 'orbMagnetPct') {
+      return pctInt((t.pick * 1.15) * rarA * rm, 48);
+    }
+    if (key === 'sellBonusPct') {
+      return pctInt(t.sell * rarA * rm, 32);
+    }
+    if (key === 'idDiscountPct') {
+      return pctInt((t.sell * 0.9) * rarA * rm, 28);
+    }
+    if (key === 'townSpdPct') {
+      return pctInt((t.pick * 0.85) * rarA * rm, 36);
+    }
+    if (key === 'coreDropPct') {
+      return pctInt(t.core * rarA * rm, 22);
+    }
+    return pctInt(0.10 * tm * rarA * rm, 260);
+  }
 
   const LEGENDARY_POWERS = [
     // 5 Classic Powers (calibrated strictly below 3-piece Green Set!)
@@ -7636,54 +7765,45 @@
       name = pref ? `${pref}・${baseN}` : baseN;
     }
 
-    // Base primary stat scaled by ilvl & rarity multiplier — BOTH min floor & max ceiling rise monotonically with ilvl (Lv.1 -> Lv.210)!
-    const baseMaxMult = ancientSet ? (1.18 + (lv - 1) * 0.0018) : (1.12 + (lv - 1) * 0.0016);
-    const baseMinMult = Math.min(baseMaxMult - 0.02, (ancientSet ? (0.98 + (lv - 1) * 0.0011) : (0.84 + (lv - 1) * 0.0008)) + shuraHiU * (ancientSet ? 0.04 : 0.08));
+    // v1.0.105: 11 大器階階梯成長（T1～T11，每 20 等明顯突破）＋ 收窄單件隨機浮動（0.90～1.12，高一階地板穩壓低一階天花板！）
+    const baseMinMult = ancientSet ? (1.02 + shuraHiU * 0.04) : (0.90 + shuraHiU * 0.08);
+    const baseMaxMult = ancientSet ? 1.16 : 1.12;
     const roll = () => baseMinMult + Math.random() * (baseMaxMult - baseMinMult);
-    const pctInt = (v, cap = 120) => Math.min(cap, Math.max(1, Math.round(v * 100))) / 100;
     // Random Diamond Affixes (隨機菱形詞條 ◆): Ancient Green Belt guarantees 2 full ◆; Ancient Leg guarantees 1~2 ◆; others 0~2 ◆!
     const diamondPool = [];
     if (slot === 'weapon') {
-      diamondPool.push(['atkPct', pctInt((0.06 + lv * 0.0045) * effMult * roll(), 460)]);
-      if (buildSect === 'sword' || buildSect === 'spirit') diamondPool.push(['rangedPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 260)]);
-      else if (buildSect === 'blade') diamondPool.push(['meleePct', pctInt((0.06 + lv * 0.0028) * effMult * roll(), 260)]);
-      else if (buildSect === 'artifact' || buildSect === 'talisman' || buildSect === 'ghost') diamondPool.push(['magicPct', pctInt((0.05 + lv * 0.0026) * effMult * roll(), 260)]);
-      else diamondPool.push(['bossPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 260)]);
+      diamondPool.push(['atkPct', rollEquipStatVal('atkPct', lv, effMult, true, roll(), slot)]);
+      if (buildSect === 'sword' || buildSect === 'spirit') diamondPool.push(['rangedPct', rollEquipStatVal('rangedPct', lv, effMult, true, roll(), slot)]);
+      else if (buildSect === 'blade') diamondPool.push(['meleePct', rollEquipStatVal('meleePct', lv, effMult, true, roll(), slot)]);
+      else if (buildSect === 'artifact' || buildSect === 'talisman' || buildSect === 'ghost') diamondPool.push(['magicPct', rollEquipStatVal('magicPct', lv, effMult, true, roll(), slot)]);
+      else diamondPool.push(['bossPct', rollEquipStatVal('bossPct', lv, effMult, true, roll(), slot)]);
     } else if (slot === 'armor') {
-      diamondPool.push(['hpFlat', Math.max(8, Math.round((36 + lv * 8.5) * effMult * roll()))]);
-      diamondPool.push(['armor', Math.max(2, Math.round((8 + lv * 1.45) * effMult * roll()))]);
+      diamondPool.push(['hpFlat', rollEquipStatVal('hpFlat', lv, effMult, true, roll(), slot)]);
+      diamondPool.push(['armor', rollEquipStatVal('armor', lv, effMult, true, roll(), slot)]);
     } else if (slot === 'helm') {
-      diamondPool.push(['hpFlat', Math.max(6, Math.round((22 + lv * 4.8) * effMult * roll()))]);
-      diamondPool.push(['critRate', pctInt((0.005 + lv * 0.00011) * effMult * roll(), 10)]);
+      diamondPool.push(['hpFlat', rollEquipStatVal('hpFlat', lv, effMult, true, roll(), slot)]);
+      diamondPool.push(['critRate', rollEquipStatVal('critRate', lv, effMult, true, roll(), slot)]);
     } else if (slot === 'boots') {
-      diamondPool.push(['speedPct', pctInt((0.02 + lv * 0.00044) * effMult * roll(), 32)]);
-      diamondPool.push(['dodge', pctInt((0.003 + lv * 0.00008) * effMult * roll(), 6)]);
+      diamondPool.push(['speedPct', rollEquipStatVal('speedPct', lv, effMult, true, roll(), slot)]);
+      diamondPool.push(['dodge', rollEquipStatVal('dodge', lv, effMult, true, roll(), slot)]);
     } else if (slot === 'belt') {
-      diamondPool.push(['hpPct', pctInt((0.05 + lv * 0.0018) * effMult * roll(), 125)]);
-      diamondPool.push(['dmgReduce', pctInt((0.003 + lv * 0.00008) * effMult * roll(), 6)]);
+      diamondPool.push(['hpPct', rollEquipStatVal('hpPct', lv, effMult, true, roll(), slot)]);
+      diamondPool.push(['dmgReduce', rollEquipStatVal('dmgReduce', lv, effMult, true, roll(), slot)]);
     } else if (slot === 'ring') {
-      diamondPool.push(['critMult', pctInt((0.015 + lv * 0.00036) * effMult * roll(), 30)]);
-      diamondPool.push(['critRate', pctInt((0.004 + lv * 0.00010) * effMult * roll(), 9)]);
+      diamondPool.push(['critMult', rollEquipStatVal('critMult', lv, effMult, true, roll(), slot)]);
+      diamondPool.push(['critRate', rollEquipStatVal('critRate', lv, effMult, true, roll(), slot)]);
     } else {
-      diamondPool.push(['cdr', pctInt((0.006 + lv * 0.00011) * effMult * roll(), 9)]);
-      diamondPool.push(['bossPct', pctInt((0.05 + lv * 0.0025) * effMult * roll(), 260)]);
+      diamondPool.push(['cdr', rollEquipStatVal('cdr', lv, effMult, true, roll(), slot)]);
+      diamondPool.push(['bossPct', rollEquipStatVal('bossPct', lv, effMult, true, roll(), slot)]);
     }
-    // Fold Named Legendary / Ancient signature bonus cleanly inside the 2-entry diamondPool (ALL scale smoothly Lv.1 -> Lv.210!)
+    // Fold Named Legendary / Ancient signature bonus cleanly inside the 2-entry diamondPool (T1..T11 scaled!)
     if ((pre30Tpl || ancientTpl || univEndTpl || sectLegTpl) && (pre30Tpl || ancientTpl || univEndTpl || sectLegTpl).bk) {
       const nTpl = ancientTpl || univEndTpl || sectLegTpl || pre30Tpl;
       const k = nTpl.bk;
       const hasK = diamondPool.find(e => e[0] === k);
       if (!hasK) {
-        const afDef = AFFIX_POOL.find(a => a.key === k);
-        let sigV;
-        if (k === 'regenPct') sigV = Math.min(30, Math.max(5, Math.round((0.004 + lv * 0.00010) * effMult * roll() * 1000))) / 1000;
-        else if (afDef) {
-          const rawS = (afDef.base + lv * afDef.perLv) * effMult * roll() * (ancientTpl ? 0.96 : pre30Tpl ? 0.84 : 0.88);
-          const capS = k === 'critMult' ? 30 : k === 'critRate' ? 10 : k === 'cdr' ? 9 : k === 'dmgReduce' ? 6 : k === 'dodge' ? 6 : k === 'speedPct' ? 30 : k === 'dropPct' ? 80 : 250;
-          sigV = ['hpFlat','armor','regen'].includes(k) ? Math.max(2, Math.round(rawS)) : pctInt(rawS, capS);
-        } else {
-          sigV = pctInt((nTpl.bv || 0.08) * (0.95 + lv * 0.012), 85);
-        }
+        const sigBias = ancientTpl ? 1.04 : pre30Tpl ? 0.94 : 0.98;
+        const sigV = rollEquipStatVal(k, lv, effMult, true, roll() * sigBias, slot);
         if (diamondPool.length >= 2) diamondPool[1] = [k, sigV];
         else diamondPool.push([k, sigV]);
       }
@@ -7704,9 +7824,9 @@
       baseStats[dk] = dv;
     }
 
-    // Fixed-count Affixes (固定詞條 •): 修羅 S11–S20 逐步拉高詞條下限（0.78 -> 0.94）
-    const afMaxMult = ancientSet ? (1.24 + (lv - 1) * 0.0024) : (1.18 + (lv - 1) * 0.0022);
-    const afMinMult = Math.min(afMaxMult - 0.02, (ancientSet ? (1.00 + (lv - 1) * 0.0012) : (0.78 + (lv - 1) * 0.0010)) + shuraHiU * (ancientSet ? 0.06 : 0.16));
+    // Fixed-count Affixes (固定詞條 •): 收窄浮動 0.90～1.12，修羅 S11–S20 逐步抬升下限！
+    const afMinMult = ancientSet ? (1.02 + shuraHiU * 0.04) : (0.90 + shuraHiU * 0.08);
+    const afMaxMult = ancientSet ? 1.16 : 1.12;
     const numAffixes = rDef.affixMin + Math.floor(Math.random() * (rDef.affixMax - rDef.affixMin + 1));
     const bias = ancientTpl ? (PRE30_AFFIX_BIASES[ancientTpl.kind] || PRE30_AFFIX_BIASES.hybrid)
       : pre30Tpl ? (PRE30_AFFIX_BIASES[pre30Tpl.kind] || PRE30_AFFIX_BIASES.hybrid)
@@ -7724,24 +7844,13 @@
     const affixes = [];
     while (affixes.length < numAffixes && (favPool.length || restPool.length)) {
       let af = null;
-      if (favPool.length && Math.random() < 0.62) af = favPool.shift();
+      if (favPool.length && Math.random() < 0.72) af = favPool.shift();
       else if (restPool.length) af = restPool.shift();
       else if (favPool.length) af = favPool.shift();
       if (!af || chosenKeys.has(af.key)) continue;
       chosenKeys.add(af.key);
       const afRoll = afMinMult + Math.random() * (afMaxMult - afMinMult);
-      const raw = (af.base + lv * af.perLv) * afRoll * (0.85 + effMult * 0.22);
-      const scaledRaw = af.key === 'hpFlat' ? raw * 0.65 : raw;
-      const afCap = af.key === 'critMult' ? 24 : af.key === 'critRate' ? 10 : af.key === 'cdr' ? 9 : af.key === 'dmgReduce' ? 6 : af.key === 'dodge' ? 6 : af.key === 'speedPct' ? 26 : af.key === 'dropPct' ? 90 : af.key === 'stonePct' ? 105 : af.key === 'expPct' ? 18 : af.key === 'runExpPct' ? 22 : af.key === 'pickupPct' ? 30 : af.key === 'orbMagnetPct' ? 36 : af.key === 'sellBonusPct' ? 22 : af.key === 'idDiscountPct' ? 20 : af.key === 'townSpdPct' ? 24 : af.key === 'coreDropPct' ? 14 : 230;
-      const val = _ATTR_AFFIX_KEYS.has(af.key)
-        ? Math.max(1, Math.min(5, Math.round((af.base + lv * af.perLv) * (0.65 + Math.random() * 0.55))))
-        : af.key === 'goldOnKill'
-          ? Math.max(1, Math.min(14, Math.round((af.base + lv * af.perLv) * (0.72 + Math.random() * 0.55))))
-          : ['hpFlat','armor','regen'].includes(af.key)
-            ? Math.max(1, Math.round(scaledRaw))
-            : af.key === 'regenPct'
-              ? Math.min(34, Math.max(2, Math.round(scaledRaw * 1000))) / 1000
-              : pctInt(scaledRaw, afCap);
+      const val = rollEquipStatVal(af.key, lv, effMult, false, afRoll, slot);
       affixes.push({ key: af.key, val });
     }
 
@@ -7772,6 +7881,7 @@
       enhance: 0,
       _mig100: 1,
       _mig101: 1,
+      _mig105: 1,
     };
     const itemMaxEnh = getItemMaxEnhanceLv(builtItem);
     const preEnh = (opts && opts.preEnhance) ? Math.max(0, Math.min(itemMaxEnh, Math.round(opts.preEnhance))) : 0;
@@ -7858,7 +7968,7 @@
     { id:'haste', name:'清心凝神丹', icon:'⚡', max:20, baseCost:1400, step:0.5, unit:'%', sign:'-', desc:'每階永久 -0.5% 神通冷卻' },
     { id:'exp',   name:'合氣修煉丹', icon:'📘', max:20, baseCost:1600, step:10, unit:'%', sign:'+', desc:'每階永久 +10% 獲得修為經驗（常駐倍率上限 500%）' },
     { id:'stone', name:'聚寶納靈訣', icon:'💎', max:20, baseCost:1100, step:15, unit:'%', sign:'+', desc:'每階永久 +15% 靈石掉落量' },
-    { id:'loot',  name:'尋寶靈瞳丹', icon:'🎁', max:10, baseCost:1500, step:7,  unit:'%', sign:'+', desc:'每階永久 +7% 掉寶倍率（常駐上限 500%，小幅加成稀有機緣）' },
+    { id:'loot',  name:'尋寶靈瞳丹', icon:'🎁', max:10, baseCost:1500, step:7,  unit:'%', sign:'+', desc:'每階永久 +7% 掉寶倍率（他宗上限 750%、靈獸山破限 1500%，並加成稀有機緣）' },
   ];
   const ALCHEMY_COST_EXP = 1.65; // Exponential cost scaling per level up to Lv.20
   const LEGACY_ALCHEMY_BASE = { hp:400, atk:500, haste:550, exp:650, stone:450, loot:600 };
@@ -7866,7 +7976,8 @@
   const DISPELL_PILL_DROP_RATE = 0.000030; // 散藥丹 0.003% base (scaled by compressed rareEff × rareLootFactor × nemMult)
   const MARROW_PILL_DROP_RATE  = 0.000030; // 洗髓丹 0.003% base (~23/6h at Shura S20, ~1.15 purify attempts/day)
   const METEOR_IRON_CORE_RATIO = 0.15;     // 天外隕鐵基礎掉率為魔核的 15%（另保留無盡塔週獎勵與每日懸賞）
-  const LOOT_MULT_CAP          = 5.0;      // 掉寶倍率常駐上限 500%（無隱藏死區，並對稀有直掉提供最高 ×1.60 小幅加成）
+  const LOOT_MULT_CAP          = 7.5;      // v1.0.105: 一般門派掉寶常駐上限 750%（稀有機緣直掉最高 ×1.98）
+  const SPIRIT_LOOT_MULT_CAP   = 15.0;     // v1.0.105: 靈獸山專屬掉寶破限上限 1500%（稀有機緣直掉最高 ×3.10）
 
   // =========================================================================
   // 6. 20 CULTIVATION REALM STAGES (60 Unique Non-Repeating 《凡人修仙傳》 Monsters — Every Stage Distinct!)
@@ -8216,7 +8327,7 @@
   const MAX_TREASURE_LEVEL = 5;       // 靈石溫養祭煉上限 Lv.1 → Lv.5（唯一不重複掉落，透過靈石升階！）
   const MAX_TREASURE_REFINE = MAX_TREASURE_LEVEL;
   const TREASURE_LV_MULTS = [1.00, 1.15, 1.30, 1.50, 1.75];
-  const TREASURE_UPGRADE_COSTS = [20000, 60000, 180000, 500000]; // Lv.1→2 / 2→3 / 3→4 / 4→5(化神開光)
+  const TREASURE_UPGRADE_COSTS = [1000000, 3000000, 5000000, 7000000]; // v1.0.103: Lv.1→2 (100萬) / 2→3 (300萬) / 3→4 (500萬) / 4→5 (700萬)
   function getMaxEquippedTreasures(ch = null) {
     const target = ch || ((typeof state !== 'undefined' && state && state.player) ? state.player : (typeof saveData !== 'undefined' && saveData ? saveData.char : null));
     const tier = Math.max(0, Math.min(5, Math.floor((target && target.realmTier) || 0)));
@@ -8233,7 +8344,7 @@
   }
   function getTreasureUpgradeCost(curLv) {
     if (curLv < 1 || curLv >= MAX_TREASURE_LEVEL) return 0;
-    return TREASURE_UPGRADE_COSTS[curLv - 1] || 0;
+    return TREASURE_UPGRADE_COSTS[curLv - 1] || ((2 * curLv - 1) * 1000000);
   }
   function getTreasureResonance(eqCnt = 0) {
     if (eqCnt >= 7) return { tier: 2, name: '七星化神大陣 (7件)', finalDmgPct: 0.16, bossFinalPct: 0.15, hpPct: 0.15, clearProj: true, desc: '全神通獨立終傷 +16%、對首領獨立 +15%、氣血 +15%，每 10 秒自動震散敵方彈幕' };
@@ -8747,6 +8858,64 @@
     it._mig101 = 1;
     return it;
   }
+  // v1.0.105 11 器階裝備等級曲線一次性同步重算遷移（依既有 ilvl／稀有度／強化命中次數重算，冪等不重複疊加！）
+  function _mig105HashRoll(seedStr, lo, hi) {
+    let h = 2166136261;
+    for (let i = 0; i < seedStr.length; i++) {
+      h ^= seedStr.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    const u = ((h >>> 0) % 10000) / 10000;
+    return lo + (hi - lo) * u;
+  }
+  function migrateItemStatsV105(it) {
+    if (!it || typeof it !== 'object') return it;
+    migrateItemStatsV101(it);
+    if (it._mig105) return it;
+    const lv = Math.max(1, Math.min(MAX_ITEM_LEVEL, Math.round(Number(it.ilvl) || 1)));
+    const ancientSet = isAncientSetItem(it);
+    const rDef = RARITIES[it.rarity] || RARITIES.rare;
+    const effMult = ancientSet ? 2.25 : (it.pre30 ? 1.75 : (rDef.mult || 1.0));
+    const slot = it.slot || 'weapon';
+    const uid = String(it.uid || it.name || 'item');
+    const enhLv = Math.max(0, Math.round(Number(it.enhance) || 0));
+    const hitsMap = (it.enhHits && typeof it.enhHits === 'object') ? it.enhHits : null;
+    const hasExplicitHits = !!(hitsMap && Object.values(hitsMap).some(v => Number(v) > 0));
+    const baseEntries = (it.baseStats && typeof it.baseStats === 'object') ? Object.keys(it.baseStats) : [];
+    const afEntries = Array.isArray(it.affixes) ? it.affixes : [];
+    const totalEntries = Math.max(1, baseEntries.length + afEntries.length);
+    const applyEnh = (k, val, hitKey) => {
+      let hits = 0;
+      if (hasExplicitHits) hits = Math.max(0, Math.round(Number(hitsMap[hitKey]) || 0));
+      else if (enhLv > 0) hits = enhLv / totalEntries;
+      if (hits <= 0) return val;
+      if (_ATTR_AFFIX_KEYS.has(k)) return Math.max(1, Math.min(5, Math.round(val + hits)));
+      const per = (k === 'armor' || k === 'hpFlat') ? 1.28 : 1.22;
+      const mult = Math.pow(per, hits);
+      if (['hpFlat', 'armor', 'regen', 'goldOnKill'].includes(k)) return Math.max(Math.round(val + hits), Math.round(val * mult));
+      if (k === 'regenPct') return Math.round(val * mult * 1000) / 1000;
+      return Math.round(val * mult * 100) / 100;
+    };
+    const rLo = ancientSet ? 1.04 : 0.95;
+    const rHi = ancientSet ? 1.13 : 1.07;
+    if (it.baseStats && typeof it.baseStats === 'object') {
+      for (const k of baseEntries) {
+        if (typeof it.baseStats[k] !== 'number' || it.baseStats[k] <= 0) continue;
+        const rm = _mig105HashRoll(`${uid}:b:${k}`, rLo, rHi);
+        const nv = rollEquipStatVal(k, lv, effMult, true, rm, slot);
+        it.baseStats[k] = applyEnh(k, nv, `b:${k}`);
+      }
+    }
+    for (let idx = 0; idx < afEntries.length; idx++) {
+      const af = afEntries[idx];
+      if (!af || typeof af.val !== 'number' || af.val <= 0) continue;
+      const rm = _mig105HashRoll(`${uid}:a:${idx}:${af.key}`, rLo, rHi);
+      const nv = rollEquipStatVal(af.key, lv, effMult, false, rm, slot);
+      af.val = applyEnh(af.key, nv, `a:${idx}:${af.key}`);
+    }
+    it._mig105 = 1;
+    return it;
+  }
   function normalizeItemSockets(it) {
     if (!it || typeof it !== 'object') return it;
     const sc = Math.max(0, Math.min(2, Math.round(Number(it.sockets) || 0)));
@@ -8826,6 +8995,7 @@
     if (it.enchantPending && typeof it.enchantPending === 'object' && it.enchantPending.c1 && it.enchantPending.orig) o.enchantPending = it.enchantPending;
     if (it._mig100) o._mig100 = 1;
     if (it._mig101) o._mig101 = 1;
+    if (it._mig105) o._mig105 = 1;
     if (it.locked) o.locked = true;
     if (it.soulbound) o.soulbound = true;
     return o;
@@ -9277,7 +9447,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.102';
+  const CLIENT_BUILD = '1.0.105';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -10712,7 +10882,7 @@
   const _CP_SECT_CAT = { sword: 'rangedMult', spirit: 'rangedMult', blade: 'meleeMult', artifact: 'magicMult', talisman: 'magicMult', ghost: 'magicMult' };
   const _CP_SECT_STAT_KEY = { sword: 'rangedPct', spirit: 'rangedPct', blade: 'meleePct', artifact: 'magicPct', talisman: 'magicPct', ghost: 'magicPct' };
   const _CP_ECON_KEYS = new Set(['dropPct', 'stonePct', 'expPct', 'runExpPct', 'pickupPct', 'orbMagnetPct', 'goldOnKill', 'sellBonusPct', 'idDiscountPct', 'townSpdPct', 'coreDropPct']);
-  const _CP_CAP_KEYS = new Set(['critRate', 'critMult', 'cdr', 'dodge', 'dmgReduce', 'aoePct', 'speedPct']);
+  const _CP_CAP_KEYS = new Set(['critRate', 'critMult', 'dodge', 'dmgReduce', 'aoePct', 'speedPct']);
   // v1.0.91: Combat-only sect innate traits & Nascent Soul Spec multipliers (so ALL 7 sects & ALL 14 specs are accurately reflected in CP!)
   const _CP_SECT_TRAIT_BONUS = {
     sword:    0.10, // 劍心貫日：暴擊追蹤金雷劍 + 飛劍穿透+2
@@ -10785,11 +10955,18 @@
     const sectScopedBossFinal = snap.sectId === 'blade' ? (tm.meleeBossFinalPct || 0)
       : snap.sectId === 'rogue' ? (tm.meleeBossFinalPct || 0) * 0.33
       : 0;
+    const indepCatFactor = (snap.sectId === 'sword' || snap.sectId === 'spirit' || snap.sectId === 'blade')
+      ? (snap.physFinalMult || 1)
+      : (snap.sectId === 'artifact' || snap.sectId === 'talisman' || snap.sectId === 'ghost')
+        ? (snap.magicFinalMult || 1)
+        : Math.max(snap.physFinalMult || 1, snap.magicFinalMult || 1);
     const indepMult = (snap.rootFinalMult || 1)
       * ((snap.treasureFinalMult || 1) + sectScopedFinal)
       * (snap.butianFinalMult || 1)
       * (snap.ancientSetFinalMult || 1)
-      * (snap.artArmorFinalMult || 1);
+      * (snap.artArmorFinalMult || 1)
+      * (snap.cdrOverflowFinalMult || 1)
+      * indepCatFactor;
     const bossEff = (snap.bossMult || 1)
       * ((snap.treasureBossFinalMult || 1) + sectScopedBossFinal)
       * (snap.ancientSetBossFinalMult || 1);
@@ -10966,9 +11143,9 @@
     ch.exp = isRealmLevelLocked(ch) ? 0 : Math.min(scaledExp, Math.max(0, ch.expToNext - 1));
     delete ch.skills; // Run-drafted skills are strictly ephemeral per stage run!
     const normEq = { ...def.equipped, ...(p.equipped || {}) };
-    for (const sl of EQUIP_SLOTS) if (normEq[sl.id]) normEq[sl.id] = migrateItemStatsV101(normalizeItemSockets(normEq[sl.id]));
-    const normBag = Array.isArray(p.bag) ? p.bag.slice(0, MAX_BAG_SLOTS).map(it => migrateItemStatsV101(normalizeItemSockets(it))) : [];
-    const normVault = Array.isArray(p.vault) ? p.vault.slice(0, MAX_VAULT_SLOTS).map(it => migrateItemStatsV101(normalizeItemSockets(it))) : [];
+    for (const sl of EQUIP_SLOTS) if (normEq[sl.id]) normEq[sl.id] = migrateItemStatsV105(normalizeItemSockets(normEq[sl.id]));
+    const normBag = Array.isArray(p.bag) ? p.bag.slice(0, MAX_BAG_SLOTS).map(it => migrateItemStatsV105(normalizeItemSockets(it))) : [];
+    const normVault = Array.isArray(p.vault) ? p.vault.slice(0, MAX_VAULT_SLOTS).map(it => migrateItemStatsV105(normalizeItemSockets(it))) : [];
     const normCores = {};
     if (p.cores && typeof p.cores === 'object') {
       for (const [cid, arr] of Object.entries(p.cores)) {
@@ -21202,6 +21379,7 @@
     const gSum = {
       atkPct:0, meleePct:0, magicPct:0, rangedPct:0, hpFlat:0, hpPct:0, armor:0, dmgReduce:0, cdr:0, speedPct:0,
       critRate:0, critMult:0, dodge:0, regen:0, regenPct:0, dashCdr:0, aoePct:0, bossPct:0,
+      physFinalPct:0, magicFinalPct:0,
       stonePct:0, dropPct:0, expPct:0, runExpPct:0, pickupPct:0, orbMagnetPct:0, goldOnKill:0,
       sellBonusPct:0, idDiscountPct:0, townSpdPct:0, coreDropPct:0,
       attrBody:0, attrAgi:0, attrBone:0, attrQi:0, attrSense:0, attrLuck:0,
@@ -21419,6 +21597,8 @@
     p.meleeMult  = 1 + gSum.meleePct + pSum.meleePct + set2Melee + tm.meleePct + aB * 0.01 + tB * 0.03;
     p.magicMult  = 1 + gSum.magicPct + pSum.magicPct + set2Magic + tm.magicPct + aQ * 0.01 + tQ * 0.03;
     p.rangedMult = 1 + gSum.rangedPct + pSum.rangedPct + set2Ranged + tm.rangedPct + aS * 0.01 + tS * 0.03;
+    p.physFinalMult  = 1 + (gSum.physFinalPct || 0);
+    p.magicFinalMult = 1 + (gSum.magicFinalPct || 0);
     p.bossMult   = 1 + gSum.bossPct + pSum.bossPct + tm.bossPct + mBossPct + tS * 0.03 + (p.specId === 'sw_thunder' ? 0.35 : 0);
 
     const tideSpd = (eb && eb.tideTimer > 0) ? 0.18 : 0;
@@ -21431,7 +21611,7 @@
     const _rawCritRate = 0.04 + gSum.critRate + pSum.critRate + tm.critRate + mCritRate + (p.bonusCrit || 0) + (p.runBonusCrit || 0) + (eb && eb.bountyCritTimer > 0 ? 0.10 : 0) + tS * 0.010 + tL * 0.010 + (p.sectId === 'spirit' ? 0.18 : 0) + (p.specId === 'sw_thunder' ? 0.14 : 0) + (p.specId === 'ta_chain' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.06 : 0);
     p.critRate = Math.min(_xtCritCap, _rawCritRate);
     p.critCap = _xtCritCap;
-    const _critMultCap = 4.20;
+    const _critMultCap = 7.00;
     const _rawCritMult = 1.30 + gSum.critMult + pSum.critMult * 0.65 + set2CritM + tm.critMult * 0.72 + mCritMult + (eb && eb.bountyCritTimer > 0 ? 0.20 : 0) + aL * 0.003 + tL * 0.012 + tB * 0.02 + (p.sectId === 'spirit' ? 0.20 : 0) + (p.specId === 'bl_crit' ? 0.60 : 0) + (p.specId === 'ta_chain' ? 0.25 : 0);
     p.critMult = Math.min(_critMultCap, _rawCritMult);
 
@@ -21442,6 +21622,9 @@
     const _cdrCap = (evCdr > 0 || mCdr > 0) ? 0.72 : 0.58;
     const _rawCdr = cdr + evCdr;
     p.cdr = Math.min(_cdrCap, _rawCdr);
+    const _cdrExcess = Math.max(0, _rawCdr - _cdrCap);
+    p.cdrOverflowPct = _cdrExcess;
+    p.cdrOverflowFinalMult = 1 + _cdrExcess; // v1.0.105: 冷卻上限不動，超出部分每 +1% 直接轉為 +1.0% 獨立終傷！
 
     const _xtDodgeCap = Math.min(0.65, 0.50 + (xr ? (xr.dodgeCapUp || 0) : 0));
     const _rawDodge = 0.01 + gSum.dodge + pSum.dodge * 0.55 + set2Dodge + tm.dodge * 0.65 + mDodge + tA * 0.007 + (p.sectId === 'ghost' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.08 : 0);
@@ -21466,8 +21649,11 @@
     p.coreDropPct = Math.min(0.45, gSum.coreDropPct || 0);
     p.townSpdPct = Math.min(0.80, gSum.townSpdPct || 0);
     p.stoneMult = uStone * (1 + gSum.stonePct + pSum.stonePct + tm.stonePct + mStonePct + aL * 0.01) * (1 + (eb ? (eb.altarStonePct || 0) : 0)) * (eb && eb.mistTimer > 0 ? 1.50 : 1.0);
-    const _rawLootMult = uLoot * (1 + gSum.dropPct + pSum.dropPct + (tm.dropPct || 0) + aL * 0.01 + tL * 0.03) * (1 + (eb ? (eb.altarLootPct || 0) : 0));
-    p.lootMult = Math.min(LOOT_MULT_CAP, _rawLootMult);
+    const _spiritInnateDrop = (p.sectId === 'spirit') ? 0.60 : 0; // v1.0.105 靈獸山天生掉寶氣運 +60%！
+    const _lootCap = (p.sectId === 'spirit') ? SPIRIT_LOOT_MULT_CAP : LOOT_MULT_CAP;
+    const _rawLootMult = uLoot * (1 + gSum.dropPct + _spiritInnateDrop + pSum.dropPct + (tm.dropPct || 0) + aL * 0.01 + tL * 0.03) * (1 + (eb ? (eb.altarLootPct || 0) : 0));
+    p.lootCap = _lootCap;
+    p.lootMult = Math.min(_lootCap, _rawLootMult);
     p.statCaps = {
       critRate:  { cap: _xtCritCap,    raw: _rawCritRate },
       critMult:  { cap: _critMultCap,  raw: _rawCritMult },
@@ -21475,7 +21661,7 @@
       dodge:     { cap: _xtDodgeCap,   raw: _rawDodge },
       dmgReduce: { cap: _xtDrCap,      raw: _rawDr },
       speed:     { cap: _spdCap,       raw: _rawSpd },
-      lootMult:  { cap: LOOT_MULT_CAP, raw: _rawLootMult },
+      lootMult:  { cap: _lootCap,      raw: _rawLootMult },
     };
     const totalDashCdr = (gSum.dashCdr || 0) + (tm.dashCdr || 0) + (eqMount ? (eqMount.dashCdr || 0) : 0) + mDashCdr;
     const ancDashMult = hasAnc(p, 'anc_kunpeng') ? 0.50 : 1.0;
@@ -21558,7 +21744,7 @@
       nemesisWave2: nemWave2,
       nemesis2Spawned: false,
       enemies: [], projectiles: [], enemyProjs: [], zones: [], effects: [], particles: [], pickups: [], floatTexts: [], summons: [], guardians: [], procTotems: [], vfxThrottle: Object.create(null),
-      orbitAngle: 0, spawnTimer: 0, hordeCd: 18 + Math.random() * 14, formationCd: 15, formationType: 0, bannerSpawnCd: 13, stampedeArrows: [], enemyTokenUntil: 0, pendingRealms: [], pendingLevelUps: 0, lastPts: 0, shake: 0,
+      orbitAngle: 0, spawnTimer: 0, hordeCd: 18 + Math.random() * 14, formationCd: 15, formationType: 0, bannerSpawnCd: 13, stampedeArrows: [], enemyTokenUntil: 0, pendingRealms: [], pendingLevelUps: 0, openingActiveDraftPending: false, lastPts: 0, shake: 0,
       eventBuffs: { altarAtkPct:0, altarLootPct:0, altarStonePct:0, altarRiskTimer:0, springCdrTimer:0, bountyCritTimer:0, merchantShield:0, mistTimer:0, tideTimer:0 },
       trialMech: trialObj ? initTrialMechanic(trialObj) : null,
       activeEvent: null, usedEventTypes: [], usedModalEvent: false, eventSchedule: (isEndless || isXutian || trialObj) ? [] : buildEventSchedule(false), eventCooldown: 0, skillResumeFreeze: 0,
@@ -23327,9 +23513,12 @@
     if (hasSet5(p, 'sword_c') && effSectReq === 'sword') dynMult *= (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) ? (1 + 0.30 * getSet5Amp(p, 'sword_c')) : 0.80;
     if (p.sectId === 'talisman' && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) && effSectReq === 'talisman') dynMult *= 0.88;
     if (hasSet5(p, 'talisman_c') && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) && effSectReq === 'talisman') dynMult *= (1 + 0.26 * getSet5Amp(p, 'talisman_c'));
-    // 修羅上古＊綠套（乾坤玉帶）＋ 虛天殿補天丹 ＋ 天生靈根 獨立終傷乘區！
+    // 修羅上古＊綠套（乾坤玉帶）＋ 虛天殿補天丹 ＋ 天生靈根 ＋ 溢冷轉終傷 ＋ 雙獨立物理/法術終傷乘區！
     const rm = p.rootMods || {};
-    dynMult *= (p.ancientSetFinalMult || 1.0) * (p.butianFinalMult || 1.0) * (p.rootFinalMult || 1.0) * (p.xtFinalDmgMult || 1.0);
+    const _indepCatFinal = useMaxCat
+      ? Math.max(p.physFinalMult || 1, p.magicFinalMult || 1)
+      : ((isPhys || opts.fromSummon) ? (p.physFinalMult || 1) : isMagic ? (p.magicFinalMult || 1) : Math.max(p.physFinalMult || 1, p.magicFinalMult || 1));
+    dynMult *= (p.ancientSetFinalMult || 1.0) * (p.butianFinalMult || 1.0) * (p.rootFinalMult || 1.0) * (p.xtFinalDmgMult || 1.0) * (p.cdrOverflowFinalMult || 1.0) * _indepCatFinal;
     const skillRes = (!opts.isProc && sk && sk.type === 'active') ? getSkillResonance(sk, p) : null;
     if (skillRes && skillRes.dmgPct > 0) dynMult *= (1 + skillRes.dmgPct);
     if ((p.rootDashDmgTimer || 0) > 0 && (rm.dashDmgPct || 0) > 0) dynMult *= (1 + rm.dashDmgPct);
@@ -23849,8 +24038,8 @@
       return r < 0.12 ? 1 : r < 0.44 ? 2 : r < 0.80 ? 3 : 4;
     };
 
-    const effLoot = Math.min(LOOT_MULT_CAP, Math.max(1, p.lootMult || 1));
-    // Gentle bonus from p.lootMult on rare direct drops (1.0x @100% -> 1.60x @500% cap)
+    const effLoot = Math.min(p.lootCap || LOOT_MULT_CAP, Math.max(1, p.lootMult || 1));
+    // Smooth bonus from p.lootMult on rare direct drops (1.0x @100% -> 1.98x @750% cap; Spirit Mountain 3.10x @1500% cap!)
     const rareLootFactor = 1 + (effLoot - 1) * 0.15;
     const qStgId = dropM.qualStageId || stgId;
 
@@ -26816,6 +27005,10 @@
     if (scene !== 'combat' || !state || isCombatPausedModal()) return;
     if (activeModal === 'bag') {
       // Keep bag unobstructed during live combat: silently auto-pick if autoHunt is on; queue manual picks/breakthroughs!
+      if (state.openingActiveDraftPending && autoHunt && state.pendingRealms.length === 0) {
+        state.openingActiveDraftPending = false;
+        autoPickRecommendedSkill(rollLevelUpChoices(state.player, true));
+      }
       while (state.pendingLevelUps > 0 && autoHunt && state.pendingRealms.length === 0) {
         state.pendingLevelUps--;
         autoPickRecommendedSkill();
@@ -26823,6 +27016,15 @@
       return;
     }
     if (state.pendingRealms.length > 0) { openBreakthroughModal(state.pendingRealms.shift()); return; }
+    if (state.openingActiveDraftPending && !activeModal) {
+      state.openingActiveDraftPending = false;
+      if (autoHunt) {
+        autoPickRecommendedSkill(rollLevelUpChoices(state.player, true));
+      } else {
+        openLevelUpModal(false, true);
+        return;
+      }
+    }
     while (state.pendingLevelUps > 0 && autoHunt && !activeModal && state.pendingRealms.length === 0) {
       state.pendingLevelUps--;
       autoPickRecommendedSkill();
@@ -26911,16 +27113,16 @@
     return lines.join('<br>');
   }
 
-  let levelUpRerollsLeft = 1, lastLevelUpChoices = null;
+  let levelUpRerollsLeft = 1, lastLevelUpChoices = null, levelUpForceActiveOnly = false;
 
-  function rollLevelUpChoices(p) {
+  function rollLevelUpChoices(p, activeOnly = false) {
     const maxAct = getMaxActiveSkills(p);
     const activeIds = getActiveSkillIds(p);
     const passiveIds = getPassiveSkillIds(p);
     const activeFull = activeIds.length >= maxAct;
     const passiveFull = passiveIds.length >= MAX_PASSIVE_SKILLS;
 
-    // Smart weighted skill pool: respects dynamic active cap (4 + realmTier) AND fixed 4 passive cap!
+    // Smart weighted skill pool: respects dynamic active cap AND fixed passive cap!
     const allEligible = Object.keys(SKILLS).filter(id => {
       const sk = SKILLS[id], cur = p.skills[id] || 0;
       if (isInnateSkill(id, p) || !isSkillAllowed(id, p) || cur >= sk.maxLv) return false;
@@ -26950,9 +27152,18 @@
     ];
     const choices = [];
     const pickFrom = (arr) => { while (arr.length) { const id = arr.shift(); if (!choices.some(c => c.id === id)) return { kind: 'skill', id }; } return null; };
-    const c1 = pickFrom(actPool) || pickFrom(pasPool); if (c1) choices.push(c1);
-    const c2 = pickFrom(pasPool) || pickFrom(actPool); if (c2) choices.push(c2);
-    const c3 = (Math.random() < 0.55 ? (pickFrom(actPool) || pickFrom(pasPool)) : (pickFrom(pasPool) || pickFrom(actPool))); if (c3) choices.push(c3);
+    if (activeOnly && actPool.length) {
+      // v1.0.104 方案 A：開局免費 3 選 1 必出當前境界主動主力神通！
+      while (choices.length < 3) {
+        const ca = pickFrom(actPool);
+        if (!ca) break;
+        choices.push(ca);
+      }
+    } else {
+      const c1 = pickFrom(actPool) || pickFrom(pasPool); if (c1) choices.push(c1);
+      const c2 = pickFrom(pasPool) || pickFrom(actPool); if (c2) choices.push(c2);
+      const c3 = (Math.random() < 0.55 ? (pickFrom(actPool) || pickFrom(pasPool)) : (pickFrom(pasPool) || pickFrom(actPool))); if (c3) choices.push(c3);
+    }
     while (choices.length < 3) choices.push(fallbacks[choices.length % fallbacks.length]);
     return choices;
   }
@@ -27061,7 +27272,12 @@
       }[p.specId] || [];
       for (const k of Object.keys(bn)) {
         if (k in statWeights) score += statWeights[k] + (specPasBonus.includes(k) ? 12 : 0);
-        else if (k === 'meleePct' || k === 'magicPct' || k === 'rangedPct') {
+        else if (k === 'physFinalPct' || k === 'magicFinalPct') {
+        const isPhysSect = favCat === 'meleePct' || favCat === 'rangedPct';
+        const isMagSect = favCat === 'magicPct';
+        const match = !favCat ? 280 : ((k === 'physFinalPct' && isPhysSect) || (k === 'magicFinalPct' && isMagSect)) ? 420 : 35;
+        sc += v * match;
+      } else if (k === 'meleePct' || k === 'magicPct' || k === 'rangedPct') {
           if (p.sectId && p.sectId !== 'rogue' && k !== (domCat + 'Pct')) score -= 30;
           else score += 8 + (specPasBonus.includes(k) ? 10 : 0);
         } else if (specPasBonus.includes(k)) {
@@ -27150,14 +27366,18 @@
     return picked;
   }
 
-  function openLevelUpModal(isReroll = false) {
+  function openLevelUpModal(isReroll = false, forceActiveOnly = false) {
     activeModal = 'levelup';
     const p = state.player;
-    if (!isReroll) levelUpRerollsLeft = ((p.realmTier || 0) >= 2 ? 2 : 1) + (p.specId === 'ro_omni' ? 2 : 0) + (hasSet5(p, 'rogue_c') ? 2 : 0) + ((p.tMods && p.tMods.extraReroll) || 0) + ((p.rootMods && p.rootMods.extraReroll) || 0);
+    if (!isReroll) {
+      levelUpForceActiveOnly = !!forceActiveOnly;
+      levelUpRerollsLeft = ((p.realmTier || 0) >= 2 ? 2 : 1) + (p.specId === 'ro_omni' ? 2 : 0) + (hasSet5(p, 'rogue_c') ? 2 : 0) + ((p.tMods && p.tMods.extraReroll) || 0) + ((p.rootMods && p.rootMods.extraReroll) || 0);
+    }
+    const isOpeningActive = !!levelUpForceActiveOnly;
     const rerollBtn = document.getElementById('btnRerollSkills');
     rerollBtn.disabled = levelUpRerollsLeft <= 0;
     rerollBtn.textContent = levelUpRerollsLeft <= 0 ? '🔄 已重骰' : (levelUpRerollsLeft > 1 ? `🔄 重骰(${levelUpRerollsLeft})` : '🔄 重骰');
-    rerollBtn.onclick = () => { if (levelUpRerollsLeft <= 0) return; levelUpRerollsLeft--; sfx.gem(); openLevelUpModal(true); };
+    rerollBtn.onclick = () => { if (levelUpRerollsLeft <= 0) return; levelUpRerollsLeft--; sfx.gem(); openLevelUpModal(true, levelUpForceActiveOnly); };
 
     const maxAct = getMaxActiveSkills(p);
     const activeIds = getActiveSkillIds(p);
@@ -27167,12 +27387,15 @@
     const mobLvl = isMobUI();
     const actBadge = `<span class="ml-1 whitespace-nowrap shrink-0 text-[10px] sm:text-xs font-mono font-black px-1.5 py-0.5 rounded ${activeFull ? 'bg-[#7c2d12] text-[#fed7aa] border border-[#f97316]' : 'bg-[#064e3b] text-[#a7f3d0] border border-[#10b981]'}">${mobLvl ? '主' : '主動'} ${activeIds.length}/${maxAct}${activeFull && !mobLvl ? ' 滿' : ''}</span>`;
     const pasBadge = `<span class="ml-1 whitespace-nowrap shrink-0 text-[10px] sm:text-xs font-mono font-black px-1.5 py-0.5 rounded ${passiveFull ? 'bg-[#7c2d12] text-[#fed7aa] border border-[#f97316]' : 'bg-[#0c2d48] text-[#7dd3fc] border border-[#38bdf8]'}">${mobLvl ? '被' : '被動'} ${passiveIds.length}/${MAX_PASSIVE_SKILLS}${passiveFull && !mobLvl ? ' 滿' : ''}</span>`;
-    document.getElementById('lvlUpTitle').innerHTML = `<span class="whitespace-nowrap">${mobLvl ? `功法 Lv.${p.runLevel}` : `選擇功法 · 局內 Lv.${p.runLevel}`}</span>${actBadge}${pasBadge}`;
+    document.getElementById('lvlUpTitle').innerHTML = isOpeningActive
+      ? `<span class="whitespace-nowrap text-[#fde047]">${mobLvl ? '✨ 開局免費神通' : '✨ 開局贈選・免費主力神通（必出主動）'}</span>${actBadge}${pasBadge}`
+      : `<span class="whitespace-nowrap">${mobLvl ? `功法 Lv.${p.runLevel}` : `選擇功法 · 局內 Lv.${p.runLevel}`}</span>${actBadge}${pasBadge}`;
     const unspent = getUnspentStatPoints(p);
     const note = document.getElementById('lvlUpStatNote');
     const trIdsNote = getTransmutedSkillIds();
     const maxTrNote = getMaxTransmutations(p);
     const noteParts = [];
+    if (isOpeningActive) noteParts.push(`<span class="text-[#fde047] font-black">⚡ 進場免費挑選 1 招本境主力神通起手（不消耗局內經驗）</span>`);
     if (unspent > 0) noteParts.push(`<span>✨ 尚有 <b>${unspent}</b> 仙資點未配</span>`);
     if (trIdsNote.length) {
       const lbls = trIdsNote.map(id => {
@@ -27190,7 +27413,7 @@
       note.classList.add('hidden');
     }
 
-    const choices = rollLevelUpChoices(p);
+    const choices = rollLevelUpChoices(p, isOpeningActive);
     lastLevelUpChoices = choices;
     const recIdx = pickBestLevelUpChoiceIndex(choices, p);
 
@@ -27236,6 +27459,7 @@
         btn.onclick = () => {
           if (!applyLevelUpChoice(c, p, false)) return;
           lastLevelUpChoices = null;
+          levelUpForceActiveOnly = false;
           document.getElementById('levelUpOverlay').classList.add('hidden');
           activeModal = null;
           processPendingModals();
@@ -27260,6 +27484,7 @@
         btn.onclick = () => {
           applyLevelUpChoice(c, p, false);
           lastLevelUpChoices = null;
+          levelUpForceActiveOnly = false;
           document.getElementById('levelUpOverlay').classList.add('hidden');
           activeModal = null;
           processPendingModals();
@@ -34820,7 +35045,11 @@
     const enhPctTxt = `+${Math.round(((boosted.mult || 1.22) - 1) * 100)}%`;
     const _isEqItem = Object.values(saveData.equipped || {}).some(x => x && x.uid === item.uid);
     const _mySectKey = (saveData && saveData.char && saveData.char.sectId) ? _CP_SECT_STAT_KEY[saveData.char.sectId] : null;
-    const _isOffSectStat = !!(_mySectKey && (boosted.key === 'meleePct' || boosted.key === 'magicPct' || boosted.key === 'rangedPct') && boosted.key !== _mySectKey);
+    const _isOffSectStat = !!(_mySectKey && (
+      ((boosted.key === 'meleePct' || boosted.key === 'magicPct' || boosted.key === 'rangedPct') && boosted.key !== _mySectKey) ||
+      (boosted.key === 'physFinalPct' && _mySectKey === 'magicPct') ||
+      (boosted.key === 'magicFinalPct' && (_mySectKey === 'meleePct' || _mySectKey === 'rangedPct'))
+    ));
     const _zeroHint = !_isEqItem ? '未穿戴・不計戰力' : _CP_ECON_KEYS.has(boosted.key) ? '經濟詞綴・不計戰力' : _isOffSectStat ? '非本宗主傷・不計戰力' : _CP_CAP_KEYS.has(boosted.key) ? '該屬性已達上限' : '';
     const stackTag = (boosted.hits || 1) >= 2 ? `（連中×${boosted.hits}！）` : '';
     showZoneToast(`☄️ 強化成功！【${getItemDisplayName(item)}】`, `${lbl} 隨機淬煉 ${enhPctTxt}${stackTag}（${oldTxt} → ${newTxt}，耗 ${costIron}☄️＋${costStones.toLocaleString()}💎）${fmtCpDelta(_cpBefore, _zeroHint)}`);
@@ -34830,7 +35059,7 @@
 
   const RARITY_RANK = { common: 0, magic: 1, rare: 2, legendary: 3, set: 4, ancient: 5 };
   const STAT_SHORT_LABELS = {
-    atkPct:'全傷', meleePct:'近戰', magicPct:'法術', rangedPct:'飛劍', hpFlat:'氣血', hpPct:'血量%',
+    atkPct:'全傷', meleePct:'近戰', magicPct:'法術', rangedPct:'飛劍', physFinalPct:'⚔️獨物', magicFinalPct:'🔮獨法', hpFlat:'氣血', hpPct:'血量%',
     armor:'防禦', dmgReduce:'減傷', cdr:'冷卻', speedPct:'移速', critRate:'暴率', critMult:'暴傷',
     dodge:'閃避', regen:'回血', regenPct:'回血%', aoePct:'範圍', bossPct:'王傷', stonePct:'靈石', dropPct:'掉寶', expPct:'修為',
     attrBody:'💪體魄', attrAgi:'⚡身法', attrBone:'🛡️根骨', attrQi:'🔮靈力', attrSense:'👁️神識', attrLuck:'🍀氣運',
@@ -34862,7 +35091,7 @@
     const m = getItemStatMap(item);
     let sc = item.ilvl * (1 + rank * 0.35) + (item.ancientSet ? 115 : item.ancientId ? 95 : item.legPower ? 32 : item.pre30 ? 16 : 0) + (item.setId ? 42 : 0) + (item.sockets || 0) * 14 + (item.enhance || 0) * 8;
     for (const [k, v] of Object.entries(m)) {
-      sc += ['hpFlat','armor','regen'].includes(k) ? v * 0.25 : k === 'regenPct' ? v * 2500 : v * 120;
+      sc += ['hpFlat','armor','regen'].includes(k) ? v * 0.25 : k === 'regenPct' ? v * 2500 : _INDEP_FINAL_AFFIX_KEYS.has(k) ? v * 340 : v * 120;
     }
     return sc;
   }
@@ -34885,7 +35114,12 @@
       else if (k === 'regen') sc += v * 3.0;
       else if (k === 'goldOnKill') sc += v * 1.2;
       else if (_ATTR_AFFIX_KEYS.has(k)) sc += v * 16;
-      else if (k === 'meleePct' || k === 'magicPct' || k === 'rangedPct') {
+      else if (k === 'physFinalPct' || k === 'magicFinalPct') {
+        const isPhysSect = favCat === 'meleePct' || favCat === 'rangedPct';
+        const isMagSect = favCat === 'magicPct';
+        const match = !favCat ? 280 : ((k === 'physFinalPct' && isPhysSect) || (k === 'magicFinalPct' && isMagSect)) ? 420 : 35;
+        sc += v * match;
+      } else if (k === 'meleePct' || k === 'magicPct' || k === 'rangedPct') {
         const w = !favCat ? 130 : (k === favCat ? 150 : 35);
         sc += v * w;
       } else {
@@ -35052,7 +35286,7 @@
       diffs.push({ key: k, label: lbl, diff: rounded, txt: `${lbl} ${sign}${rounded}${unit}`, better: rounded > 0 });
     }
     // Sort most impactful deltas first (gains and losses interleaved by magnitude)
-    const pri = { atkPct:1, meleePct:2, magicPct:2, rangedPct:2, hpFlat:3, armor:4, critRate:5, critMult:6, cdr:7, dmgReduce:8, bossPct:9 };
+    const pri = { physFinalPct:0, magicFinalPct:0, atkPct:1, meleePct:2, magicPct:2, rangedPct:2, hpFlat:3, armor:4, critRate:5, critMult:6, cdr:7, dmgReduce:8, bossPct:9 };
     diffs.sort((a, b) => (pri[a.key] || 20) - (pri[b.key] || 20));
 
     const traitChanges = [];
@@ -35516,13 +35750,13 @@
     const lv = Math.max(1, Math.min(MAX_ITEM_LEVEL, Number(item.ilvl) || 1));
     const rDef = RARITIES[item.rarity] || RARITIES.rare;
     const ancientSet = isAncientSetItem(item);
-    const effMult = ancientSet ? 2.15 : (rDef.statMult || 1.0);
-    const afMaxMult = ancientSet ? (1.24 + (lv - 1) * 0.0024) : (1.18 + (lv - 1) * 0.0022);
-    const afMinMult = Math.min(afMaxMult - 0.02, ancientSet ? (1.00 + (lv - 1) * 0.0012) : (0.82 + (lv - 1) * 0.0010));
-    const pctInt = (v, cap = 120) => Math.min(cap, Math.max(1, Math.round(v * 100))) / 100;
+    // v1.0.105 修復洗鍊倍率 Bug：rDef.statMult 原不存在，改為正確讀取 rDef.mult（並共用 11 器階 rollEquipStatVal 曲線！）
+    const effMult = ancientSet ? 2.25 : (item.pre30 ? 1.75 : (rDef.mult || 1.0));
+    const afMinMult = ancientSet ? 1.02 : 0.90;
+    const afMaxMult = ancientSet ? 1.16 : 1.12;
     const slotKeys = SLOT_AFFIX_POOLS[slot] || AFFIX_POOL.map(a => a.key);
     const banSet = new Set(excludeKeys || []);
-    // Respect sect/kind damage category bans so enchanting never rolls useless off-sect damage lines
+    // Respect sect/kind damage category bans (physFinalPct / magicFinalPct remain unbanned for all sects!)
     if (item.sectReq && SECT_ARCHETYPES[item.sectReq]) {
       for (const bk of (SECT_ARCHETYPES[item.sectReq].banAffixes || [])) banSet.add(bk);
     } else if (item.pre30Kind && PRE30_AFFIX_BIASES[item.pre30Kind]) {
@@ -35532,18 +35766,7 @@
     const pool = cands.length ? cands : AFFIX_POOL.filter(a => slotKeys.includes(a.key));
     const af = pool[Math.floor(Math.random() * pool.length)];
     const afRoll = afMinMult + Math.random() * (afMaxMult - afMinMult);
-    const raw = (af.base + lv * af.perLv) * afRoll * (0.85 + effMult * 0.22);
-    const scaledRaw = af.key === 'hpFlat' ? raw * 0.65 : raw;
-    const afCap = af.key === 'critMult' ? 24 : af.key === 'critRate' ? 10 : af.key === 'cdr' ? 9 : af.key === 'dmgReduce' ? 6 : af.key === 'dodge' ? 6 : af.key === 'speedPct' ? 26 : af.key === 'dropPct' ? 90 : af.key === 'stonePct' ? 105 : af.key === 'expPct' ? 18 : af.key === 'runExpPct' ? 22 : af.key === 'pickupPct' ? 30 : af.key === 'orbMagnetPct' ? 36 : af.key === 'sellBonusPct' ? 22 : af.key === 'idDiscountPct' ? 20 : af.key === 'townSpdPct' ? 24 : af.key === 'coreDropPct' ? 14 : 230;
-    let val = _ATTR_AFFIX_KEYS.has(af.key)
-      ? Math.max(1, Math.min(5, Math.round((af.base + lv * af.perLv) * (0.65 + Math.random() * 0.55))))
-      : af.key === 'goldOnKill'
-        ? Math.max(1, Math.min(14, Math.round((af.base + lv * af.perLv) * (0.72 + Math.random() * 0.55))))
-        : ['hpFlat','armor','regen'].includes(af.key)
-          ? Math.max(1, Math.round(scaledRaw))
-          : af.key === 'regenPct'
-            ? Math.min(34, Math.max(2, Math.round(scaledRaw * 1000))) / 1000
-            : pctInt(scaledRaw, afCap);
+    let val = rollEquipStatVal(af.key, lv, effMult, false, afRoll, slot);
     // Preserve any existing Meteor Iron enhancement hits on this specific affix row so +8 investments are never lost!
     const oldAf = item.affixes && item.affixes[replaceIdx];
     const oldHitKey = oldAf ? `a:${replaceIdx}:${oldAf.key}` : null;
@@ -35684,11 +35907,13 @@
     if (lockedIdx != null) enchantSelectedIdx = lockedIdx;
     const cost = getEnchantCost(item);
     const pend = (item.enchantPending && item.enchantPending.c1) ? item.enchantPending : null;
-    const tagFor = (k) => _ATTR_AFFIX_KEYS.has(k)
-      ? '<span class="px-1 rounded text-[9px] font-black bg-[#713f12] text-[#fef08a] border border-[#eab308]/60">仙資</span>'
-      : _NON_CP_AFFIX_KEYS.has(k)
-        ? '<span class="px-1 rounded text-[9px] font-bold bg-[#1e293b] text-[#94a3b8] border border-[#475569]">實用</span>'
-        : '<span class="px-1 rounded text-[9px] font-black bg-[#0c4a6e] text-[#7dd3fc] border border-[#38bdf8]/50">戰鬥</span>';
+    const tagFor = (k) => _INDEP_FINAL_AFFIX_KEYS.has(k)
+      ? '<span class="px-1 rounded text-[9px] font-black bg-[#78350f] text-[#fde047] border border-[#f59e0b]/70">獨立終傷</span>'
+      : _ATTR_AFFIX_KEYS.has(k)
+        ? '<span class="px-1 rounded text-[9px] font-black bg-[#713f12] text-[#fef08a] border border-[#eab308]/60">仙資</span>'
+        : _NON_CP_AFFIX_KEYS.has(k)
+          ? '<span class="px-1 rounded text-[9px] font-bold bg-[#1e293b] text-[#94a3b8] border border-[#475569]">實用</span>'
+          : '<span class="px-1 rounded text-[9px] font-black bg-[#0c4a6e] text-[#7dd3fc] border border-[#38bdf8]/50">戰鬥</span>';
 
     if (pend) {
       const mkChoice = (id, title, cand, isOrig) => {
@@ -35738,7 +35963,7 @@
       <div class="flex items-center justify-between gap-2 rounded-lg bg-[#141c28] border border-[#475569] px-3 py-2">
         <div class="min-w-0">
           <div class="font-black text-sm truncate" style="color:${col}">${getItemDisplayName(item)}</div>
-          <div class="text-[10px] text-[#94a3b8]">${getItemRarityLabel(item)} · ${SLOT_SHORT_MAP[item.slot] || item.slot} · Lv.${item.ilvl} · 已洗鍊 ${cost.rolls} 次</div>
+          <div class="text-[10px] text-[#94a3b8] flex items-center gap-1 flex-wrap">${getItemRarityLabel(item)} · ${SLOT_SHORT_MAP[item.slot] || item.slot} · Lv.${item.ilvl} ${getEquipTierBadgeHtml(item.ilvl)} · 已洗鍊 ${cost.rolls} 次</div>
         </div>
         <button type="button" id="btnEnchGotoCore" class="xian-btn px-2 py-1 text-[10px] shrink-0" style="border-color:#38bdf8;color:#7dd3fc">💠 熔核取精粹</button>
       </div>
@@ -36971,8 +37196,9 @@
       }
     } finally {
       petDrawBusy = false;
-      if (b1) b1.disabled = false;
-      if (b10) b10.disabled = false;
+      const curTix = (saveData && saveData.petTickets) || 0;
+      if (b1) b1.disabled = curTix < 1;
+      if (b10) b10.disabled = curTix < 10;
     }
   }
 
@@ -37034,8 +37260,8 @@
     }
 
     // Gacha Buttons & Separated Shard/Synth/Dismantle Buttons
-    document.getElementById('btnPetPull1').disabled = tix < 1;
-    document.getElementById('btnPetPull10').disabled = tix < 10;
+    document.getElementById('btnPetPull1').disabled = petDrawBusy || tix < 1;
+    document.getElementById('btnPetPull10').disabled = petDrawBusy || tix < 10;
     const stBtn = document.getElementById('btnPetShardTicket');
     if (stBtn) stBtn.disabled = shards < PET_SHARD_TICKET_COST;
     const synAllBtn = document.getElementById('btnSynthAllPets');
@@ -37383,7 +37609,7 @@
         d.style.borderLeftColor = rCol;
         if (!isSel) d.style.borderColor = `${rCol}45`;
         d.style.borderLeftColor = rCol;
-        d.title = `${sl.name}：${getItemDisplayName(it)} (Lv.${it.ilvl})`;
+        d.title = `${sl.name}：${getItemDisplayName(it)} (Lv.${it.ilvl} ${getEquipTier(it.ilvl).code} ${getEquipTier(it.ilvl).name})`;
         d.innerHTML = `
           ${renderItemIconBox(it, rCol)}
           <div class="min-w-0 flex-1">
@@ -37492,7 +37718,7 @@
                 ${renderItemIconBox(curItem, curCol)}
                 <div class="min-w-0">
                   <div class="font-black text-sm truncate" style="color:${curCol}">❓ 未鑑定・${getItemRarityLabel(curItem)}${slName}${(curItem.enhance || 0) > 0 ? ` +${curItem.enhance}` : ''}</div>
-                  <div class="text-[10.5px] text-[#94a3b8] mt-0.5">物品等級 Lv.${curItem.ilvl} · 尚未揭露詞綴</div>
+                  <div class="text-[10.5px] text-[#94a3b8] mt-0.5 flex items-center gap-1 flex-wrap"><span>物品等級 Lv.${curItem.ilvl}</span>${getEquipTierBadgeHtml(curItem.ilvl)}<span>· 尚未揭露詞綴</span></div>
                 </div>
               </div>
               ${mobBackHtml ? `<div class="shrink-0">${mobBackHtml}</div>` : ''}
@@ -37637,6 +37863,7 @@
                   <div class="font-black text-sm truncate leading-snug" style="color:${curCol}">${getItemDisplayName(curItem)}</div>
                   <div class="bag-insp-meta mt-0.5">
                     <span class="font-bold" style="color:${curCol}">${getItemRarityLabel(curItem)}・${slName}</span>
+                    ${getEquipTierBadgeHtml(curItem.ilvl)}
                     <span class="text-[#cbd5e1] truncate">${sectMetaTxt}</span>
                   </div>
                 </div>
@@ -37648,9 +37875,10 @@
               ${Object.entries(curItem.baseStats).map(([k, v]) => `<div class="text-[#5eead4] flex items-center min-w-0"><span class="truncate">◆ ${formatStatLine(k, v)}</span>${renderStatEnhBadge(curItem, `b:${k}`, k)}</div>`).join('')}
               ${curItem.affixes.map((a, ai) => {
                 const isEnch = curItem.enchantIdx === ai;
+                const isIndep = _INDEP_FINAL_AFFIX_KEYS.has(a.key);
                 const isUtil = _NON_CP_AFFIX_KEYS.has(a.key);
                 const isAttr = _ATTR_AFFIX_KEYS.has(a.key);
-                const txtCol = isEnch ? 'text-[#f0abfc]' : isAttr ? 'text-[#fde68a]' : isUtil ? 'text-[#94a3b8]' : 'text-[#93c5fd]';
+                const txtCol = isEnch ? 'text-[#f0abfc]' : isIndep ? 'text-[#fbbf24] font-bold' : isAttr ? 'text-[#fde68a]' : isUtil ? 'text-[#94a3b8]' : 'text-[#93c5fd]';
                 return `<div class="${txtCol} flex items-center min-w-0"><span class="truncate">${isEnch ? '🔮 ' : '• '}${formatStatLine(a.key, a.val)}</span>${renderStatEnhBadge(curItem, `a:${ai}:${a.key}`, a.key)}</div>`;
               }).join('')}
             </div>
@@ -38592,13 +38820,17 @@
       const base = `${label}常駐上限 ${capStr}${over ? `（目前已滿，累計 ${rawStr}）` : ''}`;
       return ` title="${base}${extra ? ' · ' + extra : ''}"`;
     };
+    const curLootCap  = p.lootCap || LOOT_MULT_CAP;
     const drCapped    = isCap('dmgReduce', p.dmgReduce, 0.55);
     const cdrCapped   = isCap('cdr', p.cdr, 0.58);
     const spdCapped   = (p.speed || 0) >= ((caps.speed ? caps.speed.cap : 390) - 0.5);
     const critCapped  = isCap('critRate', p.critRate, 0.95);
-    const critMCapped = isCap('critMult', p.critMult, 4.20);
+    const critMCapped = isCap('critMult', p.critMult, 7.00);
     const dodgeCapped = isCap('dodge', p.dodge, 0.50);
-    const lootCapped  = isCap('lootMult', p.lootMult, LOOT_MULT_CAP);
+    const lootCapped  = isCap('lootMult', p.lootMult, curLootCap);
+    const cdrOverPct  = Math.round((p.cdrOverflowPct || 0) * 100);
+    const physIndPct  = Math.round(((p.physFinalMult || 1) - 1) * 100);
+    const magIndPct   = Math.round(((p.magicFinalMult || 1) - 1) * 100);
     const sum = [
       { k:'❤️ 氣血', v:p.maxHp.toLocaleString(), capped:false, tip:'' },
       { k:'🛡️ 防/減', v:`${p.armor}/${Math.round(p.dmgReduce*100)}%${drCapped ? '(滿)' : ''}`, mobV:`${p.armor}/${Math.round(p.dmgReduce*100)}%${drCapped ? '滿' : ''}`, capped:drCapped, tip:fmtCapTip('最終減傷', 'dmgReduce', 0.55) },
@@ -38606,16 +38838,18 @@
       { k:'🔪 近戰', v:`${Math.round(p.meleeMult*100)}%`, capped:false, tip:'' },
       { k:'🔮 法術', v:`${Math.round(p.magicMult*100)}%`, capped:false, tip:'' },
       { k:'🏹 飛劍', v:`${Math.round(p.rangedMult*100)}%`, capped:false, tip:'' },
-      { k:'⚡ 冷卻', v:`-${Math.round(p.cdr*100)}%${cdrCapped ? '(滿)' : ''}`, mobV:`-${Math.round(p.cdr*100)}%${cdrCapped ? '滿' : ''}`, capped:cdrCapped, tip:fmtCapTip('冷卻縮減', 'cdr', 0.58, false, '主動神通低於 1.0s 時超限冷卻 100% 轉為獨立終傷與吸血／疊層倍率') },
+      { k:'⚔️ 獨物', v:`+${physIndPct}%`, capped:false, tip:` title="獨立物理／飛劍終傷乘區（近戰刀劍／飛劍／靈蟲／傀儡獨立乘算 +${physIndPct}%）"` },
+      { k:'🔮 獨法', v:`+${magIndPct}%`, capped:false, tip:` title="獨立法術終傷乘區（古寶／符籙／鬼靈法術獨立乘算 +${magIndPct}%）"` },
+      { k:'⚡ 冷卻', v:`-${Math.round(p.cdr*100)}%${cdrCapped ? (cdrOverPct > 0 ? `(滿+${cdrOverPct}%傷)` : '(滿)') : ''}`, mobV:`-${Math.round(p.cdr*100)}%${cdrCapped ? '滿' : ''}`, capped:cdrCapped, tip:fmtCapTip('冷卻縮減', 'cdr', 0.58, false, `超出上限每 +1% 轉 +1% 獨立終傷${cdrOverPct > 0 ? `（現轉 +${cdrOverPct}%）` : ''}；單招低於 1.0s 亦 100% 轉獨立終傷`) },
       { k:'👟 移速', v:`${Math.round(p.speed)}${spdCapped ? '(滿)' : ''}`, capped:spdCapped, tip:fmtCapTip('移動速度', 'speed', 390, true) },
       { k:'💥 暴擊', v:`${Math.round(p.critRate*100)}%${critCapped ? '(滿)' : ''}`, mobV:`${Math.round(p.critRate*100)}%${critCapped ? '滿' : ''}`, capped:critCapped, tip:fmtCapTip('暴擊率', 'critRate', 0.95) },
-      { k:'💢 暴傷', v:`${Math.round(p.critMult*100)}%${critMCapped ? '(滿)' : ''}`, capped:critMCapped, tip:fmtCapTip('暴擊傷害', 'critMult', 4.20) },
+      { k:'💢 暴傷', v:`${Math.round(p.critMult*100)}%${critMCapped ? '(滿)' : ''}`, capped:critMCapped, tip:fmtCapTip('暴擊傷害', 'critMult', 7.00) },
       { k:'💨 閃避', v:`${Math.round(p.dodge*100)}%${dodgeCapped ? '(滿)' : ''}`, capped:dodgeCapped, tip:fmtCapTip('閃避率', 'dodge', 0.50) },
-      { k:'🎁 掉寶', v:`${Math.round(p.lootMult*100)}%${lootCapped ? '(滿)' : ''}`, mobV:`${Math.round(p.lootMult*100)}%${lootCapped ? '滿' : ''}`, capped:lootCapped, tip:fmtCapTip('掉寶倍率', 'lootMult', LOOT_MULT_CAP, false, '並小幅加成稀有機緣') },
+      { k:'🎁 掉寶', v:`${Math.round(p.lootMult*100)}%${lootCapped ? '(滿)' : ''}`, mobV:`${Math.round(p.lootMult*100)}%${lootCapped ? '滿' : ''}`, capped:lootCapped, tip:fmtCapTip('掉寶倍率', 'lootMult', curLootCap, false, p.sectId === 'spirit' ? '靈獸山專屬破限 1500%・稀有機緣最高 ×3.10' : '他宗上限 750%・靈獸山破限 1500%') },
     ];
     document.getElementById('statsSummaryPanel').innerHTML = sum.map(it =>
       `<div class="flex justify-between items-center gap-1 bg-[#0f1622] border border-[#334155] rounded px-2 py-1"${it.tip}><span class="text-[#94a3b8] whitespace-nowrap">${it.k}</span><span class="font-mono font-black whitespace-nowrap ${it.capped ? 'text-[#4ade80]' : 'text-[#fde047]'}">${it.v}</span></div>`
-    ).join('') + `<div class="col-span-2 text-[10px] leading-snug text-[#94a3b8] bg-[#0f1622]/70 border border-[#334155]/70 rounded px-2 py-1">⚡ 冷卻低於 <b class="text-[#fde047]">1.0s</b> 時自動鎖定俐落節奏，超限冷卻 <b class="text-[#5eead4]">100% 轉為獨立終傷＋吸血／疊層倍率</b>（堆越高越強）</div>`;
+    ).join('') + `<div class="col-span-2 text-[10px] leading-snug text-[#94a3b8] bg-[#0f1622]/70 border border-[#334155]/70 rounded px-2 py-1" style="grid-column:1 / -1">⚡ 冷卻超出 <b class="text-[#fde047]">58%</b> 部分 <b class="text-[#5eead4]">1:1 轉獨立終傷</b>${cdrOverPct > 0 ? `（現已轉 <b class="text-[#4ade80]">+${cdrOverPct}%</b>）` : ''}；單招低於 <b class="text-[#fde047]">1.0s</b> 亦自動 100% 轉獨立終傷</div>`;
     const _liveStatsCp = computeCombatPower(p);
     const pwEl = document.getElementById('statsPowerVal');
     if (pwEl) pwEl.textContent = _liveStatsCp.toLocaleString();
@@ -38628,7 +38862,7 @@
       stCdxBtn.innerHTML = `<span>📖 萬象圖鑑共鳴（<b class="font-mono text-[#fde047]">${cdx.totalUnlocked}/${cdx.totalMax}</b>）</span><span class="text-[#5eead4] font-black">大衍神君・圖鑑閣 ▸</span>`;
       stCdxBtn.onclick = () => { sfx.init(); openCodexModal(); };
     }
-    const mobSum = [sum[0], sum[2], sum[1], sum[8], sum[6], sum[11]];
+    const mobSum = [sum[0], sum[2], sum[1], sum[10], sum[8], sum[13]];
       const mobSumEl = document.getElementById('statsMobSummary');
       if (mobSumEl) mobSumEl.innerHTML = mobSum.map(it => `<div class="flex justify-between items-center gap-0.5 bg-[#0f1622] border border-[#334155] rounded px-1.5 py-0.5"${it.tip}><span class="text-[#94a3b8] whitespace-nowrap">${it.k}</span><span class="font-mono font-black whitespace-nowrap ${it.capped ? 'text-[#4ade80]' : 'text-[#fde047]'}">${it.mobV || it.v}</span></div>`).join('');
   }
@@ -39348,7 +39582,8 @@
     if (Number(raw.enchantRolls) > 0) item.enchantRolls = Math.max(0, Math.round(Number(raw.enchantRolls)));
     if (raw._mig100) item._mig100 = 1;
     if (raw._mig101) item._mig101 = 1;
-    return migrateItemStatsV101(normalizeItemSockets(item));
+    if (raw._mig105) item._mig105 = 1;
+    return migrateItemStatsV105(normalizeItemSockets(item));
   }
   async function flushMarketCloudSave() {
     writeSave(true);
@@ -41486,6 +41721,8 @@
     const stgPen = getStageHealShieldPen(curDiff, state.stage.id);
     const penSub = stgPen > 0 ? ` · ⛓️${curDiff === 'shura' ? '修羅煞壓' : '魔劫煞壓'}（治療/護盾 -${Math.round(stgPen * 100)}%）` : '';
     showZoneToast(`${titlePrefix}${state.stage.name}`, `推薦 Lv.${lock.recLv} · 20 波試煉開啟${stgAf > 0 ? ` · 首領附帶 ${stgAf} 項詞綴` : ''}${penSub}`);
+    state.openingActiveDraftPending = true;
+    processPendingModals();
     return true;
   }
 
@@ -41507,6 +41744,8 @@
     renderHudAvatar(); updateHotbarUI(); updateHud(1);
     const tok = TRIAL_TOKEN_MAP[tr.tokenId];
     showZoneToast(`🏯 ${tr.name} · ${tr.mechTag || ''}`, tr.mechDesc || `${tr.maxWaves} 波破境巔峰試煉 · 通關必得【${tok ? tok.icon + ' ' + tok.name : '破境信物'}】！`, 3800);
+    state.openingActiveDraftPending = true;
+    processPendingModals();
     return true;
   }
 
@@ -41540,7 +41779,8 @@
     const etInfo = getEndlessTierInfo(effStart);
     const ewR = state.endlessRule;
     showZoneToast(`🗼 踏入鎮魔塔・第 ${effStart}/${ENDLESS_MAX_FLOOR} 層（${etInfo.label}）`, `${ewR ? `${ewR.icon} 塔規【${ewR.name}】· ` : ''}每層通關自動領取週獎勵（本週 ${wk.clearedFloor}/${ENDLESS_MAX_FLOOR} · 歷史最高 ${bestF} 層）`);
-    if (state.pendingLevelUps > 0) processPendingModals();
+    if (getActiveSkillIds(p).length === 0) state.openingActiveDraftPending = true;
+    if (state.openingActiveDraftPending || state.pendingLevelUps > 0) processPendingModals();
     return true;
   }
 
@@ -42508,12 +42748,13 @@
     const pCaps = p.statCaps || {};
     const pCritCap = (p.critRate || 0) >= ((pCaps.critRate ? pCaps.critRate.cap : 0.95) - 0.001);
     const pCdrCap  = (p.cdr || 0) >= ((pCaps.cdr ? pCaps.cdr.cap : 0.58) - 0.001);
-    const pLootCap = (p.lootMult || 1) >= LOOT_MULT_CAP - 0.001;
+    const pCdrOver = Math.round((p.cdrOverflowPct || 0) * 100);
+    const pLootCap = (p.lootMult || 1) >= ((p.lootCap || LOOT_MULT_CAP) - 0.001);
     document.getElementById('pauseStatsGrid').innerHTML = `
       <div>❤️ 氣血：<b>${p.maxHp.toLocaleString()}</b></div><div>⚔️ 總傷：<b>${Math.round(p.atkMult*100)}%</b></div>
-      <div>💥 暴擊：<b class="${pCritCap ? 'text-[#4ade80]' : ''}">${Math.round(p.critRate*100)}%${pCritCap ? '(滿)' : ''}</b></div><div title="低於 1.0s 自動轉為獨立終傷與吸血／疊層倍率">⚡ 冷卻：<b class="${pCdrCap ? 'text-[#4ade80]' : ''}">-${Math.round(p.cdr*100)}%${pCdrCap ? '(滿)' : ''}</b></div>
+      <div>💥 暴擊：<b class="${pCritCap ? 'text-[#4ade80]' : ''}">${Math.round(p.critRate*100)}%${pCritCap ? '(滿)' : ''}</b></div><div title="超出上限每 +1% 轉 +1% 獨立終傷；單招低於 1.0s 亦轉獨立終傷">⚡ 冷卻：<b class="${pCdrCap ? 'text-[#4ade80]' : ''}">-${Math.round(p.cdr*100)}%${pCdrCap ? (pCdrOver > 0 ? `(滿+${pCdrOver}%傷)` : '(滿)') : ''}</b></div>
       <div>🎁 掉寶：<b class="${pLootCap ? 'text-[#4ade80]' : ''}">${Math.round(p.lootMult*100)}%${pLootCap ? '(滿)' : ''}</b></div><div>💎 靈石：<b>${Math.round(p.stoneMult*100)}%</b></div>
-      <div class="col-span-2 sm:col-span-3 text-[10px] font-normal text-[#94a3b8] pt-0.5 border-t border-[#334155]/60">⚡ 技能冷卻低於 <b class="text-[#fde047]">1.0s</b> 時，超限冷卻自動 100% 轉為獨立終傷與吸血／疊層倍率</div>`;
+      <div class="col-span-2 sm:col-span-3 text-[10px] font-normal text-[#94a3b8] pt-0.5 border-t border-[#334155]/60" style="grid-column:1 / -1">⚡ 冷卻超出 <b class="text-[#fde047]">58%</b> 部分 1:1 轉獨立終傷${pCdrOver > 0 ? `（現轉 <b class="text-[#4ade80]">+${pCdrOver}%</b>）` : ''}；單招低於 <b class="text-[#fde047]">1.0s</b> 亦自動轉獨立終傷</div>`;
     renderPauseSkills();
     document.getElementById('pauseOverlay').classList.remove('hidden');
   }
@@ -43969,6 +44210,7 @@
       if (scene === 'combat' && state && activeModal === 'levelup') {
         autoPickRecommendedSkill(lastLevelUpChoices);
         lastLevelUpChoices = null;
+        levelUpForceActiveOnly = false;
         document.getElementById('levelUpOverlay').classList.add('hidden');
         activeModal = null;
         processPendingModals();
