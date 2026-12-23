@@ -4274,9 +4274,10 @@
               <span class="text-[9.5px] sm:text-[10.5px] font-bold text-[#94a3b8]">召靈可得 1～4 階靈寵・<b class="text-[#f472b6]">5～9 階僅限合成</b></span>
             </div>
             <!-- Group 1: Summon Draw Buttons -->
-            <div class="grid grid-cols-2 gap-1.5">
-              <button id="btnPetPull1" class="xian-btn xian-btn-jade py-1.5 text-[11px] sm:text-xs">🎟️ 單抽 (1券)</button>
-              <button id="btnPetPull10" class="xian-btn xian-btn-gold py-1.5 text-[11px] sm:text-xs">✨ 十連抽 (10券)</button>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="btnPetPull1" class="xian-btn xian-btn-jade py-1.5 text-[10.5px] sm:text-xs whitespace-nowrap">🎟️ 單抽 (1券)</button>
+              <button id="btnPetPull10" class="xian-btn xian-btn-gold py-1.5 text-[10.5px] sm:text-xs whitespace-nowrap">✨ 十連 (10券)</button>
+              <button id="btnPetPull100" class="xian-btn py-1.5 text-[10.5px] sm:text-xs whitespace-nowrap" style="border-color:#e879f9;color:#fdf4ff;background:linear-gradient(135deg,#701a75,#a21caf);">🌟 百連 (100券)</button>
             </div>
             <!-- Group 2: Shard Exchange, 4-to-1 Synthesis & Duplicate Dismantle Controls -->
             <div class="grid grid-cols-3 gap-1.5 pt-1.5 border-t border-[#334155]">
@@ -6953,19 +6954,19 @@
     amulet: ['bossPct','atkPct','dmgReduce','cdr','critRate','critMult','hpPct','physFinalPct','magicFinalPct','attrBody','attrAgi','attrBone','attrQi','attrSense','attrLuck','dropPct','expPct','coreDropPct'],
   };
 
-  // v1.0.105: 11 大裝備器階（每 20 等一階 T1～T11），明確拉大裝備等級素質差距、消除 Lv.60～120 中段斷層！
+  // v1.0.106 (方案 A): 11 大裝備器階（每 20 等一階 T1～T11），每跨一階躍升 +20%～+48% 且高階地板穩壓低階天花板，兼顧普通開荒順暢與修羅終局挑戰度！
   const EQUIP_TIERS = [
-    { tier:1,  code:'T1',  name:'凡鐵',     minLv:1,   maxLv:19,  color:'#cbd5e1', main:0.60,  cm:0.04, cr:0.01, cdr:0.01, dr:0.01, ind:0.02, spd:0.06, drop:0.08, stone:0.10, exp:0.04, pick:0.08, sell:0.05, core:0.03, attrLo:1, attrHi:2 },
-    { tier:2,  code:'T2',  name:'精鍛',     minLv:20,  maxLv:39,  color:'#a7f3d0', main:1.00,  cm:0.07, cr:0.02, cdr:0.02, dr:0.01, ind:0.03, spd:0.08, drop:0.14, stone:0.16, exp:0.05, pick:0.10, sell:0.06, core:0.04, attrLo:1, attrHi:2 },
-    { tier:3,  code:'T3',  name:'靈器',     minLv:40,  maxLv:59,  color:'#6ee7b7', main:1.50,  cm:0.11, cr:0.03, cdr:0.03, dr:0.02, ind:0.05, spd:0.10, drop:0.20, stone:0.24, exp:0.07, pick:0.13, sell:0.08, core:0.05, attrLo:1, attrHi:3 },
-    { tier:4,  code:'T4',  name:'上品靈器', minLv:60,  maxLv:79,  color:'#38bdf8', main:2.15,  cm:0.15, cr:0.03, cdr:0.04, dr:0.02, ind:0.07, spd:0.12, drop:0.27, stone:0.32, exp:0.08, pick:0.15, sell:0.10, core:0.06, attrLo:2, attrHi:3 },
-    { tier:5,  code:'T5',  name:'法寶',     minLv:80,  maxLv:99,  color:'#60a5fa', main:3.00,  cm:0.20, cr:0.04, cdr:0.05, dr:0.03, ind:0.09, spd:0.14, drop:0.35, stone:0.42, exp:0.10, pick:0.18, sell:0.12, core:0.07, attrLo:2, attrHi:3 },
-    { tier:6,  code:'T6',  name:'上品法寶', minLv:100, maxLv:119, color:'#818cf8', main:4.10,  cm:0.26, cr:0.04, cdr:0.06, dr:0.03, ind:0.11, spd:0.16, drop:0.44, stone:0.52, exp:0.11, pick:0.20, sell:0.14, core:0.08, attrLo:2, attrHi:4 },
-    { tier:7,  code:'T7',  name:'古寶',     minLv:120, maxLv:139, color:'#c084fc', main:5.50,  cm:0.33, cr:0.05, cdr:0.07, dr:0.04, ind:0.13, spd:0.18, drop:0.54, stone:0.64, exp:0.13, pick:0.22, sell:0.16, core:0.10, attrLo:3, attrHi:4 },
-    { tier:8,  code:'T8',  name:'通天初階', minLv:140, maxLv:159, color:'#f0abfc', main:7.20,  cm:0.41, cr:0.06, cdr:0.08, dr:0.04, ind:0.16, spd:0.20, drop:0.65, stone:0.78, exp:0.15, pick:0.25, sell:0.18, core:0.11, attrLo:3, attrHi:4 },
-    { tier:9,  code:'T9',  name:'通天靈寶', minLv:160, maxLv:179, color:'#fb923c', main:9.30,  cm:0.50, cr:0.07, cdr:0.09, dr:0.05, ind:0.19, spd:0.22, drop:0.78, stone:0.92, exp:0.17, pick:0.28, sell:0.20, core:0.13, attrLo:4, attrHi:5 },
-    { tier:10, code:'T10', name:'玄天殘寶', minLv:180, maxLv:199, color:'#fbbf24', main:11.90, cm:0.60, cr:0.07, cdr:0.10, dr:0.05, ind:0.22, spd:0.25, drop:0.92, stone:1.08, exp:0.19, pick:0.31, sell:0.23, core:0.15, attrLo:4, attrHi:5 },
-    { tier:11, code:'T11', name:'玄天之寶', minLv:200, maxLv:210, color:'#fb7185', main:15.00, cm:0.72, cr:0.08, cdr:0.12, dr:0.06, ind:0.25, spd:0.28, drop:1.10, stone:1.25, exp:0.22, pick:0.35, sell:0.26, core:0.17, attrLo:4, attrHi:5 },
+    { tier:1,  code:'T1',  name:'凡鐵',     minLv:1,   maxLv:19,  color:'#cbd5e1', main:0.60, cm:0.04, cr:0.01, cdr:0.01, dr:0.01, ind:0.02, spd:0.06, drop:0.08, stone:0.10, exp:0.04, pick:0.08, sell:0.05, core:0.03, attrLo:1, attrHi:2 },
+    { tier:2,  code:'T2',  name:'精鍛',     minLv:20,  maxLv:39,  color:'#a7f3d0', main:1.00, cm:0.06, cr:0.01, cdr:0.02, dr:0.01, ind:0.03, spd:0.08, drop:0.13, stone:0.16, exp:0.05, pick:0.10, sell:0.06, core:0.04, attrLo:1, attrHi:2 },
+    { tier:3,  code:'T3',  name:'靈器',     minLv:40,  maxLv:59,  color:'#6ee7b7', main:1.48, cm:0.09, cr:0.02, cdr:0.02, dr:0.01, ind:0.04, spd:0.10, drop:0.19, stone:0.23, exp:0.06, pick:0.12, sell:0.08, core:0.05, attrLo:1, attrHi:3 },
+    { tier:4,  code:'T4',  name:'上品靈器', minLv:60,  maxLv:79,  color:'#38bdf8', main:2.02, cm:0.12, cr:0.02, cdr:0.03, dr:0.01, ind:0.05, spd:0.12, drop:0.26, stone:0.31, exp:0.08, pick:0.14, sell:0.10, core:0.06, attrLo:2, attrHi:3 },
+    { tier:5,  code:'T5',  name:'法寶',     minLv:80,  maxLv:99,  color:'#60a5fa', main:2.68, cm:0.16, cr:0.02, cdr:0.03, dr:0.02, ind:0.06, spd:0.14, drop:0.34, stone:0.40, exp:0.09, pick:0.16, sell:0.11, core:0.07, attrLo:2, attrHi:3 },
+    { tier:6,  code:'T6',  name:'上品法寶', minLv:100, maxLv:119, color:'#818cf8', main:3.45, cm:0.20, cr:0.03, cdr:0.04, dr:0.02, ind:0.07, spd:0.16, drop:0.42, stone:0.50, exp:0.11, pick:0.19, sell:0.13, core:0.08, attrLo:2, attrHi:4 },
+    { tier:7,  code:'T7',  name:'古寶',     minLv:120, maxLv:139, color:'#c084fc', main:4.35, cm:0.24, cr:0.03, cdr:0.04, dr:0.02, ind:0.09, spd:0.18, drop:0.51, stone:0.61, exp:0.12, pick:0.21, sell:0.15, core:0.09, attrLo:3, attrHi:4 },
+    { tier:8,  code:'T8',  name:'通天初階', minLv:140, maxLv:159, color:'#f0abfc', main:5.40, cm:0.28, cr:0.04, cdr:0.05, dr:0.02, ind:0.10, spd:0.20, drop:0.61, stone:0.73, exp:0.14, pick:0.24, sell:0.17, core:0.10, attrLo:3, attrHi:4 },
+    { tier:9,  code:'T9',  name:'通天靈寶', minLv:160, maxLv:179, color:'#fb923c', main:6.60, cm:0.33, cr:0.04, cdr:0.06, dr:0.03, ind:0.12, spd:0.22, drop:0.72, stone:0.86, exp:0.15, pick:0.26, sell:0.19, core:0.12, attrLo:4, attrHi:5 },
+    { tier:10, code:'T10', name:'玄天殘寶', minLv:180, maxLv:199, color:'#fbbf24', main:8.00, cm:0.37, cr:0.05, cdr:0.07, dr:0.03, ind:0.13, spd:0.24, drop:0.84, stone:1.00, exp:0.17, pick:0.29, sell:0.21, core:0.13, attrLo:4, attrHi:5 },
+    { tier:11, code:'T11', name:'玄天之寶', minLv:200, maxLv:210, color:'#fb7185', main:9.60, cm:0.42, cr:0.05, cdr:0.08, dr:0.03, ind:0.15, spd:0.27, drop:0.98, stone:1.15, exp:0.19, pick:0.32, sell:0.23, core:0.15, attrLo:4, attrHi:5 },
   ];
   function getEquipTier(ilvl) {
     const lv = Math.max(1, Math.min(MAX_ITEM_LEVEL, Math.round(Number(ilvl) || 1)));
@@ -6983,7 +6984,7 @@
     const lv = Math.max(1, Math.min(MAX_ITEM_LEVEL, Math.round(Number(ilvl) || 1)));
     const t = getEquipTier(lv);
     const span = Math.max(1, t.maxLv - t.minLv);
-    const intra = 1 + 0.08 * Math.max(0, Math.min(1, (lv - t.minLv) / span));
+    const intra = 1 + 0.07 * Math.max(0, Math.min(1, (lv - t.minLv) / span));
     const em = Math.max(0.8, Number(effMult) || 1.0);
     const rarB = em / 1.92;
     const rarA = (0.85 + em * 0.22) / 1.2724;
@@ -6992,89 +6993,89 @@
     const tm = t.main * intra;
 
     if (_ATTR_AFFIX_KEYS.has(key)) {
-      const u = Math.max(0, Math.min(1, (rm - 0.90) / 0.22));
+      const u = Math.max(0, Math.min(1, (rm - 0.92) / 0.18));
       const v = Math.round(t.attrLo + (t.attrHi - t.attrLo) * u);
       return Math.max(1, Math.min(5, v));
     }
     if (key === 'goldOnKill') {
-      return Math.max(1, Math.min(20, Math.round((1 + t.tier * 1.15) * rarA * rm)));
+      return Math.max(1, Math.min(16, Math.round((1 + t.tier * 0.95) * rarA * rm)));
     }
     if (key === 'hpFlat') {
-      const baseUnit = isBase ? (slot === 'helm' ? 330 : 566) : 280;
+      const baseUnit = isBase ? (slot === 'helm' ? 320 : 540) : 255;
       return Math.max(6, Math.round(baseUnit * tm * (isBase ? rarB : rarA) * rm));
     }
     if (key === 'armor') {
-      const baseUnit = isBase ? 100 : 64;
+      const baseUnit = isBase ? 95 : 58;
       return Math.max(2, Math.round(baseUnit * tm * (isBase ? rarB : rarA) * rm));
     }
     if (key === 'regen') {
-      return Math.max(2, Math.round(18 * tm * (isBase ? rarB : rarA) * rm));
+      return Math.max(2, Math.round(16 * tm * (isBase ? rarB : rarA) * rm));
     }
     if (key === 'regenPct') {
-      const rawR = (0.0045 + (t.tier - 1) * 0.0028) * (isBase ? 1.05 : 1.0) * rarA * rm;
-      return Math.min(40, Math.max(2, Math.round(rawR * 1000))) / 1000;
+      const rawR = (0.0040 + (t.tier - 1) * 0.0024) * (isBase ? 1.05 : 1.0) * rarA * rm;
+      return Math.min(34, Math.max(2, Math.round(rawR * 1000))) / 1000;
     }
     if (key === 'atkPct') {
-      return isBase ? pctInt(0.384 * tm * rarB * rm, 780) : pctInt(0.140 * tm * rarA * rm, 320);
+      return isBase ? pctInt(0.384 * tm * rarB * rm, 520) : pctInt(0.135 * tm * rarA * rm, 210);
     }
     if (key === 'meleePct' || key === 'magicPct' || key === 'rangedPct' || key === 'bossPct') {
-      return isBase ? pctInt(0.230 * tm * rarB * rm, 480) : pctInt(0.200 * tm * rarA * rm, 420);
+      return isBase ? pctInt(0.225 * tm * rarB * rm, 320) : pctInt(0.190 * tm * rarA * rm, 280);
     }
     if (key === 'hpPct') {
-      return isBase ? pctInt(0.150 * tm * rarB * rm, 320) : pctInt(0.125 * tm * rarA * rm, 280);
+      return isBase ? pctInt(0.140 * tm * rarB * rm, 210) : pctInt(0.115 * tm * rarA * rm, 180);
     }
     if (key === 'aoePct') {
-      return pctInt(0.075 * tm * (isBase ? rarB : rarA) * rm, 150);
+      return pctInt(0.070 * tm * (isBase ? rarB : rarA) * rm, 130);
     }
     if (key === 'critMult') {
-      return pctInt(t.cm * (isBase ? 1.15 : 1.0) * rarA * rm, isBase ? 105 : 95);
+      return pctInt(t.cm * (isBase ? 1.15 : 1.0) * rarA * rm, isBase ? 58 : 50);
     }
     if (key === 'critRate') {
-      return pctInt(t.cr * (isBase ? 1.12 : 1.0) * rarA * rm, isBase ? 12 : 10);
+      return pctInt(t.cr * (isBase ? 1.15 : 1.0) * rarA * rm, isBase ? 8 : 7);
     }
     if (key === 'cdr') {
-      return pctInt(t.cdr * (isBase ? 1.10 : 1.0) * rarA * rm, isBase ? 16 : 15);
+      return pctInt(t.cdr * (isBase ? 1.12 : 1.0) * rarA * rm, isBase ? 11 : 10);
     }
     if (key === 'dmgReduce' || key === 'dodge') {
-      return pctInt(t.dr * (isBase ? 1.05 : 1.0) * rarA * rm, isBase ? 8 : 8);
+      return pctInt(t.dr * (isBase ? 1.10 : 1.0) * rarA * rm, isBase ? 5 : 5);
     }
     if (key === 'physFinalPct' || key === 'magicFinalPct') {
-      return pctInt(t.ind * (isBase ? 1.10 : 1.0) * rarA * rm, 32);
+      return pctInt(t.ind * (isBase ? 1.10 : 1.0) * rarA * rm, 20);
     }
     if (key === 'speedPct') {
-      return pctInt(t.spd * (isBase ? 1.15 : 1.0) * rarA * rm, isBase ? 38 : 34);
+      return pctInt(t.spd * (isBase ? 1.15 : 1.0) * rarA * rm, isBase ? 36 : 32);
     }
     if (key === 'dropPct') {
-      return pctInt(t.drop * rarA * rm, 140);
+      return pctInt(t.drop * rarA * rm, 125);
     }
     if (key === 'stonePct') {
-      return pctInt(t.stone * rarA * rm, 160);
+      return pctInt(t.stone * rarA * rm, 145);
     }
     if (key === 'expPct') {
-      return pctInt(t.exp * rarA * rm, 28);
+      return pctInt(t.exp * rarA * rm, 24);
     }
     if (key === 'runExpPct') {
-      return pctInt((t.exp * 1.2) * rarA * rm, 32);
+      return pctInt((t.exp * 1.2) * rarA * rm, 28);
     }
     if (key === 'pickupPct') {
-      return pctInt(t.pick * rarA * rm, 42);
+      return pctInt(t.pick * rarA * rm, 38);
     }
     if (key === 'orbMagnetPct') {
-      return pctInt((t.pick * 1.15) * rarA * rm, 48);
+      return pctInt((t.pick * 1.15) * rarA * rm, 44);
     }
     if (key === 'sellBonusPct') {
-      return pctInt(t.sell * rarA * rm, 32);
+      return pctInt(t.sell * rarA * rm, 28);
     }
     if (key === 'idDiscountPct') {
-      return pctInt((t.sell * 0.9) * rarA * rm, 28);
+      return pctInt((t.sell * 0.9) * rarA * rm, 24);
     }
     if (key === 'townSpdPct') {
-      return pctInt((t.pick * 0.85) * rarA * rm, 36);
+      return pctInt((t.pick * 0.85) * rarA * rm, 32);
     }
     if (key === 'coreDropPct') {
-      return pctInt(t.core * rarA * rm, 22);
+      return pctInt(t.core * rarA * rm, 20);
     }
-    return pctInt(0.10 * tm * rarA * rm, 260);
+    return pctInt(0.095 * tm * rarA * rm, 190);
   }
 
   const LEGENDARY_POWERS = [
@@ -7765,9 +7766,9 @@
       name = pref ? `${pref}・${baseN}` : baseN;
     }
 
-    // v1.0.105: 11 大器階階梯成長（T1～T11，每 20 等明顯突破）＋ 收窄單件隨機浮動（0.90～1.12，高一階地板穩壓低一階天花板！）
-    const baseMinMult = ancientSet ? (1.02 + shuraHiU * 0.04) : (0.90 + shuraHiU * 0.08);
-    const baseMaxMult = ancientSet ? 1.16 : 1.12;
+    // v1.0.106: 11 大器階階梯成長（T1～T11，每 20 等明顯突破）＋ 收窄單件隨機浮動（0.92～1.10，高一階地板穩壓低一階天花板！）
+    const baseMinMult = ancientSet ? (1.02 + shuraHiU * 0.04) : (0.92 + shuraHiU * 0.06);
+    const baseMaxMult = ancientSet ? 1.14 : 1.10;
     const roll = () => baseMinMult + Math.random() * (baseMaxMult - baseMinMult);
     // Random Diamond Affixes (隨機菱形詞條 ◆): Ancient Green Belt guarantees 2 full ◆; Ancient Leg guarantees 1~2 ◆; others 0~2 ◆!
     const diamondPool = [];
@@ -7824,9 +7825,9 @@
       baseStats[dk] = dv;
     }
 
-    // Fixed-count Affixes (固定詞條 •): 收窄浮動 0.90～1.12，修羅 S11–S20 逐步抬升下限！
-    const afMinMult = ancientSet ? (1.02 + shuraHiU * 0.04) : (0.90 + shuraHiU * 0.08);
-    const afMaxMult = ancientSet ? 1.16 : 1.12;
+    // Fixed-count Affixes (固定詞條 •): 收窄浮動 0.92～1.10，修羅 S11–S20 逐步抬升下限！
+    const afMinMult = ancientSet ? (1.02 + shuraHiU * 0.04) : (0.92 + shuraHiU * 0.06);
+    const afMaxMult = ancientSet ? 1.14 : 1.10;
     const numAffixes = rDef.affixMin + Math.floor(Math.random() * (rDef.affixMax - rDef.affixMin + 1));
     const bias = ancientTpl ? (PRE30_AFFIX_BIASES[ancientTpl.kind] || PRE30_AFFIX_BIASES.hybrid)
       : pre30Tpl ? (PRE30_AFFIX_BIASES[pre30Tpl.kind] || PRE30_AFFIX_BIASES.hybrid)
@@ -7882,6 +7883,7 @@
       _mig100: 1,
       _mig101: 1,
       _mig105: 1,
+      _mig106: 1,
     };
     const itemMaxEnh = getItemMaxEnhanceLv(builtItem);
     const preEnh = (opts && opts.preEnhance) ? Math.max(0, Math.min(itemMaxEnh, Math.round(opts.preEnhance))) : 0;
@@ -8868,10 +8870,10 @@
     const u = ((h >>> 0) % 10000) / 10000;
     return lo + (hi - lo) * u;
   }
-  function migrateItemStatsV105(it) {
+  function migrateItemStatsV106(it) {
     if (!it || typeof it !== 'object') return it;
     migrateItemStatsV101(it);
-    if (it._mig105) return it;
+    if (it._mig106) return it;
     const lv = Math.max(1, Math.min(MAX_ITEM_LEVEL, Math.round(Number(it.ilvl) || 1)));
     const ancientSet = isAncientSetItem(it);
     const rDef = RARITIES[it.rarity] || RARITIES.rare;
@@ -8914,8 +8916,10 @@
       af.val = applyEnh(af.key, nv, `a:${idx}:${af.key}`);
     }
     it._mig105 = 1;
+    it._mig106 = 1;
     return it;
   }
+  const migrateItemStatsV105 = migrateItemStatsV106;
   function normalizeItemSockets(it) {
     if (!it || typeof it !== 'object') return it;
     const sc = Math.max(0, Math.min(2, Math.round(Number(it.sockets) || 0)));
@@ -8996,6 +9000,7 @@
     if (it._mig100) o._mig100 = 1;
     if (it._mig101) o._mig101 = 1;
     if (it._mig105) o._mig105 = 1;
+    if (it._mig106) o._mig106 = 1;
     if (it.locked) o.locked = true;
     if (it.soulbound) o.soulbound = true;
     return o;
@@ -9447,7 +9452,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.105';
+  const CLIENT_BUILD = '1.0.107';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -21623,8 +21628,8 @@
     const _rawCdr = cdr + evCdr;
     p.cdr = Math.min(_cdrCap, _rawCdr);
     const _cdrExcess = Math.max(0, _rawCdr - _cdrCap);
-    p.cdrOverflowPct = _cdrExcess;
-    p.cdrOverflowFinalMult = 1 + _cdrExcess; // v1.0.105: 冷卻上限不動，超出部分每 +1% 直接轉為 +1.0% 獨立終傷！
+    p.cdrOverflowPct = _cdrExcess * 0.5;
+    p.cdrOverflowFinalMult = 1 + _cdrExcess * 0.5; // v1.0.106 (方案 A): 冷卻上限不動，超出部分每 +1% 轉為 +0.5% 獨立終傷！
 
     const _xtDodgeCap = Math.min(0.65, 0.50 + (xr ? (xr.dodgeCapUp || 0) : 0));
     const _rawDodge = 0.01 + gSum.dodge + pSum.dodge * 0.55 + set2Dodge + tm.dodge * 0.65 + mDodge + tA * 0.007 + (p.sectId === 'ghost' ? 0.10 : 0) + (p.specId === 'ro_free' ? 0.08 : 0);
@@ -28073,7 +28078,7 @@
     } else if (kind === 'goblin') {
       const hp = 10; // Fixed 1 damage per hit — 10 hits to kill!
       const gobE = {
-        name:'尋寶噬金鼠', kind:'event_goblin', isEventObj:true, eventRole:'goblin',
+        name:'盜寶哥布靈', kind:'event_goblin', isEventObj:true, eventRole:'goblin',
         color:'#fbbf24', r:19, x:ex, y:ey, vx:0, vy:0, kbVx:0, kbVy:0,
         hp, maxHp:hp, def:0, dmg:0, exp:0, runExp:0, stones:0,
         ranged:false, projCfg:null, spd:Math.round(Math.max(118, p.speed * 0.72) * 0.70),
@@ -28084,7 +28089,7 @@
       state.enemies.push(gobE);
       state.activeEvent = { kind:'goblin', entity:gobE, timeLeft:20.0, maxTime:20.0 };
       sfx.loot(true);
-      showZoneToast('🏃 突發事件：尋寶噬金鼠現身！', '20 秒內命中 10 下即可截殺（每擊固定 1 傷），必掉豐厚靈石、靈寵碎片與高階掉寶！', 4200, { alwaysSub: true, priority: true });
+      showZoneToast('🏃 突發事件：盜寶哥布靈現身！', '20 秒內命中 10 下即可截殺（每擊固定 1 傷），必掉豐厚靈石、靈寵碎片與高階掉寶！', 4200, { alwaysSub: true, priority: true });
     } else if (kind === 'pillars') {
       const pillars = [];
       const baseHp = 3; // Fixed 1 damage per hit — 3 hits per flag to break!
@@ -28249,8 +28254,8 @@
       state.stonesEarned += stoneBonus;
       rollEventBonusLoot(e.x, e.y, 0.75, 0.125, 0.03, shards);
       sfx.breakthrough();
-      addFloatText(e.x, e.y - 30, `💰 截殺噬金鼠！+${stoneBonus}💎 +${shards}🧩`, '#fde047', 16, true, false, { life: 1.5, priority: 2 });
-      showZoneToast('💰 成功截殺尋寶噬金鼠！', `獲得 +${stoneBonus.toLocaleString()} 靈石、+${shards} 靈寵碎片與額外寶物！`, 4200, { alwaysSub: true, priority: true, theme: 'success' });
+      addFloatText(e.x, e.y - 30, `💰 截殺盜寶哥布靈！+${stoneBonus}💎 +${shards}🧩`, '#fde047', 16, true, false, { life: 1.5, priority: 2 });
+      showZoneToast('💰 成功截殺盜寶哥布靈！', `獲得 +${stoneBonus.toLocaleString()} 靈石、+${shards} 靈寵碎片與額外寶物！`, 4200, { alwaysSub: true, priority: true, theme: 'success' });
       if (state.activeEvent && state.activeEvent.kind === 'goblin') state.activeEvent = null;
     } else if (e.eventRole === 'pillar') {
       sfx.boom(); state.shake = Math.max(state.shake, 7);
@@ -28573,7 +28578,7 @@
       if (ev.timeLeft <= 0) {
         state.effects.push({ kind: 'ring', x: ev.entity.x, y: ev.entity.y, r: 58, color: '#facc15', life: 0.45, maxLife: 0.45 });
         ev.entity.dead = true; state.activeEvent = null; state.eventCooldown = 8;
-        showZoneToast('🏃 尋寶噬金鼠鑽入傳送門逃走了！', '', 3000, { alwaysSub: true });
+        showZoneToast('🏃 盜寶哥布靈鑽入傳送門逃走了！', '', 3000, { alwaysSub: true });
       }
     } else if (ev.kind === 'pillars') {
       const alive = ev.entities.filter(x => !x.dead);
@@ -31949,7 +31954,7 @@
             if (e.isEventObj) {
               ctx.save(); ctx.translate(e.x, e.y);
               const col = e.eventRole === 'chest' ? '#facc15' : e.eventRole === 'goblin' ? '#fbbf24' : '#c084fc';
-              const ico = e.eventRole === 'chest' ? '📦' : e.eventRole === 'goblin' ? '🐭' : '🚩';
+              const ico = e.eventRole === 'chest' ? '📦' : e.eventRole === 'goblin' ? '👺' : '🚩';
               if (e.eventRole === 'pillar') {
                 ctx.strokeStyle = `rgba(${GB_INK_RGB},0.38)`; ctx.lineWidth = 3.4;
                 ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(p.x - e.x, p.y - e.y); ctx.stroke();
@@ -35752,8 +35757,8 @@
     const ancientSet = isAncientSetItem(item);
     // v1.0.105 修復洗鍊倍率 Bug：rDef.statMult 原不存在，改為正確讀取 rDef.mult（並共用 11 器階 rollEquipStatVal 曲線！）
     const effMult = ancientSet ? 2.25 : (item.pre30 ? 1.75 : (rDef.mult || 1.0));
-    const afMinMult = ancientSet ? 1.02 : 0.90;
-    const afMaxMult = ancientSet ? 1.16 : 1.12;
+    const afMinMult = ancientSet ? 1.02 : 0.92;
+    const afMaxMult = ancientSet ? 1.14 : 1.10;
     const slotKeys = SLOT_AFFIX_POOLS[slot] || AFFIX_POOL.map(a => a.key);
     const banSet = new Set(excludeKeys || []);
     // Respect sect/kind damage category bans (physFinalPct / magicFinalPct remain unbanned for all sects!)
@@ -37144,8 +37149,10 @@
     petDrawBusy = true;
     const b1 = document.getElementById('btnPetPull1');
     const b10 = document.getElementById('btnPetPull10');
+    const b100 = document.getElementById('btnPetPull100');
     if (b1) b1.disabled = true;
     if (b10) b10.disabled = true;
+    if (b100) b100.disabled = true;
     try {
       saveData.petTickets -= count;
       if (!saveData.pets) saveData.pets = {};
@@ -37184,8 +37191,9 @@
       } else {
         const newCnt = pulls.filter(x => x.isNew).length;
         const top = pulls.reduce((a, b) => b.pet.tier > a.pet.tier ? b : a, pulls[0]);
+        const drawLbl = count >= 100 ? '百連' : count === 10 ? '十連' : `${count}連`;
         showZoneToast(
-          `✨ 十連完成！最高【${PET_TIERS[top.pet.tier].short}・${top.pet.name}】`,
+          `✨ ${drawLbl}完成！最高【${PET_TIERS[top.pet.tier].short}・${top.pet.name}】`,
           `新解鎖 ${newCnt} 隻${dupCnt ? ` · 重複 ${dupCnt} 隻（可合成進階或分解）` : ''}`
         );
       }
@@ -37199,6 +37207,7 @@
       const curTix = (saveData && saveData.petTickets) || 0;
       if (b1) b1.disabled = curTix < 1;
       if (b10) b10.disabled = curTix < 10;
+      if (b100) b100.disabled = curTix < 100;
     }
   }
 
@@ -37262,6 +37271,8 @@
     // Gacha Buttons & Separated Shard/Synth/Dismantle Buttons
     document.getElementById('btnPetPull1').disabled = petDrawBusy || tix < 1;
     document.getElementById('btnPetPull10').disabled = petDrawBusy || tix < 10;
+    const b100El = document.getElementById('btnPetPull100');
+    if (b100El) b100El.disabled = petDrawBusy || tix < 100;
     const stBtn = document.getElementById('btnPetShardTicket');
     if (stBtn) stBtn.disabled = shards < PET_SHARD_TICKET_COST;
     const synAllBtn = document.getElementById('btnSynthAllPets');
@@ -37290,6 +37301,26 @@
         </div>`;
       const eqBtn = resBox.querySelector('#btnPullEquipNow');
       if (eqBtn) eqBtn.onclick = () => equipPet(r.pet.id);
+    } else if (lastPetPulls.length > 10) {
+      // 百連抽分組彙整（依階級由高到低排列，避免 100 格洗版撐破畫面！）
+      const tierCnts = { 4:0, 3:0, 2:0, 1:0 };
+      const byId = new Map();
+      let newCnt = 0;
+      for (const r of lastPetPulls) {
+        tierCnts[r.pet.tier] = (tierCnts[r.pet.tier] || 0) + 1;
+        if (r.isNew) newCnt++;
+        const cur = byId.get(r.pet.id);
+        if (cur) { cur.cnt++; if (r.isNew) cur.isNew = true; }
+        else byId.set(r.pet.id, { pet: r.pet, cnt: 1, isNew: r.isNew });
+      }
+      const tierSummary = [4, 3, 2, 1].filter(t => tierCnts[t] > 0)
+        .map(t => `<span style="color:${PET_TIERS[t].color}">${PET_TIERS[t].short}×${tierCnts[t]}</span>`).join(' · ');
+      const grouped = [...byId.values()].sort((a, b) => (b.pet.tier - a.pet.tier) || (b.cnt - a.cnt));
+      const cells = grouped.map(g => {
+        const td = PET_TIERS[g.pet.tier];
+        return `<div class="rounded px-1.5 py-0.5 border text-[9.5px] font-bold flex items-center justify-between gap-1 min-w-0" style="border-color:${td.border};color:${td.color};background:rgba(12,18,28,0.85)"><span class="truncate">${g.pet.icon}${g.pet.name}${g.isNew ? '★' : ''}</span><span class="font-mono shrink-0 text-[#fef08a]">×${g.cnt}</span></div>`;
+      }).join('');
+      resBox.innerHTML = `<div class="flex items-center justify-between gap-1 flex-wrap text-[10px] font-bold mb-1"><span>🌟 ${lastPetPulls.length}連成果：${tierSummary}</span>${newCnt ? `<span class="text-[#6ee7b7]">新解鎖 ${newCnt}</span>` : ''}</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-1 max-h-24 overflow-y-auto pr-0.5">${cells}</div>`;
     } else if (lastPetPulls.length > 1) {
       const cells = lastPetPulls.map(r => {
         const td = PET_TIERS[r.pet.tier];
@@ -38840,7 +38871,7 @@
       { k:'🏹 飛劍', v:`${Math.round(p.rangedMult*100)}%`, capped:false, tip:'' },
       { k:'⚔️ 獨物', v:`+${physIndPct}%`, capped:false, tip:` title="獨立物理／飛劍終傷乘區（近戰刀劍／飛劍／靈蟲／傀儡獨立乘算 +${physIndPct}%）"` },
       { k:'🔮 獨法', v:`+${magIndPct}%`, capped:false, tip:` title="獨立法術終傷乘區（古寶／符籙／鬼靈法術獨立乘算 +${magIndPct}%）"` },
-      { k:'⚡ 冷卻', v:`-${Math.round(p.cdr*100)}%${cdrCapped ? (cdrOverPct > 0 ? `(滿+${cdrOverPct}%傷)` : '(滿)') : ''}`, mobV:`-${Math.round(p.cdr*100)}%${cdrCapped ? '滿' : ''}`, capped:cdrCapped, tip:fmtCapTip('冷卻縮減', 'cdr', 0.58, false, `超出上限每 +1% 轉 +1% 獨立終傷${cdrOverPct > 0 ? `（現轉 +${cdrOverPct}%）` : ''}；單招低於 1.0s 亦 100% 轉獨立終傷`) },
+      { k:'⚡ 冷卻', v:`-${Math.round(p.cdr*100)}%${cdrCapped ? (cdrOverPct > 0 ? `(滿+${cdrOverPct}%傷)` : '(滿)') : ''}`, mobV:`-${Math.round(p.cdr*100)}%${cdrCapped ? '滿' : ''}`, capped:cdrCapped, tip:fmtCapTip('冷卻縮減', 'cdr', 0.58, false, `超出上限每 +1% 轉 +0.5% 獨立終傷${cdrOverPct > 0 ? `（現轉 +${cdrOverPct}%）` : ''}；單招低於 1.0s 亦 100% 轉獨立終傷`) },
       { k:'👟 移速', v:`${Math.round(p.speed)}${spdCapped ? '(滿)' : ''}`, capped:spdCapped, tip:fmtCapTip('移動速度', 'speed', 390, true) },
       { k:'💥 暴擊', v:`${Math.round(p.critRate*100)}%${critCapped ? '(滿)' : ''}`, mobV:`${Math.round(p.critRate*100)}%${critCapped ? '滿' : ''}`, capped:critCapped, tip:fmtCapTip('暴擊率', 'critRate', 0.95) },
       { k:'💢 暴傷', v:`${Math.round(p.critMult*100)}%${critMCapped ? '(滿)' : ''}`, capped:critMCapped, tip:fmtCapTip('暴擊傷害', 'critMult', 7.00) },
@@ -38849,7 +38880,7 @@
     ];
     document.getElementById('statsSummaryPanel').innerHTML = sum.map(it =>
       `<div class="flex justify-between items-center gap-1 bg-[#0f1622] border border-[#334155] rounded px-2 py-1"${it.tip}><span class="text-[#94a3b8] whitespace-nowrap">${it.k}</span><span class="font-mono font-black whitespace-nowrap ${it.capped ? 'text-[#4ade80]' : 'text-[#fde047]'}">${it.v}</span></div>`
-    ).join('') + `<div class="col-span-2 text-[10px] leading-snug text-[#94a3b8] bg-[#0f1622]/70 border border-[#334155]/70 rounded px-2 py-1" style="grid-column:1 / -1">⚡ 冷卻超出 <b class="text-[#fde047]">58%</b> 部分 <b class="text-[#5eead4]">1:1 轉獨立終傷</b>${cdrOverPct > 0 ? `（現已轉 <b class="text-[#4ade80]">+${cdrOverPct}%</b>）` : ''}；單招低於 <b class="text-[#fde047]">1.0s</b> 亦自動 100% 轉獨立終傷</div>`;
+    ).join('') + `<div class="col-span-2 text-[10px] leading-snug text-[#94a3b8] bg-[#0f1622]/70 border border-[#334155]/70 rounded px-2 py-1" style="grid-column:1 / -1">⚡ 冷卻超出 <b class="text-[#fde047]">58%</b> 部分 <b class="text-[#5eead4]">每 1% 轉 +0.5% 獨立終傷</b>${cdrOverPct > 0 ? `（現已轉 <b class="text-[#4ade80]">+${cdrOverPct}%</b>）` : ''}；單招低於 <b class="text-[#fde047]">1.0s</b> 亦自動 100% 轉獨立終傷</div>`;
     const _liveStatsCp = computeCombatPower(p);
     const pwEl = document.getElementById('statsPowerVal');
     if (pwEl) pwEl.textContent = _liveStatsCp.toLocaleString();
@@ -39583,7 +39614,8 @@
     if (raw._mig100) item._mig100 = 1;
     if (raw._mig101) item._mig101 = 1;
     if (raw._mig105) item._mig105 = 1;
-    return migrateItemStatsV105(normalizeItemSockets(item));
+    if (raw._mig106) item._mig106 = 1;
+    return migrateItemStatsV106(normalizeItemSockets(item));
   }
   async function flushMarketCloudSave() {
     writeSave(true);
@@ -42752,9 +42784,9 @@
     const pLootCap = (p.lootMult || 1) >= ((p.lootCap || LOOT_MULT_CAP) - 0.001);
     document.getElementById('pauseStatsGrid').innerHTML = `
       <div>❤️ 氣血：<b>${p.maxHp.toLocaleString()}</b></div><div>⚔️ 總傷：<b>${Math.round(p.atkMult*100)}%</b></div>
-      <div>💥 暴擊：<b class="${pCritCap ? 'text-[#4ade80]' : ''}">${Math.round(p.critRate*100)}%${pCritCap ? '(滿)' : ''}</b></div><div title="超出上限每 +1% 轉 +1% 獨立終傷；單招低於 1.0s 亦轉獨立終傷">⚡ 冷卻：<b class="${pCdrCap ? 'text-[#4ade80]' : ''}">-${Math.round(p.cdr*100)}%${pCdrCap ? (pCdrOver > 0 ? `(滿+${pCdrOver}%傷)` : '(滿)') : ''}</b></div>
+      <div>💥 暴擊：<b class="${pCritCap ? 'text-[#4ade80]' : ''}">${Math.round(p.critRate*100)}%${pCritCap ? '(滿)' : ''}</b></div><div title="超出上限每 +1% 轉 +0.5% 獨立終傷；單招低於 1.0s 亦轉獨立終傷">⚡ 冷卻：<b class="${pCdrCap ? 'text-[#4ade80]' : ''}">-${Math.round(p.cdr*100)}%${pCdrCap ? (pCdrOver > 0 ? `(滿+${pCdrOver}%傷)` : '(滿)') : ''}</b></div>
       <div>🎁 掉寶：<b class="${pLootCap ? 'text-[#4ade80]' : ''}">${Math.round(p.lootMult*100)}%${pLootCap ? '(滿)' : ''}</b></div><div>💎 靈石：<b>${Math.round(p.stoneMult*100)}%</b></div>
-      <div class="col-span-2 sm:col-span-3 text-[10px] font-normal text-[#94a3b8] pt-0.5 border-t border-[#334155]/60" style="grid-column:1 / -1">⚡ 冷卻超出 <b class="text-[#fde047]">58%</b> 部分 1:1 轉獨立終傷${pCdrOver > 0 ? `（現轉 <b class="text-[#4ade80]">+${pCdrOver}%</b>）` : ''}；單招低於 <b class="text-[#fde047]">1.0s</b> 亦自動轉獨立終傷</div>`;
+      <div class="col-span-2 sm:col-span-3 text-[10px] font-normal text-[#94a3b8] pt-0.5 border-t border-[#334155]/60" style="grid-column:1 / -1">⚡ 冷卻超出 <b class="text-[#fde047]">58%</b> 部分每 1% 轉 +0.5% 獨立終傷${pCdrOver > 0 ? `（現轉 <b class="text-[#4ade80]">+${pCdrOver}%</b>）` : ''}；單招低於 <b class="text-[#fde047]">1.0s</b> 亦自動轉獨立終傷</div>`;
     renderPauseSkills();
     document.getElementById('pauseOverlay').classList.remove('hidden');
   }
@@ -43404,7 +43436,7 @@
         if (ev.kind === 'spring') parts.push(`🌿 靈脈充能 ${ev.progress.toFixed(1)}/${ev.need}s (${tl}s)`);
         else if (ev.kind === 'chest') parts.push(`📦 古修寶箱・3格內自動開 (${tl}s)`);
         else if (ev.kind === 'altar') parts.push(`🏮 聚靈古碑・靠近抉擇 (${tl}s)`);
-        else if (ev.kind === 'goblin') parts.push(`🏃 追殺噬金鼠 ${ev.entity ? Math.max(0, Math.ceil(ev.entity.hp)) : 0}/10擊 (${tl}s)`);
+        else if (ev.kind === 'goblin') parts.push(`🏃 追殺盜寶哥布靈 ${ev.entity ? Math.max(0, Math.ceil(ev.entity.hp)) : 0}/10擊 (${tl}s)`);
         else if (ev.kind === 'pillars') parts.push(`⚔️ 破四象陣旗 剩${ev.remaining}/${ev.total} (${tl}s)`);
         else if (ev.kind === 'bounty') parts.push(`🔥 懸賞雙煞 剩${ev.remaining}/${ev.total} (${tl}s)`);
         else if (ev.kind === 'thunder') parts.push(`⚡ 紫霄天劫雷雨 (${tl}s)`);
@@ -43868,6 +43900,7 @@
   if (_btnXtRetOk) _btnXtRetOk.onclick = () => { sfx.init(); closeAllModals(false); returnToTown(true); };
   document.getElementById('btnPetPull1').onclick = () => drawPetGacha(1);
   document.getElementById('btnPetPull10').onclick = () => drawPetGacha(10);
+  document.getElementById('btnPetPull100').onclick = () => drawPetGacha(100);
   document.getElementById('btnPetShardTicket').onclick = () => exchangeShardsForTicket();
   document.getElementById('btnCloseEquipConfirm').onclick = closeEquipConfirmModal;
   document.getElementById('btnEqConfirmCancel').onclick = closeEquipConfirmModal;
