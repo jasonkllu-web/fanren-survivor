@@ -1453,6 +1453,74 @@
     background: rgba(15,23,42,0.72);
   }
   .online-row.is-self { border-color: rgba(52,211,153,0.65); background: rgba(6,78,59,0.32); }
+  /* v1.0.116 管理員全服即時廣播跑馬燈（Firestore config/game · 不暫停打怪、不遮擋頂部 HUD） */
+  #serverBroadcastBar {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    width: min(640px, calc(100vw - 24px));
+    z-index: 76; pointer-events: none;
+    transition: top 0.22s ease, opacity 0.22s ease;
+  }
+  #serverBroadcastBar.bc-in-game {
+    top: calc(84px + env(safe-area-inset-top, 0px));
+  }
+  @media (max-width: 639px) {
+    #serverBroadcastBar { width: calc(100vw - 16px); }
+    #serverBroadcastBar.bc-in-game { top: calc(106px + env(safe-area-inset-top, 0px)); }
+  }
+  .bc-card {
+    pointer-events: auto;
+    display: flex; align-items: center; gap: 8px;
+    padding: 5px 8px 5px 10px; border-radius: 9999px;
+    border: 1px solid rgba(245,158,11,0.78);
+    background: linear-gradient(90deg, rgba(24,18,10,0.92), rgba(38,26,11,0.92), rgba(24,18,10,0.92));
+    box-shadow: 0 4px 18px rgba(0,0,0,0.55), 0 0 12px rgba(245,158,11,0.26);
+    backdrop-filter: blur(6px);
+    color: #fef3c7;
+    animation: bcSlideIn 0.28s ease-out;
+  }
+  .bc-card.bc-warn {
+    border-color: rgba(239,68,68,0.85);
+    background: linear-gradient(90deg, rgba(36,11,14,0.94), rgba(58,15,20,0.94), rgba(36,11,14,0.94));
+    box-shadow: 0 4px 18px rgba(0,0,0,0.58), 0 0 14px rgba(239,68,68,0.34);
+    color: #fee2e2;
+  }
+  .bc-card.bc-info {
+    border-color: rgba(20,184,166,0.80);
+    background: linear-gradient(90deg, rgba(10,24,26,0.93), rgba(14,38,40,0.93), rgba(10,24,26,0.93));
+    box-shadow: 0 4px 18px rgba(0,0,0,0.55), 0 0 12px rgba(20,184,166,0.28);
+    color: #ccfbf1;
+  }
+  .bc-pill {
+    flex-shrink: 0; font-size: 10.5px; font-weight: 900; letter-spacing: 0.04em;
+    padding: 2px 7px; border-radius: 9999px;
+    background: rgba(245,158,11,0.24); border: 1px solid rgba(253,224,71,0.55); color: #fde68a;
+  }
+  .bc-card.bc-warn .bc-pill { background: rgba(239,68,68,0.28); border-color: rgba(252,165,165,0.65); color: #fecaca; }
+  .bc-card.bc-info .bc-pill { background: rgba(20,184,166,0.24); border-color: rgba(94,234,212,0.55); color: #99f6e4; }
+  .bc-viewport { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; position: relative; }
+  .bc-track { display: inline-block; font-size: 12px; font-weight: 700; line-height: 1.3; padding-right: 12px; }
+  .bc-track.bc-marquee {
+    padding-left: 100%; padding-right: 36px;
+    animation: bcMarqueeScroll var(--bc-dur, 16s) linear infinite;
+  }
+  .bc-card:hover .bc-track.bc-marquee { animation-play-state: paused; }
+  .bc-close {
+    flex-shrink: 0; width: 20px; height: 20px; border-radius: 9999px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+    color: inherit; font-size: 11px; line-height: 1; cursor: pointer; opacity: 0.78;
+    transition: opacity 0.14s, background 0.14s;
+  }
+  .bc-close:hover { opacity: 1; background: rgba(255,255,255,0.18); }
+  @keyframes bcSlideIn {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bcMarqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
   .wd-layout { display: flex; flex-direction: column; gap: 10px; }
   @media (min-width: 768px) {
     .wd-layout { display: grid; grid-template-columns: 262px minmax(0, 1fr); gap: 14px; align-items: start; }
@@ -3354,6 +3422,16 @@
   </div>
 
   <div id="hudProcFeed"></div>
+  <!-- Admin Real-Time Server Broadcast Marquee (v1.0.116 · Firestore config/game) -->
+  <div id="serverBroadcastBar" class="hidden" role="status" aria-live="polite">
+    <div id="serverBroadcastCard" class="bc-card">
+      <span id="serverBroadcastPill" class="bc-pill">📢 仙界傳音</span>
+      <div id="serverBroadcastViewport" class="bc-viewport">
+        <span id="serverBroadcastText" class="bc-track"></span>
+      </div>
+      <button type="button" id="btnDismissBroadcast" class="bc-close" title="暫時收起此則公告" aria-label="關閉公告">✕</button>
+    </div>
+  </div>
   <div id="zoneToastContainer" class="fixed left-1/2 pointer-events-none" style="z-index:80"></div>
 
   <!-- Town Nearby NPC Prompt Pill (Compact) -->
@@ -4516,6 +4594,23 @@
       <div id="lbStatusBox" class="hidden rounded-lg border border-[#475569] bg-[#101826] px-2.5 py-2 text-[10.5px] text-[#cbd5e1] leading-snug"></div>
       <!-- Top 20 Scrollable Rows -->
       <div id="lbListContainer" class="space-y-1.5" style="max-height:46vh;overflow-y:auto;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SINGLE-ACTIVE-SESSION KICKED OVERLAY (v1.0.114) ==================== -->
+<div id="sessionKickedOverlay" style="z-index:88" class="fixed inset-0 hidden flex items-center justify-center p-4 bg-black/88 backdrop-blur-md">
+  <div class="xian-window w-full max-w-md overflow-hidden border-[#f59e0b]">
+    <div class="xian-header-gold px-4 py-2.5 flex items-center justify-between gap-2">
+      <div id="sessionKickedTitle" class="font-brush font-black text-base">📱 帳號已於其他裝置登入</div>
+      <span id="sessionKickedBadge" class="text-[10px] font-black px-2 py-0.5 rounded bg-black/35 border border-[#fde68a]/40 text-[#fef3c7]">已保護存檔</span>
+    </div>
+    <div class="p-4 space-y-3 text-center">
+      <div id="sessionKickedPeer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1e293b]/90 border border-[#f59e0b]/45 text-[11px] sm:text-xs font-bold text-[#fde68a]">目前接手裝置：📱 手機／行動裝置</div>
+      <div id="sessionKickedMsg" class="text-xs sm:text-sm text-[#e2e8f0] leading-relaxed">為防止電腦與手機互相覆蓋角色存檔，已立即暫停此處的自動戰鬥與存檔同步。</div>
+      <div id="sessionKickedStatus" class="hidden text-[11px] px-3 py-1.5 rounded-lg border border-[#38bdf8]/50 bg-[#0b1d2e] text-[#bae6fd]"></div>
+      <button id="btnSessionTakeover" class="xian-btn xian-btn-gold w-full py-2.5 text-sm font-black">🔄 同步最新雲端並在此接手遊玩</button>
+      <div class="text-[11px] text-[#94a3b8] leading-snug">💡 若您正在另一台裝置遊玩，直接關閉此分頁即可，不會影響最新進度。</div>
     </div>
   </div>
 </div>
@@ -6602,7 +6697,7 @@
   }
   const BUTIAN_PILL_MAX = 30;       // 化神圓滿總上限 30 顆（約 2 個月吃滿！）
   const BUTIAN_PILL_CAPS = { 0: 0, 1: 0, 2: 0, 3: 10, 4: 20, 5: 30 };
-  const XUTIAN_EXCHANGE_COSTS = { treasure: 30, pill: 25, tickets2: 3 };
+  const XUTIAN_EXCHANGE_COSTS = { treasure: 30, pill: 25 };
   // 🏯 虛天殿專屬產出：靈寵碎片／召靈券／虛天精魄／補天丹；F6 必得召靈券×1、F9 必得召靈券×1＋虛天精魄×1，維持 ~6 天法寶／~2 個月補天丹節奏！
   // v1.0.48 平滑九層曲線（每層約 3.35× 血量／1.55× 傷害，消除舊版 F6→F7 8.11× 斷崖！）
   const XUTIAN_FLOORS = [
@@ -9554,7 +9649,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.111';
+  const CLIENT_BUILD = '1.0.116';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -9612,12 +9707,13 @@
     const rawSid = (typeof cfg.activeSeasonId === 'string') ? cfg.activeSeasonId.trim().toLowerCase() : '';
     const disabled = cfg.activeSeasonDisabled === true || rawSid === 'off' || rawSid === 'eternal';
     if (disabled) return true;
-    if (serverSeasonRewards && serverSeasonRewards[clean] && typeof serverSeasonRewards[clean] === 'object') return true;
+    if (serverSeasonRewards && serverSeasonRewards[clean] && typeof serverSeasonRewards[clean] === 'object' && Object.keys(serverSeasonRewards[clean]).length > 0) return true;
     if (serverSeasonUpcoming && serverSeasonUpcoming.id === clean) return false;
     const sched = getScheduledSeasonById(clean);
     if (sched) {
-      const grace = serverClockSynced ? 60000 : 300000;
-      if (getServerNowMs() < sched.endMs + grace) return false;
+      // v1.0.112 安全防護：尚未與伺服器 HTTP Date 對時前，絕不依本機裝置時鐘誤判賽季結束並寫成永恆！
+      if (!serverClockSynced) return false;
+      if (getServerNowMs() < sched.endMs + 60000) return false;
       return true;
     }
     return !!serverConfigLoaded;
@@ -10793,6 +10889,8 @@
     clearTimeout(fbPushTimer);
     if (purgeLocal) purgeAllLocalSaveCaches();
     if (runtimeReady) activeModal = 'forceReload';
+    const skOv = document.getElementById('sessionKickedOverlay');
+    if (skOv) skOv.classList.add('hidden');
     const ov = document.getElementById('forceReloadOverlay');
     const ti = document.getElementById('forceReloadTitle');
     const ms = document.getElementById('forceReloadMsg');
@@ -10833,7 +10931,7 @@
       saveLockedByRemoteEpoch = false;
       const ov = document.getElementById('forceReloadOverlay');
       if (ov) ov.classList.add('hidden');
-      if (runtimeReady && activeModal === 'forceReload') activeModal = null;
+      if (runtimeReady && activeModal === 'forceReload') activeModal = fbSessionKicked ? 'sessionKicked' : null;
       if (typeof showZoneToast === 'function') showZoneToast('✅ 維護完成！', '伺服器已重新開放，歡迎繼續修仙！');
     }
     lastRemoteServerCfg = { ...cfg };
@@ -10855,6 +10953,112 @@
     serverSeasonArchived = st.archived;
     if (changed && typeof reconcileSeasonRollover === 'function') reconcileSeasonRollover();
     else if (typeof updateSeasonBannerTexts === 'function') updateSeasonBannerTexts();
+    if (typeof applyServerBroadcastFromConfig === 'function') applyServerBroadcastFromConfig(lastRemoteServerCfg, wasLoaded);
+  }
+  // v1.0.116 管理員全服即時廣播（Firestore config/game: broadcastMsg / broadcastLevel / broadcastId / broadcastUntil）
+  const BROADCAST_DISMISS_SKEY = 'fanren_dismissed_broadcast_v1';
+  let activeServerBroadcastKey = '';
+  let dismissedServerBroadcastKey = (() => { try { return sessionStorage.getItem(BROADCAST_DISMISS_SKEY) || ''; } catch (_) { return ''; } })();
+  let serverBroadcastExpiryTimer = null;
+  function parseBroadcastUntilMs(raw) {
+    if (!raw) return 0;
+    if (typeof raw === 'number' && Number.isFinite(raw)) return raw > 1e12 ? raw : (raw > 1e9 ? raw * 1000 : 0);
+    if (typeof raw === 'object') {
+      if (typeof raw.toMillis === 'function') { try { return Number(raw.toMillis()) || 0; } catch (_) {} }
+      if (Number.isFinite(Number(raw.seconds))) return Number(raw.seconds) * 1000;
+    }
+    if (typeof raw === 'string') {
+      const s = raw.trim();
+      if (!s) return 0;
+      const num = Number(s);
+      if (Number.isFinite(num) && num > 1e9) return num > 1e12 ? num : num * 1000;
+      const norm = s.replace(/\//g, '-').replace(' ', 'T');
+      const parsed = Date.parse(/[zZ]|[+\-]\d{2}:?\d{2}$/.test(norm) ? norm : `${norm}+08:00`);
+      if (Number.isFinite(parsed)) return parsed;
+    }
+    return 0;
+  }
+  function syncServerBroadcastPosition() {
+    const bar = document.getElementById('serverBroadcastBar');
+    if (!bar) return;
+    const hud = document.getElementById('hudLayer');
+    const inGame = !!(hud && !hud.classList.contains('hidden'));
+    bar.classList.toggle('bc-in-game', inGame);
+  }
+  function hideServerBroadcastBar() {
+    const bar = document.getElementById('serverBroadcastBar');
+    if (bar) bar.classList.add('hidden');
+    if (serverBroadcastExpiryTimer) { clearTimeout(serverBroadcastExpiryTimer); serverBroadcastExpiryTimer = null; }
+  }
+  function updateServerBroadcastMarquee() {
+    const bar = document.getElementById('serverBroadcastBar');
+    const vp = document.getElementById('serverBroadcastViewport');
+    const txt = document.getElementById('serverBroadcastText');
+    if (!bar || bar.classList.contains('hidden') || !vp || !txt) return;
+    txt.classList.remove('bc-marquee');
+    requestAnimationFrame(() => {
+      if (!vp || !txt) return;
+      const needScroll = txt.scrollWidth > (vp.clientWidth + 6);
+      if (needScroll) {
+        const durSec = Math.max(11, Math.min(34, Math.round((txt.scrollWidth + vp.clientWidth) / 56)));
+        txt.style.setProperty('--bc-dur', `${durSec}s`);
+        txt.classList.add('bc-marquee');
+      } else {
+        txt.classList.remove('bc-marquee');
+      }
+    });
+  }
+  window.addEventListener('resize', updateServerBroadcastMarquee);
+  function applyServerBroadcastFromConfig(cfg, isLiveUpdate = false) {
+    if (serverBroadcastExpiryTimer) { clearTimeout(serverBroadcastExpiryTimer); serverBroadcastExpiryTimer = null; }
+    const rawMsg = (cfg && typeof cfg.broadcastMsg === 'string') ? cfg.broadcastMsg.replace(/[\r\n]+/g, ' ').trim().slice(0, 180) : '';
+    if (!rawMsg) {
+      activeServerBroadcastKey = '';
+      hideServerBroadcastBar();
+      return;
+    }
+    const untilMs = parseBroadcastUntilMs(cfg && cfg.broadcastUntil);
+    const nowMs = (typeof getServerNowMs === 'function') ? getServerNowMs() : Date.now();
+    if (untilMs > 0 && nowMs >= untilMs) {
+      activeServerBroadcastKey = '';
+      hideServerBroadcastBar();
+      return;
+    }
+    const rawId = (cfg && cfg.broadcastId !== undefined && cfg.broadcastId !== null && String(cfg.broadcastId).trim())
+      ? String(cfg.broadcastId).trim().slice(0, 64) : '';
+    const key = `${rawId}|${rawMsg}`;
+    const isNewKey = key !== activeServerBroadcastKey;
+    activeServerBroadcastKey = key;
+    if (untilMs > nowMs) {
+      const rem = Math.min(2147480000, untilMs - nowMs + 150);
+      serverBroadcastExpiryTimer = setTimeout(() => {
+        if (activeServerBroadcastKey === key) hideServerBroadcastBar();
+      }, rem);
+    }
+    if (dismissedServerBroadcastKey === key) {
+      hideServerBroadcastBar();
+      return;
+    }
+    const bar = document.getElementById('serverBroadcastBar');
+    const card = document.getElementById('serverBroadcastCard');
+    const pill = document.getElementById('serverBroadcastPill');
+    const vp = document.getElementById('serverBroadcastViewport');
+    const txt = document.getElementById('serverBroadcastText');
+    if (!bar || !card || !pill || !vp || !txt) return;
+    const rawLvl = String((cfg && cfg.broadcastLevel) || 'gold').trim().toLowerCase();
+    const lvl = (rawLvl === 'warn' || rawLvl === 'urgent' || rawLvl === 'red' || rawLvl === 'danger') ? 'warn'
+      : (rawLvl === 'info' || rawLvl === 'jade' || rawLvl === 'green' || rawLvl === 'cyan') ? 'info' : 'gold';
+    card.classList.remove('bc-warn', 'bc-info');
+    if (lvl === 'warn') { card.classList.add('bc-warn'); pill.textContent = '🚨 緊急傳音'; }
+    else if (lvl === 'info') { card.classList.add('bc-info'); pill.textContent = '✨ 仙坊快訊'; }
+    else { pill.textContent = '📢 仙界傳音'; }
+    txt.textContent = rawMsg;
+    syncServerBroadcastPosition();
+    bar.classList.remove('hidden');
+    updateServerBroadcastMarquee();
+    if (isLiveUpdate && isNewKey && runtimeReady && typeof sfx !== 'undefined' && sfx && typeof sfx.gem === 'function') {
+      try { sfx.gem(); } catch (_) {}
+    }
   }
   function attachServerConfigListener() {
     if (!fbDb || fbConfigUnsub) return;
@@ -11378,6 +11582,8 @@
       resetEpoch: SAVE_EPOCH,
       seasonId: sanitizeSeasonId(p.seasonId),
       originSeason: sanitizeOriginSeason(p.originSeason),
+      charId: (typeof p.charId === 'string' && p.charId.length <= 48) ? p.charId : '',
+      slotTag: (Number.isInteger(Number(p.slotTag)) && Number(p.slotTag) >= 0 && Number(p.slotTag) < MAX_CHAR_SLOTS) ? Number(p.slotTag) : null,
       stones: Math.max(0, Math.round(Number(p.stones) || 0)),
       unlockedStage: Math.max(1, Math.min(STAGES.length, Math.round(Number(p.unlockedStage) || 1))),
       unlockedStageMojie: Math.max(1, Math.min(STAGES.length, Math.round(Number(p.unlockedStageMojie) || 1))),
@@ -11521,10 +11727,52 @@
     }
     return false;
   }
-  function buildSlotMeta(slotIdx, sd, withCp = true) {
+  function validateSlotIntegrity(slotIdx, sd, opts = {}) {
+    if (slotIdx < 0 || slotIdx >= MAX_CHAR_SLOTS || !sd || !sd.char) return { ok: false, reason: 'invalid_args' };
+    const allowSeasonChange = !!(opts && opts.allowSeasonChange);
+    // 1. 硬性 slotTag 核驗：存檔已標記屬於其他格位，絕對禁止寫入／套用至本格位
+    if (sd.slotTag !== null && sd.slotTag !== undefined && sd.slotTag !== slotIdx) {
+      return { ok: false, reason: `slot_tag_mismatch:${sd.slotTag}->${slotIdx}` };
+    }
+    const slots = (charRoster && Array.isArray(charRoster.slots)) ? charRoster.slots : [];
+    const curMeta = slots[slotIdx] || null;
+    const sdName = sanitizeCharName(sd.char && sd.char.name);
+    const sdCreated = Number(sd.createdAt) || 0;
+    // 2. 跨格 charId / (createdAt + 名稱) 克隆碰撞核驗：同一帳號不可有兩格寫入同一隻角色（含舊版無 charId 存檔）
+    for (let oi = 0; oi < MAX_CHAR_SLOTS; oi++) {
+      if (oi === slotIdx) continue;
+      const om = slots[oi];
+      if (!om) continue;
+      if (sd.charId && om.charId && sd.charId === om.charId) {
+        return { ok: false, reason: `char_id_collision:slot_${oi}` };
+      }
+      if (sdCreated > 0 && Number(om.createdAt) === sdCreated) {
+        const omName = sanitizeCharName(om.name);
+        if ((sdName && omName && sdName === omName) || ((sd.char.sectId || null) === (om.sectId || null) && Number(sd.char.level) === Number(om.level))) {
+          return { ok: false, reason: `clone_collision:slot_${oi}` };
+        }
+      }
+    }
+    // 3. 進行中賽季格位保護：賽季尚未結束時，內部同步絕不可把進行中賽季格（如 S1）降級覆蓋為無來源賽季的舊永恆角！
+    if (!allowSeasonChange && curMeta) {
+      const curS = sanitizeSeasonId(curMeta.seasonId);
+      const sdS = getCharEffectiveSeason(sd);
+      const sdOrig = sanitizeOriginSeason(sd.originSeason);
+      if (curS !== ETERNAL_SEASON_ID && !isSeasonExplicitlyEnded(curS) && sdS === ETERNAL_SEASON_ID && sdOrig !== curS) {
+        return { ok: false, reason: `active_season_downgrade:${curS}->eternal` };
+      }
+    }
+    return { ok: true, reason: 'ok' };
+  }
+  function buildSlotMeta(slotIdx, sd, withCp = true, opts = {}) {
     if (!sd || !sd.char) return null;
     const ch = sd.char;
     const prevMeta = (charRoster && Array.isArray(charRoster.slots)) ? charRoster.slots[slotIdx] : null;
+    const chk = validateSlotIntegrity(slotIdx, sd, opts);
+    if (!chk.ok) {
+      console.warn(`[SlotGuard] buildSlotMeta blocked (${chk.reason}) on slot_${slotIdx}`);
+      return prevMeta;
+    }
     let cdx = { trCnt: 0, petCnt: 0, coreCnt: 0, totalUnlocked: 0 };
     try { cdx = getCodexBonuses(sd); } catch (_) {}
     let cp = (prevMeta && Number(prevMeta.combatPower)) || 100;
@@ -11533,9 +11781,11 @@
       try { saveData = sd; cp = computeCombatPower(ch); } catch (_) {} finally { saveData = prevSd; }
     }
     const createdTs = Number(sd.createdAt) || (prevMeta && Number(prevMeta.createdAt)) || Number(sd.lastSavedAt) || Date.now();
-    const charId = (prevMeta && typeof prevMeta.charId === 'string' && prevMeta.charId)
-      ? prevMeta.charId
-      : `c_${createdTs}_${slotIdx}`;
+    const charId = (typeof sd.charId === 'string' && sd.charId)
+      ? sd.charId
+      : ((prevMeta && typeof prevMeta.charId === 'string' && prevMeta.charId) ? prevMeta.charId : `c_${createdTs}_${slotIdx}`);
+    sd.charId = charId;
+    sd.slotTag = slotIdx;
     const effSeason = getCharEffectiveSeason(sd);
     const origSeason = sanitizeOriginSeason(sd.originSeason) || (effSeason !== ETERNAL_SEASON_ID ? effSeason : null);
     return {
@@ -11684,7 +11934,7 @@
         showZoneToast('🏛️ 賽季角色已轉入永恆界', `共 ${rolledSlots.length} 位往季角色與賽季外觀已自動納入永恆界！`, 3600, { theme: 'info' });
       }
     }
-    if (mutated && fbUser && fbDb && fbCloudDocConfirmed && !saveLockedByRemoteEpoch) {
+    if (mutated && fbUser && fbDb && fbCloudDocConfirmed && !saveLockedByRemoteEpoch && !fbSignInInFlightUid && !slotSwitchInFlight && !fbSessionKicked && !fbTabSuperseded) {
       fbPushCloudSave();
     }
     return mutated;
@@ -11717,11 +11967,32 @@
       return normalizeRosterObject(parsed);
     } catch (_) { return null; }
   }
-  function writeSlotLocal(slotIdx, sd, uidOverride = null) {
+  function writeSlotLocal(slotIdx, sd, uidOverride = null, opts = {}) {
     if (slotIdx < 0 || slotIdx >= MAX_CHAR_SLOTS || !sd) return { ok: false, lsOk: false, winOk: false, idbOk: false };
+    const chk = validateSlotIntegrity(slotIdx, sd, opts);
+    if (!chk.ok) {
+      console.warn(`[SlotGuard] Blocked cross-slot local write (${chk.reason}) on slot_${slotIdx}`);
+      return { ok: false, lsOk: false, winOk: false, idbOk: false };
+    }
+    sd.slotTag = slotIdx;
     if (!sd.lastSavedAt) sd.lastSavedAt = Date.now();
     const jsonStr = serializeSaveData(sd);
     const sk = getSlotStorageKey(slotIdx, uidOverride), wp = getSlotWinPrefix(slotIdx, uidOverride);
+    // v1.0.113 自動防誤蓋安全備份：若即將覆蓋的本機舊檔屬於不同名字／賽季，或等級明顯更高，先將舊檔封存至 IndexedDB _safety_bak
+    try {
+      const prevRaw = localStorage.getItem(sk);
+      if (prevRaw && prevRaw !== jsonStr) {
+        const prevParsed = JSON.parse(prevRaw);
+        if (prevParsed && prevParsed.char) {
+          const prevLv = Number(prevParsed.char.level) || 1;
+          const newLv = Number(sd.char && sd.char.level) || 1;
+          const diffChar = (sanitizeCharName(prevParsed.char.name) !== sanitizeCharName(sd.char && sd.char.name))
+            || (sanitizeSeasonId(prevParsed.seasonId) !== sanitizeSeasonId(sd.seasonId))
+            || (prevLv > newLv + 5);
+          if (diffChar) idbWriteSave(prevRaw, 400, `${sk}_safety_bak`);
+        }
+      }
+    } catch (_) {}
     let lsOk = false, winOk = false;
     try { localStorage.setItem(sk, jsonStr); lsOk = localStorage.getItem(sk) === jsonStr; } catch (_) {}
     if (slotIdx === activeSlotIdx) {
@@ -11747,10 +12018,22 @@
   function getOccupiedSlotCount() {
     return (charRoster && Array.isArray(charRoster.slots)) ? charRoster.slots.filter(Boolean).length : 0;
   }
-  function computeBestAccountSummary(fallbackSd = null) {
+  function pickMostRecentOccupiedSlot(slotsArr) {
+    if (!Array.isArray(slotsArr)) return -1;
+    let bestIdx = -1, bestTs = -1;
+    for (let i = 0; i < slotsArr.length; i++) {
+      const m = slotsArr[i];
+      if (!m) continue;
+      const ts = Number(m.lastSavedAt) || Number(m.createdAt) || 0;
+      if (bestIdx < 0 || ts > bestTs) { bestIdx = i; bestTs = ts; }
+    }
+    return bestIdx;
+  }
+  function computeBestAccountSummary(fallbackSd = null, fallbackSlotIdx = activeSlotIdx) {
     const list = (charRoster && Array.isArray(charRoster.slots)) ? charRoster.slots.filter(Boolean) : [];
-    const curMeta = (activeSlotIdx >= 0 && fallbackSd && fallbackSd.char && charRoster.slots[activeSlotIdx])
-      ? buildSlotMeta(activeSlotIdx, fallbackSd, true) : null;
+    const fIdx = (typeof fallbackSlotIdx === 'number') ? fallbackSlotIdx : activeSlotIdx;
+    const curMeta = (fIdx >= 0 && fallbackSd && fallbackSd.char && charRoster.slots[fIdx])
+      ? buildSlotMeta(fIdx, fallbackSd, true) : null;
     if (curMeta) {
       const idx = list.findIndex(m => m.slot === curMeta.slot);
       if (idx >= 0) list[idx] = curMeta; else list.push(curMeta);
@@ -11887,10 +12170,149 @@
   // ===== Firebase Google Auth + Firestore Cloud Save Engine =====
   const FB_SDK_VER = '10.14.1';
   let fbApp = null, fbAuth = null, fbDb = null, fbUser = null;
-  let fbSdkReady = false, fbAuthResolved = false, fbSignInSeq = 0, fbSignInInFlightUid = null;
+  let fbSdkReady = false, fbAuthResolved = false, fbSignInSeq = 0, fbSignInInFlightUid = null, slotSwitchInFlight = false;
+  const ACTIVE_TAB_LOCK_KEY = 'fanren_active_tab_v1';
+  let fbTabSuperseded = false;
+  let fbTabSupersededNotifiedAt = 0;
+  let fbSessionKicked = false;
+  let fbSessionKickedReason = '';
+  let fbSessionLeaseClaimed = false;
+  let _sessionTakeoverInFlight = false;
+  function makeDeviceSessionId() {
+    const isMob = (typeof navigator !== 'undefined') && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    const kind = isMob ? 'mob' : 'pc';
+    return `dev_${kind}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+  }
+  function getDeviceLabelFromId(id) {
+    const s = String(id || '');
+    if (s.startsWith('dev_mob_')) return '📱 手機／行動裝置';
+    if (s.startsWith('dev_pc_')) return '💻 電腦瀏覽器';
+    return '🌐 另一台裝置';
+  }
+  function claimActiveTabLease(uidOverride = null, slotOverride = null) {
+    if (fbTabSuperseded || fbSessionKicked) return;
+    const uid = uidOverride || (fbUser && fbUser.uid);
+    if (!uid) return;
+    const slot = (typeof slotOverride === 'number') ? slotOverride : activeSlotIdx;
+    try {
+      localStorage.setItem(ACTIVE_TAB_LOCK_KEY, JSON.stringify({ tabId: DEVICE_SESSION_ID, uid, slot, ts: Date.now() }));
+    } catch (_) {}
+  }
+  function hideSessionKickedOverlay() {
+    const ov = document.getElementById('sessionKickedOverlay');
+    if (ov) ov.classList.add('hidden');
+    const st = document.getElementById('sessionKickedStatus');
+    if (st) { st.classList.add('hidden'); st.textContent = ''; }
+    if (runtimeReady && activeModal === 'sessionKicked') activeModal = saveLockedByRemoteEpoch ? 'forceReload' : null;
+  }
+  function triggerSessionKickedLock(reason = 'remote', otherDeviceId = '') {
+    if (saveLockedByRemoteEpoch) return;
+    fbSessionKicked = true;
+    fbSessionKickedReason = reason;
+    if (reason === 'tab') fbTabSuperseded = true;
+    fbDirty = false;
+    fbWriteQueued = false;
+    fbQueuedSlots.clear();
+    clearTimeout(fbPushTimer); fbPushTimer = null;
+    if (typeof stopBgCombatLoop === 'function') stopBgCombatLoop();
+    if (typeof stopTownPresence === 'function') stopTownPresence(true);
+    if (typeof stopGlobalOnlinePresence === 'function') stopGlobalOnlinePresence(true);
+    if (runtimeReady) activeModal = 'sessionKicked';
+    const isTab = (reason === 'tab');
+    const peerLabel = isTab ? '🗂️ 同瀏覽器較新分頁' : getDeviceLabelFromId(otherDeviceId);
+    fbSyncState = 'error';
+    fbSyncError = isTab
+      ? '此分頁已由同瀏覽器較新分頁接管，已暫停存檔以防止覆蓋！'
+      : `此帳號已於【${peerLabel}】登入遊玩，已暫停此處戰鬥與存檔同步！`;
+    updateAccountSyncUI();
+    const ov = document.getElementById('sessionKickedOverlay');
+    const ti = document.getElementById('sessionKickedTitle');
+    const pr = document.getElementById('sessionKickedPeer');
+    const ms = document.getElementById('sessionKickedMsg');
+    const bt = document.getElementById('btnSessionTakeover');
+    const st = document.getElementById('sessionKickedStatus');
+    if (ti) ti.textContent = isTab ? '🗂️ 已於同瀏覽器其他分頁開啟' : '📱 帳號已於其他裝置登入';
+    if (pr) pr.textContent = `目前接手來源：${peerLabel}`;
+    if (ms) {
+      ms.textContent = isTab
+        ? '偵測到您在同一瀏覽器開啟了新的遊戲分頁。為防止舊分頁覆蓋最新角色進度，已立即暫停此分頁的戰鬥與存檔同步。'
+        : `偵測到您的帳號已於【${peerLabel}】登入接手。為防止電腦與手機互相覆蓋角色存檔，已立即暫停此處的自動戰鬥與存檔寫入。`;
+    }
+    if (st) { st.classList.add('hidden'); st.textContent = ''; }
+    if (bt) { bt.disabled = false; bt.textContent = '🔄 同步最新雲端並在此接手遊玩'; }
+    if (ov) ov.classList.remove('hidden');
+  }
+  async function takeoverCloudSession() {
+    if (_sessionTakeoverInFlight || saveLockedByRemoteEpoch) return;
+    const bt = document.getElementById('btnSessionTakeover');
+    const st = document.getElementById('sessionKickedStatus');
+    if (!fbUser || !fbDb) {
+      hideSessionKickedOverlay();
+      fbSessionKicked = false; fbTabSuperseded = false;
+      openAuthGate();
+      return;
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      if (st) {
+        st.textContent = '⚠️ 目前處於離線狀態，請先連上網路再點擊接手同步最新雲端存檔！';
+        st.style.borderColor = '#ef4444'; st.style.backgroundColor = '#2b1014'; st.style.color = '#fca5a5';
+        st.classList.remove('hidden');
+      }
+      return;
+    }
+    _sessionTakeoverInFlight = true;
+    if (bt) { bt.disabled = true; bt.textContent = '⏳ 正在同步最新雲端並接手…'; }
+    if (st) {
+      st.textContent = '⏳ 正在從 Google 雲端讀取所有角色最新進度並接手連線…';
+      st.style.borderColor = '#38bdf8'; st.style.backgroundColor = '#0b1d2e'; st.style.color = '#bae6fd';
+      st.classList.remove('hidden');
+    }
+    try {
+      if (fbPlayerUnsub) { try { fbPlayerUnsub(); } catch (_) {} fbPlayerUnsub = null; }
+      if (typeof stopBgCombatLoop === 'function') stopBgCombatLoop();
+      state = null; scene = 'title';
+      DEVICE_SESSION_ID = makeDeviceSessionId();
+      fbSessionKicked = false;
+      fbSessionKickedReason = '';
+      fbTabSuperseded = false;
+      fbSessionLeaseClaimed = false;
+      fbDirty = false;
+      fbRemoteNewerNotice = null;
+      fbSignInInFlightUid = null;
+      await handleSignedInUser(fbUser);
+      if (fbSessionLeaseClaimed || fbSyncState === 'synced') {
+        hideSessionKickedOverlay();
+        showZoneToast('✅ 已成功接手連線並同步最新雲端進度！', '另一台裝置／舊分頁已自動鎖定保護，請安心繼續修仙。', 3800, { theme: 'success' });
+      } else {
+        throw new Error(fbSyncError || '無法連線雲端確認最新進度');
+      }
+    } catch (err) {
+      fbSessionKicked = true;
+      if (runtimeReady) activeModal = 'sessionKicked';
+      if (st) {
+        st.textContent = `❌ 接手同步失敗（${(err && err.message) || '網路異常'}），已維持保護鎖定，請確認網路後重試！`;
+        st.style.borderColor = '#ef4444'; st.style.backgroundColor = '#2b1014'; st.style.color = '#fca5a5';
+        st.classList.remove('hidden');
+      }
+      if (bt) { bt.disabled = false; bt.textContent = '🔄 重新同步雲端並在此接手遊玩'; }
+    } finally {
+      _sessionTakeoverInFlight = false;
+    }
+  }
+  function handleActiveTabStorageEvent(ev) {
+    if (!ev || ev.key !== ACTIVE_TAB_LOCK_KEY || !ev.newValue) return;
+    if (!fbUser || !fbUser.uid) return;
+    try {
+      const d = JSON.parse(ev.newValue);
+      if (d && d.uid === fbUser.uid && d.tabId && d.tabId !== DEVICE_SESSION_ID) {
+        triggerSessionKickedLock('tab', d.tabId);
+      }
+    } catch (_) {}
+  }
+  window.addEventListener('storage', handleActiveTabStorageEvent);
   let fbSyncState = 'local'; // 'local' | 'synced' | 'syncing' | 'pending' | 'offline' | 'error'
   let fbSyncError = '', fbLastCloudAt = 0;
-  const DEVICE_SESSION_ID = `dev_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+  let DEVICE_SESSION_ID = makeDeviceSessionId();
   let fbPushTimer = null, fbWriteInFlight = false, fbWritePromise = null, fbWriteQueued = false, fbDirty = false;
   const fbQueuedSlots = new Set();
   let fbLastLbPushAt = 0, fbLbPushInFlight = false, fbRemoteNewerNotice = null, fbPreferRestTransport = false;
@@ -12187,7 +12609,7 @@
           reject(err);
         }, timeoutMs);
         p.then(
-          (res) => { if (!settled) { settled = true; clearTimeout(tid); resolve(res); } },
+          (res) => { if (!settled) { settled = true; clearTimeout(tid); updateServerClockFromResponse(res); resolve(res); } },
           (err) => {
             if (!settled) {
               settled = true; clearTimeout(tid);
@@ -12243,6 +12665,62 @@
       throw await fbRestMakeError(resp, 'HTTPS 雲端寫入失敗');
     }
     return true;
+  }
+  async function fbRestPatchDoc(docPath, data, timeoutMs = 8000, serverTsFields = ['updatedAt']) {
+    if (!fbCanUseRest(false)) throw new Error('HTTPS 雲端直連無法使用');
+    const pid = FIREBASE_CONFIG.projectId;
+    const docName = `projects/${pid}/databases/(default)/documents/${docPath}`;
+    const skipSet = new Set(Array.isArray(serverTsFields) ? serverTsFields : []);
+    const fieldPaths = Object.keys(data || {}).filter(k => data[k] !== undefined && !skipSet.has(k));
+    const writeObj = {
+      update: { name: docName, fields: fbToRestFields(data, skipSet) },
+      updateMask: { fieldPaths },
+    };
+    if (skipSet.size > 0) {
+      writeObj.updateTransforms = Array.from(skipSet).map(fp => ({ fieldPath: fp, setToServerValue: 'REQUEST_TIME' }));
+    }
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(pid)}/databases/(default)/documents:commit`;
+    const bodyStr = JSON.stringify({ writes: [writeObj] });
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const tok = await fbWithTimeout(fbUser.getIdToken(attempt > 0), 6000, '取得登入憑證逾時');
+      const resp = await fbFetchWithTimeout(url, {
+        method: 'POST',
+        cache: 'no-store',
+        headers: { 'Authorization': `Bearer ${tok}`, 'Content-Type': 'application/json' },
+        body: bodyStr,
+      }, timeoutMs, 'HTTPS 雲端租約更新逾時');
+      if (resp.ok) return true;
+      if (resp.status === 401 && attempt === 0) continue;
+      throw await fbRestMakeError(resp, 'HTTPS 雲端租約更新失敗');
+    }
+    return true;
+  }
+  async function fbClaimCloudSessionLease(uid) {
+    if (!fbDb || !uid || saveLockedByRemoteEpoch) return false;
+    const path = `players/${uid}`;
+    const srvTs = (window.firebase && firebase.firestore && firebase.firestore.FieldValue)
+      ? firebase.firestore.FieldValue.serverTimestamp() : Date.now();
+    try {
+      if (fbPreferRestTransport && fbCanUseRest(false)) {
+        await fbRestPatchDoc(path, { lastDeviceId: DEVICE_SESSION_ID }, 8000, ['updatedAt']);
+        return true;
+      }
+      const docRef = fbDb.collection('players').doc(uid);
+      if (typeof docRef.update === 'function') {
+        await fbWithTimeout(docRef.update({ lastDeviceId: DEVICE_SESSION_ID, updatedAt: srvTs }), 6000, '雲端裝置接手逾時');
+        return true;
+      }
+      return false;
+    } catch (err) {
+      if (fbIsTransportStall(err) && fbCanUseRest(false)) {
+        try {
+          await fbRestPatchDoc(path, { lastDeviceId: DEVICE_SESSION_ID }, 8000, ['updatedAt']);
+          fbPreferRestTransport = true;
+          return true;
+        } catch (_) {}
+      }
+      return false;
+    }
   }
   async function fbRestGetDoc(docPath, timeoutMs = 9000, allowAnon = false) {
     if (!fbCanUseRest(allowAnon)) throw new Error('HTTPS 雲端讀取無法使用');
@@ -12515,8 +12993,25 @@
       updateAccountSyncUI();
       return false;
     }
+    // v1.0.113: 登入流程讀取與合併雲端角色期間，禁止背景計時器／時間校準提前推送尚未合併的本機存檔！
+    if (fbSignInInFlightUid && !(opts && opts.fromSignIn)) {
+      return false;
+    }
+    // v1.0.114: 單一裝置連線鎖 — 若已被另一台裝置或同瀏覽器較新分頁接手，徹底禁止舊端回寫雲端！
+    if ((fbSessionKicked || fbTabSuperseded) && !(opts && opts.fromSignIn)) {
+      fbSyncState = 'error';
+      fbSyncError = fbSessionKickedReason === 'tab'
+        ? '偵測到同瀏覽器其他較新分頁正在遊玩，已阻止此舊分頁覆蓋雲端！'
+        : '偵測到帳號已於另一台裝置登入，已阻止此舊裝置覆蓋雲端！';
+      updateAccountSyncUI();
+      return false;
+    }
     if (!(opts && opts.manual) && Date.now() < fbQuotaBackoffUntil) {
       fbDirty = true;
+      return false;
+    }
+    if (typeof slotOverride === 'number' && !sdOverride && slotOverride !== activeSlotIdx) {
+      console.warn(`[SlotGuard] Blocked fbPushCloudSave: slotOverride=${slotOverride} without sdOverride while activeSlotIdx=${activeSlotIdx}`);
       return false;
     }
     const reqIdx = (typeof slotOverride === 'number') ? slotOverride : activeSlotIdx;
@@ -12525,6 +13020,7 @@
       if (reqIdx >= 0) fbQueuedSlots.add(reqIdx);
       if (opts && opts.wait && fbWritePromise) {
         try { await fbWithTimeout(fbWritePromise, 18000, '等待前次上傳完成逾時'); } catch (_) {}
+        if (typeof slotOverride === 'number' && !sdOverride && slotOverride !== activeSlotIdx) return false;
         if (!fbWriteInFlight) return await fbPushCloudSave(slotOverride, sdOverride, { ...opts, wait: false });
       }
       return false;
@@ -12541,7 +13037,18 @@
       let slotJson = null;
       let slotWriteDenied = false;
       if (idx >= 0 && idx < MAX_CHAR_SLOTS && charRoster.slots[idx] && targetSd && targetSd.char) {
+        // v1.0.113 四重硬性跨格／賽季防呆（slotTag + charId + createdAt克隆 + 進行中賽季降級攔截）
+        const guardRes = validateSlotIntegrity(idx, targetSd);
+        if (!guardRes.ok) {
+          console.warn(`[SlotGuard] Blocked cross-slot cloud write (${guardRes.reason}) on slot_${idx}`);
+          fbSyncState = 'error';
+          fbSyncError = '🛡️ 系統偵測到跨格異常寫入並已自動攔截保護原角色，請重新整理網頁重新同步！';
+          updateAccountSyncUI();
+          return false;
+        }
+        claimActiveTabLease(fbUser.uid, idx);
         targetSd.resetEpoch = SAVE_EPOCH;
+        targetSd.slotTag = idx;
         if (!targetSd.lastSavedAt) targetSd.lastSavedAt = Date.now();
         charRoster.slots[idx] = buildSlotMeta(idx, targetSd, true);
         charRoster.activeSlot = activeSlotIdx;
@@ -12613,7 +13120,7 @@
       }
       syncMergedClaimedRewards(charRoster, null, fbUser.uid);
       syncMergedPetGachaLedger(charRoster, null, fbUser.uid);
-      const best = computeBestAccountSummary(targetSd);
+      const best = computeBestAccountSummary(targetSd, idx);
       const payload = {
         uid: fbUser.uid,
         email: fbUser.email || '',
@@ -12659,6 +13166,7 @@
         return false;
       }
       fbLastCloudAt = Date.now();
+      fbSessionLeaseClaimed = true;
       fbQuotaBackoffUntil = 0;
       fbGachaWritePending = false;
       setPetGachaPendingSync(false, fbUser.uid);
@@ -12698,16 +13206,17 @@
       fbWriteInFlight = false;
       fbWritePromise = null;
       if (fbWriteQueued && Date.now() >= fbQuotaBackoffUntil) {
-        fbWriteQueued = false;
         const nextSlot = fbQueuedSlots.size ? Array.from(fbQueuedSlots).shift() : null;
         if (nextSlot !== null) fbQueuedSlots.delete(nextSlot);
+        fbWriteQueued = fbQueuedSlots.size > 0;
         const retryDelay = (fbSyncState === 'error' || fbSyncState === 'offline') ? 3500 : 120;
         setTimeout(() => {
           if (nextSlot !== null && nextSlot !== activeSlotIdx) {
             readLatestSlotLocal(nextSlot).then(lf => {
-              if (lf && lf.obj) fbPushCloudSave(nextSlot, lf.obj);
-              else fbPushCloudSave();
-            }).catch(() => fbPushCloudSave());
+              if (lf && lf.obj && (lf.obj.slotTag === null || lf.obj.slotTag === undefined || lf.obj.slotTag === nextSlot)) {
+                fbPushCloudSave(nextSlot, lf.obj);
+              }
+            }).catch(() => {});
           } else {
             fbPushCloudSave();
           }
@@ -12745,8 +13254,8 @@
     await delTask;
     await fbPushCloudSave();
   }
-  async function fbPullSlotCloud(uid, slotIdx) {
-    if (!fbDb || !uid || fbSlotsRuleDenied) return null;
+  async function fbPullSlotCloudDetailed(uid, slotIdx) {
+    if (!fbDb || !uid || fbSlotsRuleDenied) return { ok: false, obj: null, reason: 'unavailable' };
     try {
       const snap = await fbGetWithRecovery(
         fbDb.collection('players').doc(uid).collection('slots').doc(`slot_${slotIdx}`),
@@ -12754,25 +13263,34 @@
         '讀取雲端角色存檔逾時',
         `players/${uid}/slots/slot_${slotIdx}`
       );
-      if (!snap || !snap.exists) return null;
+      if (!snap || !snap.exists) return { ok: true, obj: null, reason: 'missing' };
       const d = snap.data();
-      if (!d || (Number(d.resetEpoch) || 1) < SAVE_EPOCH) return null;
+      if (!d || (Number(d.resetEpoch) || 1) < SAVE_EPOCH) return { ok: true, obj: null, reason: 'stale_epoch' };
       const rawObj = (typeof d.saveJson === 'string' && d.saveJson) ? JSON.parse(d.saveJson) : (d.char ? d : null);
-      if (!rawObj || (Number(rawObj.resetEpoch) || 1) < SAVE_EPOCH) return null;
+      if (!rawObj || (Number(rawObj.resetEpoch) || 1) < SAVE_EPOCH) return { ok: true, obj: null, reason: 'stale_epoch' };
       const norm = normalizeSaveObject(rawObj);
+      norm.slotTag = slotIdx;
+      if (!norm.charId && d.meta && typeof d.meta.charId === 'string') norm.charId = d.meta.charId;
       if (!norm.lastSavedAt && d.lastSavedAt) norm.lastSavedAt = Number(d.lastSavedAt) || Date.now();
-      return norm;
+      return { ok: true, obj: norm, reason: 'ok' };
     } catch (e) {
       if (e && e.code === 'permission-denied' && !lockedByMaintenance) fbSlotsRuleDenied = true;
-      return null;
+      return { ok: false, obj: null, reason: (e && e.code) || 'error', err: e };
     }
   }
+  async function fbPullSlotCloud(uid, slotIdx) {
+    const r = await fbPullSlotCloudDetailed(uid, slotIdx);
+    return (r && r.ok) ? r.obj : null;
+  }
   let fbPullForceWiped = false;
-  async function fbPullCloudSave(uid) {
+  async function fbPullCloudSave(uid, slotOverride = null) {
     if (!fbDb || !uid) return null;
-    if (activeSlotIdx >= 0 && !fbSlotsRuleDenied) {
-      const slotObj = await fbPullSlotCloud(uid, activeSlotIdx);
-      if (slotObj) return slotObj;
+    const targetSlot = (typeof slotOverride === 'number' && slotOverride >= 0) ? slotOverride : activeSlotIdx;
+    if (targetSlot >= 0 && !fbSlotsRuleDenied) {
+      const r = await fbPullSlotCloudDetailed(uid, targetSlot);
+      if (r && r.ok && r.obj) return r.obj;
+      // v1.0.113 關鍵修正：多角色子集合模式啟用時，若指定格位讀取失敗或不存在，絕不可回退讀取根文件 saveJson（避免將格位壹永恆角誤覆寫到格位貳賽季角！）
+      return null;
     }
     const snap = await fbGetWithRecovery(fbDb.collection('players').doc(uid), 10000, '讀取雲端帳號存檔逾時', `players/${uid}`);
     if (!snap || !snap.exists) return null;
@@ -12783,11 +13301,13 @@
       saveEpochWipedNotice = true;
       return null;
     }
+    // 僅當根文件確實對應目標格位（或無多格位的舊單角格式且目標為格位 0）才允許採用
+    if (targetSlot >= 0 && Number.isInteger(data.activeSlot) && data.activeSlot !== targetSlot) return null;
+    if (targetSlot > 0 && !Number.isInteger(data.activeSlot)) return null;
     let rawObj = null;
     if (typeof data.saveJson === 'string' && data.saveJson) rawObj = JSON.parse(data.saveJson);
     else if (data.char) rawObj = data;
     if (!rawObj) return null;
-    // Strict 正式版 1.0 wipe check: BOTH outer Firestore doc AND inner saveJson must have resetEpoch >= SAVE_EPOCH!
     const innerEpoch = Number(rawObj.resetEpoch) || 1;
     const outerEpoch = Number(data.resetEpoch) || 1;
     if (Math.min(innerEpoch, outerEpoch) < SAVE_EPOCH) {
@@ -12796,6 +13316,7 @@
     }
     fbLastPullHadDupTreasures = hasDuplicateTreasuresInRaw(rawObj);
     const norm = normalizeSaveObject(rawObj);
+    if (targetSlot >= 0) norm.slotTag = targetSlot;
     if (!norm.lastSavedAt && data.lastSavedAt) norm.lastSavedAt = Number(data.lastSavedAt) || Date.now();
     return norm;
   }
@@ -12873,12 +13394,16 @@
               const sd = d.data();
               const idx = Number(sd && sd.slotIndex);
               if (!Number.isInteger(idx) || idx < 0 || idx >= MAX_CHAR_SLOTS) return;
+              const idMatch = (typeof d.id === 'string') ? d.id.match(/^slot_(\d+)$/) : null;
+              if (idMatch && Number(idMatch[1]) !== idx) return;
               if ((Number(sd.resetEpoch) || 1) < SAVE_EPOCH) return;
               try {
                 const rawObj = (typeof sd.saveJson === 'string' && sd.saveJson) ? JSON.parse(sd.saveJson) : (sd.char ? sd : null);
                 if (!rawObj || (Number(rawObj.resetEpoch) || 1) < SAVE_EPOCH) return;
                 if (hasDuplicateTreasuresInRaw(rawObj)) fbLastPullHadDupTreasures = true;
                 const norm = normalizeSaveObject(rawObj);
+                norm.slotTag = idx;
+                if (!norm.charId && sd.meta && typeof sd.meta.charId === 'string') norm.charId = sd.meta.charId;
                 if (!norm.lastSavedAt && sd.lastSavedAt) norm.lastSavedAt = Number(sd.lastSavedAt) || Date.now();
                 cloudSlots[idx] = norm;
               } catch (_) {}
@@ -12887,15 +13412,16 @@
             if (subErr && subErr.code === 'permission-denied' && !lockedByMaintenance) fbSlotsRuleDenied = true;
             else throw subErr;
           }
-          // Legacy single-doc cloud save -> migrate into slot 0 (or rootData.activeSlot if valid)
-          if (typeof rootData.saveJson === 'string' && rootData.saveJson) {
+          // v1.0.113: Legacy single-doc cloud save -> ONLY migrate into slot 0 when NO multi-slot docs exist (NEVER copy root saveJson into slot_1..5!)
+          if (typeof rootData.saveJson === 'string' && rootData.saveJson && !cloudSlots.some(Boolean)) {
             try {
               const rawObj = JSON.parse(rootData.saveJson);
               if (rawObj && (Number(rawObj.resetEpoch) || 1) >= SAVE_EPOCH) {
-                const legIdx = (Number.isInteger(rootData.activeSlot) && rootData.activeSlot >= 0 && rootData.activeSlot < MAX_CHAR_SLOTS) ? rootData.activeSlot : 0;
+                const legIdx = (fbSlotsRuleDenied && Number.isInteger(rootData.activeSlot) && rootData.activeSlot >= 0 && rootData.activeSlot < MAX_CHAR_SLOTS) ? rootData.activeSlot : 0;
                 if (!cloudSlots[legIdx]) {
                   if (hasDuplicateTreasuresInRaw(rawObj)) fbLastPullHadDupTreasures = true;
                   const norm = normalizeSaveObject(rawObj);
+                  norm.slotTag = legIdx;
                   if (!norm.lastSavedAt && rootData.lastSavedAt) norm.lastSavedAt = Number(rootData.lastSavedAt) || Date.now();
                   cloudSlots[legIdx] = norm;
                   if (!fbSlotsRuleDenied) needsPush = true;
@@ -12911,21 +13437,36 @@
         const cloudExplicitEmpty = cloudHasSlotsMeta && rootData.slotsMeta.every(m => !m);
         for (let i = 0; i < MAX_CHAR_SLOTS; i++) {
           const cObj = cloudSlots[i], lObj = localSlots[i];
-          if (cObj && lObj) {
-            const cTs = Number(cObj.lastSavedAt) || 0, lTs = Number(lObj.lastSavedAt) || 0;
-            const lGachaAhead = (Number(lObj.petGachaSeq) || 0) > (Number(cObj.petGachaSeq) || 0)
-              || (Number(lObj.petSynthSeq) || 0) > (Number(cObj.petSynthSeq) || 0);
-            if ((lTs > cTs || lGachaAhead) && hasMeaningfulProgress(lObj)) { mergedSlotsData[i] = lObj; needsPush = true; dirtyLocalSlots.add(i); }
+          // v1.0.113: 過濾疑似跨格污染之本機快取（slotTag 不符，或與其他雲端格位 charId/createdAt+名稱重複，或企圖以舊永恆覆蓋雲端進行中賽季角）
+          const isLocalBad = !!(lObj && (
+            (lObj.slotTag !== null && lObj.slotTag !== undefined && lObj.slotTag !== i)
+            || cloudSlots.some((cs, oi) => oi !== i && cs && (
+              (lObj.charId && cs.charId && lObj.charId === cs.charId)
+              || (Number(lObj.createdAt) > 0 && Number(cs.createdAt) === Number(lObj.createdAt) && sanitizeCharName(lObj.char && lObj.char.name) === sanitizeCharName(cs.char && cs.char.name))
+            ))
+            || (cObj && getCharEffectiveSeason(cObj) !== ETERNAL_SEASON_ID && !isSeasonExplicitlyEnded(getCharEffectiveSeason(cObj))
+                && getCharEffectiveSeason(lObj) === ETERNAL_SEASON_ID && sanitizeOriginSeason(lObj.originSeason) !== getCharEffectiveSeason(cObj))
+          ));
+          const safeLObj = isLocalBad ? null : lObj;
+          if (isLocalBad) {
+            console.warn(`[SlotGuard] Discarded suspicious local cache on slot_${i} during sign-in merge`);
+            deleteSlotLocal(i, user.uid);
+          }
+          if (cObj && safeLObj) {
+            const cTs = Number(cObj.lastSavedAt) || 0, lTs = Number(safeLObj.lastSavedAt) || 0;
+            const lGachaAhead = (Number(safeLObj.petGachaSeq) || 0) > (Number(cObj.petGachaSeq) || 0)
+              || (Number(safeLObj.petSynthSeq) || 0) > (Number(cObj.petSynthSeq) || 0);
+            if ((lTs > cTs || lGachaAhead) && hasMeaningfulProgress(safeLObj)) { mergedSlotsData[i] = safeLObj; needsPush = true; dirtyLocalSlots.add(i); }
             else mergedSlotsData[i] = cObj;
           } else if (cObj) {
             mergedSlotsData[i] = cObj;
-          } else if (lObj) {
-            const lTs = Number(lObj.lastSavedAt) || 0;
+          } else if (safeLObj) {
+            const lTs = Number(safeLObj.lastSavedAt) || 0;
             if (cloudHasSlotsMeta && !rootData.slotsMeta[i] && rootSavedAt > lTs) {
               deleteSlotLocal(i, user.uid);
             } else {
-              mergedSlotsData[i] = lObj;
-              if (hasMeaningfulProgress(lObj)) { needsPush = true; dirtyLocalSlots.add(i); }
+              mergedSlotsData[i] = safeLObj;
+              if (hasMeaningfulProgress(safeLObj)) { needsPush = true; dirtyLocalSlots.add(i); }
             }
           }
         }
@@ -12943,8 +13484,12 @@
             migratedLegacy = true;
             needsPush = true;
           } else {
-            // Fresh account: pre-create Slot 0 so player can enter immediately or delete/create freely
+            // Fresh account: pre-create Slot 0 (v1.0.112: default to active season during open season!)
             const fresh = normalizeSaveObject(null);
+            const autoS = (isSeasonOpen() && !(typeof navigator !== 'undefined' && navigator.onLine === false)) ? serverSeason.id : ETERNAL_SEASON_ID;
+            fresh.seasonId = autoS;
+            fresh.originSeason = (autoS !== ETERNAL_SEASON_ID) ? autoS : null;
+            if (autoS !== ETERNAL_SEASON_ID) mergedRoster.participatedSeasons[autoS] = true;
             fresh.char.name = pickRandomCharName(false);
             fresh.createdAt = fresh.lastSavedAt = Date.now();
             mergedSlotsData[0] = fresh;
@@ -13033,6 +13578,7 @@
         for (let i = 0; i < MAX_CHAR_SLOTS; i++) {
           if (mergedSlotsData[i]) {
             mergedSlotsData[i].resetEpoch = SAVE_EPOCH;
+            mergedSlotsData[i].slotTag = i;
             if (!mergedSlotsData[i].lastSavedAt) mergedSlotsData[i].lastSavedAt = Date.now();
             if (!mergedSlotsData[i].char.name) mergedSlotsData[i].char.name = getCharDisplayName(mergedSlotsData[i].char, i);
             mergedRoster.slots[i] = buildSlotMeta(i, mergedSlotsData[i], true);
@@ -13049,7 +13595,7 @@
         }
         if (claimEndedSeasonRewards(user.uid, mergedRoster) > 0) needsPush = true;
         const prefA = (cloudValid && Number.isInteger(rootData.activeSlot)) ? rootData.activeSlot : (localRoster ? localRoster.activeSlot : 0);
-        mergedRoster.activeSlot = (prefA >= 0 && prefA < MAX_CHAR_SLOTS && mergedRoster.slots[prefA]) ? prefA : mergedRoster.slots.findIndex(Boolean);
+        mergedRoster.activeSlot = (prefA >= 0 && prefA < MAX_CHAR_SLOTS && mergedRoster.slots[prefA]) ? prefA : pickMostRecentOccupiedSlot(mergedRoster.slots);
       }
 
       if (fbPullForceWiped) {
@@ -13085,11 +13631,14 @@
         needsPush = true;
       }
       saveRosterLocal(user.uid);
+      const prevCloudDeviceId = (rootData && typeof rootData.lastDeviceId === 'string') ? rootData.lastDeviceId : '';
+      fbSessionLeaseClaimed = false;
       if (needsPush || !rootData || saveEpochWipedNotice || fbLastPullHadDupTreasures || dirtyLocalSlots.size > 0) {
         setAuthGateStatus(`☁️ 已登入 ${acctLabel}，正在同步最新存檔…`, 'info');
         try {
-          const okMain = await fbWithTimeout(fbPushCloudSave(activeSlotIdx, saveData, { wait: true, forceLb: true }), 18000, '雲端同步逾時');
-          if (!okMain) { fbDirty = true; if (fbSyncState !== 'error') fbSyncState = 'pending'; updateAccountSyncUI(); }
+          const okMain = await fbWithTimeout(fbPushCloudSave(activeSlotIdx, saveData, { wait: true, forceLb: true, fromSignIn: true }), 18000, '雲端同步逾時');
+          if (okMain) fbSessionLeaseClaimed = true;
+          else { fbDirty = true; if (fbSyncState !== 'error') fbSyncState = 'pending'; updateAccountSyncUI(); }
         } catch (_) {
           fbDirty = true;
           fbSyncState = 'pending';
@@ -13101,21 +13650,25 @@
             for (const ri of extraPushSlots) {
               if (fbSignInSeq !== mySeq) return;
               if (mergedSlotsData[ri] && !fbSlotsRuleDenied) {
-                try { await fbWithTimeout(fbPushCloudSave(ri, mergedSlotsData[ri], { wait: true }), 18000, '多角色存檔同步逾時'); } catch (_) { fbDirty = true; fbQueuedSlots.add(ri); }
+                try { await fbWithTimeout(fbPushCloudSave(ri, mergedSlotsData[ri], { wait: true, fromSignIn: true }), 18000, '多角色存檔同步逾時'); } catch (_) { fbDirty = true; fbQueuedSlots.add(ri); }
               }
             }
           })();
         }
       } else {
         fbCloudDocConfirmed = true;
+        // v1.0.114 後登踢前登：即使本裝置無需重寫角色存檔，登入完成仍立即更新 lastDeviceId 接管連線租約，1 秒內自動鎖定未登出的舊裝置！
+        if (rootData) {
+          fbSessionLeaseClaimed = await fbClaimCloudSessionLease(user.uid);
+        }
         fbLastCloudAt = Date.now(); fbSyncState = 'synced';
       }
-      // Attach real-time Firestore listener so admin remote wipe & cross-device updates take effect even on unclosed tabs!
+      // Attach real-time Firestore listener so admin remote wipe & single-active-session kick take effect immediately!
       if (fbPlayerUnsub) { try { fbPlayerUnsub(); } catch (_) {} fbPlayerUnsub = null; }
       if (fbDb && user && user.uid) {
         try {
           fbPlayerUnsub = fbDb.collection('players').doc(user.uid).onSnapshot((snap) => {
-            if (saveLockedByRemoteEpoch) return;
+            if (saveLockedByRemoteEpoch || fbSessionKicked) return;
             if (!snap || !snap.exists) {
               if (fbCloudDocConfirmed) {
                 triggerForceReloadLock('⚠️ 雲端存檔已由管理員重置', '您的舊版雲端紀錄已作廢清除，請重新整理網頁從正式版 1.0 重新開始！', true);
@@ -13126,6 +13679,22 @@
             if (d.forceWipe === true || (Number(d.resetEpoch) || 1) > SAVE_EPOCH) {
               triggerForceReloadLock('⚠️ 存檔版本已重置', '偵測到伺服器端重置指令，已清除舊快取，請重新整理網頁繼續遊玩！', true);
               return;
+            }
+            const fromCache = !!(snap.metadata && snap.metadata.fromCache);
+            const hasPending = !!(snap.metadata && snap.metadata.hasPendingWrites);
+            const remDev = typeof d.lastDeviceId === 'string' ? d.lastDeviceId : '';
+            if (remDev === DEVICE_SESSION_ID && !fromCache) {
+              fbSessionLeaseClaimed = true;
+            }
+            const remTs = Number(d.lastSavedAt) || 0;
+            const locTs = Math.max(fbLastCloudAt || 0, Number((saveData && saveData.lastSavedAt) || 0));
+            // v1.0.114 後登踢前登：一旦雲端 lastDeviceId 變更為另一台裝置，立刻凍結戰鬥並鎖定舊裝置！
+            if (!fromCache && !hasPending && remDev && remDev !== DEVICE_SESSION_ID) {
+              if (fbSessionLeaseClaimed || (remDev !== prevCloudDeviceId) || (remTs > locTs + 2500)) {
+                fbRemoteNewerNotice = { at: remTs || Date.now(), level: Number(d.level) || 1, charName: d.charName || '' };
+                triggerSessionKickedLock('remote', remDev);
+                return;
+              }
             }
             // v1.0.100 即時單調合併雲端賽季已領紀錄／里程碑／外觀（多裝置或雙分頁無法重複領取同一賽季寶箱！）
             if (d.claimedSeasonRewards && typeof d.claimedSeasonRewards === 'object') {
@@ -13151,24 +13720,33 @@
             if (d.seasonChests && typeof d.seasonChests === 'object' && d.lastDeviceId && d.lastDeviceId !== DEVICE_SESSION_ID) {
               charRoster.seasonChests = normalizeSeasonChests(d.seasonChests);
             }
-            if (typeof saveRosterLocal === 'function') saveRosterLocal(user.uid);
-            const remDev = typeof d.lastDeviceId === 'string' ? d.lastDeviceId : '';
-            const remTs = Number(d.lastSavedAt) || 0;
-            const locTs = Math.max(fbLastCloudAt || 0, Number((saveData && saveData.lastSavedAt) || 0));
-            if (remDev && remDev !== DEVICE_SESSION_ID && remTs > locTs + 2500) {
-              fbRemoteNewerNotice = { at: remTs, level: Number(d.level) || 1, charName: d.charName || '' };
-              if (runtimeReady && typeof showZoneToast === 'function' && document.visibilityState === 'visible') {
-                showZoneToast('☁️ 偵測到另一台裝置已更新存檔', '請點「💾 存檔 → 讀取雲端」或重新整理載入最新進度，避免舊分頁覆蓋！', 4800, { theme: 'warn' });
+            // v1.0.113: 同步其他裝置對「非作用中格位」的新增或更新 metadata，防止本分頁後續推送主檔時以過期 slotsMeta 覆蓋別格資訊
+            if (Array.isArray(d.slotsMeta) && d.lastDeviceId && d.lastDeviceId !== DEVICE_SESSION_ID) {
+              const normRem = normalizeRosterObject({ version: 1, resetEpoch: SAVE_EPOCH, slots: d.slotsMeta });
+              for (let oi = 0; oi < MAX_CHAR_SLOTS; oi++) {
+                if (oi === activeSlotIdx) continue;
+                const rm = normRem.slots[oi];
+                const lm = charRoster.slots[oi];
+                if (rm && (!lm || (Number(rm.lastSavedAt) || 0) > (Number(lm.lastSavedAt) || 0))) {
+                  charRoster.slots[oi] = rm;
+                }
               }
             }
+            if (typeof saveRosterLocal === 'function' && !fbTabSuperseded && !fbSessionKicked) saveRosterLocal(user.uid);
           }, () => {});
         } catch (_) {}
       }
+      fbTabSuperseded = false;
+      fbSessionKicked = false;
+      fbSessionKickedReason = '';
+      hideSessionKickedOverlay();
+      claimActiveTabLease(user.uid, activeSlotIdx);
       refreshTitleSummary();
       updateAccountSyncUI();
       if (typeof startGlobalOnlinePresence === 'function') startGlobalOnlinePresence();
       closeAuthGate();
       openCharSelectOverlay();
+      if (typeof tryConsumePendingHashImport === 'function') setTimeout(() => tryConsumePendingHashImport(), 200);
       if (saveEpochWipedNotice) {
         saveEpochWipedNotice = false;
         showZoneToast('🎉 歡迎來到《凡人修仙傳：倖存者》正式版 1.0！', '全服舊版紀錄已統一重置，祝道友重登仙道高峰！');
@@ -13182,14 +13760,25 @@
       let localRoster = null;
       try { localRoster = await readRosterLocalAsync(user.uid); } catch (_) {}
       const hasLocalSlots = !!(localRoster && Array.isArray(localRoster.slots) && localRoster.slots.some(Boolean));
+      let fallbackSlot = -1, localFound = null;
       if (hasLocalSlots) {
-        charRoster = localRoster;
         const prefA = Number.isInteger(localRoster.activeSlot) ? localRoster.activeSlot : -1;
-        activeSlotIdx = (prefA >= 0 && prefA < MAX_CHAR_SLOTS && localRoster.slots[prefA]) ? prefA : localRoster.slots.findIndex(Boolean);
-        selectedSlotIdx = activeSlotIdx >= 0 ? activeSlotIdx : 0;
-        let localFound = null;
-        try { localFound = activeSlotIdx >= 0 ? await readLatestSlotLocal(activeSlotIdx, user.uid) : null; } catch (_) {}
-        saveData = (localFound && localFound.obj) ? localFound.obj : normalizeSaveObject(null);
+        const order = [];
+        if (prefA >= 0 && prefA < MAX_CHAR_SLOTS && localRoster.slots[prefA]) order.push(prefA);
+        for (let i = 0; i < MAX_CHAR_SLOTS; i++) if (i !== prefA && localRoster.slots[i]) order.push(i);
+        for (const si of order) {
+          try {
+            const lf = await readLatestSlotLocal(si, user.uid);
+            if (lf && lf.obj) { fallbackSlot = si; localFound = lf; break; }
+          } catch (_) {}
+        }
+      }
+      if (hasLocalSlots && fallbackSlot >= 0 && localFound && localFound.obj) {
+        charRoster = localRoster;
+        activeSlotIdx = fallbackSlot;
+        selectedSlotIdx = fallbackSlot;
+        saveData = localFound.obj;
+        saveData.slotTag = fallbackSlot;
         refreshTitleSummary();
         updateAccountSyncUI();
         closeAuthGate();
@@ -14047,7 +14636,7 @@
   window.addEventListener('pagehide', () => {
     stopTownPresence(true);
     stopGlobalOnlinePresence(true);
-    if (saveLockedByRemoteEpoch) return;
+    if (saveLockedByRemoteEpoch || fbSessionKicked || fbTabSuperseded || fbSignInInFlightUid || slotSwitchInFlight || (isMandatoryGoogleMode() && !fbUser)) return;
     if (state) syncPlayerToSave();
     else if (saveData && saveData.lastSavedAt && fbDirty) writeLocalCacheOnly();
     if (fbUser && fbDb && fbDirty) { clearTimeout(fbPushTimer); fbPushTimer = null; fbPushCloudSave(); }
@@ -14058,7 +14647,7 @@
     stopGlobalOnlinePresence(true);
     if (fbPlayerUnsub) { try { fbPlayerUnsub(); } catch (_) {} fbPlayerUnsub = null; }
     fbCloudDocConfirmed = false;
-    if (!saveLockedByRemoteEpoch) {
+    if (!saveLockedByRemoteEpoch && !fbSessionKicked && !fbTabSuperseded) {
       if (scene === 'combat' && state) syncPlayerToSave();
       if (fbUser && fbDb) {
         clearTimeout(fbPushTimer);
@@ -14066,7 +14655,8 @@
       }
     }
     try { if (fbAuth) await fbAuth.signOut(); } catch (_) {}
-    fbSignInSeq++; fbSignInInFlightUid = null;
+    fbSignInSeq++; fbSignInInFlightUid = null; fbTabSuperseded = false; fbSessionKicked = false; fbSessionKickedReason = ''; fbSessionLeaseClaimed = false;
+    hideSessionKickedOverlay();
     fbKnownCloudClaimedRewards = {};
     fbUser = null; fbSyncState = 'local'; fbLastCloudAt = 0; fbDirty = false; fbSlotsRuleDenied = false; fbLbMultiRuleDenied = false; fbLastSlotDenied = null; fbRemoteNewerNotice = null; fbQuotaBackoffUntil = 0; fbLegacyLbCleaned = false; fbQueuedSlots.clear(); Object.keys(fbLastLbHashBySlot).forEach(k => delete fbLastLbHashBySlot[k]);
     Object.keys(pendingCloudDeletes).forEach(k => delete pendingCloudDeletes[k]);
@@ -14119,7 +14709,7 @@
   }
   saveData = bootstrapLocalRosterSync();
   function writeLocalCacheOnly() {
-    if (activeSlotIdx < 0 || !saveData) return { ok: false, lsOk: false, winOk: false, idbOk: false };
+    if (fbSessionKicked || fbTabSuperseded || activeSlotIdx < 0 || !saveData) return { ok: false, lsOk: false, winOk: false, idbOk: false };
     if (!saveData.lastSavedAt) saveData.lastSavedAt = Date.now();
     const res = writeSlotLocal(activeSlotIdx, saveData);
     if (charRoster.slots[activeSlotIdx]) {
@@ -14136,7 +14726,8 @@
     if ((_rawBoot && hasDuplicateTreasuresInRaw(JSON.parse(_rawBoot))) || _retroBoot.length > 0) writeLocalCacheOnly();
   } catch (_) {}
   function writeSave(immediateCloud = false) {
-    if (saveLockedByRemoteEpoch || activeSlotIdx < 0 || !charRoster.slots[activeSlotIdx]) return { ok: false, lsOk: false, winOk: false, idbOk: false };
+    if (saveLockedByRemoteEpoch || fbSessionKicked || fbSignInInFlightUid || slotSwitchInFlight || fbTabSuperseded || activeSlotIdx < 0 || !charRoster.slots[activeSlotIdx]) return { ok: false, lsOk: false, winOk: false, idbOk: false };
+    claimActiveTabLease();
     rosterMutatedByUser = true;
     saveData.lastSavedAt = Date.now();
     const res = writeLocalCacheOnly();
@@ -22314,7 +22905,7 @@
   }
 
   function syncPlayerToSave(immediateCloud = false) {
-    if (!state) return;
+    if (!state || fbSessionKicked || fbTabSuperseded) return;
     const p = state.player;
     // Save ONLY permanent cultivation fields (in-stage runLevel & drafted skills stay ephemeral per run!)
     saveData.char = {
@@ -25356,19 +25947,8 @@
     bl_t5_sky_rend_cleave:   { mode: 'drop',       shape: 'giant_blade',          size: 88,  col: '#f43f5e', dur: 0.64 },
     bl_t5_world_ender:       { mode: 'drop',       shape: 'giant_blade',          size: 92,  col: '#ef4444', dur: 0.66 },
     huashen_shura_cleave:    { mode: 'roar',       shape: 'giant_blade',          size: 86,  col: '#f43f5e', dur: 0.64, onPlayer: true },
-    // 🏮 法寶閣 (精巧清雅古寶：玲瓏金塔 / 虛天鼎 / 古玉鎮印 / 金剛魔鐘 / 斬仙葫蘆 — v1.0.111 收斂尺寸與透度不花眼)
-    spirit_pagoda:           { mode: 'drop',       shape: 'pagoda',               size: 50,  col: '#fde047', dur: 0.52 },
-    golden_bell_shock:       { mode: 'roar',       shape: 'bell',                 size: 48,  col: '#facc15', dur: 0.50, onPlayer: true },
-    sky_seal:                { mode: 'drop',       shape: 'jade_seal',            size: 46,  col: '#eab308', dur: 0.50 },
-    ar_t3_qiankun_pagoda:    { mode: 'drop',       shape: 'pagoda',               size: 52,  col: '#fde047', dur: 0.52 },
-    ar_t3_bell_aegis_wave:   { mode: 'roar',       shape: 'bell',                 size: 50,  col: '#fbbf24', dur: 0.50, onPlayer: true },
-    xutian_cauldron:         { mode: 'drop',       shape: 'cauldron',             size: 52,  col: '#38bdf8', dur: 0.54 },
-    ar_t4_gold_pagoda_zone:  { mode: 'drop',       shape: 'pagoda',               size: 54,  col: '#fde047', dur: 0.54 },
-    ancient_seal_rain:       { mode: 'drop',       shape: 'jade_seal',            size: 48,  col: '#f59e0b', dur: 0.52 },
-    ar_t5_celestial_bell:    { mode: 'roar',       shape: 'bell',                 size: 52,  col: '#fbbf24', dur: 0.54, onPlayer: true },
-    ar_t5_xuantian_seal:     { mode: 'drop',       shape: 'cauldron',             size: 52,  col: '#38bdf8', dur: 0.54 },
-    ar_t5_gourd_heavenray:   { mode: 'turret',     shape: 'gourd',                size: 44,  col: '#fde047', dur: 0.50 },
-    huashen_xuantian_blade:  { mode: 'drop',       shape: 'giant_sword',          size: 74,  col: '#34d399', dur: 0.60 },
+    // 🏮 法寶閣 (v1.0.115 極簡清雅化：移除重複彈出的鐘／印／塔／鼎／葫蘆虛影，僅保留化神大招清透玄天劍)
+    huashen_xuantian_blade:  { mode: 'drop',       shape: 'giant_sword',          size: 56,  col: '#34d399', dur: 0.48 },
     // 📜 天符門 (手繪飄飛朱砂靈符 ＋ 空靈火鳳幻影 ＋ 雷虎)
     fire_talisman:           { mode: 'drop',       shape: 'scroll',               size: 48,  col: '#fb923c', dur: 0.46 },
     phoenix_fire_talisman:   { mode: 'swoop',      sp: 'vfx_phantom_phoenix',     size: 102, col: '#fb923c', dur: 0.66, phantom: true },
@@ -25412,20 +25992,20 @@
       skills: ['ice_phoenix_wing','sp_t3_ice_phoenix_fan'] },
     { id: 'guard_fire_phoenix', sp: 'vfx_guard_fire_phoenix', size: 124, role: 'aerial_flank',   actionStyle: 'phoenix_fire_hover',     naturalFace: -1, ox: 128,  oy: -66,  ph: 1.2,  ring: '#fb923c', ring2: '#fde047', actionDur: 0.92,
       skills: ['sp_t5_heaven_phoenix','golden_roc_tempest','flame_crow_flock','sp_t2_wind_roc_dive','phoenix_fire_talisman','ta_t4_crimson_sun_arr'] },
-    // 🏮 法寶閣 5 件精雅祭煉法寶（v1.0.111 最多左右對稱常駐 2 件、精巧不疊堆、去腳底雙光環）
-    { id: 'guard_pagoda',       sp: 'vfx_art_pagoda',         size: 64,  role: 'flank_relic',    actionStyle: 'pagoda_chains',          ox: 102,  oy: -46,  ring: '#fde047', ring2: '#5eead4', actionDur: 0.82,
+    // 🏮 法寶閣 5 件精雅祭煉法寶（v1.0.115 極簡化：全場最多常駐 1 件精巧法寶 44px，不遮怪不堆疊）
+    { id: 'guard_pagoda',       sp: 'vfx_art_pagoda',         size: 46,  role: 'flank_relic',    actionStyle: 'pagoda_chains',          ox: 92,   oy: -42,  ring: '#fde047', ring2: '#5eead4', actionDur: 0.68,
       skills: ['spirit_pagoda','ar_t3_qiankun_pagoda','ar_t4_gold_pagoda_zone','ar_t5_myriad_array'] },
-    { id: 'guard_cauldron',     sp: 'vfx_art_cauldron',       size: 62,  role: 'flank_relic',    actionStyle: 'cauldron_iceflame',      ox: -102, oy: -46,  ring: '#7dd3fc', ring2: '#5eead4', actionDur: 0.82,
+    { id: 'guard_cauldron',     sp: 'vfx_art_cauldron',       size: 46,  role: 'flank_relic',    actionStyle: 'cauldron_iceflame',      ox: -92,  oy: -42,  ring: '#7dd3fc', ring2: '#5eead4', actionDur: 0.68,
       skills: ['xutian_cauldron','ar_t5_xuantian_seal'] },
-    { id: 'guard_jade_seal',    sp: 'vfx_art_jade_seal',      size: 56,  role: 'flank_relic',    actionStyle: 'seal_sky_drop',          ox: -98,  oy: 48,   ring: '#5eead4', ring2: '#fde047', actionDur: 0.82,
+    { id: 'guard_jade_seal',    sp: 'vfx_art_jade_seal',      size: 42,  role: 'flank_relic',    actionStyle: 'seal_sky_drop',          ox: -88,  oy: 42,   ring: '#5eead4', ring2: '#fde047', actionDur: 0.68,
       skills: ['sky_seal','ancient_seal_rain'] },
-    { id: 'guard_bell',         sp: 'vfx_art_bell',           size: 58,  role: 'flank_relic',    actionStyle: 'bell_sonic_ring',        ox: 98,   oy: 48,   ring: '#facc15', ring2: '#5eead4', actionDur: 0.78,
+    { id: 'guard_bell',         sp: 'vfx_art_bell',           size: 44,  role: 'flank_relic',    actionStyle: 'bell_sonic_ring',        ox: 88,   oy: 42,   ring: '#facc15', ring2: '#5eead4', actionDur: 0.66,
       skills: ['golden_bell_shock','ar_t3_bell_aegis_wave','ar_t5_celestial_bell'] },
-    { id: 'guard_gourd',        sp: 'vfx_art_gourd',          size: 50,  role: 'flank_relic',    actionStyle: 'gourd_sword_ray',        ox: 88,   oy: -36,  ring: '#fde047', ring2: '#34d399', actionDur: 0.78,
+    { id: 'guard_gourd',        sp: 'vfx_art_gourd',          size: 40,  role: 'flank_relic',    actionStyle: 'gourd_sword_ray',        ox: 84,   oy: -36,  ring: '#fde047', ring2: '#34d399', actionDur: 0.66,
       skills: ['ar_t5_gourd_heavenray','eight_ruler_wave'] },
-    // ⚔️ 青元劍宗：7 柄銳利青竹飛劍身後劍蓮開屏 → 同步指敵疾射長尾劍雨
+    // ⚔️ 青元劍宗：7 柄銳利青竹飛劍身後劍蓮開屏 → 同步指敵疾射長尾劍雨（v1.0.115 移除法寶閣的 huashen_xuantian_blade，避免法寶閣平白冒出 7 柄劍宗飛劍！）
     { id: 'guard_sword_halo',   sp: 'vfx_art_bamboo_sword',   size: 68,  role: 'sword_halo',     actionStyle: 'sword_lotus_volley',     r: 96,  spd: 0.72, cnt: 7, ring: '#5eead4', ring2: '#fde047', actionDur: 0.80,
-      skills: ['bamboo_swords','green_sword_rain','sw_t3_gengjin_pillar','sw_t4_taixu_slayer','thunder_swords','sw_t5_gengjin_trib','sw_t5_star_sword_nova','huashen_sword_domain','immortal_sword_domain','golden_lotus_sword','huashen_xuantian_blade','sword_wheel','sword_qi_wave'] },
+      skills: ['bamboo_swords','green_sword_rain','sw_t3_gengjin_pillar','sw_t4_taixu_slayer','thunder_swords','sw_t5_gengjin_trib','sw_t5_star_sword_nova','huashen_sword_domain','immortal_sword_domain','golden_lotus_sword','sword_wheel','sword_qi_wave'] },
     // 🔪 血焰刀門：巨型血焰魔刀駐側 → 蓄勢回拉 165° 血金烈焰橫掃斬裂
     { id: 'guard_blood_saber',  sp: 'vfx_art_blood_saber',    size: 124, role: 'flank_weapon',   actionStyle: 'saber_arc_sweep',        ox: 90,   oy: -28,  ring: '#fde047', ring2: '#fb7185', actionDur: 0.78,
       skills: ['blood_cleave','whirlwind_blade','blood_sea_cyclone','earth_splitter','blood_eruption','shura_stomp','crimson_meteor','bl_t4_demon_sever','bl_t5_sky_rend_cleave','bl_t5_world_ender','huashen_shura_cleave','blade_wave'] },
@@ -25462,7 +26042,7 @@
     let relicCnt = 0;
     for (const gs of GUARDIAN_SPECS) {
       if (seen.has(gs.id)) continue;
-      if (gs.role === 'flank_relic' && relicCnt >= 2) continue; // v1.0.111 法寶閣最多左右對稱常駐 2 件法寶，徹底告別擁擠堆疊！
+      if (gs.role === 'flank_relic' && relicCnt >= 1) continue; // v1.0.115 法寶閣極簡化：常駐最多 1 件精巧法寶，徹底告別擁擠！
       if (gs.roguePreferred && !isRogueOrCommon) {
         if (!((pSkills.huashen_time_domain || 0) > 0)) continue;
       }
@@ -31928,39 +32508,64 @@
             _floorDrawn++;
             const rr = Math.max(48, (fx.r || 88) * (0.80 + inv * 0.24));
             const al = Math.min(0.84, holdA * vc.zoneAlpha * 0.88);
-            const spKey = sSect === 'talisman' ? 'vfx_seal_thunder'
-              : sSect === 'blade' ? 'vfx_crack_magma'
-              : sSect === 'spirit' ? 'vfx_crack_magma'
-              : sSect === 'ghost' ? 'vfx_arr_ghost'
-              : 'vfx_seal_jade';
-            const sealAl = spKey === 'vfx_seal_jade' ? al * 0.28 : al;
-            _drawVfxSp(spKey, fx.x, fx.y + 4, rr * 1.88, rr * 1.88, sSect === 'ghost' ? inv * 0.35 : 0, sealAl, _vfxBlend, false, 0.70);
+            if (sSect === 'artifact') {
+              // v1.0.115 法寶閣極簡鎮印：單道清透細外框，不畫厚重方塊印章貼圖
+              ctx.save(); ctx.translate(fx.x, fx.y + 4); ctx.scale(1, 0.68);
+              ctx.strokeStyle = `rgba(253,224,71,${(0.26 * al).toFixed(3)})`; ctx.lineWidth = 1.4;
+              ctx.beginPath(); ctx.arc(0, 0, rr * 0.88, 0, Math.PI * 2); ctx.stroke();
+              ctx.restore();
+            } else {
+              const spKey = sSect === 'talisman' ? 'vfx_seal_thunder'
+                : sSect === 'blade' ? 'vfx_crack_magma'
+                : sSect === 'spirit' ? 'vfx_crack_magma'
+                : sSect === 'ghost' ? 'vfx_arr_ghost'
+                : 'vfx_seal_jade';
+              const sealAl = spKey === 'vfx_seal_jade' ? al * 0.28 : al;
+              _drawVfxSp(spKey, fx.x, fx.y + 4, rr * 1.88, rr * 1.88, sSect === 'ghost' ? inv * 0.35 : 0, sealAl, _vfxBlend, false, 0.70);
+            }
           } else if (fx.kind === 'pillar' && fx.major) {
             if (_floorDrawn >= _floorCap) continue;
             _floorDrawn++;
             const rr = Math.max(36, (fx.r || 62) * (0.74 + inv * 0.28));
             const al = Math.min(0.76, holdA * vc.zoneAlpha * 0.80);
-            const spKey = isIceCol ? 'vfx_crack_frost'
-              : (sSect === 'blade' || isFireCol) ? 'vfx_burst_fire'
-              : sSect === 'sword' ? 'vfx_arr_sword'
-              : sSect === 'ghost' ? 'vfx_arr_ghost'
-              : 'vfx_burst_thunder';
-            const pScale = spKey === 'vfx_burst_fire' ? 0.58 : (spKey === 'vfx_crack_frost' ? 0.60 : 0.88);
-            _drawVfxSp(spKey, fx.x, fx.y + 4, rr * 1.78, rr * 1.78, inv * 0.30, al * pScale, _vfxBlend, false, 0.68);
+            if (sSect === 'artifact') {
+              // v1.0.115 法寶閣寒焰柱／光柱地面僅留單圈細漣漪，不炸繁雜冰裂／雷爆貼圖
+              ctx.save(); ctx.translate(fx.x, fx.y + 4); ctx.scale(1, 0.66);
+              ctx.strokeStyle = isIceCol ? `rgba(125,211,252,${(0.32 * al).toFixed(3)})` : `rgba(253,224,71,${(0.30 * al).toFixed(3)})`;
+              ctx.lineWidth = 1.3;
+              ctx.beginPath(); ctx.arc(0, 0, rr * 0.72, 0, Math.PI * 2); ctx.stroke();
+              ctx.restore();
+            } else {
+              const spKey = isIceCol ? 'vfx_crack_frost'
+                : (sSect === 'blade' || isFireCol) ? 'vfx_burst_fire'
+                : sSect === 'sword' ? 'vfx_arr_sword'
+                : sSect === 'ghost' ? 'vfx_arr_ghost'
+                : 'vfx_burst_thunder';
+              const pScale = spKey === 'vfx_burst_fire' ? 0.58 : (spKey === 'vfx_crack_frost' ? 0.60 : 0.88);
+              _drawVfxSp(spKey, fx.x, fx.y + 4, rr * 1.78, rr * 1.78, inv * 0.30, al * pScale, _vfxBlend, false, 0.68);
+            }
           } else if ((fx.kind === 'ring' || fx.kind === 'pop') && fx.major) {
             if (_floorDrawn >= _floorCap) continue;
             _floorDrawn++;
             const rr = Math.max(36, (fx.r || 72) * (0.64 + inv * 0.38));
             const al = Math.min(0.72, holdA * vc.zoneAlpha * 0.76);
-            const spKey = sSect === 'sword' ? 'vfx_arr_sword'
-              : sSect === 'blade' ? 'vfx_crack_magma'
-              : sSect === 'spirit' ? 'vfx_arr_spirit'
-              : sSect === 'ghost' ? 'vfx_arr_ghost'
-              : sSect === 'artifact' ? (isIceCol ? 'vfx_crack_frost' : 'vfx_arr_artifact')
-              : sSect === 'talisman' ? (isIceCol ? 'vfx_crack_frost' : isFireCol ? 'vfx_burst_fire' : 'vfx_burst_thunder')
-              : (isIceCol ? 'vfx_crack_frost' : isFireCol ? 'vfx_burst_fire' : 'vfx_arr_artifact');
-            const rScale = sSect === 'artifact' ? 0.38 : (spKey === 'vfx_burst_fire' ? 0.56 : (spKey === 'vfx_crack_frost' ? 0.58 : 0.86));
-            _drawVfxSp(spKey, fx.x, fx.y + 4, rr * (sSect === 'artifact' ? 1.72 : 1.92), rr * (sSect === 'artifact' ? 1.72 : 1.92), inv * 0.42, al * rScale, _vfxBlend, false, 0.70);
+            if (sSect === 'artifact') {
+              // v1.0.115 法寶閣極簡波紋：單道清脆外擴細環，不再閃爍密密麻麻的法陣貼圖
+              ctx.save(); ctx.translate(fx.x, fx.y + 4); ctx.scale(1, 0.68);
+              ctx.strokeStyle = isIceCol ? `rgba(125,211,252,${(0.34 * al).toFixed(3)})` : `rgba(253,224,71,${(0.32 * al).toFixed(3)})`;
+              ctx.lineWidth = 1.4;
+              ctx.beginPath(); ctx.arc(0, 0, rr * 0.88, 0, Math.PI * 2); ctx.stroke();
+              ctx.restore();
+            } else {
+              const spKey = sSect === 'sword' ? 'vfx_arr_sword'
+                : sSect === 'blade' ? 'vfx_crack_magma'
+                : sSect === 'spirit' ? 'vfx_arr_spirit'
+                : sSect === 'ghost' ? 'vfx_arr_ghost'
+                : sSect === 'talisman' ? (isIceCol ? 'vfx_crack_frost' : isFireCol ? 'vfx_burst_fire' : 'vfx_burst_thunder')
+                : (isIceCol ? 'vfx_crack_frost' : isFireCol ? 'vfx_burst_fire' : 'vfx_arr_artifact');
+              const rScale = spKey === 'vfx_burst_fire' ? 0.56 : (spKey === 'vfx_crack_frost' ? 0.58 : 0.86);
+              _drawVfxSp(spKey, fx.x, fx.y + 4, rr * 1.92, rr * 1.92, inv * 0.42, al * rScale, _vfxBlend, false, 0.70);
+            }
           }
         }
       }
@@ -32190,30 +32795,23 @@
         ctx.fill(); ctx.stroke();
         ctx.restore();
       } else if (z.kind === 'ice_flame') {
-        // v1.0.111 Clean Open-Center Qianlan Ice-Flame: delicate perimeter frost ring + whisper-sheer frost edge (zero glare!)
-        const zDamp = state.zones.length >= 2 ? 0.72 : 1.0;
-        const ig = ctx.createRadialGradient(0, 0, z.r * 0.45, 0, 0, z.r);
+        // v1.0.115 極簡乾藍冰焰：純淨單層冰藍外框（無中心貼圖、無濃霧填色，敵人彈幕 100% 清透）
+        const zDamp = state.zones.length >= 2 ? 0.58 : 1.0;
+        const ig = ctx.createRadialGradient(0, 0, z.r * 0.82, 0, 0, z.r);
         ig.addColorStop(0, 'rgba(56,189,248,0)');
-        ig.addColorStop(0.84, `rgba(56,189,248,${(0.05 * zDamp).toFixed(3)})`);
-        ig.addColorStop(1, `rgba(125,211,252,${(0.14 * zDamp).toFixed(3)})`);
+        ig.addColorStop(1, `rgba(125,211,252,${(0.065 * zDamp).toFixed(3)})`);
         ctx.fillStyle = ig; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
-        _drawVfxSp('vfx_crack_frost', 0, 0, z.r * 1.88, z.r * 1.88, state.time * 0.10, 0.18 * zDamp, _vfxBlend);
-        ctx.strokeStyle = `rgba(125,211,252,${(0.42 * zDamp).toFixed(3)})`; ctx.lineWidth = 1.5;
+        ctx.strokeStyle = `rgba(125,211,252,${(0.38 * zDamp).toFixed(3)})`; ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.arc(0, 0, z.r * 0.98, 0, Math.PI * 2); ctx.stroke();
       } else if (z.kind === 'pagoda') {
-        // v1.0.111 Clean Open-Center Pagoda / Myriad Array: crisp golden boundary halo + ultra-light watermark (zero blinding spiderweb!)
-        const zDamp = state.zones.length >= 2 ? 0.68 : 1.0;
-        const pg = ctx.createRadialGradient(0, 0, z.r * 0.50, 0, 0, z.r);
+        // v1.0.115 極簡鎮妖塔／萬寶大陣：純淨單層金框（去內層貼圖與雙虛線環，絕不疊環花眼）
+        const zDamp = state.zones.length >= 2 ? 0.56 : 1.0;
+        const pg = ctx.createRadialGradient(0, 0, z.r * 0.82, 0, 0, z.r);
         pg.addColorStop(0, 'rgba(250,204,21,0)');
-        pg.addColorStop(0.84, `rgba(250,204,21,${(0.045 * zDamp).toFixed(3)})`);
-        pg.addColorStop(1, `rgba(253,224,71,${(0.14 * zDamp).toFixed(3)})`);
+        pg.addColorStop(1, `rgba(253,224,71,${(0.06 * zDamp).toFixed(3)})`);
         ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
-        _drawVfxSp('vfx_arr_artifact', 0, 0, z.r * 1.94, z.r * 1.94, state.time * 0.14, 0.18 * zDamp, _vfxBlend);
-        ctx.strokeStyle = `rgba(253,224,71,${(0.44 * zDamp).toFixed(3)})`; ctx.lineWidth = 1.6;
+        ctx.strokeStyle = `rgba(253,224,71,${(0.38 * zDamp).toFixed(3)})`; ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.arc(0, 0, z.r * 0.98, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = `rgba(251,191,36,${(0.22 * zDamp).toFixed(3)})`; ctx.lineWidth = 1.0; ctx.setLineDash([7, 8]);
-        ctx.beginPath(); ctx.arc(0, 0, z.r * 0.88, 0, Math.PI * 2); ctx.stroke();
-        ctx.setLineDash([]);
       } else if (z.kind === 'array') {
         const isSpiritZ = z.sid && (z.sid === 'sp_t5_myriad_beast_zm' || z.sid.startsWith('sp_'));
         _drawVfxSp(isSpiritZ ? 'vfx_arr_spirit' : 'vfx_arr_sword', 0, 0, z.r * 2.06, z.r * 2.06, state.time * 0.22, 0.80, _vfxBlend);
@@ -32407,13 +33005,21 @@
 
     // Ground Rings & Dash Previews beneath 2.5D Y-Sorted Entities
     if ((p.huashenDomainTimer || 0) > 0) {
-      // v1.0.111 Refined Open-Center Huashen Heaven-Earth Realm Formation (softened so it never clashes with sect zones!)
+      // v1.0.115 Refined Open-Center Huashen Heaven-Earth Realm Formation (ultra-minimal outer halo for Artifact Pavilion!)
       const hFade = Math.min(1, p.huashenDomainTimer / 0.45);
       const hasFollowZone = state.zones.some(z => z.followPlayer || z.follow);
+      const isArtH = p.sectId === 'artifact';
       const hAl = Math.min(0.62, hFade * (hasFollowZone ? 0.34 : 0.54) * vc.zoneAlpha);
       const hOuter = Math.min(620, Math.round(Math.min(330, 235 * (p.aoeMult || 1)) * 1.90));
-      _drawVfxSp('vfx_arr_sword', p.x, p.y + 4, hOuter, hOuter, state.time * 0.20, hAl * 0.72, _vfxBlend, false, 0.72);
-      _drawVfxSp('vfx_arr_artifact', p.x, p.y + 4, Math.round(hOuter * 0.84), Math.round(hOuter * 0.84), -state.time * 0.24, hAl * 0.32, _vfxBlend, false, 0.72);
+      if (isArtH) {
+        ctx.save(); ctx.translate(p.x, p.y + 4); ctx.scale(1, 0.72);
+        ctx.strokeStyle = `rgba(94,234,212,${(0.32 * hAl).toFixed(3)})`; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(0, 0, hOuter * 0.48, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      } else {
+        _drawVfxSp('vfx_arr_sword', p.x, p.y + 4, hOuter, hOuter, state.time * 0.20, hAl * 0.72, _vfxBlend, false, 0.72);
+        _drawVfxSp('vfx_arr_artifact', p.x, p.y + 4, Math.round(hOuter * 0.84), Math.round(hOuter * 0.84), -state.time * 0.24, hAl * 0.32, _vfxBlend, false, 0.72);
+      }
     }
     if (autoHunt) {
       ctx.save(); ctx.translate(p.x, p.y + 13); ctx.scale(1, 0.5); ctx.rotate(state.time * 2.2);
@@ -32753,20 +33359,15 @@
         yEntities.push({
           y: oy + 12,
           fn: () => {
-            // Sheer, airy silk wake (v1.0.111 softened for iron_shields so Han Li's center stays crisp!)
-            ctx.save(); ctx.translate(p.x, p.y); ctx.lineCap = 'round';
-            ctx.strokeStyle = isSw
-              ? (isTr ? 'rgba(253,224,71,0.50)' : 'rgba(94,234,212,0.46)')
-              : (isTr ? 'rgba(253,224,71,0.26)' : 'rgba(250,204,21,0.20)');
-            ctx.lineWidth = isSw ? (isTr ? 2.5 : 1.9) : 1.3;
-            ctx.beginPath(); ctx.arc(0, 0, ringR, a - (isSw ? 0.42 : 0.28), a); ctx.stroke();
             if (isSw) {
+              // Sheer, airy silk wake for Sword Sect flying swords
+              ctx.save(); ctx.translate(p.x, p.y); ctx.lineCap = 'round';
+              ctx.strokeStyle = isTr ? 'rgba(253,224,71,0.50)' : 'rgba(94,234,212,0.46)';
+              ctx.lineWidth = isTr ? 2.5 : 1.9;
+              ctx.beginPath(); ctx.arc(0, 0, ringR, a - 0.42, a); ctx.stroke();
               ctx.strokeStyle = 'rgba(255,255,255,0.52)'; ctx.lineWidth = 0.9;
               ctx.beginPath(); ctx.arc(0, 0, ringR, a - 0.24, a); ctx.stroke();
-            }
-            ctx.restore();
-
-            if (isSw) {
+              ctx.restore();
               // Hand-painted Green-Bamboo Flying Sword oriented cleanly along tangent!
               if (!_drawVfxSp('vfx_art_bamboo_sword', ox, oy, isTr ? 42 : 38, 0, a + Math.PI * 0.5, 0.98)) {
                 ctx.save(); ctx.translate(ox, oy); ctx.rotate(a + Math.PI / 2);
@@ -32775,15 +33376,14 @@
                 ctx.restore();
               }
             } else {
-              ctx.save(); ctx.globalAlpha = 0.82; ctx.translate(ox, oy); ctx.rotate(a + Math.PI / 2); ctx.scale(isTr ? 0.98 : 0.88, isTr ? 0.98 : 0.88); ctx.lineJoin = 'round';
+              // v1.0.115 極簡玄鐵飛盾：去除繞身拖尾線、精巧 0.72x 呈現，主角周圍俐落乾淨
+              ctx.save(); ctx.globalAlpha = 0.74; ctx.translate(ox, oy); ctx.rotate(a + Math.PI / 2); ctx.scale(isTr ? 0.80 : 0.72, isTr ? 0.80 : 0.72); ctx.lineJoin = 'round';
               const sg = ctx.createLinearGradient(-8, -10, 8, 10);
               sg.addColorStop(0, isTr ? '#f2cf6c' : '#e0b454'); sg.addColorStop(1, isTr ? '#b86828' : '#9c6828');
-              ctx.fillStyle = sg; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.4;
+              ctx.fillStyle = sg; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.3;
               ctx.beginPath(); ctx.moveTo(0, -11.2); ctx.lineTo(8.8, -5.6); ctx.lineTo(8.8, 5.6); ctx.lineTo(0, 11.2); ctx.lineTo(-8.8, 5.6); ctx.lineTo(-8.8, -5.6); ctx.closePath(); ctx.fill(); ctx.stroke();
-              ctx.strokeStyle = isTr ? '#e2a6e6' : GB_IVORY; ctx.lineWidth = 0.9;
-              ctx.beginPath(); ctx.moveTo(0, -7.8); ctx.lineTo(6.0, -3.8); ctx.lineTo(6.0, 3.8); ctx.lineTo(0, 7.8); ctx.lineTo(-6.0, 3.8); ctx.lineTo(-6.0, -3.8); ctx.closePath(); ctx.stroke();
-              ctx.fillStyle = isTr ? '#f4d2f8' : GB_IVORY; ctx.strokeStyle = GB_INK; ctx.lineWidth = 0.85;
-              ctx.beginPath(); ctx.arc(0, 0, 2.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              ctx.fillStyle = isTr ? '#f4d2f8' : GB_IVORY;
+              ctx.beginPath(); ctx.arc(0, 0, 2.2, 0, Math.PI * 2); ctx.fill();
               ctx.restore();
             }
           }
@@ -33346,24 +33946,13 @@
             }
             ctx.restore();
           }
-          if (style === 'seal_sky_drop' && actProg >= 0.25 && actProg <= 0.46) {
-            const dFade = Math.sin(((actProg - 0.25) / 0.21) * Math.PI);
-            ctx.save(); ctx.globalAlpha = 0.14 * dFade; ctx.strokeStyle = '#99f6e4'; ctx.lineWidth = 1.2;
-            for (let sl = -1; sl <= 1; sl++) {
-              ctx.beginPath(); ctx.moveTo(g.tx + sl * 16, bodyYCur - 48); ctx.lineTo(g.tx + sl * 16, bodyYCur + 12); ctx.stroke();
-            }
-            ctx.restore();
-          }
-          if (style === 'seal_sky_drop' && actProg >= 0.42 && actProg <= 0.88) {
-            const stU = (actProg - 0.42) / 0.46;
-            const stFade = stU < 0.7 ? 1.0 : (1 - (stU - 0.7) / 0.3);
-            _drawVfxSp('vfx_seal_jade', g.tx, g.ty + 14, 132, 132, 0, 0.20 * stFade, _vfxBlend, false, 0.64);
+          if (style === 'seal_sky_drop' && actProg >= 0.42 && actProg <= 0.86) {
+            const stU = (actProg - 0.42) / 0.44;
+            const stFade = 1 - stU;
             ctx.save(); ctx.translate(g.tx, g.ty + 14); ctx.scale(1, 0.58);
-            ctx.globalAlpha = 0.26 * stFade;
-            ctx.strokeStyle = '#5eead4'; ctx.lineWidth = 1.4;
-            ctx.strokeRect(-40, -40, 80, 80);
-            ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.0;
-            ctx.beginPath(); ctx.arc(0, 0, 32 + stU * 58, 0, Math.PI * 2); ctx.stroke();
+            ctx.globalAlpha = 0.24 * stFade;
+            ctx.strokeStyle = '#5eead4'; ctx.lineWidth = 1.3;
+            ctx.beginPath(); ctx.arc(0, 0, 28 + stU * 44, 0, Math.PI * 2); ctx.stroke();
             ctx.restore();
           }
 
@@ -33407,36 +33996,25 @@
           y: Math.max(g.y, g.ty, p.y) + 58,
           fn: () => {
             ctx.save();
-            // 1. 🏯 玲瓏寶塔: v1.0.111 Refined thin golden sealing threads (max 3, airy & non-blinding!)
-            if (style === 'pagoda_chains' && actProg >= 0.18 && actProg <= 0.82) {
-              const chFade = Math.sin(((actProg - 0.18) / 0.64) * Math.PI);
-              const rawTargs = (g.extraTargets && g.extraTargets.length >= 2) ? g.extraTargets : [
-                { x: g.tx - 38, y: g.ty + 18 }, { x: g.tx, y: g.ty + 28 }, { x: g.tx + 38, y: g.ty + 16 },
-              ];
-              const targs = rawTargs.slice(0, 3);
-              ctx.globalAlpha = 0.52 * chFade;
+            // 1. 🏯 玲瓏寶塔: v1.0.115 極簡微光細線（最多 2 道淡金直線，不閃電不炸星）
+            if (style === 'pagoda_chains' && actProg >= 0.20 && actProg <= 0.76) {
+              const chFade = Math.sin(((actProg - 0.20) / 0.56) * Math.PI);
+              const rawTargs = (g.extraTargets && g.extraTargets.length >= 1) ? g.extraTargets : [{ x: g.tx, y: g.ty + 16 }];
+              const targs = rawTargs.slice(0, 2);
+              ctx.save(); ctx.globalAlpha = 0.30 * chFade; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.2; ctx.lineCap = 'round';
               for (let ci = 0; ci < targs.length; ci++) {
-                const ct = targs[ci];
-                _drawJaggedBolt(g.x + (ci - (targs.length - 1) * 0.5) * 5, bodyYCur + 16, ct.x, ct.y, '#f59e0b', '#fef9c3', 1.9, ci * 2.3);
-                _drawVfxSp('vfx_hit_star', ct.x, ct.y, 20 * chFade, 20 * chFade, state.time * 4 + ci, 0.46 * chFade, _vfxBlend);
+                ctx.beginPath(); ctx.moveTo(g.x, bodyYCur + 12); ctx.lineTo(targs[ci].x, targs[ci].y); ctx.stroke();
               }
+              ctx.restore();
             }
 
-            // 2. 🔔 金剛魔鐘: 2 Airy Translucent Golden Sonic Ripples (v1.0.88 softened so mobs stay crisp & uncluttered!)
-            if (style === 'bell_sonic_ring' && actProg >= 0.16 && actProg <= 0.84) {
-              const bU = (actProg - 0.16) / 0.68;
-              ctx.save(); ctx.translate(g.x, g.y + 18); ctx.scale(1, 0.56);
-              ctx.globalCompositeOperation = _vfxBlend;
-              for (let ri = 0; ri < 2; ri++) {
-                const rProg = (bU * 1.15 - ri * 0.30 + 0.15) % 1.0;
-                const env = Math.sin(bU * Math.PI) * Math.sin(rProg * Math.PI);
-                if (env <= 0.04) continue;
-                const rr = 26 + rProg * 116;
-                ctx.globalAlpha = 0.20 * env; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3.6 - rProg * 1.2;
-                ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
-                ctx.globalAlpha = 0.34 * env; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.4 - rProg * 0.4;
-                ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
-              }
+            // 2. 🔔 金剛魔鐘: v1.0.115 極簡單圈淡金音波漣漪
+            if (style === 'bell_sonic_ring' && actProg >= 0.18 && actProg <= 0.80) {
+              const bU = (actProg - 0.18) / 0.62;
+              const env = Math.sin(bU * Math.PI);
+              ctx.save(); ctx.translate(g.x, g.y + 14); ctx.scale(1, 0.56);
+              ctx.globalAlpha = 0.26 * env; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.6;
+              ctx.beginPath(); ctx.arc(0, 0, 24 + bU * 96, 0, Math.PI * 2); ctx.stroke();
               ctx.restore();
             }
 
@@ -33462,10 +34040,20 @@
               ctx.restore();
             }
 
-            // 4. 🔥 火鳳噴火 / 👻 頭頂骨龍吐息＋三連鬼爪 / 🏺 虛天鼎冰焰傾瀉 (Scaled to new majestic guardian sizes!)
-            if ((style === 'phoenix_fire_hover' || style === 'ghost_dragon_overhead' || style === 'cauldron_iceflame') && actProg >= 0.18 && actProg <= 0.78) {
+            // 4. 🔥 火鳳噴火 / 👻 頭頂骨龍吐息＋三連鬼爪 / 🏺 虛天鼎極簡寒氣細線 (v1.0.115 虛天鼎去除濃霧錐形，改單道清冷細光)
+            if (style === 'cauldron_iceflame' && actProg >= 0.20 && actProg <= 0.74) {
+              const bFade = Math.sin(((actProg - 0.20) / 0.54) * Math.PI);
+              const mouthX = g.x + (g.tx >= g.x ? 14 : -14), mouthY = bodyYCur + 2;
+              const bAng = Math.atan2(g.ty - mouthY, g.tx - mouthX);
+              const bLen = Math.min(155, Math.max(70, Math.hypot(g.tx - mouthX, g.ty - mouthY)));
+              ctx.save(); ctx.translate(mouthX, mouthY); ctx.rotate(bAng);
+              ctx.globalAlpha = 0.34 * bFade; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2.0; ctx.lineCap = 'round';
+              ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(bLen, 0); ctx.stroke();
+              ctx.restore();
+            }
+            if ((style === 'phoenix_fire_hover' || style === 'ghost_dragon_overhead') && actProg >= 0.18 && actProg <= 0.78) {
               const bFade = Math.sin(((actProg - 0.18) / 0.60) * Math.PI);
-              const isCaul = style === 'cauldron_iceflame', isGh = style === 'ghost_dragon_overhead';
+              const isCaul = false, isGh = style === 'ghost_dragon_overhead';
               const mouthX = g.x + (isCaul ? (g.tx >= g.x ? 22 : -22) : g.facing * (sp.size * 0.25));
               const mouthY = bodyYCur + (isCaul ? 4 : isGh ? 6 : -8);
               const bAng = Math.atan2(g.ty - mouthY, g.tx - mouthX);
@@ -33548,12 +34136,9 @@
               ctx.save(); ctx.translate(ox, oy); ctx.rotate(bAng);
               ctx.globalCompositeOperation = _vfxBlend;
               if (isGourd) {
-                ctx.globalAlpha = 0.26 * bFade; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 8.5; ctx.lineCap = 'round';
-                ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(bLen, 0); ctx.stroke();
-                ctx.globalAlpha = 0.54 * bFade; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 3.6;
-                ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(bLen, 0); ctx.stroke();
-                ctx.globalAlpha = 0.78 * bFade; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5;
-                ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(bLen, 0); ctx.stroke();
+                // v1.0.115 斬仙葫蘆極簡單道細金芒（去三層疊線與爆星）
+                ctx.globalAlpha = 0.42 * bFade; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.min(180, bLen), 0); ctx.stroke();
               } else {
                 ctx.globalAlpha = 0.66 * bFade; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 30; ctx.lineCap = 'round';
                 ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(bLen, 0); ctx.stroke();
@@ -33568,7 +34153,7 @@
                 }
               }
               ctx.restore();
-              _drawVfxSp('vfx_hit_star', g.tx, g.ty, (isGourd ? 30 : 84) * bFade, (isGourd ? 30 : 84) * bFade, state.time * 5, (isGourd ? 0.54 : 0.98) * bFade, _vfxBlend);
+              if (!isGourd) _drawVfxSp('vfx_hit_star', g.tx, g.ty, 84 * bFade, 84 * bFade, state.time * 5, 0.98 * bFade, _vfxBlend);
             }
 
             ctx.restore();
@@ -33708,16 +34293,11 @@
       } else if (pr.kind === 'blade_disc') {
         const isArtPr = !!(pr.sid && SKILLS[pr.sid] && SKILLS[pr.sid].req === 'artifact');
         if (isArtPr) {
-          // v1.0.111 法寶閣寶環／金輪改為清脆單環旋轉光輪，不再雙圖層重疊刺眼！
-          ctx.rotate(state.time * 11);
-          const rr = Math.min(18, Math.max(10, (pr.r || 15) * 0.78));
-          ctx.globalAlpha *= 0.72;
-          ctx.strokeStyle = GB_INK; ctx.lineWidth = 3.2;
+          // v1.0.115 法寶閣極簡金輪：小巧清透單細環（去粗黑框與內層重疊弧）
+          const rr = Math.min(10.5, Math.max(7.5, (pr.r || 14) * 0.56));
+          ctx.globalAlpha *= 0.52;
+          ctx.strokeStyle = pCol; ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
-          ctx.strokeStyle = pCol; ctx.lineWidth = 2.0;
-          ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.stroke();
-          ctx.strokeStyle = '#fef9c3'; ctx.lineWidth = 1.0;
-          ctx.beginPath(); ctx.arc(0, 0, rr * 0.72, 0, Math.PI * 1.35); ctx.stroke();
         } else {
           ctx.rotate(state.time * 13);
           _drawVfxSp('vfx_slash_blade', 0, 0, 24, 34, 0, 0.90, _vfxBlend);
@@ -33752,13 +34332,22 @@
         ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(5.4, -2.1, 0.8, 0, Math.PI * 2); ctx.arc(5.4, 2.1, 0.8, 0, Math.PI * 2); ctx.fill();
       } else if (pr.kind === 'wave' || pr.kind === 'beam_wave') {
         const isArtPr = !!(pr.sid && SKILLS[pr.sid] && SKILLS[pr.sid].req === 'artifact');
-        const isRed = /ef4444|f43f5e|dc2626|fb7185|f97316|fb923c/i.test(pr.color || '');
-        const isPurp = /a855f7|c084fc|e879f9|4ade80/i.test(pr.color || '');
-        const spK = isRed ? 'vfx_slash_blade' : isPurp ? 'vfx_slash_ghost' : 'vfx_slash_sword';
-        const scW = isArtPr ? 0.78 : 1.0;
-        const ww = Math.max(20, pr.r * 1.12 * scW), wh = Math.max(30, pr.r * 1.88 * scW);
-        if (!_drawVfxSp(spK, 4, 0, ww, wh, 0, isArtPr ? 0.62 : 0.94, _vfxBlend)) {
-          ctx.lineCap = 'round'; ctx.strokeStyle = pCol; ctx.lineWidth = isArtPr ? 2.6 : 4.2; ctx.beginPath(); ctx.arc(0, 0, pr.r * 0.78 * scW, -0.85, 0.85); ctx.stroke();
+        if (isArtPr) {
+          // v1.0.115 法寶閣極簡氣浪（八靈尺／碧玉淨瓶）：清瘦單道新月弧線，去厚重劍氣貼圖
+          ctx.globalAlpha *= 0.56; ctx.lineCap = 'round';
+          const rr = Math.min(20, Math.max(12, pr.r * 0.62));
+          ctx.strokeStyle = pCol; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.arc(0, 0, rr, -0.78, 0.78); ctx.stroke();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 0.9;
+          ctx.beginPath(); ctx.arc(1, 0, rr * 0.92, -0.52, 0.52); ctx.stroke();
+        } else {
+          const isRed = /ef4444|f43f5e|dc2626|fb7185|f97316|fb923c/i.test(pr.color || '');
+          const isPurp = /a855f7|c084fc|e879f9|4ade80/i.test(pr.color || '');
+          const spK = isRed ? 'vfx_slash_blade' : isPurp ? 'vfx_slash_ghost' : 'vfx_slash_sword';
+          const ww = Math.max(20, pr.r * 1.12), wh = Math.max(30, pr.r * 1.88);
+          if (!_drawVfxSp(spK, 4, 0, ww, wh, 0, 0.94, _vfxBlend)) {
+            ctx.lineCap = 'round'; ctx.strokeStyle = pCol; ctx.lineWidth = 4.2; ctx.beginPath(); ctx.arc(0, 0, pr.r * 0.78, -0.85, 0.85); ctx.stroke();
+          }
         }
       } else {
         ctx.fillStyle = pCol; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.2;
@@ -33869,37 +34458,59 @@
           ctx.strokeStyle = fCol; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.arc(0, 0, oR, -fx.spread * 0.5, fx.spread * 0.5); ctx.stroke();
         }
       } else if (fx.kind === 'beam') {
-        const len = fx.len || 360, hw = Math.min(18, (fx.halfW || 14) * (0.50 + holdA * 0.50));
+        const isArtB = fxSect === 'artifact';
+        const len = fx.len || 360, hw = isArtB ? Math.min(5.5, (fx.halfW || 10) * 0.36) : Math.min(18, (fx.halfW || 14) * (0.50 + holdA * 0.50));
         ctx.translate(fx.x, fx.y); ctx.rotate(fx.ang);
-        const bgCol = ctx.createLinearGradient(0, 0, len, 0);
-        bgCol.addColorStop(0, `rgba(${fRgb},0.88)`); bgCol.addColorStop(0.84, `rgba(${fRgb},0.65)`); bgCol.addColorStop(1, `rgba(${fRgb},0)`);
-        ctx.fillStyle = bgCol; ctx.beginPath(); ctx.roundRect(-hw * 0.35, -hw * 0.85, len + hw * 0.35, hw * 1.7, hw * 0.85); ctx.fill();
-        ctx.save(); ctx.globalCompositeOperation = _vfxBlend;
-        const bgCore = ctx.createLinearGradient(0, 0, len, 0);
-        bgCore.addColorStop(0, '#ffffff'); bgCore.addColorStop(0.80, 'rgba(255,255,255,0.85)'); bgCore.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.fillStyle = bgCore; ctx.beginPath(); ctx.roundRect(-hw * 0.15, -hw * 0.32, len + hw * 0.15, hw * 0.64, hw * 0.32); ctx.fill();
-        ctx.restore();
-        _drawVfxSp('vfx_hit_star', 0, 0, hw * 3.2, hw * 3.2, state.time * 3, 0.90, _vfxBlend);
-      } else if (fx.kind === 'pillar') {
-        // Style B: Sleek Whip-Thin Sky Lightning/Sword Lance (ZERO foggy vertical curtain blocking monsters!)
-        const pH = 205;
-        ctx.lineCap = 'round';
-        const pts = [{ x: fx.x, y: fx.y - pH }];
-        for (let seg = 1; seg <= 6; seg++) pts.push({ x: fx.x + Math.sin(seg * 4.7 + fx.x) * (seg === 6 ? 0 : 12), y: fx.y - pH + seg * (pH / 6) });
-        const strokePts = (col, lw) => {
-          ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
-          ctx.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
-        };
-        strokePts(`rgba(${GB_INK_RGB},0.62)`, 6.0);
-        strokePts(fCol, 3.2);
-        strokePts('#ffffff', 1.4);
-        ctx.strokeStyle = fCol; ctx.lineWidth = 1.4;
-        for (let b = 2; b <= 4; b += 2) {
-          const bp = pts[b], dir = (b === 2 ? -1 : 1);
-          ctx.beginPath(); ctx.moveTo(bp.x, bp.y); ctx.lineTo(bp.x + dir * 18, bp.y + 15); ctx.lineTo(bp.x + dir * 26, bp.y + 34); ctx.stroke();
+        if (isArtB) {
+          // v1.0.115 法寶閣極簡清光束（昊天鏡光／葫蘆光／七焰扇光）：單道俐落細光線、不炸起手大星芒
+          ctx.globalAlpha *= 0.46; ctx.lineCap = 'round';
+          const bgCol = ctx.createLinearGradient(0, 0, len, 0);
+          bgCol.addColorStop(0, fCol); bgCol.addColorStop(0.85, `rgba(${fRgb},0.55)`); bgCol.addColorStop(1, `rgba(${fRgb},0)`);
+          ctx.strokeStyle = bgCol; ctx.lineWidth = hw * 1.5;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(len, 0); ctx.stroke();
+          ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = Math.max(1.0, hw * 0.42);
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(len * 0.88, 0); ctx.stroke();
+        } else {
+          const bgCol = ctx.createLinearGradient(0, 0, len, 0);
+          bgCol.addColorStop(0, `rgba(${fRgb},0.88)`); bgCol.addColorStop(0.84, `rgba(${fRgb},0.65)`); bgCol.addColorStop(1, `rgba(${fRgb},0)`);
+          ctx.fillStyle = bgCol; ctx.beginPath(); ctx.roundRect(-hw * 0.35, -hw * 0.85, len + hw * 0.35, hw * 1.7, hw * 0.85); ctx.fill();
+          ctx.save(); ctx.globalCompositeOperation = _vfxBlend;
+          const bgCore = ctx.createLinearGradient(0, 0, len, 0);
+          bgCore.addColorStop(0, '#ffffff'); bgCore.addColorStop(0.80, 'rgba(255,255,255,0.85)'); bgCore.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = bgCore; ctx.beginPath(); ctx.roundRect(-hw * 0.15, -hw * 0.32, len + hw * 0.15, hw * 0.64, hw * 0.32); ctx.fill();
+          ctx.restore();
+          _drawVfxSp('vfx_hit_star', 0, 0, hw * 3.2, hw * 3.2, state.time * 3, 0.90, _vfxBlend);
         }
-        // Crisp impact spark at strike point (ground crater already drawn on Floor Layer D!)
-        _drawVfxSp('vfx_hit_star', fx.x, fx.y - 4, Math.min(72, fx.r * 0.95), Math.min(72, fx.r * 0.95), inv * 0.5, 0.85 * a, _vfxBlend);
+      } else if (fx.kind === 'pillar') {
+        if (fxSect === 'artifact') {
+          // v1.0.115 法寶閣極簡寒焰／玄天落柱：乾淨直落清光細線（去折線閃電分叉與爆星）
+          const pH = 105;
+          ctx.globalAlpha *= 0.48; ctx.lineCap = 'round';
+          const pg = ctx.createLinearGradient(fx.x, fx.y - pH, fx.x, fx.y);
+          pg.addColorStop(0, `rgba(${fRgb},0)`); pg.addColorStop(0.75, fCol); pg.addColorStop(1, '#ffffff');
+          ctx.strokeStyle = pg; ctx.lineWidth = 2.0;
+          ctx.beginPath(); ctx.moveTo(fx.x, fx.y - pH); ctx.lineTo(fx.x, fx.y); ctx.stroke();
+        } else {
+          // Style B: Sleek Whip-Thin Sky Lightning/Sword Lance (ZERO foggy vertical curtain blocking monsters!)
+          const pH = 205;
+          ctx.lineCap = 'round';
+          const pts = [{ x: fx.x, y: fx.y - pH }];
+          for (let seg = 1; seg <= 6; seg++) pts.push({ x: fx.x + Math.sin(seg * 4.7 + fx.x) * (seg === 6 ? 0 : 12), y: fx.y - pH + seg * (pH / 6) });
+          const strokePts = (col, lw) => {
+            ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
+            ctx.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
+          };
+          strokePts(`rgba(${GB_INK_RGB},0.62)`, 6.0);
+          strokePts(fCol, 3.2);
+          strokePts('#ffffff', 1.4);
+          ctx.strokeStyle = fCol; ctx.lineWidth = 1.4;
+          for (let b = 2; b <= 4; b += 2) {
+            const bp = pts[b], dir = (b === 2 ? -1 : 1);
+            ctx.beginPath(); ctx.moveTo(bp.x, bp.y); ctx.lineTo(bp.x + dir * 18, bp.y + 15); ctx.lineTo(bp.x + dir * 26, bp.y + 34); ctx.stroke();
+          }
+          // Crisp impact spark at strike point (ground crater already drawn on Floor Layer D!)
+          _drawVfxSp('vfx_hit_star', fx.x, fx.y - 4, Math.min(72, fx.r * 0.95), Math.min(72, fx.r * 0.95), inv * 0.5, 0.85 * a, _vfxBlend);
+        }
       } else if (fx.kind === 'seal') {
         // Redesigned Seal Over-Layer (Floor hollow engraving ALREADY drawn under monsters on Floor Layer D!)
         // Only crisp compact Style C/B flourish so monsters inside the seal stay 100% unobstructed!
@@ -33921,8 +34532,10 @@
           }
         } else if (fxSect === 'ghost') {
           _drawVfxSp('vfx_slash_ghost', fx.x + rr * 0.16, fx.y, rr * 0.92, rr * 1.42, inv * 0.6, 0.92, _vfxBlend);
+        } else if (fxSect === 'artifact') {
+          // v1.0.115 法寶閣極簡鎮印：地面細框已於 Floor Layer 呈現，上層不再重複彈出浮空玉印貼圖
         } else {
-          // Artifact / Realm: Translucent celadon-jade Dragon Seal briefly descending at the upper-left corner, dissolving swiftly!
+          // Realm: Translucent celadon-jade Dragon Seal briefly descending at the upper-left corner, dissolving swiftly!
           if (inv < 0.68) {
             const sFade = inv < 0.42 ? 1.0 : Math.max(0, 1 - (inv - 0.42) / 0.26);
             const dropY = Math.pow(Math.max(0, 1 - inv * 3.4), 2) * 52;
@@ -33954,12 +34567,15 @@
           ctx.stroke();
         };
         if (isArtCh) {
-          ctx.globalAlpha *= 0.62;
-          drawBolt(fCol, 1.9, 1.0);
-          drawBolt('#fffbeb', 0.9, 1.0);
-          for (let i = 1; i < fx.pts.length; i++) {
-            _drawVfxSp('vfx_hit_star', fx.pts[i].x, fx.pts[i].y, 18, 18, i * 0.7, 0.52, _vfxBlend);
+          // v1.0.115 法寶閣極簡鏡光折線：單道極細清金線，不炸星芒
+          ctx.globalAlpha *= 0.40;
+          ctx.strokeStyle = fCol; ctx.lineWidth = 1.2; ctx.lineCap = 'round';
+          ctx.beginPath();
+          for (let i = 0; i < fx.pts.length; i++) {
+            if (i === 0) ctx.moveTo(fx.pts[i].x, fx.pts[i].y);
+            else ctx.lineTo(fx.pts[i].x, fx.pts[i].y);
           }
+          ctx.stroke();
         } else {
           drawBolt(`rgba(${GB_INK_RGB},0.65)`, 5.4, 1.0);
           drawBolt(fCol, 2.8, 1.0);
@@ -34429,7 +35045,7 @@
     townCanvasTap = null;
     const _bOv = document.getElementById('bagOverlay'); if (_bOv) _bOv.classList.remove('bag-live-combat');
     const _bSt = document.getElementById('bagLiveStrip'); if (_bSt) _bSt.classList.add('hidden');
-    activeModal = saveLockedByRemoteEpoch ? 'forceReload' : null;
+    activeModal = saveLockedByRemoteEpoch ? 'forceReload' : (fbSessionKicked ? 'sessionKicked' : null);
     if (isExplicitClose) {
       lastModalClosedAt = performance.now();
       if (document.activeElement && document.activeElement !== document.body && typeof document.activeElement.blur === 'function') {
@@ -34704,13 +35320,26 @@
       if (sanitizeSeasonId(newObj.seasonId) !== ETERNAL_SEASON_ID || sanitizeOriginSeason(newObj.originSeason)) strippedSeason = true;
       newObj.seasonId = ETERNAL_SEASON_ID;
       newObj.originSeason = null;
+      // 外部刻意匯入至目前格位時，重新綁定至目前格位並更新 charId / createdAt 避免與其他格位碰撞
+      newObj.slotTag = activeSlotIdx;
+      const cidClash = charRoster.slots.some((m, oi) => oi !== activeSlotIdx && m && m.charId && m.charId === newObj.charId);
+      if (!newObj.charId || cidClash) newObj.charId = `c_${Date.now()}_${activeSlotIdx}`;
+      const crClash = charRoster.slots.some((m, oi) => oi !== activeSlotIdx && m && Number(m.createdAt) === Number(newObj.createdAt));
+      if (!newObj.createdAt || crClash) newObj.createdAt = Date.now();
     } else {
+      // 內部雲端／本機載入：嚴格四重防呆，絕不允許將其他格位或舊永恆角色誤載覆蓋到目前格位！
+      const impChk = validateSlotIntegrity(activeSlotIdx, newObj);
+      if (!impChk.ok) {
+        showZoneToast('🛡️ 已攔截跨格異常同步', `系統偵測到讀回資料與格位 ${SLOT_CN_NUMS[activeSlotIdx]} 身分不符（${impChk.reason}），已保護原角色不被覆蓋！`, 4800, { theme: 'warn' });
+        return;
+      }
+      newObj.slotTag = activeSlotIdx;
       applyRolloverToSave(newObj);
     }
     // v1.0.102: Enforce immutable UID-bound pet gacha seed + monotonic ledger reconciliation (defeats backup-restore & cross-slot rerolling!)
     const gRec = reconcilePetGachaOnLoad(newObj, activeSlotIdx);
     saveData = newObj;
-    charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
+    charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true, { allowSeasonChange: isExternalImport });
     charRoster.activeSlot = activeSlotIdx;
     lbLastFetchAt = 0;
     if (skipCloudPush && !gRec.reconciled) {
@@ -42174,7 +42803,9 @@
     fresh.char.appearance = normalizeAppearance(appearance, g);
     fresh.char.name = sanitizeCharName(rawName) || pickRandomCharName(true, g);
     fresh.createdAt = Date.now();
-    fresh.lastSavedAt = Date.now();
+    fresh.lastSavedAt = fresh.createdAt;
+    fresh.charId = `c_${fresh.createdAt}_${slotIdx}`;
+    fresh.slotTag = slotIdx;
     activeSlotIdx = slotIdx;
     selectedSlotIdx = slotIdx;
     charRoster.activeSlot = slotIdx;
@@ -42197,46 +42828,83 @@
     return true;
   }
   async function switchCharacterSlot(slotIdx, enterAfter = false) {
+    if (slotSwitchInFlight) return false;
     if (slotIdx < 0 || slotIdx >= MAX_CHAR_SLOTS || !charRoster.slots[slotIdx]) return false;
-    rosterMutatedByUser = true;
-    if (scene === 'combat' && state) syncPlayerToSave(false);
-    if (activeSlotIdx !== slotIdx) {
-      if (activeSlotIdx >= 0 && charRoster.slots[activeSlotIdx]) {
-        charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
-        writeSlotLocal(activeSlotIdx, saveData);
-      }
-      const lf = await readLatestSlotLocal(slotIdx);
-      let loaded = (lf && lf.obj) ? lf.obj : loadSlotLocalSync(slotIdx);
-      if (fbUser && fbDb && !fbSlotsRuleDenied) {
-        const cf = await fbPullSlotCloud(fbUser.uid, slotIdx);
-        if (cf && (!loaded || (Number(cf.lastSavedAt) || 0) > (Number(loaded.lastSavedAt) || 0))) {
-          loaded = cf;
-          writeSlotLocal(slotIdx, loaded);
+    slotSwitchInFlight = true;
+    try {
+      rosterMutatedByUser = true;
+      if (scene === 'combat' && state) syncPlayerToSave(false);
+      if (activeSlotIdx !== slotIdx) {
+        clearTimeout(fbPushTimer); fbPushTimer = null;
+        const prevIdx = activeSlotIdx;
+        const prevSd = saveData;
+        if (prevIdx >= 0 && charRoster.slots[prevIdx] && prevSd && prevSd.char) {
+          prevSd.slotTag = prevIdx;
+          charRoster.slots[prevIdx] = buildSlotMeta(prevIdx, prevSd, true);
+          writeSlotLocal(prevIdx, prevSd);
         }
+        const lf = await readLatestSlotLocal(slotIdx);
+        let loaded = (lf && lf.obj) ? lf.obj : null;
+        let cloudRes = null;
+        let needsCloudSync = false;
+        if (fbUser && fbDb && !fbSlotsRuleDenied) {
+          cloudRes = await fbPullSlotCloudDetailed(fbUser.uid, slotIdx);
+          if (cloudRes && cloudRes.ok && cloudRes.obj) {
+            if (!loaded || (Number(cloudRes.obj.lastSavedAt) || 0) >= (Number(loaded.lastSavedAt) || 0)) {
+              loaded = cloudRes.obj;
+              writeSlotLocal(slotIdx, loaded);
+            } else {
+              needsCloudSync = true;
+            }
+          }
+        }
+        if (!loaded) {
+          // 絕不在雲端讀取失敗時用空白 Lv.1 覆蓋原本的雲端角色！
+          if (cloudRes && !cloudRes.ok) {
+            sfx.hurt();
+            showZoneToast('⚠️ 切換角色失敗（雲端讀取逾時）', '本機尚無此角色快取且雲端暫時無回應，已保護原角色不被空白檔覆蓋，請稍後再試！', 4200, { theme: 'warn' });
+            return false;
+          }
+          loaded = loadSlotLocalSync(slotIdx);
+        }
+        // 再次四重核驗避免異常跨格或賽季降級覆寫
+        const targetMeta = charRoster.slots[slotIdx];
+        const swChk = validateSlotIntegrity(slotIdx, loaded);
+        if (!swChk.ok) {
+          sfx.hurt();
+          showZoneToast('🛡️ 偵測到本機／雲端格位異常', `已中止切換並保護您的角色資料（${swChk.reason}），請重新整理網頁重新同步雲端！`, 4500, { theme: 'warn' });
+          return false;
+        }
+        claimActiveTabLease(null, slotIdx);
+        loaded.slotTag = slotIdx;
+        if (!loaded.charId && targetMeta && targetMeta.charId) loaded.charId = targetMeta.charId;
+        if (!loaded.char.name && targetMeta && targetMeta.name) loaded.char.name = targetMeta.name;
+        if (applyRolloverToSave(loaded)) {
+          loaded.lastSavedAt = Date.now();
+          writeSlotLocal(slotIdx, loaded);
+          needsCloudSync = true;
+        }
+        activeSlotIdx = slotIdx;
+        charRoster.activeSlot = slotIdx;
+        saveData = loaded;
+        charRoster.slots[slotIdx] = buildSlotMeta(slotIdx, saveData, true);
+        saveRosterLocal();
+        stageSelectedDiff = saveData.selectedDifficulty || 'normal';
+        bagMobPage = 0; vaultPage = 0; lbLastFetchAt = 0;
+        if (fbUser && fbDb && needsCloudSync) fbPushCloudSave(slotIdx, saveData);
       }
-      if (!loaded.char.name && charRoster.slots[slotIdx].name) loaded.char.name = charRoster.slots[slotIdx].name;
-      if (applyRolloverToSave(loaded)) {
-        loaded.lastSavedAt = Date.now();
-        writeSlotLocal(slotIdx, loaded);
+      selectedSlotIdx = slotIdx;
+      refreshTitleSummary();
+      if (enterAfter) {
+        enterTown();
+      } else {
+        renderCharSelectOverlay();
+        if (scene === 'town') { renderHudAvatar(); updateHud(1); }
       }
-      activeSlotIdx = slotIdx;
-      charRoster.activeSlot = slotIdx;
-      saveData = loaded;
-      charRoster.slots[slotIdx] = buildSlotMeta(slotIdx, saveData, true);
-      saveRosterLocal();
-      stageSelectedDiff = saveData.selectedDifficulty || 'normal';
-      bagMobPage = 0; vaultPage = 0; lbLastFetchAt = 0;
-      if (fbUser && fbDb) fbPushCloudSave(slotIdx, saveData);
+      return true;
+    } finally {
+      slotSwitchInFlight = false;
     }
-    selectedSlotIdx = slotIdx;
-    refreshTitleSummary();
-    if (enterAfter) {
-      enterTown();
-    } else {
-      renderCharSelectOverlay();
-      if (scene === 'town') { renderHudAvatar(); updateHud(1); }
-    }
-    return true;
   }
   async function deleteCharacterInSlot(slotIdx) {
     if (slotIdx < 0 || slotIdx >= MAX_CHAR_SLOTS || !charRoster.slots[slotIdx]) return false;
@@ -42257,7 +42925,7 @@
     if (wasActive) {
       clearTimeout(fbPushTimer);
       activeSlotIdx = -1;
-      const nxt = charRoster.slots.findIndex(Boolean);
+      const nxt = pickMostRecentOccupiedSlot(charRoster.slots);
       if (nxt >= 0) {
         selectedSlotIdx = nxt;
         const lf = await readLatestSlotLocal(nxt);
@@ -42266,6 +42934,7 @@
           nextSd = await fbPullSlotCloud(fbUser.uid, nxt);
         }
         if (!nextSd) nextSd = loadSlotLocalSync(nxt);
+        nextSd.slotTag = nxt;
         if (applyRolloverToSave(nextSd)) writeSlotLocal(nxt, nextSd);
         saveData = nextSd;
         activeSlotIdx = nxt;
@@ -42413,13 +43082,14 @@
     ['hudLayer','endOverlay','levelUpOverlay','breakthroughOverlay','eventChoiceOverlay','titleOverlay','postBossActionBar','hudEventStrip'].forEach(id => {
       const el = document.getElementById(id); if (el) el.classList.add('hidden');
     });
-    scene = 'title'; state = null; activeModal = saveLockedByRemoteEpoch ? 'forceReload' : null;
+    scene = 'title'; state = null; activeModal = saveLockedByRemoteEpoch ? 'forceReload' : (fbSessionKicked ? 'sessionKicked' : null);
     selectedSlotIdx = (activeSlotIdx >= 0 && charRoster.slots[activeSlotIdx]) ? activeSlotIdx : Math.max(0, charRoster.slots.findIndex(Boolean));
     renderCharSelectOverlay();
     if (typeof startGlobalOnlinePresence === 'function') startGlobalOnlinePresence();
     else if (typeof updateOnlineCountUI === 'function') updateOnlineCountUI();
     const ov = document.getElementById('charSelectOverlay');
     if (ov) ov.classList.remove('hidden');
+    if (typeof syncServerBroadcastPosition === 'function') syncServerBroadcastPosition();
   }
   function closeCharSelectToTitle() {
     closeCharActionOverlay();
@@ -42439,12 +43109,13 @@
     closeAllModals();
     ['titleOverlay','charSelectOverlay','charActionOverlay','endOverlay','levelUpOverlay','breakthroughOverlay','eventChoiceOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     ['postBossActionBar','hudEventStrip'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
-    scene = 'town'; activeModal = saveLockedByRemoteEpoch ? 'forceReload' : null; state = null; townPlayer = { x: 0, y: 26, dir: 1, walkPhase: 0 };
+    scene = 'town'; activeModal = saveLockedByRemoteEpoch ? 'forceReload' : (fbSessionKicked ? 'sessionKicked' : null); state = null; townPlayer = { x: 0, y: 26, dir: 1, walkPhase: 0 };
     townWarpAnim = null; townWarpFx = []; townNpcGreet = null;
     if (zoneToastTimer) { clearTimeout(zoneToastTimer); zoneToastTimer = null; }
     const ztc = document.getElementById('zoneToastContainer'); if (ztc) ztc.innerHTML = '';
     clearProcHud();
     document.getElementById('hudLayer').classList.remove('hidden');
+    if (typeof syncServerBroadcastPosition === 'function') syncServerBroadcastPosition();
     document.getElementById('townTopBanner').classList.remove('hidden');
     const tsb = document.getElementById('townSocialBar'); if (tsb) tsb.classList.remove('hidden');
     // Plan A: Keep cluttered shortcut rail & left shortcut buttons hidden in Town; surface sleek Town Warp FAB instead!
@@ -43081,7 +43752,7 @@
       const tr = rollTreasureDrop(saveData.char);
       if (!tr) {
         sfx.hurt();
-        showZoneToast('🏺 全部通天法寶已集齊！', `您已擁有全數 ${TREASURES.length} 件通天法寶，不會重複兌換，建議改換補天丹或召靈券！`);
+        showZoneToast('🏺 全部通天法寶已集齊！', `您已擁有全數 ${TREASURES.length} 件通天法寶，不會重複兌換，建議改換補天丹！`);
         return false;
       }
       saveData.xutianEssence = have - cost;
@@ -43106,14 +43777,6 @@
       saveData.butianPills = heldNow + 1;
       writeSave(true); sfx.breakthrough();
       showZoneToast('💊 兌換【補天丹 ×1】成功！', `消耗 ${cost} ✨ 精魄 · 可立即點擊上方按鈕服用強化道基！`);
-      renderXutianModal(); updateHud(1);
-      return true;
-    }
-    if (kind === 'tickets2') {
-      saveData.xutianEssence = have - cost;
-      saveData.petTickets = (saveData.petTickets || 0) + 2;
-      writeSave(true); sfx.gem();
-      showZoneToast('🎟️ 兌換【靈寵召靈券 ×2】成功！', `消耗 ${cost} ✨ 精魄 · 可前往靈獸齋召喚靈寵！`);
       renderXutianModal(); updateHud(1);
       return true;
     }
@@ -43419,7 +44082,7 @@
           <span class="font-black text-[#5eead4]">✨ 虛天精魄兌換（現有 ${ess} 枚）</span>
           <span class="text-[10.5px] text-[#94a3b8]">未擁有法寶：${unownedTrCnt} / ${TREASURES.length} 件</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div class="bg-[#141c28] border border-[#c084fc] rounded-xl p-2.5 flex flex-col justify-between gap-2">
             <div class="space-y-0.5">
               <div class="font-black text-xs text-[#f3e8ff]">🏺 隨機未擁有法寶</div>
@@ -43437,13 +44100,6 @@
               const _canBuyPill = !_pillFull && ess >= XUTIAN_EXCHANGE_COSTS.pill;
               return `<button data-xtex="pill" class="xian-btn ${_canBuyPill ? 'xian-btn-gold' : ''} w-full py-1.5 text-xs font-black${_canBuyPill ? '' : ' opacity-60'}" ${_canBuyPill ? '' : 'disabled'}>${_pillFull ? '👑 已足額 (30/30)' : `兌換 (${XUTIAN_EXCHANGE_COSTS.pill} ✨)`}</button>`;
             })()}
-          </div>
-          <div class="bg-[#141c28] border border-[#ec4899] rounded-xl p-2.5 flex flex-col justify-between gap-2">
-            <div class="space-y-0.5">
-              <div class="font-black text-xs text-[#fbcfe8]">🎟️ 靈寵召靈券 ×2</div>
-              <div class="text-[10.5px] text-[#cbd5e1]">超值兌換 2 張靈寵召靈券，立即前往「柳玉・靈獸齋」召喚高階靈寵！</div>
-            </div>
-            <button data-xtex="tickets2" class="xian-btn ${ess >= XUTIAN_EXCHANGE_COSTS.tickets2 ? 'xian-btn-jade' : ''} w-full py-1.5 text-xs font-black${ess >= XUTIAN_EXCHANGE_COSTS.tickets2 ? '' : ' opacity-60'}" ${ess >= XUTIAN_EXCHANGE_COSTS.tickets2 ? '' : 'disabled'}>兌換 (${XUTIAN_EXCHANGE_COSTS.tickets2} ✨)</button>
           </div>
         </div>
       </div>`;
@@ -44370,7 +45026,15 @@
   document.getElementById('btnEnterTown').onclick = () => { sfx.init(); if (activeSlotIdx < 0 || !charRoster.slots[activeSlotIdx]) openCharSelectOverlay(); else enterTown(); };
   document.getElementById('btnTitleCharSelect').onclick = () => { sfx.init(); openCharSelectOverlay(); };
   document.getElementById('btnCharSelectBackTitle').onclick = () => { sfx.init(); closeCharSelectToTitle(); };
-  document.getElementById('btnCharSelectSave').onclick = () => { sfx.init(); openSaveModal(); };
+  document.getElementById('btnCharSelectSave').onclick = async () => {
+    sfx.init();
+    // v1.0.113: 選角頁點「💾 存檔」前，先確保已真正切換至畫面上「✓ 已選」的角色格，避免操作到上一個已載入格位！
+    if (selectedSlotIdx >= 0 && charRoster.slots[selectedSlotIdx] && selectedSlotIdx !== activeSlotIdx) {
+      const ok = await switchCharacterSlot(selectedSlotIdx, false);
+      if (!ok) return;
+    }
+    openSaveModal();
+  };
   document.getElementById('btnCharSelectEnter').onclick = () => {
     sfx.init();
     if (selectedSlotIdx >= 0 && charRoster.slots[selectedSlotIdx]) switchCharacterSlot(selectedSlotIdx, true);
@@ -44711,20 +45375,21 @@
       }
       setSaveStatus('⏳ 正在從 Google 雲端讀取最新存檔…');
       try {
-        const cloudObj = await fbPullCloudSave(fbUser.uid);
-        if (cloudObj) {
+        const pullSlot = activeSlotIdx;
+        const cloudObj = await fbPullCloudSave(fbUser.uid, pullSlot);
+        if (cloudObj && activeSlotIdx === pullSlot) {
           fbLastCloudAt = Date.now(); fbSyncState = 'synced'; fbRemoteNewerNotice = null; fbSyncError = '';
           sfx.breakthrough();
           applyImportedSave(cloudObj, `Google 雲端・${fbUser.email || fbUser.displayName || '帳號'}`, true, true);
           return;
         }
-        setSaveStatus('⚠️ 您的 Google 帳號尚無雲端存檔！請先點「💾 立即存檔」建立紀錄。', true);
+        setSaveStatus(`⚠️ 格位 ${SLOT_CN_NUMS[pullSlot] || (pullSlot + 1)} 暫無可讀取的雲端存檔（或網路異常），已保護目前角色不覆蓋。`, true);
         return;
       } catch (err) {
         setSaveStatus(`⚠️ 無法連線 Google 雲端（${(err && err.message) || '網路異常'}），改嘗試讀取本機快取…`, true);
       }
     }
-    const found = await readLatestLocalSave();
+    const found = (activeSlotIdx >= 0) ? await readLatestSlotLocal(activeSlotIdx) : await readLatestLocalSave();
     if (!found || !found.obj) {
       sfx.hurt();
       setSaveStatus('⚠️ 找不到本機存檔！請先點擊「💾 立即存檔」，或使用「⬆️ 匯入備份檔」／貼上存檔碼還原。', true);
@@ -44744,9 +45409,21 @@
     }
     sfx.gem();
   };
+  function confirmExternalImportIfSeason(parsed) {
+    const curIsSeason = !!(saveData && getCharEffectiveSeason(saveData) !== ETERNAL_SEASON_ID);
+    const impIsSeason = !!(parsed && getEffectiveSeasonId(parsed.seasonId) !== ETERNAL_SEASON_ID);
+    if (!curIsSeason && !impIsSeason) return true;
+    return window.confirm(
+      '⚠️ 賽季角色保護提醒：\n\n'
+      + '基於賽季防作弊機制，透過「存檔碼／備份檔」外部匯入之角色將強制轉為【永恆界（非賽季）】，且無法再切回賽季榜！\n'
+      + '若只是跨裝置同步賽季角色，請改按「☁️ 讀取雲端」。\n\n'
+      + '確定仍要匯入並轉入永恆界嗎？'
+    );
+  }
   document.getElementById('btnImportSaveCode').onclick = () => {
     try {
       const parsed = decodeSaveCode(document.getElementById('saveCodeBox').value);
+      if (!confirmExternalImportIfSeason(parsed)) { setSaveStatus('已取消匯入，原賽季角色不受影響。'); return; }
       sfx.breakthrough(); applyImportedSave(parsed, '存檔碼');
     } catch (err) {
       setSaveStatus(`❌ 還原失敗：${err.message || '無效的存檔碼'}`, true);
@@ -44815,6 +45492,7 @@
     reader.onload = () => {
       try {
         const parsed = decodeSaveCode(String(reader.result || ''));
+        if (!confirmExternalImportIfSeason(parsed)) { setSaveStatus('已取消匯入，原賽季角色不受影響。'); return; }
         sfx.breakthrough(); applyImportedSave(parsed, file.name);
       } catch (err) {
         setSaveStatus(`❌ 匯入備份檔失敗：${err.message || '檔案格式錯誤'}`, true);
@@ -44848,6 +45526,8 @@
     saveData.char.gender = keepGender;
     saveData.char.appearance = keepAppearance;
     saveData.createdAt = saveData.lastSavedAt = Date.now();
+    saveData.charId = `c_${saveData.createdAt}_${activeSlotIdx}`;
+    saveData.slotTag = activeSlotIdx;
     charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
     lbLastFetchAt = 0;
     writeSave(true); refreshTitleSummary();
@@ -44856,6 +45536,16 @@
     if (scene === 'combat' || scene === 'town') enterTown(`🗑️ 已清空【${keepName}】重新開始！`, '一切從凡人 Lv.1 重新踏上修仙大道（其餘角色格不受影響）！');
     else renderSaveModal(fbUser ? `🗑️ 已清空格位${SLOT_CN_NUMS[activeSlotIdx]}【${keepName}】並同步重置雲端為凡人 Lv.1！` : `🗑️ 已清空格位${SLOT_CN_NUMS[activeSlotIdx]}【${keepName}】，恢復為凡人 Lv.1！`);
   };
+  const _btnDismissBc = document.getElementById('btnDismissBroadcast');
+  if (_btnDismissBc) _btnDismissBc.onclick = () => {
+    if (activeServerBroadcastKey) {
+      dismissedServerBroadcastKey = activeServerBroadcastKey;
+      try { sessionStorage.setItem(BROADCAST_DISMISS_SKEY, dismissedServerBroadcastKey); } catch (_) {}
+    }
+    hideServerBroadcastBar();
+  };
+  const _btnSessionTakeover = document.getElementById('btnSessionTakeover');
+  if (_btnSessionTakeover) _btnSessionTakeover.onclick = () => { sfx.init(); takeoverCloudSession(); };
   const _btnForceReload = document.getElementById('btnForceReloadNow');
   if (_btnForceReload) _btnForceReload.onclick = () => {
     if (forceReloadShouldPurge) purgeAllLocalSaveCaches();
@@ -44869,11 +45559,11 @@
   };
   let lastCrossDeviceCheckAt = 0;
   async function checkCrossDeviceCloudFreshness() {
-    if (!fbUser || !fbDb || saveLockedByRemoteEpoch || fbWriteInFlight) return;
+    if (!fbUser || !fbDb || saveLockedByRemoteEpoch || fbSessionKicked || fbTabSuperseded || fbWriteInFlight || fbSignInInFlightUid) return;
     if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
     const now = Date.now();
     if (now < fbQuotaBackoffUntil) return;
-    if (now - lastCrossDeviceCheckAt < 30000) return;
+    if (now - lastCrossDeviceCheckAt < 10000) return;
     lastCrossDeviceCheckAt = now;
     try {
       const snap = await fbGetWithRecovery(fbDb.collection('players').doc(fbUser.uid), 9000, '檢查雲端新進度逾時', `players/${fbUser.uid}`);
@@ -44885,25 +45575,10 @@
       const remDev = typeof d.lastDeviceId === 'string' ? d.lastDeviceId : '';
       const remTs = Number(d.lastSavedAt) || 0;
       const locTs = Number((saveData && saveData.lastSavedAt) || 0);
-      if (remDev && remDev !== DEVICE_SESSION_ID && remTs > locTs + 2500) {
-        fbRemoteNewerNotice = { at: remTs, level: Number(d.level) || 1, charName: d.charName || '' };
-        if (!fbDirty && scene !== 'combat' && activeSlotIdx >= 0) {
-          const newerObj = await fbPullCloudSave(fbUser.uid);
-          if (newerObj && (Number(newerObj.lastSavedAt) || 0) > locTs) {
-            fbRemoteNewerNotice = null;
-            fbLastCloudAt = Date.now(); fbSyncState = 'synced'; fbSyncError = '';
-            saveData = newerObj;
-            charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, true);
-            writeSlotLocal(activeSlotIdx, saveData, fbUser.uid);
-            saveRosterLocal(fbUser.uid);
-            refreshTitleSummary(); updateAccountSyncUI();
-            if (scene === 'town') { renderHudAvatar(); updateHud(1); }
-            showZoneToast('☁️ 已自動同步另一台裝置的最新存檔！', `${REALMS[saveData.char.realmTier || 0].name} Lv.${saveData.char.level} 已無縫接軌`, 3600, { theme: 'success' });
-            return;
-          }
-        }
-        updateAccountSyncUI();
-        showZoneToast('☁️ 偵測到另一台裝置有更新存檔', '請點「💾 存檔 → 讀取雲端」或重新整理載入最新進度！', 4500, { theme: 'warn' });
+      // v1.0.114 單一裝置連線鎖：即使手機休眠切斷了 WebSocket，一喚醒分頁查到 lastDeviceId 已換成他機，立即鎖定並引導一鍵同步接手！
+      if (remDev && remDev !== DEVICE_SESSION_ID && (fbSessionLeaseClaimed || remTs > locTs + 2500)) {
+        fbRemoteNewerNotice = { at: remTs || Date.now(), level: Number(d.level) || 1, charName: d.charName || '' };
+        triggerSessionKickedLock('remote', remDev);
         return;
       }
       if (fbDirty) fbPushCloudSave();
@@ -44911,14 +45586,19 @@
       if (fbDirty) fbPushCloudSave();
     }
   }
-  window.addEventListener('online', () => { if (!saveLockedByRemoteEpoch && fbUser && fbDb && fbDirty) fbPushCloudSave(); });
+  window.addEventListener('online', () => { if (!saveLockedByRemoteEpoch && !fbSessionKicked && !fbTabSuperseded && fbUser && fbDb && fbDirty) fbPushCloudSave(); });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
-      if (!saveLockedByRemoteEpoch) {
+      if (!saveLockedByRemoteEpoch && !fbSessionKicked && !fbTabSuperseded && !fbSignInInFlightUid && !slotSwitchInFlight) {
         if (state) syncPlayerToSave();
         if (fbUser && fbDb && fbDirty) { clearTimeout(fbPushTimer); fbPushTimer = null; fbPushCloudSave(); }
       }
     } else if (document.visibilityState === 'visible') {
+      if (fbSessionKicked || fbTabSuperseded) {
+        const ov = document.getElementById('sessionKickedOverlay');
+        if (ov && ov.classList.contains('hidden')) triggerSessionKickedLock(fbTabSuperseded ? 'tab' : 'remote', '');
+        return;
+      }
       checkLiveServerVersion();
       checkCrossDeviceCloudFreshness();
     }
@@ -44926,7 +45606,7 @@
   setInterval(() => {
     const now = Date.now();
     if (now < fbQuotaBackoffUntil) return;
-    if (!saveLockedByRemoteEpoch && fbUser && fbDb && fbDirty && !fbWriteInFlight && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+    if (!saveLockedByRemoteEpoch && !fbSessionKicked && !fbTabSuperseded && !fbSignInInFlightUid && !slotSwitchInFlight && fbUser && fbDb && fbDirty && !fbWriteInFlight && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
       if (fbSyncState === 'error' || fbSyncState === 'offline' || (now - fbLastCloudAttemptAt >= CLOUD_COMBAT_SYNC_MS)) {
         fbPushCloudSave();
       }
@@ -44934,17 +45614,15 @@
   }, 45000);
   window.addEventListener('beforeunload', () => {
     if (typeof disposeBgWorker === 'function') disposeBgWorker();
-    if (saveLockedByRemoteEpoch) return;
+    if (saveLockedByRemoteEpoch || fbSessionKicked || fbTabSuperseded || fbSignInInFlightUid || slotSwitchInFlight || (isMandatoryGoogleMode() && !fbUser)) return;
     if (state) syncPlayerToSave();
-    else if (saveData && saveData.lastSavedAt) writeSave(true);
+    else if (saveData && saveData.lastSavedAt && fbDirty) writeSave(true);
   });
   if (isWebOrigin()) {
-    // 盡快以同源 HTTP Date 校準伺服器時間，避免本機時鐘誤差或提前偷跑開季
-    setTimeout(() => {
-      fetch(`${location.pathname}?_clk=${Date.now()}`, { method: 'HEAD', cache: 'no-store' })
-        .then(r => { updateServerClockFromResponse(r); syncScheduledSeasonState(serverConfigLoaded); })
-        .catch(() => {});
-    }, 250);
+    // v1.0.112: 啟動立即以同源 HTTP Date 校準伺服器時間，避免本機時鐘誤差導致賽季判斷異常
+    fetch(`${location.pathname}?_clk=${Date.now()}`, { method: 'HEAD', cache: 'no-store' })
+      .then(r => { updateServerClockFromResponse(r); syncScheduledSeasonState(serverConfigLoaded); })
+      .catch(() => {});
     setTimeout(() => checkLiveServerVersion(), 4000);
     setInterval(() => checkLiveServerVersion(), 60000);
   }
@@ -45270,15 +45948,29 @@
   }
 
   // Startup: Google Auth Gate + URL Sync Link (#save=FRSV1:...)
+  let pendingHashImportSave = null;
+  function tryConsumePendingHashImport() {
+    if (!pendingHashImportSave) return;
+    const parsed = pendingHashImportSave;
+    pendingHashImportSave = null;
+    if (activeSlotIdx < 0 || !charRoster.slots[activeSlotIdx]) return;
+    const targetName = (charRoster.slots[activeSlotIdx] && charRoster.slots[activeSlotIdx].name) || `格位${SLOT_CN_NUMS[activeSlotIdx]}`;
+    const okSlot = window.confirm(
+      `📥 偵測到網址分享存檔（${parsed.char && parsed.char.name ? parsed.char.name : '角色'} · Lv.${(parsed.char && parsed.char.level) || 1}）\n\n`
+      + `確定要覆蓋至目前格位【格位 ${SLOT_CN_NUMS[activeSlotIdx]}：${targetName}】嗎？\n`
+      + `（外部匯入存檔將轉為永恆界；若不想覆蓋目前角色請按取消）`
+    );
+    if (!okSlot) return;
+    if (!confirmExternalImportIfSeason(parsed)) return;
+    applyImportedSave(parsed, '分享連結', false);
+  }
   (async function initGoogleAuthGate() {
     const m = location.hash && location.hash.match(/#save=([^&]+)/);
     if (m) {
       try {
-        const parsed = decodeSaveCode(decodeURIComponent(m[1]));
+        pendingHashImportSave = decodeSaveCode(decodeURIComponent(m[1]));
         history.replaceState(null, '', location.pathname + location.search);
-        saveData = parsed; writeSave(false);
-        setTimeout(() => showZoneToast(`📥 已載入分享存檔・Lv.${saveData.char.level}`, ''), 250);
-      } catch (_) {}
+      } catch (_) { pendingHashImportSave = null; }
     }
     updateAccountSyncUI();
     if (isFirebaseConfigured() && isWebOrigin()) {
