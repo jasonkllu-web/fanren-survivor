@@ -2408,6 +2408,24 @@
   }
   .bag-calm-btn:hover:not(:disabled) { filter: brightness(1.16); border-color: rgba(226, 232, 240, 0.58); }
   .bag-calm-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .bag-autosell-row {
+    display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+    padding-top: 5px; border-top: 1px solid rgba(100, 116, 139, 0.18);
+  }
+  .bag-autosell-lbl {
+    font-size: 10.5px; font-weight: 900; color: #fde047; white-space: nowrap; flex-shrink: 0;
+  }
+  .bag-autosell-select {
+    flex: 1 1 auto; min-width: 0; max-width: 240px;
+    padding: 3px 8px; border-radius: 5px; font-size: 10.5px; font-weight: 800; cursor: pointer;
+    background: #131d29; border: 1px solid rgba(148, 163, 184, 0.42); color: #e2e8f0;
+    outline: none;
+  }
+  .bag-autosell-select:focus { border-color: #fde047; }
+  .bag-autosell-select option { background: #131d29; color: #f8fafc; }
+  .bag-autosell-hint {
+    font-size: 10px; font-weight: 700; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-left: auto;
+  }
   .bag-insp-card {
     min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
     border-radius: 10px; padding: 11px 12px;
@@ -2460,6 +2478,10 @@
     .bag-action-top { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; width: 100%; }
     .bag-sell-group { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; width: 100%; }
     .bag-calm-btn { text-align: center; padding: 4px 1px; font-size: 9px; overflow: hidden; text-overflow: ellipsis; }
+    .bag-autosell-row { gap: 4px; }
+    .bag-autosell-lbl { font-size: 9.5px; }
+    .bag-autosell-select { max-width: none; font-size: 10px; padding: 3px 5px; }
+    .bag-autosell-hint { display: none; }
     .bag-insp-card { padding: 9px 10px; gap: 7px; }
     .bag-insp-stats { font-size: 10.5px; column-gap: 6px; }
   }
@@ -3816,6 +3838,20 @@
                   <button id="btnSellUnusable" class="bag-calm-btn" style="border-color:rgba(148,163,184,0.45);color:#cbd5e1;" title="一鍵販賣儲物袋中已鑑定但目前無法穿戴的裝備（永遠保護未鑑定、🟣 真＊暗金、🟢 綠套、🔴 上古＊暗金、🩵 上古＊綠套、已鎖定與已鑲魔核裝備）">🚫 售不能穿</button>
                 </div>
               </div>
+              <div class="bag-autosell-row">
+                <span class="bag-autosell-lbl" title="設定副本拾取裝備時，符合該品階以下的裝備直接賣出換靈石（不佔儲物袋）">⚡ 拾取直售</span>
+                <select id="bagAutoSellSelect" class="bag-autosell-select" title="選擇拾取後直接賣出換靈石的最高裝備階級（完全由此欄位控制）">
+                  <option value="-1">關閉（全部拾取入袋）</option>
+                  <option value="0">⚪ 凡品以下（含白裝）</option>
+                  <option value="1">🔵 靈品以下（含白／藍）</option>
+                  <option value="2">🟡 珍品以下（含白／藍／黃）</option>
+                  <option value="3">🟠 暗金以下（含普通暗金）</option>
+                  <option value="4">🟣 真＊暗金以下（含真暗金）</option>
+                  <option value="5">🟢 綠套以下（僅留上古）</option>
+                  <option value="6">🔴 上古暗金以下（僅留上古綠套）</option>
+                </select>
+                <span id="bagAutoSellHint" class="bag-autosell-hint">全部裝備皆拾取入袋</span>
+              </div>
             </div>
             <div id="bagGrid" class="bag-icon-grid"></div>
             <div id="bagMobPager" class="flex items-center justify-between gap-2 pt-0.5"></div>
@@ -4332,7 +4368,7 @@
       <div class="font-brush font-black text-sm sm:text-base text-[#fef3c7] whitespace-nowrap">💠 魔核<span class="hud-desktop-only">・升階煉化與精粹</span></div>
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <span id="coreOwnedTag" class="bag-res-pill text-[#7dd3fc]" style="border-color:rgba(56,189,248,0.45)">0 / 80</span>
-        <span class="bag-res-pill text-[#e879f9]" style="border-color:rgba(217,70,239,0.5)" title="魔核精粹（由溢出魔核熔煉獲得，用於儲物袋「🔮 詞綴洗鍊」）">🔮<span id="coreEssenceVal">0</span></span>
+        <span class="bag-res-pill text-[#e879f9]" style="border-color:rgba(217,70,239,0.5)" title="魔核精粹（由溢出魔核熔煉獲得，用於儲物袋「🔮 詞綴洗鍊」與「🔥 裝備淬鍊」）">🔮<span id="coreEssenceVal">0</span></span>
         <span class="bag-res-pill text-[#5eead4]" style="border-color:rgba(94,234,212,0.45)">💎<span id="coreStonesVal">0</span></span>
         <button id="btnCloseCore" class="xian-btn px-2 sm:px-2.5 py-1 text-xs shrink-0">✕</button>
       </div>
@@ -4420,8 +4456,23 @@
   </div>
 </div>
 
+<!-- ==================== EQUIPMENT VALUE TEMPERING MODAL (🔥 裝備淬鍊・數值重骰 v1.0.117) ==================== -->
+<div id="temperOverlay" style="z-index:63" class="fixed inset-0 hidden flex items-center justify-center p-2 sm:p-3 bg-black/84 backdrop-blur-sm">
+  <div class="xian-window w-full max-w-lg overflow-hidden flex flex-col max-h-[92vh] border-[#f97316]">
+    <div class="xian-header px-3.5 py-2 flex items-center justify-between gap-2" style="background:linear-gradient(90deg,#431407 0%,#9a3412 50%,#431407 100%);border-color:#fb923c;">
+      <div class="font-brush font-black text-sm sm:text-base text-[#fff7ed] truncate">🔥 裝備淬鍊<span class="hidden sm:inline">（詞綴數值重骰）</span></div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="bag-res-pill text-[#f0abfc]" style="border-color:rgba(217,70,239,0.55)" title="魔核精粹（於魔核閣熔煉溢出魔核獲得）">🔮<span id="temperEssenceVal">0</span></span>
+        <span class="bag-res-pill text-[#5eead4]" style="border-color:rgba(94,234,212,0.45)">💎<span id="temperStonesVal">0</span></span>
+        <button id="btnCloseTemper" class="xian-btn px-2 py-0.5 text-xs shrink-0">✕</button>
+      </div>
+    </div>
+    <div id="temperBody" class="p-3 sm:p-4 xian-scroll space-y-2.5 text-xs"></div>
+  </div>
+</div>
+
 <!-- ==================== SPIRIT PETS MODAL (🐾 柳玉・靈獸齋) ==================== -->
-<div id="petOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm">
+<div id="petOverlay" class="fixed inset-0 z-50 hidden flex items-start justify-center p-2 sm:p-3 bg-black/82 backdrop-blur-sm" style="padding-top:16px;">
   <div class="xian-window w-full max-w-5xl overflow-hidden flex flex-col max-h-[92vh] border-[#10b981]">
     <div class="xian-header px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-1.5" style="background:linear-gradient(90deg,#064e3b 0%,#047857 50%,#064e3b 100%);border-color:#10b981;">
       <div class="font-brush font-black text-sm sm:text-base text-[#ecfdf5] flex items-center gap-1.5 min-w-0 truncate">
@@ -4446,8 +4497,8 @@
           <button data-pettab="codex" class="mob-tab-btn">📖 全部</button>
         </div>
         <!-- Top Row: Active Pet + Gacha Altar -->
-        <div id="petTopSection" class="grid grid-cols-1 lg:grid-cols-12 gap-2">
-          <div id="petActiveBox" class="lg:col-span-5 bg-[#0c241c] border border-[#10b981] rounded-xl p-2 sm:p-2.5 flex flex-col justify-between gap-1.5"></div>
+        <div id="petTopSection" class="grid grid-cols-1 lg:grid-cols-12 gap-2 items-start">
+          <div id="petActiveBox" class="lg:col-span-5 bg-[#0c241c] border border-[#10b981] rounded-xl p-2 sm:p-2.5 flex flex-col justify-between gap-1.5" style="min-height:122px;"></div>
           <div id="petGachaBox" class="lg:col-span-7 bg-[#141c28] border border-[#f472b6] rounded-xl p-2 sm:p-2.5 space-y-1.5">
             <div class="flex items-center justify-between gap-1 flex-wrap text-[10px] sm:text-xs">
               <span class="font-black text-[#fbcfe8]">🎰 召靈壇</span>
@@ -4455,17 +4506,17 @@
             </div>
             <!-- Group 1: Summon Draw Buttons -->
             <div class="grid grid-cols-3 gap-1.5">
-              <button id="btnPetPull1" class="xian-btn xian-btn-jade py-1.5 text-[10.5px] sm:text-xs whitespace-nowrap">🎟️ 單抽 (1券)</button>
-              <button id="btnPetPull10" class="xian-btn xian-btn-gold py-1.5 text-[10.5px] sm:text-xs whitespace-nowrap">✨ 十連 (10券)</button>
-              <button id="btnPetPull100" class="xian-btn py-1.5 text-[10.5px] sm:text-xs whitespace-nowrap" style="border-color:#e879f9;color:#fdf4ff;background:linear-gradient(135deg,#701a75,#a21caf);">🌟 百連 (100券)</button>
+              <button id="btnPetPull1" class="xian-btn xian-btn-jade py-1.5 text-[10.5px] sm:text-xs whitespace-nowrap truncate">🎟️ 單抽 (1券)</button>
+              <button id="btnPetPull10" class="xian-btn xian-btn-gold py-1.5 text-[10.5px] sm:text-xs whitespace-nowrap truncate">✨ 十連 (10券)</button>
+              <button id="btnPetPull100" class="xian-btn py-1.5 text-[10.5px] sm:text-xs whitespace-nowrap truncate" style="border-color:#e879f9;color:#fdf4ff;background:linear-gradient(135deg,#701a75,#a21caf);">🌟 百連 (100券)</button>
             </div>
             <!-- Group 2: Shard Exchange, 4-to-1 Synthesis & Duplicate Dismantle Controls -->
             <div class="grid grid-cols-3 gap-1.5 pt-1.5 border-t border-[#334155]">
-              <button id="btnPetShardTicket" class="xian-btn py-1 text-[10px] sm:text-xs border-[#eab308] text-[#fde047]">🧩 20碎換1券</button>
-              <button id="btnSynthAllPets" class="xian-btn py-1 text-[10px] sm:text-xs border-[#f97316] text-[#fed7aa]">⬆️ 無可升階</button>
-              <button id="btnDismantleAllPets" class="xian-btn xian-btn-crimson py-1 text-[10px] sm:text-xs">♻️ 無重複</button>
+              <button id="btnPetShardTicket" class="xian-btn py-1 text-[10px] sm:text-xs border-[#eab308] text-[#fde047] whitespace-nowrap truncate">🧩 20碎換1券</button>
+              <button id="btnSynthAllPets" class="xian-btn py-1 text-[10px] sm:text-xs border-[#f97316] text-[#fed7aa] whitespace-nowrap truncate">⬆️ 無可升階</button>
+              <button id="btnDismantleAllPets" class="xian-btn xian-btn-crimson py-1 text-[10px] sm:text-xs whitespace-nowrap truncate">♻️ 無重複</button>
             </div>
-            <div id="petPullResultBox" class="bg-black/35 border border-[#334155] rounded-lg p-1.5 text-[10px] sm:text-[11px] text-[#94a3b8]">
+            <div id="petPullResultBox" class="bg-black/35 border border-[#334155] rounded-lg p-1.5 text-[10px] sm:text-[11px] text-[#94a3b8] xian-scroll" style="height:122px;overflow-y:auto;">
               同階任意 4 隻靈寵即可往上合成 1 階（不限同種 · 5～9 階僅限合成）；1～4 階重複可分解換碎片
             </div>
           </div>
@@ -5420,8 +5471,8 @@
       id: 'rogue', name: '散修', en: 'Rogue Cultivator', icon: '☯️', weaponType: 'rogue', weaponLabel: '萬法靈器',
       color: '#14b8a6', accent: '#fde047', robe: '#334155', trim: '#5eead4',
       styleTag: '全流派技能皆可抽 × 技能加成 +30%',
-      traitIcon: '🌌', traitName: '無門無派・博採眾長',
-      traitDesc: '升級抽功法可隨機抽到【全流派所有神通與心法】（依當前境界解鎖），且所有主動神通傷害與被動心法加成額外 +30%！可御使任意宗門兵器與通天法寶！',
+      traitIcon: '🌌', traitName: '無門無派・萬法通融',
+      traitDesc: '升級抽功法可隨機抽到【全流派所有神通與心法】（依當前境界解鎖），所有主動神通傷害與被動心法加成額外 +30%；獨享【萬法通融】：施放任意主動神通皆自動套用自身最高一系單系增傷（近戰／飛劍／法術）與最高一系獨立終傷（獨立物理／獨立法術），自由混搭零折損；若 3 格自選主動神通皆屬同一大系（全物理或全法術），再額外觸發【三招同源】獨立終傷 +30%！並可御使任意宗門兵器與通天法寶！',
       desc: '不受宗門拘束的天南自由散修！融匯百家絕學、自由混搭六大宗門神通與心法，憑 +30% 全技能增幅與高重骰彈性獨步修仙界！',
       recAttr: '推薦仙資：百搭全屬性，可依抽到的神通流派靈活主點 <b>靈力／神識／身法／體魄</b>',
       skills: { zhuji: 'spirit_shock', jiedan: 'core_nova', yuanying: 'nascent_beam', huashen: 'huashen_time_domain' },
@@ -9164,6 +9215,11 @@
         delete it.enchantPending;
       }
     } else delete it.enchantPending;
+    if (Number(it.temperRolls) > 0) it.temperRolls = Math.max(0, Math.round(Number(it.temperRolls)));
+    else delete it.temperRolls;
+    if (it.temperPending && typeof it.temperPending === 'object' && it.temperPending.newBase && Array.isArray(it.temperPending.newAffixes) && it.temperPending.newAffixes.length === it.affixes.length) {
+      it.temperPending = it.temperPending;
+    } else delete it.temperPending;
     return it;
   }
   function compactItemForSave(it) {
@@ -9194,6 +9250,8 @@
     if (Number.isInteger(it.enchantIdx) && it.enchantIdx >= 0) o.enchantIdx = it.enchantIdx;
     if (Number(it.enchantRolls) > 0) o.enchantRolls = Math.round(Number(it.enchantRolls));
     if (it.enchantPending && typeof it.enchantPending === 'object' && it.enchantPending.c1 && it.enchantPending.orig) o.enchantPending = it.enchantPending;
+    if (Number(it.temperRolls) > 0) o.temperRolls = Math.round(Number(it.temperRolls));
+    if (it.temperPending && typeof it.temperPending === 'object' && it.temperPending.newBase && Array.isArray(it.temperPending.newAffixes)) o.temperPending = it.temperPending;
     if (it._mig100) o._mig100 = 1;
     if (it._mig101) o._mig101 = 1;
     if (it._mig105) o._mig105 = 1;
@@ -9649,7 +9707,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.116';
+  const CLIENT_BUILD = '1.0.120';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -11011,6 +11069,13 @@
   window.addEventListener('resize', updateServerBroadcastMarquee);
   function applyServerBroadcastFromConfig(cfg, isLiveUpdate = false) {
     if (serverBroadcastExpiryTimer) { clearTimeout(serverBroadcastExpiryTimer); serverBroadcastExpiryTimer = null; }
+    if (cfg && (cfg.broadcastEnabled === false || String(cfg.broadcastEnabled).toLowerCase() === 'false')) {
+      activeServerBroadcastKey = '';
+      dismissedServerBroadcastKey = '';
+      try { sessionStorage.removeItem(BROADCAST_DISMISS_SKEY); } catch (_) {}
+      hideServerBroadcastBar();
+      return;
+    }
     const rawMsg = (cfg && typeof cfg.broadcastMsg === 'string') ? cfg.broadcastMsg.replace(/[\r\n]+/g, ' ').trim().slice(0, 180) : '';
     if (!rawMsg) {
       activeServerBroadcastKey = '';
@@ -11269,7 +11334,7 @@
     // and full 1.0x independent scaling matching real dealDamage!
     const catEff = favKey
       ? (snap[favKey] || 1)
-      : (Math.max(mM, gM, rM) * 0.75 + ((mM + gM + rM) / 3) * 0.25);
+      : (snap.sectId === 'rogue' ? Math.max(mM, gM, rM) : (Math.max(mM, gM, rM) * 0.75 + ((mM + gM + rM) / 3) * 0.25));
     const catFactor = Math.max(1, catEff);
     const sectScopedFinal = snap.sectId === 'sword' ? (tm.swordFinalPct || 0)
       : snap.sectId === 'blade' ? (tm.meleeFinalPct || 0)
@@ -11408,6 +11473,7 @@
       alchemySpent: 0,
       equipped: { weapon: null, armor: null, helm: null, boots: null, belt: null, ring: null, ring2: null, amulet: null },
       bag: [],
+      autoSellMaxRank: -1,    // v1.0.118 拾取自動直售最高階級（-1=關閉, 0=凡品..6=上古暗金；取代舊版境界自動售）
       vault: [],              // 🏛️ 仙府靈倉（最高 2,000 件，依裝備部位分類）
       xutianEssence: 0,       // ✨ 虛天精魄（30 枚隨機開出 1 件未持有法寶）
       butianPills: 0,         // 💊 補天丹庫存
@@ -11601,6 +11667,7 @@
       alchemySpent: normAlchemySpent,
       equipped: normEq,
       bag: normBag,
+      autoSellMaxRank: (p.autoSellMaxRank != null && Number.isFinite(Number(p.autoSellMaxRank))) ? Math.max(-1, Math.min(6, Math.round(Number(p.autoSellMaxRank)))) : -1,
       vault: normVault,
       xutianEssence: Math.max(0, Math.round(Number(p.xutianEssence) || 0)),
       butianPills: Math.max(0, Math.round(Number(p.butianPills) || 0)),
@@ -22636,15 +22703,32 @@
     p.ancients = ancients;
     p.bladeLeech = hasSet3(p, 'blade') ? ((setDetail.ancientBeltSets && setDetail.ancientBeltSets.blade) ? 0.05 : 0.04) : 0;
 
-    // 散修【萬法極意套裝】5 件 (v1.0.91)：含本命技，每持有 1 個不同宗門流派主動神通，獨立終傷 +18%、突破上限冷卻 -6%（最多 3 派＝+54% 獨立終傷、-18% 冷卻！）
+    // 散修【萬法極意套裝】5 件 (v1.0.119 修正含本命技計層)：每持有 1 種不同宗門流派主動神通（含本命技），獨立終傷 +10%、突破上限冷卻 -2%（最多 3 派＝+30% 獨立終傷、-6% 冷卻！）
     p.setRogueBDistinct = 0;
     if (hasSet5(p, 'rogue_b')) {
       const distinctSects = new Set();
       for (const [sid, slv] of Object.entries(p.skills || {})) {
         const sk = SKILLS[sid];
-        if (slv > 0 && sk && sk.type === 'active' && sk.req && sk.req !== 'realm') distinctSects.add(sk.req);
+        if (slv > 0 && sk && sk.type === 'active') {
+          if (sk.req && sk.req !== 'realm') distinctSects.add(sk.req);
+          else if (isInnateSkill(sid, p)) distinctSects.add('rogue_innate');
+        }
       }
       p.setRogueBDistinct = Math.min(3, distinctSects.size);
+    }
+    // v1.0.120 散修【三招同源】：3 格自選主動神通皆同屬「物理（近戰／飛劍）」或皆同屬「法術」時，額外獲得 +30% 獨立終傷！
+    p.rogueMonoType = null;
+    if (p.sectId === 'rogue') {
+      let physAct = 0, magAct = 0;
+      for (const [sid, slv] of Object.entries(p.skills || {})) {
+        if (slv <= 0 || isInnateSkill(sid, p)) continue;
+        const sk = SKILLS[sid];
+        if (!sk || sk.type !== 'active') continue;
+        if (sk.cat === 'melee' || sk.cat === 'ranged') physAct++;
+        else if (sk.cat === 'magic') magAct++;
+      }
+      if (physAct >= 3 && magAct === 0) p.rogueMonoType = 'phys';
+      else if (magAct >= 3 && physAct === 0) p.rogueMonoType = 'magic';
     }
 
     // Legacy placeholder vars kept zeroed for clean stat expressions below
@@ -24204,6 +24288,10 @@
       const ch = p.rootChaosCharges || 0;
       out.push({ key: 'root_chaos', cls: 'pb-realm', tag: '混沌', icon: '🌈', title: '混沌聖靈根・五行歸元劫充能', val: `${ch}/5`, dim: false, active: ch >= 4, dot: false, asc: false });
     }
+    if (p.sectId === 'rogue' && p.rogueMonoType) {
+      const isP = p.rogueMonoType === 'phys';
+      out.push({ key: 'rogue_mono', cls: 'pb-realm', tag: isP ? '純物' : '純法', icon: isP ? '⚔️' : '🔮', title: `散修・三招同源（3 格自選主動皆屬${isP ? '物理' : '法術'}，獨立終傷 +30%）`, val: '+30%', dim: false, active: true, dot: false, asc: false });
+    }
     return out;
   }
 
@@ -24599,11 +24687,12 @@
     const p = state.player, sk = SKILLS[skillId];
     const isRealmGlobalBoosted = skillId === 'nascent_soul' || skillId === 'jindan_pulse' || skillId === 'wind_dash' || skillId === 'qi_veil_burst' || !!(sk && sk.req === 'realm' && (sk.minTier || 0) >= 2);
     const effSectReq = (sk && sk.req && sk.req !== 'realm') ? sk.req : (isRealmGlobalBoosted ? p.sectId : null);
+    const isRogueOmniCat = (p.sectId === 'rogue');
     const useMaxCat = !!opts.useMaxCat || isRealmGlobalBoosted || skillId === 'sp_puppet_assist' || skillId === 'gh_soul_assist' || skillId === 'transmute_aura' || skillId === 'mount_dash' || skillId === 'sword_trait_bolt' || skillId === 'leg_counter_slash' || skillId === 'artifact_aegis' || skillId === 'artifact_thorns' || skillId === 'ghost_dodge_proc' || skillId === 'ghost_set5_soul' || skillId === 'ghost_set5_poison' || skillId === 'spirit_set5_beetle' || skillId === 'root_frost_nova' || skillId === 'tr_poison_pulse' || skillId === 'rogue_set5_swords' || skillId === 'anc_kunpeng_burst' || skillId === 'anc_qiankun_burst';
     const maxPhysCat = Math.max(p.meleeMult || 1, p.rangedMult || 1);
     const maxMagicCat = p.magicMult || 1;
     let catMult = 1;
-    if (useMaxCat) catMult = Math.max(maxPhysCat, maxMagicCat);
+    if (useMaxCat || isRogueOmniCat) catMult = Math.max(maxPhysCat, maxMagicCat);
     else if (sk) { if (sk.cat === 'melee') catMult = p.meleeMult; else if (sk.cat === 'ranged') catMult = p.rangedMult; else if (sk.cat === 'magic') catMult = p.magicMult; }
     const sup = getLevelSuppression(p.level, state.stage.recLv);
     const missingTens = Math.floor(Math.max(0, 1 - p.hp / Math.max(1, p.maxHp)) * 10);
@@ -24647,10 +24736,10 @@
     if (hasSet5(p, 'talisman_c') && (enemy.isBoss || enemy.isMiniBoss || enemy.isNemesis) && effSectReq === 'talisman') dynMult *= (1 + 0.26 * getSet5Amp(p, 'talisman_c'));
     // 修羅上古＊綠套（乾坤玉帶）＋ 虛天殿補天丹 ＋ 天生靈根 ＋ 溢冷轉終傷 ＋ 雙獨立物理/法術終傷乘區！
     const rm = p.rootMods || {};
-    const _indepCatFinal = useMaxCat
+    const _indepCatFinal = (useMaxCat || isRogueOmniCat)
       ? Math.max(p.physFinalMult || 1, p.magicFinalMult || 1)
       : ((isPhys || opts.fromSummon) ? (p.physFinalMult || 1) : isMagic ? (p.magicFinalMult || 1) : Math.max(p.physFinalMult || 1, p.magicFinalMult || 1));
-    dynMult *= (p.ancientSetFinalMult || 1.0) * (p.butianFinalMult || 1.0) * (p.rootFinalMult || 1.0) * (p.xtFinalDmgMult || 1.0) * (p.cdrOverflowFinalMult || 1.0) * _indepCatFinal;
+    dynMult *= (p.ancientSetFinalMult || 1.0) * (p.butianFinalMult || 1.0) * (p.rootFinalMult || 1.0) * (p.xtFinalDmgMult || 1.0) * (p.cdrOverflowFinalMult || 1.0) * _indepCatFinal * ((p.sectId === 'rogue' && p.rogueMonoType) ? 1.30 : 1.0);
     const skillRes = (!opts.isProc && sk && sk.type === 'active') ? getSkillResonance(sk, p) : null;
     if (skillRes && skillRes.dmgPct > 0) dynMult *= (1 + skillRes.dmgPct);
     if ((p.rootDashDmgTimer || 0) > 0 && (rm.dashDmgPct || 0) > 0) dynMult *= (1 + rm.dashDmgPct);
@@ -25947,8 +26036,20 @@
     bl_t5_sky_rend_cleave:   { mode: 'drop',       shape: 'giant_blade',          size: 88,  col: '#f43f5e', dur: 0.64 },
     bl_t5_world_ender:       { mode: 'drop',       shape: 'giant_blade',          size: 92,  col: '#ef4444', dur: 0.66 },
     huashen_shura_cleave:    { mode: 'roar',       shape: 'giant_blade',          size: 86,  col: '#f43f5e', dur: 0.64, onPlayer: true },
-    // 🏮 法寶閣 (v1.0.115 極簡清雅化：移除重複彈出的鐘／印／塔／鼎／葫蘆虛影，僅保留化神大招清透玄天劍)
-    huashen_xuantian_blade:  { mode: 'drop',       shape: 'giant_sword',          size: 56,  col: '#34d399', dur: 0.48 },
+    // 🏮 法寶閣 (全手繪工筆法寶：僅法寶閣門派於 spawnSkillManifest 套用 v1.0.115 極簡化，其他門派／散修原樣保留)
+    spirit_pagoda:           { mode: 'drop',       shape: 'pagoda',               size: 70,  col: '#fde047', dur: 0.58 },
+    golden_bell_shock:       { mode: 'roar',       shape: 'bell',                 size: 68,  col: '#facc15', dur: 0.58, onPlayer: true },
+    sky_seal:                { mode: 'drop',       shape: 'jade_seal',            size: 64,  col: '#eab308', dur: 0.58 },
+    ar_t3_qiankun_pagoda:    { mode: 'drop',       shape: 'pagoda',               size: 76,  col: '#fde047', dur: 0.60 },
+    ar_t3_bell_aegis_wave:   { mode: 'roar',       shape: 'bell',                 size: 72,  col: '#fbbf24', dur: 0.58, onPlayer: true },
+    xutian_cauldron:         { mode: 'drop',       shape: 'cauldron',             size: 74,  col: '#38bdf8', dur: 0.62 },
+    ar_t4_gold_pagoda_zone:  { mode: 'drop',       shape: 'pagoda',               size: 80,  col: '#fde047', dur: 0.64 },
+    ar_t4_chaos_wheels:      { mode: 'roar',       sp: 'mount_golden_lotus',      size: 78,  col: '#fde047', dur: 0.60, onPlayer: true },
+    ancient_seal_rain:       { mode: 'drop',       shape: 'jade_seal',            size: 68,  col: '#f59e0b', dur: 0.60 },
+    ar_t5_celestial_bell:    { mode: 'roar',       shape: 'bell',                 size: 78,  col: '#fbbf24', dur: 0.64, onPlayer: true },
+    ar_t5_xuantian_seal:     { mode: 'drop',       shape: 'cauldron',             size: 78,  col: '#38bdf8', dur: 0.64 },
+    ar_t5_gourd_heavenray:   { mode: 'turret',     shape: 'gourd',                size: 56,  col: '#fde047', dur: 0.58 },
+    huashen_xuantian_blade:  { mode: 'drop',       shape: 'giant_sword',          size: 80,  col: '#34d399', dur: 0.64 },
     // 📜 天符門 (手繪飄飛朱砂靈符 ＋ 空靈火鳳幻影 ＋ 雷虎)
     fire_talisman:           { mode: 'drop',       shape: 'scroll',               size: 48,  col: '#fb923c', dur: 0.46 },
     phoenix_fire_talisman:   { mode: 'swoop',      sp: 'vfx_phantom_phoenix',     size: 102, col: '#fb923c', dur: 0.66, phantom: true },
@@ -26036,17 +26137,21 @@
     if (!state || !state.player) return;
     if (!state.guardians) state.guardians = [];
     const p = state.player, pSkills = p.skills || {};
+    const isArtSect = p.sectId === 'artifact';
     const isRogueOrCommon = (!p.sectId || p.sectId === 'rogue');
     const wanted = [];
     const seen = new Set();
     let relicCnt = 0;
     for (const gs of GUARDIAN_SPECS) {
       if (seen.has(gs.id)) continue;
-      if (gs.role === 'flank_relic' && relicCnt >= 1) continue; // v1.0.115 法寶閣極簡化：常駐最多 1 件精巧法寶，徹底告別擁擠！
+      if (isArtSect && gs.role === 'flank_relic' && relicCnt >= 1) continue; // v1.0.115 僅法寶閣套用極簡化：常駐最多 1 件精巧法寶！
       if (gs.roguePreferred && !isRogueOrCommon) {
-        if (!((pSkills.huashen_time_domain || 0) > 0)) continue;
+        if (!((pSkills.huashen_time_domain || 0) > 0 || (!isArtSect && (pSkills.ar_t4_chaos_wheels || 0) > 0))) continue;
       }
-      if ((gs.requireSpec && p.specId === gs.requireSpec) || gs.skills.some(sid => (pSkills[sid] || 0) > 0)) {
+      const skillHit = gs.skills.some(sid => (pSkills[sid] || 0) > 0)
+        || (!isArtSect && gs.id === 'guard_sword_halo' && (pSkills.huashen_xuantian_blade || 0) > 0)
+        || (!isArtSect && gs.id === 'guard_five_elem' && (pSkills.ar_t4_chaos_wheels || 0) > 0);
+      if ((gs.requireSpec && p.specId === gs.requireSpec) || skillHit) {
         seen.add(gs.id);
         if (gs.role === 'flank_relic') relicCnt++;
         wanted.push(gs);
@@ -26058,7 +26163,7 @@
     const relicSide = {};
     let rSlot = 0;
     for (const spec of wanted) {
-      if (spec.role === 'flank_relic') {
+      if (isArtSect && spec.role === 'flank_relic') {
         relicSide[spec.id] = (rSlot === 0) ? { ox: 102, oy: -46 } : { ox: -102, oy: -46 };
         rSlot++;
       }
@@ -26481,8 +26586,12 @@
   function spawnSkillManifest(sid, p, near, aim, aoe) {
     // Plan A: If a living persistent Guardian/Carrier ALREADY represents this skill, trigger its heroic cast animation instead of spawning a short flickering ghost!
     if (triggerGuardianAction(sid, near, aim)) return;
-    const cfg = SKILL_MANIFEST_MAP[sid];
-    if (!cfg || !state) return;
+    const rawCfg = SKILL_MANIFEST_MAP[sid];
+    if (!rawCfg || !state) return;
+    // v1.0.115: 僅法寶閣門派套用極簡化（移除鐘／印／塔／鼎／葫蘆重複虛影，僅留清透玄天劍）；其他門派／散修完全原樣保留！
+    const isArtOnly = !!(p && p.sectId === 'artifact');
+    if (isArtOnly && SKILLS[sid] && SKILLS[sid].req === 'artifact' && sid !== 'huashen_xuantian_blade') return;
+    const cfg = (isArtOnly && sid === 'huashen_xuantian_blade') ? { ...rawCfg, size: 56, dur: 0.48 } : rawCfg;
     if (!state.vfxThrottle) state.vfxThrottle = Object.create(null);
     const nowT = state.time || 0;
     const thKey = 'man_' + sid;
@@ -28353,12 +28462,27 @@
 
     // 3. Active vs Passive synergy & build-filling strategy
     if (sk.type === 'active') {
-      const isOmniRealm = (sk.req === 'realm' && (sk.minTier || 0) >= 3);
+      const isOmniRealm = (sk.req === 'realm' && (sk.minTier || 0) >= 3) || p.sectId === 'rogue';
       if (isOmniRealm) score += 22 + Math.min(20, Math.max(0, (Math.max(mults.melee, mults.magic, mults.ranged) - 1) * 12));
       else if (sk.cat === domCat) score += 24 + Math.min(22, Math.max(0, (mults[sk.cat] - 1) * 14));
       else if (p.sectId && p.sectId !== 'rogue' && sk.cat && sk.cat !== domCat) score -= 10;
       if (curLv === 0 && actCnt < maxAct) {
         score += actCnt < Math.min(3, maxAct) ? 28 : 18;
+        // v1.0.120 散修【三招同源】AI 引導：若已選主動皆屬同一大系（全物理或全法術），優先同系湊滿 +30% 獨立終傷！
+        if (p.sectId === 'rogue' && actCnt > 0) {
+          let exPhys = 0, exMag = 0;
+          for (const id of getActiveSkillIds(p)) {
+            if (isInnateSkill(id, p)) continue;
+            const ex = SKILLS[id];
+            if (!ex) continue;
+            if (ex.cat === 'melee' || ex.cat === 'ranged') exPhys++;
+            else if (ex.cat === 'magic') exMag++;
+          }
+          const candIsPhys = (sk.cat === 'melee' || sk.cat === 'ranged');
+          const candIsMag = (sk.cat === 'magic');
+          if (exPhys > 0 && exMag === 0 && candIsPhys) score += 26;
+          else if (exMag > 0 && exPhys === 0 && candIsMag) score += 26;
+        }
       } else if (curLv > 0) {
         const hasA7 = getActiveSkillIds(p).some(id => (p.skills[id] || 0) >= MAX_SKILL_LEVEL);
         const hasP7 = getPassiveSkillIds(p).some(id => (p.skills[id] || 0) >= MAX_SKILL_LEVEL);
@@ -31801,16 +31925,17 @@
           }
         }
       } else if (pk.kind === 'loot') {
-        const it = pk.item, rd = RARITIES[it.rarity];
-        // 築基期（tier >= 2）起，秘境打到的白裝與藍裝自動換成靈石，保持儲物袋清爽！
-        if ((p.realmTier || 0) >= 2 && (it.rarity === 'common' || it.rarity === 'magic')) {
+        const it = pk.item;
+        // v1.0.118 拾取自動直售完全由裝備欄「⚡ 拾取直售」欄位控制（取消舊版依境界自動賣白藍）
+        const autoSellMax = getAutoSellMaxRank();
+        if (autoSellMax >= 0 && getItemTierRank(it) <= autoSellMax) {
           const sv = getSellValue(it);
           state.stonesEarned += sv;
           state.autoSoldLowCnt = (state.autoSoldLowCnt || 0) + 1;
           state.autoSoldLowStones = (state.autoSoldLowStones || 0) + sv;
           if (!batchMode) {
             sfx.gem();
-            addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}💰 ${rd.name}換錢 +${sv}💎`, '#fde047', 13);
+            addFloatText(fx, fy - 34, `${byPet ? '🐾' : ''}💰 ${getItemRarityLabel(it)}直售 +${sv}💎`, '#fde047', 13);
           }
         } else if (saveData.bag.length < MAX_BAG_SLOTS) {
           saveData.bag.push(it); state.lootedThisRun.push(it);
@@ -32503,12 +32628,13 @@
             }
             continue;
           }
+          const isArtPlayer = !!(p && p.sectId === 'artifact');
           if (fx.kind === 'seal') {
             if (_floorDrawn >= _floorCap) continue;
             _floorDrawn++;
             const rr = Math.max(48, (fx.r || 88) * (0.80 + inv * 0.24));
             const al = Math.min(0.84, holdA * vc.zoneAlpha * 0.88);
-            if (sSect === 'artifact') {
+            if (isArtPlayer && sSect === 'artifact') {
               // v1.0.115 法寶閣極簡鎮印：單道清透細外框，不畫厚重方塊印章貼圖
               ctx.save(); ctx.translate(fx.x, fx.y + 4); ctx.scale(1, 0.68);
               ctx.strokeStyle = `rgba(253,224,71,${(0.26 * al).toFixed(3)})`; ctx.lineWidth = 1.4;
@@ -32520,15 +32646,15 @@
                 : sSect === 'spirit' ? 'vfx_crack_magma'
                 : sSect === 'ghost' ? 'vfx_arr_ghost'
                 : 'vfx_seal_jade';
-              const sealAl = spKey === 'vfx_seal_jade' ? al * 0.28 : al;
-              _drawVfxSp(spKey, fx.x, fx.y + 4, rr * 1.88, rr * 1.88, sSect === 'ghost' ? inv * 0.35 : 0, sealAl, _vfxBlend, false, 0.70);
+              const sealAl = spKey === 'vfx_seal_jade' ? al * 0.44 : al;
+              _drawVfxSp(spKey, fx.x, fx.y + 4, rr * 2.05, rr * 2.05, sSect === 'ghost' ? inv * 0.35 : 0, sealAl, _vfxBlend, false, 0.70);
             }
           } else if (fx.kind === 'pillar' && fx.major) {
             if (_floorDrawn >= _floorCap) continue;
             _floorDrawn++;
             const rr = Math.max(36, (fx.r || 62) * (0.74 + inv * 0.28));
             const al = Math.min(0.76, holdA * vc.zoneAlpha * 0.80);
-            if (sSect === 'artifact') {
+            if (isArtPlayer && sSect === 'artifact') {
               // v1.0.115 法寶閣寒焰柱／光柱地面僅留單圈細漣漪，不炸繁雜冰裂／雷爆貼圖
               ctx.save(); ctx.translate(fx.x, fx.y + 4); ctx.scale(1, 0.66);
               ctx.strokeStyle = isIceCol ? `rgba(125,211,252,${(0.32 * al).toFixed(3)})` : `rgba(253,224,71,${(0.30 * al).toFixed(3)})`;
@@ -32549,7 +32675,7 @@
             _floorDrawn++;
             const rr = Math.max(36, (fx.r || 72) * (0.64 + inv * 0.38));
             const al = Math.min(0.72, holdA * vc.zoneAlpha * 0.76);
-            if (sSect === 'artifact') {
+            if (isArtPlayer && sSect === 'artifact') {
               // v1.0.115 法寶閣極簡波紋：單道清脆外擴細環，不再閃爍密密麻麻的法陣貼圖
               ctx.save(); ctx.translate(fx.x, fx.y + 4); ctx.scale(1, 0.68);
               ctx.strokeStyle = isIceCol ? `rgba(125,211,252,${(0.34 * al).toFixed(3)})` : `rgba(253,224,71,${(0.32 * al).toFixed(3)})`;
@@ -32561,6 +32687,7 @@
                 : sSect === 'blade' ? 'vfx_crack_magma'
                 : sSect === 'spirit' ? 'vfx_arr_spirit'
                 : sSect === 'ghost' ? 'vfx_arr_ghost'
+                : sSect === 'artifact' ? (isIceCol ? 'vfx_crack_frost' : 'vfx_arr_artifact')
                 : sSect === 'talisman' ? (isIceCol ? 'vfx_crack_frost' : isFireCol ? 'vfx_burst_fire' : 'vfx_burst_thunder')
                 : (isIceCol ? 'vfx_crack_frost' : isFireCol ? 'vfx_burst_fire' : 'vfx_arr_artifact');
               const rScale = spKey === 'vfx_burst_fire' ? 0.56 : (spKey === 'vfx_crack_frost' ? 0.58 : 0.86);
@@ -32795,23 +32922,32 @@
         ctx.fill(); ctx.stroke();
         ctx.restore();
       } else if (z.kind === 'ice_flame') {
-        // v1.0.115 極簡乾藍冰焰：純淨單層冰藍外框（無中心貼圖、無濃霧填色，敵人彈幕 100% 清透）
-        const zDamp = state.zones.length >= 2 ? 0.58 : 1.0;
-        const ig = ctx.createRadialGradient(0, 0, z.r * 0.82, 0, 0, z.r);
-        ig.addColorStop(0, 'rgba(56,189,248,0)');
-        ig.addColorStop(1, `rgba(125,211,252,${(0.065 * zDamp).toFixed(3)})`);
-        ctx.fillStyle = ig; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = `rgba(125,211,252,${(0.38 * zDamp).toFixed(3)})`; ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.arc(0, 0, z.r * 0.98, 0, Math.PI * 2); ctx.stroke();
+        if (p && p.sectId === 'artifact') {
+          // v1.0.115 僅法寶閣套用極簡乾藍冰焰：純淨單層冰藍外框
+          const zDamp = state.zones.length >= 2 ? 0.58 : 1.0;
+          const ig = ctx.createRadialGradient(0, 0, z.r * 0.82, 0, 0, z.r);
+          ig.addColorStop(0, 'rgba(56,189,248,0)');
+          ig.addColorStop(1, `rgba(125,211,252,${(0.065 * zDamp).toFixed(3)})`);
+          ctx.fillStyle = ig; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = `rgba(125,211,252,${(0.38 * zDamp).toFixed(3)})`; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(0, 0, z.r * 0.98, 0, Math.PI * 2); ctx.stroke();
+        } else {
+          // Plan A: Calm slow-drifting crystalline frost carving (zero blinding glare!)
+          _drawVfxSp('vfx_crack_frost', 0, 0, z.r * 1.98, z.r * 1.98, state.time * 0.14, 0.48, _vfxBlend);
+        }
       } else if (z.kind === 'pagoda') {
-        // v1.0.115 極簡鎮妖塔／萬寶大陣：純淨單層金框（去內層貼圖與雙虛線環，絕不疊環花眼）
-        const zDamp = state.zones.length >= 2 ? 0.56 : 1.0;
-        const pg = ctx.createRadialGradient(0, 0, z.r * 0.82, 0, 0, z.r);
-        pg.addColorStop(0, 'rgba(250,204,21,0)');
-        pg.addColorStop(1, `rgba(253,224,71,${(0.06 * zDamp).toFixed(3)})`);
-        ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = `rgba(253,224,71,${(0.38 * zDamp).toFixed(3)})`; ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.arc(0, 0, z.r * 0.98, 0, Math.PI * 2); ctx.stroke();
+        if (p && p.sectId === 'artifact') {
+          // v1.0.115 僅法寶閣套用極簡鎮妖塔／萬寶大陣：純淨單層金框
+          const zDamp = state.zones.length >= 2 ? 0.56 : 1.0;
+          const pg = ctx.createRadialGradient(0, 0, z.r * 0.82, 0, 0, z.r);
+          pg.addColorStop(0, 'rgba(250,204,21,0)');
+          pg.addColorStop(1, `rgba(253,224,71,${(0.06 * zDamp).toFixed(3)})`);
+          ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(0, 0, z.r, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = `rgba(253,224,71,${(0.38 * zDamp).toFixed(3)})`; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(0, 0, z.r * 0.98, 0, Math.PI * 2); ctx.stroke();
+        } else {
+          _drawVfxSp('vfx_arr_artifact', 0, 0, z.r * 2.04, z.r * 2.04, state.time * 0.20, 0.78, _vfxBlend);
+        }
       } else if (z.kind === 'array') {
         const isSpiritZ = z.sid && (z.sid === 'sp_t5_myriad_beast_zm' || z.sid.startsWith('sp_'));
         _drawVfxSp(isSpiritZ ? 'vfx_arr_spirit' : 'vfx_arr_sword', 0, 0, z.r * 2.06, z.r * 2.06, state.time * 0.22, 0.80, _vfxBlend);
@@ -33005,20 +33141,21 @@
 
     // Ground Rings & Dash Previews beneath 2.5D Y-Sorted Entities
     if ((p.huashenDomainTimer || 0) > 0) {
-      // v1.0.115 Refined Open-Center Huashen Heaven-Earth Realm Formation (ultra-minimal outer halo for Artifact Pavilion!)
+      // v1.0.115: 僅法寶閣套用極簡化神外環；其他門派完整恢復原版雙層天地元氣法陣！
       const hFade = Math.min(1, p.huashenDomainTimer / 0.45);
-      const hasFollowZone = state.zones.some(z => z.followPlayer || z.follow);
-      const isArtH = p.sectId === 'artifact';
-      const hAl = Math.min(0.62, hFade * (hasFollowZone ? 0.34 : 0.54) * vc.zoneAlpha);
-      const hOuter = Math.min(620, Math.round(Math.min(330, 235 * (p.aoeMult || 1)) * 1.90));
-      if (isArtH) {
+      if (p.sectId === 'artifact') {
+        const hasFollowZone = state.zones.some(z => z.followPlayer || z.follow);
+        const hAl = Math.min(0.62, hFade * (hasFollowZone ? 0.34 : 0.54) * vc.zoneAlpha);
+        const hOuter = Math.min(620, Math.round(Math.min(330, 235 * (p.aoeMult || 1)) * 1.90));
         ctx.save(); ctx.translate(p.x, p.y + 4); ctx.scale(1, 0.72);
         ctx.strokeStyle = `rgba(94,234,212,${(0.32 * hAl).toFixed(3)})`; ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.arc(0, 0, hOuter * 0.48, 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
       } else {
-        _drawVfxSp('vfx_arr_sword', p.x, p.y + 4, hOuter, hOuter, state.time * 0.20, hAl * 0.72, _vfxBlend, false, 0.72);
-        _drawVfxSp('vfx_arr_artifact', p.x, p.y + 4, Math.round(hOuter * 0.84), Math.round(hOuter * 0.84), -state.time * 0.24, hAl * 0.32, _vfxBlend, false, 0.72);
+        const hAl = Math.min(0.84, hFade * 0.76 * vc.zoneAlpha);
+        const hOuter = Math.min(640, Math.round(Math.min(340, 240 * (p.aoeMult || 1)) * 1.92));
+        _drawVfxSp('vfx_arr_sword', p.x, p.y + 4, hOuter, hOuter, state.time * 0.24, hAl, _vfxBlend, false, 0.72);
+        _drawVfxSp('vfx_arr_artifact', p.x, p.y + 4, Math.round(hOuter * 0.84), Math.round(hOuter * 0.84), -state.time * 0.30, hAl * 0.62, _vfxBlend, false, 0.72);
       }
     }
     if (autoHunt) {
@@ -33047,11 +33184,12 @@
     for (const sid of ['dageng_array', 'iron_shields']) {
       const lv = p.skills[sid]; if (!lv) continue;
       const isSw = sid === 'dageng_array', isTr = isSkillTransmuted(sid), cfg = getOrbitConfig(sid, lv, p);
+      const isArtSh = (!isSw && p.sectId === 'artifact');
       ctx.save(); ctx.translate(p.x, p.y);
-      ctx.strokeStyle = isSw
-        ? (isTr ? 'rgba(250,204,21,0.52)' : 'rgba(94,234,212,0.40)')
-        : (isTr ? 'rgba(250,204,21,0.24)' : 'rgba(250,204,21,0.16)');
-      ctx.lineWidth = isSw ? (isTr ? 2.0 : 1.4) : 1.0;
+      ctx.strokeStyle = isArtSh
+        ? (isTr ? 'rgba(250,204,21,0.24)' : 'rgba(250,204,21,0.16)')
+        : (isTr ? 'rgba(250,204,21,0.58)' : (isSw ? 'rgba(94,234,212,0.44)' : 'rgba(250,204,21,0.40)'));
+      ctx.lineWidth = isArtSh ? 1.0 : (isTr ? 2.2 : 1.5);
       ctx.beginPath(); ctx.arc(0, 0, cfg.rad, 0, Math.PI * 2); ctx.stroke();
       if (cfg.innerRad < cfg.rad) { ctx.beginPath(); ctx.arc(0, 0, cfg.innerRad, 0, Math.PI * 2); ctx.stroke(); }
       ctx.restore();
@@ -33359,13 +33497,14 @@
         yEntities.push({
           y: oy + 12,
           fn: () => {
+            const isArtSh = (!isSw && p.sectId === 'artifact');
             if (isSw) {
-              // Sheer, airy silk wake for Sword Sect flying swords
+              // Sheer, airy silk wake for Sword Sect flying swords (exact pre-v1.0.111!)
               ctx.save(); ctx.translate(p.x, p.y); ctx.lineCap = 'round';
-              ctx.strokeStyle = isTr ? 'rgba(253,224,71,0.50)' : 'rgba(94,234,212,0.46)';
-              ctx.lineWidth = isTr ? 2.5 : 1.9;
+              ctx.strokeStyle = isTr ? 'rgba(253,224,71,0.52)' : 'rgba(94,234,212,0.48)';
+              ctx.lineWidth = isTr ? 2.6 : 2.0;
               ctx.beginPath(); ctx.arc(0, 0, ringR, a - 0.42, a); ctx.stroke();
-              ctx.strokeStyle = 'rgba(255,255,255,0.52)'; ctx.lineWidth = 0.9;
+              ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 0.9;
               ctx.beginPath(); ctx.arc(0, 0, ringR, a - 0.24, a); ctx.stroke();
               ctx.restore();
               // Hand-painted Green-Bamboo Flying Sword oriented cleanly along tangent!
@@ -33375,8 +33514,8 @@
                 ctx.beginPath(); ctx.moveTo(0, -15); ctx.lineTo(3.2, 3); ctx.lineTo(-3.2, 3); ctx.closePath(); ctx.fill(); ctx.stroke();
                 ctx.restore();
               }
-            } else {
-              // v1.0.115 極簡玄鐵飛盾：去除繞身拖尾線、精巧 0.72x 呈現，主角周圍俐落乾淨
+            } else if (isArtSh) {
+              // v1.0.115 僅法寶閣套用極簡玄鐵飛盾：去除繞身拖尾線、精巧 0.72x 呈現
               ctx.save(); ctx.globalAlpha = 0.74; ctx.translate(ox, oy); ctx.rotate(a + Math.PI / 2); ctx.scale(isTr ? 0.80 : 0.72, isTr ? 0.80 : 0.72); ctx.lineJoin = 'round';
               const sg = ctx.createLinearGradient(-8, -10, 8, 10);
               sg.addColorStop(0, isTr ? '#f2cf6c' : '#e0b454'); sg.addColorStop(1, isTr ? '#b86828' : '#9c6828');
@@ -33384,6 +33523,25 @@
               ctx.beginPath(); ctx.moveTo(0, -11.2); ctx.lineTo(8.8, -5.6); ctx.lineTo(8.8, 5.6); ctx.lineTo(0, 11.2); ctx.lineTo(-8.8, 5.6); ctx.lineTo(-8.8, -5.6); ctx.closePath(); ctx.fill(); ctx.stroke();
               ctx.fillStyle = isTr ? '#f4d2f8' : GB_IVORY;
               ctx.beginPath(); ctx.arc(0, 0, 2.2, 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+            } else {
+              // Non-artifact players (e.g. Rogue) keep exact pre-v1.0.111 iron shields
+              ctx.save(); ctx.translate(p.x, p.y); ctx.lineCap = 'round';
+              ctx.strokeStyle = isTr ? 'rgba(253,224,71,0.52)' : 'rgba(250,204,21,0.42)';
+              ctx.lineWidth = isTr ? 2.6 : 2.0;
+              ctx.beginPath(); ctx.arc(0, 0, ringR, a - 0.42, a); ctx.stroke();
+              ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 0.9;
+              ctx.beginPath(); ctx.arc(0, 0, ringR, a - 0.24, a); ctx.stroke();
+              ctx.restore();
+              ctx.save(); ctx.translate(ox, oy); ctx.rotate(a + Math.PI / 2); ctx.scale(isTr ? 1.15 : 1.05, isTr ? 1.15 : 1.05); ctx.lineJoin = 'round';
+              const sg = ctx.createLinearGradient(-8, -10, 8, 10);
+              sg.addColorStop(0, isTr ? '#f2cf6c' : '#e0b454'); sg.addColorStop(1, isTr ? '#b86828' : '#9c6828');
+              ctx.fillStyle = sg; ctx.strokeStyle = GB_INK; ctx.lineWidth = 1.4;
+              ctx.beginPath(); ctx.moveTo(0, -11.2); ctx.lineTo(8.8, -5.6); ctx.lineTo(8.8, 5.6); ctx.lineTo(0, 11.2); ctx.lineTo(-8.8, 5.6); ctx.lineTo(-8.8, -5.6); ctx.closePath(); ctx.fill(); ctx.stroke();
+              ctx.strokeStyle = isTr ? '#e2a6e6' : GB_IVORY; ctx.lineWidth = 0.9;
+              ctx.beginPath(); ctx.moveTo(0, -7.8); ctx.lineTo(6.0, -3.8); ctx.lineTo(6.0, 3.8); ctx.lineTo(0, 7.8); ctx.lineTo(-6.0, 3.8); ctx.lineTo(-6.0, -3.8); ctx.closePath(); ctx.stroke();
+              ctx.fillStyle = isTr ? '#f4d2f8' : GB_IVORY; ctx.strokeStyle = GB_INK; ctx.lineWidth = 0.85;
+              ctx.beginPath(); ctx.arc(0, 0, 2.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
               ctx.restore();
             }
           }
@@ -34057,21 +34215,20 @@
               const mouthX = g.x + (isCaul ? (g.tx >= g.x ? 22 : -22) : g.facing * (sp.size * 0.25));
               const mouthY = bodyYCur + (isCaul ? 4 : isGh ? 6 : -8);
               const bAng = Math.atan2(g.ty - mouthY, g.tx - mouthX);
-              const bLen = Math.min(isCaul ? 225 : 310, Math.max(95, Math.hypot(g.tx - mouthX, g.ty - mouthY) + 18));
+              const bLen = Math.min(310, Math.max(115, Math.hypot(g.tx - mouthX, g.ty - mouthY) + 22));
               ctx.save(); ctx.translate(mouthX, mouthY); ctx.rotate(bAng);
               ctx.globalCompositeOperation = _vfxBlend;
-              const cOut = isCaul ? 'rgba(14,165,233,0.34)' : isGh ? 'rgba(168,85,247,0.64)' : 'rgba(239,68,68,0.70)';
-              const cMid = isCaul ? 'rgba(125,211,252,0.48)' : isGh ? 'rgba(74,222,128,0.86)' : 'rgba(251,146,60,0.92)';
-              const cCore = isCaul ? '#e0f2fe' : isGh ? '#e9d5ff' : '#fef08a';
-              const coneW = isCaul ? 28 : isGh ? 48 : 54;
+              const cOut = isGh ? 'rgba(168,85,247,0.64)' : 'rgba(239,68,68,0.70)';
+              const cMid = isGh ? 'rgba(74,222,128,0.86)' : 'rgba(251,146,60,0.92)';
+              const cCore = isGh ? '#e9d5ff' : '#fef08a';
+              const coneW = isGh ? 48 : 54;
               const cg = ctx.createLinearGradient(0, 0, bLen, 0);
               cg.addColorStop(0, cCore); cg.addColorStop(0.42, cMid); cg.addColorStop(0.86, cOut); cg.addColorStop(1, 'rgba(0,0,0,0)');
-              ctx.globalAlpha = (isCaul ? 0.38 : 0.94) * bFade; ctx.fillStyle = cg;
-              ctx.beginPath(); ctx.moveTo(0, isCaul ? -3 : -6); ctx.lineTo(bLen, -coneW); ctx.quadraticCurveTo(bLen + 14, 0, bLen, coneW); ctx.lineTo(0, isCaul ? 3 : 6); ctx.closePath(); ctx.fill();
-              ctx.strokeStyle = cCore; ctx.lineWidth = isCaul ? 1.5 : 3.2; ctx.globalAlpha = (isCaul ? 0.42 : 0.90) * bFade;
+              ctx.globalAlpha = 0.94 * bFade; ctx.fillStyle = cg;
+              ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(bLen, -coneW); ctx.quadraticCurveTo(bLen + 18, 0, bLen, coneW); ctx.lineTo(0, 6); ctx.closePath(); ctx.fill();
+              ctx.strokeStyle = cCore; ctx.lineWidth = 3.2; ctx.globalAlpha = 0.90 * bFade;
               for (let fl = -1; fl <= 1; fl++) {
-                if (isCaul && fl === 0) continue;
-                const fyEnd = fl * coneW * 0.56 + Math.sin(state.time * 24 + fl * 2.1) * (isCaul ? 5 : 9);
+                const fyEnd = fl * coneW * 0.56 + Math.sin(state.time * 24 + fl * 2.1) * 9;
                 ctx.beginPath(); ctx.moveTo(2, 0); ctx.quadraticCurveTo(bLen * 0.5, fyEnd * 0.4, bLen * 0.92, fyEnd); ctx.stroke();
               }
               ctx.restore();
@@ -34132,7 +34289,7 @@
               const ox = g.x + (isGourd ? Math.cos(rotCur) * 18 : g.facing * (sp.size * 0.24));
               const oy = bodyYCur + (isGourd ? Math.sin(rotCur) * 18 : 4);
               const bAng = Math.atan2(g.ty - oy, g.tx - ox);
-              const bLen = Math.min(isGourd ? 250 : 330, Math.max(105, Math.hypot(g.tx - ox, g.ty - oy) + (isGourd ? 22 : 12)));
+              const bLen = Math.min(isGourd ? 250 : 330, Math.max(isGourd ? 105 : 120, Math.hypot(g.tx - ox, g.ty - oy) + (isGourd ? 22 : 12)));
               ctx.save(); ctx.translate(ox, oy); ctx.rotate(bAng);
               ctx.globalCompositeOperation = _vfxBlend;
               if (isGourd) {
@@ -34198,8 +34355,10 @@
           const sc = inv < 0.18 ? (0.76 + (inv / 0.18) * 0.28) : (1.04 - (inv - 0.18) * 0.08);
           const mSp = fx.sp ? getInkSprite(fx.sp) : null;
           ctx.save();
-          const isSoftM = (fx.shape === 'bell' || fx.shape === 'jade_seal' || fx.shape === 'pagoda' || fx.shape === 'cauldron' || fx.shape === 'gourd');
-          ctx.globalAlpha = Math.min(0.76, holdA * vc.alphaBoost * (isSoftM ? 0.36 : 0.74));
+          const isSoftM = (p && p.sectId === 'artifact')
+            ? (fx.shape === 'bell' || fx.shape === 'jade_seal' || fx.shape === 'pagoda' || fx.shape === 'cauldron' || fx.shape === 'gourd')
+            : (fx.shape === 'bell' || fx.shape === 'jade_seal');
+          ctx.globalAlpha = Math.min(0.76, holdA * vc.alphaBoost * (isSoftM ? ((p && p.sectId === 'artifact') ? 0.36 : 0.38) : 0.74));
           ctx.translate(dx, dy); ctx.scale(sc, sc);
           if (mSp) {
             const fit = sz / Math.max(mSp.w, mSp.h);
@@ -34291,9 +34450,9 @@
           ctx.beginPath(); ctx.roundRect(-5.5, -9, 11, 18, 1.5); ctx.fill(); ctx.stroke();
         }
       } else if (pr.kind === 'blade_disc') {
-        const isArtPr = !!(pr.sid && SKILLS[pr.sid] && SKILLS[pr.sid].req === 'artifact');
+        const isArtPr = !!(p && p.sectId === 'artifact' && pr.sid && SKILLS[pr.sid] && SKILLS[pr.sid].req === 'artifact');
         if (isArtPr) {
-          // v1.0.115 法寶閣極簡金輪：小巧清透單細環（去粗黑框與內層重疊弧）
+          // v1.0.115 僅法寶閣套用極簡金輪：小巧清透單細環
           const rr = Math.min(10.5, Math.max(7.5, (pr.r || 14) * 0.56));
           ctx.globalAlpha *= 0.52;
           ctx.strokeStyle = pCol; ctx.lineWidth = 1.6;
@@ -34331,9 +34490,9 @@
         ctx.fillStyle = '#5eead4'; ctx.beginPath(); ctx.arc(5.0, -2.1, 1.8, 0, Math.PI * 2); ctx.arc(5.0, 2.1, 1.8, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(5.4, -2.1, 0.8, 0, Math.PI * 2); ctx.arc(5.4, 2.1, 0.8, 0, Math.PI * 2); ctx.fill();
       } else if (pr.kind === 'wave' || pr.kind === 'beam_wave') {
-        const isArtPr = !!(pr.sid && SKILLS[pr.sid] && SKILLS[pr.sid].req === 'artifact');
+        const isArtPr = !!(p && p.sectId === 'artifact' && pr.sid && SKILLS[pr.sid] && SKILLS[pr.sid].req === 'artifact');
         if (isArtPr) {
-          // v1.0.115 法寶閣極簡氣浪（八靈尺／碧玉淨瓶）：清瘦單道新月弧線，去厚重劍氣貼圖
+          // v1.0.115 僅法寶閣套用極簡氣浪（八靈尺／碧玉淨瓶）：清瘦單道新月弧線
           ctx.globalAlpha *= 0.56; ctx.lineCap = 'round';
           const rr = Math.min(20, Math.max(12, pr.r * 0.62));
           ctx.strokeStyle = pCol; ctx.lineWidth = 2.2;
@@ -34344,9 +34503,9 @@
           const isRed = /ef4444|f43f5e|dc2626|fb7185|f97316|fb923c/i.test(pr.color || '');
           const isPurp = /a855f7|c084fc|e879f9|4ade80/i.test(pr.color || '');
           const spK = isRed ? 'vfx_slash_blade' : isPurp ? 'vfx_slash_ghost' : 'vfx_slash_sword';
-          const ww = Math.max(20, pr.r * 1.12), wh = Math.max(30, pr.r * 1.88);
+          const ww = Math.max(24, pr.r * 1.15), wh = Math.max(38, pr.r * 1.95);
           if (!_drawVfxSp(spK, 4, 0, ww, wh, 0, 0.94, _vfxBlend)) {
-            ctx.lineCap = 'round'; ctx.strokeStyle = pCol; ctx.lineWidth = 4.2; ctx.beginPath(); ctx.arc(0, 0, pr.r * 0.78, -0.85, 0.85); ctx.stroke();
+            ctx.lineCap = 'round'; ctx.strokeStyle = pCol; ctx.lineWidth = 4.2; ctx.beginPath(); ctx.arc(0, 0, pr.r * 0.82, -0.95, 0.95); ctx.stroke();
           }
         }
       } else {
@@ -34458,7 +34617,7 @@
           ctx.strokeStyle = fCol; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.arc(0, 0, oR, -fx.spread * 0.5, fx.spread * 0.5); ctx.stroke();
         }
       } else if (fx.kind === 'beam') {
-        const isArtB = fxSect === 'artifact';
+        const isArtB = !!(p && p.sectId === 'artifact' && fxSect === 'artifact');
         const len = fx.len || 360, hw = isArtB ? Math.min(5.5, (fx.halfW || 10) * 0.36) : Math.min(18, (fx.halfW || 14) * (0.50 + holdA * 0.50));
         ctx.translate(fx.x, fx.y); ctx.rotate(fx.ang);
         if (isArtB) {
@@ -34482,7 +34641,7 @@
           _drawVfxSp('vfx_hit_star', 0, 0, hw * 3.2, hw * 3.2, state.time * 3, 0.90, _vfxBlend);
         }
       } else if (fx.kind === 'pillar') {
-        if (fxSect === 'artifact') {
+        if (p && p.sectId === 'artifact' && fxSect === 'artifact') {
           // v1.0.115 法寶閣極簡寒焰／玄天落柱：乾淨直落清光細線（去折線閃電分叉與爆星）
           const pH = 105;
           ctx.globalAlpha *= 0.48; ctx.lineCap = 'round';
@@ -34532,8 +34691,8 @@
           }
         } else if (fxSect === 'ghost') {
           _drawVfxSp('vfx_slash_ghost', fx.x + rr * 0.16, fx.y, rr * 0.92, rr * 1.42, inv * 0.6, 0.92, _vfxBlend);
-        } else if (fxSect === 'artifact') {
-          // v1.0.115 法寶閣極簡鎮印：地面細框已於 Floor Layer 呈現，上層不再重複彈出浮空玉印貼圖
+        } else if (p && p.sectId === 'artifact' && fxSect === 'artifact') {
+          // v1.0.115 僅法寶閣極簡鎮印：地面細框已於 Floor Layer 呈現，上層不再重複彈出浮空玉印貼圖
         } else {
           // Realm: Translucent celadon-jade Dragon Seal briefly descending at the upper-left corner, dissolving swiftly!
           if (inv < 0.68) {
@@ -34552,8 +34711,8 @@
           _drawVfxSp(spK, fx.x + Math.cos(sa) * rad * 0.58, fx.y + Math.sin(sa) * rad * 0.58, fx.r * 0.74, fx.r * 1.30, sa, 0.92, _vfxBlend);
         }
       } else if (fx.kind === 'lightning') {
-        // Razor-crisp forked electric chain filaments (v1.0.111 法寶閣鏡光折光收斂為清雅細金線!)
-        const isArtCh = fxSect === 'artifact';
+        // Razor-crisp forked electric chain filaments (v1.0.115 僅法寶閣套用極簡細金線!)
+        const isArtCh = !!(p && p.sectId === 'artifact' && fxSect === 'artifact');
         const drawBolt = (col, lw, jit = 1) => {
           ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.beginPath();
           for (let i = 0; i < fx.pts.length - 1; i++) {
@@ -34652,8 +34811,10 @@
         ctx.translate(dx, dy);
         if (rot) ctx.rotate(rot);
         ctx.scale(flip ? -sc : sc, sc);
-        if (fx.shape === 'bell' || fx.shape === 'jade_seal' || fx.shape === 'pagoda' || fx.shape === 'cauldron' || fx.shape === 'gourd') {
-          ctx.globalAlpha *= 0.40;
+        if ((p && p.sectId === 'artifact')
+          ? (fx.shape === 'bell' || fx.shape === 'jade_seal' || fx.shape === 'pagoda' || fx.shape === 'cauldron' || fx.shape === 'gourd')
+          : (fx.shape === 'bell' || fx.shape === 'jade_seal')) {
+          ctx.globalAlpha *= (p && p.sectId === 'artifact') ? 0.40 : 0.42;
         } else if (fx.phantom) {
           ctx.globalCompositeOperation = _vfxBlend;
           ctx.globalAlpha *= 0.68;
@@ -35003,6 +35164,26 @@
     { id: 'none', label: '🛡️ 僅售+0',     border: '#64748b', color: '#e2e8f0', bg: 'rgba(30,41,59,0.65)', desc: '嚴格保護所有 +1 以上強化裝，僅一鍵賣出未強化(+0)裝備' },
     { id: 'all',  label: '🔥 含全部強化', border: '#f97316', color: '#fed7aa', bg: 'rgba(124,45,18,0.55)', desc: '允許一鍵賣出所有未鎖定、未鑲魔核的強化裝（含親手精煉與舊版強化裝；點擊含強化裝時會要求二次確認）' },
   ];
+  const AUTO_SELL_RANK_META = {
+    '-1': { label: '關閉',           color: '#cbd5e1', border: 'rgba(148,163,184,0.42)', hint: '全部裝備皆拾取入袋' },
+    '0':  { label: '⚪ 凡品以下',     color: '#e2e8f0', border: '#94a3b8',               hint: '拾取凡品自動賣出換靈石' },
+    '1':  { label: '🔵 靈品以下',     color: '#93c5fd', border: '#3b82f6',               hint: '拾取白／藍裝自動賣出' },
+    '2':  { label: '🟡 珍品以下',     color: '#fde047', border: '#eab308',               hint: '拾取白～黃裝自動賣出' },
+    '3':  { label: '🟠 暗金以下',     color: '#fdba74', border: '#f97316',               hint: '拾取普通暗金以下自動賣出，保留真暗金以上' },
+    '4':  { label: '🟣 真＊暗金以下', color: '#e9d5ff', border: '#a855f7',               hint: '拾取真暗金以下自動賣出，保留綠套／上古' },
+    '5':  { label: '🟢 綠套以下',     color: '#86efac', border: '#22c55e',               hint: '拾取綠套以下自動賣出，僅留上古暗金／上古綠套' },
+    '6':  { label: '🔴 上古暗金以下', color: '#fda4af', border: '#f43f5e',               hint: '拾取上古暗金以下自動賣出，僅留上古綠套' },
+  };
+  function getAutoSellMaxRank() {
+    const raw = (saveData && saveData.autoSellMaxRank != null) ? Number(saveData.autoSellMaxRank) : -1;
+    if (!Number.isFinite(raw)) return -1;
+    return Math.max(-1, Math.min(6, Math.round(raw)));
+  }
+  function setAutoSellMaxRank(val) {
+    const v = Number.isFinite(Number(val)) ? Math.max(-1, Math.min(6, Math.round(Number(val)))) : -1;
+    saveData.autoSellMaxRank = v;
+    return v;
+  }
   function isItemEnhancedProtected(it) {
     if (!it) return true;
     const enh = it.enhance || 0;
@@ -35031,7 +35212,7 @@
   let townCanvasTap = null;
   function closeAllModals(runPending = true) {
     const isExplicitClose = (runPending !== false);
-    ['stageOverlay','bagOverlay','vaultOverlay','xutianOverlay','xutianChoiceOverlay','xtRetreatConfirmOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','enchantOverlay','petOverlay','mountOverlay','codexOverlay','compareOverlay','dailyOverlay','leaderboardOverlay','wardrobeOverlay','charActionOverlay','seasonChestRevealOverlay','peerInspectOverlay','onlineListOverlay','marketOverlay','townWarpOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    ['stageOverlay','bagOverlay','vaultOverlay','xutianOverlay','xutianChoiceOverlay','xtRetreatConfirmOverlay','treasureOverlay','statsOverlay','alchemyOverlay','pauseOverlay','saveOverlay','equipConfirmOverlay','coreOverlay','socketPickerOverlay','enchantOverlay','temperOverlay','petOverlay','mountOverlay','codexOverlay','compareOverlay','dailyOverlay','leaderboardOverlay','wardrobeOverlay','charActionOverlay','seasonChestRevealOverlay','peerInspectOverlay','onlineListOverlay','marketOverlay','townWarpOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     pendingDowngradeUid = null;
     pendingDowngradeSlot = null;
     socketPickerCtx = null;
@@ -37244,6 +37425,304 @@
     if (goCore) goCore.onclick = () => { closeEnchantModal(); openCoreModal(); };
   }
 
+  // ==================== v1.0.117 裝備淬鍊（保留詞綴種類與強化次數，隨裝備浮動消耗精粹重骰全詞綴數值衝「滿」） ====================
+  let temperTargetItem = null;
+  function getTemperCost(item) {
+    const lv = Math.max(1, Math.min(MAX_ITEM_LEVEL, Math.round(Number(item && item.ilvl) || 1)));
+    const t = getEquipTier(lv);
+    const ancientSet = isAncientSetItem(item);
+    const isAnc = !!(item && item.ancientId);
+    const rMult = ancientSet ? 2.20
+      : isAnc ? 1.90
+      : (item && item.rarity === 'legendary') ? 1.65
+      : (item && item.rarity === 'set') ? 1.55
+      : (item && item.rarity === 'unique') ? 1.25
+      : (item && item.rarity === 'rare') ? 0.90
+      : 0.65;
+    // 魔核精粹與靈石隨裝備器階（T1~T11）與品階浮動；不隨重骰次數爆炸遞增，讓溢出精粹可穩定追「滿」！
+    const essence = Math.max(10, Math.round((8 + t.tier * 5.6) * rMult / 2) * 2);
+    const stones = Math.max(15000, Math.round((12000 + Math.pow(lv, 1.48) * 320) * rMult / 5000) * 5000);
+    const rolls = Math.max(0, Math.round(Number(item && item.temperRolls) || 0));
+    return { essence, stones, rolls, tierCode: t.code };
+  }
+  function applyItemEnhHitsToStat(item, key, rawVal, hitKey) {
+    const hits = (item && item.enhHits && Number(item.enhHits[hitKey]) > 0)
+      ? Math.max(0, Math.round(Number(item.enhHits[hitKey]) || 0)) : 0;
+    if (hits <= 0) return rawVal;
+    if (_ATTR_AFFIX_KEYS.has(key)) return Math.max(1, Math.min(5, Math.round(rawVal + hits)));
+    const per = (key === 'armor' || key === 'hpFlat') ? 1.28 : 1.22;
+    const mult = Math.pow(per, hits);
+    if (['hpFlat', 'armor', 'regen', 'goldOnKill'].includes(key)) return Math.max(Math.round(rawVal + hits), Math.round(rawVal * mult));
+    if (key === 'regenPct') return Math.round(rawVal * mult * 1000) / 1000;
+    return Math.round(rawVal * mult * 100) / 100;
+  }
+  function getTemperItemBounds(item, key, isBase, hitKey) {
+    const lv = Math.max(1, Math.min(MAX_ITEM_LEVEL, Math.round(Number(item && item.ilvl) || 1)));
+    const slot = (item && item.slot) || 'weapon';
+    const rDef = RARITIES[item && item.rarity] || RARITIES.rare;
+    const ancientSet = isAncientSetItem(item);
+    const effMult = ancientSet ? 2.25 : (item && item.pre30 ? 1.75 : (rDef.mult || 1.0));
+    const ancObj = (item && item.ancientId && ANCIENT_MAP[item.ancientId]) ? ANCIENT_MAP[item.ancientId] : null;
+    const sigBias = (isBase && ancObj && ancObj.bk === key) ? 1.04 : 1.0;
+    const minMult = (ancientSet ? 1.02 : 0.92) * sigBias;
+    const maxMult = (ancientSet ? 1.14 : 1.10) * sigBias;
+    const minVal = applyItemEnhHitsToStat(item, key, rollEquipStatVal(key, lv, effMult, isBase, minMult, slot), hitKey);
+    const maxVal = applyItemEnhHitsToStat(item, key, rollEquipStatVal(key, lv, effMult, isBase, maxMult, slot), hitKey);
+    return { lv, slot, effMult, minMult, maxMult, minVal, maxVal };
+  }
+  function getTemperMaxedSummary(item, baseMap = null, afArr = null) {
+    const bm = baseMap || (item && item.baseStats) || {};
+    const afs = afArr || (item && item.affixes) || [];
+    let maxed = 0, total = 0;
+    for (const [k, v] of Object.entries(bm)) {
+      if (typeof v !== 'number' || v <= 0) continue;
+      total++;
+      const b = getTemperItemBounds(item, k, true, `b:${k}`);
+      if (v >= b.maxVal - 1e-6) maxed++;
+    }
+    for (let i = 0; i < afs.length; i++) {
+      const a = afs[i];
+      if (!a || typeof a.val !== 'number' || a.val <= 0) continue;
+      total++;
+      const b = getTemperItemBounds(item, a.key, false, `a:${i}:${a.key}`);
+      if (a.val >= b.maxVal - 1e-6) maxed++;
+    }
+    return { maxed, total, allMaxed: total > 0 && maxed >= total };
+  }
+  function previewTemperCpDelta(item, newBase, newAffixes) {
+    if (!isItemCurrentlyEquipped(item)) return null;
+    const ch = getLiveCharForCp();
+    const before = computeCombatPower(ch);
+    const oldBase = item.baseStats, oldAf = item.affixes;
+    item.baseStats = newBase;
+    item.affixes = newAffixes;
+    const after = computeCombatPower(ch);
+    item.baseStats = oldBase;
+    item.affixes = oldAf;
+    return after - before;
+  }
+  function openTemperModal(item) {
+    const hasStats = !!(item && item.identified && ((item.baseStats && Object.keys(item.baseStats).length > 0) || (Array.isArray(item.affixes) && item.affixes.length > 0)));
+    if (!hasStats) {
+      sfx.hurt();
+      showZoneToast('⚠️ 無法淬鍊', '僅限已鑑定且具有詞綴的裝備進行淬鍊！');
+      return;
+    }
+    temperTargetItem = item;
+    renderTemperModal();
+    const ov = document.getElementById('temperOverlay');
+    if (ov) ov.classList.remove('hidden');
+  }
+  function closeTemperModal() {
+    temperTargetItem = null;
+    const ov = document.getElementById('temperOverlay');
+    if (ov) ov.classList.add('hidden');
+    if (activeModal === 'bag') renderBagModal();
+  }
+  function rollTemperValues() {
+    const item = temperTargetItem;
+    if (!item || !item.identified) return false;
+    if (item.temperPending && item.temperPending.newBase) return false;
+    const maxInfo = getTemperMaxedSummary(item);
+    if (maxInfo.allMaxed) {
+      sfx.hurt();
+      showZoneToast('🏆 全詞綴已達滿值', '此裝備所有主詞條與固定詞綴皆已圓滿，無須再消耗精粹淬鍊！');
+      return false;
+    }
+    commitPendingCombatStones();
+    const cost = getTemperCost(item);
+    const haveEss = Math.max(0, Math.round(Number(saveData.coreEssence) || 0));
+    const haveSt = Math.max(0, Math.round(Number(saveData.stones) || 0));
+    if (haveEss < cost.essence) {
+      sfx.hurt();
+      showZoneToast('🔮 魔核精粹不足！', `本次淬鍊需 ${cost.essence} 🔮 精粹（現有 ${haveEss}），請至「💠 魔核閣」一鍵熔煉溢出魔核！`);
+      return false;
+    }
+    if (haveSt < cost.stones) {
+      sfx.hurt();
+      showZoneToast('💎 靈石不足！', `本次淬鍊需 ${cost.stones.toLocaleString()} 💎（現有 ${haveSt.toLocaleString()}）！`);
+      return false;
+    }
+    saveData.coreEssence = haveEss - cost.essence;
+    saveData.stones = haveSt - cost.stones;
+    item.temperRolls = (Number(item.temperRolls) || 0) + 1;
+
+    const origBase = {};
+    for (const [k, v] of Object.entries(item.baseStats || {})) origBase[k] = v;
+    const origAffixes = (item.affixes || []).map(a => ({ key: a.key, val: a.val }));
+
+    let newBase = {}, newAffixes = [];
+    for (let attempt = 0; attempt < 5; attempt++) {
+      newBase = {};
+      newAffixes = [];
+      let anyDiff = false;
+      for (const [k, v] of Object.entries(origBase)) {
+        if (typeof v !== 'number' || v <= 0) { newBase[k] = v; continue; }
+        const b = getTemperItemBounds(item, k, true, `b:${k}`);
+        const rm = b.minMult + Math.random() * (b.maxMult - b.minMult);
+        const nv = applyItemEnhHitsToStat(item, k, rollEquipStatVal(k, b.lv, b.effMult, true, rm, b.slot), `b:${k}`);
+        newBase[k] = nv;
+        if (Math.abs(nv - v) > 1e-6) anyDiff = true;
+      }
+      for (let i = 0; i < origAffixes.length; i++) {
+        const a = origAffixes[i];
+        if (!a || typeof a.val !== 'number' || a.val <= 0) { newAffixes.push({ ...a }); continue; }
+        const b = getTemperItemBounds(item, a.key, false, `a:${i}:${a.key}`);
+        const rm = b.minMult + Math.random() * (b.maxMult - b.minMult);
+        const nv = applyItemEnhHitsToStat(item, a.key, rollEquipStatVal(a.key, b.lv, b.effMult, false, rm, b.slot), `a:${i}:${a.key}`);
+        newAffixes.push({ key: a.key, val: nv });
+        if (Math.abs(nv - a.val) > 1e-6) anyDiff = true;
+      }
+      if (anyDiff) break;
+    }
+    item.temperPending = { origBase, origAffixes, newBase, newAffixes };
+    recordDailyProgress('crafts', 1, false);
+    sfx.breakthrough();
+    writeSave(true); // 立即存檔防讀檔重骰
+    renderTemperModal();
+    updateHud(1);
+    return true;
+  }
+  function commitTemperChoice(applyNew) {
+    const item = temperTargetItem;
+    if (!item || !item.temperPending) return false;
+    const pend = item.temperPending;
+    const _cpBefore = computeCombatPower(getLiveCharForCp());
+    if (applyNew) {
+      item.baseStats = { ...pend.newBase };
+      item.affixes = pend.newAffixes.map(a => ({ key: a.key, val: a.val }));
+    }
+    delete item.temperPending;
+    if (state) recalcStats();
+    writeSave(true);
+    sfx.loot(!!applyNew);
+    const sum = getTemperMaxedSummary(item);
+    showZoneToast(
+      applyNew ? '🔥 裝備淬鍊完成！' : '↩️ 已保留原數值',
+      `${getItemDisplayName(item)}（滿值詞綴 ${sum.maxed}/${sum.total}）${applyNew ? fmtCpDelta(_cpBefore) : ''}`,
+      2600
+    );
+    renderTemperModal();
+    if (activeModal === 'bag') renderBagModal();
+    updateHud(1);
+    return true;
+  }
+  function renderTemperModal() {
+    const item = temperTargetItem;
+    const body = document.getElementById('temperBody');
+    if (!item || !body) return;
+    const haveEss = Math.max(0, Math.round(Number(saveData.coreEssence) || 0));
+    const haveSt = Math.max(0, Math.round(Number(saveData.stones) || 0));
+    const eEl = document.getElementById('temperEssenceVal'); if (eEl) eEl.textContent = haveEss.toLocaleString();
+    const sEl = document.getElementById('temperStonesVal'); if (sEl) sEl.textContent = haveSt >= 100000 ? formatCompactStones(haveSt) : haveSt.toLocaleString();
+    const col = getItemRarityColor(item);
+    const cost = getTemperCost(item);
+    const pend = (item.temperPending && item.temperPending.newBase && Array.isArray(item.temperPending.newAffixes)) ? item.temperPending : null;
+    const maxPill = (isMax) => isMax ? '<span class="px-1 rounded text-[9px] font-black bg-[#78350f] text-[#fde047] border border-[#f59e0b]/80 shrink-0">滿</span>' : '';
+
+    if (pend) {
+      const oldSum = getTemperMaxedSummary(item, pend.origBase, pend.origAffixes);
+      const newSum = getTemperMaxedSummary(item, pend.newBase, pend.newAffixes);
+      const dCp = previewTemperCpDelta(item, pend.newBase, pend.newAffixes);
+      const cpTag = dCp == null
+        ? '<span class="text-[#94a3b8] font-mono text-[10.5px]">（未穿戴）</span>'
+        : (dCp > 0 ? `<span class="text-[#4ade80] font-mono font-black text-xs">⚔️ +${dCp.toLocaleString()}</span>`
+          : dCp < 0 ? `<span class="text-[#f87171] font-mono font-black text-xs">⚔️ ${dCp.toLocaleString()}</span>`
+          : '<span class="text-[#94a3b8] font-mono text-[10.5px]">⚔️ 戰力不變</span>');
+
+      const mkRow = (k, ov, nv, isBase, hitKey, isEnch) => {
+        const def = AFFIX_POOL.find(a => a.key === k);
+        const newTxt = def ? def.fmt(nv) : `+${nv}`;
+        const b = getTemperItemBounds(item, k, isBase, hitKey);
+        const oMax = ov >= b.maxVal - 1e-6, nMax = nv >= b.maxVal - 1e-6;
+        const diff = nv - ov;
+        const cls = diff > 1e-6 ? 'text-[#4ade80]' : diff < -1e-6 ? 'text-[#f87171]' : 'text-[#cbd5e1]';
+        const arr = diff > 1e-6 ? '▲' : diff < -1e-6 ? '▼' : '＝';
+        return `<div class="rounded-lg border border-[#334155] bg-[#101824] px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px]">
+          <span class="min-w-0 truncate ${isBase ? 'text-[#5eead4] font-bold' : 'text-[#e2e8f0]'}">
+            ${isBase ? '◆' : (isEnch ? '🔮' : '•')} ${formatStatLine(k, ov)} ${maxPill(oMax)}
+          </span>
+          <span class="flex items-center gap-1 shrink-0 font-mono font-black ${cls}">
+            <span>→ ${arr}</span>
+            <span>${newTxt}</span>
+            ${maxPill(nMax)}
+          </span>
+        </div>`;
+      };
+      const rows = [];
+      for (const [k, ov] of Object.entries(pend.origBase || {})) {
+        rows.push(mkRow(k, ov, pend.newBase[k], true, `b:${k}`, false));
+      }
+      for (let i = 0; i < (pend.origAffixes || []).length; i++) {
+        const oa = pend.origAffixes[i], na = pend.newAffixes[i];
+        if (oa && na) rows.push(mkRow(oa.key, oa.val, na.val, false, `a:${i}:${oa.key}`, item.enchantIdx === i));
+      }
+      body.innerHTML = `
+        <div class="flex items-center justify-between gap-2 rounded-lg bg-[#141c28] border border-[#f97316]/60 px-3 py-2">
+          <div class="font-black text-sm truncate" style="color:${col}">${getItemDisplayName(item)}</div>
+          <span class="text-[10px] font-mono text-[#fdba74] shrink-0">第 ${cost.rolls} 次淬鍊 · 滿值 ${oldSum.maxed}→${newSum.maxed}/${newSum.total}</span>
+        </div>
+        <div class="flex items-center justify-between rounded-lg bg-[#1c130d] border border-[#ea580c]/50 px-3 py-1.5 text-[11px]">
+          <span class="font-bold text-[#fed7aa]">🔥 請決定是否套用本次淬鍊新數值</span>
+          ${cpTag}
+        </div>
+        <div class="space-y-1.5">${rows.join('')}</div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" id="btnTemperKeepOrig" class="xian-btn py-2 text-xs font-black">↩️ 保留原數值</button>
+          <button type="button" id="btnTemperApplyNew" class="xian-btn xian-btn-gold py-2 text-xs font-black">✅ 套用新數值</button>
+        </div>`;
+      body.querySelector('#btnTemperKeepOrig').onclick = () => commitTemperChoice(false);
+      body.querySelector('#btnTemperApplyNew').onclick = () => commitTemperChoice(true);
+      return;
+    }
+
+    const sum = getTemperMaxedSummary(item);
+    const canAfford = !sum.allMaxed && haveEss >= cost.essence && haveSt >= cost.stones;
+    const statRows = [];
+    for (const [k, v] of Object.entries(item.baseStats || {})) {
+      const b = getTemperItemBounds(item, k, true, `b:${k}`);
+      const isMax = v >= b.maxVal - 1e-6;
+      statRows.push(`<div class="rounded-lg border border-[#334155] bg-[#121a27] px-2.5 py-1.5 flex items-center justify-between gap-2">
+        <span class="text-[#5eead4] font-bold truncate">◆ ${formatStatLine(k, v)}${renderStatEnhBadge(item, `b:${k}`, k)}</span>
+        ${maxPill(isMax)}
+      </div>`);
+    }
+    for (let i = 0; i < (item.affixes || []).length; i++) {
+      const a = item.affixes[i];
+      const b = getTemperItemBounds(item, a.key, false, `a:${i}:${a.key}`);
+      const isMax = a.val >= b.maxVal - 1e-6;
+      statRows.push(`<div class="rounded-lg border border-[#334155] bg-[#121a27] px-2.5 py-1.5 flex items-center justify-between gap-2">
+        <span class="text-[#e2e8f0] font-bold truncate">${item.enchantIdx === i ? '🔮' : '•'} ${formatStatLine(a.key, a.val)}${renderStatEnhBadge(item, `a:${i}:${a.key}`, a.key)}</span>
+        ${maxPill(isMax)}
+      </div>`);
+    }
+    body.innerHTML = `
+      <div class="flex items-center justify-between gap-2 rounded-lg bg-[#141c28] border border-[#475569] px-3 py-2">
+        <div class="min-w-0">
+          <div class="font-black text-sm truncate" style="color:${col}">${getItemDisplayName(item)}</div>
+          <div class="text-[10px] text-[#94a3b8] flex items-center gap-1 flex-wrap">${getItemRarityLabel(item)} · ${SLOT_SHORT_MAP[item.slot] || item.slot} · Lv.${item.ilvl} ${getEquipTierBadgeHtml(item.ilvl)} · 滿值 ${sum.maxed}/${sum.total}${cost.rolls > 0 ? ` · 已淬 ${cost.rolls} 次` : ''}</div>
+        </div>
+        <button type="button" id="btnTemperGotoCore" class="xian-btn px-2 py-1 text-[10px] shrink-0" style="border-color:#38bdf8;color:#7dd3fc">💠 熔核取精粹</button>
+      </div>
+      <div class="rounded-lg border border-[#f97316]/45 bg-[#291408]/75 px-2.5 py-1.5 text-[10.5px] text-[#fed7aa] leading-snug">
+        🔥 <b>淬鍊說明</b>：保留所有詞綴種類、強化次數（☄️）、魔核孔洞與洗鍊鎖定格，<b>同步重骰全詞綴數值成色（可衝「滿」）</b>；淬鍊後可比對原／新數值自由選擇套用或保留原值！消耗依裝備器階與品階浮動。
+      </div>
+      <div class="space-y-1.5">${statRows.join('')}</div>
+      <div class="rounded-lg border border-[#334155] bg-[#0f1622] px-2.5 py-2 space-y-1.5">
+        <div class="flex items-center justify-between text-[11px] font-bold">
+          <span class="text-[#cbd5e1]">本次淬鍊消耗（${cost.tierCode} ${getItemRarityLabel(item)}）</span>
+          <span class="font-mono"><span class="${haveEss >= cost.essence ? 'text-[#f0abfc]' : 'text-[#f87171]'}">🔮 ${cost.essence}</span> ＋ <span class="${haveSt >= cost.stones ? 'text-[#5eead4]' : 'text-[#f87171]'}">💎 ${cost.stones.toLocaleString()}</span></span>
+        </div>
+        <button type="button" id="btnDoTemperRoll" class="xian-btn ${canAfford ? 'xian-btn-gold' : ''} w-full py-2 text-xs font-black ${canAfford ? '' : 'opacity-55'}" ${canAfford ? '' : 'disabled'}>
+          ${sum.allMaxed ? '🏆 全詞綴皆已圓滿（無須再淬鍊）' : canAfford ? `🔥 開始淬鍊重骰數值（耗 ${cost.essence}🔮 ＋ ${formatCompactStones(cost.stones)}💎）` : (haveEss < cost.essence ? `🔮 魔核精粹不足（缺 ${cost.essence - haveEss} 🔮）` : `💎 靈石不足（需 ${cost.stones.toLocaleString()} 💎）`)}
+        </button>
+      </div>`;
+    const doBtn = body.querySelector('#btnDoTemperRoll');
+    if (doBtn) doBtn.onclick = () => rollTemperValues();
+    const goCore = body.querySelector('#btnTemperGotoCore');
+    if (goCore) goCore.onclick = () => { closeTemperModal(); openCoreModal(); };
+  }
+
   function openCoreModal(keepFilters = false) {
     if (scene !== 'town' && scene !== 'combat') return;
     closeAllModals(false);
@@ -37654,7 +38133,7 @@
         <!-- Single-Core Manual Smelt to Core Essence (🔮 單顆熔煉換魔核精粹) -->
         <div class="rounded-lg border border-[#d946ef]/45 bg-[#1b0f26]/80 px-2.5 py-2 space-y-1.5">
           <div class="flex items-center justify-between gap-2 text-[10.5px]">
-            <span class="font-black text-[#f0abfc]">🔮 熔煉換精粹（儲物袋洗鍊詞綴用）</span>
+            <span class="font-black text-[#f0abfc]">🔮 熔煉換精粹（詞綴洗鍊／裝備淬鍊用）</span>
             <span class="font-mono font-bold text-[#e879f9]">現有 ${(saveData.coreEssence || 0).toLocaleString()} 🔮</span>
           </div>
           <div class="grid grid-cols-3 gap-1.5">
@@ -38521,7 +39000,7 @@
     const synAllBtn = document.getElementById('btnSynthAllPets');
     if (synAllBtn) {
       synAllBtn.disabled = synSt.totalOps <= 0;
-      synAllBtn.className = `xian-btn ${synSt.totalOps > 0 ? 'xian-btn-gold' : ''} py-1 text-[10px] sm:text-xs border-[#f97316] text-[#fed7aa]`;
+      synAllBtn.className = `xian-btn ${synSt.totalOps > 0 ? 'xian-btn-gold' : ''} py-1 text-[10px] sm:text-xs border-[#f97316] text-[#fed7aa] whitespace-nowrap truncate`;
       synAllBtn.textContent = synSt.totalOps > 0 ? `⬆️ 一鍵升階(${synSt.totalOps})` : '⬆️ 無可升階';
       synAllBtn.onclick = synthesizeAllPets;
     }
@@ -38563,13 +39042,15 @@
         const td = PET_TIERS[g.pet.tier];
         return `<div class="rounded px-1.5 py-0.5 border text-[9.5px] font-bold flex items-center justify-between gap-1 min-w-0" style="border-color:${td.border};color:${td.color};background:rgba(12,18,28,0.85)"><span class="truncate">${g.pet.icon}${g.pet.name}${g.isNew ? '★' : ''}</span><span class="font-mono shrink-0 text-[#fef08a]">×${g.cnt}</span></div>`;
       }).join('');
-      resBox.innerHTML = `<div class="flex items-center justify-between gap-1 flex-wrap text-[10px] font-bold mb-1"><span>🌟 ${lastPetPulls.length}連成果：${tierSummary}</span>${newCnt ? `<span class="text-[#6ee7b7]">新解鎖 ${newCnt}</span>` : ''}</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-1 max-h-24 overflow-y-auto pr-0.5">${cells}</div>`;
+      resBox.innerHTML = `<div class="flex items-center justify-between gap-1 flex-wrap text-[10px] font-bold mb-1"><span>🌟 ${lastPetPulls.length}連成果：${tierSummary}</span>${newCnt ? `<span class="text-[#6ee7b7]">新解鎖 ${newCnt}</span>` : ''}</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-1 xian-scroll pr-0.5" style="max-height:86px;overflow-y:auto;">${cells}</div>`;
     } else if (lastPetPulls.length > 1) {
       const cells = lastPetPulls.map(r => {
         const td = PET_TIERS[r.pet.tier];
         return `<div class="rounded px-1.5 py-0.5 border text-[9.5px] font-bold truncate" style="border-color:${td.border};color:${td.color};background:rgba(12,18,28,0.85)">${r.pet.icon}${r.pet.name}${r.isNew ? '★' : ''}</div>`;
       }).join('');
       resBox.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-5 gap-1">${cells}</div>`;
+    } else {
+      resBox.innerHTML = '同階任意 4 隻靈寵即可往上合成 1 階（不限同種 · 5～9 階僅限合成）；1～4 階重複可分解換碎片';
     }
 
     // View Modes & Tier Filter Bar
@@ -39054,9 +39535,17 @@
             const hasPend = !!(curItem.enchantPending && curItem.enchantPending.c1);
             const eRolls = Math.max(0, Math.round(Number(curItem.enchantRolls) || 0));
             const eHint = hasPend ? '⚠️ 有待選定洗鍊結果！' : (curItem.enchantIdx != null ? `已洗 ${eRolls} 次 · 鎖定第 ${curItem.enchantIdx + 1} 條` : '可任選 1 條永久鎖定重洗');
+            const tCost = getTemperCost(curItem);
+            const hasTPend = !!(curItem.temperPending && curItem.temperPending.newBase);
+            const tSum = getTemperMaxedSummary(curItem);
+            const tHint = hasTPend ? '⚠️ 有待選定淬鍊結果！' : (tSum.allMaxed ? `🏆 全滿 (${tSum.maxed}/${tSum.total})` : `滿值 ${tSum.maxed}/${tSum.total} · 重骰全詞綴成色`);
             return `<div class="bag-insp-subbox flex items-center justify-between gap-2" style="padding:5px 8px;border-color:rgba(217,70,239,0.42)">
               <span class="text-[10.5px] font-bold text-[#f0abfc] truncate">🔮 洗鍊 <span class="text-[#cbd5e1] font-normal">· ${eHint}</span></span>
               <button id="btnInspEnchant" class="xian-btn px-2 py-0.5 text-[10px] shrink-0 whitespace-nowrap" style="border-color:#d946ef;color:#fdf4ff;background:rgba(112,26,117,0.72)">${hasPend ? '✨ 選擇結果' : `🔮 洗鍊 (${eCost.essence}🔮 ${formatCompactStones(eCost.stones)}💎)`}</button>
+            </div>
+            <div class="bag-insp-subbox flex items-center justify-between gap-2" style="padding:5px 8px;border-color:rgba(249,115,22,0.46)">
+              <span class="text-[10.5px] font-bold text-[#fdba74] truncate">🔥 淬鍊 <span class="text-[#cbd5e1] font-normal">· ${tHint}</span></span>
+              <button id="btnInspTemper" class="xian-btn px-2 py-0.5 text-[10px] shrink-0 whitespace-nowrap" style="border-color:#f97316;color:#fff7ed;background:rgba(154,52,18,0.72)">${hasTPend ? '✨ 選擇結果' : (tSum.allMaxed ? '🏆 已全滿' : `🔥 淬鍊 (${tCost.essence}🔮 ${formatCompactStones(tCost.stones)}💎)`)}</button>
             </div>`;
           })() : ''}`;
 
@@ -39169,6 +39658,8 @@
         if (bEnh) bEnh.onclick = () => enhanceItem(curItem);
         const bEnch = insp.querySelector('#btnInspEnchant');
         if (bEnch) bEnch.onclick = () => openEnchantModal(curItem);
+        const bTemp = insp.querySelector('#btnInspTemper');
+        if (bTemp) bTemp.onclick = () => openTemperModal(curItem);
         insp.querySelectorAll('button[data-insk]').forEach(b => b.onclick = () => openSocketPicker(curItem, Number(b.dataset.insk)));
         insp.querySelectorAll('button[data-unsk]').forEach(b => b.onclick = () => unsocketCoreFromItem(curItem, Number(b.dataset.unsk)));
         const sideCmpBtn = insp.querySelector('#btnOpenSideCmp');
@@ -39202,6 +39693,19 @@
       togEnhBtn.style.color = mCfg.color;
       togEnhBtn.style.background = mCfg.bg;
       togEnhBtn.title = `${mCfg.desc}（點擊切換模式）`;
+    }
+    const autoSellSel = document.getElementById('bagAutoSellSelect');
+    const autoSellHint = document.getElementById('bagAutoSellHint');
+    if (autoSellSel) {
+      const asRank = getAutoSellMaxRank();
+      const asMeta = AUTO_SELL_RANK_META[String(asRank)] || AUTO_SELL_RANK_META['-1'];
+      autoSellSel.value = String(asRank);
+      autoSellSel.style.borderColor = asMeta.border;
+      autoSellSel.style.color = asMeta.color;
+      if (autoSellHint) {
+        autoSellHint.textContent = asMeta.hint;
+        autoSellHint.style.color = asRank >= 0 ? asMeta.color : '#94a3b8';
+      }
     }
     const sellJunkBtn = document.getElementById('btnSellJunk');
     if (sellJunkBtn) {
@@ -44308,7 +44812,7 @@
     ];
     const coreBadges = (state.coresThisRun || []).map(cid => { const c = CORE_MAP[cid]; return c ? `<span class="px-1.5 py-0.5 rounded border font-black" style="border-color:${c.isBoss ? '#f59e0b' : '#38bdf8'};color:${c.isBoss ? '#fde047' : '#7dd3fc'}">${c.isBoss ? '👑' : '💠'}${c.name}</span>` : ''; });
     const autoSoldBadge = (state.autoSoldLowCnt || 0) > 0
-      ? [`<span class="px-1.5 py-0.5 rounded border border-[#eab308]/70 bg-[#241b0a] text-[#fde047] font-bold">💰 藍白裝自動換錢 ${state.autoSoldLowCnt}件 (+${(state.autoSoldLowStones || 0).toLocaleString()}💎)</span>`]
+      ? [`<span class="px-1.5 py-0.5 rounded border border-[#eab308]/70 bg-[#241b0a] text-[#fde047] font-bold">💰 拾取自動售 ${state.autoSoldLowCnt}件 (+${(state.autoSoldLowStones || 0).toLocaleString()}💎)</span>`]
       : [];
     const eqBadges = state.lootedThisRun.map(it => { const rc = getItemRarityColor(it); return `<span class="px-1.5 py-0.5 rounded border font-bold" style="border-color:${rc};color:${rc}">${it.icon}${it.identified ? it.name : `未鑑定${getItemRarityLabel(it)}`}</span>`; });
     const endRewBadges = (isEnd && state.endlessRewardsThisRun && state.endlessRewardsThisRun.floors > 0)
@@ -45724,6 +46228,8 @@
   if (cSmeltBtn) cSmeltBtn.onclick = () => smeltOverflowCores();
   const cCloseEnch = document.getElementById('btnCloseEnchant');
   if (cCloseEnch) cCloseEnch.onclick = () => closeEnchantModal();
+  const cCloseTemp = document.getElementById('btnCloseTemper');
+  if (cCloseTemp) cCloseTemp.onclick = () => closeTemperModal();
   const cMobOnlyFuseBtn = document.getElementById('btnCoreMobOnlyFuse');
   if (cMobOnlyFuseBtn) cMobOnlyFuseBtn.onclick = () => { coreMobOnlyFuse = !coreMobOnlyFuse; corePage = 0; renderCoreModal(); };
   document.querySelectorAll('#petMobTabs .mob-tab-btn').forEach(b => b.onclick = () => { petMobTab = b.dataset.pettab; petPage = 0; renderPetModal(); });
@@ -45811,6 +46317,19 @@
       try { localStorage.setItem('fanren_sell_enh_mode', bagSellEnhMode); } catch (_) {}
       sfx.gem();
       showZoneToast(`一鍵販賣模式：${nxt.label}`, nxt.desc);
+      renderBagModal();
+    };
+  }
+  const bagAutoSellSelect = document.getElementById('bagAutoSellSelect');
+  if (bagAutoSellSelect) {
+    bagAutoSellSelect.onchange = () => {
+      const rank = setAutoSellMaxRank(bagAutoSellSelect.value);
+      const meta = AUTO_SELL_RANK_META[String(rank)] || AUTO_SELL_RANK_META['-1'];
+      writeSave(); sfx.gem();
+      showZoneToast(
+        rank < 0 ? '⚡ 拾取直售：已關閉' : `⚡ 拾取直售：${meta.label}`,
+        meta.hint
+      );
       renderBagModal();
     };
   }
