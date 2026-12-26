@@ -3266,6 +3266,29 @@
     .mkt-pill { font-size: 10px; padding: 2px 6px; }
     .mkt-card-title { font-size: 12.5px; }
   }
+  /* v1.0.123 化神天雷蛻變・混沌聖靈根覺醒過場與彈窗 */
+  @keyframes chaosAwakenShimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes chaosAwakenPop {
+    0% { opacity: 0; transform: scale(0.84) translateY(12px); }
+    65% { opacity: 1; transform: scale(1.02) translateY(0); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .chaos-awaken-shimmer {
+    background: linear-gradient(90deg, #fde047, #f472b6, #38bdf8, #4ade80, #fde047);
+    background-size: 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: chaosAwakenShimmer 3.0s linear infinite;
+  }
+  .chaos-awaken-card {
+    animation: chaosAwakenPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    box-shadow: 0 0 0 1px rgba(244, 114, 182, 0.58), 0 0 32px rgba(192, 132, 252, 0.50), 0 18px 44px rgba(0, 0, 0, 0.85);
+  }
 </style>
 </head>
 <body>
@@ -3686,7 +3709,7 @@
 
 <!-- ==================== SEASON CHEST REVEAL OVERLAY ==================== -->
 <div id="seasonChestRevealOverlay" style="z-index:66" class="fixed inset-0 hidden flex items-center justify-center p-3 bg-black/84 backdrop-blur-sm">
-  <div id="seasonChestRevealWin" class="xian-window w-full max-w-sm overflow-hidden flex flex-col border-[#facc15]" style="max-height:90dvh">
+  <div id="seasonChestRevealWin" class="xian-window w-full max-w-sm overflow-hidden flex flex-col border-[#facc15]" style="max-width:420px;max-height:90dvh">
     <div id="seasonChestRevealHdr" class="xian-header-gold px-4 py-2 flex items-center justify-between gap-2 shrink-0">
       <span id="seasonChestRevealTitle" class="font-brush font-black text-sm sm:text-base">🎁 開啟賽季寶箱</span>
       <button type="button" id="btnCloseChestReveal" class="xian-btn px-2 py-0.5 text-xs">✕</button>
@@ -4038,6 +4061,42 @@
       <span id="btTag" class="font-brush font-black text-[10.5px] sm:text-xs bg-black/35 px-2 py-0.5 rounded text-[#fde047] shrink-0 whitespace-nowrap">破境</span>
     </div>
     <div style="min-height:0" class="flex-1 p-3 sm:p-5 xian-scroll"><div id="btContent"></div></div>
+  </div>
+</div>
+
+<!-- ==================== HUASHEN CHAOS SPIRIT ROOT THUNDER AWAKENING OVERLAY (v1.0.123) ==================== -->
+<div id="chaosAwakenOverlay" style="z-index:74;background:#070a14;" class="fixed inset-0 hidden select-none overflow-hidden">
+  <canvas id="chaosAwakenCanvas" class="block w-full h-full"></canvas>
+  <div id="chaosSkyBanner" class="pointer-events-none fixed inset-x-0 flex justify-center px-3" style="top:18px;opacity:0;transition:opacity 0.3s ease;">
+    <div id="chaosSkyBannerInner" class="font-brush font-black text-sm sm:text-base tracking-wide px-4 py-1.5 rounded-full border" style="background:rgba(19,10,36,0.90);border-color:rgba(244,114,182,0.82);color:#fef08a;box-shadow:0 0 22px rgba(192,132,252,0.55);">⚡ 天地異象・九霄混沌天雷劫降臨！</div>
+  </div>
+  <button id="btnSkipChaosAnim" type="button" class="xian-btn fixed px-2.5 py-1 text-[11px]" style="top:14px;right:14px;z-index:3;opacity:0.86;">略過動畫 →</button>
+  <div id="chaosAwakenModal" class="hidden fixed inset-0 flex items-center justify-center p-3" style="z-index:4;background:rgba(5,7,16,0.62);backdrop-filter:blur(2px);">
+    <div class="chaos-awaken-card w-full rounded-xl border-2 p-4 text-center space-y-2.5" style="max-width:420px;max-height:92dvh;overflow-y:auto;border-color:#e879f9;background:linear-gradient(160deg,rgba(42,16,58,0.97) 0%,rgba(14,19,34,0.98) 65%,rgba(34,20,16,0.97) 100%);">
+      <div class="flex justify-center">
+        <span id="chaosModalBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-black" style="background:rgba(126,34,206,0.58);border:1px solid #f472b6;color:#fbcfe8;">⚡ 化神天雷洗禮・奇緣觸發</span>
+      </div>
+      <div class="space-y-1">
+        <div class="font-brush font-black text-xl sm:text-2xl tracking-wide flex items-center justify-center gap-1.5">
+          <span>🌈</span><span class="chaos-awaken-shimmer">混沌聖靈根・五行歸一</span>
+        </div>
+        <div id="chaosModalTrans" class="text-xs font-bold" style="color:#cbd5e1;"></div>
+      </div>
+      <div class="flex flex-wrap justify-center gap-1.5">
+        <span class="px-2 py-0.5 rounded text-[11px] font-black" style="background:rgba(0,0,0,0.44);border:1px solid rgba(253,224,71,0.55);color:#fde047;">獨立終傷 +15%</span>
+        <span class="px-2 py-0.5 rounded text-[11px] font-black" style="background:rgba(0,0,0,0.44);border:1px solid rgba(244,114,182,0.55);color:#fbcfe8;">六大仙資上限 +5</span>
+        <span class="px-2 py-0.5 rounded text-[11px] font-black" style="background:rgba(0,0,0,0.44);border:1px solid rgba(56,189,248,0.5);color:#bae6fd;">修為 +30%</span>
+        <span class="px-2 py-0.5 rounded text-[11px] font-black" style="background:rgba(0,0,0,0.44);border:1px solid rgba(74,222,128,0.5);color:#bbf7d0;">全 9 屬神通共鳴 +16% / CD -8%</span>
+        <span class="px-2 py-0.5 rounded text-[11px] font-black" style="background:rgba(0,0,0,0.44);border:1px solid rgba(255,255,255,0.22);color:#e2e8f0;">掉寶 +8% · 靈石 +10% · 重骰 +1</span>
+      </div>
+      <div class="rounded-lg px-3 py-2 text-left text-[11.5px] leading-snug" style="background:rgba(0,0,0,0.40);border:1px solid rgba(232,121,249,0.42);color:#f5d0fe;">
+        <b style="color:#fde047;">✦ 聖根神通【五行歸一】：</b>每 8 秒綻放虹彩靈波震傷緩速並回復 3% 氣血；每 5 次共鳴引爆<b>【🌈 五行歸元劫】</b>！
+      </div>
+      <div class="text-[10.5px]" style="color:#94a3b8;">已同步永久覺醒並保存至角色仙籍，可於「☯️ 仙資・靈根」隨時檢視完整聖根詳情。</div>
+      <div class="pt-1">
+        <button id="btnConfirmChaosAwaken" type="button" class="xian-btn xian-btn-gold px-5 py-2 text-xs sm:text-sm font-black">🌌 踏入化神・收下混沌聖根！</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -5080,14 +5139,14 @@
     heaven_variant: { id:'heaven_variant', label:'天品異靈根', rarity:'絕世', color:'#e2c26e', bg:'rgba(58,40,22,0.78)',  border:'#bd9848', expPct:0.30, finalDmgPct:0.12, dropPct:0.00, stonePct:0.00, extraReroll:0, elemScale:1.00 },
     chaos:          { id:'chaos',          label:'混沌五靈根', rarity:'傳說', color:'#d48ea2', bg:'rgba(48,30,44,0.78)',  border:'#b86e82', expPct:0.00, finalDmgPct:0.02, dropPct:0.10, stonePct:0.12, extraReroll:1, elemScale:1.00 },
   };
-  // 提純升階配方（只升品階、不改主屬性；機率提升，失敗保留原靈根不降階；不對外顯示裸機率）
+  // v1.0.121 提純升階配方（方案 B：成功後全屬性池隨機重抽，搭配帳號固定隨機種子防存讀檔重骰；失敗保留原靈根不降階；不對外顯示裸機率）
   const SPIRIT_ROOT_PURIFY_COST = { stones: 1000000, marrowPills: 20, meteorIron: 20 };
   // 元嬰道果專精重選配方（100% 成功，消耗材料切換為同門派另一項道果專精）
   const SPEC_RESPEC_COST = { dispellPills: 35, stones: 1000000, meteorIron: 20 };
   const SPIRIT_ROOT_PURIFY = {
-    false:   { toGrade:'true',           reqRealm:2, ...SPIRIT_ROOT_PURIFY_COST, chance:0.35, oddsLabel:'中等', note:'機率提純（失敗消耗材料，保留原靈根不降階）；成功後將從「打寶穩健向（掉寶/靈石/重骰）」轉為「修煉戰力向」' },
-    variant: { toGrade:'heaven_variant', reqRealm:4, ...SPIRIT_ROOT_PURIFY_COST, chance:0.20, oddsLabel:'偏低', note:'機率提純（失敗消耗材料，保留原靈根不降階）；成功後變異靈根昇華為天品並強化專屬特效！' },
-    true:    { toGrade:'heaven',         reqRealm:4, ...SPIRIT_ROOT_PURIFY_COST, chance:0.15, oddsLabel:'極低', note:'機率提純（失敗消耗材料，保留原靈根不降階）；成功後去蕪存菁化為純一單靈根，覺醒該屬性天靈根專屬特效！' },
+    false:   { toGrade:'true',           reqRealm:2, ...SPIRIT_ROOT_PURIFY_COST, chance:0.35, oddsLabel:'中等', previewTitle:'隨機五行・真靈根（2～3 屬）', previewStats:'修為 +12% · 獨立終傷 +5% · 主屬倍率 75% · 解鎖輕量共鳴特效', note:'機率提純（失敗消耗材料，保留原靈根不降階；帳號固定種子判定防重骰）；成功後從五行全池隨機重抽 2～3 屬真靈根，並從「打寶穩健向（掉寶/靈石/重骰）」轉為「修煉戰力向」' },
+    variant: { toGrade:'heaven_variant', reqRealm:4, ...SPIRIT_ROOT_PURIFY_COST, chance:0.20, oddsLabel:'偏低', previewTitle:'隨機天品異靈根（雷／風／冰／暗）', previewStats:'修為 +30% · 獨立終傷 +12% · 主屬倍率 100% · 強化共鳴與專屬特效', note:'機率提純（失敗消耗材料，保留原靈根不降階；帳號固定種子判定防重骰）；成功後從四大異靈根全池隨機重抽天品異靈根並強化專屬特效！' },
+    true:    { toGrade:'heaven',         reqRealm:4, ...SPIRIT_ROOT_PURIFY_COST, chance:0.15, oddsLabel:'極低', previewTitle:'隨機五行・天靈根（偶有機緣異變天品異靈根）', previewStats:'修為 +30% · 獨立終傷 +12% · 主屬倍率 100% · 強化共鳴與專屬特效', note:'機率提純（失敗消耗材料，保留原靈根不降階；帳號固定種子判定防重骰）；成功後從五行全池隨機重抽單屬天靈根，並有機緣異變昇華為天品異靈根！' },
   };
   // 所有持有靈根之角色突破化神（Lv.150）時，蛻變為混沌聖靈根的機率（不對外顯示裸機率）
   const HUASHEN_CHAOS_MUTATE_CHANCE = 0.30;
@@ -5188,13 +5247,10 @@
       const cntLbl = sr.elems.length === 2 ? '雙靈根' : '三靈根';
       return { icon: prim.icon, name: nm, short: `${elemNames}真靈根`, grade: g, prim, story: `以「${prim.name}」為主屬性的${cntLbl}，乃天南各大宗門中堅資質。` };
     }
-    const hanLi = isHanLiRoot(sr);
     const nm = `${elemNames}・偽靈根`;
     return {
-      icon: prim.icon, name: nm, short: `${elemNames}偽靈根`, grade: g, prim, hanLi,
-      story: hanLi
-        ? '金木水火缺土——正是韓立老祖同款四靈根！雖無修為加速，卻天生謹慎善覓機緣！'
-        : `四屬性雜靈根（主「${prim.name}」），雖無修為加速，卻憑謹慎行事享有額外打寶、靈石與重骰機緣！`,
+      icon: prim.icon, name: nm, short: `${elemNames}偽靈根`, grade: g, prim,
+      story: `四屬性雜靈根（主「${prim.name}」），雖無修為加速，卻憑謹慎行事享有額外打寶、靈石與重骰機緣！`,
     };
   }
   function getSpiritRootBonuses(chOrRoot, realmTierOverride = null) {
@@ -5287,12 +5343,42 @@
     if (b.attrCapBonus)    tags.push(`仙資上限 +${b.attrCapBonus}`);
     return tags;
   }
-  function getPurifiedSpiritRoot(sr) {
+  function detShuffleArr(arr, seed, seq, saltBase) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const r = gachaUnitFloat(seed, seq, saltBase + i);
+      const j = Math.min(i, Math.floor(r * (i + 1)));
+      const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  // v1.0.121 方案 B：靈根提純全屬性池隨機重抽 ＋ 帳號固定種子確定性判定（防存讀檔／備份重骰）
+  function rollPurifySpiritRootOutcome(sr, seed = null, seq = 0) {
     if (!sr || !SPIRIT_ROOT_PURIFY[sr.grade]) return null;
     const cfg = SPIRIT_ROOT_PURIFY[sr.grade];
-    if (cfg.toGrade === 'true') return { grade: 'true', elems: sr.elems.slice(0, 2) };
-    if (cfg.toGrade === 'heaven') return { grade: 'heaven', elems: [sr.elems[0]] };
-    if (cfg.toGrade === 'heaven_variant') return { grade: 'heaven_variant', elems: [sr.elems[0]] };
+    const s = (typeof seed === 'number' && seed > 0) ? (seed >>> 0) : getImmutableRootPurifySeed();
+    const q = Math.max(0, Math.round(Number(seq) || 0));
+    const rPass = gachaUnitFloat(s, q, 101);
+    if (rPass >= cfg.chance) return { ok: false, nextRoot: null, mutatedVariant: false };
+    if (cfg.toGrade === 'true') {
+      const cnt = gachaUnitFloat(s, q, 102) < 0.5 ? 2 : 3;
+      const picked = detShuffleArr(SPIRIT_ROOT_BASE_ELEMS, s, q, 110).slice(0, cnt);
+      return { ok: true, nextRoot: { grade: 'true', elems: picked }, mutatedVariant: false };
+    }
+    if (cfg.toGrade === 'heaven') {
+      // 五行天靈根全池重抽（80%，五行均分）＋ 驚喜異變天品異靈根（20%，雷/風/冰/暗均分）
+      const isVarMut = gachaUnitFloat(s, q, 121) < 0.20;
+      if (isVarMut) {
+        const idx = Math.min(SPIRIT_ROOT_VAR_ELEMS.length - 1, Math.floor(gachaUnitFloat(s, q, 122) * SPIRIT_ROOT_VAR_ELEMS.length));
+        return { ok: true, nextRoot: { grade: 'heaven_variant', elems: [SPIRIT_ROOT_VAR_ELEMS[idx]] }, mutatedVariant: true };
+      }
+      const idx = Math.min(SPIRIT_ROOT_BASE_ELEMS.length - 1, Math.floor(gachaUnitFloat(s, q, 122) * SPIRIT_ROOT_BASE_ELEMS.length));
+      return { ok: true, nextRoot: { grade: 'heaven', elems: [SPIRIT_ROOT_BASE_ELEMS[idx]] }, mutatedVariant: false };
+    }
+    if (cfg.toGrade === 'heaven_variant') {
+      const idx = Math.min(SPIRIT_ROOT_VAR_ELEMS.length - 1, Math.floor(gachaUnitFloat(s, q, 131) * SPIRIT_ROOT_VAR_ELEMS.length));
+      return { ok: true, nextRoot: { grade: 'heaven_variant', elems: [SPIRIT_ROOT_VAR_ELEMS[idx]] }, mutatedVariant: false };
+    }
     return null;
   }
   function renderSpiritRootPillHtml(sr, realmTier = 0) {
@@ -5309,7 +5395,6 @@
     const recHtml = opts.showRecSects && b.recSects.length
       ? `<div class="text-[10.5px] text-[#fde68a] pt-1 border-t border-white/10">✨ 契合宗門參考：<b>${b.recSects.map(id => SECTS[id] ? `${SECTS[id].icon}${SECTS[id].name}` : '').filter(Boolean).join('、')}</b><span class="text-[#94a3b8]">（Lv.30 仍可自由選派）</span></div>`
       : '';
-    const hanLiTag = d.hanLi ? `<span class="text-[9.5px] font-black px-1.5 py-0.5 rounded bg-[#14532d] border border-[#4ade80] text-[#bbf7d0]">韓立同款</span>` : '';
     const resSum = getSpiritRootResonanceSummary(sr, realmTier);
     const fxGuide = renderSpiritRootFxGuideHtml(sr, realmTier, !!opts.showFxCatalog);
     const chaosCls = d.isChaos ? ' spirit-root-card-chaos' : '';
@@ -5320,7 +5405,6 @@
             <span class="text-lg sm:text-xl leading-none">${d.icon}</span>
             <span class="font-brush font-black text-sm sm:text-base" style="color:${d.grade.color}">${d.name}</span>
             <span class="text-[9.5px] font-black px-1.5 py-0.5 rounded bg-black/45 border text-white" style="border-color:${d.grade.border}">${d.grade.rarity}</span>
-            ${hanLiTag}
           </div>
           ${opts.rightHtml || ''}
         </div>
@@ -9451,6 +9535,20 @@
     } catch (_) { salt = 'local_fallback'; }
     return hashGachaStr32(`pet_gacha_v2_local|${salt}`);
   }
+  // v1.0.121: Immutable account-bound Spirit Root purification seed (domain-separated from pet gacha; ignores JSON edits, slot switches, and renames!)
+  function getImmutableRootPurifySeed(uidOverride = null) {
+    const uid = uidOverride || ((typeof fbUser !== 'undefined' && fbUser && fbUser.uid) ? fbUser.uid : null);
+    if (uid) return hashGachaStr32(`root_purify_v1_uid|${uid}`);
+    let salt = '';
+    try {
+      salt = localStorage.getItem('fanren_local_gacha_salt_v1') || '';
+      if (!salt) {
+        salt = `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+        localStorage.setItem('fanren_local_gacha_salt_v1', salt);
+      }
+    } catch (_) { salt = 'local_fallback'; }
+    return hashGachaStr32(`root_purify_v1_local|${salt}`);
+  }
   function rollSinglePetTier(rOverride = null) {
     let r = (typeof rOverride === 'number' && Number.isFinite(rOverride)) ? rOverride : Math.random();
     for (let t = 1; t <= PET_GACHA_MAX_TIER; t++) { r -= PET_TIERS[t].weight; if (r <= 0) return t; }
@@ -9707,7 +9805,7 @@
   // =========================================================================
   const STORAGE_KEY = 'fanren_survivor_prototype_v1';
   const SAVE_EPOCH = 2; // 正式版 1.0 一次性全服重置版本號（之後更新維持 2 不會再清空！）
-  const CLIENT_BUILD = '1.0.120';
+  const CLIENT_BUILD = '1.0.123';
   const MAX_CHAR_SLOTS = 6;
   const SLOT_CN_NUMS = ['壹', '貳', '參', '肆', '伍', '陸'];
   const ETERNAL_SEASON_ID = 'eternal';
@@ -10223,8 +10321,9 @@
         if (!Number.isInteger(si) || si < 0 || si >= MAX_CHAR_SLOTS || !v || typeof v !== 'object') continue;
         const seq = Math.max(0, Math.round(Number(v.seq) || 0));
         const synthSeq = Math.max(0, Math.round(Number(v.synthSeq) || 0));
+        const rootSeq = Math.max(0, Math.round(Number(v.rootSeq) || 0));
         const tag = sanitizeGachaCharTag(v.tag);
-        if (seq > 0 || synthSeq > 0 || tag) out.bySlot[String(si)] = { seq, synthSeq, tag };
+        if (seq > 0 || synthSeq > 0 || rootSeq > 0 || tag) out.bySlot[String(si)] = { seq, synthSeq, rootSeq, tag };
       }
     }
     if (raw.byTag && typeof raw.byTag === 'object') {
@@ -10235,7 +10334,8 @@
         if (!tag || !v || typeof v !== 'object') continue;
         const seq = Math.max(0, Math.round(Number(v.seq) || 0));
         const synthSeq = Math.max(0, Math.round(Number(v.synthSeq) || 0));
-        if (seq > 0 || synthSeq > 0) { out.byTag[tag] = { seq, synthSeq }; cnt++; }
+        const rootSeq = Math.max(0, Math.round(Number(v.rootSeq) || 0));
+        if (seq > 0 || synthSeq > 0 || rootSeq > 0) { out.byTag[tag] = { seq, synthSeq, rootSeq }; cnt++; }
       }
     }
     return out;
@@ -10250,6 +10350,7 @@
         out.bySlot[k] = {
           seq: Math.max(ea.seq, eb.seq),
           synthSeq: Math.max(ea.synthSeq, eb.synthSeq),
+          rootSeq: Math.max(ea.rootSeq || 0, eb.rootSeq || 0),
           tag: eb.tag || ea.tag || '',
         };
       } else {
@@ -10262,6 +10363,7 @@
       out.byTag[k] = {
         seq: Math.max((ea && ea.seq) || 0, (eb && eb.seq) || 0),
         synthSeq: Math.max((ea && ea.synthSeq) || 0, (eb && eb.synthSeq) || 0),
+        rootSeq: Math.max((ea && ea.rootSeq) || 0, (eb && eb.rootSeq) || 0),
       };
     }
     return out;
@@ -10303,25 +10405,28 @@
     writePetGachaLedgerLocal(merged, uidOverride);
     return merged;
   }
-  function recordPetGachaLedger(slotIdx, gachaTag, seq, synthSeq = 0, uidOverride = null) {
+  function recordPetGachaLedger(slotIdx, gachaTag, seq, synthSeq = 0, uidOverride = null, rootSeq = 0) {
     const cur = syncMergedPetGachaLedger(typeof charRoster !== 'undefined' ? charRoster : null, null, uidOverride);
     const nSeq = Math.max(0, Math.round(Number(seq) || 0));
     const nSynth = Math.max(0, Math.round(Number(synthSeq) || 0));
+    const nRoot = Math.max(0, Math.round(Number(rootSeq) || 0));
     const tag = sanitizeGachaCharTag(gachaTag);
     if (typeof slotIdx === 'number' && slotIdx >= 0 && slotIdx < MAX_CHAR_SLOTS) {
       const sk = String(slotIdx);
-      const prevS = cur.bySlot[sk] || { seq: 0, synthSeq: 0, tag: '' };
+      const prevS = cur.bySlot[sk] || { seq: 0, synthSeq: 0, rootSeq: 0, tag: '' };
       cur.bySlot[sk] = {
         seq: Math.max(prevS.seq || 0, nSeq),
         synthSeq: Math.max(prevS.synthSeq || 0, nSynth),
+        rootSeq: Math.max(prevS.rootSeq || 0, nRoot),
         tag: tag || prevS.tag || '',
       };
     }
     if (tag) {
-      const prevT = cur.byTag[tag] || { seq: 0, synthSeq: 0 };
+      const prevT = cur.byTag[tag] || { seq: 0, synthSeq: 0, rootSeq: 0 };
       cur.byTag[tag] = {
         seq: Math.max(prevT.seq || 0, nSeq),
         synthSeq: Math.max(prevT.synthSeq || 0, nSynth),
+        rootSeq: Math.max(prevT.rootSeq || 0, nRoot),
       };
     }
     if (typeof charRoster !== 'undefined' && charRoster) charRoster.petGachaLedger = cur;
@@ -10340,6 +10445,8 @@
     if (!sd || typeof sd !== 'object') return { reconciled: false, delta: 0, spentTickets: 0 };
     const seed = getImmutablePetGachaSeed(uidOverride);
     sd.petGachaSeed = seed;
+    sd.rootPurifySeed = getImmutableRootPurifySeed(uidOverride);
+    sd.rootPurifySeq = Math.max(0, Math.round(Number(sd.rootPurifySeq) || 0));
     const rawTag = sanitizeGachaCharTag(sd.gachaCharTag);
     const hadTag = !!rawTag;
     const tag = rawTag || generateGachaCharTag();
@@ -10383,7 +10490,7 @@
     } else {
       sd.petGachaSeq = curSeq;
     }
-    recordPetGachaLedger(slotIdx, tag, sd.petGachaSeq, sd.petSynthSeq, uidOverride);
+    recordPetGachaLedger(slotIdx, tag, sd.petGachaSeq, sd.petSynthSeq, uidOverride, sd.rootPurifySeq);
     return { reconciled, delta, spentTickets };
   }
   async function fbClaimSeasonMilestoneTx(effS, ck, chestField, tier, toastTitle, toastBody, silent = false) {
@@ -10525,7 +10632,7 @@
     { id: 'wing_pterosaur', slot: 'wings', name: '遠古翼龍翼', season: 'S1', icon: '🦖', color: '#d97706', source: 'S1 賽季寶箱', desc: '【部位：羽翼】棱角分明的史前翼龍革膜巨翼，前緣帶有鉤爪骨脊。' },
     { id: 'wing_fly',       slot: 'wings', name: '嗡嗡蒼蠅翼', season: 'S1', icon: '🪰', color: '#a3e635', source: 'S1 賽季寶箱', desc: '【部位：羽翼】半透明油彩灰綠小圓翅，細密翅脈並高速嗡嗡顫動。' },
     { id: 'wing_dragonfly', slot: 'wings', name: '碧玉蜻蜓翼', season: 'S1', icon: '🪲', color: '#2dd4bf', source: 'S1 賽季寶箱', desc: '【部位：羽翼】四片修長輕盈的翠綠網格雙翅，折射清透水藍光澤。' },
-    { id: 'wing_xmas',      slot: 'wings', name: '聖夜冬青翼', season: 'S1', icon: '🎄', color: '#22c55e', source: 'S1 賽季寶箱', desc: '【部位：羽翼】松針冬青葉拼綴雪白絨邊，掛滿紅絲帶、金鈴鐺與彩球。' },
+    { id: 'wing_xmas',      slot: 'wings', name: '聖夜冬青翼', season: 'S1', icon: '🎄', color: '#22c55e', source: '聖誕登入禮／S1 寶箱', desc: '【部位：羽翼】松針冬青葉拼綴雪白絨邊，掛滿紅絲帶、金鈴鐺與彩球。' },
     { id: 'wing_phoenix',   slot: 'wings', name: '焚天鳳焰翼', season: 'S1', icon: '🔥', color: '#fb923c', source: 'S1 賽季寶箱', desc: '【部位：羽翼】躍動燃燒的赤金烈焰羽翼，隨振翅飄散點點火星。' },
     { id: 'wing_ice',       slot: 'wings', name: '玄冰稜晶翼', season: 'S1', icon: '❄️', color: '#38bdf8', source: 'S1 賽季寶箱', desc: '【部位：羽翼】懸浮排列的剔透寒冰菱晶，折射冷冽冰藍棱光。' },
     { id: 'wing_mecha',     slot: 'wings', name: '機關玄鋼翼', season: 'S1', icon: '⚙️', color: '#60a5fa', source: 'S1 賽季寶箱', desc: '【部位：羽翼】精鋼裝甲羽片結合旋轉黃銅齒輪與青藍靈能噴焰。' },
@@ -10534,7 +10641,7 @@
     { id: 'wing_peacock',   slot: 'wings', name: '孔雀開屏翼', season: 'S1', icon: '🦚', color: '#06b6d4', source: 'S1 賽季寶箱', desc: '【部位：羽翼】華麗寬展的翠藍孔雀尾羽扇，綴滿金碧孔雀翎眼。' },
     { id: 'wing_galaxy',    slot: 'wings', name: '星穹銀河翼', season: 'S1', icon: '🌌', color: '#a855f7', source: 'S1 賽季寶箱', desc: '【部位：羽翼】深紫星雲化作的虛空雙翼，翼間閃爍點點星辰與銀月。' },
     { id: 'outfit_gold_armor', slot: 'outfit', name: '黃金聖鎧', season: 'S1', icon: '⚜️', color: '#facc15', source: 'S1 服飾寶箱', desc: '【部位：時裝服飾·男女專屬】男：黃金龍紋重鎧赤巾戰袍；女：金甲鳳翎女戰神短鎧裙。' },
-    { id: 'outfit_xmas', slot: 'outfit', name: '聖夜紅袍', season: 'S1', icon: '🎄', color: '#ef4444', source: 'S1 服飾寶箱', desc: '【部位：時裝服飾·男女專屬】男：白絨滾邊緋紅冬青大氅；女：聖誕毛絨斗篷紅裙與雪靴。' },
+    { id: 'outfit_xmas', slot: 'outfit', name: '聖夜紅袍', season: 'S1', icon: '🎄', color: '#ef4444', source: '聖誕登入禮／S1 寶箱', desc: '【部位：時裝服飾·男女專屬】男：白絨滾邊緋紅冬青大氅；女：聖誕毛絨斗篷紅裙與雪靴。' },
     { id: 'outfit_imperial', slot: 'outfit', name: '九五龍袍', season: 'S1', icon: '🐉', color: '#eab308', source: 'S1 服飾寶箱', desc: '【部位：時裝服飾·男女專屬】男：玄金盤龍帝王冕服玉帶；女：明黃金鳳霞帔皇后長裙。' },
     { id: 'outfit_demon', slot: 'outfit', name: '冥獄魔鎧', season: 'S1', icon: '🦇', color: '#f43f5e', source: 'S1 服飾寶箱', desc: '【部位：時裝服飾·男女專屬】男：黑曜血紋古魔重鎧骨刺甲；女：黑紅修羅魔姬蕾絲戰裙。' },
     { id: 'outfit_celestial', slot: 'outfit', name: '九霄羽衣', season: 'S1', icon: '🕊️', color: '#fef3c7', source: 'S1 服飾寶箱', desc: '【部位：時裝服飾·男女專屬】男：雪白鎏金神羽仙君廣袖袍；女：純白金絲羽衣飄帶仙裙。' },
@@ -10866,6 +10973,45 @@
       }
     }
     return granted;
+  }
+  // v1.0.122 2026 聖誕節限時全服登入賀禮（即日起至 2027/01/04 23:59:59 UTC+8，登入即全帳號永久解鎖聖誕整套銅階外觀！）
+  const XMAS_2026_GIFT_KEY = 'xmas2026_gift';
+  const XMAS_2026_GIFT_END_MS = 1799078399000; // 2027-01-04 23:59:59 (Asia/Taipei UTC+8)
+  const XMAS_2026_GIFT_ITEMS = ['outfit_xmas', 'wing_xmas'];
+  const XMAS_2026_GIFT_TIER = 'bronze';
+  let pendingXmas2026GiftModal = null;
+  function isXmas2026GiftActive() {
+    if (lastRemoteServerCfg && lastRemoteServerCfg.xmasGiftDisabled === true) return false;
+    return getServerNowMs() <= XMAS_2026_GIFT_END_MS;
+  }
+  function grantXmas2026LoginGift(uidOverride = null, rosterOverride = null) {
+    const roster = rosterOverride || charRoster;
+    if (!roster || !isXmas2026GiftActive()) return { granted: false };
+    const uid = uidOverride || ((typeof fbUser !== 'undefined' && fbUser && fbUser.uid) ? fbUser.uid : null);
+    syncMergedClaimedRewards(roster, null, uid);
+    if (isSeasonRewardAlreadyClaimed(roster, XMAS_2026_GIFT_KEY, uid)) return { granted: false };
+    roster.accountCosmetics = normalizeAccountCosmetics(roster.accountCosmetics);
+    const prevOut = roster.accountCosmetics.outfit_xmas || null;
+    const prevWing = roster.accountCosmetics.wing_xmas || null;
+    const outTier = prevOut ? maxCosmeticTier(prevOut.tier, XMAS_2026_GIFT_TIER) : XMAS_2026_GIFT_TIER;
+    const wingTier = prevWing ? maxCosmeticTier(prevWing.tier, XMAS_2026_GIFT_TIER) : XMAS_2026_GIFT_TIER;
+    roster.accountCosmetics.outfit_xmas = { season: ETERNAL_SEASON_ID, tier: outTier };
+    roster.accountCosmetics.wing_xmas = { season: ETERNAL_SEASON_ID, tier: wingTier };
+    roster.claimedSeasonRewards = normalizeClaimedSeasonRewards(roster.claimedSeasonRewards);
+    roster.claimedSeasonRewards[XMAS_2026_GIFT_KEY] = XMAS_2026_GIFT_TIER;
+    markSeasonClaimLedger(XMAS_2026_GIFT_KEY, XMAS_2026_GIFT_TIER, uid);
+    if (typeof saveData !== 'undefined' && saveData) {
+      if (!saveData.ownedCosmetics || typeof saveData.ownedCosmetics !== 'object') saveData.ownedCosmetics = {};
+      saveData.ownedCosmetics.outfit_xmas = saveData.ownedCosmetics.outfit_xmas ? maxCosmeticTier(saveData.ownedCosmetics.outfit_xmas, outTier) : outTier;
+      saveData.ownedCosmetics.wing_xmas = saveData.ownedCosmetics.wing_xmas ? maxCosmeticTier(saveData.ownedCosmetics.wing_xmas, wingTier) : wingTier;
+    }
+    pendingXmas2026GiftModal = {
+      outfitTier: outTier,
+      wingTier: wingTier,
+      outfitWasNew: !prevOut,
+      wingWasNew: !prevWing,
+    };
+    return { granted: true, outfitTier: outTier, wingTier: wingTier, outfitWasNew: !prevOut, wingWasNew: !prevWing };
   }
   let activeSlotIdx = 0;
   let selectedSlotIdx = 0;
@@ -11489,6 +11635,8 @@
       petGachaSeed: 0,        // v1.0.102 帳號固定招靈仙緣種子（防存讀檔／備份重抽）
       petGachaSeq: 0,         // v1.0.81 累計招靈序號（遞增不重骰）
       petSynthSeq: 0,         // v1.0.102 累計靈寵合成序號（確定性防存讀檔重洗）
+      rootPurifySeed: 0,      // v1.0.121 帳號固定靈根提純種子（防存讀檔／備份重骰）
+      rootPurifySeq: 0,       // v1.0.121 累計靈根提純序號（遞增確定性判定）
       gachaCharTag: '',       // v1.0.102 角色不可變招靈帳本識別碼
       dispellPills: 0,        // 散藥丹
       marrowPills: 0,         // 洗髓丹
@@ -11682,6 +11830,8 @@
       petGachaSeed: getImmutablePetGachaSeed(),
       petGachaSeq: Math.max(0, Math.round(Number(p.petGachaSeq) || 0)),
       petSynthSeq: Math.max(0, Math.round(Number(p.petSynthSeq) || 0)),
+      rootPurifySeed: getImmutableRootPurifySeed(),
+      rootPurifySeq: Math.max(0, Math.round(Number(p.rootPurifySeq) || 0)),
       gachaCharTag: sanitizeGachaCharTag(p.gachaCharTag) || generateGachaCharTag(),
       dispellPills: Math.max(0, Math.round(Number(p.dispellPills) || 0)),
       marrowPills: Math.max(0, Math.round(Number(p.marrowPills) || 0)),
@@ -13522,7 +13672,8 @@
           if (cObj && safeLObj) {
             const cTs = Number(cObj.lastSavedAt) || 0, lTs = Number(safeLObj.lastSavedAt) || 0;
             const lGachaAhead = (Number(safeLObj.petGachaSeq) || 0) > (Number(cObj.petGachaSeq) || 0)
-              || (Number(safeLObj.petSynthSeq) || 0) > (Number(cObj.petSynthSeq) || 0);
+              || (Number(safeLObj.petSynthSeq) || 0) > (Number(cObj.petSynthSeq) || 0)
+              || (Number(safeLObj.rootPurifySeq) || 0) > (Number(cObj.rootPurifySeq) || 0);
             if ((lTs > cTs || lGachaAhead) && hasMeaningfulProgress(safeLObj)) { mergedSlotsData[i] = safeLObj; needsPush = true; dirtyLocalSlots.add(i); }
             else mergedSlotsData[i] = cObj;
           } else if (cObj) {
@@ -13661,6 +13812,7 @@
           }
         }
         if (claimEndedSeasonRewards(user.uid, mergedRoster) > 0) needsPush = true;
+        if (grantXmas2026LoginGift(user.uid, mergedRoster).granted) needsPush = true;
         const prefA = (cloudValid && Number.isInteger(rootData.activeSlot)) ? rootData.activeSlot : (localRoster ? localRoster.activeSlot : 0);
         mergedRoster.activeSlot = (prefA >= 0 && prefA < MAX_CHAR_SLOTS && mergedRoster.slots[prefA]) ? prefA : pickMostRecentOccupiedSlot(mergedRoster.slots);
       }
@@ -14901,6 +15053,26 @@
     gem() { if (this.ok('gm', 0.04)) this.tone(660 + Math.random() * 220, 0.09, 'sine', 0.045); }
     loot(high) { [523, 659, 784, high ? 1046 : 880].forEach((f, i) => this.tone(f, 0.16, 'triangle', 0.07, null, i * 0.055)); }
     breakthrough() { [392, 493, 587, 784, 987, 1174].forEach((f, i) => this.tone(f, 0.26, 'triangle', 0.08, null, i * 0.07)); }
+    chaosThunder(power = 1.0) {
+      if (this.muted || this.bgMuted || !this.ctx || this.ctx.state !== 'running') return;
+      try {
+        const ac = this.ctx, now = ac.currentTime, dur = 0.52 + power * 0.32;
+        const buf = ac.createBuffer(1, Math.floor(ac.sampleRate * dur), ac.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 1.8);
+        const src = ac.createBufferSource(); src.buffer = buf;
+        const lp = ac.createBiquadFilter(); lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(1600 * power, now);
+        lp.frequency.exponentialRampToValueAtTime(110, now + dur);
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.26 * power, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        src.connect(lp); lp.connect(g); g.connect(ac.destination);
+        src.start(now);
+        this.tone(138 * power, 0.36, 'sawtooth', 0.12 * power, 36);
+      } catch (_) {}
+    }
+    chaosAwaken() { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => this.tone(f, 0.45, 'triangle', 0.085, null, i * 0.075)); }
     hurt() { if (this.ok('hu', 0.18)) this.tone(180, 0.14, 'sawtooth', 0.07, 70); }
   }
   const sfx = new SoundEngine();
@@ -29118,6 +29290,309 @@
     return true;
   }
 
+  // v1.0.123 化神天雷蛻變／混沌五靈根覺醒全屏過場動畫與提示視窗
+  let chaosAwakenState = null;
+  function _makeChaosBolt(x1, y1, x2, y2, col, width, branches = 4) {
+    const segs = [];
+    const steps = 11;
+    let px = x1, py = y1;
+    for (let i = 1; i <= steps; i++) {
+      const f = i / steps;
+      const jitter = (i === steps) ? 0 : (Math.random() - 0.5) * 52;
+      const nx = x1 + (x2 - x1) * f + jitter;
+      const ny = y1 + (y2 - y1) * f;
+      segs.push([px, py, nx, ny, false]);
+      if (branches > 0 && i > 2 && i < steps - 1 && Math.random() < 0.54) {
+        const bx = nx + (Math.random() > 0.5 ? 1 : -1) * (30 + Math.random() * 52);
+        const by = ny + 28 + Math.random() * 44;
+        const mx = (nx + bx) * 0.5 + (Math.random() - 0.5) * 18;
+        const my = (ny + by) * 0.5;
+        segs.push([nx, ny, mx, my, true]);
+        segs.push([mx, my, bx, by, true]);
+      }
+      px = nx; py = ny;
+    }
+    return { segs, col, width, life: 0.36, maxLife: 0.36 };
+  }
+  function _burstChaosSparks(st, x, y, count, cols, spdMin = 80, spdMax = 280) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const s = spdMin + Math.random() * (spdMax - spdMin);
+      st.sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 45, r: 2 + Math.random() * 3.0, col: cols[i % cols.length], life: 0.55 + Math.random() * 0.45, maxLife: 1.0 });
+    }
+  }
+  function showChaosAwakenModalNow() {
+    const st = chaosAwakenState;
+    if (!st || st.modalShown) return;
+    st.modalShown = true;
+    st.awakened = true;
+    const banner = document.getElementById('chaosSkyBanner');
+    const skipBtn = document.getElementById('btnSkipChaosAnim');
+    const modal = document.getElementById('chaosAwakenModal');
+    if (banner) banner.style.opacity = '0';
+    if (skipBtn) skipBtn.classList.add('hidden');
+    if (modal) modal.classList.remove('hidden');
+    sfx.chaosAwaken();
+  }
+  function closeChaosAwakenOverlay() {
+    const st = chaosAwakenState;
+    chaosAwakenState = null;
+    const ov = document.getElementById('chaosAwakenOverlay');
+    const modal = document.getElementById('chaosAwakenModal');
+    if (modal) modal.classList.add('hidden');
+    if (ov) ov.classList.add('hidden');
+    if (activeModal === 'chaosAwaken') activeModal = null;
+    if (st && typeof st.onDone === 'function') st.onDone();
+  }
+  function openChaosAwakenOverlay(opts = {}) {
+    const ov = document.getElementById('chaosAwakenOverlay');
+    const modal = document.getElementById('chaosAwakenModal');
+    const banner = document.getElementById('chaosSkyBanner');
+    const bannerInner = document.getElementById('chaosSkyBannerInner');
+    const skipBtn = document.getElementById('btnSkipChaosAnim');
+    const badgeEl = document.getElementById('chaosModalBadge');
+    const transEl = document.getElementById('chaosModalTrans');
+    const confirmBtn = document.getElementById('btnConfirmChaosAwaken');
+    if (!ov || !modal) { if (typeof opts.onDone === 'function') opts.onDone(); return false; }
+
+    const isMut = !!opts.mutated;
+    const prevDisp = opts.prevDisp || null;
+    const prevTag = prevDisp ? `${prevDisp.icon} ${prevDisp.name}` : '🌈 混沌五靈根（未覺醒）';
+    const prevCol = (prevDisp && prevDisp.grade && prevDisp.grade.color) ? prevDisp.grade.color : '#7dd3fc';
+    const chSrc = (opts.playerObj || (saveData && saveData.char) || {});
+    const eqCos = (saveData && saveData.equippedCosmetics) ? normalizeEquippedCosmetics(saveData.equippedCosmetics, getEffectiveOwnedCosmetics(saveData)) : createEmptyCosmetics();
+    const drawCh = {
+      realmTier: 5,
+      sectId: chSrc.sectId || 'sword',
+      gender: normalizeGender(chSrc.gender),
+      appearance: normalizeAppearance(chSrc.appearance, chSrc.gender),
+      cosmetics: eqCos,
+      wingTier: getEquippedWingTier(saveData),
+      outfitTier: getEquippedOutfitTier(saveData),
+    };
+
+    if (badgeEl) badgeEl.textContent = isMut ? '⚡ 化神天雷洗禮・奇緣觸發' : '🌈 化神天雷覺醒・混沌歸一';
+    if (transEl) {
+      transEl.innerHTML = `<span style="color:${prevCol}">${prevTag}</span> <span class="mx-1" style="color:#fde047;">➔</span> <span style="color:#f472b6;">🌈 混沌聖靈根（傳說・已覺醒）</span>`;
+    }
+    if (bannerInner) bannerInner.textContent = isMut ? '⚡ 天地異象・九霄混沌天雷劫降臨！' : '🌈 五行封解・九霄混沌覺醒雷劫降臨！';
+    if (banner) banner.style.opacity = '1';
+    if (skipBtn) { skipBtn.classList.remove('hidden'); skipBtn.onclick = () => { sfx.gem(); showChaosAwakenModalNow(); }; }
+    modal.classList.add('hidden');
+    if (confirmBtn) confirmBtn.onclick = () => { sfx.breakthrough(); closeChaosAwakenOverlay(); };
+
+    chaosAwakenState = {
+      t: 0, globalT: 0,
+      mutated: isMut,
+      prevTag, prevCol,
+      drawCh,
+      struck1: false, struck2: false, struck3: false, modalShown: false, awakened: false,
+      shake: 0, flash: 0, flashCol: '#ffffff',
+      bolts: [], rings: [], sparks: [],
+      clouds: Array.from({ length: 14 }, (_, i) => ({ x: (i / 14) + Math.random() * 0.08, y: 0.05 + (i % 3) * 0.05, rx: 90 + Math.random() * 75, ry: 28 + Math.random() * 18, spd: 0.012 + Math.random() * 0.014 })),
+      onDone: opts.onDone || null,
+    };
+    activeModal = 'chaosAwaken';
+    ov.classList.remove('hidden');
+    updateChaosAwakenScene(0.016);
+    return true;
+  }
+  function updateChaosAwakenScene(dt) {
+    const st = chaosAwakenState;
+    if (!st) return;
+    const cv = document.getElementById('chaosAwakenCanvas');
+    if (!cv) return;
+    const W = Math.max(300, window.innerWidth || 800);
+    const H = Math.max(320, window.innerHeight || 600);
+    const c2 = ensureHiDpiCanvas(cv, W, H);
+    const cx = W * 0.5, cy = H * 0.64;
+    const ELEM_COLS = ['#fbbf24', '#4ade80', '#38bdf8', '#fb923c', '#d6b47a'];
+    const ELEM_CHAR = ['金', '木', '水', '火', '土'];
+
+    st.globalT += dt;
+    if (!st.modalShown) {
+      st.t += dt;
+      const bi = document.getElementById('chaosSkyBannerInner');
+      if (!st.struck1 && st.t >= 0.85) {
+        st.struck1 = true;
+        if (bi) bi.textContent = st.mutated ? '⚡ 一重天劫・紫霄神雷劈頂！' : '⚡ 一重天劫・紫霄神雷解封！';
+        st.shake = 13; st.flash = 0.60; st.flashCol = '#e9d5ff';
+        st.bolts.push(_makeChaosBolt(cx - 28, 0, cx, cy - 22, '#c084fc', 6.0, 4));
+        st.bolts.push(_makeChaosBolt(cx + 20, 0, cx, cy - 22, '#ffffff', 2.6, 2));
+        st.rings.push({ x: cx, y: cy, r: 20, maxR: Math.min(W * 0.35, 190), col: '#c084fc', life: 0.48, maxLife: 0.48 });
+        _burstChaosSparks(st, cx, cy - 16, 28, ['#c084fc', '#f5d0fe', '#ffffff'], 100, 260);
+        sfx.chaosThunder(0.85);
+      }
+      if (!st.struck2 && st.t >= 1.35) {
+        st.struck2 = true;
+        if (bi) bi.textContent = st.mutated ? '⚡ 二重天劫・辟邪金雷淬體！' : '⚡ 二重天劫・辟邪金雷淬骨！';
+        st.shake = 17; st.flash = 0.72; st.flashCol = '#fef08a';
+        st.bolts.push(_makeChaosBolt(cx + 32, 0, cx, cy - 22, '#facc15', 7.5, 5));
+        st.bolts.push(_makeChaosBolt(cx - 22, 0, cx, cy - 22, '#fffbeb', 3.2, 3));
+        st.rings.push({ x: cx, y: cy, r: 22, maxR: Math.min(W * 0.42, 240), col: '#fde047', life: 0.54, maxLife: 0.54 });
+        _burstChaosSparks(st, cx, cy - 16, 36, ['#fde047', '#fb923c', '#ffffff'], 120, 300);
+        sfx.chaosThunder(1.0);
+      }
+      if (!st.struck3 && st.t >= 1.85) {
+        st.struck3 = true;
+        st.awakened = true;
+        if (bi) bi.textContent = st.mutated ? '🌈 太初混沌雷劫・五行歸一聖根蛻變！' : '🌈 太初混沌雷劫・混沌聖靈根圓滿覺醒！';
+        st.shake = 24; st.flash = 0.90; st.flashCol = '#fdf4ff';
+        st.bolts.push(_makeChaosBolt(cx, 0, cx, cy - 16, '#f472b6', 12.0, 6));
+        st.bolts.push(_makeChaosBolt(cx - 16, 0, cx, cy - 16, '#38bdf8', 7.0, 4));
+        st.bolts.push(_makeChaosBolt(cx + 16, 0, cx, cy - 16, '#fde047', 7.0, 4));
+        st.bolts.push(_makeChaosBolt(cx, 0, cx, cy - 16, '#ffffff', 3.8, 2));
+        ELEM_COLS.forEach((col, i) => {
+          st.rings.push({ x: cx, y: cy, r: 18 + i * 10, maxR: Math.min(W * 0.48, 250) + i * 28, col, life: 0.78 + i * 0.06, maxLife: 0.78 + i * 0.06 });
+        });
+        _burstChaosSparks(st, cx, cy - 12, 68, [...ELEM_COLS, '#f472b6', '#ffffff'], 130, 360);
+        sfx.chaosThunder(1.3);
+        setTimeout(() => { if (chaosAwakenState === st) sfx.chaosAwaken(); }, 250);
+      }
+      if (st.t >= 2.85) showChaosAwakenModalNow();
+    }
+
+    st.shake = Math.max(0, st.shake - dt * 36);
+    st.flash = Math.max(0, st.flash - dt * 2.4);
+    for (let i = st.bolts.length - 1; i >= 0; i--) { st.bolts[i].life -= dt; if (st.bolts[i].life <= 0) st.bolts.splice(i, 1); }
+    for (let i = st.rings.length - 1; i >= 0; i--) { st.rings[i].life -= dt; if (st.rings[i].life <= 0) st.rings.splice(i, 1); }
+    for (let i = st.sparks.length - 1; i >= 0; i--) {
+      const s = st.sparks[i]; s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 280 * dt; s.life -= dt;
+      if (s.life <= 0) st.sparks.splice(i, 1);
+    }
+
+    c2.save();
+    const sx = st.shake > 0 ? (Math.random() - 0.5) * st.shake : 0;
+    const sy = st.shake > 0 ? (Math.random() - 0.5) * st.shake : 0;
+    c2.translate(sx, sy);
+
+    const sky = c2.createLinearGradient(0, 0, 0, H);
+    if (st.awakened) { sky.addColorStop(0, '#1a0c2e'); sky.addColorStop(0.55, '#131630'); sky.addColorStop(1, '#1c1824'); }
+    else { sky.addColorStop(0, '#070411'); sky.addColorStop(0.55, '#140b26'); sky.addColorStop(1, '#121826'); }
+    c2.fillStyle = sky; c2.fillRect(-30, -30, W + 60, H + 60);
+
+    // Distant xianxia peaks
+    c2.fillStyle = 'rgba(15,23,42,0.72)';
+    c2.beginPath(); c2.moveTo(0, H); c2.lineTo(0, H * 0.72);
+    c2.quadraticCurveTo(W * 0.24, H * 0.56, W * 0.46, H * 0.70);
+    c2.quadraticCurveTo(W * 0.74, H * 0.52, W, H * 0.68);
+    c2.lineTo(W, H); c2.closePath(); c2.fill();
+
+    // Ground platform glow
+    const gnd = c2.createRadialGradient(cx, cy + 20, 14, cx, cy + 20, Math.max(W, H) * 0.45);
+    gnd.addColorStop(0, st.awakened ? 'rgba(126,34,206,0.48)' : 'rgba(30,41,59,0.72)');
+    gnd.addColorStop(1, 'rgba(7,10,20,0.96)');
+    c2.fillStyle = gnd; c2.fillRect(-20, cy - 10, W + 40, H - cy + 40);
+
+    // Gathering tribulation storm clouds
+    const stormAlpha = st.awakened ? 0.36 : Math.min(0.95, 0.50 + st.t * 0.45);
+    for (const c of st.clouds) {
+      c.x = (c.x + c.spd * dt) % 1.2;
+      const cxp = (c.x - 0.1) * W, cyp = c.y * H;
+      const cg = c2.createRadialGradient(cxp, cyp, 8, cxp, cyp, c.rx);
+      cg.addColorStop(0, st.awakened ? `rgba(192,132,252,${stormAlpha * 0.48})` : `rgba(46,16,84,${stormAlpha})`);
+      cg.addColorStop(1, 'rgba(0,0,0,0)');
+      c2.fillStyle = cg; c2.beginPath(); c2.ellipse(cxp, cyp, c.rx, c.ry, 0, 0, Math.PI * 2); c2.fill();
+    }
+
+    // Converging 5-element motes before Strike 3
+    if (!st.struck3) {
+      for (let i = 0; i < 18; i++) {
+        const a = st.globalT * 2.5 + i * 0.35;
+        const dist = Math.max(18, Math.min(W * 0.32, 220) * (1 - Math.min(1, st.t / 1.95)) + Math.sin(st.globalT * 5 + i) * 16);
+        const mx = cx + Math.cos(a) * dist, my = cy - 26 + Math.sin(a) * dist * 0.48;
+        c2.fillStyle = ELEM_COLS[i % 5]; c2.shadowColor = ELEM_COLS[i % 5]; c2.shadowBlur = 10;
+        c2.beginPath(); c2.arc(mx, my, 3.6, 0, Math.PI * 2); c2.fill(); c2.shadowBlur = 0;
+      }
+    }
+
+    // Rotating Bagua ground array
+    const arrR = st.awakened ? 78 : 58;
+    c2.save(); c2.translate(cx, cy + 16); c2.scale(1, 0.42); c2.rotate(st.globalT * (st.awakened ? 1.4 : 2.3));
+    c2.strokeStyle = st.awakened ? '#fde047' : '#c084fc'; c2.lineWidth = 2.4;
+    c2.beginPath(); c2.arc(0, 0, arrR, 0, Math.PI * 2); c2.stroke();
+    c2.setLineDash([8, 6]); c2.strokeStyle = st.awakened ? '#f472b6' : '#38bdf8';
+    c2.beginPath(); c2.arc(0, 0, arrR * 0.72, 0, Math.PI * 2); c2.stroke();
+    c2.setLineDash([]); c2.restore();
+
+    // Divine rainbow pillar after Strike 3
+    if (st.struck3 && st.t < 3.0) {
+      const pAlpha = Math.max(0, 1 - (st.t - 1.85) / 1.1);
+      const pg = c2.createLinearGradient(cx - 56, 0, cx + 56, 0);
+      pg.addColorStop(0, 'rgba(244,114,182,0)');
+      pg.addColorStop(0.25, `rgba(244,114,182,${0.48 * pAlpha})`);
+      pg.addColorStop(0.5, `rgba(255,255,255,${0.88 * pAlpha})`);
+      pg.addColorStop(0.75, `rgba(56,189,248,${0.48 * pAlpha})`);
+      pg.addColorStop(1, 'rgba(56,189,248,0)');
+      c2.fillStyle = pg; c2.fillRect(cx - 56, 0, 112, cy + 28);
+    }
+
+    // Orbiting 5-element sacred ring behind real cultivator once awakened
+    if (st.awakened) {
+      c2.save(); c2.translate(cx, cy - 34); c2.rotate(-st.globalT * 0.9);
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2;
+        const ox = Math.cos(a) * 58, oy = Math.sin(a) * 58;
+        c2.fillStyle = ELEM_COLS[i]; c2.shadowColor = ELEM_COLS[i]; c2.shadowBlur = 14;
+        c2.beginPath(); c2.arc(ox, oy, 8.5, 0, Math.PI * 2); c2.fill(); c2.shadowBlur = 0;
+        c2.fillStyle = '#0f172a'; c2.font = 'bold 11px sans-serif'; c2.textAlign = 'center'; c2.textBaseline = 'middle';
+        c2.fillText(ELEM_CHAR[i], ox, oy + 0.5);
+      }
+      c2.restore();
+    }
+
+    // Player's REAL cultivator sprite!
+    const chScale = Math.min(2.15, Math.max(1.55, W / 420));
+    drawCultivator(c2, cx, cy + 8, st.drawCh, 1, st.globalT * 3.5, st.globalT, {
+      scale: chScale, noMount: true, noLev: false,
+      cosmetics: st.drawCh.cosmetics, wingTier: st.drawCh.wingTier, outfitTier: st.drawCh.outfitTier,
+    });
+
+    // Floating spirit root crest above character
+    const crestY = cy - Math.round(62 * chScale);
+    const crestTxt = st.awakened ? '🌈 混沌聖靈根' : st.prevTag;
+    c2.font = 'bold 12px sans-serif';
+    const crestW = Math.max(106, c2.measureText(crestTxt).width + 24);
+    c2.fillStyle = st.awakened ? 'rgba(48,16,58,0.92)' : 'rgba(15,23,42,0.86)';
+    c2.strokeStyle = st.awakened ? '#f472b6' : st.prevCol; c2.lineWidth = 1.6;
+    c2.beginPath(); c2.roundRect(cx - crestW * 0.5, crestY - 12, crestW, 24, 12); c2.fill(); c2.stroke();
+    c2.fillStyle = st.awakened ? '#fbcfe8' : st.prevCol;
+    c2.textAlign = 'center'; c2.textBaseline = 'middle';
+    c2.fillText(crestTxt, cx, crestY);
+
+    // Expanding shockwaves
+    for (const r of st.rings) {
+      const p = 1 - r.life / r.maxLife;
+      const rad = r.r + (r.maxR - r.r) * (1 - Math.pow(1 - p, 2.5));
+      c2.save(); c2.strokeStyle = r.col; c2.globalAlpha = Math.max(0, 1 - p); c2.lineWidth = 4 * (1 - p) + 1;
+      c2.beginPath(); c2.ellipse(r.x, r.y + 14, rad, rad * 0.42, 0, 0, Math.PI * 2); c2.stroke(); c2.restore();
+    }
+
+    // Branching heavenly thunderbolts
+    for (const b of st.bolts) {
+      const a = Math.max(0, b.life / b.maxLife);
+      c2.save(); c2.lineCap = 'round'; c2.shadowColor = b.col; c2.shadowBlur = 20; c2.strokeStyle = b.col; c2.globalAlpha = a;
+      for (const s of b.segs) {
+        c2.lineWidth = s[4] ? b.width * 0.45 : b.width;
+        c2.beginPath(); c2.moveTo(s[0], s[1]); c2.lineTo(s[2], s[3]); c2.stroke();
+      }
+      c2.restore();
+    }
+
+    // Sparks
+    for (const s of st.sparks) {
+      c2.save(); c2.globalAlpha = Math.max(0, s.life / s.maxLife); c2.fillStyle = s.col;
+      c2.beginPath(); c2.arc(s.x, s.y, s.r, 0, Math.PI * 2); c2.fill(); c2.restore();
+    }
+
+    // Full-screen thunder flash
+    if (st.flash > 0) {
+      c2.save(); c2.globalAlpha = st.flash * 0.65; c2.fillStyle = st.flashCol;
+      c2.fillRect(-30, -30, W + 60, H + 60); c2.restore();
+    }
+    c2.restore();
+  }
+
   function completeBreakthrough(tier, sectId, specId) {
     const inCombat = (scene === 'combat' && !!state);
     const p = inCombat ? state.player : saveData.char;
@@ -29139,9 +29614,11 @@
     if (tier === 1 && (p.level || 1) <= 10) {
       p.spiritRoot = assignSpiritRootNow();
     }
-    const chaosWasAlready = !!(tier === 5 && wasBelow5 && p.spiritRoot && p.spiritRoot.grade === 'chaos');
+    const prevRootBeforeBt = sanitizeSpiritRoot(p.spiritRoot);
+    const prevRootDisp = prevRootBeforeBt ? getSpiritRootDisplay(prevRootBeforeBt, 4) : null;
+    const chaosWasAlready = !!(tier === 5 && wasBelow5 && prevRootBeforeBt && prevRootBeforeBt.grade === 'chaos');
     let chaosMutatedNow = false;
-    if (tier === 5 && wasBelow5 && p.spiritRoot && p.spiritRoot.grade !== 'chaos' && Math.random() < HUASHEN_CHAOS_MUTATE_CHANCE) {
+    if (tier === 5 && wasBelow5 && prevRootBeforeBt && prevRootBeforeBt.grade !== 'chaos' && Math.random() < HUASHEN_CHAOS_MUTATE_CHANCE) {
       const mutated = { grade: 'chaos', elems: SPIRIT_ROOT_BASE_ELEMS.slice() };
       p.spiritRoot = mutated;
       if (saveData && saveData.char) saveData.char.spiritRoot = mutated;
@@ -29217,13 +29694,29 @@
           : tier === 5
             ? `法寶溫養上限增至 ${getMaxEquippedTreasures(p)} 件、解鎖【${REALMS[tier].perkName}】，並有 1 件化神本宗／通用通天法寶已送達【凌玉靈・仙寶賞庫】！`
             : `法寶溫養上限增至 ${getMaxEquippedTreasures(p)} 件，並解鎖【${REALMS[tier].perkName}】位階特效！`;
-    showZoneToast(`⚡ 境界突破！【${REALMS[tier].name}】`, subMsg);
+    const finishBt = () => {
+      showZoneToast(`⚡ 境界突破！【${REALMS[tier].name}】`, subMsg);
+      renderHudAvatar();
+      if (inCombat) updateHotbarUI();
+      updateHud(1);
+      if (inCombat && state.stageCleared) { if (!state.endOpened) { state.endOpened = true; openEndModal(true); } }
+      else if (inCombat) processPendingModals();
+    };
     document.getElementById('breakthroughOverlay').classList.add('hidden');
-    activeModal = null; renderHudAvatar();
-    if (inCombat) updateHotbarUI();
-    updateHud(1);
-    if (inCombat && state.stageCleared) { if (!state.endOpened) { state.endOpened = true; openEndModal(true); } }
-    else if (inCombat) processPendingModals();
+    if (chaosMutatedNow || chaosWasAlready) {
+      renderHudAvatar();
+      if (inCombat) updateHotbarUI();
+      updateHud(1);
+      openChaosAwakenOverlay({
+        mutated: chaosMutatedNow,
+        prevDisp: prevRootDisp,
+        playerObj: p,
+        onDone: finishBt,
+      });
+      return true;
+    }
+    activeModal = null;
+    finishBt();
     return true;
   }
 
@@ -40319,17 +40812,16 @@
         srPanel.innerHTML = `<div class="rounded-lg border border-[#475569] bg-[#111827] px-3 py-2 text-[11px] sm:text-xs text-[#94a3b8]">🔮 <b class="text-[#cbd5e1]">天生靈根</b>：此角色已超過 Lv.10，不予補測靈根（欲覺醒天生靈根請至「選擇角色」建立新角色重新修煉）。</div>`;
       } else {
         const purCfg = SPIRIT_ROOT_PURIFY[curSr.grade];
-        const nextSr = getPurifiedSpiritRoot(curSr);
+        const nxtGradeDef = purCfg ? SPIRIT_ROOT_GRADES[purCfg.toGrade] : null;
         let rightHtml = '';
         let footerHtml = '';
-        if (purCfg && nextSr) {
+        if (purCfg && nxtGradeDef) {
           const reqRealmOk = curRt >= purCfg.reqRealm;
           const haveStones = (saveData.stones || 0) + (inCombatS ? Math.max(0, (state.stonesEarned || 0) - (state.stonesCommitted || 0)) : 0);
           const haveMarrow = saveData.marrowPills || 0;
           const haveIron = saveData.meteorIron || 0;
           const canAfford = reqRealmOk && haveStones >= purCfg.stones && haveMarrow >= purCfg.marrowPills && haveIron >= purCfg.meteorIron;
-          const nxtDisp = getSpiritRootDisplay(nextSr, curRt);
-          rightHtml = `<button id="btnTogglePurifyRoot" type="button" class="xian-btn ${canAfford ? 'xian-btn-gold' : ''} px-2.5 py-1 text-[10.5px] sm:text-xs shrink-0 ${canAfford ? '' : 'opacity-75'}">✨ 提純→${nxtDisp.grade.label}</button>`;
+          rightHtml = `<button id="btnTogglePurifyRoot" type="button" class="xian-btn ${canAfford ? 'xian-btn-gold' : ''} px-2.5 py-1 text-[10.5px] sm:text-xs shrink-0 ${canAfford ? '' : 'opacity-75'}">✨ 提純→${nxtGradeDef.label}</button>`;
           if (pendingRootPurifyConfirm) {
             const chip = (ico, lbl, have, need, compact = false) => {
               const hTxt = compact ? formatCompactStones(have) : have.toLocaleString();
@@ -40341,17 +40833,13 @@
               chip('💊', '洗髓丹', haveMarrow, purCfg.marrowPills),
               chip('☄️', '隕鐵', haveIron, purCfg.meteorIron),
             ].join('');
-            const nxtTags = formatSpiritRootStatTags(nextSr, curRt).join(' · ');
-            const nxtB = getSpiritRootBonuses(nextSr, curRt);
-            const nxtRes = getSpiritRootResonanceSummary(nextSr, curRt);
             footerHtml = `
               <div class="mt-2 pt-2 border-t border-white/15 space-y-1.5 bg-black/35 rounded-lg p-2">
                 <div class="text-[11px] font-black text-[#fde047] flex items-center justify-between gap-1.5 flex-wrap">
-                  <span>✨ 提純升階預覽：→ <span style="color:${nxtDisp.grade.color}">${nxtDisp.icon} ${nxtDisp.name}</span>（主屬性不變）</span>
+                  <span>✨ 提純升階預覽：→ <span style="color:${nxtGradeDef.color}">🎲 ${purCfg.previewTitle}</span></span>
                   <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#2a1c0b] border border-[#f59e0b]/80 text-[#fde68a]">成功率：${purCfg.oddsLabel}</span>
                 </div>
-                <div class="text-[10.5px] text-[#e2e8f0]">${nxtTags}${nxtB.procDesc ? ` · <b style="color:${nxtDisp.grade.color}">✦ ${nxtB.procDesc}</b>` : ''}</div>
-                ${nxtRes ? `<div class="text-[10px] text-[#e0f2fe]">✨ 共鳴特效：${nxtRes}</div>` : ''}
+                <div class="text-[10.5px] text-[#e2e8f0]">${purCfg.previewStats}</div>
                 <div class="text-[10px] text-[#fcd34d]">※ ${purCfg.note}</div>
                 <div class="flex flex-wrap gap-1 items-center justify-between pt-0.5">
                   <div class="flex flex-wrap gap-1 items-center">
@@ -40376,7 +40864,7 @@
         const cb = srPanel.querySelector('#btnCancelPurifyRoot');
         if (cb) cb.onclick = () => { pendingRootPurifyConfirm = false; renderStatsModal(); };
         const okb = srPanel.querySelector('#btnConfirmPurifyRoot');
-        if (okb && purCfg && nextSr) okb.onclick = () => {
+        if (okb && purCfg && nxtGradeDef) okb.onclick = () => {
           if (inCombatS) {
             const delta = Math.max(0, (state.stonesEarned || 0) - (state.stonesCommitted || 0));
             if (delta > 0) { saveData.stones += delta; state.stonesCommitted = state.stonesEarned; }
@@ -40385,19 +40873,39 @@
           saveData.stones -= purCfg.stones;
           saveData.marrowPills -= purCfg.marrowPills;
           saveData.meteorIron -= purCfg.meteorIron;
-          const ok = Math.random() < purCfg.chance;
-          if (ok) {
+          // v1.0.121 帳號固定隨機種子確定性判定（完全杜絕存讀檔重刷）
+          const rootSeed = getImmutableRootPurifySeed();
+          saveData.rootPurifySeed = rootSeed;
+          const curPurSeq = Math.max(0, Math.round(Number(saveData.rootPurifySeq) || 0));
+          const outcome = rollPurifySpiritRootOutcome(curSr, rootSeed, curPurSeq);
+          saveData.rootPurifySeq = curPurSeq + 1;
+          if (!sanitizeGachaCharTag(saveData.gachaCharTag)) saveData.gachaCharTag = generateGachaCharTag();
+          recordPetGachaLedger(activeSlotIdx, saveData.gachaCharTag, saveData.petGachaSeq || 0, saveData.petSynthSeq || 0, null, saveData.rootPurifySeq);
+          fbGachaWritePending = true;
+          setPetGachaPendingSync(true);
+          if (outcome && outcome.ok && outcome.nextRoot) {
             const _cpBefore = computeCombatPower(getLiveCharForCp());
-            saveData.char.spiritRoot = nextSr;
-            if (inCombatS) { state.player.spiritRoot = nextSr; recalcStats(); syncPlayerToSave(true); }
-            else writeSave(true);
+            saveData.char.spiritRoot = outcome.nextRoot;
+            if (inCombatS) { state.player.spiritRoot = outcome.nextRoot; recalcStats(); syncPlayerToSave(false); }
+            else { saveData.lastSavedAt = Date.now(); writeLocalCacheOnly(); }
+            if (fbUser && fbDb) {
+              clearTimeout(fbPushTimer); fbPushTimer = null; fbDirty = true;
+              fbPushCloudSave(null, null, { wait: true, manual: true }).catch(() => {});
+            }
             pendingRootPurifyConfirm = false;
             sfx.breakthrough();
-            const nd = getSpiritRootDisplay(nextSr, curRt);
-            showZoneToast(`✨ 靈根提純成功！【${nd.icon} ${nd.name}】`, `${nd.story}${fmtCpDelta(_cpBefore)}`, 3500, { alwaysSub: true, theme: 'success' });
+            const nd = getSpiritRootDisplay(outcome.nextRoot, curRt);
+            const titleTxt = outcome.mutatedVariant
+              ? `🌟 靈根驚喜異變！【${nd.icon} ${nd.name}】`
+              : `✨ 靈根提純成功！【${nd.icon} ${nd.name}】`;
+            showZoneToast(titleTxt, `${nd.story}${fmtCpDelta(_cpBefore)}`, 3600, { alwaysSub: true, theme: 'success' });
           } else {
-            if (inCombatS) syncPlayerToSave(true);
-            else writeSave(true);
+            if (inCombatS) syncPlayerToSave(false);
+            else { saveData.lastSavedAt = Date.now(); writeLocalCacheOnly(); }
+            if (fbUser && fbDb) {
+              clearTimeout(fbPushTimer); fbPushTimer = null; fbDirty = true;
+              fbPushCloudSave(null, null, { wait: true, manual: true }).catch(() => {});
+            }
             const stillCan = (saveData.stones || 0) >= purCfg.stones && (saveData.marrowPills || 0) >= purCfg.marrowPills && (saveData.meteorIron || 0) >= purCfg.meteorIron;
             pendingRootPurifyConfirm = stillCan;
             sfx.hurt();
@@ -42947,9 +43455,104 @@
     c2.clearRect(0, 0, w, h);
     const ch = saveData.char;
     const cos = { ...createEmptyCosmetics() };
+    if (chestRevealState.bundle) {
+      cos.outfit = chestRevealState.bundle.outfit || null;
+      cos.outfitDye = 'default';
+      cos.wings = chestRevealState.bundle.wings || null;
+      drawCultivator(c2, w * 0.5, h * 0.72, { realmTier: ch.realmTier || 0, sectId: ch.sectId || null, gender: normalizeGender(ch.gender), appearance: normalizeAppearance(ch.appearance, ch.gender) }, 1, t * 4.0, t, { scale: 2.08, noMount: true, noLev: true, cosmetics: cos, wingTier: chestRevealState.bundle.wingTier || 'bronze', outfitTier: chestRevealState.bundle.outfitTier || 'bronze' });
+      return;
+    }
     const slot = chestRevealState.slot || 'wings';
     cos[slot] = chestRevealState.itemId || chestRevealState.wingId;
     drawCultivator(c2, w * 0.5, slot === 'outfit' ? h * 0.72 : h * 0.64, { realmTier: ch.realmTier || 0, sectId: ch.sectId || null, gender: normalizeGender(ch.gender), appearance: normalizeAppearance(ch.appearance, ch.gender) }, 1, t * 4.0, t, { scale: slot === 'outfit' ? 2.15 : 2.05, noMount: true, noLev: true, cosmetics: cos, wingTier: slot === 'wings' ? chestRevealState.tier : null, outfitTier: slot === 'outfit' ? chestRevealState.tier : null });
+  }
+  function openXmas2026GiftRevealModal() {
+    if (!pendingXmas2026GiftModal || !saveData || !saveData.char) return false;
+    const info = pendingXmas2026GiftModal;
+    pendingXmas2026GiftModal = null;
+    const outDef = COSMETIC_MAP.outfit_xmas;
+    const wingDef = COSMETIC_MAP.wing_xmas;
+    if (!outDef || !wingDef) return false;
+    try { sfx.breakthrough(); } catch (_) {}
+    chestRevealState = {
+      bundle: { outfit: 'outfit_xmas', wings: 'wing_xmas', outfitTier: info.outfitTier || 'bronze', wingTier: info.wingTier || 'bronze' },
+      slot: 'outfit',
+      tier: info.outfitTier || 'bronze',
+    };
+    const win = document.getElementById('seasonChestRevealWin');
+    const ti = document.getElementById('seasonChestRevealTitle');
+    const bd = document.getElementById('seasonChestRevealBody');
+    const ov = document.getElementById('seasonChestRevealOverlay');
+    if (win) win.style.borderColor = '#ef4444';
+    if (ti) ti.textContent = '🎄 聖誕節全服登入賀禮';
+    const tagFor = (wasNew, tier) => wasNew
+      ? '<span class="px-1.5 py-0.5 rounded font-black text-[9.5px]" style="background:#14532d;border:1px solid #4ade80;color:#bbf7d0">✨ 新解鎖</span>'
+      : `<span class="px-1.5 py-0.5 rounded font-black text-[9.5px]" style="background:#1e293b;border:1px solid #64748b;color:#cbd5e1">保留${tier === 'gold' ? '金' : tier === 'silver' ? '銀' : '銅'}階</span>`;
+    if (bd) {
+      bd.innerHTML = `
+        <div class="flex justify-center">
+          <span class="px-2.5 py-0.5 rounded font-black text-[10.5px]" style="background:#7f1d1d;border:1px solid #facc15;color:#fef08a">🎅 聖誕快樂！全服限時登入好禮</span>
+        </div>
+        <canvas id="chestRevealCanvas" width="196" height="196" class="mx-auto rounded-xl border block" style="width:196px;height:196px;border-color:#f59e0b;background:radial-gradient(circle at 50% 46%,#4c1419,#1c0b12 78%)"></canvas>
+        <div class="space-y-1.5 text-left">
+          <div class="rounded-lg border border-[#ef4444]/60 bg-[#2a0f14]/85 px-2.5 py-1.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-brush font-black text-sm text-[#fca5a5]">${outDef.icon} ${outDef.name} <span class="text-[10px] font-sans text-[#fde68a]">（服飾·男女專屬）</span></div>
+              <div class="text-[10px] text-[#cbd5e1] leading-snug">白絨滾邊聖誕紅袍／雪絨斗篷紅裙，支援 8 色染色</div>
+            </div>
+            ${tagFor(info.outfitWasNew, info.outfitTier)}
+          </div>
+          <div class="rounded-lg border border-[#22c55e]/60 bg-[#0f2618]/85 px-2.5 py-1.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-brush font-black text-sm text-[#86efac]">${wingDef.icon} ${wingDef.name} <span class="text-[10px] font-sans text-[#fde68a]">（羽翼）</span></div>
+              <div class="text-[10px] text-[#cbd5e1] leading-snug">松針冬青葉拼綴雪白絨邊、紅絲帶金鈴雙翼</div>
+            </div>
+            ${tagFor(info.wingWasNew, info.wingTier)}
+          </div>
+        </div>
+        <div class="text-[10px] text-[#94a3b8] leading-snug">已永久納入永恆界全帳號共用，S1 與永恆角色皆可於「🪞 霓裳・更衣櫃」穿戴（活動期間至 2027/01/04 23:59；日後開銀／金寶箱仍可升級品階）。</div>
+        <div class="flex items-center justify-center gap-2 pt-1">
+          <button type="button" id="btnXmasEquipNow" class="xian-btn xian-btn-gold px-4 py-2 text-xs">🎄 立即換上整套</button>
+          <button type="button" id="btnXmasOk" class="xian-btn px-4 py-2 text-xs">收下</button>
+        </div>`;
+      bd.querySelector('#btnXmasOk').onclick = () => { sfx.gem(); closeSeasonChestReveal(); };
+      bd.querySelector('#btnXmasEquipNow').onclick = () => {
+        sfx.gem();
+        if (wdState && wdState.cos) {
+          wdState.cos.outfit = 'outfit_xmas';
+          wdState.cos.outfitDye = 'default';
+          wdState.cos.wings = 'wing_xmas';
+        }
+        if (saveData) {
+          const effOwned = getEffectiveOwnedCosmetics(saveData);
+          if (!saveData.ownedCosmetics || typeof saveData.ownedCosmetics !== 'object') saveData.ownedCosmetics = {};
+          if (effOwned.outfit_xmas) saveData.ownedCosmetics.outfit_xmas = effOwned.outfit_xmas;
+          if (effOwned.wing_xmas) saveData.ownedCosmetics.wing_xmas = effOwned.wing_xmas;
+          saveData.equippedCosmetics = {
+            ...normalizeEquippedCosmetics(saveData.equippedCosmetics, effOwned),
+            outfit: 'outfit_xmas',
+            outfitDye: 'default',
+            wings: 'wing_xmas',
+          };
+          if (state && state.player) { recalcStats(state.player); updateHud(1); }
+          if (activeSlotIdx >= 0 && charRoster.slots[activeSlotIdx]) {
+            charRoster.slots[activeSlotIdx] = buildSlotMeta(activeSlotIdx, saveData, false);
+            saveRosterLocal();
+          }
+          renderHudAvatar();
+          writeSave(true);
+          syncTownPresenceProfile(true);
+        }
+        closeSeasonChestReveal();
+        const wdOv = document.getElementById('wardrobeOverlay');
+        if (wdOv && !wdOv.classList.contains('hidden')) renderWardrobeModal();
+        showZoneToast('🎄 已換上聖誕整套外觀！', '【聖夜紅袍】＋【聖夜冬青翼】已同步至角色外觀！', 2600, { theme: 'success' });
+      };
+    }
+    if (ov) ov.classList.remove('hidden');
+    renderChestRevealPreview(showT || 1.0);
+    if (typeof updateHud === 'function') updateHud(1);
+    return true;
   }
   let _seasonChestOpening = false;
   async function openSeasonChest(chestKey) {
@@ -43611,7 +44214,8 @@
     if (isMandatoryGoogleMode() && !fbUser) { openAuthGate(); return; }
     if (activeSlotIdx < 0 || !charRoster.slots[activeSlotIdx]) { openCharSelectOverlay(); return; }
     closeAllModals();
-    ['titleOverlay','charSelectOverlay','charActionOverlay','endOverlay','levelUpOverlay','breakthroughOverlay','eventChoiceOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    ['titleOverlay','charSelectOverlay','charActionOverlay','endOverlay','levelUpOverlay','breakthroughOverlay','chaosAwakenOverlay','eventChoiceOverlay'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+    chaosAwakenState = null;
     ['postBossActionBar','hudEventStrip'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     scene = 'town'; activeModal = saveLockedByRemoteEpoch ? 'forceReload' : (fbSessionKicked ? 'sessionKicked' : null); state = null; townPlayer = { x: 0, y: 26, dir: 1, walkPhase: 0 };
     townWarpAnim = null; townWarpFx = []; townNpcGreet = null;
@@ -43629,8 +44233,15 @@
     ['btnToggleMute','btnTogglePerf','btnToggleVfx','btnToggleDmg','btnHudSave'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('hud-combat-hide-mob'); });
     ['combatTopBanner','combatBottomBar','hudRunExpWrap','btnToggleAuto','btnReturnTown','btnPause','hudLvPenalty'].forEach(id => document.getElementById(id).classList.add('hidden'));
     const _xtSalv = salvagePendingXutianLootOnTown();
+    if ((typeof fbCloudDocConfirmed === 'undefined' || fbCloudDocConfirmed || !fbUser) && grantXmas2026LoginGift().granted) {
+      if (typeof saveRosterLocal === 'function') saveRosterLocal();
+      writeSave(true);
+    }
     renderHudAvatar(); updateHud(1);
     startTownPresence();
+    if (pendingXmas2026GiftModal && !activeModal) {
+      setTimeout(() => { if (scene === 'town' && !activeModal) openXmas2026GiftRevealModal(); }, 220);
+    }
     if (typeof startGlobalOnlinePresence === 'function') startGlobalOnlinePresence();
     if (typeof refreshMarketUnclaimedSilent === 'function') refreshMarketUnclaimedSilent(false);
     if (_xtSalv) {
@@ -46701,6 +47312,10 @@
     const _liveBag = isLiveCombatBag();
     const _liveAny = isLiveCombatAny();
     if (activeModal && !_liveAny) {
+      if (activeModal === 'chaosAwaken') {
+        updateChaosAwakenScene(dt);
+        return;
+      }
       // Full-screen modal open: pause heavy background world redraws to keep phone cool!
       if (!modalBackdropRendered) {
         modalBackdropRendered = true;
