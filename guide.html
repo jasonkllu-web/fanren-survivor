@@ -736,9 +736,173 @@
   }
   .wing-card:hover .outfit-stage img { transform: scale(1.05); }
 
+  /* ==================== SECTS & 21 GREEN SETS ==================== */
+  .sect-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .sect-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 700; padding: 6px 13px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--ink-2);
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .sect-pill:hover { border-color: var(--border-strong); color: var(--ink); transform: translateY(-1px); }
+  .sect-pill.active {
+    background: linear-gradient(135deg, var(--jade-soft), var(--gold-soft));
+    border-color: var(--pc, var(--jade)); color: var(--ink); font-weight: 800;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--pc, var(--jade)) 35%, transparent);
+  }
+  .sect-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--pc, var(--jade)); flex-shrink: 0; }
+
+  .sect-ov-hint {
+    font-size: 12.5px; color: var(--ink-3); margin: -6px 0 14px;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .sect-ov-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+  .sect-ov-card { gap: 10px; padding: 18px 20px; }
+  .sect-ov-card.is-rogue { grid-column: 1 / -1; }
+  .sect-ov-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .sect-ov-go {
+    font-size: 11.5px; font-weight: 800; color: var(--jade); white-space: nowrap;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--jade-soft); border: 1px solid var(--border-jade);
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .sect-ov-tag {
+    font-size: 12.5px; font-weight: 700; color: var(--gold); line-height: 1.45;
+  }
+  .sect-ov-pc { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--ink-2); }
+  .sop-row { display: flex; align-items: baseline; gap: 8px; line-height: 1.5; }
+  .sop-k {
+    font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 5px;
+    flex-shrink: 0; letter-spacing: 0.04em;
+  }
+  .sop-k.ok { background: var(--jade-soft); border: 1px solid var(--border-jade); color: var(--jade); }
+  .sop-k.warn { background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.34); color: #fb7185; }
+  [data-theme="light"] .sop-k.warn { color: #be123c; background: rgba(190, 18, 60, 0.08); border-color: rgba(190, 18, 60, 0.28); }
+  .sect-ov-sets {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 9px;
+    border-top: 1px dashed var(--border);
+  }
+  .ov-set-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 7px;
+    background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink-2);
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .ov-set-chip:hover { border-color: var(--sc, var(--jade)); color: var(--ink); background: var(--surface-hover); }
+  .ov-set-chip em { font-style: normal; font-size: 10.5px; color: var(--ink-3); font-weight: 600; }
+
+  /* Single Sect Detail View */
+  .sect-detail { display: flex; flex-direction: column; gap: 4px; animation: paneIn 0.22s ease both; }
+  .sect-hero {
+    background: var(--surface); border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--ac, var(--jade));
+    border-radius: 16px; padding: 22px 24px;
+    box-shadow: var(--shadow); backdrop-filter: blur(10px);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .sect-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .sect-hero-ico {
+    width: 48px; height: 48px; border-radius: 13px; flex-shrink: 0;
+    display: grid; place-items: center; font-size: 24px;
+    background: var(--surface-alt); border: 1px solid var(--border-strong);
+  }
+  .sect-hero-title { margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+  .sect-back-btn {
+    border: 1px solid var(--border-strong); background: var(--surface-alt); color: var(--ink-2);
+    border-radius: 999px; padding: 5px 13px; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+  }
+  .sect-back-btn:hover { border-color: var(--jade); color: var(--jade); background: var(--surface-hover); }
+  .sect-trait {
+    margin: 0; font-size: 13.8px; color: var(--ink-2); line-height: 1.75;
+    padding: 12px 15px; border-radius: 10px;
+    background: var(--surface-alt); border: 1px solid var(--border);
+  }
+  .sect-trait b { color: var(--ink); }
+  .sect-pc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .sect-pc-box {
+    border-radius: 10px; padding: 11px 14px; font-size: 13px; color: var(--ink-2); line-height: 1.6;
+    background: var(--surface-alt); border: 1px solid var(--border);
+  }
+  .sect-pc-box.ok { border-color: var(--border-jade); background: linear-gradient(135deg, var(--jade-soft), var(--surface-alt)); }
+  .sect-pc-box.warn { border-color: rgba(244, 63, 94, 0.34); background: linear-gradient(135deg, rgba(244, 63, 94, 0.08), var(--surface-alt)); }
+  [data-theme="light"] .sect-pc-box.warn { border-color: rgba(190, 18, 60, 0.28); }
+  .sect-pc-lbl { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .sect-pc-box.ok .sect-pc-lbl { color: var(--jade); }
+  .sect-pc-box.warn .sect-pc-lbl { color: #fb7185; }
+  [data-theme="light"] .sect-pc-box.warn .sect-pc-lbl { color: #be123c; }
+
+  .spec-card { padding: 16px 18px; gap: 7px; }
+  .spec-head { display: flex; align-items: center; gap: 9px; }
+  .spec-ico {
+    width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+    display: grid; place-items: center; font-size: 16px;
+    background: var(--surface-alt); border: 1px solid var(--border-strong);
+  }
+  .spec-name { margin: 0; font-family: var(--serif); font-size: 15px; font-weight: 800; color: var(--ink); }
+
+  /* 3-Set Cards */
+  .sets-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .set-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-top: 3px solid var(--sbd, var(--jade));
+    border-radius: var(--radius); padding: 16px 17px;
+    box-shadow: var(--shadow); backdrop-filter: blur(10px);
+    display: flex; flex-direction: column; gap: 11px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .set-card.flash {
+    border-color: var(--sbd, var(--gold));
+    box-shadow: var(--shadow), 0 0 0 2px color-mix(in srgb, var(--sbd, var(--gold)) 42%, transparent);
+    transform: translateY(-2px);
+  }
+  .set-head { display: flex; align-items: center; gap: 10px; }
+  .set-mark {
+    width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+    display: grid; place-items: center; font-size: 15px; font-weight: 800;
+    background: var(--sbg, rgba(6,78,59,0.95));
+    color: var(--sfg, #a7f3d0);
+    border: 1.5px solid var(--sbd, #22c55e);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  }
+  .set-title-wrap { flex: 1; min-width: 0; }
+  .set-name { margin: 0; font-family: var(--serif); font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+  .set-role {
+    display: inline-block; margin-top: 3px;
+    font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px;
+    background: var(--surface-alt); border: 1px solid var(--border-strong); color: var(--gold);
+  }
+  .set-tier {
+    background: var(--surface-alt); border: 1px solid var(--border);
+    border-radius: 9px; padding: 10px 11px;
+    display: flex; flex-direction: column; gap: 5px;
+    font-size: 12.8px; color: var(--ink-2); line-height: 1.62;
+  }
+  .set-tier.tier5 {
+    flex: 1;
+    border-color: color-mix(in srgb, var(--sbd, var(--gold)) 38%, var(--border));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--sbd, var(--gold)) 7%, transparent), var(--surface-alt));
+  }
+  .set-pc {
+    display: inline-flex; align-items: center; width: fit-content;
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em;
+    padding: 1px 8px; border-radius: 5px;
+  }
+  .set-pc.pc3 { background: var(--jade-soft); border: 1px solid var(--border-jade); color: var(--jade); }
+  .set-pc.pc5 { background: var(--gold-soft); border: 1px solid var(--border-strong); color: var(--gold); }
+  .set-tier b { color: var(--ink); }
+
+  .sect-foot-nav {
+    margin-top: 22px; padding-top: 14px; border-top: 1px dashed var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+
   @media (max-width: 1060px) {
     .g3, .wing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .g4 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 960px) {
+    .sets-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 860px) {
     .mob-bar { display: flex; }
@@ -762,7 +926,10 @@
     .splash-content { padding: 0 22px 46px; max-width: 100%; }
   }
   @media (max-width: 620px) {
-    .g2, .g3, .pairs, .s1-dates { grid-template-columns: 1fr; }
+    .g2, .g3, .pairs, .s1-dates, .sect-ov-grid, .sect-pc-grid { grid-template-columns: 1fr; }
+    .sect-ov-card.is-rogue { grid-column: auto; }
+    .sect-hero { padding: 17px 16px; }
+    .sect-pill { padding: 5px 11px; font-size: 12px; }
     .s1-banner { padding: 20px 16px 18px; }
     .wing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .wing-stage { height: 102px; }
@@ -804,7 +971,7 @@
     <div class="v-seal">凡塵問道<span class="v-dot"></span>長生卷宗</div>
     <div class="splash-top-right">
       <div class="splash-s1" id="splashS1Pill">🌸 S1・啟程 · 12/18 18:00</div>
-      <div class="splash-ver">v1.0.123</div>
+      <div class="splash-ver">v1.0.131</div>
     </div>
   </div>
 
@@ -838,7 +1005,7 @@
       <img id="sbHeroImg" alt="">
       <div class="sb-hero-txt">
         <div class="sb-brand">凡人修仙傳：倖存者</div>
-        <div class="sb-ver">仙途卷宗 · v1.0.123</div>
+        <div class="sb-ver">仙途卷宗 · v1.0.131</div>
       </div>
     </div>
 
@@ -859,10 +1026,10 @@
         <div class="ov-hero">
           <img id="ovHeroImg" alt="">
           <div class="ov-hero-in">
-            <div class="pane-kicker">INDEX · v1.0.123</div>
+            <div class="pane-kicker">INDEX · v1.0.131</div>
             <h1>仙途卷宗概覽</h1>
             <p>請從左側目錄點選任一分頁查閱詳細設定。本手冊完整整理核心玩法、七大門派、靈根屬性、主城 NPC 與第一賽季【啟程】限定獎勵。</p>
-            <button type="button" class="pill" data-tab="updates" style="margin-top:12px;background:rgba(12,20,22,0.72);border-color:rgba(216,184,110,0.68);color:#fde68a;font-size:12px;font-weight:700;padding:4px 12px;">📝 查看更新日誌 · v1.0.123 →</button>
+            <button type="button" class="pill" data-tab="updates" style="margin-top:12px;background:rgba(12,20,22,0.72);border-color:rgba(216,184,110,0.68);color:#fde68a;font-size:12px;font-weight:700;padding:4px 12px;">📝 查看更新日誌 · v1.0.131 →</button>
           </div>
         </div>
 
@@ -971,12 +1138,12 @@
       <!-- 4. 七大門派 -->
       <section class="pane" id="pane-sects">
         <div class="pane-head">
-          <div class="pane-kicker">SEVEN SECTS</div>
-          <h1>🏯 七大門派</h1>
-          <p>築基期（Lv.30）自由擇一拜入（含確認步驟）；元嬰期解鎖道果專精（二選一；日後可於「☯️ 仙資・靈根」消耗散藥丹 ×35＋100 萬靈石＋20 天外隕鐵重選）；每門派各擁有 3 套仙門綠裝（共 21 套）。</p>
+          <div class="pane-kicker">SEVEN SECTS · 21 GREEN SETS</div>
+          <h1>🏯 七大門派與仙門綠套</h1>
+          <p>築基期（Lv.30）自由擇一拜入（含確認步驟）；元嬰期解鎖道果專精（二選一，日後可於「☯️ 仙資・靈根」消耗散藥丹 ×35＋100 萬靈石＋20 天外隕鐵重選）；各門派皆擁有 3 套專屬仙門綠裝（共 21 套），點擊任一門派即可查閱完整天賦、道果與 3 件／5 件套裝效果。</p>
         </div>
-        <div class="toolbar"><div class="pills" id="sectFilters"></div></div>
-        <div class="g2" id="sectsGrid"></div>
+        <div class="toolbar"><div class="sect-pills" id="sectFilters"></div></div>
+        <div id="sectsView"></div>
       </section>
 
       <!-- 5. 難度與副本 -->
@@ -1017,7 +1184,7 @@
         <div class="sec-bar first"><h2>三大收藏養成</h2></div>
         <div class="g3">
           <div class="card card-top" style="--ac:#38bdf8;"><div class="c-head"><div class="c-ico">💠</div><div><h4 class="c-title">魔核系統（80 種）</h4><div class="c-meta">60 小怪 ＋ 20 首領</div></div></div><p class="c-desc">分為 <b>1 階 ●</b>、<b>2 階 ◆</b>、<b>3 階 ★</b>，可鑲嵌至裝備玄槽並隨時拆卸；【乾坤玉帶】為萬用玄槽。可於魔核閣進行升階煉化。</p></div>
-          <div class="card card-top" style="--ac:#34d399;"><div class="c-head"><div class="c-ico">🐾</div><div><h4 class="c-title">靈寵系統（90 種）</h4><div class="c-meta">10 大族系 × 9 階</div></div></div><p class="c-desc">1～4 階可透過召靈與碎片取得，5～9 階須由高階合成進階；出戰靈寵可協助自動拾取戰利品。</p></div>
+          <div class="card card-top" style="--ac:#34d399;"><div class="c-head"><div class="c-ico">🐾</div><div><h4 class="c-title">靈寵系統（90 種）</h4><div class="c-meta">10 大族系 × 9 階</div></div></div><p class="c-desc">1～4 階可透過召靈與碎片取得，5～9 階須由高階合成進階；出戰靈寵提供屬性加成並協助自動拾取（<b>🪲 靈獸山專屬可同時出戰 2 隻靈寵</b>）。</p></div>
           <div class="card card-top" style="--ac:#e879f9;"><div class="c-head"><div class="c-ico">📖</div><div><h4 class="c-title">圖鑑共鳴（4 大類）</h4><div class="c-meta">永久加成 · 計入仙榜</div></div></div><p class="c-desc">涵蓋<b>法寶（66）、靈寵（90）、騎寵（9）、魔核（80）</b>四大類別，解鎖後累計永久屬性加成並計入仙榜圖鑑排行。</p></div>
         </div>
         <div class="sp"></div>
@@ -1078,17 +1245,17 @@
           </table>
         </div>
 
-        <div class="sec-bar"><h2>11 大裝備器階（T1～T11）</h2></div>
+        <div class="sec-bar"><h2>11 大裝備器階（T1～T11 · 依關卡掉落）</h2></div>
         <div class="tbl-wrap">
           <table>
-            <thead><tr><th>器階</th><th>稱號</th><th>裝備等級門檻</th><th>器階</th><th>稱號</th><th>裝備等級門檻</th></tr></thead>
+            <thead><tr><th>器階</th><th>稱號</th><th>掉落關卡（裝等）</th><th>器階</th><th>稱號</th><th>掉落關卡（裝等）</th></tr></thead>
             <tbody>
-              <tr><td class="nw"><b style="color:#cbd5e1;">T1</b></td><td class="nw">凡鐵</td><td>Lv.1 起</td><td class="nw"><b style="color:#c084fc;">T7</b></td><td class="nw">古寶</td><td>Lv.120 起</td></tr>
-              <tr><td class="nw"><b style="color:#a7f3d0;">T2</b></td><td class="nw">精鍛</td><td>Lv.20 起</td><td class="nw"><b style="color:#f0abfc;">T8</b></td><td class="nw">通天初階</td><td>Lv.140 起</td></tr>
-              <tr><td class="nw"><b style="color:#6ee7b7;">T3</b></td><td class="nw">靈器</td><td>Lv.40 起</td><td class="nw"><b style="color:#fb923c;">T9</b></td><td class="nw">通天靈寶</td><td>Lv.160 起</td></tr>
-              <tr><td class="nw"><b style="color:#38bdf8;">T4</b></td><td class="nw">上品靈器</td><td>Lv.60 起</td><td class="nw"><b style="color:#fbbf24;">T10</b></td><td class="nw">玄天殘寶</td><td>Lv.180 起</td></tr>
-              <tr><td class="nw"><b style="color:#60a5fa;">T5</b></td><td class="nw">法寶</td><td>Lv.80 起</td><td class="nw"><b style="color:#fb7185;">T11</b></td><td class="nw">玄天之寶</td><td>Lv.200 起（最高 Lv.210）</td></tr>
-              <tr><td class="nw"><b style="color:#818cf8;">T6</b></td><td class="nw">上品法寶</td><td>Lv.100 起</td><td colspan="3" style="color:var(--ink3);font-size:12px;">每跨一器階，底屬與詞綴品質皆明顯躍升。</td></tr>
+              <tr><td class="nw"><b style="color:#cbd5e1;">T1</b></td><td class="nw">凡鐵</td><td>普通 S1–4（Lv.1–19）</td><td class="nw"><b style="color:#c084fc;">T7</b></td><td class="nw">古寶</td><td>魔劫 S8–14（Lv.120–139）</td></tr>
+              <tr><td class="nw"><b style="color:#a7f3d0;">T2</b></td><td class="nw">精鍛</td><td>普通 S5–8（Lv.20–39）</td><td class="nw"><b style="color:#f0abfc;">T8</b></td><td class="nw">通天初階</td><td>魔劫 S15–20 ／ 修羅 S1–4（Lv.140–159）</td></tr>
+              <tr><td class="nw"><b style="color:#6ee7b7;">T3</b></td><td class="nw">靈器</td><td>普通 S9–12（Lv.40–59）</td><td class="nw"><b style="color:#fb923c;">T9</b></td><td class="nw">通天靈寶</td><td>修羅 S5–10（Lv.160–179）</td></tr>
+              <tr><td class="nw"><b style="color:#38bdf8;">T4</b></td><td class="nw">上品靈器</td><td>普通 S13–16（Lv.60–79）</td><td class="nw"><b style="color:#fbbf24;">T10</b></td><td class="nw">玄天殘寶</td><td>修羅 S11–17（Lv.180–199）</td></tr>
+              <tr><td class="nw"><b style="color:#60a5fa;">T5</b></td><td class="nw">法寶</td><td>普通 S17–20（Lv.80–99）</td><td class="nw"><b style="color:#fb7185;">T11</b></td><td class="nw">玄天之寶</td><td>修羅 S16–17 小王/首領起 · S18–20 必掉（Lv.200–210）</td></tr>
+              <tr><td class="nw"><b style="color:#818cf8;">T6</b></td><td class="nw">上品法寶</td><td>普通 S20 小王/首領 · 魔劫 S1–7（Lv.100–119）</td><td colspan="3" style="color:var(--ink-3);font-size:12px;">鎮魔塔（F1–50）、虛天殿（F1–9）與寶光閣抽裝皆依對應關卡／最高已解鎖關卡產出對應器階！</td></tr>
             </tbody>
           </table>
         </div>
@@ -1127,7 +1294,7 @@
                 <td>靈石獲取量、🧲 拾取範圍</td>
               </tr>
               <tr>
-                <td class="nw"><b>🎗️ 乾坤玉帶</b><br><span style="font-size:11px;color:var(--ink3);">化神解鎖</span></td>
+                <td class="nw"><b>🎗️ 乾坤玉帶</b><br><span style="font-size:11px;color:var(--ink-3);">化神解鎖</span></td>
                 <td>氣血加成、最終減傷</td>
                 <td>氣血加成、最終減傷、護體防禦、全神通傷害、神通冷卻縮減、對妖王增傷、每秒氣血回復、<b>⚔️ 獨立物理劍傷</b>、<b>🔮 獨立法術終傷</b></td>
                 <td>全六大仙資（體魄／身法／根骨／靈力／神識／氣運）</td>
@@ -1150,7 +1317,7 @@
             </tbody>
           </table>
         </div>
-        <p style="font-size:12px;color:var(--ink3);margin-top:8px;">※ 具名暗金／上古裝會將專屬詞條置入固定底屬（◆）；有門派歸屬之裝備與洗鍊會自動排除無關之一般系別傷，惟<b>⚔️ 獨立物理劍傷</b>與<b>🔮 獨立法術終傷</b>全門派共池隨機出現。</p>
+        <p style="font-size:12px;color:var(--ink-3);margin-top:8px;">※ 具名暗金／上古裝會將專屬詞條置入固定底屬（◆）；有門派歸屬之裝備與洗鍊會自動排除無關之一般系別傷，惟<b>⚔️ 獨立物理劍傷</b>與<b>🔮 獨立法術終傷</b>全門派共池隨機出現。</p>
 
         <div class="sec-bar"><h2>部位、強化與倉庫</h2></div>
         <div class="g3">
@@ -1445,11 +1612,128 @@
           <div class="card card-accent" style="--ac:var(--gold);">
             <div class="c-head" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
               <div style="display:flex;align-items:center;gap:10px;">
+                <div class="c-ico">🪲</div>
+                <div>
+                  <h4 class="c-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span>v1.0.131</span>
+                    <span class="tag tag-gold">最新</span>
+                  </h4>
+                  <div class="c-meta">2026 / 12 / 27 · 靈獸山專屬「雙靈寵同時出戰」＋ 裝備 T1～T11 器階全面改為依照關卡掉落</div>
+                </div>
+              </div>
+              <span class="tag tag-jade">存檔完全相容</span>
+            </div>
+            <ul class="ul">
+              <li><b>🪲 靈獸山專屬【雙靈寵同時出戰】</b>：靈獸山弟子於靈獸齋解鎖<b>主靈寵＋副靈寵雙欄位</b>，可同時派出 2 隻不同靈寵左右伴飛（主城與秘境皆同屏雙寵現身），<b>兩隻靈寵屬性全額疊加並計入戰力</b>，且戰鬥中自動分工拾取不同戰利品！</li>
+              <li><b>⚔️ 裝備 T 度（T1～T11）改為依照關卡掉落</b>：秘境掉落不再只看角色等級，改依關卡難度與關數決定器階（<b>普通 S1–20：T1～T6 ／ 魔劫 S1–20：T6～T8 ／ 修羅 S1–20：T8～T11，修羅 S16–17 小王首領起出 T11、S18–20 必掉 T11</b>），秘境選關卡面同步標示每關掉落 T 階；鎮魔塔、虛天殿與寶光閣抽裝同步對齊關卡進度！</li>
+            </ul>
+          </div>
+
+          <div class="card card-accent" style="--ac:var(--jade);">
+            <div class="c-head" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="c-ico">🏮</div>
+                <div>
+                  <h4 class="c-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span>v1.0.130</span>
+                  </h4>
+                  <div class="c-meta">2026 / 12 / 27 · 黃楓・法寶閣「玄甲轉攻 × 8 法寶 × 鎮獄重砲」閉環重構 ＋ 三套與玄武天盾連動</div>
+                </div>
+              </div>
+              <span class="tag tag-jade">存檔完全相容</span>
+            </div>
+            <ul class="ul">
+              <li><b>🛡️ 保留【玄甲轉攻】並串聯 8 法寶閉環</b>：每溫養 1 件通天法寶（最高 <b>8 件</b>）提供<b>總防禦 +5%（8 件 +40% 防）</b>與古寶獨立終傷 <b>+2%（8 件 +16%）</b>＋每 3.5 秒古寶虛影；護體防禦經【玄甲轉攻】平滑轉為古寶獨立終傷（上限 <b>+28%</b>）；對受控／破甲敵人觸發【鎮獄重壓】再 <b>+15%</b>！</li>
+              <li><b>⚖️ 法寶閣三套各自強化一條核心機制</b>：<b>太古靈寶</b>（3 件護體防禦 +60、5 件【玄甲轉攻】破限至 <b>+42%</b>＋獨立終傷 +12%）；<b>乾藍冰焰</b>（5 件對受控小怪 +75%、擊殺冰爆縮短古寶虛影 CD <b>0.6s</b>）；<b>鎮天古印</b>（5 件 3 次施法巨印附 3s 破甲並對受控首領 <b>1.20× 鎮殺</b>）。</li>
+              <li><b>🐢 專屬法寶【玄武天盾殘甲】補齊防禦連動</b>：調整為最大氣血 +26%、<b>總護體防禦 +25%</b>、減傷 +18%、每秒回血 +2.6%＋每 12 秒 22% 護盾，6 件本門法寶全面適配玄甲轉攻！</li>
+            </ul>
+          </div>
+
+          <div class="card card-accent" style="--ac:var(--jade);">
+            <div class="c-head" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="c-ico">🔪</div>
+                <div>
+                  <h4 class="c-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span>v1.0.127</span>
+                  </h4>
+                  <div class="c-meta">2026 / 12 / 27 · 血焰刀門 3 大套裝差異化重設（燃血死士／三刀斬首／聚怪割草）＋ 專屬精簡特效</div>
+                </div>
+              </div>
+              <span class="tag tag-jade">存檔完全相容</span>
+            </div>
+            <ul class="ul">
+              <li><b>👹 不滅血魔套裝（高危高報・燃血死士流）</b>：3 件氣血 +35%、近戰刀傷 +28%、防禦 +30；5 件接戰每秒持續燃血壓至 <b>30% 以下</b>（不致死），一般回血／吸血上限鎖於 <b>40% 紅血線</b>且無免費護盾，換取每損 10% 血合計 <b>+16% 獨立全傷</b>與血量 &lt;40% 破限冷卻 <b>-12%</b>！氣血 ≤15% 觸發 <b>1.8 秒【血魔鎖魂】</b>鎖血 1 滴不死（35s CD），並附低調暗紅燃血細環與紫紅鎖魂光環。</li>
+              <li><b>🩸 修羅血煞套裝（單體斬首・三刀必殺流）</b>：3 件近戰刀傷 +28%、首領傷 +22%、刀技命中回血 3%；5 件每施放 2 次刀技蓄滿【斬首刀意】，第 3 刀觸發【修羅斬首】獨立 <b>×1.55</b>（首領再 +20%）；處於【血煞狂怒】或氣血 &lt;65% 強化為 <b>×1.80</b> 並附敵血 &lt;30% 處決再 <b>+25%</b>，附帶猩金交叉重斬特效！</li>
+              <li><b>🔥 焚天刀獄套裝（霸體聚怪・吸血割草流）</b>：保留重甲沉穩定位（移速不反超），3 件近戰範圍 +36%、防禦 +25、刀技命中回血 2.5%；5 件施放刀技附帶半徑 190 <b>內縮引力聚怪</b>與【血焰焚獄】灼燒（對灼燒小怪 +65%、首領 +15%），擊殺引爆半徑 120 連環爆炎！</li>
+            </ul>
+          </div>
+
+          <div class="card card-accent" style="--ac:var(--jade);">
+            <div class="c-head" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="c-ico">🏮</div>
+                <div>
+                  <h4 class="c-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span>v1.0.126</span>
+                  </h4>
+                  <div class="c-meta">2026 / 12 / 27 · 黃楓・法寶閣重設：多寶閣主（初始 +1 格、最高 8 法寶）＋ 鎮獄控場重砲 ＋ 翻天寶印／玄天斬靈劍核爆強化</div>
+                </div>
+              </div>
+              <span class="tag tag-jade">存檔完全相容</span>
+            </div>
+            <ul class="ul">
+              <li><b>🏮 多寶閣主（天生＋1 法寶格，化神最高 8 件！）</b>：黃楓・法寶閣本命溫養上限由 2～7 格全面提升至 <b>3～8 格</b>（築基 5 / 結丹 6 / 元嬰 7 / <b>化神 8 件</b>）；新增【萬寶共鳴】每溫養 1 件法寶古寶神通獨立終傷 <b>+4%</b>（8 件 +32%），且每 3.5 秒自動喚出已裝古寶虛影鎮壓敵群（暈眩＋冰緩＋破甲）。</li>
+              <li><b>🏛️ 鎮獄控場重砲＋玄甲曲線平滑化</b>：新增【鎮獄重壓】對暈眩／冰凍／緩速／破甲敵人額外 <b>+22% 獨立終傷</b>；【玄甲轉攻】改為前中期分母更友善、上限收斂至 +20%，並同步納入戰力計算與仙資面板。</li>
+              <li><b>🗡️ 翻天寶印 ＆ 玄天斬靈劍重砲定調</b>：拉慢冷卻、拉高單發重印爆發（翻天寶印 CD 2.55s／基礎傷 340／對受控 1.25× 核爆；玄天斬靈劍 CD 2.80s／基礎傷 720／斬靈巨印 2.15× 首領重壓＋對受控 1.25× 核爆＋4s 破甲），並微調斬仙葫蘆金虹，讓玄天斬靈劍穩坐鎮派單發最強重砲寶座！</li>
+            </ul>
+          </div>
+
+          <div class="card card-accent" style="--ac:var(--jade);">
+            <div class="c-head" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="c-ico">☯️</div>
+                <div>
+                  <h4 class="c-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span>v1.0.125</span>
+                  </h4>
+                  <div class="c-meta">2026 / 12 / 27 · 散修重設：萬法通融 ＋「⚡ 跨派合擊共鳴」（7 大指定合擊＋保底萬法爆）</div>
+                </div>
+              </div>
+              <span class="tag tag-jade">存檔完全相容</span>
+            </div>
+            <ul class="ul">
+              <li><b>☯️ 散修全面升級為「萬法通融・跨派合擊流」</b>：保留【萬法通融】（混搭近戰／飛劍／法術 0 折損），並將原「三招同源」重設計為鼓勵跨派構築的<b>【跨派共鳴】</b>——局內 3 格自選主動涵蓋 <b>2 派／3 派</b>不同宗門時，額外獲得獨立終傷 <b>+18%／+30%</b>！</li>
+              <li><b>⚡ 7 大專屬跨派合擊＋通用保底</b>：新增<b>雷符御劍、血毒蝕斬、古寶護獸、劍刀雙絕、冥雷焚魂、寶器御劍、狂獸血獵</b>及通用保底<b>陰陽萬法爆</b>（完整配方已收錄於設定手冊「🏯 七大門派」頁），戰鬥 HUD 即時顯示已啟動合擊徽章，掛機 AI 與 ⭐推薦同步引導跨派湊配方！</li>
+            </ul>
+          </div>
+
+          <div class="card card-accent" style="--ac:var(--jade);">
+            <div class="c-head" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="c-ico">🔪</div>
+                <div>
+                  <h4 class="c-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span>v1.0.124</span>
+                  </h4>
+                  <div class="c-meta">2026 / 12 / 27 · 全近戰神通純近戰化重製（全面取消遠程刀波／飛輪／光束）</div>
+                </div>
+              </div>
+              <span class="tag tag-jade">存檔完全相容</span>
+            </div>
+            <ul class="ul">
+              <li><b>🔪 血焰刀門 10 招遠程刀波全面改為純近戰重斬</b>：將原會射出飛輪、刀氣浪或光束的 <b>血影十字斬、赤焰橫掃斬、血煞穿心刺、赤煞輪迴斬、修羅斷頭斬、天魔裂地斬、血獄貫日斬、無邊血海修羅域、修羅血界・一刀開天、赤帝開天狂斬</b> 全面重製為近戰扇形巨斬、X 型十字連斬、360° 狂旋與熔岩地裂重震，並同步補強近戰基礎倍率與判定半徑，徹底告別「近戰像飛劍」的手感！</li>
+              <li><b>🩸 血海吸血領域地板特效改版（款式 C・刀痕煞陣）</b>：移除原本厚重遮擋視線的大面積熔岩裂紋貼圖，改為極簡外緣淡紅微暈＋四道緩慢公轉的血金刀意斷弧，中心完全淨空，戰鬥紅圈與彈幕一目了然。</li>
+            </ul>
+          </div>
+
+          <div class="card card-accent" style="--ac:var(--jade);">
+            <div class="c-head" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
                 <div class="c-ico">⚡</div>
                 <div>
                   <h4 class="c-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                     <span>v1.0.123</span>
-                    <span class="tag tag-gold">最新</span>
                   </h4>
                   <div class="c-meta">2026 / 12 / 26 · 化神天雷動畫與「🌈 混沌聖靈根」覺醒專屬提示視窗</div>
                 </div>
@@ -2612,7 +2896,7 @@
       </section>
 
       <div class="pager" id="pager"></div>
-      <div class="disclaimer">本作品為《凡人修仙傳》世界觀致敬之非官方創作 · 實際內容與數值以遊戲內最新版本為準（對應 v1.0.123）</div>
+      <div class="disclaimer">本作品為《凡人修仙傳》世界觀致敬之非官方創作 · 實際內容與數值以遊戲內最新版本為準（對應 v1.0.131）</div>
     </div>
   </main>
 </div>
@@ -2663,13 +2947,185 @@
 
   /* ==================== DATA ==================== */
   const SECTS = [
-    { id:'sword', col:'#38bdf8', icon:'⚔️', name:'青元劍宗', weapon:'本命飛劍', innate:'青竹蜂雲劍', tag:'六邊形全能標竿 × 高速穿透飛劍 × 暴擊御雷', trait:'劍心貫日・暴擊御雷：飛劍額外穿透 +2、移速 +10%；暴擊自動喚出 1 道追蹤【辟邪金雷劍】。', pros:'機動力優秀、遠程安逸、清圖與斬王皆可透過套裝自由切換，新手與老手皆宜的平衡基準。', cons:'無單項極端第一（純爆發不及狂戰刀門／鬼靈、坦度不及法寶閣），【辟邪雷尊】與【大庚劍陣】須在打王／清怪間取捨。', specs:['🌧️ 萬劍歸宗道果：飛劍數量 +40%、大庚劍陣 +2 劍、冷卻 -15%','⚡ 辟邪神雷道果：全神通暴擊率 +14%、對妖王增傷 +35%，專精暴擊斬殺首領'], sets:['青元劍訣（全能）','大庚劍陣（清圖）','辟邪雷尊（斬王）'] },
-    { id:'blade', col:'#f43f5e', icon:'🔪', name:'血焰刀門', weapon:'血煞靈刀', innate:'血煞狂刀', tag:'近戰霸體處刑王 × 受擊狂怒 × 重甲緩步', trait:'血煞狂戰・越戰越勇：總氣血 ×1.25、範圍 +22%、近戰刀技命中吸血，但重甲移速 -9%；受擊進入 5 秒【血煞狂怒】獨立終傷 +28%（護盾承傷亦觸發），每損失 10% 氣血額外 +9% 獨立全傷與 +3% 減傷。', pros:'高血厚甲加吸血站樁、貼身扛傷壓血後的單體爆發全場第一，高難修羅極具爽快處刑感。', cons:'重甲移速 -9% 偏慢、清屏覆蓋率不如遠程法修，且滿血安全區輸出較溫和（須敢貼身換血）。', specs:['🩸 不滅血魔體：氣血 +20%、減傷 +10%，刀技吸血翻倍','🔥 斬天裂地刀意：暴傷 +60%，血刃範圍 +35%'], sets:['修羅血煞（全能狂戰）','焚天刀獄（灼燒清圖）','不滅血魔（殘血處刑）'] },
-    { id:'artifact', col:'#34d399', icon:'🏮', name:'黃楓・法寶閣', weapon:'本命古寶', innate:'玄鐵飛盾', tag:'玄甲轉攻鐵壁法坦 × 以守代攻 × 護盾破甲', trait:'玄甲轉攻・護寶震天：總防禦 ×1.35、常駐減傷 +6%、範圍 +20%，但古寶重陣移速 -7%；【以守代攻】有效護體防禦越高，古寶神通獨立終傷越高（最高 +115%）；每 5.5 秒自動凝聚【玄光護寶盾】，抵擋 1 次受擊、回血 7% 並釋放 1.2 秒暈眩＋5 秒碎甲（-20% 敵防）震波！', pros:'全場第一有效坦度（劍宗 5～7 倍），堆防禦與根骨同時變硬又變痛，控場與清群容錯率最高。', cons:'重陣移速 -7% 偏笨重、走穩健非暴擊路線，單體極限爆發低於殘血刀門與疊毒鬼靈。', specs:['🛡️ 周天寶輪流：玄鐵飛盾 +3 面、碰撞威力 +18% 並擴大護體判定；全法寶閣神通傷害 +36%、護體防禦 +20%','❄️ 乾藍冰焰流：虛天鼎冰焰與翻天印傷害 +45%、延長冰凍；全法寶閣印／柱／領域附帶冰緩且對受控敵人增傷 +26%'], sets:['太古靈寶（全能鐵壁）','乾藍冰焰（極寒清場）','鎮天古印（巨印斬王）'] },
-    { id:'talisman', col:'#f59e0b', icon:'📜', name:'天符門', weapon:'靈符法筆', innate:'烈火爆裂符', tag:'全圖轟炸砲台 × 脆皮法修 × 清屏第一', trait:'雙符連發・咒印迴響：全神通冷卻 -12%；施放法術／符籙神通時 24% 機率觸發【雙符連發】免費追加齊射！但法修身軀較脆（總氣血 ×0.80、總防禦 ×0.80），且常規符法對首領較弱（-12%）。', pros:'全螢幕火海與雷陣清怪火力第一梯隊，掛機刷圖與鎮魔塔群清速度極快。', cons:'法修脆皮體質（血防均 ×0.80），且對首領單體常規偏弱（-12%，須配【太乙天劫】拉回斬王火力）。', specs:['🌩️ 紫霄連雷道：九霄引雷符彈跳 +6、暴率 +10%、暴傷 +25%、冷卻 -8%','🔥 焚天符海道：符籙爆炸與符陣範圍 +35%，火海傷害 +40%'], sets:['九霄玄符（全能雷符）','焚天火符（極限火海）','太乙天劫（天劫打王）'] },
-    { id:'spirit', col:'#a3e635', icon:'🪲', name:'靈獸山', weapon:'本命靈獸袋', innate:'噬金蟲群', tag:'天生高暴御獸群襲 × 全自動鎖敵 × 破限 1500% 打寶王者', trait:'萬獸致命・暴擊掠奪：天生暴擊率 +18%、暴傷 +20%、掉寶氣運 +60%，且獨享掉寶上限破限至 1500%（他宗 750%）；召喚靈蟲／妖獸／傀儡天生數量 +1、追速 +25%，暴擊命中首領附加 4 秒【噬魂破綻】+10% 獨立易傷；斬殺額外獲得靈石並短暫加速。', pros:'高暴擊易成型、全自動鎖敵最省手，且專屬 1500% 破限掉寶與靈石收益全場遙遙領先，最適合輕鬆農裝與追逐稀有機緣。', cons:'無額外減傷或厚血坦度（身板中庸），純極限傷害上限略低於殘血刀門與高風險鬼靈。', specs:['🐝 噬金蟲王流：所有靈蟲／妖獸召喚物連咬 +1、追速 +25%（縮短打王重咬間隔），且全靈獸山神通傷害 +10%','🤖 大衍傀儡流：主角左右常駐 2 尊大衍金甲傀儡！全靈獸山神通對首領 +14% 傷，每施放 2 次任意靈獸神通雙傀儡齊轟巨型靈能大砲貫穿引爆暈眩；傀儡／靈砲本體再 +12% 傷、+1 尊與爆裂暈眩'], sets:['百蟲御靈（全能蟲潮）','大衍神機（傀儡斬王）','萬妖噬魂（極致打寶）'] },
-    { id:'ghost', col:'#c084fc', icon:'☠️', name:'鬼靈門', weapon:'萬魂魔幡', innate:'腐骨碧毒霧', tag:'極限脆皮高閃玻璃大砲 × 劇毒爆潮 × 怨靈斬殺', trait:'幽冥魔體・鬼步反蝕：閃避 +10%、毒陣與冥域額外 +10% 暴率，閃避觸發【幽冥反蝕】高威爆震、緩速並掛 2 層劇毒（3s 冷卻）；但魔軀極度脆弱（總氣血 ×0.64、總防禦 ×0.62）！', pros:'遠程打王與毒爆清潮傷害穩居頂尖，閃避反蝕兼具控場與高爆發，操作高手回報極高。', cons:'全場最脆身板（氣血 ×0.64、防禦 ×0.62），高難修羅若沒閃掉重擊極易被秒殺。', specs:['👻 百鬼夜行道：全鬼靈門神通對首領 +16% 傷，每施放 2 次任意鬼靈神通額外喚出 2 縷追蹤怨靈點殺；萬魂幡／六極冥神怨靈 +2、其餘怨靈技 +1 且穿透 +1','🧪 萬毒冥域道：毒潭與血靈冥域半徑 +22%，持續腐蝕傷 +28%'], sets:['幽冥血魂（冥域清毒）','萬毒蝕骨（極致毒爆）','鬼影索命（高閃斬王）'] },
-    { id:'rogue', col:'#2dd4bf', icon:'☯️', name:'散修', weapon:'萬法靈器', innate:'神識刺擊', tag:'高上下限跨派構築王 × 萬法通融 × 三招同源 +30% 獨傷', trait:'無門無派・萬法通融：升級可抽到全流派神通與心法，所有主動傷與被動加成 +30%；施放任意主動神通皆自動套用自身最高一系單系增傷（近戰／飛劍／法術）與最高一系獨立終傷（獨立物理／獨立法術）；若 3 格自選主動神通皆屬同一大系（全物理或全法術），再額外獲得【三招同源】獨立終傷 +30%！可御使任意宗門兵器與通天法寶（他宗專屬法寶跨派折損為 60% 效能；本宗散修專用與通用法寶維持 100%）。', pros:'自由混搭六大宗門神通無須擔心詞綴分裂，湊滿 3 招全物理或全法術還可額外觸發 +30% 獨立終傷，兼顧混搭彈性與純系高爆發。', cons:'技能池龐大仍吃選卡構築理解，無護山減傷防禦體系，身板屬中庸平衡型。', specs:['🌌 萬法歸宗道果：全主動與被動加成再 +18%（合計 +48%）、重骰 +2','🌬️ 逍遙遊天道果：移速 +15%、閃避 +8%、冷卻 -12%、全傷 +12%、暴率 +6%'], sets:['逍遙散仙（全能百家）','萬法極意（3派極限混搭）','氣運奪天（尋寶奇遇）'] }
+    {
+      id:'sword', col:'#38bdf8', icon:'⚔️', name:'青元劍宗', weapon:'本命飛劍', innate:'青竹蜂雲劍',
+      tag:'六邊形全能標竿 × 高速穿透飛劍 × 暴擊御雷',
+      shortPros:'高速移速＋遠程穿透安逸，劍訣／劍陣／雷尊三線靈活切換。',
+      shortCons:'無單項極端第一，清圖與斬王須透過套裝與道果取捨。',
+      trait:'劍心貫日・暴擊御雷：飛劍額外穿透 +2、移速 +10%；暴擊自動喚出 1 道追蹤【辟邪金雷劍】。',
+      pros:'機動力優秀、遠程安逸、清圖與斬王皆可透過套裝自由切換，新手與老手皆宜的平衡基準。',
+      cons:'無單項極端第一（純爆發不及狂戰刀門／鬼靈、坦度不及法寶閣），【辟邪雷尊】與【大庚劍陣】須在打王／清怪間取捨。',
+      specs:[
+        { ico:'🌧️', name:'萬劍歸宗道果', desc:'飛劍數量 +40%、大庚劍陣 +2 劍、神通冷卻 -15%，大幅強化鋪場與飛劍密度。' },
+        { ico:'⚡', name:'辟邪神雷道果', desc:'全神通暴擊率 +14%、對妖王增傷 +35%，專精暴擊觸發金雷斬殺首領。' }
+      ],
+      sets:[
+        { id:'sword', mark:'⚔', name:'青元劍訣套裝', role:'全能飛劍', sbg:'rgba(6,78,59,0.95)', sfg:'#6ee7b7', sbd:'#10b981',
+          s3:'飛劍與劍宗全神通傷害 +36%、所有劍宗投射物穿透 +3、神通冷卻 -10%',
+          s5:'每施放 2 次任意劍宗主動神通，齊射 6 道追蹤金雷劍氣貫穿全場，且飛劍暴傷額外 +36%' },
+        { id:'sword_b', mark:'❖', name:'大庚劍陣套裝', role:'劍陣清圖', sbg:'rgba(12,74,110,0.95)', sfg:'#7dd3fc', sbd:'#38bdf8',
+          s3:'飛劍與劍陣範圍 +28%、神通冷卻 -15%、全神通傷害 +26%',
+          s5:'所有劍陣／領域／範圍劍技對小怪傷害 +78%（對首領 +24%、大庚劍陣轉速 +40%）；每擊殺 8 敵或施放 2 次劍技於身周爆發【青元萬劍蓮】清場（冷卻 1.5 秒）' },
+        { id:'sword_c', mark:'⚡', name:'辟邪雷尊套裝', role:'暴擊斬王', sbg:'rgba(113,63,18,0.95)', sfg:'#fef08a', sbd:'#facc15',
+          s3:'暴擊率 +14%、暴擊傷害 +45%、對妖王傷害 +28%',
+          s5:'飛劍暴擊對首領／菁英引爆【辟邪神雷破】（附加 130% 無視防禦雷傷並麻痺 0.5 秒，冷卻 0.5 秒）；對首領獨立終傷 +30%、血量 ≤ 40% 時暴傷再 +60%（對普通小怪 -20%，專精單體斬王）' }
+      ]
+    },
+    {
+      id:'blade', col:'#f43f5e', icon:'🔪', name:'血焰刀門', weapon:'血煞靈刀', innate:'血煞狂刀',
+      tag:'近戰霸體處刑王 × 受擊狂怒 × 重甲緩步',
+      shortPros:'高血厚甲＋吸血站樁，貼身狂怒壓血後單體爆發全場第一。',
+      shortCons:'重甲移速 -9% 偏慢、清屏覆蓋不如遠程法修，滿血輸出較溫和。',
+      trait:'血煞狂戰・越戰越勇：總氣血 ×1.25、範圍 +22%、近戰刀技命中吸血，但重甲移速 -9%；受擊進入 5 秒【血煞狂怒】獨立終傷 +28%（護盾承傷亦觸發），每損失 10% 氣血額外 +9% 獨立全傷與 +3% 減傷。',
+      pros:'高血厚甲加吸血站樁、貼身扛傷壓血後的單體爆發全場第一，高難修羅極具爽快處刑感。',
+      cons:'重甲移速 -9% 偏慢、清屏覆蓋率不如遠程法修，且滿血安全區輸出較溫和（須敢貼身換血）。',
+      specs:[
+        { ico:'🩸', name:'不滅血魔體', desc:'最大氣血 +20%、最終減傷 +10%，近戰刀技吸血效果翻倍，大幅拉高貼臉容錯。' },
+        { ico:'🔥', name:'斬天裂地刀意', desc:'暴擊傷害 +60%、血刃範圍 +35%，追求極致單刀斬殺與橫掃覆蓋。' }
+      ],
+      sets:[
+        { id:'blade', mark:'🩸', name:'修羅血煞套裝', role:'單體斬首', sbg:'rgba(127,29,29,0.95)', sfg:'#fecaca', sbd:'#ef4444',
+          s3:'近戰刀傷 +28%、對首領傷害 +22%、所有刀門主動技命中回血 3% 氣血',
+          s5:'每施放 2 次近戰刀技蓄滿【斬首刀意】，第 3 刀觸發【修羅斬首】獨立 ×1.55（對首領再 +20%）；若處於【血煞狂怒】或氣血 <65%，強化為 ×1.80 並附處決（目標血量 <30% 再 +25% 獨傷）' },
+        { id:'blade_b', mark:'🔥', name:'焚天刀獄套裝', role:'聚怪割草', sbg:'rgba(124,45,18,0.95)', sfg:'#fed7aa', sbd:'#f97316',
+          s3:'近戰範圍 +36%、護體防禦 +25、所有刀門主動技命中回血 2.5% 氣血',
+          s5:'施放近戰刀技強力聚攏半徑 190 內敵群並附【血焰焚獄】灼燒（疊 4 層），對灼燒小怪刀傷 +65%（首領 +15%），擊殺灼燒敵引爆半徑 120 連環爆炎' },
+        { id:'blade_c', mark:'👹', name:'不滅血魔套裝', role:'燃血死士', sbg:'rgba(112,26,117,0.95)', sfg:'#f5d0fe', sbd:'#e879f9',
+          s3:'最大氣血 +35%、近戰刀傷 +28%、護體防禦 +30',
+          s5:'【燃血死士】戰鬥中每秒持續燃血壓至 30% 以下（不致死），回血／吸血上限鎖於 40% 紅血線（無免費護盾）；換取低血狂戰每損 10% 血額外 +7% 獨立全傷（合計 +16%）且 <40% 血破限冷卻 -12%；氣血 ≤15% 觸發 1.8 秒【血魔鎖魂】鎖血 1 滴不死（冷卻 35 秒，不重置冷卻）' }
+      ]
+    },
+    {
+      id:'artifact', col:'#34d399', icon:'🏮', name:'黃楓・法寶閣', weapon:'本命古寶', innate:'玄鐵飛盾',
+      tag:'玄甲多寶（最高 8 法寶）× 以守代攻 × 鎮獄重砲',
+      shortPros:'唯一可穿 8 件通天法寶，坦度斷層第一，兼具強控破甲與重砲轟擊。',
+      shortCons:'重陣移速 -7%、重砲冷卻較長，極限輸出略低於純輸出／燃血刀門。',
+      trait:'玄甲多寶・鎮獄重砲：天生法寶溫養格數 +1（初始 3 格、化神最高 8 件！）、總防禦 ×1.35、減傷 +6%、範圍 +20%，但古寶重陣移速 -7%。【萬寶共鳴】每溫養 1 件法寶總防禦 +5%（8 件 +40% 防）＋古寶獨立終傷 +2%（8 件 +16%），並每 3.5 秒自動喚出古寶虛影鎮壓敵群；【玄甲轉攻】護體防禦平滑轉為古寶獨立終傷（上限 +28%，太古靈寶 5 件破限至 +42%！）；【鎮獄重壓】對暈眩／冰凍／緩速／破甲敵人額外 +15% 獨立終傷！每 5.5 秒自動凝聚【玄光護寶盾】擋傷回血 7% 並釋放 1.2s 暈眩＋5s 碎甲（-20% 敵防）震波！',
+      pros:'全服唯一可穿 8 件通天法寶的宗門，「多寶→堆防→玄甲轉攻→控場重砲」閉環一體，兼具第一坦度、強控破甲與翻天寶印／玄天斬靈劍核爆威壓感。',
+      cons:'重陣移速 -7% 偏笨重、主力重砲冷卻較長，純極限輸出略低於純輸出劍宗與高危燃血刀門，須靠堆防禦、集法寶與先控後砸發揮威力。',
+      specs:[
+        { ico:'🛡️', name:'周天寶輪流', desc:'玄鐵飛盾 +3 面、碰撞威力 +18% 並擴大護體判定；全法寶閣神通傷害 +36%、護體防禦 +20%。' },
+        { ico:'❄️', name:'乾藍冰焰流', desc:'虛天鼎冰焰與翻天印傷害 +45%、延長冰凍；全法寶閣印／柱／領域附帶冰緩且對受控敵人增傷 +26%。' }
+      ],
+      sets:[
+        { id:'artifact', mark:'🏺', name:'太古靈寶套裝', role:'玄甲反震', sbg:'rgba(120,53,15,0.95)', sfg:'#fde68a', sbd:'#f59e0b',
+          s3:'法寶傷害 +30%、神通範圍 +28%、護體防禦 +60、最大氣血 +24%',
+          s5:'繞身古寶 +3 且轉速 +60%、【玄甲轉攻】上限破限至 +42%（堆防禦收益最高！）、全古寶獨立終傷 +12%；受擊或破盾自動釋放金色震盪靈波暈眩敵軍' },
+        { id:'artifact_b', mark:'❄', name:'乾藍冰焰套裝', role:'極寒清潮', sbg:'rgba(22,78,99,0.95)', sfg:'#a5f3fc', sbd:'#22d3ee',
+          s3:'法術與古寶傷害 +32%、神通冷卻 -14%、控制與減速時間 +65%',
+          s5:'法寶閣神通命中施加【乾藍冰蝕】（減速 35%、降防 15%），對受控小怪傷害 +75%（首領 +22%）；擊殺受控敵引爆極寒冰爆並縮短古寶虛影冷卻 0.6 秒' },
+        { id:'artifact_c', mark:'⚖', name:'鎮天古印套裝', role:'巨印斬王', sbg:'rgba(49,46,129,0.95)', sfg:'#c7d2fe', sbd:'#818cf8',
+          s3:'對妖王傷害 +32%、最終減傷 +9%、玄光護寶盾冷卻降至 3.8 秒',
+          s5:'持有【玄光護寶盾】或護體靈盾期間對首領獨立終傷 +26%（對小怪 +12%）；每施放 3 次神通鎖定首領或最高血敵人天降【太古翻天巨印】造成 250% 重擊＋1s 暈＋3s 破甲（砸中受控首領再 1.20× 鎮殺）' }
+      ]
+    },
+    {
+      id:'talisman', col:'#f59e0b', icon:'📜', name:'天符門', weapon:'靈符法筆', innate:'烈火爆裂符',
+      tag:'全圖轟炸砲台 × 脆皮法修 × 清屏第一',
+      shortPros:'雙符連發＋全螢幕雷海火陣，刷圖與鎮魔塔群清速度全服第一。',
+      shortCons:'法修脆皮（血防均 ×0.80），常規符法對首領 -12%（須配太乙天劫）。',
+      trait:'雙符連發・咒印迴響：全神通冷卻 -12%；施放法術／符籙神通時 24% 機率觸發【雙符連發】免費追加齊射！但法修身軀較脆（總氣血 ×0.80、總防禦 ×0.80），且常規符法對首領較弱（-12%）。',
+      pros:'全螢幕火海與雷陣清怪火力第一梯隊，掛機刷圖與鎮魔塔群清速度極快。',
+      cons:'法修脆皮體質（血防均 ×0.80），且對首領單體常規偏弱（-12%，須配【太乙天劫】拉回斬王火力）。',
+      specs:[
+        { ico:'🌩️', name:'紫霄連雷道', desc:'九霄引雷符彈跳 +6、暴擊率 +10%、暴傷 +25%、冷卻 -8%，連鎖雷擊兼顧打王。' },
+        { ico:'🔥', name:'焚天符海道', desc:'符籙爆炸與符陣範圍 +35%、火海傷害 +40%，把全螢幕清怪拉到極致。' }
+      ],
+      sets:[
+        { id:'talisman', mark:'⛈', name:'九霄玄符套裝', role:'全能雷符', sbg:'rgba(76,29,149,0.95)', sfg:'#ddd6fe', sbd:'#a78bfa',
+          s3:'法術與符籙傷害 +36%、全神通冷卻 -16%',
+          s5:'任意符籙命中時 40% 機率引落雙道九霄天雷轟炸周圍妖獸，且符籙暴傷額外 +55%' },
+        { id:'talisman_b', mark:'☄', name:'焚天火符套裝', role:'連發火海', sbg:'rgba(136,19,55,0.95)', sfg:'#fecdd3', sbd:'#fb7185',
+          s3:'神通範圍 +32%、法術傷害 +28%、天賦【雙符連發】機率額外 +12%',
+          s5:'觸發【雙符連發】時在落點留下 4 秒【焚天符海】高頻灼燒清屏，並使接下來 3 秒暴擊率 +14%、冷卻再 -4%' },
+        { id:'talisman_c', mark:'✦', name:'太乙天劫套裝', role:'天劫打王', sbg:'rgba(113,63,18,0.95)', sfg:'#fef08a', sbd:'#eab308',
+          s3:'暴擊率 +14%、暴擊傷害 +48%、對妖王傷害 +24%',
+          s5:'全天符神通對首領獨立終傷 +26%；對首領／菁英累計命中 4 次符籙，降下【太乙滅神天劫】造成 320% 必爆雷傷並破防 20%（持續 5 秒，冷卻 2.0 秒）' }
+      ]
+    },
+    {
+      id:'spirit', col:'#a3e635', icon:'🪲', name:'靈獸山', weapon:'本命靈獸袋', innate:'噬金蟲群',
+      tag:'雙靈寵齊戰 × 天生高暴御獸群襲 × 破限 1500% 打寶王者',
+      shortPros:'唯一可帶 2 隻靈寵＋1500% 破限打寶＋高暴全自動鎖敵，最爽農裝宗門。',
+      shortCons:'身板中庸無厚血減傷，群清與純爆發上限略低於刀門／鬼靈。',
+      trait:'萬獸致命・雙寵掠奪：天生可同時出戰 2 隻靈寵（雙寵屬性全疊加＋雙寵分工自動撿寶！）、暴擊率 +18%、暴傷 +20%、掉寶氣運 +60%，且獨享掉寶上限破限至 1500%（他宗 750%）；召喚靈蟲／妖獸／傀儡天生數量 +1、追速 +25%，暴擊命中首領附加 4 秒【噬魂破綻】+10% 獨立易傷；斬殺額外獲得靈石並短暫加速。',
+      pros:'全服唯一可帶 2 隻靈寵的宗門，高暴擊易成型、全自動鎖敵最省手，且專屬 1500% 破限掉寶與雙寵撿寶收益全場遙遙領先，最適合輕鬆農裝與追逐稀有機緣。',
+      cons:'無額外減傷或厚血坦度（身板中庸），純極限傷害上限略低於殘血刀門與高風險鬼靈。',
+      specs:[
+        { ico:'🐝', name:'噬金蟲王流', desc:'所有靈蟲／妖獸召喚物連咬 +1、追速 +25%（縮短打王重咬間隔），且全靈獸山神通傷害 +10%。' },
+        { ico:'🤖', name:'大衍傀儡流', desc:'左右常駐 2 尊大衍金甲傀儡！全靈獸神通對首領 +14% 傷，每施放 2 次靈獸技雙傀儡齊轟巨型靈能大砲貫穿引爆暈眩；傀儡／靈砲本體再 +12% 傷、+1 尊與爆裂暈眩。' }
+      ],
+      sets:[
+        { id:'spirit', mark:'🪲', name:'百蟲御靈套裝', role:'全能蟲潮', sbg:'rgba(63,98,18,0.95)', sfg:'#d9f99d', sbd:'#84cc16',
+          s3:'靈蟲與傀儡全神通傷害 +36%、移速 +16%、冷卻 -10%',
+          s5:'所有召喚物數量 +34%、非召喚類靈獸技傷害 +22%，召喚物擊殺回血 3% 且全場召喚物攻速 +25%' },
+        { id:'spirit_b', mark:'⚙', name:'大衍神機套裝', role:'傀儡打王', sbg:'rgba(17,94,89,0.95)', sfg:'#99f6e4', sbd:'#2dd4bf',
+          s3:'全神通傷害 +30%、暴擊率 +10%、對妖王傷害 +28%、冷卻 -6%',
+          s5:'召喚物與傀儡傷害 +8%、連咬 +1、飛速 +20% 且暴傷 +18%；每 4.2 秒齊射【大衍滅妖靈砲】貫穿爆破造成 250% 傷害並賦予易傷 +12%（4 秒）' },
+        { id:'spirit_c', mark:'🐺', name:'萬妖噬魂套裝', role:'高速奪寶', sbg:'rgba(88,28,135,0.95)', sfg:'#f3e8ff', sbd:'#c084fc',
+          s3:'神通冷卻 -14%、身法閃避 +8%、靈石收益 +50%（並極大幅提升打寶運勢！）',
+          s5:'召喚物擊殺或命中首領／菁英疊加【萬妖狂熱】（每層移速 +2.5%、全傷 +1.5%、冷卻 -0.5%，最高 8 層＝+12% 全傷、-4% 冷卻）；閃避時立刻召出 4 隻強化噬金蟲王反咬' }
+      ]
+    },
+    {
+      id:'ghost', col:'#c084fc', icon:'☠️', name:'鬼靈門', weapon:'萬魂魔幡', innate:'腐骨碧毒霧',
+      tag:'極限脆皮高閃玻璃大砲 × 劇毒爆潮 × 怨靈斬殺',
+      shortPros:'遠程打王與毒爆清潮傷害皆屬頂尖，高閃反蝕操作回報極高。',
+      shortCons:'全場最脆身板（氣血 ×0.64、防禦 ×0.62），沒閃掉重擊極易被秒。',
+      trait:'幽冥魔體・鬼步反蝕：閃避 +10%、毒陣與冥域額外 +10% 暴率，閃避觸發【幽冥反蝕】高威爆震、緩速並掛 2 層劇毒（3s 冷卻）；但魔軀極度脆弱（總氣血 ×0.64、總防禦 ×0.62）！',
+      pros:'遠程打王與毒爆清潮傷害穩居頂尖，閃避反蝕兼具控場與高爆發，操作高手回報極高。',
+      cons:'全場最脆身板（氣血 ×0.64、防禦 ×0.62），高難修羅若沒閃掉重擊極易被秒殺。',
+      specs:[
+        { ico:'👻', name:'百鬼夜行道', desc:'全鬼靈門神通對首領 +16% 傷，每施放 2 次任意鬼靈神通額外喚出 2 縷追蹤怨靈點殺；萬魂幡／六極冥神怨靈 +2、其餘怨靈技 +1 且穿透 +1。' },
+        { ico:'🧪', name:'萬毒冥域道', desc:'毒潭與血靈冥域半徑 +22%、持續腐蝕傷 +28%，主攻高覆蓋劇毒引爆清潮。' }
+      ],
+      sets:[
+        { id:'ghost', mark:'👻', name:'幽冥血魂套裝', role:'全能冥域', sbg:'rgba(30,27,75,0.95)', sfg:'#c7d2fe', sbd:'#6366f1',
+          s3:'魔道法術傷害 +34%、閃避率 +7%、暴擊傷害 +30%',
+          s5:'所有鬼靈神通與領域額外 +22% 蝕魂暴擊率，對緩速或中毒敵人傷害 +48%，冥域／領域類半徑再 +25%' },
+        { id:'ghost_b', mark:'☠', name:'萬毒蝕骨套裝', role:'專屬毒修', sbg:'rgba(20,83,45,0.95)', sfg:'#86efac', sbd:'#22c55e',
+          s3:'魔道法術傷害 +28%、神通範圍 +26%、【劇毒蝕骨】持續 +2.5 秒且疊層上限升至 8 層',
+          s5:'鬼靈全神通命中 50% 機率額外疊 1 層劇毒、毒傷威力 +60%，且對中毒敵人獨立終傷 +48%（首領 +36%）；疊滿 8 層立刻引爆【萬毒蝕天爆】並傳染 4 層劇毒給周圍 5 敵（冷卻 1.5 秒）' },
+        { id:'ghost_c', mark:'🌙', name:'鬼影索命套裝', role:'高閃斬殺', sbg:'rgba(131,24,67,0.95)', sfg:'#fbcfe8', sbd:'#f472b6',
+          s3:'身法閃避 +10%、暴擊率 +14%、對妖王傷害 +30%',
+          s5:'閃避（冷卻 1.2 秒）或每 3 秒立即召出 4 隻必爆【九幽索命鬼王】撲殺首領／近敵，閃避後 4 秒全傷 +16% 並生成 5% 氣血冥盾' }
+      ]
+    },
+    {
+      id:'rogue', col:'#2dd4bf', icon:'☯️', name:'散修', weapon:'萬法靈器', innate:'神識刺擊',
+      tag:'萬法混搭構築王 × 萬法通融 0 折損 × 跨派合擊共鳴',
+      shortPros:'全系詞綴 0 折損、可跨派自由混搭觸發 8 組獨家合擊，構築變化全服第一。',
+      shortCons:'技能池最龐大吃選卡理解，無頂級坦度亦無破限打寶特性。',
+      trait:'萬法通融・跨派合擊：升級可抽到全流派神通與心法，主動與被動加成 +30%；施放任意主動技皆自動套用自身最高一系單系增傷與獨立終傷（混搭零折損）；局內 3 格自選主動涵蓋 2 派／3 派不同宗門時，額外獲得獨立終傷 +18%／+30% 並啟動專屬【跨派合擊特效】（詳見下方配方表）！可御使任意宗門兵器與通天法寶（他宗專屬法寶跨派效能為 60%；散修專用與通用法寶為 100%）。',
+      pros:'裝備詞綴全系百搭零折損，跨派自由混搭可同時觸發多條獨家合擊特效，每局組牌變化與可玩性全服第一。',
+      cons:'技能池最龐大極吃選卡與組牌理解，無頂級坦度亦無破限打寶特性。',
+      specs:[
+        { ico:'🌌', name:'萬法歸宗道果', desc:'全主動與被動加成再 +18%（合計 +48%）、局內功法重骰 +2，更容易湊齊跨派合擊。' },
+        { ico:'🌬️', name:'逍遙遊天道果', desc:'移速 +15%、閃避 +8%、冷卻 -12%、全傷 +12%、暴率 +6%，輕靈飄逸高頻施法。' }
+      ],
+      sets:[
+        { id:'rogue', mark:'🍃', name:'逍遙散仙套裝', role:'全能百家', sbg:'rgba(19,78,74,0.95)', sfg:'#99f6e4', sbd:'#14b8a6',
+          s3:'全神通傷害 +32%、禦風移速 +14%、神通冷卻 -12%',
+          s5:'施放任意主動神通 45% 機率觸發【百家歸一】齊發 5 道追蹤五行劍氣（對首領 +40%），且全心法被動加成再額外 +25%' },
+        { id:'rogue_b', mark:'☯', name:'萬法極意套裝', role:'跨派混搭', sbg:'rgba(59,7,100,0.95)', sfg:'#e9d5ff', sbd:'#a855f7',
+          s3:'全神通傷害 +26%、暴擊率 +12%、暴擊傷害 +38%',
+          s5:'局內每持有 1 種不同宗門流派的主動神通（含本命技），全神通獨立終傷 +10%、冷卻 -2%（最多 3 派＝+30% 獨立終傷、-6% 突破上限冷卻！）' },
+        { id:'rogue_c', mark:'🍀', name:'氣運奪天套裝', role:'刷寶奇遇', sbg:'rgba(120,53,15,0.95)', sfg:'#fef08a', sbd:'#fbbf24',
+          s3:'最大氣血 +26%、身法閃避 +8%、靈石收益 +35%（並大幅提升打寶運勢）',
+          s5:'每擊殺 25 敵、對首領命中 15 次或擊破菁英／首領觸發 10 秒【天道庇佑】（全傷 +30%、回血 12%、移速 +20%、冷卻 -5%）；開局與升級額外 +2 次功法重骰' }
+      ]
+    }
+  ];
+
+  const ROGUE_COMBOS = [
+    ['⚡ 雷符御劍', '⚔️ 青元劍宗 ＋ 📜 天符門', '引落追蹤紫霄神雷轟炸敵群並短暫暈眩'],
+    ['🩸 血毒蝕斬', '🔪 血焰刀門 ＋ ☠️ 鬼靈門', '引爆血毒瘴波附加劇毒並吸取氣血續航'],
+    ['🛡️ 古寶護獸', '🏮 法寶閣 ＋ 🪲 靈獸山', '震出玄金鎮魂鐘波擊退敵群並清除彈幕'],
+    ['⚔️ 劍刀雙絕', '⚔️ 青元劍宗 ＋ 🔪 血焰刀門', '追加十字破甲重斬，對首領／妖王具斬殺加成'],
+    ['🔥 冥雷焚魂', '📜 天符門 ＋ ☠️ 鬼靈門', '大範圍引爆紫黑冥雷毒火，清潮疊毒兼緩速'],
+    ['👑 寶器御劍', '🏮 法寶閣 ＋ ⚔️ 青元劍宗', '天降鎮界玄金劍印重暈破甲鎮壓強敵'],
+    ['🐾 狂獸血獵', '🔪 血焰刀門 ＋ 🪲 靈獸山', '引發血煞獵殺震波吸血並強化首領破甲'],
+    ['☯️ 陰陽萬法爆', '其餘任意跨派組合（保底）', '綻放青金太極震盪波造成範圍傷並緩速敵人']
   ];
 
   const ROOTS = [
@@ -2699,8 +3155,8 @@
     { cat:'portal', kind:'人物', icon:'🏛️', name:'凌玉靈', place:'仙寶賞庫', role:'賽季寶箱・虛天兌換・懸賞', key:'', items:['<b>🎁 賽季寶箱</b>：統一開啟 S1 服飾（銅／銀／金）與羽翼（銅／銀／金）賽季寶箱，並查閱 Lv.100／Lv.150／Lv.200／修羅 20 個人進度。','<b>🏯 虛天寶庫</b>：領取築基期／化神期<b>破境通天法寶贈禮</b>（必出本門派或通用）、服用或滿丹轉化補天丹，並以【✨ 虛天精魄】兌換未擁有通天法寶與補天丹。','<b>📅 每日懸賞</b>：一站式領取七日仙緣簽到、每日 3 項懸賞與全解大獎。<span style="color:var(--ink-3);">（須在主城內開啟）</span>'] },
     { cat:'gear', kind:'人物', icon:'🎒', name:'南宮婉', place:'寶光閣', role:'裝備鑑定・強化・洗鍊・倉庫', key:'I', items:['管理 <b>500 格儲物袋</b>、穿戴 8 大裝備位與裝備鑑定。','消耗天外隕鐵進行<b>精煉強化</b>（一般 +5、修羅裝 +8）；亦可開啟 <b>🔮 單詞條洗鍊</b>，消耗<b>魔核精粹＋遞增靈石</b>永久鎖定 1 條詞綴進行 3 選 1 重洗（保留強化次數）。','提供<b>一鍵販賣</b>與裝備<b>鎖定 🔒</b>，可切換「含掉落強化／僅售 +0／含全部強化」模式，永遠保護已鎖定、已鑲魔核與真＊暗金／綠套／上古。','內建入口開啟 <b>2,000 格【仙府靈倉】</b>（依裝備類型分類收納）。'] },
     { cat:'gear', kind:'人物', icon:'💠', name:'齊雲霄', place:'魔核閣', role:'魔核煉化・鑲嵌・熔煉精粹', key:'K', items:['瀏覽與管理全部 <b>80 種魔核</b>。','進行魔核<b>升階煉化</b>、鑲嵌至裝備玄槽與拆卸更換。','支援<b>🔥 溢出魔核一鍵熔煉</b>與單顆熔煉換取<b>【🔮 魔核精粹】</b>（預設保留每種最高階各 2 顆並保護妖王核），用於裝備單詞條洗鍊。','修羅【乾坤玉帶】為萬用玄槽，可自由搭配各類魔核。'] },
-    { cat:'grow', kind:'人物', icon:'🏺', name:'銀月', place:'法寶閣', role:'通天法寶溫養', key:'T', items:['管理全部 <b>66 件通天法寶</b>（含通用與七大門派專屬）。','進行法寶裝備、溫養與升階（Lv.1→5 依序消耗 <b>100萬／300萬／500萬／700萬</b> 靈石），提供大量獨立終傷與流派機制。','同時裝備上限隨境界提升，化神期最多 <b>7 件</b>。'] },
-    { cat:'grow', kind:'人物', icon:'🐾', name:'柳玉', place:'靈獸齋', role:'靈寵召靈與培育', key:'P', items:['管理全部 <b>90 種靈寵</b>（10 大族系 × 9 階），使用召靈券進行召靈。','支援靈寵碎片兌換與高階進階合成（5～9 階須以高階合成進階），並可切換出戰靈寵協助拾取。'] },
+    { cat:'grow', kind:'人物', icon:'🏺', name:'銀月', place:'法寶閣', role:'通天法寶溫養', key:'T', items:['管理全部 <b>66 件通天法寶</b>（含通用與七大門派專屬）。','進行法寶裝備、溫養與升階（Lv.1→5 依序消耗 <b>100萬／300萬／500萬／700萬</b> 靈石），提供大量獨立終傷與流派機制。','同時裝備上限隨境界提升，一般門派化神期最多 <b>7 件</b>；<b>黃楓・法寶閣天生＋1 格（初始 3 件、化神最高 8 件）</b>。'] },
+    { cat:'grow', kind:'人物', icon:'🐾', name:'柳玉', place:'靈獸齋', role:'靈寵召靈與培育', key:'P', items:['管理全部 <b>90 種靈寵</b>（10 大族系 × 9 階），使用召靈券進行召靈。','支援靈寵碎片兌換與高階進階合成（5～9 階須以高階合成進階），並可切換出戰靈寵協助拾取（<b>🪲 靈獸山專屬可同時出戰 2 隻靈寵</b>）。'] },
     { cat:'grow', kind:'人物', icon:'🐎', name:'雷萬鶴', place:'御騎殿', role:'修仙騎寵', key:'M', items:['管理 <b>9 款修仙騎寵</b>（神風靈舟、青丘九尾靈狐、炎獄血煞獅、太古青雲真龍、太虛巨型飛劍、金翅大鵬真靈、鴻蒙仙鳳祥雲、九品功德金蓮、幽冥太古骨龍）。','解鎖並切換騎乘外觀與屬性加成。'] },
     { cat:'grow', kind:'人物', icon:'☯️', name:'墨居仁', place:'仙資靈根殿', role:'境界・仙資・靈根提純', key:'C', items:['查看角色完整面板、執行<b>境界突破</b>與<b>六大仙資配點</b>。','查看<b>天生靈根</b>屬性、展開全 9 屬共鳴特效與品階一覽。','進行<b>靈根提純升階</b>（偽→真／異→天品異／真→天）。'] },
     { cat:'grow', kind:'人物', icon:'⚗️', name:'辛如音', place:'煉丹坊', role:'永久屬性丹藥', key:'', items:['消耗靈石煉製 <b>6 種永久強化丹藥</b>：洗髓伐毛丹（氣血）、聚靈增元丹（全傷）、清心凝神丹（冷卻）、合氣修煉丹（修為）、聚寶納靈訣（靈石）、尋寶靈瞳丹（尋寶收穫）。','尋寶靈瞳丹最高 10 階，其餘皆最高 20 階。'] },
@@ -2763,30 +3219,161 @@
     ['十九・墜魔谷古魔界','元嬰初劫 · Lv.95'],['二十・血天大陸仙域','元嬰終極戰 · Lv.100']
   ]);
 
-  // Sects + filter
+  // Sects + clean overview / per-sect detail view (with full 21 Green Sets)
+  const fmtFx = str => str.replace(/【([^】]+)】/g, '<b>【$1】</b>');
   const sectFilters = document.getElementById('sectFilters');
-  sectFilters.innerHTML = `<button type="button" class="pill active" data-sf="all">全部 (7)</button>` +
-    SECTS.map(s => `<button type="button" class="pill" data-sf="${s.id}">${s.icon} ${s.name.replace('黃楓・','')}</button>`).join('');
-  const renderSects = (f = 'all') => {
-    const list = f === 'all' ? SECTS : SECTS.filter(s => s.id === f);
-    document.getElementById('sectsGrid').innerHTML = list.map(s => `
-      <article class="card card-accent" style="--ac:${s.col};${list.length === 1 ? 'grid-column:1 / -1;' : ''}">
-        <div class="c-head"><div class="c-ico">${s.icon}</div><div><h4 class="c-title">${s.name}</h4><div class="c-meta">${s.weapon} · 本命技【${s.innate}】</div></div></div>
-        <div class="tags"><span class="tag tag-jade">${s.tag}</span></div>
-        <p class="c-desc"><b>門派天賦：</b>${s.trait}</p>
-        ${s.pros ? `<div class="ibox" style="border-color:rgba(45,212,191,0.35);"><div class="ibox-lbl" style="color:var(--jade);">✨ 核心優勢</div>${s.pros}</div>` : ''}
-        ${s.cons ? `<div class="ibox" style="border-color:rgba(244,63,94,0.35);"><div class="ibox-lbl" style="color:#fb7185;">⚠️ 鮮明短板</div>${s.cons}</div>` : ''}
-        <div class="ibox"><div class="ibox-lbl">元嬰道果專精（二選一）</div><ul class="ul" style="font-size:12.5px;">${s.specs.map(x => `<li>${x}</li>`).join('')}</ul></div>
-        <div class="tags">${s.sets.map(x => `<span class="tag">${x}</span>`).join('')}</div>
-      </article>
-    `).join('');
+  const sectsView = document.getElementById('sectsView');
+  sectFilters.innerHTML = `<button type="button" class="sect-pill active" data-sf="all" style="--pc:var(--gold);">📋 七派總覽</button>` +
+    SECTS.map(s => `<button type="button" class="sect-pill" data-sf="${s.id}" style="--pc:${s.col};"><span class="sect-dot" style="--pc:${s.col};"></span>${s.icon} ${s.name.replace('黃楓・','')}</button>`).join('');
+
+  const selectSectView = (f = 'all', focusSetId = '') => {
+    sectFilters.querySelectorAll('.sect-pill').forEach(x => x.classList.toggle('active', x.dataset.sf === f));
+    if (f === 'all') {
+      sectsView.innerHTML = `
+        <div class="sect-ov-hint">💡 點擊任一門派卡片或專屬套裝，即可展開該門派完整天賦、元嬰道果與 3 套仙門綠裝（3 件／5 件）詳解。</div>
+        <div class="sect-ov-grid">
+          ${SECTS.map(s => `
+            <article class="card card-accent card-click sect-ov-card${s.id === 'rogue' ? ' is-rogue' : ''}" data-open-sect="${s.id}" style="--ac:${s.col};">
+              <div class="sect-ov-top">
+                <div class="c-head">
+                  <div class="c-ico">${s.icon}</div>
+                  <div>
+                    <h4 class="c-title">${s.name}</h4>
+                    <div class="c-meta">${s.weapon} · 本命技【${s.innate}】</div>
+                  </div>
+                </div>
+                <span class="sect-ov-go">套裝＆詳解 →</span>
+              </div>
+              <div class="sect-ov-tag">${s.tag}</div>
+              <div class="sect-ov-pc">
+                <div class="sop-row"><span class="sop-k ok">強項</span><span>${s.shortPros}</span></div>
+                <div class="sop-row"><span class="sop-k warn">短板</span><span>${s.shortCons}</span></div>
+              </div>
+              <div class="sect-ov-sets">
+                ${s.sets.map(st => `<button type="button" class="ov-set-chip" data-open-sect="${s.id}" data-focus-set="${st.id}" style="--sc:${st.sbd};"><span>${st.mark}</span><span>${st.name.replace('套裝','')}</span><em>· ${st.role}</em></button>`).join('')}
+                ${s.id === 'rogue' ? `<span class="tag tag-gold" style="margin-left:auto;">⚡ 含 8 組跨派合擊配方</span>` : ''}
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+      return;
+    }
+
+    const idx = SECTS.findIndex(s => s.id === f);
+    const s = idx >= 0 ? SECTS[idx] : SECTS[0];
+    const prevS = SECTS[(idx - 1 + SECTS.length) % SECTS.length];
+    const nextS = SECTS[(idx + 1) % SECTS.length];
+
+    const rogueComboHtml = s.id === 'rogue' ? `
+      <div class="sec-bar"><h2>☯️ 散修專屬・跨派合擊配方</h2></div>
+      <div class="callout" style="margin-bottom:12px;">
+        <span>☯️</span>
+        <div>
+          <strong>散修【萬法通融・跨派合擊】</strong>：散修施放任一主動技皆自動吃自身最高單系增傷與獨立終傷（混搭零折損）；局內 3 格自選主動涵蓋 <b>2 門／3 門</b>不同宗門時，額外獲得獨立終傷 <b>+18%／+30%</b>，並依門派配對自動啟動對應合擊特效（3 派可同時觸發多條合擊！）。
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>合擊名稱</th><th>門派配方</th><th>合擊效果</th></tr></thead>
+          <tbody>
+            ${ROGUE_COMBOS.map(([nm, rec, fx]) => `<tr><td class="nw"><b>${nm}</b></td><td class="nw">${rec}</td><td>${fx}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    ` : '';
+
+    sectsView.innerHTML = `
+      <div class="sect-detail">
+        <div class="sect-hero" style="--ac:${s.col};">
+          <div class="sect-hero-top">
+            <div class="c-head" style="align-items:center;">
+              <div class="sect-hero-ico">${s.icon}</div>
+              <div>
+                <h2 class="sect-hero-title">${s.name}</h2>
+                <div class="c-meta">${s.weapon} · 本命起手技【${s.innate}】</div>
+              </div>
+            </div>
+            <button type="button" class="sect-back-btn" data-open-sect="all">← 返回七派總覽</button>
+          </div>
+          <div class="tags"><span class="tag tag-jade">${s.tag}</span></div>
+          <p class="sect-trait"><b>門派天賦：</b>${fmtFx(s.trait)}</p>
+          <div class="sect-pc-grid">
+            <div class="sect-pc-box ok"><div class="sect-pc-lbl">✨ 核心優勢</div>${s.pros}</div>
+            <div class="sect-pc-box warn"><div class="sect-pc-lbl">⚠️ 鮮明短板</div>${s.cons}</div>
+          </div>
+        </div>
+
+        <div class="sec-bar"><h2>元嬰道果專精（二選一）</h2></div>
+        <div class="g2">
+          ${s.specs.map(sp => `
+            <div class="card card-accent spec-card" style="--ac:${s.col};">
+              <div class="spec-head"><div class="spec-ico">${sp.ico}</div><h4 class="spec-name">${sp.name}</h4></div>
+              <p class="c-desc">${fmtFx(sp.desc)}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="sec-bar" id="sectSetsAnchor"><h2>專屬三大仙門綠套（3 件／5 件效果）</h2></div>
+        <p class="sec-note">套裝分布於 6 裝備部位；穿戴 3 件／5 件即啟動對應效果（配戴上古暗金【虛天星辰至寶戒】套裝需求 −1，穿 2 件／4 件即可啟動）。</p>
+        <div class="sets-grid">
+          ${s.sets.map(st => `
+            <article class="set-card${focusSetId === st.id ? ' flash' : ''}" id="setcard-${st.id}" style="--sbg:${st.sbg};--sfg:${st.sfg};--sbd:${st.sbd};">
+              <div class="set-head">
+                <div class="set-mark">${st.mark}</div>
+                <div class="set-title-wrap">
+                  <h4 class="set-name">${st.name}</h4>
+                  <span class="set-role">${st.role}</span>
+                </div>
+              </div>
+              <div class="set-tier">
+                <span class="set-pc pc3">3 件套</span>
+                <div>${fmtFx(st.s3)}</div>
+              </div>
+              <div class="set-tier tier5">
+                <span class="set-pc pc5">5 件套</span>
+                <div>${fmtFx(st.s5)}</div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+
+        ${rogueComboHtml}
+
+        <div class="sect-foot-nav">
+          <button type="button" class="pg-btn" data-open-sect="${prevS.id}">← ${prevS.icon} ${prevS.name.replace('黃楓・','')}</button>
+          <button type="button" class="pg-btn" data-open-sect="all">📋 七派總覽</button>
+          <button type="button" class="pg-btn" data-open-sect="${nextS.id}">${nextS.icon} ${nextS.name.replace('黃楓・','')} →</button>
+        </div>
+      </div>
+    `;
+
+    if (focusSetId) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById('setcard-' + focusSetId) || document.getElementById('sectSetsAnchor');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    } else {
+      const ms = document.getElementById('mainScroll');
+      if (ms && ms.scrollTop > 180) ms.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
-  renderSects();
+
   sectFilters.addEventListener('click', e => {
     const b = e.target.closest('[data-sf]'); if (!b) return;
-    sectFilters.querySelectorAll('.pill').forEach(x => x.classList.toggle('active', x === b));
-    renderSects(b.dataset.sf);
+    selectSectView(b.dataset.sf);
   });
+  sectsView.addEventListener('click', e => {
+    const chip = e.target.closest('[data-focus-set]');
+    if (chip) {
+      e.stopPropagation();
+      selectSectView(chip.dataset.openSect, chip.dataset.focusSet);
+      return;
+    }
+    const card = e.target.closest('[data-open-sect]');
+    if (card) selectSectView(card.dataset.openSect);
+  });
+  selectSectView('all');
 
   // Roots + filter
   const renderRoots = (cat = 'all') => {
